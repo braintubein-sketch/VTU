@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { SITE } from '../../config';
+import { subjectIndex, subjectUrl, getBranch } from '../../lib/catalog';
+import { getAllNotes } from '../../lib/notes';
+
+const all = await getAllNotes();
+const items = [...all.entries()]
+  .map(([code, files]) => ({ s: subjectIndex.get(code), files }))
+  .filter((x) => x.s)
+  .sort((a, b) => a.s!.code.localeCompare(b.s!.code));
+---
+<Base title="Free VTU Notes – Module-wise PDFs" description="All free module-wise VTU notes on Braintube. Read online or download the PDFs, organised by subject code.">
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[{ label: 'Notes' }]} />
+      <h1>VTU notes library</h1>
+      <p>Every subject with notes on Braintube. Read them online or download the PDFs, free.</p>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="container">
+      <div class="grid grid-3">
+        {items.map(({ s, files }) => {
+          const where = [...new Set(s!.offered.map((o) => `${getBranch(o.branch)!.short} · Sem ${o.sem}`))].slice(0, 3).join(', ');
+          return (
+            <a class="card card-link post-card" href={subjectUrl(s!.code)}>
+              <span class="badge badge-brand code" style="align-self:flex-start">{s!.code}</span>
+              <h3 style="margin-top:12px">{s!.name}</h3>
+              <p>{where}</p>
+              <p style="margin-top:6px">{files.length} PDFs · {files.reduce((n, f) => n + f.pages, 0)} pages</p>
+              <span class="card-foot">Open notes <Icon name="arrow-right" size={16} /></span>
+            </a>
+          );
+        })}
+      </div>
+      <div class="cta-band" style="margin-top:40px">
+        <div>
+          <h2>Can't find your subject?</h2>
+          <p>We add notes every week. Follow the WhatsApp channel to know when yours lands, or share notes you already have.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href={SITE.whatsapp} target="_blank" rel="noopener"><Icon name="bell" size={18} /> Get alerts</a>
+          <a class="btn btn-light btn-lg" href="/contribute/"><Icon name="upload" size={18} /> Share notes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

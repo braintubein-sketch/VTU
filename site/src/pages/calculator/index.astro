@@ -1,0 +1,260 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { SCHEMES, branches } from '../../lib/catalog';
+
+const grades = [
+  ['90 – 100', 'O', 'Outstanding', 10], ['80 – 89', 'A+', 'Excellent', 9], ['70 – 79', 'A', 'Very good', 8],
+  ['60 – 69', 'B+', 'Good', 7], ['55 – 59', 'B', 'Above average', 6], ['50 – 54', 'C', 'Average', 5],
+  ['40 – 49', 'P', 'Pass', 4], ['0 – 39', 'F', 'Fail', 0]
+];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: 'VTU SGPA and CGPA Calculator',
+  applicationCategory: 'EducationalApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }
+};
+---
+<Base title="VTU SGPA & CGPA Calculator (2022 and 2025 Scheme)" description="Free VTU SGPA calculator with your semester's subjects and credits pre-filled, plus a CGPA calculator and CGPA to percentage converter for the 2022 and 2025 schemes." jsonLd={ld}>
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[{ label: 'SGPA & CGPA calculator' }]} />
+      <h1>VTU SGPA &amp; CGPA calculator</h1>
+      <p>Your semester's subjects and credits are filled in for you. Enter the total marks out of 100 for each subject.</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container">
+      <div class="seg" role="tablist" aria-label="Calculator">
+        <button role="tab" aria-selected="true" data-tab="sgpa">SGPA</button>
+        <button role="tab" aria-selected="false" data-tab="cgpa">CGPA</button>
+        <button role="tab" aria-selected="false" data-tab="percentage">Percentage</button>
+      </div>
+
+      <!-- SGPA -->
+      <div class="subject-layout" style="margin-top:20px" data-panel="sgpa">
+        <div class="panel">
+          <div class="panel-body" style="border-bottom:1px solid var(--line)">
+            <div class="form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+              <div class="field"><label for="c-scheme">Scheme</label>
+                <select class="select" id="c-scheme">{SCHEMES.map((s) => <option value={s.id}>{s.label}</option>)}</select></div>
+              <div class="field"><label for="c-branch">Branch</label>
+                <select class="select" id="c-branch">{branches.map((b) => <option value={b.id}>{b.short}</option>)}</select></div>
+              <div class="field"><label for="c-sem">Semester</label><select class="select" id="c-sem"></select></div>
+            </div>
+          </div>
+          <div class="panel-body" style="overflow-x:auto">
+            <table class="calc-table">
+              <thead><tr><th>Subject</th><th>Credits</th><th>Marks /100</th><th>Grade</th></tr></thead>
+              <tbody data-rows></tbody>
+            </table>
+            <p class="muted" data-empty style="display:none;margin:12px 0 0">No subjects for this semester yet. Add them below.</p>
+            <div class="chips" style="margin-top:16px">
+              <button class="btn btn-secondary btn-sm" type="button" data-add><Icon name="plus" size={16} /> Add a subject</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-clear><Icon name="trash" size={16} /> Clear marks</button>
+            </div>
+          </div>
+        </div>
+        <aside class="side-card">
+          <div class="result-card">
+            <div style="font-weight:600;color:#b9c0d8">Your SGPA</div>
+            <div class="big" data-sgpa>–</div>
+            <p data-sgpa-detail>Enter marks to see your SGPA.</p>
+          </div>
+          <div class="note" style="margin-top:16px"><Icon name="info" /><p>Untick subjects you didn't take, like electives from another group or the other first-year cycle.</p></div>
+        </aside>
+      </div>
+
+      <!-- CGPA -->
+      <div class="subject-layout hide" style="margin-top:20px" data-panel="cgpa" id="cgpa">
+        <div class="panel">
+          <div class="panel-body">
+            <table class="calc-table">
+              <thead><tr><th>Semester</th><th>SGPA</th><th>Credits (optional)</th></tr></thead>
+              <tbody>
+                {Array.from({ length: 8 }, (_, i) => (
+                  <tr>
+                    <td><b>Semester {i + 1}</b></td>
+                    <td><input class="input num" type="number" min="0" max="10" step="0.01" inputmode="decimal" placeholder="0.00" data-cg-sgpa aria-label={`Semester ${i + 1} SGPA`} /></td>
+                    <td><input class="input num" type="number" min="0" max="40" step="1" inputmode="numeric" placeholder="–" data-cg-credits aria-label={`Semester ${i + 1} credits`} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <aside class="side-card">
+          <div class="result-card">
+            <div style="font-weight:600;color:#b9c0d8">Your CGPA</div>
+            <div class="big" data-cgpa>–</div>
+            <p data-cgpa-detail>Fill in the SGPA of each semester you've finished.</p>
+          </div>
+          <div class="note" style="margin-top:16px"><Icon name="info" /><p>With credits filled in for every semester, CGPA is credit-weighted, as VTU calculates it. Without them it's a simple average.</p></div>
+        </aside>
+      </div>
+
+      <!-- Percentage -->
+      <div class="subject-layout hide" style="margin-top:20px" data-panel="percentage" id="percentage">
+        <div class="panel"><div class="panel-body">
+          <div class="field" style="max-width:280px">
+            <label for="p-cgpa">Your CGPA</label>
+            <input class="input" id="p-cgpa" type="number" min="0" max="10" step="0.01" inputmode="decimal" placeholder="e.g. 8.45" />
+          </div>
+          <p class="muted" style="margin:16px 0 0">VTU converts CGPA to percentage as <b>Percentage = (CGPA − 0.75) × 10</b>.</p>
+        </div></div>
+        <aside class="side-card">
+          <div class="result-card">
+            <div style="font-weight:600;color:#b9c0d8">Percentage</div>
+            <div class="big" data-pct>–</div>
+            <p>Using VTU's conversion formula.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:12px">
+    <div class="container narrow prose">
+      <h2>How VTU calculates SGPA</h2>
+      <p>Each subject's total marks (internal CIE plus semester-end SEE, out of 100) is turned into a grade and grade points. SGPA is the credit-weighted average of those grade points:</p>
+      <p><b>SGPA = Σ (credits × grade points) ÷ Σ credits</b></p>
+      <p>For example, a 4-credit subject with 85 marks (A+, 9 points) and a 3-credit subject with 72 marks (A, 8 points) give (4 × 9 + 3 × 8) ÷ 7 = 8.57.</p>
+      <h2>VTU grading table</h2>
+      <table>
+        <thead><tr><th>Marks</th><th>Grade</th><th>Meaning</th><th>Grade points</th></tr></thead>
+        <tbody>{grades.map(([m, g, d, p]) => <tr><td>{m}</td><td><b>{g}</b></td><td>{d}</td><td>{p}</td></tr>)}</tbody>
+      </table>
+      <h2>CGPA and percentage</h2>
+      <p>CGPA combines all semesters you've completed, weighted by each semester's credits. To convert CGPA to percentage, VTU uses <b>(CGPA − 0.75) × 10</b>, so a CGPA of 8.5 is 77.5%.</p>
+      <p class="muted" style="font-size:.95rem">This calculator is for planning only. Your official grades are the ones on your VTU marks card. Passing also requires the minimum marks VTU sets for the semester-end exam.</p>
+    </div>
+  </section>
+
+  <script>
+    type Row = [string, string, number, string];
+    const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+    const grade = (m: number) => m >= 90 ? ['O', 10] : m >= 80 ? ['A+', 9] : m >= 70 ? ['A', 8] : m >= 60 ? ['B+', 7] : m >= 55 ? ['B', 6] : m >= 50 ? ['C', 5] : m >= 40 ? ['P', 4] : ['F', 0];
+    const pct = (c: number) => Math.max(0, (c - 0.75) * 10);
+    const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
+
+    // tabs
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
+    const show = (id: string) => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+      document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => p.classList.toggle('hide', p.dataset.panel !== id));
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => { show(t.dataset.tab!); history.replaceState(null, '', t.dataset.tab === 'sgpa' ? location.pathname : `#${t.dataset.tab}`); }));
+    if (['#cgpa', '#percentage'].includes(location.hash)) show(location.hash.slice(1));
+
+    // SGPA
+    const scheme = $<HTMLSelectElement>('#c-scheme'), branch = $<HTMLSelectElement>('#c-branch'), sem = $<HTMLSelectElement>('#c-sem');
+    const tbody = $('[data-rows]');
+    let data: Record<string, Record<string, Record<string, Row[]>>> = {};
+
+    try {
+      const last = JSON.parse(localStorage.getItem('bt-last') || 'null');
+      if (last) { scheme.value = last.scheme; branch.value = last.branch; sem.dataset.want = String(last.sem); }
+    } catch {}
+
+    // Options of one elective group share type + course number (BCS714A, BCS714B, BAD714D → "Elective-714").
+    const optionGroup = (r: Row) => {
+      if (!['Elective', 'ESC', 'ETC', 'PLC'].includes(r[3])) return null;
+      const m = r[0].match(/(\d{3})[A-Z]$/);
+      return m ? `${r[3]}-${m[1]}` : null;
+    };
+
+    const rowHtml = (code: string, name: string, credits: number, choices?: Row[]) => `
+      <tr data-row>
+        <td><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
+          <input type="checkbox" checked data-include style="margin-top:4px" aria-label="Include subject">
+          <span>${choices && choices.length > 1
+            ? `<select class="select" data-choice style="height:38px;max-width:340px">${choices.map((c) => `<option value="${c[2]}">${esc(c[0])} · ${esc(c[1])}</option>`).join('')}</select>`
+            : code ? `<span class="code" style="color:var(--brand);font-size:.82rem">${esc(code)}</span><br>${esc(name)}`
+            : `<input class="input" placeholder="Subject name" style="height:38px" value="${esc(name)}">`}</span></label></td>
+        <td><input class="input num" type="number" min="0" max="20" step="1" value="${credits}" data-credits aria-label="Credits"></td>
+        <td><input class="input num" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="–" data-marks aria-label="Marks"></td>
+        <td><span class="grade-pill" data-grade>–</span></td>
+      </tr>`;
+
+    const build = () => {
+      const rows = data[scheme.value]?.[branch.value]?.[sem.value] ?? [];
+      const seen = new Map<string, Row[]>();
+      const order: (Row | string)[] = [];
+      for (const r of rows) {
+        if (!r[2]) continue; // 0-credit courses don't count
+        const g = optionGroup(r);
+        if (g) { if (!seen.has(g)) { seen.set(g, []); order.push(g); } seen.get(g)!.push(r); }
+        else order.push(r);
+      }
+      tbody.innerHTML = order.map((x) => typeof x === 'string'
+        ? (seen.get(x)!.length > 1 ? rowHtml('', '', seen.get(x)![0][2], seen.get(x)!) : rowHtml(seen.get(x)![0][0], seen.get(x)![0][1], seen.get(x)![0][2]))
+        : rowHtml(x[0], x[1], x[2])).join('');
+      $('[data-empty]').style.display = order.length ? 'none' : 'block';
+      calc();
+    };
+
+    const fillSems = () => {
+      const list = Object.keys(data[scheme.value]?.[branch.value] ?? {});
+      const want = sem.dataset.want || sem.value;
+      sem.innerHTML = list.map((n) => `<option value="${n}">Semester ${n}</option>`).join('');
+      if (list.includes(want)) sem.value = want;
+      sem.dataset.want = '';
+      build();
+    };
+
+    const calc = () => {
+      let cr = 0, pts = 0, filled = 0, fails = 0;
+      tbody.querySelectorAll<HTMLTableRowElement>('[data-row]').forEach((tr) => {
+        const on = tr.querySelector<HTMLInputElement>('[data-include]')!.checked;
+        const credits = Number(tr.querySelector<HTMLInputElement>('[data-credits]')!.value) || 0;
+        const raw = tr.querySelector<HTMLInputElement>('[data-marks]')!.value;
+        const pill = tr.querySelector<HTMLElement>('[data-grade]')!;
+        tr.style.opacity = on ? '1' : '.45';
+        if (raw === '' || !on) { pill.textContent = '–'; pill.className = 'grade-pill'; return; }
+        const m = Math.min(100, Math.max(0, Number(raw)));
+        const [g, p] = grade(m);
+        pill.textContent = String(g);
+        pill.className = `grade-pill ${p ? 'ok' : 'fail'}`;
+        cr += credits; pts += credits * Number(p); filled++; if (!p) fails++;
+      });
+      const out = $('[data-sgpa]'), det = $('[data-sgpa-detail]');
+      if (!filled || !cr) { out.textContent = '–'; det.textContent = 'Enter marks to see your SGPA.'; return; }
+      const s = pts / cr;
+      out.textContent = s.toFixed(2);
+      det.textContent = `${filled} subjects · ${cr} credits · about ${pct(s).toFixed(1)}%${fails ? ` · ${fails} subject${fails > 1 ? 's' : ''} below pass marks` : ''}`;
+    };
+
+    tbody.addEventListener('input', calc);
+    tbody.addEventListener('change', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.matches('[data-choice]')) (t.closest('tr')!.querySelector('[data-credits]') as HTMLInputElement).value = (t as HTMLSelectElement).value;
+      calc();
+    });
+    [scheme, branch].forEach((s) => s.addEventListener('change', fillSems));
+    sem.addEventListener('change', build);
+    $('[data-add]').addEventListener('click', () => { tbody.insertAdjacentHTML('beforeend', rowHtml('', '', 3)); $('[data-empty]').style.display = 'none'; });
+    $('[data-clear]').addEventListener('click', () => { tbody.querySelectorAll<HTMLInputElement>('[data-marks]').forEach((i) => (i.value = '')); calc(); });
+
+    fetch('/calc-data.json').then((r) => r.json()).then((d) => { data = d; fillSems(); });
+
+    // CGPA
+    const cg = () => {
+      const s = [...document.querySelectorAll<HTMLInputElement>('[data-cg-sgpa]')];
+      const c = [...document.querySelectorAll<HTMLInputElement>('[data-cg-credits]')];
+      const rows = s.map((x, i) => [Number(x.value), Number(c[i].value)] as const).filter(([v], i) => s[i].value !== '' && v >= 0 && v <= 10);
+      const out = $('[data-cgpa]'), det = $('[data-cgpa-detail]');
+      if (!rows.length) { out.textContent = '–'; det.textContent = "Fill in the SGPA of each semester you've finished."; return; }
+      const weighted = rows.every(([, w]) => w > 0);
+      const v = weighted ? rows.reduce((t, [g, w]) => t + g * w, 0) / rows.reduce((t, [, w]) => t + w, 0) : rows.reduce((t, [g]) => t + g, 0) / rows.length;
+      out.textContent = v.toFixed(2);
+      det.textContent = `${rows.length} semester${rows.length > 1 ? 's' : ''} · ${weighted ? 'credit-weighted' : 'simple average'} · ${pct(v).toFixed(1)}%`;
+    };
+    document.querySelectorAll('[data-cg-sgpa],[data-cg-credits]').forEach((i) => i.addEventListener('input', cg));
+
+    // Percentage
+    $<HTMLInputElement>('#p-cgpa').addEventListener('input', (e) => {
+      const v = Number((e.target as HTMLInputElement).value);
+      $('[data-pct]').textContent = (e.target as HTMLInputElement).value === '' || v < 0 || v > 10 ? '–' : `${pct(v).toFixed(2)}%`;
+    });
+  </script>
+</Base>

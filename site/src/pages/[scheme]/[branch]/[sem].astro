@@ -1,0 +1,66 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import SubjectRow from '../../../components/SubjectRow.astro';
+import { SCHEMES, branches, semestersFor, subjectsFor, semLabel, semUrl, groupSubjects, type SchemeId } from '../../../lib/catalog';
+import { getAllNotes } from '../../../lib/notes';
+
+export function getStaticPaths() {
+  return SCHEMES.flatMap((s) => branches.flatMap((b) => semestersFor(s.id, b.id).map((n) => ({ params: { scheme: s.id, branch: b.id, sem: `sem-${n}` } }))));
+}
+const scheme = Astro.params.scheme as SchemeId;
+const branch = branches.find((b) => b.id === Astro.params.branch)!;
+const sem = Number(String(Astro.params.sem).replace('sem-', ''));
+const info = SCHEMES.find((s) => s.id === scheme)!;
+const list = subjectsFor(scheme, branch.id, sem);
+const { core, options } = groupSubjects(list);
+const notes = await getAllNotes();
+const sems = semestersFor(scheme, branch.id);
+const withNotes = list.filter((s) => notes.has(s.code)).length;
+const label = `${branch.short} · Sem ${sem} · ${scheme}`;
+---
+<Base title={`VTU ${branch.short} ${sem}${['st','nd','rd'][sem-1] ?? 'th'} Semester Subjects (${info.label})`} description={`VTU ${info.label} ${branch.name} semester ${sem} subjects: ${list.slice(0, 6).map((s) => `${s.code} ${s.name}`).join(', ')} and more, with credits, syllabus and notes.`}>
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[{ label: info.label, href: `/${scheme}/` }, { label: branch.short, href: `/${scheme}/${branch.id}/` }, { label: `Semester ${sem}` }]} />
+      <h1>{branch.short} · Semester {sem}</h1>
+      <p>{branch.name}, VTU {info.label}. {semLabel(sem)}.</p>
+      <div class="chips" style="margin-top:18px">
+        <span class="chip"><Icon name="list" size={14} /> {list.length} subjects</span>
+        {withNotes > 0 && <span class="chip"><Icon name="check" size={14} /> Notes for {withNotes}</span>}
+      </div>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="container">
+      <nav class="sem-tabs" aria-label="Semesters">
+        {Array.from({ length: 8 }, (_, i) => i + 1).map((n) => (
+          <a class:list={['sem-tab', { disabled: !sems.includes(n) }]} href={semUrl(scheme, branch.id, n)} aria-current={n === sem ? 'page' : undefined}>
+            <small>{n <= 2 ? 'First year' : 'Semester'}</small><b>Sem {n}</b>
+          </a>
+        ))}
+      </nav>
+
+      {core.length > 0 && <div class="group-title">Core courses</div>}
+      <div class="subject-list">{core.map((s) => <SubjectRow subject={s} notes={notes.get(s.code)} />)}</div>
+
+      {options.length > 0 && (
+        <>
+          <div class="group-title">{sem <= 2 ? 'Choose one from each group' : 'Electives: you take one from each group'}</div>
+          <div class="subject-list">{options.map((s) => <SubjectRow subject={s} notes={notes.get(s.code)} />)}</div>
+        </>
+      )}
+
+      <div class="note" style="margin-top:28px">
+        <Icon name="info" />
+        <p>Subjects and credits follow the scheme VTU has published. Your college may offer only some of the electives. <a href="/calculator/">Calculate your SGPA</a> for this semester.</p>
+      </div>
+    </div>
+  </section>
+  <script define:vars={{ last: { scheme, branch: branch.id, sem, label } }}>
+    try { localStorage.setItem('bt-last', JSON.stringify(last)); } catch (e) {}
+    var tab = document.querySelector('.sem-tab[aria-current="page"]');
+    if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - (tab.parentElement.clientWidth - tab.clientWidth) / 2;
+  </script>
+</Base>

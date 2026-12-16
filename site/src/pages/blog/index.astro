@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const mins = (t: string) => Math.max(2, Math.round(t.split(/\s+/).length / 200));
+---
+<Base title="Study Guides for VTU Students" description="Practical guides for VTU students: exam preparation, scoring a 9+ CGPA, lab exams, internships, GATE and more.">
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[{ label: 'Blog' }]} />
+      <h1>Study guides</h1>
+      <p>Practical advice on VTU exams, labs, internships and careers, written for students.</p>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="container">
+      <div class="grid grid-3">
+        {posts.map((p) => (
+          <a class="card card-link post-card" href={`/blog/${p.id}/`}>
+            <span class="meta"><Icon name="clock" size={14} /> {fmt(p.data.date)} · {mins(p.body ?? '')} min read</span>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.description}</p>
+            <span class="card-foot">Read guide <Icon name="arrow-right" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

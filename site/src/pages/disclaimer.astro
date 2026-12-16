@@ -1,0 +1,23 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../config';
+---
+<Page title="Disclaimer" intro="Please read this before relying on material from Braintube." updated="16 December 2026">
+  <h2>Not affiliated with VTU</h2>
+  <p>Braintube is an independent educational website run by and for students. It is not affiliated with, endorsed by, or connected to Visvesvaraya Technological University (VTU) or any college. "VTU" is used only to describe the courses our material relates to.</p>
+
+  <h2>Information is provided as-is</h2>
+  <p>Subject lists, credits and syllabus topics are based on the scheme documents VTU publishes, and notes are prepared or contributed by students. Despite our care, they may contain errors or become outdated when VTU revises a scheme. Always check official notices, syllabus documents and results on <a href="https://vtu.ac.in/" target="_blank" rel="noopener">vtu.ac.in</a> and with your college.</p>
+
+  <h2>Calculators</h2>
+  <p>The SGPA, CGPA and percentage calculators are estimates for planning. Your official grades and percentage are the ones issued by VTU.</p>
+
+  <h2>External links</h2>
+  <p>We link to other websites for convenience. We don't control them and aren't responsible for their content.</p>
+
+  <h2>Advertising</h2>
+  <p>Ads on Braintube are served by Google and help keep the site free. An ad is not a recommendation by Braintube.</p>
+
+  <h2>Report a problem</h2>
+  <p>Spotted a mistake? Tell us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we'll fix it.</p>
+</Page>

@@ -1,0 +1,29 @@
+// sitemap.xml with only the pages worth indexing (subjects need notes or a syllabus).
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../config';
+import { SCHEMES, branches, semestersFor, subjectIndex, subjectUrl, syllabus, semUrl, branchUrl } from '../lib/catalog';
+import { getAllNotes } from '../lib/notes';
+
+export const GET: APIRoute = async () => {
+  const notes = await getAllNotes();
+  const urls: string[] = ['/', '/notes/', '/calculator/', '/results/', '/blog/', '/about/', '/contact/', '/contribute/', '/faq/', '/privacy-policy/', '/terms/', '/disclaimer/'];
+  for (const s of SCHEMES) {
+    urls.push(`/${s.id}/`);
+    for (const b of branches) {
+      urls.push(branchUrl(s.id, b.id));
+      for (const n of semestersFor(s.id, b.id)) urls.push(semUrl(s.id, b.id, n));
+    }
+  }
+  for (const code of subjectIndex.keys()) {
+    const files = notes.get(code) ?? [];
+    if (files.length || syllabus[code]) urls.push(subjectUrl(code));
+    for (const f of files) urls.push(`/subjects/${code.toLowerCase()}/${f.slug}/`);
+  }
+  for (const p of await getCollection('blog')) urls.push(`/blog/${p.id}/`);
+
+  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+    .map((u) => `  <url><loc>${new URL(u, SITE.url).href}</loc></url>`)
+    .join('\n')}\n</urlset>\n`;
+  return new Response(body, { headers: { 'Content-Type': 'application/xml' } });
+};

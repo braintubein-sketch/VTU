@@ -1,0 +1,20 @@
+---
+// Text page (about, legal, FAQ…): hero with title, then readable prose.
+import Base from './Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+interface Props { title: string; heading?: string; intro?: string; description?: string; updated?: string; }
+const { title, heading = title, intro, description, updated } = Astro.props;
+---
+<Base title={title} description={description ?? intro}>
+  <section class="page-hero">
+    <div class="container narrow">
+      <Crumbs items={[{ label: heading }]} />
+      <h1>{heading}</h1>
+      {intro && <p>{intro}</p>}
+      {updated && <p style="margin-top:8px;font-size:.9rem">Last updated: {updated}</p>}
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="container narrow prose"><slot /></div>
+  </section>
+</Base>

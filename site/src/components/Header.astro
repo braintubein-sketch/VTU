@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { SITE } from '../config';
+
+const links = [
+  { href: '/notes/', label: 'Notes' },
+  { href: '/2022/', label: 'Branches' },
+  { href: '/calculator/', label: 'SGPA Calculator' },
+  { href: '/results/', label: 'Results' },
+  { href: '/blog/', label: 'Blog' }
+];
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/2022/' ? /^\/(2022|2025)\//.test(path) : path.startsWith(href));
+---
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="logo" aria-label={`${SITE.name} home`}><Logo />{SITE.name}</a>
+    <nav class="nav" aria-label="Main">
+      {links.map((l) => <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-open-search aria-label="Search subjects">
+        <Icon name="search" size={18} /><span>Search subject or code</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch light or dark theme" data-theme-toggle>
+        <Icon name="moon" size={18} class="i-moon" /><Icon name="sun" size={18} class="i-sun" />
+      </button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-menu-toggle>
+        <Icon name="menu" size={18} />
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" data-open="false" aria-label="Mobile">
+    {links.map((l) => <a href={l.href}>{l.label}<Icon name="chevron-right" size={16} /></a>)}
+    <a href="/about/">About<Icon name="chevron-right" size={16} /></a>
+    <a href="/contact/">Contact<Icon name="chevron-right" size={16} /></a>
+  </nav>
+</header>
+
+<dialog class="search-dialog" data-search-dialog aria-label="Search subjects">
+  <div class="search-box">
+    <Icon name="search" />
+    <input type="search" placeholder="Search by subject code or name, e.g. BCS714D or Big Data" autocomplete="off" data-search-input aria-label="Search" />
+    <button class="icon-btn" type="button" data-close-search aria-label="Close search"><Icon name="x" size={18} /></button>
+  </div>
+  <div class="search-results" data-search-results role="listbox">
+    <p class="search-hint">Type a subject code (like <b>BCS714D</b>) or a name (like <b>Big Data</b>).</p>
+  </div>
+</dialog>
+
+<script>
+  import { attachSearch } from '../scripts/search';
+
+  // theme
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('bt-theme', next); } catch {}
+  });
+
+  // mobile menu
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const mobileNav = document.querySelector<HTMLElement>('.mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const open = mobileNav?.dataset.open !== 'true';
+    if (mobileNav) mobileNav.dataset.open = String(open);
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  // search dialog
+  const dialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]')!;
+  const input = dialog.querySelector<HTMLInputElement>('[data-search-input]')!;
+  const results = dialog.querySelector<HTMLElement>('[data-search-results]')!;
+  attachSearch(input, results, { emptyHint: results.innerHTML });
+  const open = () => { if (!dialog.open) { dialog.showModal(); input.select(); } };
+  document.querySelectorAll('[data-open-search]').forEach((b) => b.addEventListener('click', open));
+  dialog.querySelector('[data-close-search]')?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+    if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); open(); }
+  });
+</script>

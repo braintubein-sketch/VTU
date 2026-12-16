@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { subjectUrl, typeLabel, syllabus, type Subject } from '../lib/catalog';
+import type { NoteFile } from '../lib/notes';
+interface Props { subject: Subject; notes?: NoteFile[]; }
+const { subject: s, notes = [] } = Astro.props;
+const hasSyllabus = !!syllabus[s.code];
+---
+<a class="subject-row" href={subjectUrl(s.code)}>
+  <span class="subject-code">{s.code}</span>
+  <span>
+    <span class="subject-name">{s.name}</span>
+    <span class="subject-meta">
+      <span>{s.credits} {s.credits === 1 ? 'credit' : 'credits'}</span>
+      <span>{typeLabel(s.type)}</span>
+      {hasSyllabus && <span>Syllabus</span>}
+    </span>
+  </span>
+  <span class="subject-right">
+    {notes.length > 0 && <span class="badge badge-green"><Icon name="check" size={12} /> {notes.length} {notes.length === 1 ? 'PDF' : 'PDFs'}</span>}
+    <Icon name="chevron-right" />
+  </span>
+</a>

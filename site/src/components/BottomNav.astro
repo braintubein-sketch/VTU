@@ -1,0 +1,19 @@
+---
+// App-style tab bar shown only on phones.
+import Icon from './Icon.astro';
+const path = Astro.url.pathname;
+const items = [
+  { href: '/', label: 'Home', icon: 'cap', active: path === '/' },
+  { href: '/2022/', label: 'Branches', icon: 'layers', active: /^\/(2022|2025)\//.test(path) },
+  { href: null, label: 'Search', icon: 'search', active: false },
+  { href: '/calculator/', label: 'SGPA', icon: 'calculator', active: path.startsWith('/calculator') },
+  { href: '/notes/', label: 'Notes', icon: 'book', active: path.startsWith('/notes') || path.startsWith('/subjects') }
+];
+---
+<nav class="bottom-nav" aria-label="Quick links">
+  {items.map((it) => it.href ? (
+    <a href={it.href} aria-current={it.active ? 'page' : undefined}><Icon name={it.icon} size={22} /><span>{it.label}</span></a>
+  ) : (
+    <button type="button" class="bottom-search" data-open-search aria-label="Search subjects"><span class="bubble"><Icon name="search" size={22} /></span><span>{it.label}</span></button>
+  ))}
+</nav>

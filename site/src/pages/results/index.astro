@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { SITE } from '../../config';
+---
+<Base title="How to Check VTU Results, Revaluation and Supplementary Results" description="Step-by-step guide to checking VTU results online with your USN, applying for revaluation, and reading your result sheet, plus an SGPA calculator.">
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[{ label: 'VTU results' }]} />
+      <h1>VTU results</h1>
+      <p>VTU publishes all results on its official results website. Here's how to find yours and what to do next.</p>
+      <div class="chips" style="margin-top:20px">
+        <a class="btn btn-primary" href={SITE.vtuResultsUrl} target="_blank" rel="noopener">Open results.vtu.ac.in <Icon name="external" size={16} /></a>
+        <a class="btn btn-light" href="/calculator/"><Icon name="calculator" size={16} /> Calculate SGPA</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container">
+      <div class="grid grid-3">
+        <div class="card"><span class="card-icon"><Icon name="search" /></span><h3>1. Open the results site</h3><p>Go to results.vtu.ac.in. Results for each exam (regular, supplementary, revaluation) are listed as separate links.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="file" /></span><h3>2. Enter your USN</h3><p>Pick the exam you wrote, type your University Seat Number and the captcha, then submit.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="download" /></span><h3>3. Save a copy</h3><p>Take a screenshot or print to PDF. Your official marks card comes later through your college.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:12px">
+    <div class="container narrow prose">
+      <h2>Reading your result sheet</h2>
+      <p>For each subject the result shows internal marks (CIE), semester-end exam marks (SEE), the total, and a result column:</p>
+      <ul>
+        <li><b>P</b>: passed the subject.</li>
+        <li><b>F</b>: failed; you'll need to clear it in a later exam.</li>
+        <li><b>A</b>: marked absent for the exam.</li>
+        <li><b>W</b>: result withheld; contact your college's exam section.</li>
+      </ul>
+      <p>To turn your totals into SGPA, use the <a href="/calculator/">SGPA calculator</a>: your branch's subjects and credits are already filled in.</p>
+
+      <h2>Revaluation</h2>
+      <p>If you think a paper was under-marked, VTU usually opens revaluation applications for a short window after results come out. Watch the notices on <a href="https://vtu.ac.in/" target="_blank" rel="noopener">vtu.ac.in</a> and apply through your college or VTU's online portal before the deadline. Revaluation results are published on results.vtu.ac.in under their own link.</p>
+
+      <h2>Results not showing?</h2>
+      <ul>
+        <li>Make sure you picked the right exam link (regular vs supplementary, and the right session).</li>
+        <li>Check your USN for typos, and try again later if the site is slow on result day.</li>
+        <li>If your result is withheld or missing, contact your college's examination section.</li>
+      </ul>
+      <div class="note" style="margin-top:24px"><Icon name="info" /><p>Braintube is not part of VTU. We link to the official VTU website and never ask for your USN or personal details.</p></div>
+    </div>
+  </section>
+</Base>

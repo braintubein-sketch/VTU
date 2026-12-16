@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { SITE } from '../config';
+---
+<Base title="Contact Braintube" description="Contact the Braintube team: report a mistake, request a subject, or ask about notes.">
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[{ label: 'Contact' }]} />
+      <h1>Contact us</h1>
+      <p>Report a mistake, request a subject, or just say hello. We usually reply within two working days.</p>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="container subject-layout">
+      <form class="panel" data-contact-form>
+        <div class="panel-body form-grid">
+          <div class="field"><label for="f-name">Your name</label><input class="input" id="f-name" name="name" required minlength="2" autocomplete="name" /></div>
+          <div class="field"><label for="f-email">Email</label><input class="input" id="f-email" name="email" type="email" required autocomplete="email" /></div>
+          <div class="field full"><label for="f-subject">Topic</label>
+            <select class="select" id="f-subject" name="subject" required>
+              <option>Request notes for a subject</option>
+              <option>Report a mistake</option>
+              <option>Copyright or removal request</option>
+              <option>Feedback or suggestion</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field full"><label for="f-message">Message</label><textarea class="textarea" id="f-message" name="message" required minlength="10" placeholder="Include the subject code if your message is about a subject."></textarea></div>
+          <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <button class="btn btn-primary" type="submit" data-submit><Icon name="mail" size={18} /> Send message</button>
+            <span class="muted" data-status style="font-size:.92rem"></span>
+          </div>
+        </div>
+      </form>
+      <aside class="side-card">
+        <div class="card stack">
+          <div><h3>Email</h3><p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></div>
+          <div><h3>WhatsApp channel</h3><p>Updates when new notes are added.</p><a class="btn btn-secondary btn-sm" style="margin-top:10px" href={SITE.whatsapp} target="_blank" rel="noopener"><Icon name="bell" size={16} /> Follow</a></div>
+          <div><h3>Have notes?</h3><p><a href="/contribute/">Share them with other students</a>.</p></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <script define:vars={{ api: SITE.apiBase, email: SITE.email }}>
+    const form = document.querySelector('[data-contact-form]');
+    const status = form.querySelector('[data-status]');
+    const btn = form.querySelector('[data-submit]');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch(api + '/api/contact', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        if (!res.ok) throw new Error();
+        form.reset();
+        status.textContent = 'Thanks! Your message has been sent.';
+      } catch (err) {
+        status.innerHTML = 'Could not send right now. Please email <a href="mailto:' + email + '">' + email + '</a>.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</Base>

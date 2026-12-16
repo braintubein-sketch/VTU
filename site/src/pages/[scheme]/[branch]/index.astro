@@ -1,0 +1,53 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import { SCHEMES, branches, semestersFor, subjectsFor, semLabel, semUrl, type SchemeId } from '../../../lib/catalog';
+import { getAllNotes } from '../../../lib/notes';
+
+export function getStaticPaths() {
+  return SCHEMES.flatMap((s) => branches.map((b) => ({ params: { scheme: s.id, branch: b.id } })));
+}
+const scheme = Astro.params.scheme as SchemeId;
+const branch = branches.find((b) => b.id === Astro.params.branch)!;
+const info = SCHEMES.find((s) => s.id === scheme)!;
+const notes = await getAllNotes();
+const sems = Array.from({ length: 8 }, (_, i) => i + 1).map((n) => {
+  const list = subjectsFor(scheme, branch.id, n);
+  return { n, list, credits: list.reduce((t, s) => t + (s.credits || 0), 0), withNotes: list.filter((s) => notes.has(s.code)).length };
+});
+const published = semestersFor(scheme, branch.id);
+---
+<Base title={`VTU ${branch.short} ${info.label} – Subjects and Notes, Semester 1 to 8`} description={`All ${branch.name} (${branch.short}) subjects in the VTU ${info.label}, semester by semester, with credits, syllabus and notes.`}>
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[{ label: info.label, href: `/${scheme}/` }, { label: branch.short }]} />
+      <h1>{branch.name}</h1>
+      <p>VTU {info.label} · choose a semester to see its subjects, syllabus and notes.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-4">
+        {sems.map((s) => s.list.length ? (
+          <a class="card card-link" href={semUrl(scheme, branch.id, s.n)}>
+            <span class="eyebrow" style="margin-bottom:4px">{semLabel(s.n)}</span>
+            <h3 style="font-size:1.35rem">Semester {s.n}</h3>
+            <p>{s.list.length} subjects{s.n > 2 ? ` · ${s.credits} credits listed` : ''}</p>
+            {s.withNotes > 0 && <p style="margin-top:8px"><span class="badge badge-green"><Icon name="check" size={12} /> Notes for {s.withNotes}</span></p>}
+            <span class="card-foot">View subjects <Icon name="arrow-right" size={16} /></span>
+          </a>
+        ) : (
+          <div class="card" style="opacity:.6">
+            <span class="eyebrow" style="margin-bottom:4px;color:var(--muted)">{semLabel(s.n)}</span>
+            <h3 style="font-size:1.35rem">Semester {s.n}</h3>
+            <p>{scheme === '2025' ? 'VTU has not published this semester yet.' : 'No subjects listed.'}</p>
+          </div>
+        ))}
+      </div>
+      {published.length < 8 && scheme === '2025' && (
+        <div class="note" style="margin-top:24px"><Icon name="info" /><p>Looking for later semesters? Students who joined before 2025 follow the <a href={`/2022/${branch.id}/`}>2022 scheme</a>.</p></div>
+      )}
+    </div>
+  </section>
+</Base>

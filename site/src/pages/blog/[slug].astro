@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE } from '../../config';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const others = (await getCollection('blog')).filter((p) => p.id !== post.id).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const date = post.data.date.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const mins = Math.max(2, Math.round((post.body ?? '').split(/\s+/).length / 200));
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: post.data.title, description: post.data.description,
+  datePublished: post.data.date.toISOString(), author: { '@type': 'Organization', name: post.data.author },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }
+};
+---
+<Base title={post.data.title} description={post.data.description} type="article" jsonLd={ld}>
+  <section class="page-hero">
+    <div class="container narrow">
+      <Crumbs items={[{ label: 'Blog', href: '/blog/' }, { label: 'Guide' }]} />
+      <h1>{post.data.title}</h1>
+      <p>{post.data.author} · {date} · {mins} min read</p>
+    </div>
+  </section>
+  <article class="section tight">
+    <div class="container narrow prose">
+      <Content />
+    </div>
+  </article>
+  <section class="section" style="padding-top:0">
+    <div class="container narrow">
+      <div class="cta-band">
+        <div>
+          <h2>Ready to study?</h2>
+          <p>Find your subjects, syllabus and notes in two clicks.</p>
+        </div>
+        <div class="actions"><a class="btn btn-primary btn-lg" href="/">Find my subjects <Icon name="arrow-right" size={18} /></a></div>
+      </div>
+      <h2 style="font-size:1.3rem;margin-top:48px">More guides</h2>
+      <div class="grid grid-3">
+        {others.map((p) => (
+          <a class="card card-link post-card" href={`/blog/${p.id}/`}>
+            <h3>{p.data.title}</h3>
+            <span class="card-foot">Read <Icon name="arrow-right" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,30 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../config';
+
+const faqs: [string, string][] = [
+  ['Is Braintube free?', 'Yes. All notes, syllabus pages and calculators are free to read and download, with no account needed. Ads on the site cover the running costs.'],
+  ['Which scheme am I in, 2022 or 2025?', 'Students who joined from 2022 to 2024 follow the 2022 scheme. Students who joined in 2025 or later follow the 2025 scheme, whose subject codes start with "1B" (for example 1BCS302). If you are unsure, check the subject codes on your timetable or marks card.'],
+  ['How do I find notes for my subject?', 'Search the subject code or name using the search box at the top of any page, or choose your scheme, branch and semester on the home page. Subjects with notes show a green "PDFs" badge.'],
+  ['Can I read notes without downloading them?', 'Yes. Press "Read" on any module to read it right in your browser, on phone or laptop. Use "Download" to keep a copy for offline study.'],
+  ['My subject has no notes yet. What can I do?', 'Follow our WhatsApp channel to be told when notes are added, or share your own notes on the "Share your notes" page so everyone in your batch benefits.'],
+  ['Why don\'t I see every elective at my college?', 'We list every elective VTU offers in the scheme. Colleges usually offer only some of them, so pick the ones on your timetable.'],
+  ['How accurate is the SGPA calculator?', 'It uses VTU\'s grading table and the credits from the scheme. It\'s a planning tool; your official SGPA is the one on your VTU result.'],
+  ['Is Braintube an official VTU website?', 'No. Braintube is an independent student project and is not affiliated with VTU. For official notices and results, visit vtu.ac.in and results.vtu.ac.in.'],
+  ['I found a mistake. How do I report it?', `Email ${SITE.email} or use the contact page. Please include the subject code and what needs fixing.`]
+];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+};
+---
+<Page title="Frequently Asked Questions" heading="FAQ" intro="Quick answers about notes, schemes and the calculators.">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  {faqs.map(([q, a]) => (
+    <>
+      <h2 style="font-size:1.2rem;margin-top:1.6em">{q}</h2>
+      <p>{a}</p>
+    </>
+  ))}
+  <p>Still have a question? <a href="/contact/">Contact us</a>.</p>
+</Page>

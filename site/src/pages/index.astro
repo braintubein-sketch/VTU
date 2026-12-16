@@ -1,0 +1,230 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../config';
+import { SCHEMES, branches, semestersFor, subjectIndex, subjectUrl, type SchemeId } from '../lib/catalog';
+import { getAllNotes } from '../lib/notes';
+
+const notes = await getAllNotes();
+const withNotes = [...notes.entries()]
+  .map(([code, files]) => ({ info: subjectIndex.get(code), files }))
+  .filter((x) => x.info);
+const featured = withNotes[0];
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const avail: Record<string, Record<string, number[]>> = {};
+for (const s of SCHEMES) { avail[s.id] = {}; for (const b of branches) avail[s.id][b.id] = semestersFor(s.id as SchemeId, b.id); }
+
+const ld = {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url,
+  description: SITE.description
+};
+---
+<Base title={SITE.name} jsonLd={ld}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+      <span class="hero-pill"><b>Free</b> VTU 2022 &amp; 2025 schemes · every branch</span>
+      <h1>Study smarter for <span class="grad-text">VTU exams.</span></h1>
+      <p class="lead">Module-wise notes, syllabus and SGPA tools for every branch and semester. Free to read and download, no sign-up needed.</p>
+
+      <div class="finder">
+        <div class="finder-search">
+          <Icon name="search" />
+          <input type="search" placeholder="Search a subject: BCS714D, Big Data, Mathematics…" autocomplete="off" data-finder-input aria-label="Search subjects" />
+        </div>
+        <div class="finder-results" data-finder-results role="listbox"></div>
+        <form class="finder-row" data-finder-form>
+          <select name="scheme" aria-label="Scheme">
+            {SCHEMES.map((s) => <option value={s.id}>{s.label}</option>)}
+          </select>
+          <select name="branch" aria-label="Branch">
+            {branches.map((b) => <option value={b.id}>{b.name}</option>)}
+          </select>
+          <select name="sem" aria-label="Semester"></select>
+          <button class="btn btn-primary" type="submit">Show subjects <Icon name="arrow-right" size={18} /></button>
+        </form>
+      </div>
+      <a class="btn btn-light continue" href="#" data-continue><Icon name="history" size={18} /> <span></span></a>
+      </div>
+
+      <aside class="hero-art" aria-hidden="true">
+        {featured && (
+          <a class="art-card" href={subjectUrl(featured.info!.code)} tabindex="-1">
+            <div class="art-head">
+              <span class="art-code">{featured.info!.code}</span>
+              <span class="art-badge"><Icon name="check" size={12} /> Free PDFs</span>
+            </div>
+            <div class="art-title">{featured.info!.name}</div>
+            <div class="art-sub">{featured.files.length} modules · {featured.files.reduce((n, f) => n + f.pages, 0)} pages</div>
+            <ul>
+              {featured.files.slice(0, 4).map((f) => (
+                <li><span class="n">{f.module ?? '•'}</span><span class="t">{f.title}</span><span class="p">{f.pages}p</span></li>
+              ))}
+            </ul>
+          </a>
+        )}
+        <div class="art-mini">
+          <div class="art-mini-head"><Icon name="calculator" size={16} /> VTU grade points</div>
+          <div class="art-grades">
+            {[['O', '90+', 10], ['A+', '80+', 9], ['A', '70+', 8], ['B+', '60+', 7]].map(([g, m, p]) => (
+              <span><b>{g}</b><small>{m}</small><i>{p}</i></span>
+            ))}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><Icon name="layers" size={14} /> Pick your branch</span>
+          <h2>Everything for your semester, in one place</h2>
+          <p>Subjects, credits and syllabus straight from the VTU scheme, with notes as they are added.</p>
+        </div>
+        <a class="btn btn-secondary" href="/2025/">2025 scheme <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="grid grid-4">
+        {branches.map((b) => (
+          <a class="card card-link branch-card" href={`/2022/${b.id}/`}>
+            <span class="card-icon"><Icon name={b.icon} /></span>
+            <span>
+              <h3>{b.short}</h3>
+              <p>{b.name}</p>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {withNotes.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><Icon name="sparkles" size={14} /> Latest notes</span>
+            <h2>Fresh module-wise notes</h2>
+            <p>Read them right here or download the PDF.</p>
+          </div>
+          <a class="btn btn-secondary" href="/notes/">All notes <Icon name="arrow-right" size={16} /></a>
+        </div>
+        <div class="grid grid-3">
+          {withNotes.slice(0, 6).map(({ info, files }) => (
+            <a class="card card-link" href={subjectUrl(info!.code)}>
+              <span class="badge badge-brand code">{info!.code}</span>
+              <h3 style="margin-top:12px">{info!.name}</h3>
+              <p>{files.length} {files.length === 1 ? 'PDF' : 'module PDFs'} · {files.reduce((n, f) => n + f.pages, 0)} pages</p>
+              <span class="card-foot">Read notes <Icon name="arrow-right" size={16} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><Icon name="calculator" size={14} /> Student tools</span>
+          <h2>Know where you stand</h2>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        <a class="card card-link" href="/calculator/">
+          <span class="card-icon"><Icon name="calculator" /></span>
+          <h3>SGPA calculator</h3>
+          <p>Pick your branch and semester, enter marks, and get your SGPA with VTU grade points.</p>
+          <span class="card-foot">Calculate SGPA <Icon name="arrow-right" size={16} /></span>
+        </a>
+        <a class="card card-link" href="/calculator/#cgpa">
+          <span class="card-icon"><Icon name="award" /></span>
+          <h3>CGPA &amp; percentage</h3>
+          <p>Combine semester SGPAs into CGPA and convert it to percentage the VTU way.</p>
+          <span class="card-foot">Calculate CGPA <Icon name="arrow-right" size={16} /></span>
+        </a>
+        <a class="card card-link" href="/results/">
+          <span class="card-icon"><Icon name="cap" /></span>
+          <h3>VTU results</h3>
+          <p>Where to check results, revaluation and supplementary results, step by step.</p>
+          <span class="card-foot">Check results <Icon name="arrow-right" size={16} /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><Icon name="book" size={14} /> Study guides</span>
+          <h2>Tips from students who've been there</h2>
+        </div>
+        <a class="btn btn-secondary" href="/blog/">All guides <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="grid grid-3">
+        {posts.map((p) => (
+          <a class="card card-link post-card" href={`/blog/${p.id}/`}>
+            <span class="meta"><Icon name="clock" size={14} /> {p.data.date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.description}</p>
+            <span class="card-foot">Read guide <Icon name="arrow-right" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>Have good notes? Help your juniors.</h2>
+          <p>Share your handwritten or typed notes and we'll credit you on the subject page. Or follow our WhatsApp channel to know when new notes land.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href="/contribute/"><Icon name="upload" size={18} /> Share notes</a>
+          <a class="btn btn-light btn-lg" href={SITE.whatsapp} target="_blank" rel="noopener"><Icon name="bell" size={18} /> WhatsApp alerts</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="avail" set:html={JSON.stringify(avail)} />
+  <script>
+    import { attachSearch } from '../scripts/search';
+    attachSearch(document.querySelector('[data-finder-input]')!, document.querySelector('[data-finder-results]')!, { limit: 8 });
+
+    const avail = JSON.parse(document.getElementById('avail')!.textContent!) as Record<string, Record<string, number[]>>;
+    const form = document.querySelector<HTMLFormElement>('[data-finder-form]')!;
+    const [scheme, branch, sem] = ['scheme', 'branch', 'sem'].map((n) => form.elements.namedItem(n) as HTMLSelectElement);
+
+    let last: { scheme: string; branch: string; sem: number; label: string } | null = null;
+    try { last = JSON.parse(localStorage.getItem('bt-last') || 'null'); } catch {}
+    if (last && avail[last.scheme]?.[last.branch]) { scheme.value = last.scheme; branch.value = last.branch; }
+
+    const fillSems = () => {
+      const list = avail[scheme.value]?.[branch.value] ?? [];
+      const keep = sem.value || String(last?.sem ?? '');
+      sem.innerHTML = list.map((n) => `<option value="${n}">Semester ${n}</option>`).join('') || '<option value="">Not published yet</option>';
+      if (list.map(String).includes(keep)) sem.value = keep;
+    };
+    scheme.addEventListener('change', fillSems);
+    branch.addEventListener('change', fillSems);
+    fillSems();
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      location.href = sem.value ? `/${scheme.value}/${branch.value}/sem-${sem.value}/` : `/${scheme.value}/${branch.value}/`;
+    });
+
+    const cont = document.querySelector<HTMLAnchorElement>('[data-continue]')!;
+    if (last && avail[last.scheme]?.[last.branch]?.includes(last.sem)) {
+      cont.href = `/${last.scheme}/${last.branch}/sem-${last.sem}/`;
+      cont.querySelector('span')!.textContent = `Continue: ${last.label}`;
+      cont.dataset.show = 'true';
+    }
+  </script>
+</Base>

@@ -1,0 +1,157 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import SubjectRow from '../../../components/SubjectRow.astro';
+import { SITE } from '../../../config';
+import { subjectIndex, syllabus, getBranch, getScheme, subjectsFor, semUrl, typeLabel, type SchemeId } from '../../../lib/catalog';
+import { getAllNotes, getNotes } from '../../../lib/notes';
+
+export function getStaticPaths() {
+  return [...subjectIndex.keys()].map((code) => ({ params: { code: code.toLowerCase() } }));
+}
+const subject = subjectIndex.get(String(Astro.params.code).toUpperCase())!;
+const notes = await getNotes(subject.code);
+const allNotes = await getAllNotes();
+const syl = syllabus[subject.code];
+const primary = subject.offered.find((o) => o.scheme === '2022') ?? subject.offered[0];
+const pBranch = getBranch(primary.branch)!;
+const pScheme = getScheme(primary.scheme)!;
+const related = subjectsFor(primary.scheme as SchemeId, primary.branch, primary.sem).filter((s) => s.code !== subject.code).slice(0, 8);
+
+// group "offered in" by scheme + semester: "CSE, AI & ML · Sem 7"
+const groups = new Map<string, { scheme: string; sem: number; branches: string[]; href: string }>();
+for (const o of subject.offered) {
+  const k = `${o.scheme}-${o.sem}`;
+  const g = groups.get(k) ?? { scheme: o.scheme, sem: o.sem, branches: [], href: semUrl(o.scheme, o.branch, o.sem) };
+  g.branches.push(getBranch(o.branch)!.short);
+  groups.set(k, g);
+}
+const indexable = notes.length > 0 || !!syl;
+const totalPages = notes.reduce((n, f) => n + f.pages, 0);
+const title = notes.length
+  ? `${subject.code} ${subject.name} Notes (VTU ${pScheme.label})`
+  : syl ? `${subject.code} ${subject.name} – Syllabus (VTU ${pScheme.label})` : `${subject.code} ${subject.name} (VTU ${pScheme.label})`;
+const description = notes.length
+  ? `Free ${subject.code} ${subject.name} notes for VTU: ${notes.length} module-wise PDFs, ${totalPages} pages. Read online or download, with the module-wise syllabus.`
+  : `${subject.code} ${subject.name}: ${subject.credits}-credit ${typeLabel(subject.type).toLowerCase()} course in the VTU ${pScheme.label}, with module-wise syllabus and topics.`;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Course', name: `${subject.code} ${subject.name}`, courseCode: subject.code,
+  description, provider: { '@type': 'Organization', name: SITE.name, sameAs: SITE.url }
+};
+---
+<Base title={title} description={description} noindex={!indexable} jsonLd={indexable ? ld : undefined}>
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[
+        { label: pScheme.label, href: `/${primary.scheme}/` },
+        { label: pBranch.short, href: `/${primary.scheme}/${primary.branch}/` },
+        { label: `Semester ${primary.sem}`, href: semUrl(primary.scheme, primary.branch, primary.sem) },
+        { label: subject.code }
+      ]} />
+      <span class="chip code" style="margin-bottom:14px">{subject.code}</span>
+      <h1>{subject.name}</h1>
+      <div class="chips" style="margin-top:16px">
+        <span class="chip">{subject.credits} {subject.credits === 1 ? 'credit' : 'credits'}</span>
+        <span class="chip">{typeLabel(subject.type)}</span>
+        <span class="chip">Semester {primary.sem}</span>
+        <span class="chip">{pScheme.label}</span>
+        {notes.length > 0 && <span class="chip"><Icon name="check" size={14} /> {notes.length} PDFs · {totalPages} pages</span>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container subject-layout">
+      <div>
+        <div class="panel" id="notes">
+          <div class="panel-head"><h2><Icon name="file" /> Notes</h2>{notes.length > 0 && <span class="badge badge-green">Free download</span>}</div>
+          {notes.length > 0 ? notes.map((f) => (
+            <div class="module-row">
+              <span class="module-num">{f.module ?? <Icon name="layers" size={18} />}</span>
+              <div>
+                <div class="module-title">{f.module != null ? `Module ${f.module}: ` : ''}{f.title}</div>
+                <div class="module-meta">PDF · {f.pages} pages · {f.size}</div>
+              </div>
+              <div class="module-actions">
+                <a class="btn btn-secondary btn-sm" href={`/subjects/${subject.code.toLowerCase()}/${f.slug}/`}><Icon name="book" size={16} /> Read</a>
+                <a class="btn btn-primary btn-sm" href={f.url} download={f.fileName}><Icon name="download" size={16} /> Download</a>
+              </div>
+            </div>
+          )) : (
+            <div class="empty">
+              <span class="card-icon soft"><Icon name="file" /></span>
+              <h3>Notes for {subject.code} aren't up yet</h3>
+              <p>Get a message on WhatsApp when they're added, or share your own notes and help everyone in your batch.</p>
+              <div class="chips" style="justify-content:center">
+                <a class="btn btn-primary btn-sm" href={SITE.whatsapp} target="_blank" rel="noopener"><Icon name="bell" size={16} /> Notify me</a>
+                <a class="btn btn-secondary btn-sm" href={`/contribute/?code=${subject.code}`}><Icon name="upload" size={16} /> Share notes</a>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div class="panel" id="syllabus">
+          <div class="panel-head"><h2><Icon name="list" /> Syllabus</h2></div>
+          {syl ? (
+            <div>
+              {syl.modules.map((m, i) => (
+                <details class="syllabus-item" open={i === 0}>
+                  <summary>
+                    <span class="module-num">{m.num}</span>
+                    <span>
+                      <span class="module-title">{m.title}</span>
+                      <span class="module-meta" style="display:block">{m.hours ? `${m.hours} hours · ` : ""}{m.topics.length} topics</span>
+                    </span>
+                    <Icon name="chevron-down" class="chev" />
+                  </summary>
+                  <div class="topics">{m.topics.map((t) => <span>{t}</span>)}</div>
+                </details>
+              ))}
+              <div class="panel-body" style="border-top:1px solid var(--line)">
+                <div class="note"><Icon name="info" /><p>Module topics as listed in the VTU syllabus. Always check the latest official syllabus on <a href={SITE.vtuSyllabusUrl} target="_blank" rel="noopener">vtu.ac.in</a> before exams.</p></div>
+              </div>
+            </div>
+          ) : (
+            <div class="empty">
+              <span class="card-icon soft"><Icon name="list" /></span>
+              <h3>Module-wise syllabus coming soon</h3>
+              <p>Until then, the official syllabus for {subject.code} is in VTU's scheme and syllabus PDFs.</p>
+              <a class="btn btn-secondary btn-sm" href={SITE.vtuSyllabusUrl} target="_blank" rel="noopener">Open VTU syllabus <Icon name="external" size={15} /></a>
+            </div>
+          )}
+        </div>
+
+        {related.length > 0 && (
+          <div style="margin-top:32px">
+            <h2 style="font-size:1.3rem">More in {pBranch.short} semester {primary.sem}</h2>
+            <div class="subject-list">{related.map((s) => <SubjectRow subject={s} notes={allNotes.get(s.code)} />)}</div>
+          </div>
+        )}
+      </div>
+
+      <aside class="side-card">
+        <div class="card">
+          <h3>Subject details</h3>
+          <dl class="kv" style="margin-top:14px">
+            <dt>Course code</dt><dd class="code">{subject.code}</dd>
+            <dt>Credits</dt><dd>{subject.credits}</dd>
+            <dt>Course type</dt><dd>{typeLabel(subject.type)}</dd>
+          </dl>
+          <hr class="divider" />
+          <h4 style="font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Offered in</h4>
+          <ul style="list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px">
+            {[...groups.values()].map((g) => (
+              <li><a href={g.href}>{g.branches.join(', ')} · Sem {g.sem}</a> <span class="muted" style="font-size:.85rem">({g.scheme})</span></li>
+            ))}
+          </ul>
+          <hr class="divider" />
+          <div class="stack">
+            <a class="btn btn-secondary btn-block" href="/calculator/"><Icon name="calculator" size={18} /> SGPA calculator</a>
+            <a class="btn btn-ghost btn-block" href={SITE.whatsapp} target="_blank" rel="noopener"><Icon name="bell" size={18} /> WhatsApp updates</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>

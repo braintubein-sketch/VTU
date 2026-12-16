@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { SITE } from '../config';
+import { branches } from '../lib/catalog';
+---
+<Base title="Share Your Notes" description="Share your VTU notes with other students. Upload a PDF or Word file and get credited on the subject page.">
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[{ label: 'Share your notes' }]} />
+      <h1>Share your notes</h1>
+      <p>Good notes help hundreds of juniors. Upload a PDF or Word file; we check every file before it goes live and credit you by name.</p>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="container subject-layout">
+      <form class="panel" data-upload-form>
+        <div class="panel-body form-grid">
+          <div class="field"><label for="u-name">Your name</label><input class="input" id="u-name" name="userName" required minlength="2" autocomplete="name" /></div>
+          <div class="field"><label for="u-code">Subject code</label><input class="input code" id="u-code" name="subjectCode" required placeholder="e.g. BCS714D" style="text-transform:uppercase" /></div>
+          <div class="field"><label for="u-branch">Branch</label>
+            <select class="select" id="u-branch" name="branch">{branches.map((b) => <option value={b.id}>{b.short}</option>)}</select></div>
+          <div class="field"><label for="u-sem">Semester</label>
+            <select class="select" id="u-sem" name="semester">{Array.from({ length: 8 }, (_, i) => <option value={i + 1}>Semester {i + 1}</option>)}</select></div>
+          <div class="field full"><label for="u-title">What's in the file?</label><input class="input" id="u-title" name="title" required placeholder="e.g. Module 3 handwritten notes" /></div>
+          <div class="field full"><label for="u-file">File (PDF or Word, up to 20 MB)</label><input class="input" id="u-file" name="file" type="file" required accept=".pdf,.doc,.docx" style="padding-top:10px" /></div>
+          <label class="full" style="display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--ink-2)">
+            <input type="checkbox" required style="margin-top:4px" />
+            <span>These are my own notes, or I have permission to share them. They aren't copied from a paid book or another website. I agree to the <a href="/terms/">terms of use</a>.</span>
+          </label>
+          <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <button class="btn btn-primary" type="submit" data-submit><Icon name="upload" size={18} /> Upload notes</button>
+            <span class="muted" data-status style="font-size:.92rem"></span>
+          </div>
+        </div>
+      </form>
+      <aside class="side-card">
+        <div class="card stack">
+          <h3>What makes great notes</h3>
+          <p>Clear scans or typed pages, one module per file, with the subject code and module number on the first page.</p>
+          <hr class="divider" />
+          <h3>Prefer email?</h3>
+          <p>Send files to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the subject code in the subject line.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <script define:vars={{ api: SITE.apiBase, email: SITE.email }}>
+    const form = document.querySelector('[data-upload-form]');
+    const status = form.querySelector('[data-status]');
+    const btn = form.querySelector('[data-submit]');
+    const code = new URLSearchParams(location.search).get('code');
+    if (code) form.subjectCode.value = code.toUpperCase();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = form.file.files[0];
+      if (file && file.size > 20 * 1024 * 1024) { status.textContent = 'That file is over 20 MB. Please compress it or split it by module.'; return; }
+      btn.disabled = true;
+      status.textContent = 'Uploading… this can take a minute.';
+      const data = new FormData(form);
+      data.set('subjectCode', String(data.get('subjectCode')).trim().toUpperCase());
+      try {
+        const res = await fetch(api + '/api/contributions/upload', { method: 'POST', body: data });
+        if (!res.ok) throw new Error();
+        form.reset();
+        status.textContent = 'Thank you! We will review your notes and add them soon.';
+      } catch (err) {
+        status.innerHTML = 'Upload failed. Please email the file to <a href="mailto:' + email + '">' + email + '</a>.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</Base>

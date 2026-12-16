@@ -1,0 +1,30 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../config';
+---
+<Page title="About Braintube" intro="A free study companion for VTU engineering students: subjects, syllabus and module-wise notes for every branch.">
+  <h2>Why we built Braintube</h2>
+  <p>Every semester, VTU students spend hours hunting for the right notes: scrolling through WhatsApp groups, outdated PDFs from older schemes, and sites full of broken download links. Braintube puts everything for your semester in one clean place, organised the way VTU organises it: scheme, branch, semester and subject code.</p>
+
+  <h2>What you'll find here</h2>
+  <ul>
+    <li><b>Subject lists for the 2022 and 2025 schemes</b>, taken from the scheme documents VTU publishes, with credits and course types.</li>
+    <li><b>Module-wise notes</b> you can read in the browser or download as PDF, free, with no sign-up.</li>
+    <li><b>Module-wise syllabus</b> for subjects where we've verified it against the VTU syllabus.</li>
+    <li><b>An SGPA and CGPA calculator</b> that already knows your semester's subjects and credits.</li>
+    <li><b>Study guides</b> on exam preparation, lab exams, internships and more.</li>
+  </ul>
+
+  <h2>How we work</h2>
+  <ul>
+    <li><b>Free for students.</b> Braintube is supported by advertising, so notes stay free to read and download.</li>
+    <li><b>Accuracy over volume.</b> We'd rather show "notes coming soon" than a wrong syllabus or a broken link. When VTU changes a scheme, we update the subject lists.</li>
+    <li><b>Credit where it's due.</b> Students who share notes are credited, and anyone can ask us to correct or remove material.</li>
+  </ul>
+
+  <h2>Not an official VTU website</h2>
+  <p>Braintube is an independent project and is not affiliated with, endorsed by or connected to Visvesvaraya Technological University. For official notices, results and syllabus documents, always refer to <a href="https://vtu.ac.in/" target="_blank" rel="noopener">vtu.ac.in</a>.</p>
+
+  <h2>Get in touch</h2>
+  <p>Found a mistake, want a subject added, or have notes to share? Email us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, use the <a href="/contact/">contact page</a>, or <a href="/contribute/">share your notes</a>.</p>
+</Page>

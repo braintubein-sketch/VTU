@@ -1,0 +1,55 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { SITE } from '../config';
+import { branches } from '../lib/catalog';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="/" class="logo"><Logo />{SITE.name}</a>
+        <p>Free, module-wise study material for VTU engineering students, built by students.</p>
+        <a class="btn btn-secondary btn-sm" href={SITE.whatsapp} target="_blank" rel="noopener">
+          <Icon name="bell" size={16} /> Get notes alerts on WhatsApp
+        </a>
+      </div>
+      <div>
+        <h4>2022 Scheme</h4>
+        <ul>{branches.slice(0, 6).map((b) => <li><a href={`/2022/${b.id}/`}>{b.short} notes</a></li>)}</ul>
+      </div>
+      <div>
+        <h4>Study</h4>
+        <ul>
+          <li><a href="/notes/">All notes</a></li>
+          <li><a href="/2025/">2025 Scheme</a></li>
+          <li><a href="/calculator/">SGPA &amp; CGPA calculator</a></li>
+          <li><a href="/results/">VTU results</a></li>
+          <li><a href="/blog/">Study guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Braintube</h4>
+        <ul>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/contribute/">Share your notes</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy policy</a></li>
+          <li><a href="/terms/">Terms of use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} {SITE.name}. All rights reserved.</span>
+      <span>Braintube is an independent student resource and is not affiliated with Visvesvaraya Technological University.</span>
+    </div>
+  </div>
+</footer>

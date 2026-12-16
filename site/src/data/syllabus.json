@@ -1,0 +1,1690 @@
+{
+ "BPOPS103": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Introduction to C",
+    "hours": 8,
+    "topics": [
+     "Computer fundamentals",
+     "Algorithms",
+     "Flowcharts",
+     "C program structure",
+     "Data types",
+     "Variables",
+     "Constants",
+     "Operators",
+     "Expressions",
+     "Type conversion",
+     "I/O statements"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Control Structures",
+    "hours": 8,
+    "topics": [
+     "Decision making statements",
+     "if, if-else, nested if",
+     "switch-case",
+     "Loops",
+     "while, do-while, for",
+     "Break & continue",
+     "Nested loops",
+     "goto statement"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Arrays & Strings",
+    "hours": 8,
+    "topics": [
+     "One-dimensional arrays",
+     "Two-dimensional arrays",
+     "Multi-dimensional arrays",
+     "String handling",
+     "String functions",
+     "Array of strings",
+     "Sorting & searching"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Functions & Pointers",
+    "hours": 8,
+    "topics": [
+     "Function definition",
+     "Function declaration",
+     "Function call",
+     "Parameter passing",
+     "Recursion",
+     "Pointers",
+     "Pointer arithmetic",
+     "Pointers & arrays",
+     "Pointers & functions"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Structures & File Handling",
+    "hours": 8,
+    "topics": [
+     "Structure definition",
+     "Structure members",
+     "Array of structures",
+     "Nested structures",
+     "Structure & functions",
+     "Union",
+     "File operations",
+     "File handling functions"
+    ]
+   }
+  ],
+  "objectives": [
+   "Understand programming fundamentals",
+   "Learn C language constructs",
+   "Develop problem-solving skills",
+   "Write efficient C programs"
+  ],
+  "outcomes": []
+ },
+ "BCS301": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Linear Algebra",
+    "hours": 10,
+    "topics": [
+     "Matrices",
+     "Eigenvalues",
+     "Eigenvectors",
+     "Diagonalization",
+     "LU Decomposition"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Calculus",
+    "hours": 8,
+    "topics": [
+     "Partial Derivatives",
+     "Multiple Integrals",
+     "Vector Calculus"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Probability",
+    "hours": 8,
+    "topics": [
+     "Random Variables",
+     "Distributions",
+     "Bayes Theorem"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Statistics",
+    "hours": 8,
+    "topics": [
+     "Mean",
+     "Variance",
+     "Regression",
+     "Correlation"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Graph Theory",
+    "hours": 8,
+    "topics": [
+     "Graphs",
+     "Trees",
+     "Shortest Paths",
+     "Network Flow"
+    ]
+   }
+  ],
+  "objectives": [
+   "Apply linear algebra in computing",
+   "Solve probability problems",
+   "Analyze statistical data",
+   "Apply graph theory concepts"
+  ],
+  "outcomes": []
+ },
+ "BCS302": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Digital Logic",
+    "hours": 10,
+    "topics": [
+     "Boolean Algebra",
+     "Logic Gates",
+     "Combinational Circuits"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Sequential Circuits",
+    "hours": 8,
+    "topics": [
+     "Flip-Flops",
+     "Counters",
+     "Registers",
+     "FSM"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Memory Organization",
+    "hours": 8,
+    "topics": [
+     "RAM",
+     "ROM",
+     "Cache Memory",
+     "Virtual Memory"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "CPU Organization",
+    "hours": 10,
+    "topics": [
+     "Instruction Set",
+     "ALU",
+     "Control Unit",
+     "Pipelining"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "I/O Organization",
+    "hours": 6,
+    "topics": [
+     "I/O Interface",
+     "DMA",
+     "Interrupts"
+    ]
+   }
+  ],
+  "objectives": [
+   "Design combinational circuits",
+   "Design sequential circuits",
+   "Understand CPU architecture",
+   "Analyze memory hierarchy"
+  ],
+  "outcomes": []
+ },
+ "BCS303": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "OS Introduction",
+    "hours": 8,
+    "topics": [
+     "OS Structure",
+     "System Calls",
+     "Process Concept"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Process Management",
+    "hours": 10,
+    "topics": [
+     "Scheduling",
+     "Synchronization",
+     "Deadlocks"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Memory Management",
+    "hours": 10,
+    "topics": [
+     "Paging",
+     "Segmentation",
+     "Virtual Memory"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "File Systems",
+    "hours": 8,
+    "topics": [
+     "File Organization",
+     "Directory",
+     "Allocation Methods"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "I/O & Security",
+    "hours": 6,
+    "topics": [
+     "Disk Scheduling",
+     "Protection",
+     "Security"
+    ]
+   }
+  ],
+  "objectives": [
+   "Understand OS concepts",
+   "Analyze process scheduling",
+   "Implement memory management",
+   "Design file systems"
+  ],
+  "outcomes": []
+ },
+ "BCS304": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Introduction",
+    "hours": 8,
+    "topics": [
+     "Arrays",
+     "Structures",
+     "Pointers",
+     "Dynamic Memory"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Stacks & Queues",
+    "hours": 10,
+    "topics": [
+     "Stack ADT",
+     "Queue ADT",
+     "Applications",
+     "Expression Evaluation"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Linked Lists",
+    "hours": 8,
+    "topics": [
+     "Singly",
+     "Doubly",
+     "Circular Lists",
+     "Applications"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Trees",
+    "hours": 10,
+    "topics": [
+     "Binary Trees",
+     "BST",
+     "AVL Trees",
+     "B-Trees",
+     "Heaps"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Graphs",
+    "hours": 10,
+    "topics": [
+     "Representations",
+     "BFS",
+     "DFS",
+     "Shortest Path",
+     "MST"
+    ]
+   }
+  ],
+  "objectives": [
+   "Implement linear data structures",
+   "Apply tree structures",
+   "Implement graph algorithms",
+   "Analyze complexity"
+  ],
+  "outcomes": []
+ },
+ "BCS401": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Algorithm Analysis",
+    "hours": 8,
+    "topics": [
+     "Asymptotic Notations",
+     "Recurrence Relations"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Divide & Conquer",
+    "hours": 10,
+    "topics": [
+     "Merge Sort",
+     "Quick Sort",
+     "Binary Search"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Greedy Method",
+    "hours": 8,
+    "topics": [
+     "Knapsack",
+     "Job Sequencing",
+     "MST",
+     "Shortest Path"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Dynamic Programming",
+    "hours": 10,
+    "topics": [
+     "MCM",
+     "LCS",
+     "0/1 Knapsack",
+     "Floyd-Warshall"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Backtracking & B&B",
+    "hours": 8,
+    "topics": [
+     "N-Queens",
+     "Graph Coloring",
+     "TSP"
+    ]
+   }
+  ],
+  "objectives": [
+   "Analyze algorithm complexity",
+   "Apply design techniques",
+   "Solve optimization problems"
+  ],
+  "outcomes": []
+ },
+ "BCS403": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Introduction",
+    "hours": 8,
+    "topics": [
+     "DBMS Architecture",
+     "Data Models",
+     "ER Model"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Relational Model",
+    "hours": 10,
+    "topics": [
+     "Relational Algebra",
+     "SQL",
+     "Constraints"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Database Design",
+    "hours": 10,
+    "topics": [
+     "Functional Dependencies",
+     "Normalization"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Transactions",
+    "hours": 8,
+    "topics": [
+     "ACID",
+     "Concurrency Control",
+     "Recovery"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Storage & Indexing",
+    "hours": 6,
+    "topics": [
+     "File Organization",
+     "B+ Trees",
+     "Hashing"
+    ]
+   }
+  ],
+  "objectives": [
+   "Design databases",
+   "Write SQL queries",
+   "Apply normalization",
+   "Manage transactions"
+  ],
+  "outcomes": []
+ },
+ "BCS501": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "SE Introduction",
+    "hours": 8,
+    "topics": [
+     "Software Process",
+     "Agile",
+     "Requirements"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Design",
+    "hours": 10,
+    "topics": [
+     "System Design",
+     "UML",
+     "Design Patterns"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Testing",
+    "hours": 8,
+    "topics": [
+     "Testing Strategies",
+     "Test Case Design"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Project Management",
+    "hours": 10,
+    "topics": [
+     "Planning",
+     "Scheduling",
+     "Risk Management"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Quality & Metrics",
+    "hours": 6,
+    "topics": [
+     "Software Quality",
+     "Metrics",
+     "SCM"
+    ]
+   }
+  ],
+  "objectives": [
+   "Apply SE principles",
+   "Manage software projects",
+   "Ensure software quality"
+  ],
+  "outcomes": []
+ },
+ "BCS502": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Introduction",
+    "hours": 8,
+    "topics": [
+     "Network Models",
+     "OSI",
+     "TCP/IP"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Data Link Layer",
+    "hours": 10,
+    "topics": [
+     "Framing",
+     "Error Control",
+     "MAC Protocols"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Network Layer",
+    "hours": 10,
+    "topics": [
+     "IP Addressing",
+     "Routing Algorithms"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Transport Layer",
+    "hours": 8,
+    "topics": [
+     "TCP",
+     "UDP",
+     "Congestion Control"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Application Layer",
+    "hours": 6,
+    "topics": [
+     "HTTP",
+     "DNS",
+     "Email",
+     "Security"
+    ]
+   }
+  ],
+  "objectives": [
+   "Understand network layers",
+   "Analyze protocols",
+   "Design networks"
+  ],
+  "outcomes": []
+ },
+ "BCS503": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Automata",
+    "hours": 10,
+    "topics": [
+     "DFA",
+     "NFA",
+     "Regular Expressions"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Context-Free",
+    "hours": 10,
+    "topics": [
+     "CFG",
+     "PDA",
+     "Parsing"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Turing Machines",
+    "hours": 8,
+    "topics": [
+     "TM Design",
+     "Variants",
+     "Computability"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Decidability",
+    "hours": 8,
+    "topics": [
+     "Decidable & Undecidable Problems"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Complexity",
+    "hours": 6,
+    "topics": [
+     "P",
+     "NP",
+     "NP-Complete",
+     "Reductions"
+    ]
+   }
+  ],
+  "objectives": [
+   "Design automata",
+   "Analyze computability",
+   "Understand complexity classes"
+  ],
+  "outcomes": []
+ },
+ "BCS601": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Distributed System Models and Enabling Technologies",
+    "hours": 8,
+    "topics": [
+     "Scalable Computing Over the Internet",
+     "Technologies for Network-Based Systems",
+     "System Models for Distributed and Cloud Computing",
+     "Software Environments for Distributed Systems and Clouds",
+     "Performance Metrics and Benchmarks"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Virtual Machines and Virtualization of Clusters and Data Centers",
+    "hours": 10,
+    "topics": [
+     "Implementation Levels of Virtualization",
+     "Virtualization Structures/Tools and Mechanisms",
+     "Virtualization of CPU/Memory/IO Devices",
+     "Virtual Clusters and Resource Management",
+     "Virtualization for Data Center Automation"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Cloud Platform Architecture over Virtualized Data Centers",
+    "hours": 10,
+    "topics": [
+     "Cloud Computing and Service Models (IaaS",
+     "PaaS",
+     "SaaS)",
+     "Data Center Design and Interconnection Networks",
+     "Architectural Design of Compute and Storage Clouds",
+     "Public Cloud Platforms: GAE",
+     "AWS",
+     "Azure",
+     "InterCloud Resource Management"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Cloud Security and Trust Management",
+    "hours": 8,
+    "topics": [
+     "Cloud Security Risks",
+     "Privacy and Data Integrity",
+     "Cloud Data Encryption",
+     "Security of Database Services",
+     "OS and VM Security",
+     "Distributed Intrusion/Anomaly Detection",
+     "Data and Software Protection Techniques",
+     "Reputation-Guided Protection"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Cloud Programming and Software Environments",
+    "hours": 8,
+    "topics": [
+     "Features of Cloud and Grid Platforms",
+     "Parallel and Distributed Programming Paradigms",
+     "Programming Support for Google App Engine",
+     "Programming on Amazon AWS and Microsoft Azure",
+     "Emerging Cloud Software Environments"
+    ]
+   }
+  ],
+  "objectives": [
+   "Understand distributed system models and enabling technologies for cloud computing",
+   "Learn virtualization techniques for clusters and data centers",
+   "Explore cloud platform architectures and service models (IaaS, PaaS, SaaS)",
+   "Analyze cloud security risks and defense strategies",
+   "Develop cloud applications using popular cloud platforms"
+  ],
+  "outcomes": [
+   "CO1: Explain the fundamentals of distributed and cloud computing",
+   "CO2: Apply virtualization concepts for cloud infrastructure",
+   "CO3: Design cloud architectures using IaaS, PaaS, and SaaS models",
+   "CO4: Implement security measures for cloud-based systems",
+   "CO5: Develop and deploy applications on cloud platforms like AWS and Azure"
+  ]
+ },
+ "BCS701": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Introduction to Internet of Things",
+    "hours": 8,
+    "topics": [
+     "Introduction to IoT",
+     "Physical Design of IoT",
+     "Logical Design of IoT",
+     "IoT Enabling Technologies",
+     "IoT Levels and Deployment Templates"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "IoT and M2M",
+    "hours": 8,
+    "topics": [
+     "M2M vs IoT",
+     "SDN and NFV for IoT",
+     "IoT Systems Management with NETCONF-YANG",
+     "SNMP",
+     "Network Operator Requirements"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "IoT Platforms Design Methodology",
+    "hours": 10,
+    "topics": [
+     "IoT Design Methodology",
+     "Case Study: Weather Monitoring",
+     "Python for IoT",
+     "Data Types",
+     "Control Flow",
+     "Functions",
+     "Modules",
+     "Packages",
+     "File Handling",
+     "Classes"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "IoT Physical Devices",
+    "hours": 8,
+    "topics": [
+     "Raspberry Pi Board",
+     "Linux on Raspberry Pi",
+     "Raspberry Pi Interfaces",
+     "Programming Raspberry Pi with Python",
+     "IoT Physical Servers"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "IoT Case Studies",
+    "hours": 8,
+    "topics": [
+     "Home Automation",
+     "Smart Cities",
+     "Environment Monitoring",
+     "Agriculture IoT",
+     "Healthcare IoT Applications"
+    ]
+   }
+  ],
+  "objectives": [
+   "Understand the fundamentals of Internet of Things",
+   "Learn IoT enabling technologies and communication protocols",
+   "Design IoT systems using appropriate methodology",
+   "Program IoT devices using Python and Raspberry Pi",
+   "Apply IoT concepts to real-world case studies"
+  ],
+  "outcomes": [
+   "CO1: Explain the concepts and architecture of IoT systems",
+   "CO2: Differentiate between IoT and M2M communication",
+   "CO3: Design IoT systems using appropriate methodology",
+   "CO4: Program Raspberry Pi for IoT applications using Python",
+   "CO5: Apply IoT concepts to develop real-world applications"
+  ]
+ },
+ "BCS702": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Introduction to Parallel Computing",
+    "hours": 8,
+    "topics": [
+     "Parallel Computing Basics",
+     "Flynn Classification",
+     "Parallel Architectures"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Parallel Algorithm Design",
+    "hours": 8,
+    "topics": [
+     "PRAM Model",
+     "Parallel Algorithm Design Techniques"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Programming Shared Memory",
+    "hours": 8,
+    "topics": [
+     "OpenMP",
+     "Thread Programming",
+     "Synchronization"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Programming Distributed Memory",
+    "hours": 8,
+    "topics": [
+     "MPI",
+     "Message Passing",
+     "Point-to-Point Communication"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "GPU Computing",
+    "hours": 8,
+    "topics": [
+     "CUDA Programming",
+     "GPU Architecture",
+     "Parallel Patterns"
+    ]
+   }
+  ],
+  "objectives": [],
+  "outcomes": []
+ },
+ "BCS703": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Introduction",
+    "hours": 8,
+    "topics": [
+     "Attacks",
+     "Services",
+     "Mechanisms",
+     "Classical Encryption Techniques"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Symmetric Ciphers",
+    "hours": 10,
+    "topics": [
+     "Block Ciphers",
+     "DES",
+     "AES",
+     "Blowfish",
+     "Stream Ciphers"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Asymmetric Ciphers",
+    "hours": 10,
+    "topics": [
+     "RSA",
+     "Elliptic Curve",
+     "Key Management",
+     "Diffie-Hellman"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Hashing & MAC",
+    "hours": 8,
+    "topics": [
+     "MD5",
+     "SHA",
+     "Digital Signatures",
+     "Authentication Protocols"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Network Security",
+    "hours": 10,
+    "topics": [
+     "IPSec",
+     "Web Security",
+     "SSL/TLS",
+     "Firewalls",
+     "Intruders",
+     "Malicious Software"
+    ]
+   }
+  ],
+  "objectives": [],
+  "outcomes": []
+ },
+ "BESCK104E": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Semiconductor Diodes",
+    "hours": 8,
+    "topics": [
+     "PN junction diode",
+     "Zener diode",
+     "LED",
+     "Photodiode",
+     "Rectifiers and filters"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Bipolar Junction Transistors",
+    "hours": 10,
+    "topics": [
+     "BJT construction",
+     "Operation",
+     "Configurations",
+     "Biasing",
+     "Load line analysis"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Operational Amplifiers",
+    "hours": 10,
+    "topics": [
+     "Op-amp characteristics",
+     "Inverting and non-inverting amplifiers",
+     "Applications of op-amps"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Digital Electronics Basics",
+    "hours": 10,
+    "topics": [
+     "Number systems",
+     "Logic gates",
+     "Boolean algebra",
+     "Combinational circuits"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Sequential Circuits",
+    "hours": 8,
+    "topics": [
+     "Flip-flops",
+     "Registers",
+     "Counters",
+     "Introduction to microprocessors"
+    ]
+   }
+  ],
+  "objectives": [
+   "Understand semiconductor device operation",
+   "Learn amplifier circuit design",
+   "Study digital logic fundamentals",
+   "Apply electronics in computing systems"
+  ],
+  "outcomes": [
+   "Analyze semiconductor devices",
+   "Design basic amplifier circuits",
+   "Implement digital logic circuits",
+   "Interface electronic components"
+  ]
+ },
+ "BEC303": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Semiconductor Fundamentals",
+    "hours": 8,
+    "topics": [
+     "Crystal structure",
+     "Energy bands",
+     "Carrier concentration",
+     "Drift & diffusion",
+     "Continuity equation"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "PN Junction Diode",
+    "hours": 8,
+    "topics": [
+     "PN junction formation",
+     "Forward & reverse bias",
+     "I-V characteristics",
+     "Breakdown mechanisms",
+     "Diode applications"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Bipolar Junction Transistor",
+    "hours": 10,
+    "topics": [
+     "BJT operation",
+     "Current components",
+     "CB, CE, CC configurations",
+     "Biasing",
+     "Small signal model"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Field Effect Transistors",
+    "hours": 8,
+    "topics": [
+     "JFET operation",
+     "MOSFET types",
+     "CMOS technology",
+     "Biasing",
+     "Small signal analysis"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Special Devices",
+    "hours": 6,
+    "topics": [
+     "Zener diode",
+     "Tunnel diode",
+     "Photodiode",
+     "LED",
+     "Solar cell",
+     "SCR"
+    ]
+   }
+  ],
+  "objectives": [
+   "Understand semiconductor physics",
+   "Analyze electronic devices",
+   "Design basic circuits"
+  ],
+  "outcomes": []
+ },
+ "BEC502": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "DFT & FFT",
+    "hours": 10,
+    "topics": [
+     "Discrete Fourier Transform",
+     "Properties",
+     "Radix-2 FFT algorithms"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "IIR Filters",
+    "hours": 10,
+    "topics": [
+     "Butterworth",
+     "Chebyshev",
+     "Impulse invariance",
+     "Bilinear transformation"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "FIR Filters",
+    "hours": 10,
+    "topics": [
+     "Windowing techniques",
+     "Frequency sampling",
+     "Linear phase properties"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Structures",
+    "hours": 8,
+    "topics": [
+     "Direct",
+     "Cascade",
+     "Parallel forms for IIR and FIR"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Adaptive Filters",
+    "hours": 8,
+    "topics": [
+     "LMS algorithm",
+     "Applications in noise cancellation and echo removal"
+    ]
+   }
+  ],
+  "objectives": [],
+  "outcomes": []
+ },
+ "BEC701": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Microwave Transmission Lines",
+    "hours": 8,
+    "topics": [
+     "Transmission Lines",
+     "Smith Chart",
+     "Impedance Matching"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Microwave Components",
+    "hours": 8,
+    "topics": [
+     "Waveguides",
+     "Microwave Junctions",
+     "Ferrite Devices"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Microwave Tubes",
+    "hours": 8,
+    "topics": [
+     "Klystron",
+     "Magnetron",
+     "TWT",
+     "BWO"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Antenna Fundamentals",
+    "hours": 8,
+    "topics": [
+     "Antenna Parameters",
+     "Radiation Pattern",
+     "Types of Antennas"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Antenna Arrays",
+    "hours": 8,
+    "topics": [
+     "Array Factor",
+     "Linear Arrays",
+     "Planar Arrays"
+    ]
+   }
+  ],
+  "objectives": [],
+  "outcomes": []
+ },
+ "BEC702": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Introduction to Networks",
+    "hours": 8,
+    "topics": [
+     "Network Models",
+     "OSI",
+     "TCP/IP",
+     "Network Topologies"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Data Link Layer",
+    "hours": 8,
+    "topics": [
+     "Framing",
+     "Error Control",
+     "Flow Control",
+     "MAC Protocols"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Network Layer",
+    "hours": 8,
+    "topics": [
+     "IP Addressing",
+     "Subnetting",
+     "Routing Algorithms"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Transport Layer",
+    "hours": 8,
+    "topics": [
+     "TCP",
+     "UDP",
+     "Congestion Control"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Application Layer",
+    "hours": 8,
+    "topics": [
+     "HTTP",
+     "DNS",
+     "Email Protocols",
+     "Network Security"
+    ]
+   }
+  ],
+  "objectives": [],
+  "outcomes": []
+ },
+ "BEE701": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Protective Relays",
+    "hours": 8,
+    "topics": [
+     "Relay Classification",
+     "Operating Principles",
+     "Relay Characteristics"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Overcurrent Protection",
+    "hours": 8,
+    "topics": [
+     "Overcurrent Relays",
+     "Time-Current Characteristics",
+     "Coordination"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Distance Protection",
+    "hours": 8,
+    "topics": [
+     "Distance Relays",
+     "Impedance Relay",
+     "Mho Relay"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Generator and Transformer Protection",
+    "hours": 8,
+    "topics": [
+     "Differential Protection",
+     "Buchholz Relay",
+     "REF Protection"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Circuit Breakers",
+    "hours": 8,
+    "topics": [
+     "Arc Interruption",
+     "Types of CBs",
+     "Testing of CBs"
+    ]
+   }
+  ],
+  "objectives": [],
+  "outcomes": []
+ },
+ "BEE702": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Fundamentals of Electric Drives",
+    "hours": 8,
+    "topics": [
+     "Drive Components",
+     "Load Characteristics",
+     "Motor Selection"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "DC Motor Drives",
+    "hours": 8,
+    "topics": [
+     "DC Choppers",
+     "Converter Fed DC Drives",
+     "Speed Control"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Induction Motor Drives",
+    "hours": 8,
+    "topics": [
+     "Variable Voltage Drives",
+     "V/f Control",
+     "Vector Control"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Synchronous Motor Drives",
+    "hours": 8,
+    "topics": [
+     "PMSM",
+     "BLDC Motors",
+     "Control Strategies"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Industrial Applications",
+    "hours": 8,
+    "topics": [
+     "Paper Mills",
+     "Textile",
+     "Steel Industry Applications"
+    ]
+   }
+  ],
+  "objectives": [],
+  "outcomes": []
+ },
+ "BME403": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Properties & Statics",
+    "hours": 10,
+    "topics": [
+     "Viscosity",
+     "Surface tension",
+     "Pressure measurement",
+     "Manometers"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Fluid Kinematics",
+    "hours": 10,
+    "topics": [
+     "Streamlines",
+     "Continuity equation",
+     "Acceleration",
+     "Potential flow"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Fluid Dynamics",
+    "hours": 10,
+    "topics": [
+     "Bernoulli's equation",
+     "Euler's equation",
+     "Venturimeter",
+     "Orificemeter"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Laminar & Turbulent Flow",
+    "hours": 8,
+    "topics": [
+     "Reynolds number",
+     "Hagen-Poiseuille",
+     "Boundary layer theory"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Flow through Pipes",
+    "hours": 10,
+    "topics": [
+     "Darcy-Weisbach",
+     "Minor losses",
+     "Pipes in parallel and series"
+    ]
+   }
+  ],
+  "objectives": [],
+  "outcomes": []
+ },
+ "BME701": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Introduction to FEM",
+    "hours": 8,
+    "topics": [
+     "FEM Basics",
+     "Variational Methods",
+     "Weighted Residual Methods"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "One-Dimensional Problems",
+    "hours": 8,
+    "topics": [
+     "1D Element",
+     "Shape Functions",
+     "Assembly",
+     "Boundary Conditions"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Two-Dimensional Problems",
+    "hours": 8,
+    "topics": [
+     "CST",
+     "LST Elements",
+     "Isoparametric Formulation"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Dynamic Analysis",
+    "hours": 8,
+    "topics": [
+     "Mass Matrix",
+     "Free Vibration",
+     "Transient Analysis"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Heat Transfer and Fluid Flow",
+    "hours": 8,
+    "topics": [
+     "Steady State Heat Transfer",
+     "Convection",
+     "Fluid Flow"
+    ]
+   }
+  ],
+  "objectives": [],
+  "outcomes": []
+ },
+ "BME702": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Hydraulic Systems",
+    "hours": 8,
+    "topics": [
+     "Hydraulic Principles",
+     "Fluid Properties",
+     "Pascal's Law"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Hydraulic Components",
+    "hours": 8,
+    "topics": [
+     "Pumps",
+     "Actuators",
+     "Valves",
+     "Accumulators"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Hydraulic Circuit Design",
+    "hours": 8,
+    "topics": [
+     "Circuit Symbols",
+     "Circuit Design",
+     "Speed Control"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Pneumatic Systems",
+    "hours": 8,
+    "topics": [
+     "Pneumatic Principles",
+     "Air Preparation",
+     "Compressors"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Pneumatic Circuits",
+    "hours": 8,
+    "topics": [
+     "Pneumatic Valves",
+     "Circuit Design",
+     "Electro-Pneumatics"
+    ]
+   }
+  ],
+  "objectives": [],
+  "outcomes": []
+ },
+ "BDS301": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Linear Algebra",
+    "hours": 8,
+    "topics": [
+     "Vectors & matrices",
+     "Eigenvalues",
+     "SVD",
+     "Matrix decomposition",
+     "Applications in data science"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Multivariate Calculus",
+    "hours": 8,
+    "topics": [
+     "Partial derivatives",
+     "Gradient",
+     "Hessian",
+     "Chain rule",
+     "Optimization"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Probability",
+    "hours": 8,
+    "topics": [
+     "Random variables",
+     "Distributions",
+     "Expectation",
+     "Variance",
+     "Bayes theorem"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Statistics",
+    "hours": 8,
+    "topics": [
+     "Descriptive statistics",
+     "Hypothesis testing",
+     "Confidence intervals",
+     "Regression"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Optimization",
+    "hours": 8,
+    "topics": [
+     "Gradient descent",
+     "Convex optimization",
+     "Lagrange multipliers",
+     "Constrained optimization"
+    ]
+   }
+  ],
+  "objectives": [
+   "Apply linear algebra to data",
+   "Use probability in ML",
+   "Understand optimization"
+  ],
+  "outcomes": []
+ },
+ "BCS714D": {
+  "modules": [
+   {
+    "num": 1,
+    "title": "Introduction to Big Data and Big Data Analytics",
+    "hours": null,
+    "topics": [
+     "Classification of digital data",
+     "Characteristics of data",
+     "Evolution and definition of big data",
+     "What is big data and why big data",
+     "Traditional business intelligence vs big data",
+     "Typical data warehouse and Hadoop environment",
+     "What is big data analytics",
+     "Classification of analytics",
+     "Importance of big data analytics",
+     "Technologies used in big data environments",
+     "Top analytical tools",
+     "NoSQL",
+     "Hadoop"
+    ]
+   },
+   {
+    "num": 2,
+    "title": "Introduction to Hadoop and MapReduce Programming",
+    "hours": null,
+    "topics": [
+     "Introducing Hadoop: why Hadoop, why not RDBMS",
+     "RDBMS vs Hadoop",
+     "History and overview of Hadoop",
+     "Use case of Hadoop",
+     "HDFS (Hadoop Distributed File System)",
+     "Processing data with Hadoop",
+     "Managing resources and applications with YARN",
+     "MapReduce: mapper, reducer, combiner, partitioner",
+     "Searching, sorting and compression"
+    ]
+   },
+   {
+    "num": 3,
+    "title": "Introduction to MongoDB",
+    "hours": null,
+    "topics": [
+     "What is MongoDB",
+     "Why MongoDB",
+     "Terms used in RDBMS and MongoDB",
+     "Data types in MongoDB",
+     "MongoDB Query Language"
+    ]
+   },
+   {
+    "num": 4,
+    "title": "Introduction to Hive and Pig",
+    "hours": null,
+    "topics": [
+     "What is Hive and Hive architecture",
+     "Hive data types and file formats",
+     "Hive Query Language (HQL)",
+     "RC File implementation",
+     "User Defined Functions (UDF)",
+     "What is Pig, anatomy of Pig, Pig on Hadoop",
+     "Pig philosophy and use cases",
+     "Pig Latin overview and data types",
+     "Running Pig and execution modes",
+     "HDFS commands, relational operators and eval functions",
+     "Complex data types, Piggy Bank and UDFs",
+     "Pig vs Hive"
+    ]
+   },
+   {
+    "num": 5,
+    "title": "Spark, Text, Web Content and Link Analytics",
+    "hours": null,
+    "topics": [
+     "Spark and big data analytics",
+     "Introduction to data analysis with Spark",
+     "Text, web content and link analytics",
+     "Text mining",
+     "Web mining, web content and web usage analytics",
+     "PageRank",
+     "Structure of the web and analysing a web graph"
+    ]
+   }
+  ],
+  "objectives": [],
+  "outcomes": []
+ }
+}

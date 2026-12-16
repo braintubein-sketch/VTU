@@ -1,0 +1,50 @@
+[
+ {
+  "id": "cse",
+  "short": "CSE",
+  "name": "Computer Science & Engineering",
+  "icon": "laptop"
+ },
+ {
+  "id": "aiml",
+  "short": "AI & ML",
+  "name": "Artificial Intelligence & Machine Learning",
+  "icon": "brain"
+ },
+ {
+  "id": "ise",
+  "short": "ISE",
+  "name": "Information Science & Engineering",
+  "icon": "database"
+ },
+ {
+  "id": "ece",
+  "short": "ECE",
+  "name": "Electronics & Communication Engineering",
+  "icon": "radio"
+ },
+ {
+  "id": "eee",
+  "short": "EEE",
+  "name": "Electrical & Electronics Engineering",
+  "icon": "zap"
+ },
+ {
+  "id": "me",
+  "short": "ME",
+  "name": "Mechanical Engineering",
+  "icon": "cog"
+ },
+ {
+  "id": "cv",
+  "short": "CV",
+  "name": "Civil Engineering",
+  "icon": "building"
+ },
+ {
+  "id": "ds",
+  "short": "DS",
+  "name": "Data Science",
+  "icon": "chart"
+ }
+]

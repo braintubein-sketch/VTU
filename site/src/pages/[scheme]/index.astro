@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { SCHEMES, branches, semestersFor, type SchemeId } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return SCHEMES.map((s) => ({ params: { scheme: s.id } }));
+}
+const scheme = Astro.params.scheme as SchemeId;
+const info = SCHEMES.find((s) => s.id === scheme)!;
+const other = SCHEMES.find((s) => s.id !== scheme)!;
+---
+<Base title={`VTU ${info.label} – Notes and Subjects for Every Branch`} description={`VTU ${info.label} subjects, credits, syllabus and notes for CSE, ISE, AI & ML, Data Science, ECE, EEE, Mechanical and Civil.`}>
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[{ label: info.label }]} />
+      <h1>VTU {info.label}</h1>
+      <p>{info.blurb}. Choose your branch to see subjects for every semester.</p>
+      <div class="chips" style="margin-top:20px">
+        <a class="chip" href={`/${other.id}/`}>Switch to {other.label} <Icon name="arrow-right" size={14} /></a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        {branches.map((b) => {
+          const sems = semestersFor(scheme, b.id);
+          return (
+            <a class="card card-link branch-card" href={`/${scheme}/${b.id}/`}>
+              <span class="card-icon"><Icon name={b.icon} /></span>
+              <span style="flex:1">
+                <h3>{b.name}</h3>
+                <p>{b.short} · {sems.length === 8 ? 'Semesters 1 to 8' : `Semesters ${sems.join(', ')}`}</p>
+              </span>
+              <Icon name="chevron-right" class="muted" />
+            </a>
+          );
+        })}
+      </div>
+      {scheme === '2025' && (
+        <div class="note" style="margin-top:24px">
+          <Icon name="info" />
+          <p>VTU publishes the 2025 scheme a few semesters at a time. Semesters that VTU has not released yet are added here as soon as they are published.</p>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

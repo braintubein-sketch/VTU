@@ -1,0 +1,86 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import PdfReader from '../../../components/PdfReader.astro';
+import { subjectIndex, syllabus, getBranch, getScheme, semUrl, subjectUrl } from '../../../lib/catalog';
+import { getAllNotes, type NoteFile } from '../../../lib/notes';
+
+export async function getStaticPaths() {
+  const all = await getAllNotes();
+  return [...all.entries()]
+    .filter(([code]) => subjectIndex.has(code))
+    .flatMap(([code, files]) => files.map((f, i) => ({
+      params: { code: code.toLowerCase(), module: f.slug },
+      props: { file: f, prev: files[i - 1] ?? null, next: files[i + 1] ?? null }
+    })));
+}
+const { file, prev, next } = Astro.props as { file: NoteFile; prev: NoteFile | null; next: NoteFile | null };
+const subject = subjectIndex.get(file.code)!;
+const primary = subject.offered.find((o) => o.scheme === '2022') ?? subject.offered[0];
+const branch = getBranch(primary.branch)!;
+const scheme = getScheme(primary.scheme)!;
+const mod = file.module != null ? syllabus[file.code]?.modules.find((m) => m.num === file.module) : undefined;
+const heading = file.module != null ? `${subject.code} Module ${file.module} Notes` : `${subject.code} Complete Notes`;
+const linkFor = (f: NoteFile) => `/subjects/${subject.code.toLowerCase()}/${f.slug}/`;
+---
+<Base
+  title={`${heading}: ${file.title} (${subject.name})`}
+  description={`Read ${heading} for ${subject.name} (VTU ${scheme.label}) online: ${file.title}. ${file.pages} pages, free PDF download.${mod ? ' Covers ' + mod.topics.slice(0, 4).join(', ') + '.' : ''}`}
+  type="article">
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[
+        { label: branch.short, href: `/${primary.scheme}/${primary.branch}/` },
+        { label: `Semester ${primary.sem}`, href: semUrl(primary.scheme, primary.branch, primary.sem) },
+        { label: subject.code, href: subjectUrl(subject.code) },
+        { label: file.module != null ? `Module ${file.module}` : 'Complete notes' }
+      ]} />
+      <h1>{heading}</h1>
+      <p>{file.title} · {subject.name}</p>
+      <div class="chips" style="margin-top:16px">
+        <span class="chip"><Icon name="file" size={14} /> {file.pages} pages</span>
+        <span class="chip">{file.size}</span>
+        <span class="chip">{scheme.label}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container">
+      {mod && (
+        <div class="panel" style="margin-bottom:24px">
+          <div class="panel-head"><h2><Icon name="list" /> What this module covers</h2></div>
+          <div class="panel-body"><div class="chips">{mod.topics.map((t) => <span class="chip">{t}</span>)}</div></div>
+        </div>
+      )}
+
+      <PdfReader src={file.url} fileName={file.fileName} pages={file.pages} />
+
+      <div class="grid grid-2" style="margin-top:24px">
+        {prev ? (
+          <a class="card card-link" href={linkFor(prev)}>
+            <span class="muted" style="font-size:.85rem;display:flex;gap:6px;align-items:center"><Icon name="arrow-left" size={14} /> Previous</span>
+            <h3 style="margin:6px 0 0">{prev.module != null ? `Module ${prev.module}: ` : ''}{prev.title}</h3>
+          </a>
+        ) : (
+          <a class="card card-link" href={subjectUrl(subject.code)}>
+            <span class="muted" style="font-size:.85rem;display:flex;gap:6px;align-items:center"><Icon name="arrow-left" size={14} /> Back</span>
+            <h3 style="margin:6px 0 0">All {subject.code} notes &amp; syllabus</h3>
+          </a>
+        )}
+        {next ? (
+          <a class="card card-link" href={linkFor(next)} style="text-align:right">
+            <span class="muted" style="font-size:.85rem;display:flex;gap:6px;align-items:center;justify-content:flex-end">Next <Icon name="arrow-right" size={14} /></span>
+            <h3 style="margin:6px 0 0">{next.module != null ? `Module ${next.module}: ` : ''}{next.title}</h3>
+          </a>
+        ) : (
+          <a class="card card-link" href={subjectUrl(subject.code)} style="text-align:right">
+            <span class="muted" style="font-size:.85rem;display:flex;gap:6px;align-items:center;justify-content:flex-end">Done <Icon name="check" size={14} /></span>
+            <h3 style="margin:6px 0 0">Back to {subject.code} overview</h3>
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,36 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../config';
+---
+<Page title="Terms of Use" intro="The rules for using Braintube and the material on it." updated="16 December 2026">
+  <p>By using <a href={SITE.url}>braintube.site</a> you agree to these terms. If you don't agree, please don't use the site.</p>
+
+  <h2>Using the material</h2>
+  <ul>
+    <li>Notes, guides and tools on Braintube are for your personal study. You may read, download and print them for that purpose.</li>
+    <li>Please don't republish, sell or upload our material to other websites or apps without written permission.</li>
+    <li>Subject names, codes and syllabus topics come from documents published by VTU and remain theirs.</li>
+  </ul>
+
+  <h2>Notes you share</h2>
+  <ul>
+    <li>Share only notes you wrote yourself or have permission to share. Don't upload material copied from paid books, coaching institutes or other websites.</li>
+    <li>By sharing notes, you allow Braintube to publish them on the website, free for students, with credit to you. You keep your copyright and can ask us to remove them at any time.</li>
+    <li>We review every upload and may decline or edit material that's unclear, inaccurate or infringes someone's rights.</li>
+  </ul>
+
+  <h2>Copyright concerns</h2>
+  <p>If you believe material on Braintube infringes your copyright, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the page link and proof of ownership. We will review and, where appropriate, remove it promptly.</p>
+
+  <h2>Accuracy</h2>
+  <p>We work hard to keep subjects, syllabus and notes accurate, but we can't guarantee there are no mistakes. Always confirm important details, such as syllabus, exam dates and results, with VTU and your college. See our <a href="/disclaimer/">disclaimer</a>.</p>
+
+  <h2>Acceptable use</h2>
+  <p>Don't misuse the site: no attempts to break or overload it, no automated scraping, and no spam through our forms.</p>
+
+  <h2>Changes</h2>
+  <p>We may update these terms. Continuing to use the site after changes means you accept the updated terms.</p>
+
+  <h2>Contact</h2>
+  <p>Questions? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</Page>
