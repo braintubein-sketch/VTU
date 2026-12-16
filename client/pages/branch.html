@@ -108,7 +108,8 @@
     </div>
   </footer>
 
-  <script src="../scripts/data.js?v=1.0.4"></script>
+  <script src="../scripts/data.js?v=1.0.5"></script>
+  <script src="../scripts/data-2025.js?v=1.0.0"></script>
   <script src="../scripts/config.js?v=1.0.4"></script>
   <script src="../scripts/main.js?v=1.0.4"></script>
   <script>
@@ -184,7 +185,7 @@
       document.getElementById('semesterTitle').textContent = `Semester ${semId} Subjects`;
 
       // Get and render subjects
-      const subjects = VTUData.getSubjects(currentBranch.id, semId);
+      const subjects = VTUData.getSubjects(currentBranch.id, semId, currentScheme);
       renderSubjects(subjects);
     }
 
@@ -197,10 +198,15 @@
             <div style="margin-bottom: var(--space-4); color: var(--primary-400);">
               <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;"><path d="M4 19.5V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v15.5a2.5 2.5 0 0 0 2.5 2.5c.34 0 .68-.03 1-.1"/><path d="M6 2h10"/><path d="M12 2v20"/><path d="M6 14h12"/><path d="M18 11V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v15a2.5 2.5 0 0 1 2.5-2.5H18"/></svg>
             </div>
+            ${currentScheme === '2025' ? `
+            <h4>Not Published Yet</h4>
+            <p style="color: var(--text-secondary); margin-top: var(--space-2); max-width: 400px; margin-left: auto; margin-right: auto;">
+              VTU has not yet published the 2025 scheme subjects for Semester ${currentSemester} of ${currentBranch.name}. We'll add them as soon as VTU releases the scheme.
+            </p>` : `
             <h4>Resources in Curation</h4>
             <p style="color: var(--text-secondary); margin-top: var(--space-2); max-width: 400px; margin-left: auto; margin-right: auto;">
               Our academic team is currently verifying and curating high-quality topper notes for this specific semester. We prioritize accuracy and quality over speed. Check back soon for updated materials!
-            </p>
+            </p>`}
           </div>
         `;
         return;
@@ -238,7 +244,7 @@
               </span>` : ''}
           </div>
           <div class="subject-actions">
-            <a href="subject.html?branch=${currentBranch.id}&sem=${currentSemester}&code=${subject.code}" class="btn btn-primary">
+            <a href="subject.html?branch=${currentBranch.id}&sem=${currentSemester}&code=${subject.code}&scheme=${currentScheme}" class="btn btn-primary">
               View Resources
             </a>
           </div>
