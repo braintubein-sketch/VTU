@@ -21,6 +21,17 @@
  */
 
 const NotesExtended = {
+    'BCS714D': {
+        name: 'Big Data Analytics',
+        modules: [
+            { num: 1, title: 'Introduction to Big Data and Big Data Analytics', file: 'BCS714D/BCS714D_Module_1_Notes.pdf', size: '132 KB', pages: 13 },
+            { num: 2, title: 'Introduction to Hadoop and MapReduce Programming', file: 'BCS714D/BCS714D_Module_2_Notes.pdf', size: '134 KB', pages: 13 },
+            { num: 3, title: 'Introduction to MongoDB', file: 'BCS714D/BCS714D_Module_3_Notes.pdf', size: '119 KB', pages: 10 },
+            { num: 4, title: 'Introduction to Hive and Pig', file: 'BCS714D/BCS714D_Module_4_Notes.pdf', size: '131 KB', pages: 13 },
+            { num: 5, title: 'Spark, Text, Web Content and Link Analytics', file: 'BCS714D/BCS714D_Module_5_Notes.pdf', size: '128 KB', pages: 11 }
+        ],
+        complete: null
+    },
 };
 
 if (typeof window !== 'undefined') {
