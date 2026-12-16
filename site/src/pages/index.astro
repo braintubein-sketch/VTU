@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import WaIcon from '../components/WaIcon.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config';
 import { SCHEMES, branches, semestersFor, subjectIndex, subjectUrl, type SchemeId } from '../lib/catalog';
@@ -187,7 +188,7 @@ const ld = {
         </div>
         <div class="actions">
           <a class="btn btn-primary btn-lg" href="/contribute/"><Icon name="upload" size={18} /> Share notes</a>
-          <a class="btn btn-light btn-lg" href={SITE.whatsapp} target="_blank" rel="noopener"><Icon name="bell" size={18} /> WhatsApp alerts</a>
+          <a class="btn btn-wa btn-lg" href={SITE.whatsapp} target="_blank" rel="noopener"><WaIcon size={18} /> Join WhatsApp</a>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
+import WaIcon from './WaIcon.astro';
 import { SITE } from '../config';
 
 const links = [
@@ -23,6 +24,8 @@ const isActive = (href: string) => (href === '/2022/' ? /^\/(2022|2025)\//.test(
       <button class="search-trigger" type="button" data-open-search aria-label="Search subjects">
         <Icon name="search" size={18} /><span>Search subject or code</span><kbd>/</kbd>
       </button>
+      <a class="btn btn-wa wa-header" href={SITE.whatsapp} target="_blank" rel="noopener" aria-label="Join our WhatsApp channel"><WaIcon size={18} /><span>Join WhatsApp</span></a>
+      <a class="icon-btn wa-header-icon" href={SITE.whatsapp} target="_blank" rel="noopener" aria-label="Join our WhatsApp channel"><WaIcon size={18} /></a>
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch light or dark theme" data-theme-toggle>
         <Icon name="moon" size={18} class="i-moon" /><Icon name="sun" size={18} class="i-sun" />
       </button>

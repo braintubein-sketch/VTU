@@ -4,6 +4,7 @@ import Icon from '../../../components/Icon.astro';
 import Crumbs from '../../../components/Crumbs.astro';
 import SubjectRow from '../../../components/SubjectRow.astro';
 import { SITE } from '../../../config';
+import WaIcon from '../../../components/WaIcon.astro';
 import { subjectIndex, syllabus, getBranch, getScheme, subjectsFor, semUrl, typeLabel, type SchemeId } from '../../../lib/catalog';
 import { getAllNotes, getNotes } from '../../../lib/notes';
 
@@ -78,13 +79,21 @@ const ld = {
                 <a class="btn btn-primary btn-sm" href={f.url} download={f.fileName}><Icon name="download" size={16} /> Download</a>
               </div>
             </div>
-          )) : (
+          )) : null}
+          {notes.length > 0 && (
+            <div class="wa-strip">
+              <span class="wa-logo"><WaIcon size={22} /></span>
+              <p><b>Get the next notes first.</b> Join our WhatsApp channel for new notes and VTU updates.</p>
+              <a class="btn btn-wa btn-sm" href={SITE.whatsapp} target="_blank" rel="noopener"><WaIcon size={16} /> Join channel</a>
+            </div>
+          )}
+          {notes.length === 0 && (
             <div class="empty">
               <span class="card-icon soft"><Icon name="file" /></span>
               <h3>Notes for {subject.code} aren't up yet</h3>
               <p>Get a message on WhatsApp when they're added, or share your own notes and help everyone in your batch.</p>
               <div class="chips" style="justify-content:center">
-                <a class="btn btn-primary btn-sm" href={SITE.whatsapp} target="_blank" rel="noopener"><Icon name="bell" size={16} /> Notify me</a>
+                <a class="btn btn-wa btn-sm" href={SITE.whatsapp} target="_blank" rel="noopener"><WaIcon size={16} /> Notify me on WhatsApp</a>
                 <a class="btn btn-secondary btn-sm" href={`/contribute/?code=${subject.code}`}><Icon name="upload" size={16} /> Share notes</a>
               </div>
             </div>
@@ -148,7 +157,7 @@ const ld = {
           <hr class="divider" />
           <div class="stack">
             <a class="btn btn-secondary btn-block" href="/calculator/"><Icon name="calculator" size={18} /> SGPA calculator</a>
-            <a class="btn btn-ghost btn-block" href={SITE.whatsapp} target="_blank" rel="noopener"><Icon name="bell" size={18} /> WhatsApp updates</a>
+            <a class="btn btn-wa btn-block" href={SITE.whatsapp} target="_blank" rel="noopener"><WaIcon size={18} /> Join WhatsApp channel</a>
           </div>
         </div>
       </aside>

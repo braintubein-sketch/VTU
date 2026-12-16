@@ -5,6 +5,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BottomNav from '../components/BottomNav.astro';
+import WhatsAppPrompt from '../components/WhatsAppPrompt.astro';
 import { SITE } from '../config';
 
 interface Props {
@@ -61,5 +62,6 @@ const showAds = ads && !noindex;
     </main>
     <Footer />
     <BottomNav />
+    <WhatsAppPrompt />
   </body>
 </html>

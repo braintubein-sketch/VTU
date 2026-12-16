@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import WaIcon from './WaIcon.astro';
 import { SITE } from '../config';
 import { branches } from '../lib/catalog';
 const year = new Date().getFullYear();
@@ -11,8 +12,8 @@ const year = new Date().getFullYear();
       <div class="footer-about">
         <a href="/" class="logo"><Logo />{SITE.name}</a>
         <p>Free, module-wise study material for VTU engineering students, built by students.</p>
-        <a class="btn btn-secondary btn-sm" href={SITE.whatsapp} target="_blank" rel="noopener">
-          <Icon name="bell" size={16} /> Get notes alerts on WhatsApp
+        <a class="btn btn-wa btn-sm" href={SITE.whatsapp} target="_blank" rel="noopener">
+          <WaIcon size={16} /> Join our WhatsApp channel
         </a>
       </div>
       <div>
