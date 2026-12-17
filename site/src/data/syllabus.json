@@ -1849,5 +1849,83 @@
         ]
       }
     ]
+  },
+  "1BCHES102": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Functional Materials for Memory and Display Systems",
+        "hours": 8,
+        "topics": [
+          "Organic semiconductors: pentacene (p-type) and perfluoropentacene (n-type)",
+          "Organic vs inorganic memory devices",
+          "Pentacene semiconductor chip",
+          "ReRAM and sol-gel synthesis of TiO2",
+          "Liquid crystals: classification, properties, applications",
+          "LEDs and OLEDs",
+          "AMOLEDs and QLEDs"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Quantum Materials and Polymers",
+        "hours": 8,
+        "topics": [
+          "Quantum dots: quantum confinement, surface-to-volume ratio, band gap",
+          "Synthesis of CdSe quantum dots",
+          "Quantum dot sensitised solar cells",
+          "Number- and weight-average molecular weight",
+          "Structure-property relationship of polymers",
+          "Nylon-6,6 and 3D printing",
+          "CPVC and PMMA",
+          "Conducting polymers: polyaniline"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Sustainable Energy Systems",
+        "hours": 8,
+        "topics": [
+          "Nernst equation",
+          "Concentration cells and numericals",
+          "Classification of batteries; Li-ion battery",
+          "Sodium-ion battery for EVs",
+          "Ultra-small asymmetric supercapacitor",
+          "Fuel cells vs batteries; solid-oxide fuel cell",
+          "Solar photovoltaic cell",
+          "Green hydrogen by photocatalytic water splitting (TiO2)"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Sensors and Corrosion Science",
+        "hours": 8,
+        "topics": [
+          "Sensors, transducers and actuators",
+          "Conductometric sensor: estimation of acid mixture",
+          "Colorimetric sensor: copper in PCB",
+          "Electrochemical gas sensors for NOx and SOx",
+          "Glucose biosensor",
+          "Electrochemical theory and types of corrosion",
+          "Galvanisation and anodisation",
+          "Vapour corrosion inhibitors; corrosion penetration rate"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Green Materials and E-Waste Management",
+        "hours": 8,
+        "topics": [
+          "Green chemistry and green solvents for server cooling",
+          "Glycerol trioleate",
+          "Green synthesis of ZnO nanoparticles for RFID and IoNT",
+          "PLA and PEG in touch screens",
+          "Alginate hydrogel for brain-computer interfaces",
+          "E-waste: sources, composition, effects",
+          "AI in e-waste management",
+          "Bioleaching of gold from e-waste"
+        ]
+      }
+    ]
   }
 }
