@@ -50,7 +50,7 @@ if _sym:
     pdfmetrics.registerFont(TTFont('Sym', _sym))
 GLYPHS = {n: set(pdfmetrics.getFont(n).face.charToGlyph) for n in ('Sans', 'Mono')}
 SYM_GLYPHS = set(pdfmetrics.getFont('Sym').face.charToGlyph) if _sym else set()
-FIG_SUBST = str.maketrans({'→': '->', '←': '<-', '⇒': '=>', '⇔': '<=>', '∈': 'in'})
+FIG_SUBST = str.maketrans({'→': '->', '←': '<-', '⇒': '=>', '⇔': '<=>', '∈': 'in', '∇': 'grad '})
 
 
 def fix_glyphs(text, base='Sans'):
@@ -517,7 +517,7 @@ def build(src, out):
         text = text[m.end():]
     lines = text.splitlines()
 
-    story, contents, fig_no = [], [], 0
+    story, contents, fig_no, ex_no = [], [], 0, 0
     para, i = [], 0
 
     def flush():

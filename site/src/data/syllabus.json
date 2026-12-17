@@ -1694,5 +1694,80 @@
     ],
     "objectives": [],
     "outcomes": []
+  },
+  "1BMATS101": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Calculus",
+        "hours": 8,
+        "topics": [
+          "Partial differentiation",
+          "Total derivative",
+          "Differentiation of composite functions",
+          "Jacobian",
+          "Taylor's and Maclaurin's series for two variables",
+          "Maxima and minima of functions of two variables"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Vector Calculus",
+        "hours": 8,
+        "topics": [
+          "Scalar and vector fields",
+          "Gradient and directional derivative",
+          "Divergence and curl: physical interpretation",
+          "Solenoidal and irrotational fields, scalar potential",
+          "Polar coordinates and polar curves",
+          "Curvilinear coordinates: scale factors and base vectors",
+          "Cylindrical and spherical polar coordinates",
+          "Transformation between cartesian and curvilinear systems, orthogonality"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "System of Linear Equations, Eigenvalues and Eigenvectors",
+        "hours": 8,
+        "topics": [
+          "Elementary row transformations",
+          "Echelon form and rank of a matrix",
+          "Consistency of a system of linear equations",
+          "Gauss elimination method",
+          "Gauss-Jordan method",
+          "Application: traffic flow",
+          "Eigenvalues and eigenvectors",
+          "Diagonalization and modal matrix"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Vector Space",
+        "hours": 8,
+        "topics": [
+          "Vector spaces: definition and examples",
+          "Subspaces",
+          "Linear combinations and linear span",
+          "Linearly independent and dependent sets",
+          "Basis and dimension",
+          "Row space and column space of a matrix",
+          "Coordinate vector",
+          "Inner products and orthogonality"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Linear Transformation",
+        "hours": 8,
+        "topics": [
+          "Definition and examples",
+          "Algebra of linear transformations",
+          "Matrix of a linear transformation",
+          "Singular and non-singular linear transformations",
+          "Invertible linear transformations",
+          "Rank and nullity, Rank-Nullity theorem"
+        ]
+      }
+    ]
   }
 }
