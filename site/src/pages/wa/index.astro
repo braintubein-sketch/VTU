@@ -1,13 +1,11 @@
 ---
 // Private posting desk for the Braintube WhatsApp channel: not linked anywhere, not indexed,
-// no ads. Shows ready-to-copy messages for new VTU updates and Fixed Questions before exams.
+// no ads. Shows ready-to-copy messages for new VTU updates. (Fixed Questions are never put on
+// the website: they are prepared locally by tools/vtuwatch/fixq.mjs and posted only in the channel.)
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { updates, waText, fmtDate } from '../../lib/updates';
-import { papers, fixqText, fmtExamDate } from '../../lib/exams';
 
-const today = new Date().toISOString().slice(0, 10);
-const upcoming = papers().filter((p) => p.date >= today && !p.skip);
 const recent = updates.slice(0, 25);
 ---
 <Base title="WhatsApp posting desk" noindex ads={false}>
@@ -28,22 +26,7 @@ const recent = updates.slice(0, 25);
         ))}
       </div>
 
-      <h2 class="desk-h"><Icon name="list" size={18} /> Fixed Questions: exams in the next 4 days <span class="badge badge-amber" data-count="fq"></span></h2>
-      <p class="muted small" data-empty="fq" hidden>No exams in the next 4 days.</p>
-      <div class="desk-list">
-        {upcoming.map((p) => (
-          <details class="card desk-item" data-exam={p.date} data-kind="fq" data-ready={p.set ? '1' : '0'}>
-            <summary><span class="desk-date">{fmtExamDate(p.date)}</span> <span class={`badge ${p.set ? 'badge-green' : 'badge-amber'}`}>{p.set ? 'Ready' : 'Not ready yet'}</span> <span class="desk-title">{p.label} – {p.title}</span></summary>
-            {p.set ? (
-              <>
-                <pre class="desk-msg">{fixqText(p)}</pre>
-                <button type="button" class="btn btn-wa btn-sm" data-copy><Icon name="file" size={16} /> Copy</button>
-              </>
-            ) : <p class="muted small">The daily Fixed Questions task fills this in before the exam.</p>}
-          </details>
-        ))}
-      </div>
-      <p class="muted small" style="margin-top:28px">Later exams are prepared automatically as their dates come closer. Last built {fmtDate(new Date().toISOString())}.</p>
+      <p class="muted small" style="margin-top:28px">Older updates are on <a href="/updates/">/updates/</a>. Last built {fmtDate(new Date().toISOString())}.</p>
     </div>
   </section>
 </Base>
@@ -63,21 +46,16 @@ const recent = updates.slice(0, 25);
 </style>
 
 <script>
-  const ist = (d: Date) => new Date(d.getTime() + 5.5 * 3600e3).toISOString().slice(0, 10);
   const now = new Date();
-  const today = ist(now);
-  const in4 = ist(new Date(now.getTime() + 4 * 86400e3));
-  const since = now.getTime() - 3 * 86400e3;
-  const shown = { upd: 0, fq: 0 } as Record<string, number>;
+    const since = now.getTime() - 3 * 86400e3;
+  const shown = { upd: 0 } as Record<string, number>;
   document.querySelectorAll<HTMLElement>('.desk-item').forEach((el) => {
     const kind = el.dataset.kind!;
-    const keep = kind === 'upd'
-      ? Date.parse(el.dataset.added!) >= since
-      : el.dataset.exam! >= today && el.dataset.exam! <= in4;
+    const keep = Date.parse(el.dataset.added!) >= since;
     el.hidden = !keep;
     if (keep) shown[kind]++;
   });
-  for (const k of ['upd', 'fq']) {
+  for (const k of ['upd']) {
     const c = document.querySelector<HTMLElement>(`[data-count="${k}"]`);
     if (c) c.textContent = String(shown[k]);
     document.querySelector<HTMLElement>(`[data-empty="${k}"]`)!.hidden = shown[k] > 0;
