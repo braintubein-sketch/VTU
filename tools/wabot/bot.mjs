@@ -25,6 +25,7 @@ const AUTH = join(BOT_DIR, 'auth');
 const STATE = join(BOT_DIR, 'state.json');
 const LOG = join(BOT_DIR, 'bot.log');
 const LOCK = join(BOT_DIR, 'bot.pid');
+const LOCK_PORT = 39391;
 const UPDATES_URL = 'https://raw.githubusercontent.com/braintubein-sketch/VTU/main/site/src/data/updates.json';
 const INVITE = '0029VbBLfm7K5cDDwzRUOc00';
 const CHANNEL = `https://whatsapp.com/channel/${INVITE}`;
@@ -138,13 +139,17 @@ if (DRY) {
 }
 
 // ---------- one bot at a time ----------
-if (existsSync(LOCK)) {
-  const pid = Number(readFileSync(LOCK, 'utf8'));
-  try { process.kill(pid, 0); console.error(`The bot is already running (process ${pid}).`); process.exit(0); } catch { /* stale lock */ }
-}
-writeFileSync(LOCK, String(process.pid));
-const unlock = () => { try { if (Number(readFileSync(LOCK, 'utf8')) === process.pid) rmSync(LOCK); } catch {} };
-process.on('exit', unlock);
+// Holding a local port is the lock: Windows frees it when the process dies, so a stale lock or a
+// process id reused by another program can never keep the bot from starting (a pid file could).
+log(`Braintube bot starting (process ${process.pid}).`);
+await new Promise((resolve) => {
+  const lock = createServer().once('error', (e) => {
+    log(e.code === 'EADDRINUSE' ? 'Another copy of the bot is already running; this one exits.' : `Lock failed: ${e.message}`);
+    process.exit(0);
+  });
+  lock.listen(LOCK_PORT, '127.0.0.1', resolve);
+});
+writeFileSync(LOCK, String(process.pid));   // for people: which process is the bot
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => process.exit(0));
 
 // ---------- QR page (only until linked) ----------
@@ -238,6 +243,5 @@ async function tick() {
 // keep running through a bad message or a network hiccup; Baileys reconnects by itself
 process.on('uncaughtException', (e) => log('Error:', e?.stack ?? e));
 process.on('unhandledRejection', (e) => log('Error:', e?.stack ?? e));
-log(`Braintube bot starting (process ${process.pid}).`);
 await connect();
 setInterval(() => tick().catch((e) => log('tick:', e.message)), 60e3);
