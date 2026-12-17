@@ -245,7 +245,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- chips & badges ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); font-size: 0.83rem; font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 12px; line-height: 1.3; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); font-size: 0.83rem; font-weight: 600; }
 .page-hero .chip { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.14); color: #dfe3f3; }
 .code { font-family: var(--mono); font-weight: 650; letter-spacing: 0.01em; }
 .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
@@ -337,7 +337,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .note p { margin: 0; }
 
 /* ---------- PDF reader ---------- */
-.reader { border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface-2); overflow: hidden; }
+/* overflow: clip (not hidden) so the sticky toolbar sticks to the viewport, not inside this box */
+.reader { border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface-2); overflow: clip; }
 .reader-bar { position: sticky; top: var(--header-h); z-index: 5; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .reader-bar .status { font-size: 0.88rem; color: var(--muted); margin-right: auto; padding-left: 4px; }
 .reader-pages { padding: 18px; display: grid; gap: 16px; justify-items: center; min-height: 360px; }
@@ -505,7 +506,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .crumbs { font-size: 0.8rem; margin-bottom: 12px; overflow-x: auto; flex-wrap: nowrap; white-space: nowrap; scrollbar-width: none; }
   .crumbs::-webkit-scrollbar { display: none; }
   .chips { gap: 6px; }
-  .chip { height: 28px; padding: 0 10px; font-size: 0.78rem; }
+  .chip { min-height: 28px; padding: 4px 10px; font-size: 0.78rem; }
+  .panel-body .chip { border-radius: 12px; }   /* long topic names wrap to two lines */
 
   .card { padding: 18px; border-radius: 16px; }
   .branch-card .card-icon { width: 42px; height: 42px; }
@@ -524,7 +526,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
   .reader-bar { top: var(--header-h); gap: 6px; padding: 8px; }
   .reader-bar .btn { height: 36px; padding: 0 10px; }
-  .reader-bar .btn-secondary { display: none; }
+  .reader-bar { flex-wrap: nowrap; }
+  .reader-bar [data-zoom] { display: none; }   /* phones pinch-zoom; keep Open + Download on one line */
+  .reader-bar .status { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .reader-pages { padding: 8px; gap: 10px; }
 
   .cta-band { border-radius: 18px; }

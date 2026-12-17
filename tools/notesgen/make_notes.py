@@ -42,6 +42,21 @@ for name, (win, dejavu) in FONT_FILES.items():
     if not path:
         sys.exit('Font for %s not found. On Linux run: sudo apt-get install fonts-dejavu-core' % name)
     pdfmetrics.registerFont(TTFont(name, path))
+
+# Verdana/Consolas lack some symbols (→, ∇, ∈, ⊂ ...): draw those characters with a symbol font.
+_sym = next((p for p in [os.path.join(WIN_FONTS, 'seguisym.ttf')] + [os.path.join(d, 'DejaVuSans.ttf') for d in DEJAVU_DIRS]
+             if os.path.exists(p)), None)
+if _sym:
+    pdfmetrics.registerFont(TTFont('Sym', _sym))
+GLYPHS = {n: set(pdfmetrics.getFont(n).face.charToGlyph) for n in ('Sans', 'Mono')}
+SYM_GLYPHS = set(pdfmetrics.getFont('Sym').face.charToGlyph) if _sym else set()
+FIG_SUBST = str.maketrans({'→': '->', '←': '<-', '⇒': '=>', '⇔': '<=>', '∈': 'in'})
+
+
+def fix_glyphs(text, base='Sans'):
+    have = GLYPHS[base]
+    return ''.join('<font name="Sym">%s</font>' % ch if ord(ch) > 127 and ord(ch) not in have and ord(ch) in SYM_GLYPHS
+                   else ch for ch in text)
 addMapping('Sans', 0, 0, 'Sans'); addMapping('Sans', 1, 0, 'Sans-Bold')
 addMapping('Sans', 0, 1, 'Sans-Italic'); addMapping('Sans', 1, 1, 'Sans-BoldItalic')
 addMapping('Mono', 0, 0, 'Mono'); addMapping('Mono', 1, 0, 'Mono-Bold')
@@ -90,7 +105,7 @@ def inline(text):
     t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<i>\1</i>', t)
     t = re.sub(r'\^\{(.+?)\}', r'<super>\1</super>', t)
     t = re.sub(r'_\{(.+?)\}', r'<sub>\1</sub>', t)
-    return t
+    return fix_glyphs(t)
 
 
 # ---------- drawing helpers ----------
@@ -161,7 +176,7 @@ class Figure(Flowable):
         super().__init__()
         self.kind, self.opts, self.items = 'cards', {}, []
         for raw in spec:
-            line = raw.rstrip()
+            line = raw.rstrip().translate(FIG_SUBST)   # canvas text can't switch fonts per character
             if not line.strip():
                 continue
             m = re.match(r'^(type|cols|note|left|right|center|lanes|lefttitle|righttitle|labelw)\s*:\s*(.*)$', line.strip())
@@ -457,7 +472,7 @@ def code_block(lines):
 def inline_code(l):
     t = l.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
     # keep indentation and runs of spaces (aligned comments); single spaces stay breakable
-    return re.sub(r'(^ +| {2,})', lambda m: '&nbsp;' * len(m.group()), t)
+    return fix_glyphs(re.sub(r'(^ +| {2,})', lambda m: '&nbsp;' * len(m.group()), t), 'Mono')
 
 
 def list_items(lines):
