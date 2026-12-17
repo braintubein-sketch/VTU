@@ -61,7 +61,8 @@ const papers = exams
 const fmtDate = (d) => new Date(d + 'T00:00:00+05:30').toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 
 function message(p, set) {
-  const notes = index.has(p.code) ? `${SITE}/subjects/${p.code.toLowerCase()}/` : `${SITE}/notes/`;
+  // link the subject's own notes only when Braintube has them; otherwise the notes library
+  const notes = existsSync(join(NOTES, p.code)) ? `${SITE}/subjects/${p.code.toLowerCase()}/` : `${SITE}/notes/`;
   const lines = ['📝 *FIXED QUESTIONS*', `*${p.label} – ${set.title}*`, `🗓️ Exam: ${fmtDate(p.date)}, ${p.time}`];
   set.modules.forEach((qs, i) => {
     lines.push('', `*Module ${i + 1}*`);
