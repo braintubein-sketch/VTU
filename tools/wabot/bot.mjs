@@ -4,8 +4,9 @@
 // one post at a time, spaced out, between 7 AM and 10 PM IST:
 //   1. new VTU notices and results: site/src/data/updates.json on GitHub (vtu-updates.yml, every 5 min)
 //   2. exam alerts with the notes link:  OneDrive/Braintube WhatsApp/Exam alerts, up to 4 days before the exam
+//   3. "Fixed Questions available" (DM the owner): one post per exam date, up to 3 days before it
 // Never the time-table images or the Fixed Questions themselves: the owner wants time tables sent to
-// them only, and Fixed Questions are their own product (the channel gets an 'available' message at most).
+// them only, and Fixed Questions are their own product.
 // Login, state and log live in ~/.braintube-wabot (never in the repo: the auth folder is a WhatsApp login).
 //
 //   node bot.mjs                  run; the first time it shows a QR code on http://127.0.0.1:3939
@@ -14,7 +15,8 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, appendFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import makeWASocket, { Browsers, DisconnectReason, fetchLatestBaileysVersion, useMultiFileAuthState } from 'baileys';
 import pino from 'pino';
 import QRCode from 'qrcode';
@@ -34,8 +36,12 @@ const SITE = 'https://braintube.site';
 const GAP_MIN = 4;              // minutes between two posts
 const DAY_CAP = 40;             // posts per IST day at most
 const HOURS = [7, 22];          // post only from 7:00 to 22:00 IST
-const ALERT_DAYS = 4;
+const ALERT_DAYS = 4, FIXQ_DAYS = 3;
 const QR_PORT = 3939;
+const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const EXAMS = join(REPO, 'tools', 'vtuwatch', 'exams.json');
+const SUBJECTS = join(REPO, 'site', 'src', 'data', 'subjects.json');
+const CONFIG = join(BOT_DIR, 'config.json');   // { "fixqContact": "https://wa.me/91..." }: kept off the public repo
 
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry-run');
@@ -102,10 +108,49 @@ function datedFiles(dir, prio, kind, within) {
   });
 }
 
+// "Fixed Questions available": one post per exam date, up to FIXQ_DAYS before it, listing every subject
+// (all schemes, semesters and branches) with an exam that day. Students DM the owner (config.json).
+const toRegex = (p) => new RegExp('^' + p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*\*/g, '[A-Z]{1,4}').replace(/\*$/, '[A-Z]?') + '$');
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dayName = (d) => { const x = new Date(d + 'T12:00:00Z'); return `${DAY[x.getUTCDay()]}, ${x.getUTCDate()} ${MON[x.getUTCMonth()]}`; };
+const fmtTime = (t) => t.replace(/\b(am|pm)\b/g, (m) => m.toUpperCase()).replace(' to ', ' – ');
+const ORD = { 1: '1st', 2: '2nd', 3: '3rd' };
+
+function fixqAvailable() {
+  const cfg = existsSync(CONFIG) ? JSON.parse(readFileSync(CONFIG, 'utf8')) : {};
+  if (!cfg.fixqContact) return [];
+  const subjects = JSON.parse(readFileSync(SUBJECTS, 'utf8'));
+  const { exams } = JSON.parse(readFileSync(EXAMS, 'utf8'));
+  const byDate = new Map();
+  for (const e of exams) {
+    if (e.skip || daysUntil(e.date) < 0 || daysUntil(e.date) > FIXQ_DAYS) continue;
+    const offered = new Map();
+    for (const sems of Object.values(subjects[e.scheme] ?? {})) for (const s of sems[e.sem] ?? []) offered.set(s.code, s.name);
+    const items = new Map();
+    for (const c of e.codes) {
+      const hits = c.includes('*') ? [...offered.keys()].filter((k) => toRegex(c).test(k)).sort() : offered.has(c) ? [c] : [];
+      for (const h of hits) items.set(e.label && e.codes.length === 1 && !c.includes('*') ? e.label : h, offered.get(h));
+    }
+    if (!items.size) continue;   // e.g. an elective slot with no subject in our lists
+    const groups = byDate.get(e.date) ?? [];
+    groups.push({ head: `*${ORD[e.sem] ?? e.sem + 'th'} Sem · ${e.scheme} Scheme* (${fmtTime(e.time)})`, items: [...items] });
+    byDate.set(e.date, groups);
+  }
+  return [...byDate].map(([date, groups]) => ({
+    key: `q:${date}`, prio: 2, when: date,
+    label: `Fixed Questions available: exams on ${date} (${groups.reduce((n, g) => n + g.items.length, 0)} subjects)`,
+    text: ['📝 *FIXED QUESTIONS AVAILABLE*', `🗓️ Exams on *${dayName(date)}*`,
+      ...groups.flatMap((g) => ['', g.head, ...g.items.map(([code, name]) => `• ${code} – ${name}`)]),
+      '', `📩 DM on WhatsApp to get them: ${cfg.fixqContact}`, `📲 Join for more: ${CHANNEL}`].join('\n'),
+  }));
+}
+
 async function queue() {
   const items = [
     ...(await vtuUpdates()),
     ...datedFiles(join(WA_DIR, 'Exam alerts'), 1, 'a', ALERT_DAYS),
+    ...fixqAvailable(),
   ].filter((i) => !state.posted[i.key] && (state.failed?.[i.key] ?? 0) < 3);
   return items.sort((a, b) => a.prio - b.prio || (a.when < b.when ? -1 : a.when > b.when ? 1 : 0) || (a.key < b.key ? -1 : 1));
 }
