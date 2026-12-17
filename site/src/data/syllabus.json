@@ -1927,5 +1927,68 @@
         ]
       }
     ]
+  },
+  "1BCEDS103": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction; Projections of Points, Lines and Planes",
+        "hours": 8,
+        "topics": [
+          "Significance of engineering drawing and BIS conventions",
+          "Free-hand sketching and scales",
+          "CAD software: coordinate system, reference planes HP, VP, RPP, LPP",
+          "Drawing and editing commands",
+          "Orthographic projections of points (1st and 3rd quadrants)",
+          "Projections of lines (first quadrant)",
+          "Projections of planes (change of position method)"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Orthographic Projection of Solids",
+        "hours": 8,
+        "topics": [
+          "Right regular prisms, pyramids, cylinders and cones",
+          "Solids resting on HP in simple positions",
+          "Solids inclined to both HP and VP (change of position method)"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Sections of Solids; Development of Lateral Surfaces",
+        "hours": 8,
+        "topics": [
+          "Section planes, apparent and true shapes of sections",
+          "Sections of prisms, pyramids, cylinders and cones (concepts)",
+          "Development of prisms, pyramids, cylinders and cones",
+          "Frustums and truncated solids",
+          "Applications: funnels and trays"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Isometric Views",
+        "hours": 8,
+        "topics": [
+          "Isometric projection and isometric scale",
+          "Isometric views of cube, prisms, pyramids, cylinders, cones and spheres",
+          "Combination of two solids; step block",
+          "Conversion of isometric views into orthographic views"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Computer Network Drawing; 3D Modelling; Industrial Drawing",
+        "hours": 8,
+        "topics": [
+          "2D network drawing: wired and wireless",
+          "Network topologies",
+          "3D modelling of Raspberry Pi / Arduino boards, routers, switches and IoT devices",
+          "Converting 3D models to STL for 3D printing",
+          "Concept of industrial drawing"
+        ]
+      }
+    ]
   }
 }

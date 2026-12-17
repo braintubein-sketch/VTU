@@ -28,4 +28,13 @@ Front matter: `code`, `subject`, `scheme`, `module`, `title`, `syllabus`.
   - `hub`: `left: a, b, c`, `center: Title | text | colour` (repeatable), `right: x, y`, optional `lefttitle:` / `righttitle:`
   - `seq`: `lanes: A | sub | colour, B | sub | colour`, then lines `A -> B : label` (`-->` dashed, `<->` both ways)
 
-Colours: blue, cream, pink, green, lav, grey.
+  - `draw`: technical drawing to scale. `size: W H` (drawing units, y up), optional `maxh:` (pt) and
+    `iso: ox oy` (origin for isometric commands). One command per line; quote labels; styles
+    thick (default), thin, hidden, center, cons, navy, gold, red, blue; `fill=colour` for closed shapes:
+    `line x1 y1 x2 y2`, `pline x y x y ...`, `poly x y x y ...`, `circle cx cy r`, `ellipse cx cy rx ry`,
+    `arc cx cy r a1 a2`, `earc cx cy rx ry a1 a2`, `dot x y`, `arrow x1 y1 x2 y2`,
+    `dim x1 y1 x2 y2 "label"`, `hatch x y x y ...` (45° section lines), `text x y "label" [center|right] [bold|italic] [size=N]`,
+    isometric: `iline x y z x y z`, `ipline ...`, `ipoly ...`, `icircle cx cy cz r xy|xz|yz [a1 a2]`, `itext x y z "label"`.
+
+Colours: blue, cream, pink, green, lav, grey. Write a literal `|` inside tables and figure labels as `\|`.
+Symbols missing from Verdana (→, ∇, ∈, ⟨⟩ ...) are drawn with Segoe UI Symbol (DejaVu on Linux).

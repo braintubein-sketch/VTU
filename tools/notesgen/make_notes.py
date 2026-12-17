@@ -11,6 +11,7 @@ Quick Revision and Important Questions panels.
 import math
 import os
 import re
+import shlex
 import sys
 
 from reportlab.lib import colors
@@ -185,7 +186,7 @@ class Figure(Flowable):
             line = raw.rstrip().translate(FIG_SUBST)   # canvas text can't switch fonts per character
             if not line.strip():
                 continue
-            m = re.match(r'^(type|cols|note|left|right|center|lanes|lefttitle|righttitle|labelw)\s*:\s*(.*)$', line.strip())
+            m = re.match(r'^(type|cols|note|left|right|center|lanes|lefttitle|righttitle|labelw|size|iso|maxh)\s*:\s*(.*)$', line.strip())
             if m:
                 k, v = m.group(1), m.group(2)
                 if k == 'type':
@@ -258,7 +259,139 @@ class Figure(Flowable):
         if k == 'seq':
             self._lanes = [parse_item(l) for l in self.opts.get('lanes', '').split(',')]
             return 30 + 12 + len(self.items) * 24 + 4
+        if k == 'draw':
+            w, h = (float(v) for v in self.opts.get('size', '100 50').split())
+            s = self.inner() / w
+            maxh = float(self.opts.get('maxh', 300))
+            if h * s > maxh:
+                s = maxh / h
+            self._ds, self._dw = s, w * s
+            return h * s
         raise ValueError('unknown figure type ' + k)
+
+    # line styles for technical drawings (BIS-like): width, dash pattern, colour
+    STY = {'thick': (1.3, None, INK), 'thin': (0.55, None, INK), 'hidden': (0.75, (3, 2), INK), 'dash': (0.75, (3, 2), INK),
+           'center': (0.5, (8, 2, 1.5, 2), INK), 'cons': (0.4, None, H('#9aa3ad')), 'navy': (1.1, None, NAVY),
+           'gold': (1.3, None, GOLD), 'red': (1.2, None, H('#c0392b')), 'blue': (1.1, None, H('#2f6db5'))}
+
+    def draw_tech(self, c, x0):
+        """Mini drawing language: coordinates in drawing units, y up. See README for commands."""
+        s = self._ds
+        ox = x0 + (self.inner() - self._dw) / 2
+        oy = self.PAD + (16 if self.opts.get('note') else 0)
+        iso = [float(v) for v in self.opts.get('iso', '0 0').split()]
+        c30 = math.cos(math.pi / 6)
+
+        def P(x, y):
+            return ox + x * s, oy + y * s
+
+        def I(x, y, z):   # isometric: x to the right-up, y to the left-up, z up
+            return P(iso[0] + (x - y) * c30, iso[1] + (x + y) * 0.5 + z)
+
+        for raw in self.items:
+            toks = shlex.split(raw, posix=True)
+            if not toks:
+                continue
+            cmd, args = toks[0], toks[1:]
+            nums, words = [], []
+            for a in args:
+                try:
+                    nums.append(float(a))
+                except ValueError:
+                    words.append(a)
+            default = 'thin' if cmd in ('arrow', 'dim', 'hatch') else 'thick'
+            style = next((w for w in words if w in self.STY), default)
+            fill = next((w[5:] for w in words if w.startswith('fill=')), None)
+            lw, dash, col = self.STY[style]
+            c.saveState()
+            c.setLineWidth(lw); c.setStrokeColor(col); c.setFillColor(col)
+            c.setLineCap(1); c.setLineJoin(1)
+            if dash:
+                c.setDash(list(dash), 0)
+
+            def path_of(pts, close):
+                p = c.beginPath(); p.moveTo(*pts[0])
+                for q in pts[1:]:
+                    p.lineTo(*q)
+                if close:
+                    p.close()
+                return p
+
+            if cmd in ('line', 'pline', 'poly', 'iline', 'ipline', 'ipoly'):
+                if cmd.startswith('i'):
+                    pts = [I(*nums[i:i + 3]) for i in range(0, len(nums) - 2, 3)]
+                else:
+                    pts = [P(*nums[i:i + 2]) for i in range(0, len(nums) - 1, 2)]
+                close = cmd in ('poly', 'ipoly')
+                if fill:
+                    c.setFillColor(FILLS.get(fill, colors.white))
+                c.drawPath(path_of(pts, close), stroke=1, fill=1 if (fill and close) else 0)
+            elif cmd == 'circle':
+                cx, cy = P(nums[0], nums[1])
+                if fill:
+                    c.setFillColor(FILLS.get(fill, colors.white))
+                c.circle(cx, cy, nums[2] * s, stroke=1, fill=1 if fill else 0)
+            elif cmd == 'ellipse':
+                cx, cy = P(nums[0], nums[1]); rx, ry = nums[2] * s, nums[3] * s
+                c.ellipse(cx - rx, cy - ry, cx + rx, cy + ry, stroke=1, fill=0)
+            elif cmd == 'arc':   # arc cx cy r start_deg end_deg (anticlockwise)
+                cx, cy = P(nums[0], nums[1]); r = nums[2] * s
+                c.arc(cx - r, cy - r, cx + r, cy + r, nums[3], nums[4] - nums[3])
+            elif cmd == 'earc':   # earc cx cy rx ry start_deg end_deg: part of an ellipse
+                cx, cy, rx, ry, a1, a2 = nums[:6]
+                pts = [P(cx + rx * math.cos(math.radians(a1 + (a2 - a1) * i / 48)),
+                         cy + ry * math.sin(math.radians(a1 + (a2 - a1) * i / 48))) for i in range(49)]
+                c.drawPath(path_of(pts, False), stroke=1, fill=0)
+            elif cmd == 'icircle':   # icircle cx cy cz r plane(xy|xz|yz) [start_deg end_deg]
+                cx, cy, cz, r = nums[:4]
+                a1, a2 = (nums[4], nums[5]) if len(nums) >= 6 else (0, 360)
+                plane = next((w for w in words if w in ('xy', 'xz', 'yz')), 'xy')
+                pts = []
+                for i in range(73):
+                    a = math.radians(a1 + (a2 - a1) * i / 72)
+                    u, v = r * math.cos(a), r * math.sin(a)
+                    pts.append(I(cx + u, cy + v, cz) if plane == 'xy' else I(cx + u, cy, cz + v) if plane == 'xz' else I(cx, cy + u, cz + v))
+                c.drawPath(path_of(pts, (a2 - a1) >= 360), stroke=1, fill=0)
+            elif cmd == 'dot':
+                c.circle(*P(nums[0], nums[1]), 1.4, stroke=0, fill=1)
+            elif cmd == 'arrow':
+                (xa, ya), (xb, yb) = P(nums[0], nums[1]), P(nums[2], nums[3])
+                c.setDash()
+                arrow(c, xa, ya, xb, yb, color=col, width=lw, head=4)
+            elif cmd == 'dim':   # dim x1 y1 x2 y2 "label": dimension line with arrows and a label above
+                (xa, ya), (xb, yb) = P(nums[0], nums[1]), P(nums[2], nums[3])
+                c.setDash()
+                arrow(c, xa, ya, xb, yb, color=col, width=0.5, head=3.5, both=True)
+                label = toks[5] if len(toks) > 5 else ''   # label by position (it may be a number like "20")
+                ang = math.degrees(math.atan2(yb - ya, xb - xa))
+                if ang > 90 or ang < -90:
+                    ang += 180
+                c.translate((xa + xb) / 2, (ya + yb) / 2); c.rotate(ang)
+                c.setFillColor(INK); c.setFont('Sans', 6.4); c.drawCentredString(0, 2.2, label)
+            elif cmd == 'hatch':   # hatch x1 y1 x2 y2 ...: section lines at 45° inside a polygon
+                pts = [P(*nums[i:i + 2]) for i in range(0, len(nums) - 1, 2)]
+                c.setDash()
+                c.clipPath(path_of(pts, True), stroke=0, fill=0)
+                xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+                x1, x2, y1, y2 = min(xs), max(xs), min(ys), max(ys)
+                d = -(y2 - y1)
+                while d < x2 - x1:
+                    c.line(x1 + d, y1, x1 + d + (y2 - y1), y2)
+                    d += 3.2
+            elif cmd in ('text', 'itext'):   # text x y "label" [left|center|right] [size=N] [bold]
+                n = 3 if cmd == 'itext' else 2
+                tx, ty = I(*nums[:3]) if cmd == 'itext' else P(*nums[:2])
+                label = toks[n + 1] if len(toks) > n + 1 else ''   # label by position (may be numeric)
+                size = next((float(w[5:]) for w in words if w.startswith('size=')), 6.8)
+                font = 'Sans-Bold' if 'bold' in words else 'Sans-Italic' if 'italic' in words else 'Sans'
+                c.setFillColor(NAVY if style == 'navy' else INK); c.setFont(font, size)
+                if 'center' in words:
+                    c.drawCentredString(tx, ty, label)
+                elif 'right' in words:
+                    c.drawRightString(tx, ty, label)
+                else:
+                    c.drawString(tx, ty, label)
+            c.restoreState()
 
     def wrap(self, aw, ah):
         return self.width, self.height
@@ -378,6 +511,8 @@ class Figure(Flowable):
                 arrow(c, xa + (3 if xb > xa else -3), y, xb - (3 if xb > xa else -3), y, both=(op == '<->'), dash=(3, 2) if op == '-->' else None)
                 c.setFillColor(INK); c.setFont('Sans', 6.9)
                 c.drawCentredString((xa + xb) / 2, y + 4, label)
+        elif k == 'draw':
+            self.draw_tech(c, x0)
         if self.opts.get('note'):
             c.setFillColor(GREY); c.setFont('Sans', 6.6)
             c.drawCentredString(self.width / 2, 7, self.opts['note'])
