@@ -6,6 +6,7 @@ import { getCollection } from 'astro:content';
 import { SITE } from '../config';
 import { SCHEMES, branches, semestersFor, subjectIndex, subjectUrl, type SchemeId } from '../lib/catalog';
 import { getAllNotes } from '../lib/notes';
+import { updates, fmtDate } from '../lib/updates';
 
 const notes = await getAllNotes();
 const withNotes = [...notes.entries()]
@@ -100,6 +101,29 @@ const ld = {
       </div>
     </div>
   </section>
+
+  {updates.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><Icon name="bell" size={14} /> VTU updates</span>
+            <h2>Latest from VTU</h2>
+            <p>Circulars, time tables and results, checked every few minutes.</p>
+          </div>
+          <a class="btn btn-secondary" href="/updates/">All updates <Icon name="arrow-right" size={16} /></a>
+        </div>
+        <div class="update-mini">
+          {updates.slice(0, 4).map((u) => (
+            <a href={u.pdf ?? u.link} target="_blank" rel="noopener">
+              <span class="when">{fmtDate(u.date)}</span>
+              <span class="what">{u.title}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   {withNotes.length > 0 && (
     <section class="section" style="padding-top:0">

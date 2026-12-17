@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import { SITE } from '../../config';
+import { results, updates, fmtDate } from '../../lib/updates';
+const resultNews = updates.filter((u) => u.cat === 'Results').slice(0, 3);
 ---
 <Base title="How to Check VTU Results, Revaluation and Supplementary Results" description="Step-by-step guide to checking VTU results online with your USN, applying for revaluation, and reading your result sheet, plus an SGPA calculator.">
   <section class="page-hero">
@@ -16,6 +18,31 @@ import { SITE } from '../../config';
       </div>
     </div>
   </section>
+
+  {results && (
+    <section class="section tight" style="padding-bottom:0">
+      <div class="container">
+        <div class="card results-box">
+          <div class="results-head">
+            <span class="card-icon"><Icon name="bell" /></span>
+            <div>
+              <h2>Latest results on VTU's site</h2>
+              {results.updatedOn && <p>Last updated by VTU on <b>{results.updatedOn}</b>. We check every few minutes.</p>}
+            </div>
+          </div>
+          <ul class="results-list">
+            {results.exams.slice(0, 5).map((e) => <li><Icon name="check" size={16} /> {e}</li>)}
+          </ul>
+          {resultNews.length > 0 && (
+            <ul class="results-list">
+              {resultNews.map((u) => <li><Icon name="info" size={16} /> <span>{fmtDate(u.date)}: <a href={u.pdf ?? u.link} target="_blank" rel="noopener">{u.title}</a></span></li>)}
+            </ul>
+          )}
+          <a class="btn btn-secondary btn-sm" href="/updates/?cat=Results">All result notices <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="section tight">
     <div class="container">

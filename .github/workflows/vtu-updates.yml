@@ -1,0 +1,55 @@
+name: VTU updates check
+
+# Every 5 minutes: look for new VTU notices and results (tools/vtuwatch/check.mjs).
+# When something is new, save it to site/src/data/updates.json, push, and redeploy the site.
+# GitHub may start scheduled runs a few minutes late when it is busy.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: vtu-updates
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Checkout (data and checker only)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/vtuwatch
+            site/src/data
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check VTU
+        id: check
+        run: node tools/vtuwatch/check.mjs
+
+      - name: Save and redeploy
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY: ${{ steps.check.outputs.summary }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/src/data/updates.json
+          git commit -m "VTU updates: ${SUMMARY:0:180}"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep $((i * 5))
+          done
+          gh workflow run deploy.yml --ref main

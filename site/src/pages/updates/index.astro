@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import WaIcon from '../../components/WaIcon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { SITE } from '../../config';
+import { updates, results, CATS, fmtDate, badgeClass, sourceUrl, waShareUrl } from '../../lib/updates';
+
+const cats = CATS.filter((c) => updates.some((u) => u.cat === c));
+---
+<Base title="VTU Updates: Circulars, Time Tables, Exam Notices and Results" description="Latest VTU circulars, exam time tables, notifications and results, checked every few minutes from the official VTU website.">
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[{ label: 'VTU updates' }]} />
+      <h1>VTU updates</h1>
+      <p>New circulars, time tables, exam notices and results from VTU's official website, checked every few minutes. Every item links to the official notice.</p>
+      <div class="chips" style="margin-top:20px">
+        <a class="btn btn-wa" href={SITE.whatsapp} target="_blank" rel="noopener"><WaIcon size={18} /> Get updates on WhatsApp</a>
+        <a class="btn btn-light" href={SITE.vtuResultsUrl} target="_blank" rel="noopener">results.vtu.ac.in <Icon name="external" size={16} /></a>
+      </div>
+    </div>
+  </section>
+
+  {results && (
+    <section class="section tight" id="results">
+      <div class="container">
+        <div class="card results-box">
+          <div class="results-head">
+            <span class="card-icon"><Icon name="cap" /></span>
+            <div>
+              <h2>Latest VTU results</h2>
+              {results.updatedOn && <p>VTU's results page was last updated on <b>{results.updatedOn}</b>.</p>}
+            </div>
+          </div>
+          <ul class="results-list">
+            {results.exams.slice(0, 6).map((e) => <li><Icon name="check" size={16} /> {e}</li>)}
+          </ul>
+          <div class="chips">
+            <a class="btn btn-primary" href={SITE.vtuResultsUrl} target="_blank" rel="noopener">Check your result <Icon name="external" size={16} /></a>
+            <a class="btn btn-secondary" href="/calculator/"><Icon name="calculator" size={16} /> Calculate SGPA</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><Icon name="bell" size={14} /> From vtu.ac.in</span>
+          <h2>Latest notices</h2>
+        </div>
+        <div class="chips update-filter" role="group" aria-label="Filter by type">
+          <button type="button" class="chip" aria-pressed="true" data-cat="">All</button>
+          {cats.map((c) => <button type="button" class="chip" aria-pressed="false" data-cat={c}>{c}</button>)}
+        </div>
+      </div>
+      <div class="update-list">
+        {updates.map((u) => (
+          <article class="card update-item" data-cat={u.cat}>
+            <div class="meta"><Icon name="clock" size={14} /> {fmtDate(u.date)} <span class={`badge ${badgeClass(u.cat)}`}>{u.cat}</span></div>
+            <h3>{u.title}</h3>
+            <div class="update-actions">
+              <a class="btn btn-sm btn-secondary" href={sourceUrl(u)} target="_blank" rel="noopener"><Icon name={u.pdf ? 'file' : 'external'} size={16} /> {u.cat === 'Results' ? 'Open results' : 'Official notice'}</a>
+              <a class="btn btn-sm btn-wa" href={waShareUrl(u)} target="_blank" rel="noopener"><WaIcon size={16} /> Share</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="note" style="margin-top:24px"><Icon name="info" /><p>Braintube is not part of VTU. Titles are copied from vtu.ac.in and each item links to the official notice: always check the original before acting on it.</p></div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.update-filter [data-cat]');
+  const items = document.querySelectorAll<HTMLElement>('.update-item');
+  function show(cat: string) {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+    items.forEach((it) => { it.hidden = !!cat && it.dataset.cat !== cat; });
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.cat ?? '')));
+  const want = new URLSearchParams(location.search).get('cat');
+  if (want) show(want);
+</script>

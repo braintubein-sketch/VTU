@@ -1,0 +1,646 @@
+{
+ "session": "Dec 2026 / Jan 2027 semester-end exams",
+ "note": "B.E. 2022 and 2025 schemes only. ** = branch letters, trailing * = elective letter (A, B, C...). skip = no Fixed Questions (language papers).",
+ "sources": [
+  "https://vtu.ac.in/wp-content/uploads/2026/12/TT_UG_PG_D26J27_30_11_2026.pdf",
+  "https://vtu.ac.in/wp-content/uploads/2026/11/RTT_UG_VII_D26J27_04_11_2026.pdf"
+ ],
+ "exams": [
+  {
+   "date": "2026-12-11",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 7,
+   "codes": [
+    "B**701"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 7,
+   "codes": [
+    "B**702"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 7,
+   "codes": [
+    "B**703"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 7,
+   "codes": [
+    "B**714*"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 7,
+   "codes": [
+    "B**755*",
+    "B**715*"
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2025",
+   "sem": 1,
+   "codes": [
+    "1BAIA103"
+   ],
+   "label": "1BAIA103/203"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 3,
+   "codes": [
+    "B**301",
+    "BMAT301",
+    "MATEC301",
+    "BMATELCE301"
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 4,
+   "codes": [
+    "B**401"
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2025",
+   "sem": 1,
+   "codes": [
+    "1BPLC105B",
+    "1BPLC105E"
+   ],
+   "label": "1BPLC105B/205B, 1BPLC105E/205E"
+  },
+  {
+   "date": "2027-01-06",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 3,
+   "codes": [
+    "B**358*"
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 4,
+   "codes": [
+    "B**402"
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2025",
+   "sem": 1,
+   "codes": [
+    "1BPHYC102",
+    "1BPHYM102",
+    "1BPHEC102",
+    "1BPHEE102",
+    "1BPHYS102"
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 3,
+   "codes": [
+    "B**302"
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2025",
+   "sem": 1,
+   "codes": [
+    "1BCHEC102",
+    "1BCHEM102",
+    "1BCHEE102",
+    "1BCHES102"
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 4,
+   "codes": [
+    "B**456*"
+   ]
+  },
+  {
+   "date": "2027-01-12",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 3,
+   "codes": [
+    "B**303"
+   ]
+  },
+  {
+   "date": "2027-01-12",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 5,
+   "codes": [
+    "B**501"
+   ]
+  },
+  {
+   "date": "2027-01-13",
+   "time": "2:00 pm to 3:00 pm",
+   "scheme": "2025",
+   "sem": 1,
+   "codes": [
+    "1BENG106"
+   ],
+   "label": "1BENG106/206"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 4,
+   "codes": [
+    "B**403"
+   ]
+  },
+  {
+   "date": "2027-01-15",
+   "time": "2:00 pm to 3:00 pm",
+   "scheme": "2025",
+   "sem": 1,
+   "codes": [
+    "1BKSK109",
+    "1BKBK109"
+   ],
+   "skip": true
+  },
+  {
+   "date": "2027-01-15",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 3,
+   "codes": [
+    "B**304"
+   ]
+  },
+  {
+   "date": "2027-01-18",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2025",
+   "sem": 3,
+   "codes": [
+    "1BMAT**301"
+   ]
+  },
+  {
+   "date": "2027-01-18",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 6,
+   "codes": [
+    "B**657*"
+   ]
+  },
+  {
+   "date": "2027-01-19",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 3,
+   "codes": [
+    "B**306*"
+   ]
+  },
+  {
+   "date": "2027-01-19",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 5,
+   "codes": [
+    "B**502"
+   ]
+  },
+  {
+   "date": "2027-01-20",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2025",
+   "sem": 1,
+   "codes": [
+    "1BESC104A",
+    "1BESC104B",
+    "1BESC104C",
+    "1BESC104D",
+    "1BESC104E"
+   ]
+  },
+  {
+   "date": "2027-01-20",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 4,
+   "codes": [
+    "BUHK408"
+   ]
+  },
+  {
+   "date": "2027-01-21",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2025",
+   "sem": 3,
+   "codes": [
+    "1B**302"
+   ]
+  },
+  {
+   "date": "2027-01-21",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 6,
+   "codes": [
+    "B**601"
+   ]
+  },
+  {
+   "date": "2027-01-22",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 4,
+   "codes": [
+    "B**405*"
+   ]
+  },
+  {
+   "date": "2027-01-22",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 5,
+   "codes": [
+    "B**503"
+   ]
+  },
+  {
+   "date": "2027-01-25",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2025",
+   "sem": 1,
+   "codes": [
+    "1BMATM101",
+    "1BMATE101",
+    "1BMATC101",
+    "1BMATS101"
+   ]
+  },
+  {
+   "date": "2027-01-27",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2025",
+   "sem": 3,
+   "codes": [
+    "1B**303"
+   ]
+  },
+  {
+   "date": "2027-01-27",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 6,
+   "codes": [
+    "B**602"
+   ]
+  },
+  {
+   "date": "2027-01-28",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2025",
+   "sem": 1,
+   "codes": [
+    "1BCIV105",
+    "1BBEE105",
+    "1BECE105",
+    "1BEME105",
+    "1BEIT105",
+    "1BEBT105",
+    "1BSSA105",
+    "1BEAE105",
+    "1BETX105",
+    "1BECHE105",
+    "1BCTP105"
+   ]
+  },
+  {
+   "date": "2027-01-28",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 4,
+   "codes": [
+    "BBOK407",
+    "BBOC407"
+   ]
+  },
+  {
+   "date": "2027-01-29",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 5,
+   "codes": [
+    "B**515*"
+   ]
+  },
+  {
+   "date": "2027-02-01",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2025",
+   "sem": 3,
+   "codes": [
+    "1B**304"
+   ]
+  },
+  {
+   "date": "2027-02-01",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 6,
+   "codes": [
+    "B**613*"
+   ]
+  },
+  {
+   "date": "2027-02-02",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 5,
+   "codes": [
+    "BRMK557"
+   ]
+  },
+  {
+   "date": "2027-02-02",
+   "time": "9:30 am to 10:30 am",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BIDTK158"
+   ],
+   "label": "BIDTK158/258"
+  },
+  {
+   "date": "2027-02-03",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2025",
+   "sem": 3,
+   "codes": [
+    "1B**305"
+   ]
+  },
+  {
+   "date": "2027-02-03",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 6,
+   "codes": [
+    "B**654*"
+   ]
+  },
+  {
+   "date": "2027-02-04",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 5,
+   "codes": [
+    "BESK508",
+    "BCS508"
+   ]
+  },
+  {
+   "date": "2027-02-04",
+   "time": "9:30 am to 10:30 am",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BENGK106"
+   ],
+   "label": "BENGK106/206"
+  },
+  {
+   "date": "2027-02-05",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 2,
+   "codes": [
+    "BMATM201",
+    "BMATE201",
+    "BMATC201",
+    "BMATS201"
+   ]
+  },
+  {
+   "date": "2027-02-05",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 2,
+   "codes": [
+    "BETCK205*"
+   ]
+  },
+  {
+   "date": "2027-02-08",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 2,
+   "codes": [
+    "BESCK204*"
+   ]
+  },
+  {
+   "date": "2027-02-08",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BETCK105*"
+   ]
+  },
+  {
+   "date": "2027-02-09",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BCHEM102",
+    "BCHEE102",
+    "BCHEC102",
+    "BCHES102"
+   ]
+  },
+  {
+   "date": "2027-02-10",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BESCK104*"
+   ]
+  },
+  {
+   "date": "2027-02-10",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BPOPS103"
+   ],
+   "label": "BPOPS103/203"
+  },
+  {
+   "date": "2027-02-11",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BPHYM102",
+    "BPHYE102",
+    "BPHYC102",
+    "BPHYS102"
+   ]
+  },
+  {
+   "date": "2027-02-12",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BMATM101",
+    "BMATE101",
+    "BMATC101",
+    "BMATS101"
+   ]
+  },
+  {
+   "date": "2027-02-12",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 2,
+   "codes": [
+    "BPLCK205*"
+   ]
+  },
+  {
+   "date": "2027-02-15",
+   "time": "9:30 am to 10:30 am",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BKSKK107",
+    "BKBKK107"
+   ],
+   "skip": true
+  },
+  {
+   "date": "2027-02-15",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BEMEM103"
+   ],
+   "label": "BEMEM103/203"
+  },
+  {
+   "date": "2027-02-16",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BCIVC103"
+   ],
+   "label": "BCIVC103/203"
+  },
+  {
+   "date": "2027-02-16",
+   "time": "2:00 pm to 5:00 pm",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BBEE103"
+   ],
+   "label": "BBEE103/203"
+  },
+  {
+   "date": "2027-02-17",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BPLCK105*"
+   ]
+  },
+  {
+   "date": "2027-02-17",
+   "time": "2:00 pm to 3:00 pm",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BPWSK106"
+   ],
+   "label": "BPWSK106/206"
+  },
+  {
+   "date": "2027-02-18",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BEEE103"
+   ],
+   "label": "BEEE103/203"
+  },
+  {
+   "date": "2027-02-18",
+   "time": "2:00 pm to 3:00 pm",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BSFHK158"
+   ],
+   "label": "BSFHK158/258"
+  },
+  {
+   "date": "2027-02-19",
+   "time": "9:30 am to 10:30 am",
+   "scheme": "2022",
+   "sem": 1,
+   "codes": [
+    "BICOK107"
+   ],
+   "label": "BICOK107/207"
+  }
+ ]
+}
