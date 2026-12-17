@@ -25,11 +25,23 @@ from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame,
                                 NextPageTemplate, PageBreak, PageTemplate, Paragraph, Spacer, Table,
                                 TableStyle)
 
-# ---------- fonts (Windows ships these) ----------
-FONT_DIR = os.path.join(os.environ.get('WINDIR', r'C:\Windows'), 'Fonts')
-for name, file in [('Sans', 'verdana.ttf'), ('Sans-Bold', 'verdanab.ttf'), ('Sans-Italic', 'verdanai.ttf'),
-                   ('Sans-BoldItalic', 'verdanaz.ttf'), ('Mono', 'consola.ttf'), ('Mono-Bold', 'consolab.ttf')]:
-    pdfmetrics.registerFont(TTFont(name, os.path.join(FONT_DIR, file)))
+# ---------- fonts ----------
+# Windows: Verdana + Consolas. Linux/macOS: DejaVu (apt-get install fonts-dejavu-core).
+WIN_FONTS = os.path.join(os.environ.get('WINDIR', r'C:\Windows'), 'Fonts')
+DEJAVU_DIRS = ['/usr/share/fonts/truetype/dejavu', '/usr/share/fonts/dejavu', '/usr/share/fonts/TTF',
+               '/Library/Fonts', os.path.expanduser('~/Library/Fonts')]
+FONT_FILES = {
+    'Sans': ('verdana.ttf', 'DejaVuSans.ttf'), 'Sans-Bold': ('verdanab.ttf', 'DejaVuSans-Bold.ttf'),
+    'Sans-Italic': ('verdanai.ttf', 'DejaVuSans-Oblique.ttf'),
+    'Sans-BoldItalic': ('verdanaz.ttf', 'DejaVuSans-BoldOblique.ttf'),
+    'Mono': ('consola.ttf', 'DejaVuSansMono.ttf'), 'Mono-Bold': ('consolab.ttf', 'DejaVuSansMono-Bold.ttf'),
+}
+for name, (win, dejavu) in FONT_FILES.items():
+    paths = [os.path.join(WIN_FONTS, win)] + [os.path.join(d, dejavu) for d in DEJAVU_DIRS]
+    path = next((p for p in paths if os.path.exists(p)), None)
+    if not path:
+        sys.exit('Font for %s not found. On Linux run: sudo apt-get install fonts-dejavu-core' % name)
+    pdfmetrics.registerFont(TTFont(name, path))
 addMapping('Sans', 0, 0, 'Sans'); addMapping('Sans', 1, 0, 'Sans-Bold')
 addMapping('Sans', 0, 1, 'Sans-Italic'); addMapping('Sans', 1, 1, 'Sans-BoldItalic')
 addMapping('Mono', 0, 0, 'Mono'); addMapping('Mono', 1, 0, 'Mono-Bold')
