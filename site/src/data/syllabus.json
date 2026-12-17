@@ -1990,5 +1990,78 @@
         ]
       }
     ]
+  },
+  "1BAIA103": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to AI; Machine Intelligence; Knowledge Representation",
+        "hours": 8,
+        "topics": [
+          "What AI is, how it works, advantages and disadvantages",
+          "History of AI",
+          "Types of AI: weak, strong, reactive, limited memory, theory of mind, self-aware",
+          "Augmented intelligence, cognitive computing, ML and deep learning",
+          "Machine intelligence and components of intelligence",
+          "Search: BFS, DFS, uniform-cost and heuristic search",
+          "Knowledge representation: logic, rules, semantic networks, frames"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Prompt Engineering",
+        "hours": 8,
+        "topics": [
+          "Introduction and evolution of prompt engineering",
+          "Types of prompts and how prompt engineering works",
+          "Role in communication, advantages and future of LLMs",
+          "Instruction, zero-, one- and few-shot prompting",
+          "Self-consistency and chain-of-thought prompting",
+          "Prompts for creative thinking",
+          "Prompts for effective writing"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Machine Learning",
+        "hours": 8,
+        "topics": [
+          "Techniques in AI and types of machine learning",
+          "Machine learning model",
+          "Regression analysis",
+          "Classification techniques and decision trees",
+          "Clustering: k-means",
+          "Naive Bayes classification",
+          "Neural networks",
+          "Support vector machine (SVM)"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Trends in AI",
+        "hours": 8,
+        "topics": [
+          "AI and ethical concerns",
+          "AI as a Service (AIaaS)",
+          "Recent trends in AI and generative AI",
+          "Expert systems: forward and backward chaining",
+          "Internet of Things (IoT)",
+          "Artificial Intelligence of Things (AIoT)"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Robotics, Drones, No-Code/Low-Code AI and Industrial Applications",
+        "hours": 8,
+        "topics": [
+          "Robotics as an application of AI",
+          "Drones using AI",
+          "No-code AI and low-code AI",
+          "AI in healthcare, finance and retail",
+          "AI in agriculture, education and transportation",
+          "AI in experimentation and multidisciplinary research"
+        ]
+      }
+    ]
   }
 }

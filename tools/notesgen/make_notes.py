@@ -691,7 +691,10 @@ def build(src, out):
             elif kind == 'panel':
                 story.append(bar_table(list_items(gather_list(block)), PANEL_BG, NAVY)); story.append(Spacer(1, 8))
             elif kind == 'note':
-                rows = ([Paragraph(inline(title), S['notetitle'])] if title else []) + list_items(gather_list(block))
+                rows = list_items(gather_list(block))
+                if title:   # title shares a cell with the first paragraph, so it is never left alone at the foot of a page
+                    head = Paragraph(inline(title), S['notetitle'])
+                    rows = [[head, rows[0]]] + rows[1:] if rows else [head]
                 story.append(bar_table(rows, NOTE_BG, GOLD)); story.append(Spacer(1, 8))
         elif st.startswith('|'):
             flush(); rows = []
