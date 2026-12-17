@@ -125,11 +125,17 @@ def draw(group, session):
 def main(src, out_dir):
     data = json.load(open(src, encoding='utf-8'))
     os.makedirs(out_dir, exist_ok=True)
+    manifest = []
     for g in data['groups']:
-        name = f"{g['scheme']} Scheme Sem {g['sem']} - {', '.join(g['branches'])}.png"
-        path = os.path.join(out_dir, re.sub(r'[\\/:*?"<>|]+', '-', name))
+        name = re.sub(r'[\\/:*?"<>|]+', '-', f"{g['scheme']} Scheme Sem {g['sem']} - {', '.join(g['branches'])}.png")
+        path = os.path.join(out_dir, name)
         draw(g, data['session']).save(path)
+        manifest.append({'file': name, 'scheme': g['scheme'], 'sem': g['sem'], 'branches': g['branches'],
+                         'first': g['rows'][0]['date'], 'last': g['rows'][-1]['date'], 'session': data['session']})
         print(path)
+    # read by tools/wabot/bot.mjs to post each image a few days before its first exam
+    with open(os.path.join(out_dir, 'manifest.json'), 'w', encoding='utf-8') as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__':

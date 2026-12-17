@@ -1,0 +1,243 @@
+#!/usr/bin/env node
+// Braintube WhatsApp channel bot. Runs on the owner's PC as a linked device of their WhatsApp
+// (Baileys, unofficial: WhatsApp has no API for channels) and posts into the Braintube channel,
+// one post at a time, spaced out, between 7 AM and 10 PM IST:
+//   1. new VTU notices and results: site/src/data/updates.json on GitHub (vtu-updates.yml, every 5 min)
+//   2. exam alerts with the notes link:  OneDrive/Braintube WhatsApp/Exam alerts, up to 4 days before the exam
+//   3. exam time-table images:           OneDrive/Braintube WhatsApp/Time tables/<date>/, up to 7 days before the first exam
+//   4. Fixed Questions:                  OneDrive/Braintube WhatsApp/Fixed Questions, up to 4 days before the exam
+// Login, state and log live in ~/.braintube-wabot (never in the repo: the auth folder is a WhatsApp login).
+//
+//   node bot.mjs                  run; the first time it shows a QR code on http://127.0.0.1:3939
+//   node bot.mjs --pair 91XXXXXXXXXX   link with an 8-letter code instead of the QR
+//   node bot.mjs --dry-run [--all]     list what it would post now (--all: ignore the time of day), without connecting
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, appendFileSync, rmSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import makeWASocket, { Browsers, DisconnectReason, fetchLatestBaileysVersion, useMultiFileAuthState } from 'baileys';
+import pino from 'pino';
+import QRCode from 'qrcode';
+
+const BOT_DIR = process.env.WABOT_DIR || join(homedir(), '.braintube-wabot');
+const WA_DIR = process.env.WA_DIR || join(homedir(), 'OneDrive', 'Braintube WhatsApp');
+const AUTH = join(BOT_DIR, 'auth');
+const STATE = join(BOT_DIR, 'state.json');
+const LOG = join(BOT_DIR, 'bot.log');
+const LOCK = join(BOT_DIR, 'bot.pid');
+const UPDATES_URL = 'https://raw.githubusercontent.com/braintubein-sketch/VTU/main/site/src/data/updates.json';
+const INVITE = '0029VbBLfm7K5cDDwzRUOc00';
+const CHANNEL = `https://whatsapp.com/channel/${INVITE}`;
+const SITE = 'https://braintube.site';
+
+const GAP_MIN = 4;              // minutes between two posts
+const DAY_CAP = 40;             // posts per IST day at most
+const HOURS = [7, 22];          // post only from 7:00 to 22:00 IST
+const ALERT_DAYS = 4, FIXQ_DAYS = 4, TT_DAYS = 7;
+const QR_PORT = 3939;
+
+const args = process.argv.slice(2);
+const DRY = args.includes('--dry-run');
+const ALL = args.includes('--all');
+const PAIR = args.includes('--pair') ? args[args.indexOf('--pair') + 1]?.replace(/\D/g, '') : null;
+
+mkdirSync(BOT_DIR, { recursive: true });
+const log = (...m) => {
+  const line = `${new Date().toISOString()} ${m.join(' ')}`;
+  console.log(line);
+  if (!DRY) appendFileSync(LOG, line + '\n');
+};
+
+// ---------- time (IST) ----------
+const istNow = () => new Date(Date.now() + 5.5 * 3600e3);
+const istDate = () => istNow().toISOString().slice(0, 10);
+const istHour = () => istNow().getUTCHours() + istNow().getUTCMinutes() / 60;
+const daysUntil = (d) => Math.round((Date.parse(d + 'T00:00:00Z') - Date.parse(istDate() + 'T00:00:00Z')) / 864e5);
+const parseTime = (s) => Date.parse(/Z$|[+-]\d\d:\d\d$/.test(s) ? s : s + '+05:30');
+
+// ---------- state ----------
+const loadState = () => (existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : { posted: {} });
+const saveState = (s) => { if (!DRY) writeFileSync(STATE, JSON.stringify(s, null, 1)); };
+const state = loadState();
+if (!state.updatesSince) { state.updatesSince = new Date().toISOString(); saveState(state); } // never post the backlog
+
+// ---------- what to post ----------
+const fmtDate = (iso) => new Date(parseTime(iso)).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' });
+function updateText(u) {   // same wording as site/src/lib/updates.ts waText()
+  if (u.cat === 'Results') {
+    return ['🎓 *VTU Results Update*', '', u.title, '', '🔗 Check your result: https://results.vtu.ac.in/',
+      `🧮 Calculate SGPA: ${SITE}/calculator/`, '', `👉 All VTU updates: ${SITE}/updates/`].join('\n');
+  }
+  return [`📢 *VTU ${u.cat === 'Circular' ? 'Update' : u.cat}*`, '', `*${u.title}*`, '', `📅 ${fmtDate(u.date)}`,
+    `📄 Official notice: ${u.pdf ?? u.link}`, '', `👉 All VTU updates & free notes: ${SITE}/updates/`].join('\n');
+}
+
+let updatesCache = { at: 0, items: [] };
+async function vtuUpdates() {
+  if (Date.now() - updatesCache.at > 4 * 60e3) {
+    try {
+      const r = await fetch(`${UPDATES_URL}?t=${Date.now()}`, { signal: AbortSignal.timeout(20e3) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      updatesCache = { at: Date.now(), items: (await r.json()).items ?? [] };
+    } catch (e) { log('updates.json not reachable:', e.message); }
+  }
+  const since = Date.parse(state.updatesSince);
+  return updatesCache.items
+    .filter((u) => parseTime(u.added) > since)
+    .sort((a, b) => parseTime(a.added) - parseTime(b.added))
+    .map((u) => ({ key: `u:${u.id}`, prio: 0, when: u.added, label: `VTU ${u.cat}: ${u.title}`, text: updateText(u) }));
+}
+
+const DATED = /^(\d{4}-\d{2}-\d{2}) (\S+) (.+)\.txt$/;
+function datedFiles(dir, prio, kind, within) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((f) => {
+    const m = f.match(DATED);
+    if (!m) return [];
+    const d = daysUntil(m[1]);
+    if (d < 0 || d > within) return [];
+    return [{ key: `${kind}:${f}`, prio, when: m[1], label: `${kind === 'a' ? 'Exam alert' : 'Fixed Questions'}: ${m[2]} ${m[3]} (exam ${m[1]})`, text: readFileSync(join(dir, f), 'utf8').trim() }];
+  });
+}
+
+const ORD = { 1: '1st', 2: '2nd', 3: '3rd' };
+function timeTables() {
+  const root = join(WA_DIR, 'Time tables');
+  if (!existsSync(root)) return [];
+  const folder = readdirSync(root).filter((d) => existsSync(join(root, d, 'manifest.json'))).sort().pop();
+  if (!folder) return [];
+  return JSON.parse(readFileSync(join(root, folder, 'manifest.json'), 'utf8'))
+    .filter((t) => daysUntil(t.last) >= 0 && daysUntil(t.first) <= TT_DAYS)
+    .map((t) => ({
+      key: `t:${t.file}:${t.first}`, prio: 2, when: t.first, label: `Time table: ${t.file}`, image: join(root, folder, t.file),
+      text: [`🗓️ *VTU Exam Time Table*`, `*${ORD[t.sem] ?? t.sem + 'th'} Sem · ${t.scheme} Scheme · ${t.branches.join(', ')}*`,
+        '', `📚 Free notes: ${SITE}/notes/`, `📲 Join for more: ${CHANNEL}`].join('\n'),
+    }));
+}
+
+async function queue() {
+  const items = [
+    ...(await vtuUpdates()),
+    ...datedFiles(join(WA_DIR, 'Exam alerts'), 1, 'a', ALERT_DAYS),
+    ...timeTables(),
+    ...datedFiles(join(WA_DIR, 'Fixed Questions'), 3, 'f', FIXQ_DAYS),
+  ].filter((i) => !state.posted[i.key] && (state.failed?.[i.key] ?? 0) < 3);
+  return items.sort((a, b) => a.prio - b.prio || (a.when < b.when ? -1 : a.when > b.when ? 1 : 0) || (a.key < b.key ? -1 : 1));
+}
+
+const postedToday = () => Object.values(state.posted).filter((t) => new Date(Date.parse(t) + 5.5 * 3600e3).toISOString().slice(0, 10) === istDate()).length;
+const inHours = () => istHour() >= HOURS[0] && istHour() < HOURS[1];
+
+// ---------- dry run ----------
+if (DRY) {
+  const q = await queue();
+  console.log(`${q.length} post(s) waiting. Now ${inHours() ? 'inside' : 'outside'} posting hours (7 AM-10 PM IST); ${postedToday()} posted today of ${DAY_CAP}.`);
+  q.forEach((i, n) => console.log(`${String(n + 1).padStart(2)}. ${i.label}${i.image ? '  [image]' : ''}`));
+  if (args.includes('--show')) for (const i of q.slice(0, 3)) console.log('\n----\n' + i.text);
+  process.exit(0);
+}
+
+// ---------- one bot at a time ----------
+if (existsSync(LOCK)) {
+  const pid = Number(readFileSync(LOCK, 'utf8'));
+  try { process.kill(pid, 0); console.error(`The bot is already running (process ${pid}).`); process.exit(0); } catch { /* stale lock */ }
+}
+writeFileSync(LOCK, String(process.pid));
+const unlock = () => { try { if (Number(readFileSync(LOCK, 'utf8')) === process.pid) rmSync(LOCK); } catch {} };
+process.on('exit', unlock);
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => process.exit(0));
+
+// ---------- QR page (only until linked) ----------
+let currentQr = null, qrServer = null;
+function qrPage() {
+  if (qrServer) return;
+  qrServer = createServer(async (req, res) => {
+    if (req.url === '/qr.png' && currentQr) {
+      res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'no-store' });
+      return res.end(await QRCode.toBuffer(currentQr, { width: 360, margin: 2 }));
+    }
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+    res.end(`<!doctype html><meta name=viewport content="width=device-width"><title>Link Braintube bot</title>
+<body style="font-family:Segoe UI,sans-serif;text-align:center;padding:24px;color:#1f3a5f">
+<h2>Link the Braintube bot to your WhatsApp</h2>
+<p>On your phone: WhatsApp → ⋮ → <b>Linked devices</b> → <b>Link a device</b>, then scan this code.</p>
+${currentQr ? '<img id=q src="/qr.png" width=360 height=360 alt="QR code">' : '<p><b>Linked. You can close this page.</b></p>'}
+<p style="color:#666">The code changes every few seconds; this page refreshes itself.</p>
+<script>setTimeout(()=>location.reload(),4000)</script>`);
+  }).listen(QR_PORT, '127.0.0.1', () => log(`QR code page: http://127.0.0.1:${QR_PORT}`));
+}
+
+// ---------- WhatsApp ----------
+let sock = null, ready = false, channelJid = state.channelJid ?? null, busy = false, pairAsked = false;
+
+async function connect() {
+  const { state: auth, saveCreds } = await useMultiFileAuthState(AUTH);
+  const { version } = await fetchLatestBaileysVersion().catch(() => ({ version: undefined }));
+  sock = makeWASocket({
+    auth, version, logger: pino({ level: 'silent' }), browser: Browsers.windows('Braintube Bot'),
+    markOnlineOnConnect: false, syncFullHistory: false, shouldSyncHistoryMessage: () => false,
+  });
+  sock.ev.on('creds.update', saveCreds);
+  sock.ev.on('connection.update', async (u) => {
+    if (u.qr && !auth.creds.registered) {
+      if (PAIR && !pairAsked) {
+        pairAsked = true;
+        const code = await sock.requestPairingCode(PAIR);
+        log(`PAIRING CODE: ${code}  (WhatsApp → Linked devices → Link a device → Link with phone number instead)`);
+      } else if (!PAIR) { currentQr = u.qr; qrPage(); }
+    }
+    if (u.connection === 'open') {
+      ready = true; currentQr = null;
+      if (qrServer) { qrServer.close(); qrServer = null; }
+      log('Connected to WhatsApp.');
+      try {
+        let meta = await sock.newsletterMetadata('invite', INVITE);
+        // an invite lookup leaves out the viewer's role; a lookup by the channel's id includes it
+        if (meta?.id && !meta.viewer_metadata?.role) meta = { ...meta, ...(await sock.newsletterMetadata('jid', meta.id).catch(() => null)) };
+        const role = meta?.viewer_metadata?.role ?? 'unknown';
+        log(`Channel: ${meta?.thread_metadata?.name?.text ?? '?'} (${meta?.id}), your role: ${role}`);
+        if (/subscriber|guest/i.test(role)) { log('This WhatsApp account only follows the channel and cannot post in it. Not posting.'); channelJid = null; return; }
+        if (!/owner|admin/i.test(role)) log('Role not reported by WhatsApp; posting anyway (WhatsApp refuses posts from non-admins).');
+        channelJid = meta.id; state.channelJid = channelJid; saveState(state);
+      } catch (e) { log('Channel lookup failed:', e.message); }
+    }
+    if (u.connection === 'close') {
+      ready = false;
+      const code = u.lastDisconnect?.error?.output?.statusCode;
+      if (code === DisconnectReason.loggedOut) {
+        log('WhatsApp logged this bot out (removed from Linked devices). Delete', AUTH, 'and run again to link.');
+        process.exit(2);
+      }
+      log(`Connection closed (${code ?? 'no code'}); reconnecting in 15 s.`);
+      setTimeout(() => connect().catch((e) => log('Reconnect failed:', e.message)), 15e3);
+    }
+  });
+}
+
+async function tick() {
+  if (!ready || !channelJid || busy) return;
+  if (!inHours() || postedToday() >= DAY_CAP) return;
+  if (state.lastPostAt && Date.now() - Date.parse(state.lastPostAt) < GAP_MIN * 60e3) return;
+  busy = true;
+  let next;
+  try {
+    [next] = await queue();
+    if (!next) return;
+    const content = next.image ? { image: readFileSync(next.image), caption: next.text } : { text: next.text };
+    await sock.sendMessage(channelJid, content);
+    state.posted[next.key] = state.lastPostAt = new Date().toISOString();
+    saveState(state);
+    log('Posted', next.label);
+  } catch (e) {
+    log('Post failed:', next?.label ?? '', '-', e.message);
+    if (next) { state.failed ??= {}; state.failed[next.key] = (state.failed[next.key] ?? 0) + 1; }  // skipped after 3 tries
+    state.lastPostAt = new Date().toISOString(); saveState(state); // wait a gap before trying again
+  } finally { busy = false; }
+}
+
+// keep running through a bad message or a network hiccup; Baileys reconnects by itself
+process.on('uncaughtException', (e) => log('Error:', e?.stack ?? e));
+process.on('unhandledRejection', (e) => log('Error:', e?.stack ?? e));
+log(`Braintube bot starting (process ${process.pid}).`);
+await connect();
+setInterval(() => tick().catch((e) => log('tick:', e.message)), 60e3);

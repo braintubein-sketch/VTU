@@ -1,0 +1,15 @@
+{
+  "name": "braintube-wabot",
+  "private": true,
+  "type": "module",
+  "description": "Posts VTU updates, time tables, exam alerts and Fixed Questions into the Braintube WhatsApp channel",
+  "scripts": {
+    "start": "node bot.mjs",
+    "dry": "node bot.mjs --dry-run"
+  },
+  "dependencies": {
+    "baileys": "^7.2.3",
+    "pino": "^9.14.0",
+    "qrcode": "^1.5.4"
+  }
+}
