@@ -4,8 +4,8 @@
 // one post at a time, spaced out, between 7 AM and 10 PM IST:
 //   1. new VTU notices and results: site/src/data/updates.json on GitHub (vtu-updates.yml, every 5 min)
 //   2. exam alerts with the notes link:  OneDrive/Braintube WhatsApp/Exam alerts, up to 4 days before the exam
-//   3. exam time-table images:           OneDrive/Braintube WhatsApp/Time tables/<date>/, up to 7 days before the first exam
-//   4. Fixed Questions:                  OneDrive/Braintube WhatsApp/Fixed Questions, up to 4 days before the exam
+// Never the time-table images or the Fixed Questions themselves: the owner wants time tables sent to
+// them only, and Fixed Questions are their own product (the channel gets an 'available' message at most).
 // Login, state and log live in ~/.braintube-wabot (never in the repo: the auth folder is a WhatsApp login).
 //
 //   node bot.mjs                  run; the first time it shows a QR code on http://127.0.0.1:3939
@@ -34,7 +34,7 @@ const SITE = 'https://braintube.site';
 const GAP_MIN = 4;              // minutes between two posts
 const DAY_CAP = 40;             // posts per IST day at most
 const HOURS = [7, 22];          // post only from 7:00 to 22:00 IST
-const ALERT_DAYS = 4, FIXQ_DAYS = 4, TT_DAYS = 7;
+const ALERT_DAYS = 4;
 const QR_PORT = 3939;
 
 const args = process.argv.slice(2);
@@ -43,10 +43,11 @@ const ALL = args.includes('--all');
 const PAIR = args.includes('--pair') ? args[args.indexOf('--pair') + 1]?.replace(/\D/g, '') : null;
 
 mkdirSync(BOT_DIR, { recursive: true });
+const QUIET = args.includes('--quiet');   // started by the login task: no console to print to
 const log = (...m) => {
   const line = `${new Date().toISOString()} ${m.join(' ')}`;
-  console.log(line);
-  if (!DRY) appendFileSync(LOG, line + '\n');
+  if (!DRY) appendFileSync(LOG, line + '\n');   // the file first, so a stuck console can never hide progress
+  if (!QUIET) console.log(line);
 };
 
 // ---------- time (IST) ----------
@@ -97,31 +98,14 @@ function datedFiles(dir, prio, kind, within) {
     if (!m) return [];
     const d = daysUntil(m[1]);
     if (d < 0 || d > within) return [];
-    return [{ key: `${kind}:${f}`, prio, when: m[1], label: `${kind === 'a' ? 'Exam alert' : 'Fixed Questions'}: ${m[2]} ${m[3]} (exam ${m[1]})`, text: readFileSync(join(dir, f), 'utf8').trim() }];
+    return [{ key: `${kind}:${f}`, prio, when: m[1], label: `Exam alert: ${m[2]} ${m[3]} (exam ${m[1]})`, text: readFileSync(join(dir, f), 'utf8').trim() }];
   });
-}
-
-const ORD = { 1: '1st', 2: '2nd', 3: '3rd' };
-function timeTables() {
-  const root = join(WA_DIR, 'Time tables');
-  if (!existsSync(root)) return [];
-  const folder = readdirSync(root).filter((d) => existsSync(join(root, d, 'manifest.json'))).sort().pop();
-  if (!folder) return [];
-  return JSON.parse(readFileSync(join(root, folder, 'manifest.json'), 'utf8'))
-    .filter((t) => daysUntil(t.last) >= 0 && daysUntil(t.first) <= TT_DAYS)
-    .map((t) => ({
-      key: `t:${t.file}:${t.first}`, prio: 2, when: t.first, label: `Time table: ${t.file}`, image: join(root, folder, t.file),
-      text: [`🗓️ *VTU Exam Time Table*`, `*${ORD[t.sem] ?? t.sem + 'th'} Sem · ${t.scheme} Scheme · ${t.branches.join(', ')}*`,
-        '', `📚 Free notes: ${SITE}/notes/`, `📲 Join for more: ${CHANNEL}`].join('\n'),
-    }));
 }
 
 async function queue() {
   const items = [
     ...(await vtuUpdates()),
     ...datedFiles(join(WA_DIR, 'Exam alerts'), 1, 'a', ALERT_DAYS),
-    ...timeTables(),
-    ...datedFiles(join(WA_DIR, 'Fixed Questions'), 3, 'f', FIXQ_DAYS),
   ].filter((i) => !state.posted[i.key] && (state.failed?.[i.key] ?? 0) < 3);
   return items.sort((a, b) => a.prio - b.prio || (a.when < b.when ? -1 : a.when > b.when ? 1 : 0) || (a.key < b.key ? -1 : 1));
 }
