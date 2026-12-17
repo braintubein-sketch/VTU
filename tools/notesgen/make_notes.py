@@ -50,7 +50,7 @@ if _sym:
     pdfmetrics.registerFont(TTFont('Sym', _sym))
 GLYPHS = {n: set(pdfmetrics.getFont(n).face.charToGlyph) for n in ('Sans', 'Mono')}
 SYM_GLYPHS = set(pdfmetrics.getFont('Sym').face.charToGlyph) if _sym else set()
-FIG_SUBST = str.maketrans({'→': '->', '←': '<-', '⇒': '=>', '⇔': '<=>', '∈': 'in', '∇': 'grad '})
+FIG_SUBST = str.maketrans({'→': '->', '←': '<-', '⇒': '=>', '⇔': '<=>', '∈': 'in', '∇': 'grad ', '⟨': '<', '⟩': '>'})
 
 
 def fix_glyphs(text, base='Sans'):
@@ -102,9 +102,10 @@ def inline(text):
     t = text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
     t = re.sub(r'`([^`]+)`', r'<font name="Mono">\1</font>', t)
     t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
-    t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<i>\1</i>', t)
-    t = re.sub(r'\^\{(.+?)\}', r'<super>\1</super>', t)
-    t = re.sub(r'_\{(.+?)\}', r'<sub>\1</sub>', t)
+    # *italic* only when the opening star starts a word (so m_{e}* and ψ* stay literal stars)
+    t = re.sub(r'(?<![^\s(])\*(?=\S)(.+?)(?<=\S)\*(?![^\s.,;:)])', r'<i>\1</i>', t)
+    t = re.sub(r'_\{([^{}]+?)\}', r'<sub>\1</sub>', t)        # subscripts first, so e^{(E − E_{F})/kT} nests
+    t = re.sub(r'\^\{([^{}]+?)\}', r'<super>\1</super>', t)
     return fix_glyphs(t)
 
 
@@ -160,9 +161,14 @@ def arrow(c, x1, y1, x2, y2, color=NAVY, width=0.9, head=5, both=False, dash=Non
         tip(x1, y1, ang + math.pi)
 
 
+def split_cells(line):
+    """Split on '|' but keep '\\|' as a literal bar (for kets like \\|0⟩ in tables and figures)."""
+    return [p.strip().replace('\\|', '|') for p in re.split(r'(?<!\\)\|', line)]
+
+
 def parse_item(line):
     """'Title | body; body2 | color' -> (title, [body...], color)"""
-    parts = [p.strip() for p in line.split('|')]
+    parts = split_cells(line)
     title = parts[0]
     body = [b.strip() for b in parts[1].split(';')] if len(parts) > 1 and parts[1] else []
     color = parts[2] if len(parts) > 2 and parts[2] else None
@@ -438,7 +444,7 @@ def bar_table(rows, bg, bar, pad=(8, 8), left=12):
 
 
 def make_table(rows):
-    data = [[c.strip() for c in r.strip().strip('|').split('|')] for r in rows if not re.match(r'^\|?\s*:?-{2,}', r.strip())]
+    data = [split_cells(re.sub(r'^\||(?<!\\)\|$', '', r.strip())) for r in rows if not re.match(r'^\|?\s*:?-{2,}', r.strip())]
     ncol = max(len(r) for r in data)
     data = [r + [''] * (ncol - len(r)) for r in data]
     lens = [max(min(len(r[i]), 60) for r in data) + 6 for i in range(ncol)]

@@ -1769,5 +1769,85 @@
         ]
       }
     ]
+  },
+  "1BPHYS102": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Quantum Mechanics",
+        "hours": 8,
+        "topics": [
+          "de Broglie hypothesis",
+          "Heisenberg's uncertainty principle and broadening of spectral lines",
+          "Principle of complementarity",
+          "Wave function and Born interpretation",
+          "Time-independent Schrödinger wave equation",
+          "Expectation value, eigenfunctions and eigenvalues",
+          "Particle in a one-dimensional infinite potential well",
+          "Role of higher dimensions",
+          "Finite potential well and quantum tunnelling"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Electrical Properties of Metals and Semiconductors",
+        "hours": 8,
+        "topics": [
+          "Failures of classical free electron theory",
+          "Electron scattering and Matthiessen's rule",
+          "Quantum free electron theory and density of states",
+          "Fermi-Dirac statistics and Fermi energy",
+          "Carrier concentration in a conductor",
+          "Electron concentration in an intrinsic semiconductor",
+          "Fermi level in intrinsic and extrinsic semiconductors",
+          "Hall effect"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Superconductivity",
+        "hours": 8,
+        "topics": [
+          "Zero resistance, persistent current and Meissner effect",
+          "Critical temperature, critical field and critical current (Silsbee effect)",
+          "Cooper pairs and phonon mediation",
+          "Two-fluid model and BCS theory",
+          "Type-I and Type-II superconductors, vortices",
+          "Andreev reflection and Josephson junction",
+          "Flux quantization",
+          "DC and AC SQUID"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Photonics",
+        "hours": 8,
+        "topics": [
+          "Einstein's A and B coefficients and energy density",
+          "Prerequisites for lasing and types of laser",
+          "Semiconductor diode laser",
+          "Attenuators for single-photon sources",
+          "Optical modulators: Pockels and Kerr effects",
+          "Photodetectors: SPAD and SNSPD",
+          "Optical fibre: numerical aperture, V-number, modes, losses",
+          "Mach-Zehnder interferometer"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Quantum Computing",
+        "hours": 8,
+        "topics": [
+          "Moore's law and limitations of VLSI",
+          "Classical vs quantum computation",
+          "Qubit, Bloch sphere and Dirac notation",
+          "Types of qubits and superconducting qubits",
+          "Anharmonicity and the charge qubit",
+          "Pauli, phase (S, T) and Hadamard gates",
+          "CNOT gate, entanglement and Bell states",
+          "Predicting outputs of gate combinations"
+        ]
+      }
+    ]
   }
 }
