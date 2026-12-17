@@ -5,9 +5,11 @@
 //   FIXQ_DIR, default ~/OneDrive/Braintube WhatsApp/Fixed Questions
 //     sets/<CODE>.json                       {"title": "...", "modules": [["q1", ...], ...]}
 //     <YYYY-MM-DD> <CODE> <Subject>.txt      message to paste into the channel
+// Exam alerts with the subject's Braintube notes link are channel-only too:
+//   ~/OneDrive/Braintube WhatsApp/Exam alerts/<YYYY-MM-DD> <CODE> <Subject>.txt
 //
 //   node tools/vtuwatch/fixq.mjs pending [days] [--json]  papers in the next N days (default 6) without a set
-//   node tools/vtuwatch/fixq.mjs drafts [days]            write the .txt messages for the next N days
+//   node tools/vtuwatch/fixq.mjs drafts [days]            write Fixed Questions and exam-alert messages for the next N days
 //
 // The exam time table is tools/vtuwatch/exams.json: ** = branch letters, trailing * = elective letter.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
@@ -19,6 +21,8 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const SITE_DATA = join(HERE, '..', '..', 'site', 'src', 'data');
 const DIR = process.env.FIXQ_DIR || join(homedir(), 'OneDrive', 'Braintube WhatsApp', 'Fixed Questions');
 const SETS = join(DIR, 'sets');
+const ALERTS = process.env.ALERTS_DIR || join(DIR, '..', 'Exam alerts');
+const NOTES = join(HERE, '..', '..', 'site', 'public', 'assets', 'notes');
 const SITE = 'https://braintube.site';
 const CHANNEL = 'https://whatsapp.com/channel/0029VbBLfm7K5cDDwzRUOc00';
 
@@ -67,6 +71,22 @@ function message(p, set) {
   return lines.join('\n') + '\n';
 }
 
+function alertMessage(p) {
+  const files = readdirSync(join(NOTES, p.code)).filter((f) => f.toLowerCase().endsWith('.pdf')).length;
+  return [
+    '📢 *EXAM ALERT*',
+    `*${p.label} – ${index.get(p.code)?.name ?? p.code}*`,
+    `🗓️ Exam: ${fmtDate(p.date)}, ${p.time}`,
+    '',
+    `📚 Free notes${files > 1 ? ` (all ${files} modules)` : ''}:`,
+    `👉 ${SITE}/subjects/${p.code.toLowerCase()}/`,
+    '',
+    '✅ Read online or download the PDF. Share with your friends!',
+    '',
+    `📲 Join for more: ${CHANNEL}`
+  ].join('\n') + '\n';
+}
+
 if (cmd === 'pending') {
   const pending = papers.filter((p) => !getSet(p.code)).map((p) => {
     const info = index.get(p.code);
@@ -96,7 +116,18 @@ if (cmd === 'pending') {
     console.log(`${existing.has(safe) ? 'updated' : 'NEW    '}  ${p.date <= postBy ? 'post now ' : 'later    '}  ${join(DIR, safe)}`);
     written++;
   }
-  console.log(`${written} message file(s) in ${DIR} (post each one 3-4 days before its exam date in the file name).`);
+  console.log(`${written} Fixed Questions message file(s) in ${DIR} (post each one 3-4 days before its exam date in the file name).`);
+  // exam alerts with the notes link, for subjects that have Braintube notes
+  mkdirSync(ALERTS, { recursive: true });
+  let alerts = 0;
+  for (const p of papers) {
+    if (!existsSync(join(NOTES, p.code))) continue;
+    const name = `${p.date} ${p.code} ${index.get(p.code)?.name ?? ''}`.trim().replace(/[\\/:*?"<>|]+/g, '-').slice(0, 120) + '.txt';
+    writeFileSync(join(ALERTS, name), alertMessage(p));
+    console.log(`ALERT    ${p.date <= postBy ? 'post now ' : 'later    '}  ${join(ALERTS, name)}`);
+    alerts++;
+  }
+  console.log(`${alerts} exam-alert message file(s) in ${ALERTS}.`);
 } else {
   console.error('usage: fixq.mjs pending|drafts [days] [--json]');
   process.exit(1);
