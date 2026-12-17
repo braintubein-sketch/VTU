@@ -1,12 +1,15 @@
 ---
 // Private posting desk for the Braintube WhatsApp channel: not linked anywhere, not indexed,
-// no ads. Shows ready-to-copy messages for new VTU updates. (Fixed Questions are never put on
+// no ads. Shows ready-to-copy messages for new VTU updates and exam alerts with notes links. (Fixed Questions are never put on
 // the website: they are prepared locally by tools/vtuwatch/fixq.mjs and posted only in the channel.)
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { updates, waText, fmtDate } from '../../lib/updates';
+import { examAlerts, alertText, fmtExamDate } from '../../lib/exams';
 
 const recent = updates.slice(0, 25);
+// yesterday onwards, so a build just after midnight still has today's exams; the script below picks the 4-day window
+const alerts = await examAlerts(new Date(Date.now() - 86400e3).toISOString().slice(0, 10));
 ---
 <Base title="WhatsApp posting desk" noindex ads={false}>
   <section class="section tight">
@@ -21,6 +24,19 @@ const recent = updates.slice(0, 25);
           <details class="card desk-item" data-added={u.added} data-kind="upd">
             <summary><span class="desk-date">{fmtDate(u.date)}</span> <span class={`badge ${u.cat === 'Results' ? 'badge-green' : 'badge-plain'}`}>{u.cat}</span> <span class="desk-title">{u.title}</span></summary>
             <pre class="desk-msg">{waText(u)}</pre>
+            <button type="button" class="btn btn-wa btn-sm" data-copy><Icon name="file" size={16} /> Copy</button>
+          </details>
+        ))}
+      </div>
+
+      <h2 class="desk-h"><Icon name="book" size={18} /> Exam alerts with notes link <span class="badge badge-amber" data-count="exam"></span></h2>
+      <p class="muted small" style="margin:-4px 0 12px">Subjects with Braintube notes whose exam is in the next 4 days.</p>
+      <p class="muted small" data-empty="exam" hidden>No exams with Braintube notes in the next 4 days.</p>
+      <div class="desk-list">
+        {alerts.map((a) => (
+          <details class="card desk-item" data-exam={a.date} data-kind="exam">
+            <summary><span class="desk-date">Exam {fmtExamDate(a.date)}</span> <span class="badge badge-amber">{a.files} PDFs</span> <span class="desk-title">{a.label} – {a.title}</span></summary>
+            <pre class="desk-msg">{alertText(a)}</pre>
             <button type="button" class="btn btn-wa btn-sm" data-copy><Icon name="file" size={16} /> Copy</button>
           </details>
         ))}
@@ -47,15 +63,20 @@ const recent = updates.slice(0, 25);
 
 <script>
   const now = new Date();
-    const since = now.getTime() - 3 * 86400e3;
-  const shown = { upd: 0 } as Record<string, number>;
+  const since = now.getTime() - 3 * 86400e3;
+  const ist = (t: number) => new Date(t + 5.5 * 3600e3).toISOString().slice(0, 10);
+  const today = ist(now.getTime());
+  const in4 = ist(now.getTime() + 4 * 86400e3);
+  const shown = { upd: 0, exam: 0 } as Record<string, number>;
   document.querySelectorAll<HTMLElement>('.desk-item').forEach((el) => {
     const kind = el.dataset.kind!;
-    const keep = Date.parse(el.dataset.added!) >= since;
+    const keep = kind === 'upd'
+      ? Date.parse(el.dataset.added!) >= since
+      : el.dataset.exam! >= today && el.dataset.exam! <= in4;
     el.hidden = !keep;
     if (keep) shown[kind]++;
   });
-  for (const k of ['upd']) {
+  for (const k of ['upd', 'exam']) {
     const c = document.querySelector<HTMLElement>(`[data-count="${k}"]`);
     if (c) c.textContent = String(shown[k]);
     document.querySelector<HTMLElement>(`[data-empty="${k}"]`)!.hidden = shown[k] > 0;
