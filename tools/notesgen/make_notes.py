@@ -107,6 +107,10 @@ def inline(text):
     t = re.sub(r'(?<![^\s(])\*(?=\S)(.+?)(?<=\S)\*(?![^\s.,;:)])', r'<i>\1</i>', t)
     t = re.sub(r'_\{([^{}]+?)\}', r'<sub>\1</sub>', t)        # subscripts first, so e^{(E − E_{F})/kT} nests
     t = re.sub(r'\^\{([^{}]+?)\}', r'<super>\1</super>', t)
+    # x̄, ȳ (centroids, means): Verdana has no y-macron and a combining macron from the fallback font
+    # lands off-centre, so draw the bar as an underline raised above the letter
+    bar = r'<u offset="0.72*F" width="0.06*F">\1</u>'
+    t = re.sub('([A-Za-z])̄', bar, t.replace('ȳ', 'ȳ').replace('ā', 'ā'))
     return fix_glyphs(t)
 
 

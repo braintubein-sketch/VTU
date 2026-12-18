@@ -2063,5 +2063,77 @@
         ]
       }
     ]
+  },
+  "1BESC104A": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Building Science",
+        "hours": 8,
+        "topics": [
+          "Importance and scope of civil engineering: surveying, structural, geotechnical, water resources, transportation and environmental engineering",
+          "Construction planning and project management",
+          "Types and uses of bricks and stones",
+          "Types and uses of cement, structural steel and wood",
+          "Types and uses of concrete",
+          "Structural elements: foundation, plinth, lintel, chejja, masonry wall",
+          "Structural elements: column, beam, slab, flooring and staircase"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Sustainable Built Environment",
+        "hours": 8,
+        "topics": [
+          "Emerging materials: AAC blocks, bamboo and recycled plastics",
+          "Material selection criteria",
+          "Durability and sustainability",
+          "Smart city concept",
+          "Green building materials",
+          "Rating systems IGBC, LEED and GRIHA for new buildings: purpose and key highlights",
+          "Point system with differential weightage"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Force Systems",
+        "hours": 8,
+        "topics": [
+          "Concept of idealisation",
+          "System of forces",
+          "Principle of transmissibility of a force",
+          "Resolution and composition of forces",
+          "Law of parallelogram of forces",
+          "Concurrent and non-concurrent coplanar force systems",
+          "Moment of forces and couple",
+          "Varignon's theorem: numerical examples"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Equilibrium and Support Reactions",
+        "hours": 8,
+        "topics": [
+          "Free body diagram and equations of equilibrium",
+          "Lami's theorem",
+          "Equilibrium of coplanar concurrent and non-concurrent force systems",
+          "Types of loadings, beams and supports",
+          "Statically determinate and indeterminate structures",
+          "Support reactions of statically determinate beams: numerical examples"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Centroid of Plane Areas",
+        "hours": 8,
+        "topics": [
+          "Introduction to centroid",
+          "Centroid of rectangle and triangle by integration",
+          "Centroid of circle, semicircle and quadrant by integration",
+          "Centroid of composite areas",
+          "Centroid of simple built-up sections: numerical examples"
+        ]
+      }
+    ]
   }
 }
