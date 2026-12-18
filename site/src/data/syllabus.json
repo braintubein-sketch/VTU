@@ -2352,5 +2352,71 @@
         ]
       }
     ]
+  },
+  "1BESC104E": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Data Storage and Data Manipulation",
+        "hours": 8,
+        "topics": [
+          "Bits and their storage; main memory; mass storage",
+          "Representing information as bit patterns",
+          "The binary system; storing integers; storing fractions",
+          "Computer architecture and machine language",
+          "Program execution and arithmetic/logic instructions",
+          "Communicating with other devices"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Operating Systems and Algorithms",
+        "hours": 8,
+        "topics": [
+          "History of operating systems",
+          "Operating system architecture",
+          "Coordinating the machine's activities",
+          "Handling competition among processes",
+          "Security",
+          "Concept, representation and discovery of algorithms"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Networking, the Internet, Cybersecurity and IT Ethics",
+        "hours": 8,
+        "topics": [
+          "Network fundamentals; the Internet; the World Wide Web",
+          "Internet protocols and security",
+          "Cybersecurity: overview and history of events",
+          "Basic information security model; cyber hygiene; teams in cybersecurity",
+          "Ethical issues: ownership rules; ethics and online content"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Software Engineering and Database Systems",
+        "hours": 8,
+        "topics": [
+          "The software engineering discipline and the software life cycle",
+          "Software engineering methodologies",
+          "Modularity and tools of the trade",
+          "Database fundamentals",
+          "The relational model"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "HTML, Website Development and Computer Graphics",
+        "hours": 8,
+        "topics": [
+          "What is HTML?",
+          "Cascading Style Sheets (CSS)",
+          "Website design and storyboarding; structure of a website",
+          "Scope of computer graphics; overview of 3D graphics",
+          "Modelling and rendering"
+        ]
+      }
+    ]
   }
 }
