@@ -2208,5 +2208,80 @@
         ]
       }
     ]
+  },
+  "1BESC104C": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Power Supplies and Amplifiers",
+        "hours": 8,
+        "topics": [
+          "Block diagram of a DC power supply",
+          "Half-wave, bi-phase and bridge rectifiers",
+          "Reservoir and smoothing circuits; improved ripple filters",
+          "Voltage regulators; output resistance and voltage regulation",
+          "Voltage doubler and switched-mode power supplies",
+          "Types of amplifiers; gain, input and output resistance",
+          "Frequency response, bandwidth and phase shift",
+          "Negative feedback"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Oscillators and Operational Amplifiers",
+        "hours": 8,
+        "topics": [
+          "Positive feedback and the condition for oscillation",
+          "Ladder network and Wien bridge oscillators",
+          "Single-stage astable oscillator",
+          "Crystal-controlled oscillators",
+          "Operational amplifier parameters and characteristics",
+          "Operational amplifier configurations",
+          "Operational amplifier circuits"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Analog and Digital Communication Schemes",
+        "hours": 8,
+        "topics": [
+          "Modern communication system: source, transducer, transmitter, channel, noise, receiver",
+          "Concept of modulation",
+          "Radio wave propagation: ground, space and sky waves",
+          "Types of communication systems",
+          "Amplitude modulation and angle modulation",
+          "Advantages of digital communication; multiplexing",
+          "Digital modulation: ASK, FSK and PSK"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Embedded Systems",
+        "hours": 8,
+        "topics": [
+          "Definition; embedded vs general computing systems",
+          "Classification and major application areas",
+          "Purpose of an embedded system",
+          "Microprocessors, GPP vs ASIP, microcontrollers",
+          "Microprocessor vs microcontroller, DSP, RISC vs CISC",
+          "Memory: ROM",
+          "Sensors, actuators, LED and 7-segment LED display"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Boolean Algebra, Logic Circuits and Combinational Logic",
+        "hours": 8,
+        "topics": [
+          "Binary numbers and number base conversions",
+          "1's and 2's complements",
+          "Basic definitions, theorems and properties of Boolean algebra",
+          "Boolean functions; canonical and standard forms",
+          "Digital logic gates",
+          "Combinational logic design procedure",
+          "Half adder and full adder"
+        ]
+      }
+    ]
   }
 }
