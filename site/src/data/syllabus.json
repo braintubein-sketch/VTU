@@ -2135,5 +2135,78 @@
         ]
       }
     ]
+  },
+  "1BESC104B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Power Generation and DC Circuits",
+        "hours": 8,
+        "topics": [
+          "Conventional and non-conventional energy sources",
+          "Single-line diagram of the power supply system: generation, transmission and distribution",
+          "Definition of power grid",
+          "Ohm's law and Kirchhoff's laws",
+          "Analysis of series, parallel and series-parallel circuits",
+          "Power and energy: problems"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Single-Phase and Three-Phase AC Circuits",
+        "hours": 8,
+        "topics": [
+          "Generation of single-phase AC; equation of AC voltage and current",
+          "Average value, RMS value, form factor and peak factor",
+          "Voltage and current relationships in R, L and C",
+          "Active, reactive and apparent power; power factor",
+          "R-L, R-C and R-L-C series circuits and parallel circuits",
+          "Generation of three-phase systems; star and delta connections",
+          "Line and phase values; balanced and unbalanced source and load",
+          "Three-phase power: problems with balanced loads"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "DC Generators and DC Motors",
+        "hours": 8,
+        "topics": [
+          "DC generator: principle of operation and constructional details",
+          "Induced EMF expression and types of generators",
+          "Relation between induced EMF and terminal voltage: problems",
+          "DC motor: principle of operation, back EMF and its significance",
+          "Torque equation and types of motors",
+          "Characteristics and speed control of DC shunt motor",
+          "Applications of DC motors: problems"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Transformers and Three-Phase Induction Motors",
+        "hours": 8,
+        "topics": [
+          "Necessity and principle of operation of transformers",
+          "Constructional features of single-phase transformers",
+          "EMF equation",
+          "Losses and their variation with load; efficiency at different loads",
+          "Rotating magnetic field and principle of operation of induction motors",
+          "Squirrel-cage and wound-rotor construction",
+          "Slip and its significance: problems and applications"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Domestic Wiring, Electricity Bill and Electrical Safety",
+        "hours": 8,
+        "topics": [
+          "Two-way and three-way control of loads",
+          "Unit of electrical energy and power ratings of household appliances",
+          "Two-part electricity tariff",
+          "Working principle of fuse and MCB: merits and demerits",
+          "Electric shock and safety precautions",
+          "Earthing: plate earthing and pipe earthing"
+        ]
+      }
+    ]
   }
 }
