@@ -7,6 +7,13 @@ services:
     buildCommand: npm install
     startCommand: npm start
     rootDir: ./
+    # Redeploy only when the API itself changes: website, notes, tools and the
+    # automatic VTU-update commits never touch the server.
+    buildFilter:
+      paths:
+        - server/**
+        - package.json
+        - package-lock.json
     envVars:
       - key: NODE_ENV
         value: production
