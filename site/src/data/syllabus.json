@@ -2283,5 +2283,74 @@
         ]
       }
     ]
+  },
+  "1BESC104D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Mechanical Engineering and its Applications",
+        "hours": 8,
+        "topics": [
+          "Streams in mechanical engineering and their relevance",
+          "Role of mechanical engineers in real problems; careers",
+          "Pelton turbine and centrifugal pump",
+          "Vehicle systems: steering, brake and gear systems; power steering",
+          "Flying machines: classification, drone parts and working",
+          "Refrigeration and air-conditioning principles"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Engines, Future Mobility and Power Transmission",
+        "hours": 8,
+        "topics": [
+          "Petrol and diesel engines; working of four-stroke engines; applications",
+          "Electric and hybrid vehicles and their components",
+          "Advantages and disadvantages of EVs and hybrids",
+          "Classification of gears",
+          "Simple and compound gear trains",
+          "Automatic and CVT transmissions"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Engineering Materials, Composites and Smart Materials",
+        "hours": 8,
+        "topics": [
+          "Classification of engineering materials",
+          "Ferrous metals: types, properties and applications",
+          "Non-ferrous metals: types, properties and applications",
+          "Composites: constituents, classification, matrix and reinforcement materials",
+          "Advantages, disadvantages and applications of composites",
+          "Smart materials: piezoelectric materials, MR fluids, shape memory alloys"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Manufacturing Processes, Machine Tools, CNC and 3D Printing",
+        "hours": 8,
+        "topics": [
+          "Manufacturing overview, classification and process selection",
+          "Principles of welding, soldering and brazing",
+          "Lathe: turning, facing, knurling",
+          "Drilling machine: drilling, reaming, tapping",
+          "Milling machine: end milling, face milling",
+          "CNC: components, advantages and applications",
+          "Basic principles of 3D printing"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Advances in Mechanical Engineering",
+        "hours": 8,
+        "topics": [
+          "Automation: definition, types and basic elements",
+          "Mechatronics: definition, elements and examples",
+          "Potentiometer, capacitive sensor and optical encoders",
+          "Need for integration of technologies",
+          "ADAS (advanced driver assistance systems)"
+        ]
+      }
+    ]
   }
 }
