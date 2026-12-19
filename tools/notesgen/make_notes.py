@@ -101,6 +101,9 @@ S = {
 def inline(text):
     """Escape and apply **bold**, *italic*, `code`, ^{sup}, _{sub}."""
     t = text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    # backslash escapes \* \_ \\ \` print the literal character and keep it out of the markup below
+    # (C operators such as * and identifiers such as INT_MAX would otherwise turn into italics/subscripts)
+    t = re.sub(r'\\([\\*_`])', lambda m: '\x00%d\x00' % ord(m.group(1)), t)
     t = re.sub(r'`([^`]+)`', r'<font name="Mono">\1</font>', t)
     t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
     # *italic* only when the opening star starts a word (so m_{e}* and ψ* stay literal stars)
@@ -111,6 +114,7 @@ def inline(text):
     # lands off-centre, so draw the bar as an underline raised above the letter
     bar = r'<u offset="0.72*F" width="0.06*F">\1</u>'
     t = re.sub('([A-Za-z])̄', bar, t.replace('ȳ', 'ȳ').replace('ā', 'ā'))
+    t = re.sub('\x00(\\d+)\x00', lambda m: chr(int(m.group(1))), t)   # restore backslash-escaped characters
     return fix_glyphs(t)
 
 
@@ -582,14 +586,15 @@ def bar_table(rows, bg, bar, pad=(8, 8), left=12):
     return t
 
 
-def make_table(rows):
+def make_table(rows, width=None):
     data = [split_cells(re.sub(r'^\||(?<!\\)\|$', '', r.strip())) for r in rows if not re.match(r'^\|?\s*:?-{2,}', r.strip())]
     ncol = max(len(r) for r in data)
     data = [r + [''] * (ncol - len(r)) for r in data]
     lens = [max(min(len(r[i]), 60) for r in data) + 6 for i in range(ncol)]
     tot = sum(lens)
-    widths = [max(58, CW * l / tot) for l in lens]
-    scale = CW / sum(widths)
+    width = width or CW
+    widths = [max(58, width * l / tot) for l in lens]
+    scale = width / sum(widths)
     widths = [w * scale for w in widths]
     cells = []
     for ri, r in enumerate(data):
@@ -631,6 +636,24 @@ def list_items(lines):
             out.append(Paragraph(inline(text), S['num'], bulletText='%d.' % n))
         else:
             out.append(Paragraph(inline(text), S['small']))
+    return out
+
+
+def box_rows(block):
+    """Contents of a note or panel box: markdown tables (a header row followed by a |---| row)
+    become real tables; everything else becomes paragraphs and list items."""
+    out, text, i = [], [], 0
+    while i < len(block):
+        s = block[i].strip()
+        if s.startswith('|') and i + 1 < len(block) and re.match(r'^\|?\s*:?-{2,}', block[i + 1].strip()):
+            out += list_items(gather_list(text)); text = []
+            rows = []
+            while i < len(block) and block[i].strip().startswith('|'):
+                rows.append(block[i]); i += 1
+            out.append(make_table(rows, CW - 26)); out.append(Spacer(1, 3))
+            continue
+        text.append(block[i]); i += 1
+    out += list_items(gather_list(text))
     return out
 
 
@@ -693,9 +716,9 @@ def build(src, out):
                 cap = Paragraph('Figure %s.%d %s' % (meta['module'], fig_no, inline(title)), S['caption'])
                 story.append(Spacer(1, 4)); story.append(KeepTogether([Figure(block), cap]))
             elif kind == 'panel':
-                story.append(bar_table(list_items(gather_list(block)), PANEL_BG, NAVY)); story.append(Spacer(1, 8))
+                story.append(bar_table(box_rows(block), PANEL_BG, NAVY)); story.append(Spacer(1, 8))
             elif kind == 'note':
-                rows = list_items(gather_list(block))
+                rows = box_rows(block)
                 if title:   # title shares a cell with the first paragraph, so it is never left alone at the foot of a page
                     head = Paragraph(inline(title), S['notetitle'])
                     rows = [[head, rows[0]]] + rows[1:] if rows else [head]

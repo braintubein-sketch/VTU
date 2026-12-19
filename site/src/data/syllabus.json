@@ -92,66 +92,81 @@
     "modules": [
       {
         "num": 1,
-        "title": "Linear Algebra",
-        "hours": 10,
+        "title": "Probability Distributions",
+        "hours": 12,
         "topics": [
-          "Matrices",
-          "Eigenvalues",
-          "Eigenvectors",
-          "Diagonalization",
-          "LU Decomposition"
+          "Review of basic probability theory",
+          "Random variables (discrete and continuous); probability mass and density functions",
+          "Mathematical expectation, mean and variance",
+          "Binomial, Poisson and normal distributions (mean and SD derivations for binomial and Poisson)",
+          "Exponential distribution"
         ]
       },
       {
         "num": 2,
-        "title": "Calculus",
-        "hours": 8,
+        "title": "Joint Probability Distribution and Markov Chain",
+        "hours": 12,
         "topics": [
-          "Partial Derivatives",
-          "Multiple Integrals",
-          "Vector Calculus"
+          "Joint probability distribution of two discrete random variables",
+          "Expectation, covariance and correlation",
+          "Stochastic processes, probability vectors and stochastic matrices",
+          "Regular stochastic matrices and Markov chains",
+          "Higher transition probabilities",
+          "Stationary distribution of regular Markov chains and absorbing states"
         ]
       },
       {
         "num": 3,
-        "title": "Probability",
-        "hours": 8,
+        "title": "Statistical Inference 1",
+        "hours": 12,
         "topics": [
-          "Random Variables",
-          "Distributions",
-          "Bayes Theorem"
+          "Sampling distribution and standard error",
+          "Testing of hypothesis and levels of significance",
+          "Tests of significance and confidence limits",
+          "Simple sampling of attributes",
+          "Test of significance for large samples; comparison of large samples"
         ]
       },
       {
         "num": 4,
-        "title": "Statistics",
-        "hours": 8,
+        "title": "Statistical Inference 2",
+        "hours": 12,
         "topics": [
-          "Mean",
-          "Variance",
-          "Regression",
-          "Correlation"
+          "Sampling variables and the central limit theorem",
+          "Confidence limits for an unknown mean",
+          "Test of significance for means of two small samples",
+          "Student's t distribution",
+          "Chi-square distribution as a test of goodness of fit",
+          "F distribution"
         ]
       },
       {
         "num": 5,
-        "title": "Graph Theory",
-        "hours": 8,
+        "title": "Design of Experiments and ANOVA",
+        "hours": 12,
         "topics": [
-          "Graphs",
-          "Trees",
-          "Shortest Paths",
-          "Network Flow"
+          "Principles of experimentation in design",
+          "Completely randomised design and randomised block design",
+          "The ANOVA technique and its basic principle",
+          "One-way and two-way ANOVA",
+          "Latin square design",
+          "Analysis of covariance"
         ]
       }
     ],
     "objectives": [
-      "Apply linear algebra in computing",
-      "Solve probability problems",
-      "Analyze statistical data",
-      "Apply graph theory concepts"
+      "Introduce random variables, probability distributions and specific discrete and continuous distributions with applications in computer science",
+      "Provide the principles of statistical inference and the basics of hypothesis testing",
+      "Determine whether an input has a statistically significant effect on a system's response through ANOVA"
     ],
-    "outcomes": []
+    "outcomes": [
+      "Explain the basic concepts of probability, random variables and probability distributions",
+      "Apply suitable probability distribution models for a given scenario",
+      "Apply discrete-time Markov chains and n-step transition probabilities to solve problems",
+      "Use statistical methodology and tools in engineering problem solving",
+      "Compute confidence intervals for the mean of a population",
+      "Apply the ANOVA test to engineering problems"
+    ]
   },
   "BCS302": {
     "modules": [
