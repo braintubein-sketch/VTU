@@ -20,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 import makeWASocket, { Browsers, DisconnectReason, fetchLatestBaileysVersion, useMultiFileAuthState } from 'baileys';
 import pino from 'pino';
 import QRCode from 'qrcode';
+import { vtuPosts, vtuResults } from '../vtuwatch/vtu.mjs';
 
 const BOT_DIR = process.env.WABOT_DIR || join(homedir(), '.braintube-wabot');
 const WA_DIR = process.env.WA_DIR || join(homedir(), 'OneDrive', 'Braintube WhatsApp');
@@ -86,14 +87,48 @@ async function vtuUpdates() {
     try {
       const r = await fetch(`${UPDATES_URL}?t=${Date.now()}`, { signal: AbortSignal.timeout(20e3) });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      updatesCache = { at: Date.now(), items: (await r.json()).items ?? [] };
+      const j = await r.json();
+      updatesCache = { at: Date.now(), items: j.items ?? [], results: j.results ?? null };
     } catch (e) { log('updates.json not reachable:', e.message); }
   }
   const since = Date.parse(state.updatesSince);
   return updatesCache.items
     .filter((u) => parseTime(u.added) > since)
+    .filter((u) => !(u.cat === 'Results' && state.vtuResults))   // results come from the direct check below
     .sort((a, b) => parseTime(a.added) - parseTime(b.added))
     .map((u) => ({ key: `u:${u.id}`, prio: 0, when: u.added, label: `VTU ${u.cat}: ${u.title}`, text: updateText(u) }));
+}
+
+// Direct check of vtu.ac.in and results.vtu.ac.in from this PC, every 5 minutes, with the same rules as
+// the website's checker (tools/vtuwatch/vtu.mjs). GitHub runs the website's checker only every few hours,
+// and results.vtu.ac.in refuses GitHub's servers altogether, so the channel must not depend on it.
+let directCache = { at: 0, items: [] };
+async function directUpdates() {
+  if (Date.now() - directCache.at < 5 * 60e3) return directCache.items;
+  directCache.at = Date.now();
+  const since = Date.parse(state.updatesSince), items = [];
+  try {
+    for (const it of await vtuPosts()) {
+      if (parseTime(it.date) <= since) continue;
+      items.push({ key: `u:${it.id}`, prio: 0, when: it.date, label: `VTU ${it.cat}: ${it.title}`, text: updateText(it) });
+    }
+  } catch (e) { log('vtu.ac.in not reachable:', e.message); }
+  try {
+    const r = await vtuResults();
+    // start from the last results the website recorded, so a change it missed is still announced
+    const prev = state.vtuResults ?? updatesCache.results;
+    if (!prev) { state.vtuResults = r; saveState(state); }
+    else if (r.updatedOn !== prev.updatedOn || r.exams.join('|') !== prev.exams.join('|')) {
+      const fresh = r.exams.filter((e) => !prev.exams.includes(e));
+      const title = fresh.length ? `VTU results announced: ${fresh.join('; ')}` : `VTU results updated${r.updatedOn ? ` on ${r.updatedOn}` : ''}`;
+      state.pendingResults = { key: `r:${r.updatedOn ?? ''}|${fresh.join('|')}`, title, date: new Date().toISOString() };
+      state.vtuResults = { updatedOn: r.updatedOn, exams: r.exams }; saveState(state);
+    } else if (!state.vtuResults) { state.vtuResults = { updatedOn: r.updatedOn, exams: r.exams }; saveState(state); }
+  } catch (e) { log('results.vtu.ac.in not reachable:', e.message); }
+  const p = state.pendingResults;
+  if (p) items.push({ key: p.key, prio: 0, when: p.date, label: `VTU Results: ${p.title}`, text: updateText({ cat: 'Results', title: p.title }) });
+  directCache.items = items;
+  return items;
 }
 
 const DATED = /^(\d{4}-\d{2}-\d{2}) (\S+) (.+)\.txt$/;
@@ -147,8 +182,9 @@ function fixqAvailable() {
 }
 
 async function queue() {
+  const github = await vtuUpdates();   // fetched first: it also supplies the website's last results
   const items = [
-    ...(await vtuUpdates()),
+    ...new Map([...github, ...(await directUpdates())].map((i) => [i.key, i])).values(),
     ...datedFiles(join(WA_DIR, 'Exam alerts'), 1, 'a', ALERT_DAYS),
     ...fixqAvailable(),
   ].filter((i) => !state.posted[i.key] && (state.failed?.[i.key] ?? 0) < 3);
