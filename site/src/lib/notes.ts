@@ -15,6 +15,7 @@ export interface NoteFile {
   fileName: string;
   size: string;
   pages: number;
+  created: string;   // ISO date the PDF was made (its creation date, else the file time)
 }
 
 const NOTES_DIR = path.join(process.cwd(), 'public', 'assets', 'notes');
@@ -22,13 +23,25 @@ const NOTES_DIR = path.join(process.cwd(), 'public', 'assets', 'notes');
 const formatSize = (bytes: number) =>
   bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
-async function pageCount(file: string): Promise<number> {
+async function pdfInfo(file: string): Promise<{ pages: number; created: string }> {
+  const fallback = fs.statSync(file).mtime.toISOString();
   try {
     const doc = await PDFDocument.load(fs.readFileSync(file), { ignoreEncryption: true, updateMetadata: false });
-    return doc.getPageCount();
+    return { pages: doc.getPageCount(), created: doc.getCreationDate()?.toISOString() ?? fallback };
   } catch {
-    return 0;
+    return { pages: 0, created: fallback };
   }
+}
+
+/** When a subject's notes were added: the creation date of its oldest PDF (rebuilding one module
+ *  later does not make the subject look new). */
+export const addedDate = (files: NoteFile[]): string => files.reduce((m, f) => (f.created < m ? f.created : m), files[0]?.created ?? '');
+
+/** Subjects with notes, newest first. */
+export async function getNotesNewestFirst(): Promise<{ code: string; files: NoteFile[]; added: string }[]> {
+  return [...(await getAllNotes()).entries()]
+    .map(([code, files]) => ({ code, files, added: addedDate(files) }))
+    .sort((a, b) => (b.added > a.added ? 1 : b.added < a.added ? -1 : a.code.localeCompare(b.code)));
 }
 
 let cache: Promise<Map<string, NoteFile[]>> | null = null;
@@ -54,7 +67,7 @@ export function getAllNotes(): Promise<Map<string, NoteFile[]>> {
           url: `/assets/notes/${dir.name}/${encodeURIComponent(name)}`,
           fileName: name,
           size: formatSize(fs.statSync(full).size),
-          pages: await pageCount(full)
+          ...(await pdfInfo(full))
         });
       }
       files.sort((a, b) => (a.module ?? 99) - (b.module ?? 99));

@@ -5,12 +5,12 @@ import WaIcon from '../components/WaIcon.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config';
 import { SCHEMES, branches, semestersFor, subjectIndex, subjectUrl, type SchemeId } from '../lib/catalog';
-import { getAllNotes } from '../lib/notes';
+import { getNotesNewestFirst } from '../lib/notes';
 import { updates, fmtDate } from '../lib/updates';
 
-const notes = await getAllNotes();
-const withNotes = [...notes.entries()]
-  .map(([code, files]) => ({ info: subjectIndex.get(code), files }))
+// newest first, so "Latest notes" and the hero card show the most recently added subjects
+const withNotes = (await getNotesNewestFirst())
+  .map(({ code, files }) => ({ info: subjectIndex.get(code), files }))
   .filter((x) => x.info);
 const featured = withNotes[0];
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);

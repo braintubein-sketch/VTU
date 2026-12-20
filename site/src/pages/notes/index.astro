@@ -4,33 +4,34 @@ import Icon from '../../components/Icon.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import { SITE } from '../../config';
 import { subjectIndex, subjectUrl, getBranch } from '../../lib/catalog';
-import { getAllNotes } from '../../lib/notes';
+import { getNotesNewestFirst } from '../../lib/notes';
 
-const all = await getAllNotes();
-const items = [...all.entries()]
-  .map(([code, files]) => ({ s: subjectIndex.get(code), files }))
-  .filter((x) => x.s)
-  .sort((a, b) => a.s!.code.localeCompare(b.s!.code));
+// newest first; subjects added in the last 7 days get a "New" badge
+const items = (await getNotesNewestFirst())
+  .map(({ code, files, added }) => ({ s: subjectIndex.get(code), files, added }))
+  .filter((x) => x.s);
+const isNew = (iso: string) => Date.now() - Date.parse(iso) < 7 * 864e5;
+const fmtAdded = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
 ---
 <Base title="Free VTU Notes – Module-wise PDFs" description="All free module-wise VTU notes on Braintube. Read online or download the PDFs, organised by subject code.">
   <section class="page-hero">
     <div class="container">
       <Crumbs items={[{ label: 'Notes' }]} />
       <h1>VTU notes library</h1>
-      <p>Every subject with notes on Braintube. Read them online or download the PDFs, free.</p>
+      <p>Every subject with notes on Braintube, newest first. Read them online or download the PDFs, free.</p>
     </div>
   </section>
   <section class="section tight">
     <div class="container">
       <div class="grid grid-3">
-        {items.map(({ s, files }) => {
+        {items.map(({ s, files, added }) => {
           const where = [...new Set(s!.offered.map((o) => `${getBranch(o.branch)!.short} · Sem ${o.sem}`))].slice(0, 3).join(', ');
           return (
             <a class="card card-link post-card" href={subjectUrl(s!.code)}>
-              <span class="badge badge-brand code" style="align-self:flex-start">{s!.code}</span>
+              <span style="display:flex;gap:6px;align-self:flex-start"><span class="badge badge-brand code">{s!.code}</span>{isNew(added) && <span class="badge badge-green">New</span>}</span>
               <h3 style="margin-top:12px">{s!.name}</h3>
               <p>{where}</p>
-              <p style="margin-top:6px">{files.length} PDFs · {files.reduce((n, f) => n + f.pages, 0)} pages</p>
+              <p style="margin-top:6px">{files.length} PDFs · {files.reduce((n, f) => n + f.pages, 0)} pages · added {fmtAdded(added)}</p>
               <span class="card-foot">Open notes <Icon name="arrow-right" size={16} /></span>
             </a>
           );
