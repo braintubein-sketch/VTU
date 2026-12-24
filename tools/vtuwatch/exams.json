@@ -3,7 +3,8 @@
  "note": "B.E. 2022 and 2025 schemes only. ** = branch letters, trailing * = elective letter (A, B, C...). skip = no Fixed Questions (language papers).",
  "sources": [
   "https://vtu.ac.in/wp-content/uploads/2026/12/TT_UG_PG_D26J27_30_11_2026.pdf",
-  "https://vtu.ac.in/wp-content/uploads/2026/11/RTT_UG_VII_D26J27_04_11_2026.pdf"
+  "https://vtu.ac.in/wp-content/uploads/2026/11/RTT_UG_VII_D26J27_04_11_2026.pdf",
+  "https://vtu.ac.in/wp-content/uploads/2026/12/RTT_15JanHol_D26J27.pdf"
  ],
  "exams": [
   {
@@ -193,26 +194,6 @@
    ]
   },
   {
-   "date": "2027-01-15",
-   "time": "2:00 pm to 3:00 pm",
-   "scheme": "2025",
-   "sem": 1,
-   "codes": [
-    "1BKSK109",
-    "1BKBK109"
-   ],
-   "skip": true
-  },
-  {
-   "date": "2027-01-15",
-   "time": "9:30 am to 12:30 pm",
-   "scheme": "2022",
-   "sem": 3,
-   "codes": [
-    "B**304"
-   ]
-  },
-  {
    "date": "2027-01-18",
    "time": "2:00 pm to 5:00 pm",
    "scheme": "2025",
@@ -372,6 +353,26 @@
    "sem": 5,
    "codes": [
     "B**515*"
+   ]
+  },
+  {
+   "date": "2027-01-30",
+   "time": "2:00 pm to 3:00 pm",
+   "scheme": "2025",
+   "sem": 1,
+   "codes": [
+    "1BKSK109",
+    "1BKBK109"
+   ],
+   "skip": true
+  },
+  {
+   "date": "2027-01-30",
+   "time": "9:30 am to 12:30 pm",
+   "scheme": "2022",
+   "sem": 3,
+   "codes": [
+    "B**304"
    ]
   },
   {
