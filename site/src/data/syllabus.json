@@ -4842,5 +4842,82 @@
     ],
     "objectives": [],
     "outcomes": []
+  },
+  "1BPLC105E": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Algorithms, Overview of C, Data Types and Input/Output",
+        "hours": 8,
+        "topics": [
+          "Art of programming through algorithms and flowcharts",
+          "History and importance of C, basic structure of C programs, programming style",
+          "Compiling and executing a C program",
+          "Character set, C tokens, keywords and identifiers, constants, variables, data types",
+          "Declaration of variables, assigning values to variables, symbolic constants",
+          "Variables declared as constant and volatile",
+          "Input/output statements in C"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Operators, Decision Making, Branching and Looping",
+        "hours": 8,
+        "topics": [
+          "Arithmetic, relational, logical, assignment, increment and decrement, and conditional operators",
+          "Precedence of arithmetic operators",
+          "Simple if, if-else, nesting of if-else, else-if ladder",
+          "The switch statement, the ?: operator, the goto statement",
+          "while, do and for loops",
+          "Jumps in loops"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Arrays and Strings",
+        "hours": 8,
+        "topics": [
+          "Declaration and initialization of one-dimensional and two-dimensional arrays",
+          "Example programs using arrays",
+          "Declaring and initializing string variables",
+          "Reading strings from the terminal, writing strings to the screen",
+          "Arithmetic operations on characters",
+          "Comparison of two strings, string-handling functions"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "User-defined Functions",
+        "hours": 8,
+        "topics": [
+          "Need for user-defined functions, a multi-function program",
+          "Elements of user-defined functions, definition of functions",
+          "Return values and their types, function calls, function declaration",
+          "No arguments and no return values",
+          "Arguments but no return values",
+          "Nesting of functions"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Structures and Pointers",
+        "hours": 8,
+        "topics": [
+          "Defining a structure, declaring and accessing structure variables and members, structure initialization",
+          "Copying and comparing structure variables",
+          "Array of structures, arrays within structures",
+          "Understanding pointers, accessing the address of a variable",
+          "Declaring and initializing pointer variables, accessing variables through a pointer"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": [
+      "Explain the basic structure of a C program and its simple constructs",
+      "Use decision-making and loop statements to solve simple problems",
+      "Write programs with arrays and strings for real problems",
+      "Divide a solution into user-defined functions",
+      "Write programs with structures and pointers"
+    ]
   }
 }
