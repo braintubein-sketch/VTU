@@ -14,6 +14,12 @@ the module notes, so that an answer never differs from the notes:
   @2 from Text .. Other    from the line that starts with "Text" to the line that starts with "Other"
   @q BMATEC301 4.1         a whole question (heading and answer) of another subject's simp.md
 
+Changes to the copied text of the question they stand in (worked examples are numbered again in every question):
+
+  @no 10                   leave out worked example 10
+  @drop Text               leave out the paragraph, list item, table or box that starts with "Text"
+  @sub old => new          replace words
+
 Usage: python simp.py CODE [CODE ...]
 """
 import os
@@ -93,6 +99,9 @@ def expand(code):
         if m:
             out += [''] + question(*m.groups()) + ['']
             continue
+        if re.match(r'^@(no|drop|sub) ', line):
+            out.append(line)
+            continue
         m = re.match(r'^@(\w+/)?(\d) (sec|ex|fig|table|from) (.+)$', line)
         if not m:
             if line.startswith('@'):
@@ -117,7 +126,38 @@ def expand(code):
             i = n.find(a, 'text')
             got = n.lines[i:n.find(b, 'text', i + 1 if a == b else i) + 1]
         out += [''] + got + ['']
-    return re.sub(r'\n{3,}', '\n\n', '\n'.join(out))
+    parts = re.split(r'(?m)^(?=#{1,2} )', '\n'.join(out))
+    return re.sub(r'\n{3,}', '\n\n', ''.join(tidy(p) for p in parts))
+
+
+def tidy(q):
+    """Apply the @no, @drop and @sub lines of one question and number its worked examples from 1."""
+    todo = re.findall(r'(?m)^@(no|drop|sub) (.+)$', q)
+    q = re.sub(r'(?m)^@(no|drop|sub) .+\n?', '', q)
+    for what, arg in todo:
+        arg, old = arg.strip(), q
+        if what == 'no':
+            q = re.sub(r'(?ms)^:::note Example %s\b.*?^:::$\n?' % arg, '', q, count=1)
+        elif what == 'drop':
+            i = q.find('\n' + arg)
+            if i >= 0:
+                rest = q[i + 1:]
+                if rest.startswith(':::'):
+                    k = re.search(r'(?m)^:::$', rest).end()
+                elif re.match(r'- |\d+\. ', rest):
+                    k = (rest + '\n').index('\n')
+                else:
+                    k = (rest + '\n\n').index('\n\n')
+                q = q[:i + 1] + rest[k:].lstrip('\n' if not re.match(r'- |\d+\. ', rest) else '')
+        else:
+            a, b = arg.split(' => ')
+            q = q.replace(a.strip(), b.strip())
+        if q == old:
+            raise SystemExit('nothing to change for @%s %s in %s' % (what, arg, q[:70]))
+    nos = re.findall(r'(?m)^:::note Example (\d+)\b', q)
+    new = {o: str(i + 1) for i, o in enumerate(nos)}
+    q = re.sub(r'\bExample (\d+)\b', lambda m: ('Example ' + new[m.group(1)] if len(nos) > 1 else 'Example') if m.group(1) in new else m.group(0), q)
+    return q
 
 
 def report(code, text):
@@ -137,7 +177,7 @@ def report(code, text):
         counts.setdefault(mod, []).append('Q%d %dm %dw%s' % (q, marks, words, ' +%dfig' % figs if figs else ''))
         if words + 60 * figs < 18 * marks or words > 75 * marks:
             print('  M%d Q%d: %d words for %d marks' % (mod, q, words, marks))
-        for r in re.findall(r'.{0,40}(?:\bExamples? \d+|\bFigures? \d|\bSections? \d|\bModules? \d|\bWorked|\babove\b|\bearlier\b|\bin the figure).{0,30}', plain):
+        for r in re.findall(r'.{0,40}(?:(?<!:::note )\bExamples? \d+|\bFigures? \d|\bSections? \d|\bModules? \d|\bWorked|\babove\b|\bearlier\b|\bin the figure).{0,30}', plain):
             print('  M%d Q%d refers to: %s' % (mod, q, r.strip()))
     for m, c in counts.items():
         print('  M%d: %s' % (m, ', '.join(c)))
