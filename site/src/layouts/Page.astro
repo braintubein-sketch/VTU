@@ -5,7 +5,7 @@ import Crumbs from '../components/Crumbs.astro';
 interface Props { title: string; heading?: string; intro?: string; description?: string; updated?: string; }
 const { title, heading = title, intro, description, updated } = Astro.props;
 ---
-<Base title={title} description={description ?? intro}>
+<Base title={title} description={description ?? intro} ads={false}>
   <section class="page-hero">
     <div class="container narrow">
       <Crumbs items={[{ label: heading }]} />

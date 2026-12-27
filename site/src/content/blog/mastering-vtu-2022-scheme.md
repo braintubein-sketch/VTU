@@ -1,30 +1,78 @@
 ---
-title: "Mastering the VTU 2022 Scheme: A Comprehensive Guide"
-description: "A comprehensive guide to mastering the VTU 2022 scheme for engineering students. Learn about CIE, SEE, and credit systems."
+title: "VTU 2022 Scheme Explained: Credits, CIE, SEE, Passing Marks and Grades"
+description: "How the VTU 2022 scheme works: credits, CIE and SEE marks, the minimum you need to pass, the question paper pattern, grade points and SGPA, with worked examples."
 date: 2026-01-28
+updated: 2026-12-27
 author: "Braintube Editorial"
 ---
-The Visvesvaraya Technological University (VTU) introduced the 2022 Scheme with several significant changes aimed at aligning engineering education with modern industry requirements. Whether you are a first-year student just starting your journey or a senior transitioning through the semesters, understanding the nuances of this scheme is crucial for academic success.
+If you joined a VTU engineering college between 2022 and 2024, you are in the 2022 scheme. This guide explains how your marks are made up, what you need to pass, and how marks turn into an SGPA. The rules below are the ones printed in VTU's own syllabus documents.
 
-## Understanding the Credit System
+## Credits: why some subjects matter more
 
-One of the most important aspects of the 2022 scheme is the credit-based system. Each subject is assigned a specific number of credits based on its importance and the number of contact hours per week. Typically, core subjects carry 4 credits, while electives and labs carry fewer. To graduate, a student must accumulate a total of around 160 credits over four years.
+Every course has a number of credits, and the whole B.E. degree adds up to 160. Most core theory subjects carry 3 or 4 credits, labs usually carry 1, and the final-year project and internship carry the most.
 
-## CIE vs. SEE: The Balancing Act
+Credits decide how strongly a subject pulls your SGPA. A weak grade in a 4-credit subject costs you four times as much as the same grade in a 1-credit lab, so give your study hours to subjects in roughly the same proportion.
 
-The evaluation is divided into Continuous Internal Evaluation (CIE) and Semester End Examination (SEE). In the 2022 scheme, the weightage is often 50:50. This means your performance in internal tests, assignments, and mini-projects is just as important as the final exam.
+## CIE and SEE: two halves of 50
 
--   **CIE (50 Marks):** Scaled from three internal tests, assignments, and quizzes.
--   **SEE (50 Marks):** The final theory exam conducted by VTU.
+Each theory course is worth 100 marks:
 
-## Tips for Excelling in the 2022 Scheme
+- **CIE (Continuous Internal Evaluation), 50 marks:** the internal tests, assignments and other work your college evaluates during the semester.
+- **SEE (Semester End Examination), 50 marks:** the VTU exam. You write a three-hour paper for 100 marks, and the score is scaled down to 50.
 
-To stay ahead, you need a structured approach to your studies. Here are some proven strategies:
+Some subjects are "integrated" courses with a lab inside them, such as Microcontrollers or Operating Systems. There, half of the CIE comes from the theory part and half from the lab part, and you must do reasonably well in both.
 
-1.  **Focus on Internal Tests:** Since CIE accounts for 50% of your grade, never take internal tests lightly. Scoring high in CIE reduces the pressure during SEE.
-2.  **Utilize the Syllabus Fully:** VTU provides detailed syllabus copies. Use them as a checklist to ensure you haven't missed any topics.
-3.  **Practice Previous Years' Papers:** Even with a new scheme, several topics repeat. Practicing papers can help you understand the question pattern.
+## What you need to pass
 
-## Conclusion
+You must meet all three conditions in a theory course:
 
-The VTU 2022 scheme is designed to be student-friendly but requires consistent effort. By understanding the credit system and focusing on both CIE and SEE, you can achieve a stellar CGPA. Stay tuned to Braintube for more subject-specific guides and notes!
+| Part | Minimum |
+|---|---|
+| CIE | 20 out of 50 |
+| SEE | 18 out of 50 (about 36 out of 100 on the paper) |
+| Total | 40 out of 100 |
+
+The total is where students get caught. Someone with 20 in CIE and 18 in SEE has cleared both parts but has only 38 in total, which is a fail. If your CIE is close to 20, aim for at least 40 out of 100 on the exam paper.
+
+## The question paper pattern
+
+The paper has ten full questions of 20 marks each, two from every module. You answer one full question from each module, five in all. A question can have up to three parts, and the parts may come from different topics of the same module.
+
+So leaving out one module costs you a full 20 marks, and there is no extra choice elsewhere to make up for it. Preparing one strong question from every module is safer than preparing three modules perfectly.
+
+## Grades and grade points
+
+| Marks out of 100 | Grade | Grade points |
+|---|---|---|
+| 90 to 100 | O | 10 |
+| 80 to 89 | A+ | 9 |
+| 70 to 79 | A | 8 |
+| 60 to 69 | B+ | 7 |
+| 55 to 59 | B | 6 |
+| 50 to 54 | C | 5 |
+| 40 to 49 | P | 4 |
+| Below 40 | F | 0 |
+
+## How SGPA is worked out
+
+Multiply the credits of each subject by its grade points, add them up, and divide by the total credits.
+
+For example, take four subjects with 4, 3, 3 and 1 credits, and grade points 8, 9, 7 and 10:
+
+- 4 × 8 = 32
+- 3 × 9 = 27
+- 3 × 7 = 21
+- 1 × 10 = 10
+
+The sum is 90 and the credits add up to 11, so the SGPA is 90 ÷ 11 = 8.18.
+
+You can skip the arithmetic with our [SGPA calculator](/calculator/), which already has the subjects and credits of each branch and semester.
+
+## Using the scheme to plan your semester
+
+1. Open your branch and semester on the [2022 scheme page](/2022/) and note the credits of each subject.
+2. Read the module-wise syllabus once at the start, and again two weeks before each internal test.
+3. Aim for 40 or more in CIE. It makes the final exam far less stressful.
+4. In the last month, prepare one question from every module first, then the second.
+
+VTU can revise its regulations, so treat the notices on [vtu.ac.in](https://vtu.ac.in/) and your college's exam section as the final word.

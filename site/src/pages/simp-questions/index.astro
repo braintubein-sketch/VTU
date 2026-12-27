@@ -1,0 +1,69 @@
+---
+// All SIMP books, in the order of the VTU time table.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import WaIcon from '../../components/WaIcon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { SITE } from '../../config';
+import { subjectIndex, getBranch } from '../../lib/catalog';
+import { getAllNotes, noteUrl } from '../../lib/notes';
+import { simpQuestions } from '../../lib/text';
+import { nextExam, examDate } from '../../lib/exams';
+
+const books = [...(await getAllNotes())]
+  .flatMap(([code, files]) => {
+    const f = files.find((x) => x.simp && x.code === code);
+    const s = subjectIndex.get(code);
+    return f && s ? [{ s, f, exam: nextExam(code), modules: simpQuestions(code) }] : [];
+  })
+  .sort((a, b) => (a.exam?.date ?? '9999').localeCompare(b.exam?.date ?? '9999') || a.s.code.localeCompare(b.s.code));
+const days = [...new Set(books.map((b) => b.exam?.date ?? ''))].map((d) => ({ d, list: books.filter((b) => (b.exam?.date ?? '') === d) }));
+const where = (s: (typeof books)[number]['s']) =>
+  [...new Set(s.offered.map((o) => `${getBranch(o.branch)!.short} · Sem ${o.sem}`))].slice(0, 4).join(', ');
+const ld = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'VTU SIMP questions with answers', url: `${SITE.url}/simp-questions/`,
+  mainEntity: { '@type': 'ItemList', itemListElement: books.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: `${b.s.code} ${b.s.name} important questions`, url: new URL(noteUrl(b.f), SITE.url).href })) }
+};
+---
+<Base title="VTU SIMP Questions with Answers – 2022 & 2025 Scheme" description="VTU SIMP (super important) questions with full answers, module by module, for CSE, ISE, AI & ML, Data Science, ECE, EEE, Mechanical and Civil. Read online or download the free PDF." jsonLd={ld}>
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[{ label: 'SIMP questions' }]} />
+      <h1>VTU SIMP questions with answers</h1>
+      <p>The super important questions of every module, each with a full answer you can write in the exam. Arranged by exam date, free to read or download.</p>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="container">
+      {days.map(({ d, list }) => (
+        <>
+          <h2 class="simp-day">{d ? `Exam on ${examDate(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}` : 'More subjects'}</h2>
+          <div class="grid grid-3" style="margin-bottom:34px">
+            {list.map(({ s, f, exam, modules }) => (
+              <a class="card card-link post-card" href={noteUrl(f)}>
+                <span style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge-brand code">{s.code}</span>{exam && <span class="badge badge-amber">{exam.time.split(' to ')[0]}</span>}</span>
+                <h3 style="margin-top:12px">{s.name}</h3>
+                <p>{where(s)}</p>
+                <p style="margin-top:8px;font-size:.88rem">{modules.slice(0, 5).map((m) => m.title.replace(/^Module \d+:\s*/, '')).join(' · ')}</p>
+                <span class="card-foot">Read questions and answers <Icon name="arrow-right" size={16} /></span>
+              </a>
+            ))}
+          </div>
+        </>
+      ))}
+      <div class="cta-band">
+        <div>
+          <h2>Know when your subject is added</h2>
+          <p>Follow the WhatsApp channel for new notes, SIMP questions and VTU updates.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-wa btn-lg" href={SITE.whatsapp} target="_blank" rel="noopener"><WaIcon size={18} /> Join WhatsApp</a>
+          <a class="btn btn-light btn-lg" href="/notes/"><Icon name="book" size={18} /> All VTU notes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .simp-day { font-size: 1.3rem; margin: 0 0 16px; }
+</style>

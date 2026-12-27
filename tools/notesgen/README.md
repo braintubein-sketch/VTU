@@ -38,3 +38,11 @@ Front matter: `code`, `subject`, `scheme`, `module`, `title`, `syllabus`.
 
 Colours: blue, cream, pink, green, lav, grey. Write a literal `|` inside tables and figure labels as `\|`.
 Symbols missing from Verdana (→, ∇, ∈, ⟨⟩ ...) are drawn with Segoe UI Symbol (DejaVu on Linux).
+
+## Text on the website
+
+`python -X utf8 web.py [CODE ...]` turns the same Markdown into the text shown on the subject pages
+(`site/src/data/text/<CODE>/module-N.html`, `simp-questions.html`, `simp.json`), with the figures as SVG.
+Run it after the PDFs of a subject are copied to `site/public/assets/notes/<CODE>/`, and commit both.
+Search engines read this text; the PDF alone gives them almost nothing.
+A subject that has only PDFs can have a short hand-written `summary-N.html` beside its module N.

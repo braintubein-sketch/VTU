@@ -1,0 +1,447 @@
+<h2 id="s1">3.1 Overview of C Compilers and Optimization</h2>
+<p>A C compiler has to translate a C function <b>literally</b> into assembler so that it works for <b>all possible inputs</b>. In practice many inputs never occur, but the compiler does not know this. So a programmer who understands how the compiler works on ARM can write C source that compiles to <b>smaller and faster code</b>.</p>
+<ul><li><b>Optimising code takes time and reduces readability.</b> So optimise only the functions that are executed often and matter for performance. Use a <b>profiler</b> to find these functions. Document the optimisations with comments.</li><li>The compiler must be <b>conservative</b>: it must consider every value a variable may take and every possible memory access.</li></ul>
+<div class="bx tip"><p class="bt">Example 1 (what the compiler cannot know)</p><pre>void clear(char *data, int N)
+{
+    for (; N &gt; 0; N--)
+    {
+        *data = 0;
+        data++;
+    }
+}</pre><p>The compiler does <b>not</b> know:</p><ul><li>whether <b>N can be 0</b> on entry, so it must test N before the first iteration;</li><li>whether the <b>pointer is four-byte aligned</b>, so it must store one byte at a time (STRB) and cannot use STR to clear four bytes at once;</li><li>whether <b>N is a multiple of four</b>, so it cannot unroll the loop into groups of four.</li></ul><p>A programmer who knows these facts can pass them on: use an <code>int *</code> pointer and a word count, or write a do-while loop.</p></div>
+<p>The examples below assume an ARMv4 or later core and show the kind of code an ARM compiler generates. Cycle counts are for the <b>ARM7TDMI</b>: LDR 3 cycles, STR 2, taken branch 3, most data processing instructions 1.</p>
+<figure><svg viewBox="0 0 493.3 156" role="img" aria-label="Where C code can help the ARM compiler" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="107.3" height="58" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="67.7" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Data types</text><text x="67.7" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">int for local variables</text><text x="67.7" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">char and short only in</text><text x="67.7" y="62" font-size="6.9" fill="#1d1d1f" text-anchor="middle">memory</text><rect x="133.3" y="14" width="107.3" height="58" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="187" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Loops</text><text x="187" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">count down to zero</text><text x="187" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">do-while</text><text x="187" y="62" font-size="6.9" fill="#1d1d1f" text-anchor="middle">unroll</text><rect x="252.6" y="14" width="107.3" height="58" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="306.3" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Registers</text><text x="306.3" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">at most 12 local variables</text><text x="306.3" y="57.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">in a loop</text><rect x="372" y="14" width="107.3" height="58" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="425.6" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Function calls</text><text x="425.6" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">four arguments or fewer</text><text x="425.6" y="57.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">pass a structure pointer</text><rect x="14" y="84" width="107.3" height="58" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="67.7" y="105" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Pointer aliasing</text><text x="67.7" y="118.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">copy repeated values to a</text><text x="67.7" y="127.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">local variable</text><rect x="133.3" y="84" width="107.3" height="58" rx="4" fill="#ededed" stroke="#1f3a5f" stroke-width="0.8"/><text x="187" y="109.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Structures</text><text x="187" y="122.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">smallest elements first</text><rect x="252.6" y="84" width="107.3" height="58" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="306.3" y="105" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Portability</text><text x="306.3" y="118.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">char sign, alignment,</text><text x="306.3" y="127.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">endianness</text><rect x="372" y="84" width="107.3" height="58" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="425.6" y="105" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Profiling</text><text x="425.6" y="118.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">optimise only the important</text><text x="425.6" y="127.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">functions</text></svg><figcaption>Where C code can help the ARM compiler</figcaption></figure>
+<h2 id="s2">3.2 Basic C Data Types</h2>
+<p>ARM processors have <b>32-bit registers and 32-bit data processing operations</b>. The architecture is a RISC <b>load-store</b> architecture: values are loaded from memory into registers before they are processed. No arithmetic or logical instruction manipulates values in memory directly.</p>
+<div class="tw"><table><thead><tr><th>Architecture</th><th>Instruction</th><th>Action</th></tr></thead><tbody><tr><td>Before ARMv4</td><td>LDRB / STRB</td><td>Load an unsigned 8-bit value / store a byte</td></tr><tr><td>Before ARMv4</td><td>LDR / STR</td><td>Load / store a 32-bit value</td></tr><tr><td>ARMv4</td><td>LDRSB</td><td>Load a signed 8-bit value</td></tr><tr><td>ARMv4</td><td>LDRH / LDRSH</td><td>Load an unsigned / signed 16-bit value</td></tr><tr><td>ARMv4</td><td>STRH</td><td>Store a 16-bit value</td></tr><tr><td>ARMv5</td><td>LDRD / STRD</td><td>Load / store a 64-bit value</td></tr></tbody></table></div>
+<p>Loads of 8-bit or 16-bit values <b>extend the value to 32 bits</b> before writing to a register: unsigned values are <b>zero-extended</b>, signed values are <b>sign-extended</b>. So casting a loaded value to int costs no extra instruction. A store of 8 or 16 bits selects the lowest 8 or 16 bits of the register.</p>
+<p><b>C compiler data type mappings:</b></p>
+<div class="tw"><table><thead><tr><th>C data type</th><th>Implementation on ARM</th></tr></thead><tbody><tr><td>char</td><td><b>Unsigned</b> 8-bit byte</td></tr><tr><td>short</td><td>Signed 16-bit halfword</td></tr><tr><td>int</td><td>Signed 32-bit word</td></tr><tr><td>long</td><td>Signed 32-bit word</td></tr><tr><td>long long</td><td>Signed 64-bit double word</td></tr></tbody></table></div>
+<p>ARM C compilers define <b>char as unsigned</b>, because early ARM processors were poor at loading signed 8-bit values. This can cause problems when porting code from another processor.</p>
+<div class="bx tip"><p class="bt">Example 2 (an infinite loop caused by unsigned char)</p><pre>char i;
+for (i = 10; i &gt;= 0; i--)     /* on ARM i is never negative */
+{
+    /* loop body */
+}</pre><p>When i is 0 and is decremented, it becomes 255, so <code>i &gt;= 0</code> is <b>always true</b> and the loop never ends. The compiler warns: "unsigned comparison with 0". Declare i as <b>signed char</b> or, better, as <b>int</b>.</p></div>
+<h3>3.2.1 Local variable types</h3>
+<p>Although ARM can load and store 8-, 16- and 32-bit data efficiently, its <b>data processing operations are 32-bit only</b>. So local variables should be <b>int</b> or <b>long</b> wherever possible. Avoid char and short as local variables, even when the value is small. The only exception is when you want the wrap-around to happen (for example 255 + 1 = 0).</p>
+<p>Consider a function that adds the 64 words of a data packet.</p>
+<pre>int checksum_v1(int *data)
+{
+    char i;
+    int sum = 0;
+
+    for (i = 0; i &lt; 64; i++)
+    {
+        sum += data[i];
+    }
+    return sum;
+}</pre>
+<p>It may seem that a char for i saves register or stack space, but <b>all ARM registers are 32-bit</b> and stack entries are at least 32-bit. Moreover, to implement i++ exactly, the compiler must handle the case i = 255.</p>
+<pre>checksum_v1
+        MOV   r2, r0               ; r2 = data
+        MOV   r0, #0               ; sum = 0
+        MOV   r1, #0               ; i = 0
+checksum_v1_loop
+        LDR   r3, [r2, r1, LSL #2] ; r3 = data[i]
+        ADD   r1, r1, #1           ; r1 = i + 1
+        AND   r1, r1, #0xff        ; i = (char)r1    &lt;- extra instruction
+        CMP   r1, #0x40            ; compare i, 64
+        ADD   r0, r3, r0           ; sum += r3
+        BCC   checksum_v1_loop     ; if (i &lt; 64) loop
+        MOV   pc, r14              ; return sum</pre>
+<p>If <b>i is declared as unsigned int</b>, the <b>AND instruction disappears</b>: one instruction less in a loop that runs 64 times.</p>
+<p>Now suppose the data packet contains <b>16-bit values</b> and we need a 16-bit checksum. It is tempting to write:</p>
+<pre>short checksum_v3(short *data)
+{
+    unsigned int i;
+    short sum = 0;
+
+    for (i = 0; i &lt; 64; i++)
+    {
+        sum = (short)(sum + data[i]);
+    }
+    return sum;
+}</pre>
+<p>The expression sum + data[i] is an int, so the cast (short) is needed to assign it to a short. The compiled loop is:</p>
+<pre>checksum_v3
+        MOV   r2, r0               ; r2 = data
+        MOV   r0, #0               ; sum = 0
+        MOV   r1, #0               ; i = 0
+checksum_v3_loop
+        ADD   r3, r2, r1, LSL #1   ; r3 = &amp;data[i]
+        LDRH  r3, [r3, #0]         ; r3 = data[i]
+        ADD   r1, r1, #1           ; i++
+        CMP   r1, #0x40            ; compare i, 64
+        ADD   r0, r3, r0           ; r0 = sum + r3
+        MOV   r0, r0, LSL #16
+        MOV   r0, r0, ASR #16      ; sum = (short)r0
+        BCC   checksum_v3_loop     ; if (i &lt; 64) loop
+        MOV   pc, r14              ; return sum</pre>
+<p>This loop has <b>three more instructions</b> than the int version:</p>
+<ul><li><b>ADD r3, r2, r1, LSL #1</b> is needed because LDRH does <b>not allow a shifted address offset</b> as LDR does.</li><li><b>Two MOV instructions</b> shift left by 16 and then right (arithmetic) by 16, to do the cast to short. The compiler cannot use one instruction for this.</li></ul>
+<p>Both are avoided by using an <b>int accumulator</b> and an <b>incrementing pointer</b>; the value is reduced to short only once, on return:</p>
+<pre>short checksum_v4(short *data)
+{
+    unsigned int i;
+    int sum = 0;
+
+    for (i = 0; i &lt; 64; i++)
+    {
+        sum += *(data++);          /* post-increment pointer */
+    }
+    return (short)sum;             /* one cast, outside the loop */
+}</pre>
+<pre>checksum_v4
+        MOV   r2, #0               ; sum = 0
+        MOV   r1, #0               ; i = 0
+checksum_v4_loop
+        LDRSH r3, [r0], #2         ; r3 = *(data++)
+        ADD   r1, r1, #1           ; i++
+        CMP   r1, #0x40            ; compare i, 64
+        ADD   r2, r3, r2           ; sum += r3
+        BCC   checksum_v4_loop
+        MOV   r0, r2, LSL #16
+        MOV   r0, r0, ASR #16      ; r0 = (short)sum
+        MOV   pc, r14              ; return r0</pre>
+<p>The compiler performs the load and pointer increment <b>in one LDRSH instruction</b>. The loop now has <b>5 instructions instead of 8</b>.</p>
+<h3>3.2.2 Function argument types</h3>
+<p>Function arguments and return values are passed in <b>32-bit registers</b>, even if they are char or short. Then either the caller or the callee must reduce the value to the right range:</p>
+<ul><li><b>Callee narrowing:</b> the function called does the cast (the arguments are passed "wide").</li><li><b>Caller narrowing:</b> the caller does the cast (the arguments are passed "narrow").</li></ul>
+<pre>short half_add(short a, short b)
+{
+    return a + (b &gt;&gt; 1);
+}</pre>
+<pre>half_add
+        ADD   r0, r0, r1, ASR #1   ; r0 = (int)a + ((int)b &gt;&gt; 1)
+        MOV   r0, r0, LSL #16
+        MOV   r0, r0, ASR #16      ; r0 = (short)r0
+        MOV   pc, r14              ; return r0</pre>
+<p>Whichever convention is used, char and short arguments and return values introduce <b>extra casts</b>, which increase code size and reduce performance. It is more efficient to use <b>int for function arguments and return values</b>, even if only an 8-bit value is passed.</p>
+<h3>3.2.3 Signed versus unsigned types</h3>
+<p>If the code uses <b>addition, subtraction and multiplication</b>, there is <b>no performance difference</b> between signed and unsigned operations. There is a difference for <b>division</b>.</p>
+<pre>int average_v1(int a, int b)
+{
+    return (a + b) / 2;
+}</pre>
+<pre>average_v1
+        ADD   r0, r0, r1           ; r0 = a + b
+        ADD   r0, r0, r0, LSR #31  ; if (r0 &lt; 0) r0++
+        MOV   r0, r0, ASR #1       ; r0 = r0 &gt;&gt; 1
+        MOV   pc, r14              ; return r0</pre>
+<p>The compiler <b>adds one to the sum before shifting if the sum is negative</b>. In C on ARM, division by two is not a right shift for a negative number: −3 &gt;&gt; 1 = −2, but −3 / 2 = −1, because division rounds <b>towards zero</b> while an arithmetic right shift rounds towards −∞. It is more efficient to use <b>unsigned types for division</b>: then division by a power of two is a single right shift. The compiler has no divide instruction on these cores, so other divisions call a slow library routine.</p>
+<div class="bx panel"><p><b>Summary: efficient use of C types</b></p><ul><li>For local variables held in registers, do not use char or short unless 8-bit or 16-bit wrap-around is needed. Use int; use unsigned int for divisions.</li><li>For array entries and global variables held in main memory, use the <b>smallest type</b> that can hold the data. This saves memory. ARMv4 loads and stores all data widths efficiently if you step through the array with an incrementing pointer; avoid offsets from the array base for short arrays, since LDRH does not support them.</li><li>Use <b>explicit casts</b> when reading array entries or global variables into local variables, or writing locals to array entries. They make the narrowing visible.</li><li>Avoid implicit or explicit narrowing casts in expressions, because they usually cost extra cycles. Casts on loads and stores are usually free.</li><li>Avoid char and short types for function arguments or return values. Use int even if the range is smaller.</li></ul></div>
+<h2 id="s3">3.3 C Looping Structures</h2>
+<p>The most efficient ways to write <b>for</b> and <b>while</b> loops on ARM are studied here: loops with a fixed number of iterations, loops with a variable number of iterations, and loop unrolling.</p>
+<h3>3.3.1 Loops with a fixed number of iterations</h3>
+<pre>int checksum_v5(int *data)
+{
+    unsigned int i;
+    int sum = 0;
+
+    for (i = 0; i &lt; 64; i++)
+    {
+        sum += *(data++);
+    }
+    return sum;
+}</pre>
+<p>This <b>incrementing</b> loop needs <b>three instructions</b> for the loop itself: an <b>ADD</b> to increment i, a <b>CMP</b> to check whether i is less than 64, and a <b>conditional branch</b>. This is not efficient on ARM. Only two are needed:</p>
+<ul><li>a <b>SUBS</b> to decrement the loop counter, which <b>also sets the condition flags</b> on the result;</li><li>a <b>conditional branch</b> (BNE).</li></ul>
+<p>The key point is that the loop counter should <b>count down to zero</b> rather than count up to a limit. The comparison with zero is then free, since its result is already in the flags. As i is no longer used as an index, nothing is lost by counting down.</p>
+<pre>int checksum_v6(int *data)
+{
+    unsigned int i;
+    int sum = 0;
+
+    for (i = 64; i != 0; i--)
+    {
+        sum += *(data++);
+    }
+    return sum;
+}</pre>
+<div class="tw"><table><thead><tr><th>checksum_v5 (counts up)</th><th>Cycles</th><th>checksum_v6 (counts down)</th><th>Cycles</th></tr></thead><tbody><tr><td><code>LDR r3, [r2], #4</code></td><td>3</td><td><code>SUBS r1, r1, #1</code></td><td>1</td></tr><tr><td><code>ADD r1, r1, #1</code></td><td>1</td><td><code>LDR r3, [r2], #4</code></td><td>3</td></tr><tr><td><code>CMP r1, #0x40</code></td><td>1</td><td><code>ADD r0, r3, r0</code></td><td>1</td></tr><tr><td><code>ADD r0, r3, r0</code></td><td>1</td><td><code>BNE checksum_v6_loop</code></td><td>3</td></tr><tr><td><code>BCC checksum_v5_loop</code></td><td>3</td><td></td><td></td></tr><tr><td><b>Total per word</b></td><td><b>9</b></td><td><b>Total per word</b></td><td><b>8</b></td></tr></tbody></table></div>
+<p>For an <b>unsigned</b> counter the loop condition can be <code>i != 0</code> or <code>i &gt; 0</code>; both are the same. For a <b>signed</b> counter, <code>i &gt; 0</code> needs an extra comparison, because the compiler must handle the case i = −2<sup>31</sup>, for which i − 1 overflows. So <b>use <code>i != 0</code></b> for both signed and unsigned counters.</p>
+<h3>3.3.2 Loops using a variable number of iterations</h3>
+<p>Now the number of words <b>N</b> is passed as an argument. A for loop checks whether N is zero <b>before entering</b>, which costs a compare and a branch. If we know that the array is not empty, a <b>do-while</b> loop is better, because it removes this test.</p>
+<pre>int checksum_v8(int *data, unsigned int N)
+{
+    int sum = 0;
+
+    do
+    {
+        sum += *(data++);
+    } while (--N != 0);
+    return sum;
+}</pre>
+<pre>checksum_v8
+        MOV   r2, #0               ; sum = 0
+checksum_v8_loop
+        LDR   r3, [r0], #4         ; r3 = *(data++)
+        SUBS  r1, r1, #1           ; N-- and set flags
+        ADD   r2, r3, r2           ; sum += r3
+        BNE   checksum_v8_loop     ; if (N != 0) loop
+        MOV   r0, r2               ; r0 = sum
+        MOV   pc, r14              ; return r0</pre>
+<figure><svg viewBox="0 0 493.3 157.5" role="img" aria-label="for loop and do-while loop" font-family="Verdana,DejaVu Sans,sans-serif"><text x="125.3" y="24.1" font-size="6.8" fill="#1d1d1f" font-weight="700" text-anchor="middle">for loop</text><text x="357.9" y="24.1" font-size="6.8" fill="#1d1d1f" font-weight="700" text-anchor="middle">do-while loop</text><path d="M74.7 58.5L175.8 58.5L175.8 38.3L74.7 38.3Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="125.3" y="51.4" font-size="6.8" fill="#1d1d1f" text-anchor="middle">test N == 0 ?</text><path d="M74.7 94.9L175.8 94.9L175.8 74.7L74.7 74.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="125.3" y="87.8" font-size="6.6" fill="#1d1d1f" text-anchor="middle">loop body, N = N - 1</text><path d="M125.3 58.5L125.3 74.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M125.3 74.7L126.8 71L123.7 71Z" fill="#1f3a5f"/><path d="M175.8 84.8L201.1 84.8L201.1 103L125.3 103" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M125.3 94.9L125.3 103" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M74.7 48.4L52.4 48.4L52.4 127.3L74.7 127.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M74.7 135.4L175.8 135.4L175.8 117.2L74.7 117.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="125.3" y="129.3" font-size="6.8" fill="#1d1d1f" text-anchor="middle">return</text><path d="M125.3 103L125.3 117.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M125.3 117.2L126.8 113.5L123.7 113.5Z" fill="#1f3a5f"/><path d="M201.1 84.8L175.8 84.8" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M175.8 84.8L179.5 86.4L179.5 83.2Z" fill="#c0392b"/><text x="206.2" y="94.9" font-size="6.3" fill="#1d1d1f">N != 0</text><text x="48.4" y="88.8" font-size="6.3" fill="#1d1d1f" text-anchor="end">N = 0</text><path d="M307.3 94.9L408.5 94.9L408.5 74.7L307.3 74.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="357.9" y="87.8" font-size="6.6" fill="#1d1d1f" text-anchor="middle">loop body, N = N - 1</text><path d="M357.9 38.3L357.9 74.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M357.9 74.7L359.5 71L356.3 71Z" fill="#1f3a5f"/><path d="M307.3 135.4L408.5 135.4L408.5 117.2L307.3 117.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="357.9" y="129.3" font-size="6.8" fill="#1d1d1f" text-anchor="middle">return</text><path d="M357.9 94.9L357.9 117.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M357.9 117.2L359.5 113.5L356.3 113.5Z" fill="#1f3a5f"/><path d="M357.9 105L433.8 105L433.8 84.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M433.8 84.8L408.5 84.8" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M408.5 84.8L412.2 86.4L412.2 83.2Z" fill="#c0392b"/><text x="438.8" y="94.9" font-size="6.3" fill="#1d1d1f">N != 0</text><text x="366" y="58.5" font-size="6.3" fill="#1d1d1f" font-style="italic">no test before the loop</text></svg><figcaption>for loop and do-while loop</figcaption></figure>
+<h3>3.3.3 Loop unrolling</h3>
+<p>Each iteration costs two instructions besides the body: a subtract and a conditional branch. These are called the <b>loop overhead</b>. On ARM7 or ARM9 the subtract takes 1 cycle and the branch 3 cycles, so the overhead is <b>4 cycles per iteration</b>.</p>
+<p>Some of these cycles are saved by <b>unrolling</b> the loop: <b>repeating the loop body several times and reducing the number of iterations</b> by the same factor.</p>
+<pre>int checksum_v9(int *data, unsigned int N)
+{
+    int sum = 0;
+
+    do
+    {
+        sum += *(data++);
+        sum += *(data++);
+        sum += *(data++);
+        sum += *(data++);
+        N -= 4;
+    } while (N != 0);              /* N must be a multiple of 4 */
+    return sum;
+}</pre>
+<div class="bx tip"><p class="bt">Example 3 (benefit of unrolling on ARM7TDMI)</p><p>Body per word: LDR 3 + ADD 1 = 4 cycles. Loop overhead: SUBS 1 + BNE 3 = 4 cycles.</p><p><b>Not unrolled:</b> 4 + 4 = <b>8 cycles per word</b>.</p><p><b>Unrolled four times:</b> (4 × 4 + 4)/4 = <b>5 cycles per word</b>.</p><p>Speed-up = 8/5 = <b>1.6</b>. For N = 64: 512 cycles become 320.</p><p>Unrolled eight times: (32 + 4)/8 = 4.5 cycles per word, a much smaller extra gain.</p></div>
+<p><b>Two questions when unrolling a loop:</b></p>
+<ol><li><b>How many times should the loop be unrolled?</b> Only when the loop is important for the overall performance of the application; otherwise it increases <b>code size</b> with little benefit, and may even reduce performance by evicting more important code from the <b>cache</b>. Unroll until the overhead is a small part (a few per cent) of the total: if the loop is 30% of the application and its body takes 128 cycles after unrolling, the overhead of 4 cycles is about 3% of the loop, or 1% of the whole.</li><li><b>What if the number of iterations is not a multiple of the unroll amount?</b> Arrange that the array size is a multiple, or add extra code for the leftover elements.</li></ol>
+<pre>int checksum_v10(int *data, unsigned int N)
+{
+    unsigned int i;
+    int sum = 0;
+
+    for (i = N / 4; i != 0; i--)   /* groups of four */
+    {
+        sum += *(data++);
+        sum += *(data++);
+        sum += *(data++);
+        sum += *(data++);
+    }
+    for (i = N &amp; 3; i != 0; i--)   /* 0 to 3 elements left */
+    {
+        sum += *(data++);
+    }
+    return sum;
+}</pre>
+<div class="bx panel"><p><b>Summary: writing loops efficiently</b></p><ul><li>Use loops that <b>count down to zero</b>. Then the compiler does not need a register for the termination value, and the comparison with zero is free.</li><li>Use <b>unsigned</b> loop counters by default and the continuation condition <b>i != 0</b> rather than i &gt; 0. The loop overhead is then only two instructions.</li><li>Use <b>do-while</b> loops when the loop is known to iterate at least once.</li><li><b>Unroll</b> important loops to reduce the loop overhead. Do not over-unroll.</li><li>Try to arrange that the number of elements in arrays is a multiple of 4 or 8.</li></ul></div>
+<h2 id="s4">3.4 Register Allocation</h2>
+<p>The compiler tries to <b>allocate a processor register to each local variable</b> used in a function. It uses the same register for different variables if their use does not overlap. When there are more local variables than available registers, the compiler stores the extra variables on the processor <b>stack</b>. These are called <b>spilled</b> or <b>swapped-out</b> variables, since they are written to memory. Spilled variables are <b>slow to access</b>.</p>
+<p>To implement a function efficiently:</p>
+<ul><li><b>minimise the number of spilled variables</b>, and</li><li>ensure that the most important and frequently accessed variables are stored in <b>registers</b>.</li></ul>
+<p>The ARM C compilers follow the <b>ARM-Thumb Procedure Call Standard (ATPCS)</b>, which gives each register a use:</p>
+<div class="tw"><table><thead><tr><th>Register</th><th>Alternate name</th><th>ATPCS register usage</th></tr></thead><tbody><tr><td>r0 to r3</td><td>a1 to a4</td><td><b>Argument registers</b>: hold the first four function arguments and the return value. The callee may corrupt them; also used as scratch registers</td></tr><tr><td>r4 to r8</td><td>v1 to v5</td><td>General <b>variable registers</b>. The callee must preserve them</td></tr><tr><td>r9</td><td>v6, sb</td><td>Variable register, preserved; in read-write position-independent (RWPI) code it holds the static base address</td></tr><tr><td>r10</td><td>v7, sl</td><td>Variable register, preserved; with stack-limit checking it holds the stack limit address</td></tr><tr><td>r11</td><td>v8, fp</td><td>Variable register, preserved; old compilers use it as the frame pointer</td></tr><tr><td>r12</td><td>ip</td><td>General scratch register the function can corrupt; used in inter-function calls</td></tr><tr><td>r13</td><td>sp</td><td>Stack pointer: a full descending stack</td></tr><tr><td>r14</td><td>lr</td><td>Link register: return address</td></tr><tr><td>r15</td><td>pc</td><td>Program counter</td></tr></tbody></table></div>
+<p>If no stack checking or frame pointer is used, the compiler can use <b>r0 to r12 and r14</b> for variables: <b>14 registers</b>. In practice some compilers keep a register (such as r12) for intermediate scratch work, so to be sure of a good assignment we should <b>limit the inner loop of a function to at most 12 local variables</b>.</p>
+<p>If the compiler does need to swap out variables, it chooses them by <b>frequency of use</b>. A variable used inside a loop counts several times. The C keyword <b>register</b> hints that a variable should be kept in a register, but compilers treat it differently, so it is best not to rely on it.</p>
+<div class="bx panel"><p><b>Summary: efficient register allocation</b></p><ul><li>Limit the number of local variables in the <b>internal loop</b> of functions to <b>12</b>, so that the compiler can allocate them to ARM registers.</li><li>Guide the compiler as to which variables are important by using them within the innermost loop.</li></ul></div>
+<h2 id="s5">3.5 Function Calls</h2>
+<p>The ATPCS defines how function arguments and return values are passed in ARM registers.</p>
+<ul><li>The <b>first four integer arguments</b> are passed in <b>r0, r1, r2 and r3</b>.</li><li>The <b>remaining integer arguments</b> are placed on the <b>full descending stack</b>, in ascending order in memory.</li><li>Integer return values are passed in <b>r0</b>. Two-word arguments such as long long or double are passed in a pair of consecutive registers and returned in r0 and r1.</li></ul>
+<figure><svg viewBox="0 0 493.3 141.3" role="img" aria-label="ATPCS argument passing for f(a, b, c, d, e, g)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M54.5 48.4L105 48.4L105 28.2L54.5 28.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="79.7" y="41.3" font-size="6.8" fill="#1d1d1f" text-anchor="middle">r0 = a</text><path d="M105 48.4L155.6 48.4L155.6 28.2L105 28.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="130.3" y="41.3" font-size="6.8" fill="#1d1d1f" text-anchor="middle">r1 = b</text><path d="M155.6 48.4L206.2 48.4L206.2 28.2L155.6 28.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="180.9" y="41.3" font-size="6.8" fill="#1d1d1f" text-anchor="middle">r2 = c</text><path d="M206.2 48.4L256.8 48.4L256.8 28.2L206.2 28.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="231.5" y="41.3" font-size="6.8" fill="#1d1d1f" text-anchor="middle">r3 = d</text><text x="155.6" y="66.6" font-size="6.6" fill="#1d1d1f" text-anchor="middle">first four arguments: registers (fast)</text><text x="155.6" y="86.8" font-size="6.6" fill="#1d1d1f" font-weight="700" text-anchor="middle">return value: r0</text><path d="M347.8 72.7L428.7 72.7L428.7 52.4L347.8 52.4Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="388.2" y="65.6" font-size="6.8" fill="#1d1d1f" text-anchor="middle">g</text><path d="M347.8 92.9L428.7 92.9L428.7 72.7L347.8 72.7Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="388.2" y="85.8" font-size="6.8" fill="#1d1d1f" text-anchor="middle">e</text><text x="436.8" y="65.6" font-size="6.4" fill="#1d1d1f">sp + 4</text><text x="436.8" y="85.8" font-size="6.4" fill="#1d1d1f">sp + 0</text><text x="388.2" y="42.3" font-size="6.8" fill="#1d1d1f" font-weight="700" text-anchor="middle">Stack</text><text x="388.2" y="107.1" font-size="6.6" fill="#1d1d1f" text-anchor="middle">fifth argument onwards: memory (slow)</text></svg><figcaption>ATPCS argument passing for f(a, b, c, d, e, g)</figcaption></figure>
+<p><b>The four-register rule:</b> functions with <b>four or fewer arguments</b> are far more efficient to call than functions with five or more. For four or fewer, the compiler passes all the arguments in registers. For more, <b>both the caller and callee must access the stack</b> for some arguments. (In C++ the first argument of a method is the <i>this</i> pointer, so three more fit.)</p>
+<p>If a function needs more than four arguments, group the related ones into a <b>structure</b> and pass a <b>pointer to the structure</b>.</p>
+<div class="bx tip"><p class="bt">Example 4 (replace five arguments by a structure pointer)</p><p>A routine copies N bytes into a circular buffer (ring). <b>Version 1 has five arguments</b>, so N goes on the stack:</p><pre>char *ring_put_v1(char *start, char *end, char *ptr, char *data, unsigned int N)
+{
+    do
+    {
+        *(ptr++) = *(data++);
+        if (ptr == end)
+        {
+            ptr = start;           /* wrap round */
+        }
+    } while (--N);
+    return ptr;
+}</pre><p><b>Version 2 has three arguments:</b></p><pre>typedef struct
+{
+    char *start;                   /* start of the ring */
+    char *end;                     /* end of the ring */
+    char *ptr;                     /* current position */
+} Ring;
+
+void ring_put_v2(Ring *ring, char *data, unsigned int N)
+{
+    char *ptr = ring-&gt;ptr;         /* copy to local variables */
+    char *end = ring-&gt;end;
+
+    do
+    {
+        *(ptr++) = *(data++);
+        if (ptr == end)
+        {
+            ptr = ring-&gt;start;
+        }
+    } while (--N);
+    ring-&gt;ptr = ptr;
+}</pre><p>Version 2 has a few extra loads and stores inside the function, but it is more efficient overall: each call sets up only <b>three registers</b>. Version 1 needs four registers, a push of N by the caller and a load of N from the stack by the callee.</p></div>
+<p><b>Other ways of reducing the function call overhead:</b></p>
+<ul><li><b>Put small functions in the same C file as their callers.</b> The compiler then knows the code generated for the callee and can optimise the caller: it knows which registers the callee does not corrupt, and may <b>inline</b> a small callee.</li><li><b>Define critical functions with the inline keyword</b> (<code>__inline</code> in armcc). The call is replaced by the body of the function, which removes the call overhead at the cost of code size.</li><li><b>Leaf functions</b> (that call no other function) need not save lr on the stack.</li><li><b>Tail call:</b> if the last action of a function is to call another function, the compiler can use <b>B</b> in place of <b>BL</b> followed by a return.</li></ul>
+<div class="bx tip"><p class="bt">Example 5 (cost of a call)</p><pre>unsigned int nybble_to_hex(unsigned int d)
+{
+    if (d &lt; 10)
+    {
+        return d + '0';
+    }
+    return d - 10 + 'A';
+}
+
+void byte_to_hex(char *out, unsigned int in)
+{
+    out[0] = (char)nybble_to_hex(in &gt;&gt; 4);
+    out[1] = (char)nybble_to_hex(in &amp; 0xF);
+}</pre><p>Because nybble_to_hex is defined <b>before</b> its caller in the same file, the compiler can inline it: no BL, no return and no saving of lr. For in = 0x3C the output is the characters <b>'3'</b> and <b>'C'</b>.</p></div>
+<div class="bx panel"><p><b>Summary: calling functions efficiently</b></p><ul><li>Try to restrict functions to <b>four arguments</b>. Use structures to group related arguments and pass structure pointers.</li><li>Define small functions in the same source file as, and <b>before</b>, the functions that call them. The compiler can then optimise the call or inline the small function.</li><li>Critical functions can be inlined using the <code>__inline</code> keyword.</li></ul></div>
+<h2 id="s6">3.6 Pointer Aliasing</h2>
+<p>Two pointers are said to <b>alias</b> when they <b>point to the same address</b>. A write through one pointer then affects a read through the other. In a function the compiler often <b>does not know</b> which pointers can alias. It must be pessimistic and assume that <b>any write through a pointer may affect the value read from any other pointer</b>, which can greatly reduce code efficiency.</p>
+<pre>void update_v1(int *timer1, int *timer2, int *step)
+{
+    *timer1 += *step;
+    *timer2 += *step;
+}</pre>
+<pre>update_v1
+        LDR   r3, [r0, #0]         ; r3 = *timer1
+        LDR   r12, [r2, #0]        ; r12 = *step
+        ADD   r3, r3, r12          ; r3 += r12
+        STR   r3, [r0, #0]         ; *timer1 = r3
+        LDR   r0, [r1, #0]         ; r0 = *timer2
+        LDR   r2, [r2, #0]         ; r2 = *step    &lt;- loaded again
+        ADD   r0, r0, r2           ; r0 += r2
+        STR   r0, [r1, #0]         ; *timer2 = r0
+        MOV   pc, r14              ; return</pre>
+<p>The compiler <b>loads *step twice</b>. Usually an optimisation called <b>common subexpression elimination</b> would evaluate *step only once. It cannot be used here, because the write to *timer1 <b>may have changed *step</b> if timer1 and step alias.</p>
+<div class="bx tip"><p class="bt">Example 6 (what happens when the pointers do alias)</p><p>Call <code>update_v1(&amp;t, &amp;u, &amp;t)</code> with t = 3 and u = 10: here timer1 and step point to the same variable.</p><p>First statement: t = 3 + 3 = 6, so *step is now <b>6</b>. Second statement: u = 10 + 6 = <b>16</b>.</p><p>If the compiler had reused the old value 3, u would be 13, which is wrong. This is why it must load *step again.</p></div>
+<p>The same problem occurs with <b>structure accesses</b>:</p>
+<pre>typedef struct { int step; } State;
+typedef struct { int timer1, timer2; } Timers;
+
+void update_v2(State *state, Timers *timers)
+{
+    timers-&gt;timer1 += state-&gt;step;
+    timers-&gt;timer2 += state-&gt;step;     /* loads state-&gt;step again */
+}</pre>
+<p><b>The remedy:</b> copy the repeated value into a <b>local variable</b>. The compiler does not assume that a local variable is aliased.</p>
+<pre>void update_v3(State *state, Timers *timers)
+{
+    int step = state-&gt;step;            /* read once */
+
+    timers-&gt;timer1 += step;
+    timers-&gt;timer2 += step;
+}</pre>
+<p>Now step is held in a register, and one LDR (3 cycles on ARM7TDMI) is saved.</p>
+<p><b>Another case: a function call inside an expression.</b> The compiler does not know whether a function changes memory, so any value read through a pointer before the call must be read again after it.</p>
+<pre>int sum_next(int *data)
+{
+    int total = *data;
+    total += next_byte();              /* may change *data */
+    total += *data;                    /* must be loaded again */
+    return total;
+}</pre>
+<p><b>Taking the address of a local variable</b> has a similar effect. If a variable's address is taken (<code>&amp;x</code>), it must be stored in memory (on the stack), and pointers may alias with it. So the compiler may load it from the stack each time.</p>
+<div class="bx panel"><p><b>Summary: avoiding pointer aliasing</b></p><ul><li>Do not rely on the compiler to eliminate <b>common subexpressions involving memory accesses</b>. Create new <b>local variables</b> to hold the expression; it is then evaluated only once.</li><li>Avoid <b>taking the address of local variables</b>. The variable may be inefficient to access from then on.</li></ul></div>
+<h2 id="s7">3.7 Structure Arrangement</h2>
+<p>The way a structure is laid out can affect performance and code density. ARM loads and stores must be <b>aligned</b>: a word at an address that is a multiple of 4, a halfword at a multiple of 2. So the compiler <b>inserts padding</b> (unused bytes) into structures.</p>
+<pre>struct bad  { char a; int b; char c; short d; };    /* 12 bytes */
+struct good { char a; char c; short d; int b; };    /*  8 bytes */</pre>
+<figure><svg viewBox="0 0 493.3 145.3" role="img" aria-label="Memory layout of the two structures (little-endian)" font-family="Verdana,DejaVu Sans,sans-serif"><text x="125.3" y="24.1" font-size="6.8" fill="#1d1d1f" font-weight="700" text-anchor="middle">struct bad: 12 bytes</text><text x="357.9" y="24.1" font-size="6.8" fill="#1d1d1f" font-weight="700" text-anchor="middle">struct good: 8 bytes</text><text x="68.6" y="38.3" font-size="6.2" fill="#1d1d1f" text-anchor="middle">+3</text><text x="105" y="38.3" font-size="6.2" fill="#1d1d1f" text-anchor="middle">+2</text><text x="141.4" y="38.3" font-size="6.2" fill="#1d1d1f" text-anchor="middle">+1</text><text x="177.9" y="38.3" font-size="6.2" fill="#1d1d1f" text-anchor="middle">+0</text><text x="44.3" y="55.5" font-size="6.4" fill="#1d1d1f" text-anchor="end">+0</text><text x="44.3" y="79.7" font-size="6.4" fill="#1d1d1f" text-anchor="end">+4</text><text x="44.3" y="104" font-size="6.4" fill="#1d1d1f" text-anchor="end">+8</text><path d="M50.4 64.6L86.8 64.6L86.8 42.3L50.4 42.3Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M86.8 64.6L123.2 64.6L123.2 42.3L86.8 42.3Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M123.2 64.6L159.7 64.6L159.7 42.3L123.2 42.3Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="105" y="56.5" font-size="6.2" fill="#1d1d1f" text-anchor="middle">padding</text><path d="M159.7 64.6L196.1 64.6L196.1 42.3L159.7 42.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="177.9" y="56.5" font-size="6.8" fill="#1d1d1f" text-anchor="middle">a</text><path d="M50.4 88.8L196.1 88.8L196.1 66.6L50.4 66.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="123.2" y="80.8" font-size="6.8" fill="#1d1d1f" text-anchor="middle">b (4 bytes)</text><path d="M50.4 113.1L123.2 113.1L123.2 90.9L50.4 90.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="86.8" y="105" font-size="6.8" fill="#1d1d1f" text-anchor="middle">d (2 bytes)</text><path d="M123.2 113.1L159.7 113.1L159.7 90.9L123.2 90.9Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="141.4" y="105" font-size="6.2" fill="#1d1d1f" text-anchor="middle">pad</text><path d="M159.7 113.1L196.1 113.1L196.1 90.9L159.7 90.9Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="177.9" y="105" font-size="6.8" fill="#1d1d1f" text-anchor="middle">c</text><text x="303.3" y="38.3" font-size="6.2" fill="#1d1d1f" text-anchor="middle">+3</text><text x="339.7" y="38.3" font-size="6.2" fill="#1d1d1f" text-anchor="middle">+2</text><text x="376.1" y="38.3" font-size="6.2" fill="#1d1d1f" text-anchor="middle">+1</text><text x="412.5" y="38.3" font-size="6.2" fill="#1d1d1f" text-anchor="middle">+0</text><text x="279" y="55.5" font-size="6.4" fill="#1d1d1f" text-anchor="end">+0</text><text x="279" y="79.7" font-size="6.4" fill="#1d1d1f" text-anchor="end">+4</text><path d="M285.1 64.6L357.9 64.6L357.9 42.3L285.1 42.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="321.5" y="56.5" font-size="6.8" fill="#1d1d1f" text-anchor="middle">d (2 bytes)</text><path d="M357.9 64.6L394.3 64.6L394.3 42.3L357.9 42.3Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="376.1" y="56.5" font-size="6.8" fill="#1d1d1f" text-anchor="middle">c</text><path d="M394.3 64.6L430.7 64.6L430.7 42.3L394.3 42.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="412.5" y="56.5" font-size="6.8" fill="#1d1d1f" text-anchor="middle">a</text><path d="M285.1 88.8L430.7 88.8L430.7 66.6L285.1 66.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="357.9" y="80.8" font-size="6.8" fill="#1d1d1f" text-anchor="middle">b (4 bytes)</text><text x="357.9" y="107.1" font-size="6.6" fill="#1d1d1f" font-style="italic" text-anchor="middle">no padding</text></svg><figcaption>Memory layout of the two structures (little-endian)</figcaption></figure>
+<p><b>Rules for efficient structures:</b></p>
+<ul><li>Place all <b>8-bit elements at the start</b> of the structure, then the 16-bit, then the 32-bit, then the 64-bit elements.</li><li>Place arrays and larger elements at the <b>end</b> of the structure. (The offset field of a load instruction is limited: 0 to 4095 for LDR and LDRB, but only 0 to 255 for LDRH.)</li><li>If the structure is too large for a single instruction to access all the elements, group the elements into <b>sub-structures</b> and keep pointers to them.</li><li>The keyword <b><code>__packed</code></b> removes all padding, but packed structures are <b>slow and inefficient to access</b>, because unaligned loads are built from several aligned accesses. Use it only where space is far more important than speed, or where the layout is fixed by hardware or by a protocol.</li><li><b>Add padding manually</b> and avoid enum types in API structures, because the size of an enum depends on the compiler.</li></ul>
+<h2 id="s8">3.8 Portability Issues</h2>
+<p>When porting C code to ARM (for example from x86), the following can cause trouble:</p>
+<div class="tw"><table><thead><tr><th>Issue</th><th>Problem</th><th>What to do</th></tr></thead><tbody><tr><td><b>The char type</b></td><td>char is <b>unsigned</b> on ARM, signed on many other processors. A loop <code>for (i = …; i &gt;= 0; i--)</code> with char i never ends</td><td>Compile with <code>-fsigned-char</code> / <code>-zc</code>, or change the type to signed char or int</td></tr><tr><td><b>The int type</b></td><td>Older code may assume a 16-bit int; on ARM int is 32 bits. Compare: if <code>i = -0x1000</code>, then <code>i == 0xF000</code> is true for 16 bits but <b>false for 32 bits</b></td><td>Check expressions that depend on a 16-bit int</td></tr><tr><td><b>Unaligned data pointers</b></td><td>Some processors can load a short or int from an unaligned address; ARM (up to ARMv5TE) does not. Reading an int through an unaligned pointer gives a wrong value or a data abort</td><td>Read byte by byte, or use <code>__packed</code> pointers</td></tr><tr><td><b>Endian assumptions</b></td><td>Code may depend on the byte order when it casts a char pointer to an int pointer</td><td>Configure ARM for the same endianness, or remove the dependence by using shifts</td></tr><tr><td><b>Function prototyping</b></td><td>armcc passes arguments <i>narrow</i>: without a correct prototype the function may read wrong values</td><td>Always use ANSI prototypes</td></tr><tr><td><b>Use of bit-fields</b></td><td>The layout of bits within a bit-field is implementation and endian dependent</td><td>Use logical operations with masks and shifts</td></tr><tr><td><b>Use of enumerations</b></td><td>Compilers allocate a different number of bytes to an enum, so cross-linking code and libraries of different compilers can fail</td><td>Do not use enums in structures of an API</td></tr><tr><td><b>Inline assembly</b></td><td>Reduces portability between architectures</td><td>Put it in small inlined functions that are easy to replace</td></tr><tr><td><b>The volatile keyword</b></td><td>Needed for <b>memory-mapped peripheral registers</b> and for variables changed by an interrupt; otherwise the compiler may remove "unnecessary" accesses</td><td>Declare such locations volatile</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example 7 (an int test that fails on ARM)</p><pre>int i = -0x1000;
+if (i == 0xF000)</pre><p>With a 16-bit int, −0x1000 is stored as 0xF000 and the test is true. On ARM it is 0xFFFFF000, so the test is <b>false</b>.</p></div>
+<div class="bx tip"><p class="bt">Example 8 (reading a word safely)</p><p>This function works for <b>any alignment</b> of the pointer and for either endianness of the processor. The data in memory is little-endian.</p><pre>int readint_little(char *data)
+{
+    int a0, a1, a2, a3;
+
+    a0 = *(data++);
+    a1 = *(data++);
+    a2 = *(data++);
+    a3 = *(data++);
+    return a0 | (a1 &lt;&lt; 8) | (a2 &lt;&lt; 16) | (a3 &lt;&lt; 24);
+}</pre><p>For the bytes 0x78, 0x56, 0x34, 0x12 it returns <b>0x12345678</b>. For big-endian data use <code>(a0 &lt;&lt; 24) | (a1 &lt;&lt; 16) | (a2 &lt;&lt; 8) | a3</code>.</p></div>
+<div class="bx tip"><p class="bt">Example 9 (volatile)</p><pre>#define STATUS  (*(volatile unsigned int *)0xE000C014)
+
+void wait_ready(void)
+{
+    while ((STATUS &amp; 0x20) == 0)   /* read the register every time */
+        ;
+}</pre><p>Without <b>volatile</b>, the compiler sees no write to STATUS in the loop, so it may read the register once and then loop for ever.</p></div>
+<h2 id="s9">3.9 Lab Programs in C (Keil, LPC2148)</h2>
+<h3>3.9.1 Program 7: bubble sort in ascending and descending order</h3>
+<pre>#include &lt;lpc214x.h&gt;
+int a[5] = {64, 25, 12, 90, 11};
+
+void sort(int *x, int n, int descending)
+{
+    int i, j, temp;
+
+    for (i = 0; i &lt; n - 1; i++)
+    {
+        for (j = 0; j &lt; n - 1 - i; j++)
+        {
+            if ((!descending &amp;&amp; x[j] &gt; x[j + 1]) || (descending &amp;&amp; x[j] &lt; x[j + 1]))
+            {
+                temp = x[j];           /* exchange neighbours */
+                x[j] = x[j + 1];
+                x[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int main(void)
+{
+    sort(a, 5, 0);                     /* 0: ascending, 1: descending */
+    while (1)
+        ;                              /* see array a in the watch window */
+}</pre>
+<p><b>Result:</b> ascending 11, 12, 25, 64, 90; with the last argument 1, descending 90, 64, 25, 12, 11.</p>
+<div class="tw"><table><thead><tr><th>Pass</th><th>Array after the pass (ascending)</th></tr></thead><tbody><tr><td>Start</td><td>64, 25, 12, 90, 11</td></tr><tr><td>1</td><td>25, 12, 64, 11, <b>90</b></td></tr><tr><td>2</td><td>12, 25, 11, <b>64, 90</b></td></tr><tr><td>3</td><td>12, 11, <b>25, 64, 90</b></td></tr><tr><td>4</td><td><b>11, 12, 25, 64, 90</b></td></tr></tbody></table></div>
+<h3>3.9.2 Program 8: factorial of a number</h3>
+<pre>#include &lt;lpc214x.h&gt;
+
+unsigned int result;
+
+unsigned int factorial(unsigned int n)
+{
+    unsigned int f = 1;
+
+    for (; n != 0; n--)                /* count down to zero */
+    {
+        f = f * n;
+    }
+    return f;
+}
+
+int main(void)
+{
+    result = factorial(6);             /* 720 = 0x2D0 */
+    while (1)
+        ;
+}</pre>
+<p><b>Result:</b> 6! = <b>720 = 0x2D0</b>. The largest factorial that fits in 32 bits is <b>12! = 479001600</b>; 13! overflows.</p>
+<h3>3.9.3 Program 9: case conversion</h3>
+<pre>#include &lt;lpc214x.h&gt;
+
+char text[] = "Hello ARM 7";
+char upper[12], lower[12];
+
+int main(void)
+{
+    int i;
+    int c;
+
+    for (i = 0; text[i] != '\0'; i++)
+    {
+        c = text[i];
+        upper[i] = (c &gt;= 'a' &amp;&amp; c &lt;= 'z') ? (char)(c - 32) : (char)c;
+        lower[i] = (c &gt;= 'A' &amp;&amp; c &lt;= 'Z') ? (char)(c + 32) : (char)c;
+    }
+    upper[i] = lower[i] = '\0';
+    while (1)
+        ;
+}</pre>
+<p><b>Result:</b> upper = "HELLO ARM 7", lower = "hello arm 7". The ASCII codes of a small letter and its capital differ by <b>32 (0x20)</b>: 'A' = 0x41, 'a' = 0x61. Digits and spaces are not changed.</p>
+<h2 id="s10">3.10 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>A loop body takes 6 cycles and the overhead is 4. Find the cycles per iteration when unrolled 2 and 4 times.</b> (12 + 4)/2 = <b>8</b>; (24 + 4)/4 = <b>7</b>; without unrolling it is 10.</li><li><b>How many arguments of f(int a, int b, int c, int d, int e) go on the stack?</b> <b>One</b> (e).</li><li><b>sizeof(struct { char a; short b; char c; int d; }) on ARM?</b> a at 0, b at 2, c at 4, d at 8: <b>12 bytes</b>. Reordered as a, c, b, d: <b>8 bytes</b>.</li><li><b>What is (char)300 on ARM?</b> 300 − 256 = <b>44</b>.</li><li><b>−5 / 2 and −5 &gt;&gt; 1?</b> <b>−2</b> and <b>−3</b>.</li><li><b>Rewrite for (i = 0; i &lt; n; i++) sum += a[i]; efficiently (n ≥ 1).</b> <code>do { sum += *a++; } while (--n != 0);</code></li><li><b>Why is LDRH not used directly with data[i]?</b> LDRH has no shifted register offset, so the address data + 2i must be calculated first.</li><li><b>Which registers must a function preserve?</b> r4 to r11 and sp (r13).</li></ol></div>
+<h2 id="s11">Quick Revision</h2>
+<div class="bx panel"><ul><li>The compiler is conservative: it must allow for N = 0, unaligned pointers and aliasing.</li><li>ARM registers are 32-bit: use int for local variables, arguments and return values; char is unsigned on ARM.</li><li>Use unsigned for division; signed division by 2 needs an extra ADD.</li><li>Loops: count down to zero with i != 0; do-while when N ≥ 1; unroll important loops.</li><li>Unrolling 4 times: 8 cycles per word become 5 on ARM7TDMI (loop overhead 4 cycles).</li><li>ATPCS: r0 to r3 arguments, r4 to r11 preserved, r12 scratch, r13 sp, r14 lr. At most 12 variables in the inner loop.</li><li>Four-register rule: at most four arguments; otherwise pass a pointer to a structure.</li><li>Pointer aliasing: two pointers to one address. Copy repeated values into local variables.</li><li>Structures: smallest elements first to avoid padding; avoid __packed.</li><li>Portability: char sign, int size, alignment, endianness, prototypes, bit-fields, enums, inline assembly, volatile.</li></ul></div>
+<h2 id="s12">3.11 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>Explain the overview of C compilers and optimization with the example of a function that clears memory.</li><li>Explain the basic C data types of ARM. Why are char and short not suitable for local variables?</li><li>Compare signed and unsigned types. Why does average_v1 need an extra instruction?</li><li>Explain, with C and assembly code, how to write loops with a fixed number of iterations efficiently.</li><li>Explain loops with a variable number of iterations and the use of do-while.</li><li>What is loop unrolling? Show the saving in cycles for a checksum loop. When should a loop be unrolled?</li><li>Explain register allocation. Describe the ATPCS register usage.</li><li>What is the four-register rule? How can the overhead of function calls be reduced?</li><li>What is pointer aliasing? Explain with an example and show how it can be avoided.</li><li>Explain structure arrangement and padding with an example.</li><li>Explain the portability issues when C code is moved to ARM.</li><li>Write C programs for (i) bubble sort, (ii) factorial, (iii) case conversion for an ARM microcontroller.</li></ol></div>

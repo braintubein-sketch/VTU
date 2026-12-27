@@ -2,20 +2,25 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Crumbs from '../../components/Crumbs.astro';
-import { SCHEMES, branches, semestersFor, type SchemeId } from '../../lib/catalog';
+import { SCHEMES, branches, semestersFor, subjectIndex, subjectUrl, type SchemeId } from '../../lib/catalog';
+import { getAllNotes, notesSummary } from '../../lib/notes';
 
 export function getStaticPaths() {
   return SCHEMES.map((s) => ({ params: { scheme: s.id } }));
 }
 const scheme = Astro.params.scheme as SchemeId;
 const info = SCHEMES.find((s) => s.id === scheme)!;
+const ready = [...(await getAllNotes())]
+  .map(([code, files]) => ({ s: subjectIndex.get(code), files }))
+  .filter((x) => x.s?.offered.some((o) => o.scheme === scheme))
+  .sort((a, b) => a.s!.offered.find((o) => o.scheme === scheme)!.sem - b.s!.offered.find((o) => o.scheme === scheme)!.sem || a.s!.code.localeCompare(b.s!.code));
 const other = SCHEMES.find((s) => s.id !== scheme)!;
 ---
-<Base title={`VTU ${info.label} – Notes and Subjects for Every Branch`} description={`VTU ${info.label} subjects, credits, syllabus and notes for CSE, ISE, AI & ML, Data Science, ECE, EEE, Mechanical and Civil.`}>
+<Base title={`VTU ${info.label} Notes, Syllabus & Subjects for All Branches`} description={`Free VTU ${info.label} notes, important questions, syllabus and subject codes for CSE, ISE, AI & ML, Data Science, ECE, EEE, Mechanical and Civil.`}>
   <section class="page-hero">
     <div class="container">
       <Crumbs items={[{ label: info.label }]} />
-      <h1>VTU {info.label}</h1>
+      <h1>VTU {info.label} notes and syllabus</h1>
       <p>{info.blurb}. Choose your branch to see subjects for every semester.</p>
       <div class="chips" style="margin-top:20px">
         <a class="chip" href={`/${other.id}/`}>Switch to {other.label} <Icon name="arrow-right" size={14} /></a>
@@ -39,6 +44,20 @@ const other = SCHEMES.find((s) => s.id !== scheme)!;
           );
         })}
       </div>
+      <h2 class="more-h">Notes ready in the {info.label}</h2>
+      <ul class="link-list">
+        {ready.map(({ s, files }) => <li><a href={subjectUrl(s!.code)}><b>{s!.code}</b> {s!.name}</a> <span class="muted">· Sem {s!.offered.find((o) => o.scheme === scheme)!.sem} · {notesSummary(files)}</span></li>)}
+      </ul>
+      {scheme === '2022' && (
+        <>
+          <h2 class="more-h">How marks work in the 2022 scheme</h2>
+          <div class="more-p">
+            <p>Each theory course carries 100 marks: 50 from the internals (CIE) and 50 from the semester-end exam (SEE). The exam itself is written for 100 marks in three hours and scaled down to 50.</p>
+            <p>To pass, you need at least 20 out of 50 in CIE, at least 18 out of 50 in SEE, and 40 out of 100 in total. The paper has ten full questions of 20 marks, two from each module, and you answer one from each module.</p>
+            <p>Read more in our <a href="/blog/mastering-vtu-2022-scheme/">guide to the 2022 scheme</a>, or work out your grade points with the <a href="/calculator/">SGPA calculator</a>.</p>
+          </div>
+        </>
+      )}
       {scheme === '2025' && (
         <div class="note" style="margin-top:24px">
           <Icon name="info" />

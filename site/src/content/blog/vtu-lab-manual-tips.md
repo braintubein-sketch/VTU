@@ -4,7 +4,7 @@ description: "Essential tips for writing VTU lab manuals and clearing viva voce 
 date: 2026-02-20
 author: "Braintube Editorial"
 ---
-Lab courses in VTU carry significant weight in your CGPA, typically 1.5 to 2 credits each. Despite this, most students treat lab manuals as an afterthought, copying from friends the night before submission. The viva voce component is even more neglected, with students walking in hoping the external examiner will go easy. This approach is a guaranteed way to lose easy marks. This article provides a structured method for writing lab manuals that impress and preparing for viva questions with confidence.
+Lab courses in VTU usually carry 1 credit each, and they are among the easiest places to score an O grade. Despite this, most students treat lab manuals as an afterthought, copying from friends the night before submission. The viva voce component is even more neglected, with students walking in hoping the external examiner will go easy. This approach is a guaranteed way to lose easy marks. This article provides a structured method for writing lab manuals that impress and preparing for viva questions with confidence.
 
 ## The Anatomy of a Perfect Lab Manual
 
@@ -33,7 +33,7 @@ The viva voce exam is where students lose the most marks unnecessarily. External
 
 **Preparation strategy:** For each experiment, prepare answers to these five standard questions: (1) What is the objective of this experiment? (2) What is the underlying theory or principle? (3) What would happen if you changed a specific parameter? (4) Where is this concept used in real-world applications? (5) What are the limitations of this approach?
 
-If you can confidently answer these five questions for every experiment, you will handle 90% of what any external examiner asks. The remaining 10% are advanced questions that only differentiate between good and excellent students. Even if you do not know the answer to a question, describe your thought process. Examiners respect students who think logically even if they reach an incorrect conclusion.
+If you can confidently answer these five questions for every experiment, you will handle most of what an external examiner asks. The rest are advanced questions that only differentiate between good and excellent students. Even if you do not know the answer to a question, describe your thought process. Examiners respect students who think logically even if they reach an incorrect conclusion.
 
 ## Branch-Specific Tips
 
@@ -45,4 +45,4 @@ If you can confidently answer these five questions for every experiment, you wil
 
 ## Conclusion
 
-Lab courses are often considered "easy marks" at VTU, but only by students who take them seriously. A well-written lab manual and confident viva performance can earn you 80-90% in lab courses, significantly boosting your overall CGPA. Start writing your manual from Week 1 of the semester, not Week 15. Your future self will thank you.
+Lab courses are often considered "easy marks" at VTU, but only by students who take them seriously. A well-written lab manual and confident viva performance can earn you high marks in lab courses, boosting your overall CGPA. Start writing your manual from Week 1 of the semester, not Week 15. Your future self will thank you.

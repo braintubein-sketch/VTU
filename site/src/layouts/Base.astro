@@ -19,7 +19,9 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 const { title, description = SITE.description, noindex = false, ads = true, type = 'website', jsonLd } = Astro.props;
-const fullTitle = title === SITE.name ? `${SITE.name} – ${SITE.tagline}` : `${title} | ${SITE.name}`;
+// Google shows about 60 letters of a title, so the site name is added only where it fits
+const fullTitle = title.includes(SITE.name) || title.length > 56 ? title : `${title} | ${SITE.name}`;
+const image = new URL('/og.png', SITE.url).href;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const showAds = ads && !noindex;
 ---
@@ -31,7 +33,7 @@ const showAds = ads && !noindex;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0a0f1f" />
     <meta property="og:site_name" content={SITE.name} />
@@ -39,7 +41,12 @@ const showAds = ads && !noindex;
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta name="google-adsense-account" content={SITE.adsenseClient} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <script is:inline>
       (function () {

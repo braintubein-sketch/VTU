@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import Crumbs from '../../../components/Crumbs.astro';
-import { SCHEMES, branches, semestersFor, subjectsFor, semLabel, semUrl, type SchemeId } from '../../../lib/catalog';
+import { SCHEMES, branches, semestersFor, subjectsFor, semLabel, semUrl, subjectUrl, type SchemeId } from '../../../lib/catalog';
 import { getAllNotes } from '../../../lib/notes';
 
 export function getStaticPaths() {
@@ -18,11 +18,11 @@ const sems = Array.from({ length: 8 }, (_, i) => i + 1).map((n) => {
 });
 const published = semestersFor(scheme, branch.id);
 ---
-<Base title={`VTU ${branch.short} ${info.label} – Subjects and Notes, Semester 1 to 8`} description={`All ${branch.name} (${branch.short}) subjects in the VTU ${info.label}, semester by semester, with credits, syllabus and notes.`}>
+<Base title={`VTU ${branch.short} Notes & Syllabus (${info.label}), All Semesters`} description={`Free VTU notes, important questions and syllabus for ${branch.name} (${branch.short}), ${info.label}, semester by semester, with every subject code and its credits.`}>
   <section class="page-hero">
     <div class="container">
       <Crumbs items={[{ label: info.label, href: `/${scheme}/` }, { label: branch.short }]} />
-      <h1>{branch.name}</h1>
+      <h1>VTU {branch.name} notes</h1>
       <p>VTU {info.label} · choose a semester to see its subjects, syllabus and notes.</p>
     </div>
   </section>
@@ -43,6 +43,19 @@ const published = semestersFor(scheme, branch.id);
             <h3 style="font-size:1.35rem">Semester {s.n}</h3>
             <p>{scheme === '2025' ? 'VTU has not published this semester yet.' : 'No subjects listed.'}</p>
           </div>
+        ))}
+      </div>
+      <h2 class="more-h">All {branch.short} subject codes, {info.label}</h2>
+      <div class="more-p"><p>Every course of B.E. {branch.name} in the VTU {info.label}, with its code and credits. Open a semester, then a subject, for its notes, important questions, syllabus and exam date.</p></div>
+      <div class="panel">
+        {sems.filter((s) => s.list.length).map((s) => (
+          <details class="syllabus-item" open={s.n === 3}>
+            <summary><span class="module-num">{s.n}</span><span class="module-title">Semester {s.n}</span><Icon name="chevron-down" class="chev" /></summary>
+            <div class="table-wrap" style="margin:0 22px 20px"><table class="plain">
+              <thead><tr><th>Code</th><th>Subject</th><th>Credits</th></tr></thead>
+              <tbody>{s.list.map((x) => <tr><td><a href={subjectUrl(x.code)}>{x.code}</a></td><td>{x.name}</td><td>{x.credits}</td></tr>)}</tbody>
+            </table></div>
+          </details>
         ))}
       </div>
       {published.length < 8 && scheme === '2025' && (

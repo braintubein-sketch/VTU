@@ -1,0 +1,29 @@
+---
+// A note file on its page: the text first (quick, easy to read on a phone), the PDF pages on the second tab.
+import Icon from './Icon.astro';
+import PdfReader from './PdfReader.astro';
+interface Props { html: string; src: string; fileName: string; pages: number; size: string; }
+const { html, src, fileName, pages, size } = Astro.props;
+---
+<div class="nr" data-nr>
+  <div class="nr-bar">
+    <div class="nr-tabs" role="tablist" aria-label="How to read">
+      <button type="button" role="tab" aria-selected="true" data-nr-tab="text"><Icon name="book" size={16} /> Read here</button>
+      <button type="button" role="tab" aria-selected="false" data-nr-tab="pdf"><Icon name="file" size={16} /> PDF pages</button>
+    </div>
+    <a class="btn btn-primary btn-sm" href={src} download={fileName}><Icon name="download" size={16} /> Download PDF <span class="nr-size">({size})</span></a>
+  </div>
+  <article class="panel note-text" data-nr-pane="text" set:html={html} />
+  <div data-nr-pane="pdf" hidden><PdfReader src={src} fileName={fileName} pages={pages} /></div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-nr]')) {
+    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-nr-tab]');
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+      root.querySelectorAll<HTMLElement>('[data-nr-pane]').forEach((p) => (p.hidden = p.dataset.nrPane !== t.dataset.nrTab));
+      if (t.dataset.nrTab === 'pdf') root.querySelector('[data-reader]')?.dispatchEvent(new CustomEvent('reader:open'));
+    }));
+  }
+</script>

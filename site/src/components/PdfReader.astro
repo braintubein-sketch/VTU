@@ -18,14 +18,16 @@ const { src, fileName, pages } = Astro.props;
 </div>
 
 <script>
-  import * as pdfjs from 'pdfjs-dist';
   import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-  pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+  // the PDF library is big: fetch it only when a reader is on screen (not while it waits on a closed tab)
+  const load = () => import('pdfjs-dist').then((m) => { m.GlobalWorkerOptions.workerSrc = workerUrl; return m; });
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-reader]')) {
     const pagesBox = root.querySelector<HTMLElement>('[data-pages]')!;
     const status = root.querySelector<HTMLElement>('[data-status]')!;
     let zoom = 1;
+
+    const open = () => load().then((pdfjs) => {
 
     pdfjs.getDocument({ url: new URL(root.dataset.src!, location.href).href }).promise.then((doc) => {
       status.textContent = `${doc.numPages} pages`;
@@ -76,5 +78,8 @@ const { src, fileName, pages } = Astro.props;
       status.textContent = 'Could not show the PDF here.';
       pagesBox.innerHTML = `<div class="empty"><p>Use <b>Open</b> or <b>Download</b> above to read it.</p></div>`;
     });
+    });
+    if (root.closest('[hidden]')) root.addEventListener('reader:open', open, { once: true });
+    else open();
   }
 </script>

@@ -30,12 +30,12 @@ During Days 11–20, you should also begin solving previous year question papers
 The third phase is where most students fail. They either keep reading new material (wasting time) or panic and try to cram everything (ineffective). Instead, follow these rules:
 
 1.  **The Two-Subject Rule:** Revise only two subjects per day. Give each subject four focused hours. Use your own handwritten notes, not the textbook, for revision.
-2.  **Formula Sheets:** Create a single-page formula sheet for each subject. This sheet should contain only the formulas, theorems, and key points you tend to forget. Review these sheets every night before sleeping. The brain consolidates information during sleep, so this technique is scientifically proven to improve recall.
-3.  **Predict and Practice:** Based on previous year patterns, predict the five most likely questions for each module and practice writing complete answers for them. This exercise alone can add 10-15 marks to your total score.
+2.  **Formula Sheets:** Create a single-page formula sheet for each subject. This sheet should contain only the formulas, theorems, and key points you tend to forget. Review these sheets every night before sleeping. Going over them just before you sleep and again the next morning helps them stick.
+3.  **Predict and Practice:** Based on previous year patterns, predict the five most likely questions for each module and practice writing complete answers for them. You learn how long an answer takes and which parts you still can't write.
 
 ## Phase 4: The Final Sprint (Days 28–30)
 
-The last three days should be reserved exclusively for the first exam subject. Do not touch any other subject during this time. Read through your notes twice, review your formula sheets, and solve one final previous year paper. On the night before the exam, stop studying by 9 PM. Get at least seven hours of sleep. A well-rested brain performs 20% better than a sleep-deprived one.
+The last three days should be reserved exclusively for the first exam subject. Do not touch any other subject during this time. Read through your notes twice, review your formula sheets, and solve one final previous year paper. On the night before the exam, stop studying by 9 PM. Get at least seven hours of sleep. You will remember more and make fewer slips after a full night's sleep.
 
 ## Exam Day Tips
 

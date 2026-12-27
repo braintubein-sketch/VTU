@@ -1,0 +1,202 @@
+[
+ {
+  "title": "Module 1: Structural Systems and Plane Trusses",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Structural Forms and Determinacy",
+    "q": "Explain the common structural forms. Distinguish between statically determinate and indeterminate structures, and between linear and nonlinear analysis."
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Equilibrium, Compatibility and Degrees of Freedom",
+    "q": "State the conditions of equilibrium and compatibility. What is degree of freedom? List the degrees of freedom and reactions of different supports."
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Static and Kinematic Indeterminacy",
+    "q": "Define static and kinematic indeterminacy. Find both for (a) a fixed beam, (b) a propped cantilever, (c) a two-span continuous beam with one end fixed, (d) a portal frame with fixed bases, (e) a two-panel truss with crossed diagonals."
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Trusses: Types and Assumptions",
+    "q": "What is a truss? Explain perfect, deficient and redundant trusses with sketches of common trusses. List the assumptions made in the analysis. Compare the methods of joints and sections."
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Method of Joints",
+    "q": "A truss ABCDEF of span 12 m has three bottom panels AB, BC and CD of 4 m each. The top joints E and F are 3 m above B and C. The members are AB, BC, CD, AE, EF, FD, BE, CF and EC. It is hinged at A and has a roller at D. Loads of 60 kN and 30 kN act downwards at B and C. Find the forces in all the members by the method of joints."
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Method of Sections",
+    "q": "A Pratt truss of span 12 m has four panels of 3 m and a height of 4 m. The bottom joints A, B, C, D and E carry loads of 24 kN at B, 48 kN at C and 72 kN at D. F, G and H are the top joints above B, C and D. Find the forces in FG, FC and BC by the method of sections."
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Cantilever Truss",
+    "q": "A cantilever truss is hinged to a wall at P and Q, with P 3 m above Q. The bottom chord is QST with QS = ST = 4 m, and R is 3 m above S. The members are PR, RT, QS, ST, RS and PS. Loads of 30 kN and 20 kN act downwards at S and T. Find the forces in all the members and the reactions."
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Deflection of Beams and Energy Methods",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Moment Area Theorems",
+    "q": "State and prove Mohr's theorems (the moment area theorems). Explain the sign convention and the use of moment diagrams by parts."
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Simply Supported Beam by Moment Area",
+    "q": "Using the moment area method find the maximum slope and deflection of a simply supported beam of span L carrying (a) a central point load W, (b) a UDL w over the whole span."
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Cantilever of Varying Section",
+    "q": "A cantilever AB of length 4 m is fixed at A. The moment of inertia is 2I for the first 2 m from the fixed end and I for the rest. It carries 30 kN at the middle and 20 kN at the free end. Find the slope and deflection at the free end and at the middle by the moment area method. Take EI = 20 000 kN·m²."
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Strain Energy",
+    "q": "Define strain energy and complementary energy. Derive expressions for the strain energy stored due to axial load, bending, shear and torsion."
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Castigliano's Theorems and Virtual Work",
+    "q": "State and prove Castigliano's first theorem. State the second theorem. Explain the principle of virtual work and the unit load method."
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Deflection of a Truss",
+    "q": "A truss ACB has a span of 8 m. The joint C is 3 m above the middle D of the bottom chord, and the members are AD, DB, AC, CB and CD. A load of 90 kN acts at D. The area is 1500 mm² for AC and CB and 1000 mm² for the other members. E = 200 kN/mm². Find the vertical deflection of D and the horizontal movement of the roller B."
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Deflection of a Bracket by Castigliano's Theorem",
+    "q": "A bracket ABC is fixed at A. AB is vertical and 4 m high, and BC is horizontal and 3 m long. A vertical load of 20 kN acts downwards at C. Find the vertical and horizontal deflections of C using Castigliano's theorem. EI = 30 000 kN·m² for both members."
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Arches and Cables",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Three-Hinged Arch",
+    "q": "What is an arch? Explain how a three-hinged arch is analysed for normal thrust, radial shear and bending moment. Show that a parabolic arch is the funicular shape for a UDL."
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Three-Hinged Arch with a Point Load",
+    "q": "A three-hinged parabolic arch has a span of 20 m and a central rise of 4 m. It carries a point load of 60 kN at 5 m from the left support. Find the reactions, and the normal thrust and radial shear just to the left and right of the load. Draw the bending moment diagram."
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Three-Hinged Arch with a UDL on Half the Span",
+    "q": "A three-hinged parabolic arch of span 40 m and rise 8 m carries a UDL of 30 kN/m over the left half of the span. Find the reactions, the maximum positive and negative bending moments, and the normal thrust and radial shear at 10 m from the left support."
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Three-Hinged Arch with Supports at Different Levels",
+    "q": "A three-hinged parabolic arch has a horizontal span of 25 m. Its crown is 9 m above the left support A and 4 m above the right support B. A UDL of 20 kN/m acts from A to the crown and a load of 50 kN acts at 5 m from B. Find the reactions, the maximum bending moment in AC and the moment under the 50 kN load."
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Cable under a Uniform Load",
+    "q": "Show that a cable carrying a UDL over its horizontal span takes the shape of a parabola. Derive expressions for the horizontal tension, the maximum tension and the length. Why are stiffening trusses used in suspension bridges?"
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Problem on a Suspension Cable",
+    "q": "A cable of span 100 m and central dip 10 m carries a UDL of 12 kN/m of horizontal length. The supports are at the same level. Find the maximum and minimum tension, the slope at the supports, the length of the cable and its diameter if the permissible stress is 200 N/mm²."
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Cable with Point Loads",
+    "q": "A cable is hung between supports A and D at the same level, 16 m apart. It carries 40 kN at B, 4 m from A, and 60 kN at C, 10 m from A. The dip at C is 3 m. Find the reactions, the dip at B, the tension in each part and the length of the cable."
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Slope Deflection Method",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Slope Deflection Equation",
+    "q": "Derive the slope deflection equations for a member with end rotations and settlement of a support. State the sign convention."
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Fixed End Moments",
+    "q": "Derive the fixed end moments of a fixed beam carrying (a) a point load at a distance a from the left end, (b) a UDL over the whole span. Tabulate the common cases."
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Continuous Beam with Fixed Ends",
+    "q": "A continuous beam ABC is fixed at A and C and rests on a roller at B. AB = 6 m carries a UDL of 20 kN/m and BC = 4 m carries 60 kN at its middle. EI is constant. Analyse it by the slope deflection method and draw the SFD and BMD."
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Continuous Beam with an Overhang",
+    "q": "A beam ABCD is fixed at A and rests on rollers at B and C, with a free end D. AB = 4 m carries a UDL of 30 kN/m, BC = 6 m carries 72 kN at its middle, and the overhang CD = 2 m carries 20 kN at D. The moment of inertia is I for AB and CD and 1.5I for BC. Analyse it by the slope deflection method and draw the SFD and BMD."
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Continuous Beam with Settlement of a Support",
+    "q": "A beam ABC is fixed at A and simply supported at B and C. AB = 6 m carries a UDL of 12 kN/m and BC = 4 m carries 40 kN at its middle. The support B sinks by 5 mm. EI = 24 000 kN·m². Find the support moments by the slope deflection method and draw the BMD."
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Portal Frame without Sway",
+    "q": "Analyse the portal frame ABCD by the slope deflection method and draw the bending moment diagram. The bases A and D are fixed. The columns AB and CD are 4 m high with moment of inertia I. The beam BC is 6 m long with 2I and carries a UDL of 20 kN/m."
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Portal Frame with Sway",
+    "q": "A portal frame ABCD has columns AB and CD 4 m high and a beam BC 4 m long, all with the same EI. The bases A and D are fixed. A horizontal load of 42 kN acts at B towards the right. Analyse it by the slope deflection method and draw the bending moment diagram."
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Moment Distribution Method",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Terms in Moment Distribution",
+    "q": "Define stiffness, carry-over factor, relative stiffness and distribution factor. Show that the stiffness of a member is 4EI/L when the far end is fixed and 3EI/L when it is hinged, and that the carry-over factor is 1/2."
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Continuous Beam by Moment Distribution",
+    "q": "A continuous beam ABC is fixed at A and simply supported at B and C. AB = 4 m carries a UDL of 24 kN/m and has moment of inertia I. BC = 6 m carries 48 kN at its middle and has 2I. Analyse it by the moment distribution method and draw the SFD and BMD."
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Three-Span Continuous Beam",
+    "q": "A beam ABCD is simply supported at A, continuous over B and C and fixed at D. AB = 4 m with a UDL of 24 kN/m, BC = 6 m with a UDL of 20 kN/m, and CD = 4 m with 50 kN at its middle. The moments of inertia are I, 2I and I. Find the support moments by moment distribution and draw the SFD and BMD."
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Continuous Beam with Sinking Support",
+    "q": "A beam ABCD is fixed at A and D and continuous over B and C. AB = 6 m carries a UDL of 15 kN/m, BC = 6 m carries 60 kN at its middle and CD = 4 m carries a UDL of 18 kN/m. The support B sinks by 10 mm. EI = 18 000 kN·m². Analyse it by the moment distribution method and draw the BMD."
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Frame without Sway",
+    "q": "A beam ABC is fixed at A and C and is rigidly joined at B to a column BD, which is fixed at D. AB = 4 m carries a UDL of 24 kN/m, BC = 6 m carries 96 kN at its middle, and BD is 4 m high. The moment of inertia is I for AB and BD and 2I for BC. Analyse the frame by moment distribution and draw the BMD."
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Frame with Sway",
+    "q": "A portal frame ABCD is fixed at A and D. The columns AB and CD are 4 m high with moment of inertia I. The beam BC is 6 m long with 1.5I and carries 90 kN at 2 m from B. Analyse it by the moment distribution method and draw the BMD."
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Procedure and Comparison of Methods",
+    "q": "Write the steps of the moment distribution method for beams and for frames with sway. Give its advantages and compare it with the slope deflection method."
+   }
+  ]
+ }
+]

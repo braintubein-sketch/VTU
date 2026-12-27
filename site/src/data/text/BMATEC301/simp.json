@@ -1,0 +1,202 @@
+[
+ {
+  "title": "Module 1: Fourier Series and Practical Harmonic Analysis",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Fourier Series over (0, 2π)",
+    "q": "Obtain the Fourier series of f(x) = (π − x)/2 in 0 &lt; x &lt; 2π. Hence deduce that π/4 = 1 − 1/3 + 1/5 − 1/7 + ..."
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Fourier Series over (−π, π)",
+    "q": "Find the Fourier series of f(x) = x − x<sup>2</sup> in −π &lt; x &lt; π. Hence deduce that π<sup>2</sup>/12 = 1/1<sup>2</sup> − 1/2<sup>2</sup> + 1/3<sup>2</sup> − 1/4<sup>2</sup> + ..."
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Fourier Series of an Even Function",
+    "q": "Obtain the Fourier series of f(x) = |x| in −π ≤ x ≤ π, and draw its graph. Hence show that 1/1<sup>2</sup> + 1/3<sup>2</sup> + 1/5<sup>2</sup> + ... = π<sup>2</sup>/8."
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Dirichlet's Conditions and the Square Wave",
+    "q": "Define a periodic function and state Dirichlet's conditions. Find the Fourier series of the periodic rectangular wave f(x) = −k for −π &lt; x &lt; 0 and f(x) = k for 0 &lt; x &lt; π, with f(x + 2π) = f(x)."
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Fourier Series of Arbitrary Period (Triangular Wave)",
+    "q": "Obtain the Fourier series of f(x) = πx for 0 ≤ x ≤ 1 and f(x) = π(2 − x) for 1 ≤ x ≤ 2. Hence deduce that 1/1<sup>2</sup> + 1/3<sup>2</sup> + 1/5<sup>2</sup> + ... = π<sup>2</sup>/8."
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Half-Range Cosine and Sine Series",
+    "q": "(a) Expand f(x) = 2x − 1 as a half-range cosine series in 0 &lt; x &lt; 1. (b) Find the half-range sine series of f(x) = πx − x<sup>2</sup> in 0 &lt; x &lt; π."
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Practical Harmonic Analysis",
+    "q": "The displacement y of a machine part is given below for the angle x. Find the constant term and the first two harmonics of the Fourier series of y."
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Infinite Fourier Transforms",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Fourier Transform of 1 − x²",
+    "q": "Find the Fourier transform of f(x) = 1 − x<sup>2</sup> for |x| ≤ 1 and f(x) = 0 for |x| &gt; 1. Hence evaluate the integral from 0 to ∞ of [(x cos x − sin x)/x<sup>3</sup>] cos(x/2) dx."
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Fourier Transform of a Rectangular Pulse",
+    "q": "Find the Fourier transform of f(x) = 1 for |x| &lt; a and f(x) = 0 for |x| &gt; a. Hence evaluate the integral of (sin x)/x from 0 to ∞."
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Fourier Sine and Cosine Transforms of an Exponential",
+    "q": "Find the Fourier cosine and sine transforms of f(x) = e<sup>−ax</sup>, a &gt; 0, x &gt; 0. Hence evaluate the integrals from 0 to ∞ of (cos mx)/(a<sup>2</sup> + x<sup>2</sup>) dx and (x sin mx)/(a<sup>2</sup> + x<sup>2</sup>) dx."
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Sine Transform with a Parameter",
+    "q": "(a) Find the Fourier sine transform of e<sup>−|x|</sup> and hence show that the integral from 0 to ∞ of (x sin mx)/(1 + x<sup>2</sup>) dx is (π/2) e<sup>−m</sup>, m &gt; 0. (b) Find the Fourier sine transform of e<sup>−ax</sup>/x, a &gt; 0."
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Self-Reciprocal Function",
+    "q": "Find the Fourier transform of f(x) = e<sup>−a²x²</sup>, a &gt; 0. Hence show that e<sup>−x²/2</sup> is self-reciprocal under the Fourier transform."
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Integral Equation",
+    "q": "Solve the integral equation: the integral from 0 to ∞ of f(θ) cos αθ dθ equals 1 − α for 0 ≤ α ≤ 1, and 0 for α &gt; 1. Hence evaluate the integral of (sin<sup>2</sup> t)/t<sup>2</sup> from 0 to ∞."
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Discrete Fourier Transform and FFT",
+    "q": "Define the discrete Fourier transform (DFT) and its inverse. Find the 4-point DFT of x(n) = {1, 2, 3, 4}. Verify it with the radix-2 fast Fourier transform (FFT)."
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Z-Transforms",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Z-Transforms of Standard Functions",
+    "q": "Define the Z-transform. Find the Z-transforms of a<sup>n</sup>, n and n<sup>2</sup>. Hence find Z(3<sup>n</sup> + 4n + n<sup>2</sup>)."
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Z-Transforms of cos nθ and sin nθ",
+    "q": "Find the Z-transforms of cos nθ and sin nθ. Hence find the Z-transforms of a<sup>n</sup> cos nθ and cos(nπ/2)."
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Z-Transforms of cosh nθ and sinh nθ",
+    "q": "Find the Z-transforms of cosh nθ and sinh nθ. Hence find the Z-transform of 2<sup>n</sup> sinh nθ."
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Shifting Rules and the Initial Value Theorem",
+    "q": "State and prove the initial value theorem. State the shifting rules. If U(z) = (2z<sup>2</sup> + 3z + 12)/(z − 1)<sup>4</sup>, find u<sub>0</sub>, u<sub>1</sub>, u<sub>2</sub> and u<sub>3</sub>."
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Inverse Z-Transform by Partial Fractions",
+    "q": "Find the inverse Z-transforms of (a) (3z<sup>2</sup> + 2z)/[(5z − 1)(5z + 2)] and (b) (4z<sup>2</sup> − 2z)/(z<sup>3</sup> − 5z<sup>2</sup> + 8z − 4)."
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Difference Equation, Repeated Root",
+    "q": "Solve y<sub>n+2</sub> + 2y<sub>n+1</sub> + y<sub>n</sub> = n with y<sub>0</sub> = 0 and y<sub>1</sub> = 0, using Z-transforms."
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Difference Equation, Distinct Roots",
+    "q": "Solve u<sub>n+2</sub> − 5u<sub>n+1</sub> + 6u<sub>n</sub> = 2<sup>n</sup> with u<sub>0</sub> = 0 and u<sub>1</sub> = 0, using Z-transforms."
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Ordinary Differential Equations of Higher Order",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Homogeneous Equations of Higher Order",
+    "q": "Solve (a) y''' − 2y'' + 4y' − 8y = 0 and (b) (4D<sup>4</sup> − 8D<sup>3</sup> − 7D<sup>2</sup> + 11D + 6) y = 0."
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Particular Integral: Exponential and Sine",
+    "q": "Solve (D<sup>3</sup> + 2D<sup>2</sup> + D) y = e<sup>2x</sup> + sin 2x."
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Particular Integral: Polynomial",
+    "q": "Solve y'' + 3y' + 2y = 1 + 3x + x<sup>2</sup>."
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Method of Variation of Parameters",
+    "q": "Solve y'' + y = tan x by the method of variation of parameters."
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Cauchy's Differential Equation",
+    "q": "Write the method for Cauchy's linear differential equation. Solve (a) x<sup>2</sup>y'' + xy' + 9y = 16 cos(log x) and (b) x<sup>2</sup>y'' − 3xy' + 4y = 1 + x<sup>2</sup>."
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Legendre's Differential Equation",
+    "q": "Solve (1 + x)<sup>2</sup>y'' + (1 + x)y' + y = sin[2 log(1 + x)]."
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Application to L-C-R and L-C Circuits",
+    "q": "(a) An L-C-R series circuit has L = 1 H, R = 6 Ω, C = 0.04 F and a constant e.m.f. of 100 V. The charge and the current are zero at t = 0. Find the charge and the current at any time t. (b) Write the equation of an L-C circuit with e.m.f. E sin ωt, and find q when ω<sup>2</sup> is not equal to 1/LC."
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Curve Fitting, Correlation and Regression",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Fitting a Straight Line",
+    "q": "Explain the principle of least squares. Fit a straight line y = a + bx to the data below, and estimate y when x = 6."
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Fitting a Parabola",
+    "q": "Fit a second-degree parabola y = a + bx + cx<sup>2</sup> to the data below by the method of least squares."
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Fitting a Power Curve",
+    "q": "Fit a curve of the form y = ax<sup>b</sup> to the data below by the method of least squares."
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Coefficient of Correlation and Lines of Regression",
+    "q": "Define correlation and regression. Find the coefficient of correlation and the two lines of regression for the data below. Estimate y when x = 7."
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Rank Correlation",
+    "q": "Define rank correlation. The marks of eight students in Mathematics and Physics are given below. Find the coefficient of rank correlation and comment on it."
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Angle between the Regression Lines",
+    "q": "Show that if θ is the angle between the two lines of regression, then tan θ = [(1 − r<sup>2</sup>)/r] × [σ<sub>x</sub>σ<sub>y</sub>/(σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup>)]. Explain the cases r = 0 and r = ±1."
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Means and Correlation from Regression Lines",
+    "q": "The two regression lines are x − 2y + 12 = 0 and 25x − 32y + 102 = 0, and the variance of x is 16. Find the means of x and y, the coefficient of correlation, the standard deviation of y and the standard error of estimate of y."
+   }
+  ]
+ }
+]

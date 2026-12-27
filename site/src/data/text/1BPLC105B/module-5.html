@@ -1,0 +1,394 @@
+<h2 id="s1">5.1 Objects, Sameness and Copying</h2>
+<h3>5.1.1 Objects are mutable</h3>
+<p>The <b>state</b> of an object is the set of values of its attributes. An object can be changed by <b>assigning to its attributes</b>, directly or, better, through its <b>methods</b>.</p>
+<p>An attribute may itself be an object. Here a rectangle has a corner, which is a <code>Point</code>, together with a width and a height:</p>
+<div class="bx tip"><p class="bt">Example 1 (a rectangle that can grow and move)</p><p>File <code>shapes.py</code> (used again in Examples 2, 3 and 10):</p><pre>class Point:
+    def __init__(self, x=0, y=0):
+        self.x, self.y = x, y
+
+    def __str__(self):
+        return "({0}, {1})".format(self.x, self.y)
+
+class Rectangle:
+    """A rectangle with its corner at a Point."""
+    def __init__(self, posn, w, h):
+        self.corner = posn          # an object inside an object
+        self.width = w
+        self.height = h
+
+    def __str__(self):
+        return "({0}, {1}, {2})".format(self.corner, self.width, self.height)
+
+    def grow(self, dw, dh):
+        self.width += dw
+        self.height += dh
+
+    def move(self, dx, dy):
+        self.corner.x += dx
+        self.corner.y += dy</pre><p>A program that uses it:</p><pre>from shapes import Point, Rectangle
+
+box = Rectangle(Point(0, 0), 100, 200)
+print("box:         ", box)
+box.width += 50                     # change an attribute directly
+box.grow(25, -10)                   # change the state through methods
+box.move(5, 7)
+print("changed box: ", box)</pre><p><b>Output:</b></p><pre>box:          ((0, 0), 100, 200)
+changed box:  ((5, 7), 175, 190)</pre><p>Width = 100 + 50 + 25 = <b>175</b>, height = 200 − 10 = <b>190</b>, corner = <b>(5, 7)</b>.</p></div>
+<figure><svg viewBox="0 0 493.3 121.1" role="img" aria-label="State diagram of the first box: one object refers to another" font-family="Verdana,DejaVu Sans,sans-serif"><text x="74.7" y="58.5" font-size="10" fill="#1d1d1f" font-weight="700" text-anchor="middle">box</text><path d="M92.9 54.5L133.4 54.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M133.4 54.5L129.7 52.9L129.7 56Z" fill="#1f3a5f"/><path d="M135.4 92.9L246.6 92.9L246.6 28.2L135.4 28.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="191" y="23.1" font-size="7" fill="#1d1d1f" font-style="italic" text-anchor="middle">Rectangle</text><text x="145.5" y="46.4" font-size="8.5" fill="#1d1d1f">corner</text><text x="145.5" y="65.6" font-size="8.5" fill="#1d1d1f">width = 100</text><text x="145.5" y="84.8" font-size="8.5" fill="#1d1d1f">height = 200</text><path d="M185.9 43.3L315.4 43.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M315.4 43.3L311.7 41.8L311.7 44.9Z" fill="#1f3a5f"/><path d="M317.4 70.6L398.4 70.6L398.4 28.2L317.4 28.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="357.9" y="23.1" font-size="7" fill="#1d1d1f" font-style="italic" text-anchor="middle">Point</text><text x="357.9" y="46.4" font-size="8.5" fill="#1d1d1f" text-anchor="middle">x = 0</text><text x="357.9" y="63.6" font-size="8.5" fill="#1d1d1f" text-anchor="middle">y = 0</text></svg><figcaption>State diagram of the first box: one object refers to another</figcaption></figure>
+<h3>5.1.2 Sameness</h3>
+<p>"The same" has two meanings, for objects as in ordinary speech ("we have the same car"):</p>
+<div class="tw"><table><thead><tr><th>Test</th><th>Name</th><th>True when</th></tr></thead><tbody><tr><td><code>a is b</code></td><td><b>Shallow equality</b> (identity)</td><td>Both names refer to the <b>same object</b></td></tr><tr><td>A comparison of the contents</td><td><b>Deep equality</b></td><td>The objects may be different, but their <b>contents are equal</b></td></tr></tbody></table></div>
+<p>For an object of our own class, <code>==</code> means the same as <code>is</code> <b>unless we define</b> the method <code>__eq__</code>. For lists, <code>==</code> compares the contents.</p>
+<div class="bx tip"><p class="bt">Example 2 (two kinds of sameness)</p><pre>from shapes import Point
+
+def same_coordinates(p1, p2):           # deep equality for points
+    return p1.x == p2.x and p1.y == p2.y
+
+p1 = Point(3, 4)
+p2 = Point(3, 4)
+p3 = p1                                 # an alias
+print(p1 is p2, p1 is p3)
+print(p1 == p2)                         # Point has no __eq__: like is
+print(same_coordinates(p1, p2))
+print([3, 4] == [3, 4], [3, 4] is [3, 4])</pre><p><b>Output:</b></p><pre>False True
+False
+True
+True False</pre></div>
+<h3>5.1.3 Copying</h3>
+<p>Aliasing can make a program hard to follow, because a change made in one place may have an effect in another. <b>Copying</b> an object avoids this. The module <code>copy</code> can duplicate any object.</p>
+<ul><li><b>Shallow copy</b>, <code>copy.copy(obj)</code>: a new object, but the objects <b>inside</b> it are <b>shared</b> with the original.</li><li><b>Deep copy</b>, <code>copy.deepcopy(obj)</code>: copies the object <b>and every object that it refers to</b>. The two are completely separate.</li></ul>
+<figure><svg viewBox="0 0 493.3 151.4" role="img" aria-label="Shallow copy (left) and deep copy (right) of a rectangle b1" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M34.2 60.5L111.1 60.5L111.1 32.2L34.2 32.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M34.2 119.2L111.1 119.2L111.1 90.9L34.2 90.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M165.7 89.9L230.5 89.9L230.5 61.5L165.7 61.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="72.7" y="50.4" font-size="7.5" fill="#1d1d1f" text-anchor="middle">b1: Rectangle</text><text x="72.7" y="109.1" font-size="7.5" fill="#1d1d1f" text-anchor="middle">b2: Rectangle</text><text x="198.1" y="79.7" font-size="8" fill="#1d1d1f" text-anchor="middle">Point</text><path d="M111.1 46.4L165.7 68.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M165.7 68.6L162.9 65.8L161.7 68.7Z" fill="#1f3a5f"/><path d="M111.1 105L165.7 82.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M165.7 82.8L161.7 82.7L162.9 85.6Z" fill="#1f3a5f"/><text x="133.4" y="133.4" font-size="7.5" fill="#1d1d1f" text-anchor="middle">copy.copy(b1): the corner is shared</text><path d="M277 60.5L353.9 60.5L353.9 32.2L277 32.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M277 119.2L353.9 119.2L353.9 90.9L277 90.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M402.4 60.5L459 60.5L459 32.2L402.4 32.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M402.4 119.2L459 119.2L459 90.9L402.4 90.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="315.4" y="50.4" font-size="7.5" fill="#1d1d1f" text-anchor="middle">b1: Rectangle</text><text x="315.4" y="109.1" font-size="7.5" fill="#1d1d1f" text-anchor="middle">b2: Rectangle</text><text x="430.7" y="50.4" font-size="8" fill="#1d1d1f" text-anchor="middle">Point</text><text x="430.7" y="109.1" font-size="8" fill="#1d1d1f" text-anchor="middle">Point</text><path d="M353.9 46.4L402.4 46.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M402.4 46.4L398.7 44.8L398.7 47.9Z" fill="#1f3a5f"/><path d="M353.9 105L402.4 105" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M402.4 105L398.7 103.5L398.7 106.6Z" fill="#1f3a5f"/><text x="368" y="133.4" font-size="7.5" fill="#1d1d1f" text-anchor="middle">copy.deepcopy(b1): nothing is shared</text></svg><figcaption>Shallow copy (left) and deep copy (right) of a rectangle b1</figcaption></figure>
+<div class="bx tip"><p class="bt">Example 3 (the danger of a shallow copy)</p><pre>import copy
+from shapes import Point, Rectangle
+
+b1 = Rectangle(Point(0, 0), 100, 200)
+b2 = copy.copy(b1)                      # shallow
+b3 = copy.deepcopy(b1)                  # deep
+print(b1 is b2, b1.corner is b2.corner, b1.corner is b3.corner)
+
+b1.grow(10, 10)                         # width and height are not shared
+b1.move(5, 5)                           # the corner is shared with b2
+print("b1 =", b1)
+print("b2 =", b2)
+print("b3 =", b3)</pre><p><b>Output:</b></p><pre>False True False
+b1 = ((5, 5), 110, 210)
+b2 = ((5, 5), 100, 200)
+b3 = ((0, 0), 100, 200)</pre><p><code>grow</code> did not affect b2, but <code>move</code> did, because b1 and b2 have the same corner object. b3 is not affected at all.</p></div>
+<h2 id="s2">5.2 Working Towards Inheritance: a Time Class</h2>
+<p>We use a class for the time of day, with the attributes hours, minutes and seconds, to study pure functions, modifiers, generalization and operator overloading.</p>
+<h3>5.2.1 Pure functions</h3>
+<p>A <b>pure function</b> does not change any of the objects passed to it and has <b>no side effects</b> (such as printing or asking for input). It creates a <b>new object</b> and returns it.</p>
+<pre>def add_time(t1, t2):                       # first version (prototype)
+    h = t1.hours + t2.hours
+    m = t1.minutes + t2.minutes
+    s = t1.seconds + t2.seconds
+    return MyTime(h, m, s)</pre>
+<p>For 9:14:30 + 3:35:00 it correctly gives 12:49:30. But for 9:50:40 + 1:20:35 it gives <b>10:70:75</b>, which is not a proper time: extra seconds must be <b>carried</b> into the minutes and extra minutes into the hours. Correcting this with several <code>if</code> statements works, but the function becomes long.</p>
+<h3>5.2.2 Modifiers</h3>
+<p>A <b>modifier</b> changes the object it is given. For example, <code>t.increment(500)</code> adds 500 seconds to the time <code>t</code> itself. It is most natural to write a modifier as a <b>method</b>.</p>
+<p>A first version adds the seconds and then uses <code>if self.seconds &gt;= 60</code> to carry over. This fails when 500 seconds are added, because one carry is not enough: <code>while</code> loops are needed, or the better idea that follows.</p>
+<p><b>Which style is better?</b> Anything that can be done with modifiers can also be done with pure functions (<b>functional programming style</b>). Programs with pure functions are quicker to develop and less error-prone; modifiers are convenient, and sometimes more efficient. Prefer pure functions, and use modifiers only when there is a clear advantage.</p>
+<h3>5.2.3 Generalization</h3>
+<p><b>Insight:</b> a time is really a <b>three-digit number in base 60</b>. The seconds are the ones, the minutes the 60s and the hours the 3600s. So convert the time to seconds, do ordinary arithmetic, and convert back.</p>
+<figure><svg viewBox="0 0 493.3 76.8" role="img" aria-label="Generalization: do the arithmetic in seconds" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="99.8" height="48.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="63.9" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">MyTime</text><text x="63.9" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">hours, minutes, seconds</text><rect x="135.8" y="14" width="99.8" height="48.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="185.7" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">to_seconds( )</text><text x="185.7" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">h × 3600 + m × 60 + s</text><rect x="257.6" y="14" width="99.8" height="48.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="307.5" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Arithmetic</text><text x="307.5" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">add, subtract or compare</text><text x="307.5" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">two integers</text><rect x="379.5" y="14" width="99.8" height="48.8" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="429.4" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">MyTime(0, 0, total)</text><text x="429.4" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">the initialiser splits the</text><text x="429.4" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">total</text><path d="M115.8 38.4L133.8 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M133.8 38.4L129.2 36.5L129.2 40.3Z" fill="#1f3a5f"/><path d="M237.6 38.4L255.6 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M255.6 38.4L251 36.5L251 40.3Z" fill="#1f3a5f"/><path d="M359.5 38.4L377.5 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M377.5 38.4L372.9 36.5L372.9 40.3Z" fill="#1f3a5f"/></svg><figcaption>Generalization: do the arithmetic in seconds</figcaption></figure>
+<p>The initialiser below accepts any number of seconds or minutes and <b>normalises</b> it. All the other methods become short, and are correct for every case. Sometimes making a problem <b>more general</b> makes it <b>easier</b>, as there are fewer special cases and fewer chances of error.</p>
+<div class="bx tip"><p class="bt">Example 4 (the general MyTime class)</p><p>File <code>mytime.py</code>:</p><pre>class MyTime:
+    def __init__(self, hrs=0, mins=0, secs=0):
+        """The values may be any size; they are normalised."""
+        total = hrs * 3600 + mins * 60 + secs
+        self.hours = total // 3600
+        left = total % 3600
+        self.minutes = left // 60
+        self.seconds = left % 60
+
+    def __str__(self):
+        return "{0}:{1:02d}:{2:02d}".format(self.hours, self.minutes, self.seconds)
+
+    def to_seconds(self):
+        return self.hours * 3600 + self.minutes * 60 + self.seconds
+
+    def increment(self, secs):                  # modifier
+        t = MyTime(0, 0, self.to_seconds() + secs)
+        self.hours, self.minutes, self.seconds = t.hours, t.minutes, t.seconds
+
+    def after(self, other):                     # is this time later?
+        return self.to_seconds() &gt; other.to_seconds()
+
+    def __add__(self, other):                   # operator +
+        return MyTime(0, 0, self.to_seconds() + other.to_seconds())
+
+    def __sub__(self, other):                   # operator -
+        return MyTime(0, 0, self.to_seconds() - other.to_seconds())
+
+    def __eq__(self, other):                    # operator ==
+        return self.to_seconds() == other.to_seconds()
+
+    def __gt__(self, other):                    # operator &gt;
+        return self.to_seconds() &gt; other.to_seconds()</pre><p>A program that uses it:</p><pre>from mytime import MyTime
+
+def add_time(t1, t2):                           # pure function
+    return MyTime(0, 0, t1.to_seconds() + t2.to_seconds())
+
+start = MyTime(9, 50, 40)
+duration = MyTime(1, 20, 35)
+print(add_time(start, duration))
+start.increment(500)                            # modifier: start changes
+print(start, "| after 9:00:00?", start.after(MyTime(9, 0, 0)))</pre><p><b>Output:</b></p><pre>11:11:15
+9:59:00 | after 9:00:00? True</pre><p>Check: 9:50:40 is 35 440 s and 1:20:35 is 4835 s; the sum 40 275 s = 11 × 3600 + 11 × 60 + 15 = <b>11:11:15</b>.</p></div>
+<p>The method <code>after</code> compares the object on which it is called (<code>self</code>) with its argument, so <code>t1.after(t2)</code> reads almost like English.</p>
+<h3>5.2.4 Operator overloading</h3>
+<p><b>Operator overloading</b> gives the usual operators, such as <code>+</code> and <code>&lt;</code>, a meaning for objects of <b>our own class</b>. We define <b>special methods</b> whose names begin and end with two underscores. Python calls them when it meets the operator: <code>t1 + t2</code> is really <code>t1.__add__(t2)</code>.</p>
+<div class="tw"><table><thead><tr><th>Operator</th><th>Method</th><th>Operator</th><th>Method</th></tr></thead><tbody><tr><td><code>a + b</code></td><td><code>__add__</code></td><td><code>a == b</code></td><td><code>__eq__</code></td></tr><tr><td><code>a - b</code></td><td><code>__sub__</code></td><td><code>a &lt; b</code></td><td><code>__lt__</code></td></tr><tr><td><code>a * b</code></td><td><code>__mul__</code></td><td><code>a &gt; b</code></td><td><code>__gt__</code></td></tr><tr><td><code>2 * b</code> (left operand has no suitable method)</td><td><code>__rmul__</code></td><td><code>len(a)</code></td><td><code>__len__</code></td></tr><tr><td><code>a / b</code></td><td><code>__truediv__</code></td><td><code>str(a)</code>, <code>print(a)</code></td><td><code>__str__</code></td></tr></tbody></table></div>
+<pre>&gt;&gt;&gt; from mytime import MyTime
+&gt;&gt;&gt; t1 = MyTime(1, 15, 42)
+&gt;&gt;&gt; t2 = MyTime(3, 50, 30)
+&gt;&gt;&gt; print(t1 + t2, t2 - t1)
+5:06:12 2:34:48
+&gt;&gt;&gt; t2 &gt; t1, t1 == MyTime(0, 75, 42)
+(True, True)</pre>
+<div class="bx tip"><p class="bt">Example 5 (points: two kinds of multiplication)</p><p>For vectors, <code>p * q</code> can mean the dot product, and <code>2 * p</code> the multiplication by a scalar.</p><pre>class Point:
+    def __init__(self, x=0, y=0):
+        self.x, self.y = x, y
+
+    def __str__(self):
+        return "({0}, {1})".format(self.x, self.y)
+
+    def __add__(self, other):
+        return Point(self.x + other.x, self.y + other.y)
+
+    def __mul__(self, other):               # point * point: dot product
+        return self.x * other.x + self.y * other.y
+
+    def __rmul__(self, k):                  # number * point: scaling
+        return Point(k * self.x, k * self.y)
+
+p, q = Point(3, 4), Point(5, 7)
+print(p + q, p * q, 2 * p)</pre><p><b>Output:</b></p><pre>(8, 11) 43 (6, 8)</pre><p>Dot product: 3 × 5 + 4 × 7 = <b>43</b>.</p></div>
+<div class="bx tip"><p class="bt">Example 6 (Lab program 8: class Complex and the sum of N complex numbers)</p><pre>class Complex:
+    def __init__(self, real=0, imag=0):
+        self.real = real
+        self.imag = imag
+
+    def __add__(self, other):
+        return Complex(self.real + other.real, self.imag + other.imag)
+
+    def __str__(self):
+        return "{0} {1} {2}i".format(self.real, "+" if self.imag &gt;= 0 else "-", abs(self.imag))
+
+n = int(input("How many complex numbers (N &gt;= 2)? "))
+total = Complex()
+for i in range(n):
+    r, im = input("Real and imaginary parts: ").split()
+    c = Complex(int(r), int(im))
+    print("   read", c)
+    total = total + c                       # calls __add__
+print("Sum =", total)</pre><p><b>Output:</b></p><pre>How many complex numbers (N &gt;= 2)? 3
+Real and imaginary parts: 3 2
+   read 3 + 2i
+Real and imaginary parts: 1 -5
+   read 1 - 5i
+Real and imaginary parts: 4 6
+   read 4 + 6i
+Sum = 8 + 3i</pre><p>Check: 3 + 1 + 4 = 8 and 2 − 5 + 6 = 3.</p></div>
+<h2 id="s3">5.3 Inheritance</h2>
+<p><b>Inheritance</b> is the ability to define a <b>new class that is a modified version of an existing class</b>. The existing class is the <b>parent (base, super) class</b>; the new class is the <b>child (derived, sub) class</b>. The child <b>inherits all the attributes and methods</b> of its parent, and may</p>
+<ul><li><b>add</b> new attributes and methods;</li><li><b>override</b> a method, by defining one with the same name.</li></ul>
+<p>The syntax is <code>class Child(Parent):</code>. The call <code>super().__init__(...)</code> runs the parent's initialiser. Inheritance expresses an <b>"is a"</b> relationship: a student is a person.</p>
+<figure><svg viewBox="0 0 493.3 157.5" role="img" aria-label="Student and Teacher inherit from Person" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M175.8 64.6L317.4 64.6L317.4 20.1L175.8 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="246.6" y="33.2" font-size="9" fill="#1d1d1f" font-weight="700" text-anchor="middle">Person</text><text x="246.6" y="46.4" font-size="7.5" fill="#1d1d1f" text-anchor="middle">name, age</text><text x="246.6" y="58.5" font-size="7.5" fill="#1d1d1f" text-anchor="middle">greet( ), describe( )</text><path d="M64.6 135.4L216.3 135.4L216.3 92.9L64.6 92.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="140.4" y="105" font-size="9" fill="#1d1d1f" font-weight="700" text-anchor="middle">Student(Person)</text><text x="140.4" y="117.2" font-size="7.5" fill="#1d1d1f" text-anchor="middle">+ usn, marks</text><text x="140.4" y="129.3" font-size="7" fill="#1d1d1f" text-anchor="middle">+ average( ), overrides describe( )</text><path d="M277 135.4L428.7 135.4L428.7 92.9L277 92.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="352.8" y="105" font-size="9" fill="#1d1d1f" font-weight="700" text-anchor="middle">Teacher(Person)</text><text x="352.8" y="117.2" font-size="7.5" fill="#1d1d1f" text-anchor="middle">+ subject</text><text x="352.8" y="129.3" font-size="7" fill="#1d1d1f" text-anchor="middle">overrides describe( )</text><path d="M140.4 92.9L216.3 64.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M216.3 64.6L212.3 64.4L213.4 67.3Z" fill="#1f3a5f"/><path d="M352.8 92.9L277 64.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M277 64.6L279.9 67.3L281 64.4Z" fill="#1f3a5f"/><text x="327.6" y="44.3" font-size="7" fill="#1d1d1f">parent (base) class</text><text x="438.8" y="117.2" font-size="7" fill="#1d1d1f">children</text></svg><figcaption>Student and Teacher inherit from Person</figcaption></figure>
+<div class="bx tip"><p class="bt">Example 7 (single inheritance with overriding)</p><p>File <code>people.py</code>:</p><pre>class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def greet(self):
+        return "Hello, I am " + self.name
+
+    def describe(self):
+        return "{0}, {1} years".format(self.name, self.age)
+
+class Student(Person):                      # Student inherits from Person
+    def __init__(self, name, age, usn, marks):
+        super().__init__(name, age)         # initialise the Person part
+        self.usn = usn
+        self.marks = marks
+
+    def average(self):                      # a new method
+        return sum(self.marks) / len(self.marks)
+
+    def describe(self):                     # overrides Person.describe
+        return super().describe() + ", USN " + self.usn
+
+class Teacher(Person):
+    def __init__(self, name, age, subject):
+        super().__init__(name, age)
+        self.subject = subject
+
+    def describe(self):
+        return super().describe() + ", teaches " + self.subject</pre><p>A program that uses it:</p><pre>from people import Person, Student, Teacher
+
+s = Student("Asha", 19, "1VT25CS001", [78, 85, 92])
+print(s.greet())                            # inherited from Person
+print(s.describe())                         # the overriding version
+print("Average:", s.average())
+print(isinstance(s, Student), isinstance(s, Person), issubclass(Teacher, Person))</pre><p><b>Output:</b></p><pre>Hello, I am Asha
+Asha, 19 years, USN 1VT25CS001
+Average: 85.0
+True True True</pre></div>
+<p><b>How a method is found:</b> Python looks first in the class of the object, then in its parent, then in the parent's parent. The first method found with that name is used.</p>
+<div class="tw"><table><thead><tr><th>Merits</th><th>Points to watch</th></tr></thead><tbody><tr><td>Code is reused without changing the parent</td><td>It may be hard to see where a method is defined</td></tr><tr><td>Follows the natural structure of many problems</td><td>A change in the parent affects every child</td></tr><tr><td>Common behaviour is written and tested once</td><td>Use it only for a real "is a" relationship</td></tr></tbody></table></div>
+<h2 id="s4">5.4 Polymorphism</h2>
+<p>A <b>polymorphic</b> function can operate on arguments of <b>more than one type</b>. If all the operations in the function body can be applied to a type, then the function can be applied to that type (<b>duck typing</b>). Many built-in operations are polymorphic: <code>+</code> adds numbers and joins strings; <code>len</code> works for strings, lists and dictionaries.</p>
+<div class="bx tip"><p class="bt">Example 8 (one function, many types)</p><pre>class Point:
+    def __init__(self, x=0, y=0):
+        self.x, self.y = x, y
+    def __str__(self):
+        return "({0}, {1})".format(self.x, self.y)
+    def __add__(self, other):
+        return Point(self.x + other.x, self.y + other.y)
+    def __rmul__(self, k):
+        return Point(k * self.x, k * self.y)
+    def reverse(self):
+        self.x, self.y = self.y, self.x
+
+def mul_add(k, y, z):                   # needs only * and +
+    return k * y + z
+
+def front_and_back(front):              # needs only a reverse method
+    import copy
+    back = copy.copy(front)
+    back.reverse()
+    print(str(front) + str(back))
+
+print(mul_add(3, 2, 1))                 # numbers
+print(mul_add(2, "ab", "c"))            # strings
+print(mul_add(2, Point(3, 4), Point(5, 7)))
+front_and_back([1, 2, 3, 4])            # a list has a reverse method
+front_and_back(Point(3, 4))             # and so has our Point</pre><p><b>Output:</b></p><pre>7
+ababc
+(11, 15)
+[1, 2, 3, 4][4, 3, 2, 1]
+(3, 4)(4, 3)</pre><p>2 × (3, 4) + (5, 7) = <b>(11, 15)</b>.</p></div>
+<p><b>Polymorphism through inheritance:</b> the same call <code>p.describe()</code> runs a different method for each kind of object.</p>
+<pre>from people import Person, Student, Teacher
+
+group = [Person("Kiran", 40), Student("Asha", 19, "1VT25CS001", [78, 85, 92]),
+         Teacher("Meena", 35, "Python")]
+for p in group:
+    print(p.describe())</pre>
+<p><b>Output:</b></p>
+<pre>Kiran, 40 years
+Asha, 19 years, USN 1VT25CS001
+Meena, 35 years, teaches Python</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>Operator overloading</th><th>Method overriding</th></tr></thead><tbody><tr><td>Meaning</td><td>An operator gets a meaning for our class</td><td>A child replaces a method of its parent</td></tr><tr><td>Needs inheritance?</td><td>No</td><td>Yes</td></tr><tr><td>Written as</td><td><code>__add__</code>, <code>__eq__</code>, ...</td><td>A method with the same name in the child class</td></tr></tbody></table></div>
+<h2 id="s5">5.5 Exceptions</h2>
+<p>An <b>exception</b> is a <b>runtime error</b>. When it occurs, Python creates an <b>exception object</b>; if the program does not handle it, the program <b>stops</b> and prints a <b>traceback</b>. The last line of the traceback gives the type of the exception and a message.</p>
+<div class="tw"><table><thead><tr><th>Exception</th><th>Raised when</th><th>Example</th></tr></thead><tbody><tr><td><code>ZeroDivisionError</code></td><td>Division by zero</td><td><code>55 / 0</code></td></tr><tr><td><code>IndexError</code></td><td>An index is out of range</td><td><code>[1, 2][5]</code></td></tr><tr><td><code>KeyError</code></td><td>A key is not in the dictionary</td><td><code>{"a": 1}["b"]</code></td></tr><tr><td><code>ValueError</code></td><td>Right type, unsuitable value</td><td><code>int("abc")</code></td></tr><tr><td><code>TypeError</code></td><td>Wrong type of operand</td><td><code>"a" + 1</code></td></tr><tr><td><code>NameError</code></td><td>The name is not defined</td><td><code>print(xyz)</code></td></tr><tr><td><code>AttributeError</code></td><td>The object has no such attribute</td><td><code>(1, 2).append(3)</code></td></tr><tr><td><code>FileNotFoundError</code></td><td>The file does not exist</td><td><code>open("no.txt")</code></td></tr><tr><td><code>AssertionError</code></td><td>The condition of an <code>assert</code> is false</td><td><code>assert 1 &gt; 2</code></td></tr></tbody></table></div>
+<h3>5.5.1 Catching exceptions</h3>
+<p>To handle an exception, put the risky statements in a <b>try</b> block and the action to be taken in an <b>except</b> block.</p>
+<pre>try:
+    statements that may raise an exception
+except ValueError:
+    runs only if a ValueError occurred in the try block
+except (KeyError, IndexError) as e:
+    one block for several types; e is the exception object
+else:
+    runs only if there was no exception                  (optional)
+finally:
+    always runs, with or without an exception            (optional)</pre>
+<figure><svg viewBox="0 0 493.3 179.7" role="img" aria-label="Flow of a try statement" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M185.9 42.3L307.3 42.3L307.3 20.1L185.9 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="246.6" y="34.2" font-size="8" fill="#1d1d1f" font-weight="700" text-anchor="middle">try block</text><path d="M216.3 42.3L125.3 64.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M125.3 64.6L129.2 65.2L128.5 62.2Z" fill="#1f3a5f"/><path d="M277 42.3L368 64.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M368 64.6L364.8 62.2L364.1 65.2Z" fill="#1f3a5f"/><text x="119.2" y="52.4" font-size="7" fill="#1d1d1f" text-anchor="middle">exception raised</text><text x="378.1" y="52.4" font-size="7" fill="#1d1d1f" text-anchor="middle">no exception</text><path d="M54.5 90.9L196.1 90.9L196.1 66.6L54.5 66.6Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="125.3" y="81.8" font-size="8" fill="#1d1d1f" text-anchor="middle">matching except block</text><path d="M297.2 90.9L438.8 90.9L438.8 66.6L297.2 66.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="368" y="81.8" font-size="8" fill="#1d1d1f" text-anchor="middle">else block</text><path d="M125.3 90.9L216.3 113.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M216.3 113.1L213.1 110.7L212.3 113.8Z" fill="#1f3a5f"/><path d="M368 90.9L277 113.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M277 113.1L280.9 113.8L280.2 110.7Z" fill="#1f3a5f"/><path d="M175.8 137.4L317.4 137.4L317.4 115.1L175.8 115.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="246.6" y="129.3" font-size="8" fill="#1d1d1f" text-anchor="middle">finally block (always runs)</text><path d="M246.6 137.4L246.6 151.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M246.6 151.6L248.2 147.9L245.1 147.9Z" fill="#1f3a5f"/><text x="246.6" y="161.7" font-size="7.5" fill="#1d1d1f" text-anchor="middle">rest of the program</text></svg><figcaption>Flow of a try statement</figcaption></figure>
+<p>If no <code>except</code> clause matches, the <code>finally</code> block runs and the exception is then passed on to the <b>caller</b> of the function, and so on up the <b>chain of calls</b>, until it is handled or the program stops.</p>
+<div class="bx tip"><p class="bt">Example 9 (ask again until the input is right)</p><pre>def read_divisor():
+    while True:
+        try:
+            n = int(input("Divide 100 by: "))
+            answer = 100 / n
+        except ValueError:
+            print("   Please type a whole number")
+        except ZeroDivisionError as e:
+            print("   Not possible:", e)
+        else:
+            return answer               # no exception occurred
+
+print("Answer =", read_divisor())</pre><p><b>Output:</b></p><pre>Divide 100 by: ten
+   Please type a whole number
+Divide 100 by: 0
+   Not possible: division by zero
+Divide 100 by: 8
+Answer = 12.5</pre></div>
+<div class="bx tip"><p class="bt">Example 10 (else and finally)</p><pre>def lines_in(filename):
+    try:
+        f = open(filename)
+    except FileNotFoundError:
+        print(filename, "is not there")
+        return 0
+    else:
+        count = len(f.readlines())
+        f.close()
+        return count
+    finally:
+        print("Finished with", filename)
+
+print(lines_in("shapes.py"), "lines")
+print(lines_in("missing.txt"), "lines")</pre><p><b>Output:</b></p><pre>Finished with shapes.py
+24 lines
+missing.txt is not there
+Finished with missing.txt
+0 lines</pre><p>The <code>finally</code> block runs even though each of the other blocks executes <code>return</code>. It is the right place to release resources such as files and network connections.</p></div>
+<h3>5.5.2 Raising our own exceptions</h3>
+<p>When a function finds a condition that it cannot handle, it can <b>raise</b> an exception itself. The statement is <code>raise ExceptionType("message")</code>. The function stops at once, and the caller may catch the exception.</p>
+<div class="bx tip"><p class="bt">Example 11 (validate an age)</p><pre>def set_age(age):
+    if age &lt; 0:
+        raise ValueError("{0} is not a valid age".format(age))
+    return age
+
+for a in (21, -5):
+    try:
+        print("Age accepted:", set_age(a))
+    except ValueError as e:
+        print("Rejected:", e)</pre><p><b>Output:</b></p><pre>Age accepted: 21
+Rejected: -5 is not a valid age</pre></div>
+<p><b>Exceptions of our own type</b> are classes that inherit from <code>Exception</code>:</p>
+<div class="bx tip"><p class="bt">Example 12 (a user-defined exception)</p><pre>class InsufficientBalance(Exception):
+    def __init__(self, needed):
+        super().__init__("short by Rs. {0}".format(needed))
+        self.needed = needed
+
+def withdraw(balance, amount):
+    if amount &gt; balance:
+        raise InsufficientBalance(amount - balance)
+    return balance - amount
+
+try:
+    print("Balance:", withdraw(500, 200))
+    print("Balance:", withdraw(300, 1000))
+    print("This line is never reached")
+except InsufficientBalance as e:
+    print("Withdrawal refused,", e)</pre><p><b>Output:</b></p><pre>Balance: 300
+Withdrawal refused, short by Rs. 700</pre></div>
+<p><b>The assert statement:</b> <code>assert condition, "message"</code> raises an <code>AssertionError</code> if the condition is false. It checks assumptions while a program is being developed.</p>
+<div class="bx tip"><p class="bt">Example 13 (Lab program 7: function DivExp)</p><p>DivExp takes a and b and returns c = a/b. It has an assertion for a &gt; 0 and raises an exception when b = 0.</p><pre>def DivExp(a, b):
+    assert a &gt; 0, "a must be greater than 0"
+    if b == 0:
+        raise ZeroDivisionError("b must not be 0")
+    return a / b
+
+for text in ("10 4", "-3 5", "7 0", "x 2"):
+    try:
+        a, b = [int(v) for v in text.split()]
+        print("a, b =", text, " c =", DivExp(a, b))
+    except AssertionError as e:
+        print("a, b =", text, " Assertion failed:", e)
+    except ZeroDivisionError as e:
+        print("a, b =", text, " Division error:", e)
+    except ValueError:
+        print("a, b =", text, " Not integers")</pre><p><b>Output:</b></p><pre>a, b = 10 4  c = 2.5
+a, b = -3 5  Assertion failed: a must be greater than 0
+a, b = 7 0  Division error: b must not be 0
+a, b = x 2  Not integers</pre><p>The pairs are written in the program here; in the laboratory read them with <code>input()</code>.</p></div>
+<div class="tw"><table><thead><tr><th>Point</th><th><code>raise</code></th><th><code>assert</code></th></tr></thead><tbody><tr><td>Purpose</td><td>Report a problem to the caller</td><td>Check an assumption while testing</td></tr><tr><td>Exception</td><td>Any type we choose</td><td>Always AssertionError</td></tr><tr><td>Can be switched off?</td><td>No</td><td>Yes, with the option <code>python -O</code></td></tr></tbody></table></div>
+<p><b>Good practice:</b> catch only the exceptions you expect, and name their types; keep the <code>try</code> block short; never use a bare <code>except:</code> that hides every error; put a clear message in each exception you raise.</p>
+<div class="bx panel"><p><b>Practice (with answers):</b></p><ol><li>After <code>b2 = copy.copy(b1)</code>, is <code>b1.corner is b2.corner</code> True? Answer: yes; a shallow copy shares inner objects.</li><li>Which method does <code>a - b</code> call? Answer: <code>__sub__</code> of a.</li><li>What is 10:55:50 + 0:10:15 as a MyTime? Answer: 11:06:05.</li><li>Which block of a try statement always runs? Answer: finally.</li><li>Which exception does <code>int("3.5")</code> raise? Answer: ValueError.</li><li>What does <code>super().__init__()</code> do? Answer: it runs the initialiser of the parent class.</li><li>How is a new exception type defined? Answer: as a class that inherits from Exception.</li></ol></div>
+<h2 id="s6">Quick Revision</h2>
+<div class="bx panel"><ul><li>Objects are mutable: attributes can be changed directly or by methods.</li><li><code>is</code>: the same object (shallow equality); equal contents: deep equality, defined through <code>__eq__</code>.</li><li>copy.copy shares inner objects; copy.deepcopy copies everything.</li><li>Pure function: returns a new object, no side effects; modifier: changes its object.</li><li>Generalization: time as a number in base 60; convert, calculate, convert back.</li><li>Operator overloading: <code>__add__</code>, <code>__sub__</code>, <code>__mul__</code>, <code>__rmul__</code>, <code>__eq__</code>, <code>__lt__</code>, <code>__str__</code>.</li><li>Inheritance: <code>class Child(Parent)</code>, <code>super()</code>, overriding, "is a" relationship.</li><li>Polymorphism: one function or call works with many types.</li><li>try, except, else, finally; raise; assert; own exceptions inherit from Exception.</li></ul></div>
+<h2 id="s7">5.6 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>"Objects are mutable." Explain with a Rectangle class.</li><li>Differentiate between shallow equality and deep equality with examples.</li><li>Differentiate between shallow copy and deep copy with diagrams and a program.</li><li>Explain pure functions and modifiers with a time class. Which is preferred, and why?</li><li>What is generalization? Explain how it simplifies the addition of two times.</li><li>What is operator overloading? Write a program to overload <code>+</code> and <code>*</code> for a Point class.</li><li>Write a class Complex and a program to add N complex numbers.</li><li>What is inheritance? Explain overriding and <code>super()</code> with a program.</li><li>Explain polymorphism with two examples.</li><li>What are exceptions? Explain try, except, else and finally with a program.</li><li>How are exceptions raised? Write a program with a user-defined exception.</li><li>Write a function DivExp with an assertion for a &gt; 0 and an exception for b = 0.</li></ol></div>

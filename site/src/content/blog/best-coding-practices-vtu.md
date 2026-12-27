@@ -1,35 +1,80 @@
 ---
-title: "Mastering Lab Exams: Best Coding Practices for VTU Students"
-description: "Master your VTU Lab exams and projects with these best coding practices. Tips on clean code, documentation, and logic building for engineering students."
+title: "VTU Lab Exam: Coding Habits That Save Marks"
+description: "How VTU programming lab exams are marked, what to write in the procedure part, how to test and debug under time pressure, and how to answer common viva questions."
 date: 2026-02-02
+updated: 2026-12-27
 author: "Braintube Editorial"
 ---
-In the VTU curriculum, practical labs and projects carry significant weight in your final SGPA. However, many students get nervous during the viva-voce or fail to get the desired output during the 3-hour lab exam. The difference between a topper and an average student often lies in \*\*coding habits\*\*.
+Most students lose lab marks for small reasons: a program that works for one input only, a write-up with no algorithm, or a viva answer that stops after one line. These habits fix that, and you can practise them in the weekly lab.
 
-## 1\. Readable Variable Names
+## How the lab exam is marked
 
-Avoid using `a, b, c, x, y` for all variables. If an external examiner looks at your code and sees names like `student_count` or `total_marks`, it immediately creates a positive impression of your understanding. Clean code is easier to debug and easier for examiners to award marks to.
+VTU's syllabus suggests this split for practical exams: 20% for the write-up, 60% for conducting the experiment and the result, and 20% for the viva. You pick a program from a set prepared by the internal and external examiners.
 
-## 2\. Consistent Indentation
+You may change your program only once, and the marks for the procedure part are then taken away. So before you ask for a change, give the program you picked five honest minutes.
 
-Whether you use C++, Python, or Java, indentation is key. Misaligned brackets are the #1 cause of syntax errors. Always use a consistent number of spaces (usually 4) or tabs. This not only helps you find errors faster but also shows you are a disciplined programmer.
+## 1. Write the algorithm before the code
 
-## 3\. Comments and Documentation
+The write-up is worth marks even if your program never runs. Give it:
 
-In a VTU lab exam, you won't always have time to write a 10-page manual, but adding brief comments like `// Function to calculate factorial` or `// Start of the main loop` can be a lifesaver during the viva. When the examiner asks "What does this line do?", your comments will guide you.
+- the aim in one sentence
+- the algorithm in numbered steps
+- the program, or its main function
+- the expected output for one sample input
 
-## 4\. Error Handling & Edge Cases
+Writing the steps first also shows you the loops and conditions, so the typing goes faster.
 
-Most students write code for the "perfect" input. To score an 'O' grade, your code should handle edge cases. What happens if the input is zero? What if the file is missing? Using simple `if-else` checks for input validation demonstrates a higher level of thinking.
+## 2. Use names that explain themselves
 
-## 5\. Preparing for the Viva-Voce
+Compare these two lines:
 
-You can have perfect code, but if you can't explain it, you will lose marks.
+```c
+if (a[m] == k) return m;
+if (list[mid] == key) return mid;
+```
 
--   **Understand the Logic:** Don't just mug up the code. Understand the algorithm behind it.
--   **Know the Platform:** Whether it's Linux terminal or VS Code, be comfortable with the environment you'll have in the lab.
--   **Be Honest:** If you don't know something, it's better to admit it and offer what you \*do\* know.
+They do the same thing, but the examiner can follow the second one without asking you. Short names such as `i` and `j` are fine for loop counters.
 
-## Final Word
+## 3. Compile early and often
 
-Lab exams aren't just about output; they are about demonstrate your skills as an engineer. By following clean coding practices, documenting your work, and staying calm during the viva, you'll find that practicals are the easiest way to boost your CGPA.
+Don't type 60 lines and then compile. Write the input part, compile and run it. Add one function, then compile again. When an error appears, you know it is in the last few lines.
+
+Read the **first** error message only. A single missing semicolon can produce ten errors further down, and they vanish when you fix the first.
+
+## 4. Test more than the easy case
+
+Before you call the examiner, run your program with:
+
+- a normal input
+- the smallest input, such as one element or an empty list
+- a case that should fail, such as searching for a value that is not there, popping an empty stack or dividing by zero
+
+Handling these takes two or three `if` statements, and it answers the most common question in the viva: "What happens if I give this input?"
+
+## 5. Learn to find a bug calmly
+
+When the output is wrong, print the values inside the loop and compare them with what you expect on paper:
+
+```c
+printf("low=%d high=%d mid=%d\n", low, high, mid);
+```
+
+The first line where the two differ is where the bug is. Most bugs in lab programs are a loop that runs one time too many, a variable that was never given a starting value, or `=` typed in place of `==`.
+
+## 6. Prepare the viva with the program in front of you
+
+Examiners usually start from your own code. For every program in the manual, be ready to answer:
+
+- What does this line do?
+- What is the time complexity, and why?
+- Where is this algorithm used?
+- What changes if the input is already sorted, or has duplicates?
+- Why did you use this data structure and not another?
+
+If you don't know an answer, say so and tell them what you do know about the topic. Guessing usually leads to a harder question.
+
+## The night before
+
+Pick the five programs you find hardest and write each one from memory on paper. Check them against your record, then sleep. If you can write the difficult ones, the rest will come back to you in the lab.
+
+For the theory behind the programs, use our [module-wise notes](/notes/), and read [how to prepare a lab record and manual](/blog/vtu-lab-manual-tips/) for the rest of the semester.

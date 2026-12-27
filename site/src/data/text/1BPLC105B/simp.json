@@ -1,0 +1,202 @@
+[
+ {
+  "title": "Module 1: The Way of the Program, Expressions, Iteration and Functions",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Python and How it Runs a Program",
+    "q": "What is Python? List its features. Differentiate between high-level and low-level languages, and between immediate mode and script mode."
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Debugging and Types of Errors",
+    "q": "What is debugging? Explain syntax errors, runtime errors and semantic errors with examples."
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Data Types, Variables and Keywords",
+    "q": "Explain the basic data types of Python. State the rules for naming variables. What are keywords? Explain the type converter functions."
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Operators and Order of Operations",
+    "q": "Explain the operators of Python and the order in which they are evaluated. Write a program to convert a given number of seconds into hours, minutes and seconds."
+   },
+   {
+    "id": "m1-q5",
+    "topic": "The for and while Loops",
+    "q": "Explain the for loop and the while loop with examples, and compare them. Write a program to print the Fibonacci sequence of length N."
+   },
+   {
+    "id": "m1-q6",
+    "topic": "The break and continue Statements",
+    "q": "Explain the break and continue statements with a neat diagram and examples."
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Functions, Arguments and Return Values",
+    "q": "What is a function? Explain parameters, arguments and return values. Write a function to find the final amount with compound interest."
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Strings, Tuples and Lists",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "String Indexing and Slicing",
+    "q": "Explain indexing, negative indices and slicing of strings with examples. What is meant by \"strings are immutable\"?"
+   },
+   {
+    "id": "m2-q2",
+    "topic": "String Methods",
+    "q": "Explain the commonly used string methods, including split, join, find and format, with examples."
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Find Function with Optional Parameters",
+    "q": "What are optional parameters? Write a function that finds a character in a string using optional parameters. Explain the in and not in operators with a program to remove the vowels of a string."
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Tuples",
+    "q": "What is a tuple? Explain tuple assignment and tuples as return values. Write a program to find the mean, variance and standard deviation of N numbers."
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Lists and List Methods",
+    "q": "What is a list? Explain the list methods with examples. Write a program to insert, remove, append, find the length, pop and clear the elements of a list."
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Aliasing, Cloning and List Parameters",
+    "q": "Differentiate between aliasing and cloning of lists with state diagrams. What happens when a list is passed to a function?"
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Pure Functions, Modifiers and Bubble Sort",
+    "q": "Differentiate between pure functions and modifiers with a program. Write a program to read the marks of six subjects and arrange them from highest to lowest by bubble sort."
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Dictionaries, NumPy and Files",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Dictionaries and their Methods",
+    "q": "What is a dictionary? Explain the dictionary operations and methods with examples. Write a program to count the letters of a string."
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Most Frequent Words of a File",
+    "q": "Write a program to print the 10 most frequently appearing words of a text file. Explain aliasing and copying of dictionaries."
+   },
+   {
+    "id": "m3-q3",
+    "topic": "NumPy Arrays and Shape",
+    "q": "What is NumPy? Differentiate between a Python list and a NumPy array. Explain the shape and reshaping of arrays, and operations along an axis."
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Slicing and Masking of Arrays",
+    "q": "Explain the slicing and masking of NumPy arrays with examples."
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Broadcasting and dtype",
+    "q": "What is broadcasting? State its rule and explain it with examples. What is dtype?"
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Writing and Reading Files",
+    "q": "Explain the file opening modes. How is a file written and read line by line? Why is the with statement preferred?"
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Reading Methods and Sorting a File",
+    "q": "Differentiate between read, readline and readlines. Write a program to sort the contents of a text file and write them into another file."
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Modules, Mutability and Object Oriented Programming",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "The random Module",
+    "q": "What is a module? Explain the functions of the random module. Write a program to generate a list of n different random numbers."
+   },
+   {
+    "id": "m4-q2",
+    "topic": "The time and math Modules",
+    "q": "Explain the time module and the math module with examples."
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Creating and Importing Modules",
+    "q": "How are user-defined modules created and used? Explain the use of <code>__name__</code>. Explain the three variants of the import statement."
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Namespaces, Scope and Lookup Rules",
+    "q": "What is a namespace? Explain the scope and lookup rules of Python with a program."
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Mutable and Immutable Objects",
+    "q": "Differentiate between mutable and immutable objects. Explain the effect of aliasing on them with a program."
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Classes, Objects and Methods",
+    "q": "Define class, object, attribute and method. Explain <code>__init__</code> and self. Write a class Point with a method for the distance from the origin."
+   },
+   {
+    "id": "m4-q7",
+    "topic": "The <code>__str__</code> Method and Returning Objects",
+    "q": "Explain how an object is converted to a string, and how objects are passed to and returned from functions. Write a program for the midpoint of two points and a class for a bank account."
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Objects, Inheritance, Polymorphism and Exceptions",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Objects are Mutable",
+    "q": "\"Objects are mutable.\" Justify with a Rectangle class that can grow and move. Draw the state diagram."
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Sameness, Shallow Copy and Deep Copy",
+    "q": "Differentiate between shallow equality and deep equality, and between shallow copy and deep copy, with programs."
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Pure Functions, Modifiers and Generalization",
+    "q": "Explain pure functions, modifiers and generalization with a class for the time of day."
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Operator Overloading",
+    "q": "What is operator overloading? List the special methods. Write a class Complex and a program to add N complex numbers."
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Inheritance",
+    "q": "What is inheritance? Explain method overriding and <code>super()</code> with a program and a class diagram."
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Polymorphism",
+    "q": "What is polymorphism? Explain it with a function that works on many types and with method overriding."
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Exception Handling",
+    "q": "What are exceptions? Explain try, except, else and finally. How is an exception raised? Write the function DivExp with an assertion for a &gt; 0 and an exception for b = 0."
+   }
+  ]
+ }
+]

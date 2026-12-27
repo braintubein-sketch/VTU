@@ -1,0 +1,202 @@
+[
+ {
+  "title": "Module 1: Introduction to Artificial Intelligence",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Types of AI Based on Functionality",
+    "q": "Define Artificial Intelligence. Explain the types of AI based on functionality, with an example of each."
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Weak AI and Strong AI",
+    "q": "Differentiate between weak AI and strong AI. What are augmented intelligence and cognitive computing?"
+   },
+   {
+    "id": "m1-q3",
+    "topic": "AI, Machine Learning and Deep Learning",
+    "q": "What is machine learning? Explain the relation between AI, machine learning and deep learning with a diagram. Differentiate between machine learning and deep learning."
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Traditional Programming and Machine Learning",
+    "q": "Differentiate between traditional programming and machine learning, with a diagram and an example. When is each one preferred?"
+   },
+   {
+    "id": "m1-q5",
+    "topic": "AI Agents and Their Types",
+    "q": "What is an AI agent? Explain the agent and its environment with a diagram. Explain the classification of agents."
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Search Algorithms: BFS, DFS and Greedy Search",
+    "q": "Explain breadth-first search and depth-first search. Explain the greedy best-first search algorithm with an example."
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Knowledge Representation and Types of Knowledge",
+    "q": "What is knowledge representation? Explain the different types of knowledge, and the knowledge-based agent with a diagram."
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Prompt Engineering",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Prompt Engineering: Steps and Elements",
+    "q": "What is a prompt? What is prompt engineering? Explain the steps and the elements of an effective prompt, with an example."
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Zero-Shot, One-Shot and Few-Shot Prompting",
+    "q": "Explain zero-shot, one-shot and few-shot prompting with examples. Write the differences between them."
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Self-Consistency Prompting",
+    "q": "Explain the self-consistency prompting technique with an example. How is it different from chain-of-thought prompting?"
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Evolution and Types of Prompts",
+    "q": "Explain the evolution of prompt engineering. List the different types of prompts with examples."
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Prompts for Creative Thinking",
+    "q": "How can prompts be used for creative thinking? Write a creative prompt to generate ideas for futuristic transport, and explain why it is effective."
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Prompts for Writing and Digital Marketing",
+    "q": "How can large language models help in effective writing? Write prompts that a digital marketing team can use to launch a new product."
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Sentiment Prompt, Advantages and Limitations",
+    "q": "(a) Create a zero-shot prompt to find the sentiment of a customer review and justify it. (b) Write the advantages and limitations of prompt engineering."
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Machine Learning and AI Techniques",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Types of Machine Learning",
+    "q": "What is labelled data? Explain the types of machine learning with examples."
+   },
+   {
+    "id": "m3-q2",
+    "topic": "k-Means Clustering",
+    "q": "What is clustering? Explain the k-means algorithm with an example. Write its merits and demerits."
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Reinforcement Learning and SVM",
+    "q": "What is reinforcement learning? Explain its elements with a diagram. Explain the support vector machine (SVM) and list its features."
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Decision Tree and Information Gain",
+    "q": "What is a decision tree? Explain the steps to create a decision tree. Find the information gain for a data set of 14 days with 9 Yes and 5 No, split on Outlook into Sunny (2 Yes, 3 No), Overcast (4 Yes, 0 No) and Rain (3 Yes, 2 No)."
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Conditional Probability and Naive Bayes",
+    "q": "Define conditional probability. State Bayes' theorem and explain the naive Bayes classifier with an example."
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Computer Vision with Deep Learning",
+    "q": "What is computer vision? Explain how deep learning is used in computer vision, and explain its main tasks."
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Linear Regression and Neural Networks",
+    "q": "Explain simple linear regression. Fit a straight line to the data x = 1, 2, 3, 4, 5 and y = 2, 4, 5, 4, 5, and predict y when x = 6. Explain the structure of an artificial neural network."
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Trends in AI, Ethics, Expert Systems and AIoT",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Principles of Trusted AI",
+    "q": "What is trusted AI? Explain the principles of trusted AI in detail."
+   },
+   {
+    "id": "m4-q2",
+    "topic": "AI as a Service (AIaaS)",
+    "q": "What is AI as a Service (AIaaS)? Explain its types, with two advantages and two challenges."
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Ethics in AI",
+    "q": "Explain the role of ethics in AI. Discuss the major ethical concerns with examples."
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Expert System",
+    "q": "What is an expert system? Explain its components with a neat diagram. Explain forward and backward chaining."
+   },
+   {
+    "id": "m4-q5",
+    "topic": "AI Programs, Robots and Bots",
+    "q": "Differentiate between AI programs and robots. Differentiate between human-controlled bots and autonomous bots."
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Neuromorphic Computing and AGI",
+    "q": "What is neuromorphic computing? Explain its architecture. How can it help in the development of artificial general intelligence (AGI)?"
+   },
+   {
+    "id": "m4-q7",
+    "topic": "IoT and AIoT",
+    "q": "What is the Internet of Things (IoT)? What is AIoT? Explain the working of AIoT with a diagram, and write its applications and challenges."
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Robotics, Drones and Applications of AI",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "AI in Biology and Environment",
+    "q": "Explain the use of AI in biology and in environmental sciences."
+   },
+   {
+    "id": "m5-q2",
+    "topic": "No-Code AI",
+    "q": "What is no-code AI? Explain why it is used, and the steps to build a model with a no-code tool."
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Low-Code AI",
+    "q": "What is low-code AI? Differentiate between no-code AI, low-code AI and traditional AI development."
+   },
+   {
+    "id": "m5-q4",
+    "topic": "AI in Scientific Research",
+    "q": "Explain how AI is used in scientific experimentation and multi-disciplinary research."
+   },
+   {
+    "id": "m5-q5",
+    "topic": "AI in Disease Prevention and Healthcare",
+    "q": "Explain the role of AI in early detection and prevention of diseases, and in healthcare."
+   },
+   {
+    "id": "m5-q6",
+    "topic": "AI in Environmental Science",
+    "q": "Explain the applications of AI in environmental science: climate change, air and water quality, waste management and conservation of natural resources."
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Robotics and AI Drones",
+    "q": "What is a robot? Explain how AI is used in robotics. Explain the working and applications of drones using AI."
+   }
+  ]
+ }
+]

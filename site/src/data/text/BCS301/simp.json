@@ -1,0 +1,202 @@
+[
+ {
+  "title": "Module 1: Probability Distributions",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Probability Mass Function",
+    "q": "Define a probability mass function. A random variable X has the distribution x: 0, 1, 2, 3, 4, 5, 6, 7 with p(x): 0, k, 2k, 2k, 3k, k<sup>2</sup>, 2k<sup>2</sup>, 7k<sup>2</sup> + k. Find k, P(X &lt; 6), P(X ≥ 6), P(0 &lt; X &lt; 5), the mean and the variance."
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Binomial Distribution: Mean and SD",
+    "q": "Derive the mean and the standard deviation of the binomial distribution."
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Poisson Distribution: Mean and Variance",
+    "q": "Derive the mean and the variance of the Poisson distribution."
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Probability Density Function",
+    "q": "A continuous random variable has the density f(x) = kx<sup>2</sup> for 0 ≤ x ≤ 3 and 0 elsewhere. Find k, P(1 ≤ X ≤ 2), P(X ≤ 1), P(X &gt; 1), the mean and the variance."
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Binomial and Poisson Problems",
+    "q": "(a) Out of 800 families with 4 children each, how many would you expect to have (i) 2 boys and 2 girls (ii) at least one boy (iii) no girl? Assume that boys and girls are equally likely. (b) The chance that a driver has an accident in a year is 0.003. Out of 1000 drivers, find the probability of (i) no accident (ii) more than 2 accidents."
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Normal Distribution",
+    "q": "The marks of 1000 students are normally distributed with mean 65 and standard deviation 8. Find how many students scored (i) less than 57 (ii) more than 77 (iii) between 57 and 73. Given A(1) = 0.3413 and A(1.5) = 0.4332."
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Exponential Distribution",
+    "q": "Find the mean and variance of the exponential distribution. If the length of a telephone call is exponential with mean 5 minutes, find the probability that a call lasts (i) less than 5 minutes (ii) between 5 and 10 minutes (iii) more than 5 minutes."
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Joint Probability Distribution and Markov Chains",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Joint Distribution, Covariance and Correlation",
+    "q": "The joint distribution of X and Y is given by P(1, −4) = 1/8, P(1, 2) = 1/4, P(1, 7) = 1/8, P(5, −4) = 1/4, P(5, 2) = 1/8, P(5, 7) = 1/8. Find the marginal distributions, E(X), E(Y), E(XY), the covariance and the correlation of X and Y. Are they independent?"
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Joint Probability Function with a Constant k",
+    "q": "The joint probability function of X and Y is f(x, y) = k(2x + y) for x = 0, 1, 2 and y = 0, 1, 2, 3. Find k, P(X = 2, Y = 1), P(X ≥ 1, Y ≤ 2) and the marginal distributions. Show that X and Y are dependent."
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Joint Distribution from Coin Tosses",
+    "q": "A fair coin is tossed three times. X = 1 or 0 according as the first toss is a head or a tail, and Y is the number of heads. Find the joint distribution of X and Y, the marginal distributions, Cov(X, Y) and ρ(X, Y)."
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Stochastic Matrix and Fixed Probability Vector",
+    "q": "Define probability vector, stochastic matrix, regular stochastic matrix and fixed probability vector. Show that A = [[0, 2/3, 1/3], [1/2, 0, 1/2], [1/2, 1/2, 0]] is regular and find its unique fixed probability vector."
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Markov Chain: Three Boys and a Ball",
+    "q": "Three boys A, B and C are throwing a ball to each other. A always throws to B, B always throws to C, but C is just as likely to throw to B as to A. If C was the first person to throw the ball, find the probability that after three throws (i) A has the ball (ii) B has the ball (iii) C has the ball. Who has the ball most often in the long run?"
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Markov Chain: Salesman in Three Cities",
+    "q": "A salesman's area has three cities A, B and C. He never sells in the same city on two successive days. If he sells in A, the next day he sells in B. If he sells in B or C, the next day he is twice as likely to sell in A as in the other city. How often does he sell in each city in the long run?"
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Markov Chain: Gambler's Luck",
+    "q": "A gambler's luck follows a pattern. If he wins a game, the probability of winning the next is 0.6. If he loses a game, the probability of losing the next is 0.7. There is an even chance that he wins the first game. Find the probability that he wins (i) the second game (ii) the third game (iii) in the long run."
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Statistical Inference 1",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Basic Terms of Hypothesis Testing",
+    "q": "Explain the terms: null hypothesis, alternative hypothesis, Type I and Type II errors, level of significance, critical region, standard error, and one-tailed and two-tailed tests."
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Test for the Number of Successes",
+    "q": "(a) A coin is tossed 1000 times and a head turns up 540 times. Test at the 5% level whether the coin is unbiased. (b) A die is thrown 9000 times and a throw of 3 or 4 is observed 3240 times. Is the die unbiased?"
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Test for a Single Proportion",
+    "q": "In a random sample of 1000 people from a state, 540 are rice eaters and the rest are wheat eaters. Can we assume that rice and wheat are equally popular at the 1% level of significance? Find the 95% confidence limits for the proportion of rice eaters."
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Test for the Difference of Two Proportions",
+    "q": "(a) In a sample of 400 students of one university 80 were smokers, and in a sample of 600 students of another 90 were smokers. Is the difference of the proportions significant? (b) A machine produced 16 defective articles in a batch of 500. After it was overhauled it produced 3 defectives in a batch of 100. Has the machine improved?"
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Test for a Single Mean (Large Sample)",
+    "q": "A sample of 900 members has a mean of 3.4 cm and SD 2.61 cm. Can the sample be regarded as drawn from a large population of mean 3.25 cm? Find the 95% and 99% confidence limits for the population mean."
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Test for the Difference of Two Means (Large Samples)",
+    "q": "In an intelligence test, 121 girls had a mean score of 75 with SD 8, and 81 boys had a mean score of 70 with SD 10. Test at the 1% level whether the difference of the means is significant, and find the 95% confidence limits for the difference."
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Procedure and One-Tailed Test",
+    "q": "Write the procedure for testing a hypothesis. A manufacturer claims that at least 95% of the equipment supplied to a factory conforms to the specifications. A check of 200 pieces shows that 18 are faulty. Test the claim at the 5% level."
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Statistical Inference 2",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Student's t-Test for a Single Mean",
+    "q": "A random sample of 10 boys had the IQs 70, 120, 110, 101, 88, 83, 95, 98, 107, 100. Do these data support the assumption of a population mean IQ of 100? Find the 95% confidence limits for the mean IQ. Given t<sub>0.05</sub> = 2.262 for 9 degrees of freedom."
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Student's t-Test for Two Means",
+    "q": "Two horses A and B were timed (in seconds) on a track. Horse A: 28, 30, 32, 33, 33, 29, 34. Horse B: 29, 30, 30, 24, 27, 29. Test whether the two horses have the same running capacity. Given t<sub>0.05</sub> = 2.2 for 11 degrees of freedom."
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Paired t-Test",
+    "q": "Ten students were given a test, then a month of coaching, and then a second test. Marks in test 1: 24, 18, 21, 19, 22, 16, 20, 17, 23, 20. Marks in test 2: 26, 20, 20, 22, 24, 19, 21, 18, 24, 22. Do the marks show that the students gained from the coaching? Given t<sub>0.05</sub> = 1.83 for 9 degrees of freedom (one-tailed)."
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Chi-Square Test of Goodness of Fit",
+    "q": "(a) The number of accidents on the seven days of a week was 14, 16, 8, 12, 11, 9, 14. Are the accidents uniformly distributed over the week? (b) Theory predicts that beans of four types occur in the ratio 9 : 3 : 3 : 1. In an experiment with 1600 beans the numbers were 882, 313, 287 and 118. Does the experiment support the theory? Given χ<sup>2</sup><sub>0.05</sub> = 12.59 for 6 and 7.82 for 3 degrees of freedom."
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Fitting a Poisson Distribution",
+    "q": "Fit a Poisson distribution to the following data and test the goodness of fit at the 5% level. x: 0, 1, 2, 3, 4 with frequency f: 122, 60, 15, 2, 1. Given e<sup>−0.5</sup> = 0.6065 and χ<sup>2</sup><sub>0.05</sub> = 3.84 for 1 degree of freedom."
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Central Limit Theorem and t Distribution",
+    "q": "State the central limit theorem. A population has mean 60 and standard deviation 10. If a random sample of size 64 is drawn, find the probability that the sample mean lies between 58 and 62. Write the properties of Student's t distribution. Given A(1.6) = 0.4452."
+   },
+   {
+    "id": "m4-q7",
+    "topic": "F-Test for Two Variances",
+    "q": "Two independent samples gave these values. Sample 1: 20, 16, 26, 27, 23, 22, 18, 24, 25, 19. Sample 2: 27, 33, 42, 35, 32, 34, 38, 28, 41, 43, 30, 37. Test at the 5% level whether the two populations have the same variance. Given F<sub>0.05</sub>(11, 9) = 3.10."
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Design of Experiments and ANOVA",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Principles of Experimental Design",
+    "q": "Explain the three basic principles of experimental design. Compare the completely randomised, randomised block and Latin square designs. State the assumptions of ANOVA."
+   },
+   {
+    "id": "m5-q2",
+    "topic": "One-Way ANOVA (Equal Groups)",
+    "q": "Fifteen students were divided at random into three groups and taught by methods A, B and C. Their marks were A: 8, 10, 7, 14, 11; B: 7, 5, 10, 9, 9; C: 12, 9, 13, 12, 14. Carry out a one-way analysis of variance and test at the 5% level whether the methods differ. Given F<sub>0.05</sub>(2, 12) = 3.89."
+   },
+   {
+    "id": "m5-q3",
+    "topic": "One-Way ANOVA (Unequal Groups, Coding)",
+    "q": "Three varieties of wheat were sown in 12 plots and the yields (in kg) were A: 14, 16, 18; B: 14, 13, 15, 22; C: 18, 16, 19, 19, 20. Test whether there is a significant difference between the varieties, by the coding method. Given F<sub>0.05</sub>(2, 9) = 4.26."
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Two-Way ANOVA: Varieties and Blocks",
+    "q": "Three varieties of rice A, B and C were grown in four blocks and gave the yields A: 45, 49, 42, 52; B: 51, 52, 49, 55; C: 41, 45, 41, 46 in blocks 1 to 4. Carry out a two-way analysis of variance. Given F<sub>0.05</sub>(2, 6) = 5.14 and F<sub>0.05</sub>(3, 6) = 4.76."
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Two-Way ANOVA: Doctors and Treatments",
+    "q": "Three doctors each treated patients with four treatments for the same disease. The number of days to recover was: Doctor 1: 10, 14, 13, 18; Doctor 2: 12, 17, 15, 20; Doctor 3: 9, 12, 11, 16 for treatments 1 to 4. Test whether there is a significant difference (i) between the doctors (ii) between the treatments. Given F<sub>0.05</sub>(2, 6) = 5.14 and F<sub>0.05</sub>(3, 6) = 4.76."
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Latin Square Design (4 × 4)",
+    "q": "Four fertilisers A, B, C, D were tried in a 4 × 4 Latin square. The yields were Row 1: A 12, B 9, C 10, D 14; Row 2: B 11, C 7, D 13, A 14; Row 3: C 8, D 15, A 11, B 10; Row 4: D 13, A 12, B 12, C 9. Analyse the data and test whether the fertilisers differ. Given F<sub>0.05</sub>(3, 6) = 4.76."
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Latin Square Design (5 × 5)",
+    "q": "The yields of five varieties A to E in a 5 × 5 Latin square were Row 1: A 25, B 28, C 23, D 31, E 26; Row 2: B 29, C 22, D 30, E 27, A 24; Row 3: C 24, D 32, E 25, A 26, B 27; Row 4: D 33, E 28, A 23, B 30, C 22; Row 5: E 27, A 25, B 28, C 21, D 34. Analyse the data. Given F<sub>0.05</sub>(4, 12) = 3.26."
+   }
+  ]
+ }
+]

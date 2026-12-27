@@ -1,0 +1,202 @@
+[
+ {
+  "title": "Module 1: DC Motors",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Construction and Back EMF",
+    "q": "Explain the construction and working principle of a DC motor. What is back EMF? Explain its significance."
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Torque Equation",
+    "q": "Derive the torque equation of a DC motor. A 4-pole, 220 V motor with a wave winding has 540 conductors, a flux of 10 mWb per pole and R<sub>a</sub> = 0.4 Ω. Find the speed, the armature torque and the shaft torque when it takes an armature current of 40 A. The rotational losses are 600 W."
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Characteristics of DC Motors",
+    "q": "Draw and explain the characteristics of DC shunt, series and compound motors. Give their applications."
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Speed Control of DC Shunt Motor",
+    "q": "Explain the methods of speed control of a DC shunt motor. A 250 V shunt motor with R<sub>a</sub> = 0.5 Ω runs at 1000 rpm with an armature current of 40 A. For the same torque find (a) the resistance in the armature circuit for 700 rpm, (b) the speed if the flux is reduced to 80%."
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Losses and Maximum Efficiency",
+    "q": "Explain the losses in a DC motor with the power flow diagram. Derive the condition for maximum efficiency. A 250 V shunt motor takes 62 A. R<sub>a</sub> = 0.2 Ω, R<sub>sh</sub> = 125 Ω and the iron and friction losses are 800 W. Find the efficiency and the armature current for maximum efficiency."
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Swinburne's Test",
+    "q": "Explain Swinburne's test on a DC shunt motor with a circuit diagram. Give its merits and demerits. A 500 V shunt motor takes 5 A on no load. R<sub>a</sub> = 0.5 Ω and R<sub>sh</sub> = 250 Ω. Find the efficiency as a motor and as a generator at a line current of 50 A."
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Field's Test",
+    "q": "Explain Field's test on two similar DC series motors with a circuit diagram. In such a test the supply is 250 V, the motor current is 50 A, and the generator gives 38 A at 200 V. For each machine R<sub>a</sub> = 0.25 Ω and R<sub>se</sub> = 0.2 Ω. Find the efficiency of each machine."
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Three-Phase Induction Motors",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Rotating Magnetic Field",
+    "q": "Show that a three-phase supply given to a three-phase winding produces a rotating magnetic field of constant value 1.5 φ<sub>m</sub>."
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Construction of Induction Motor",
+    "q": "Explain the construction of a three-phase induction motor. Compare the squirrel-cage and slip-ring rotors."
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Principle of Operation",
+    "q": "Explain the principle of operation of a three-phase induction motor. Why can it never run at synchronous speed? Why is it called a rotating transformer?"
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Slip and Rotor Quantities",
+    "q": "Define slip and explain its significance. How do the rotor frequency, EMF, reactance, current and power factor change with slip? A 6-pole, 50 Hz motor has a star-connected rotor with 100 V between slip rings at standstill, R<sub>2</sub> = 0.08 Ω and X<sub>2</sub> = 0.5 Ω per phase. Find the rotor current and power factor at standstill and at 960 rpm."
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Torque Equation and Maximum Torque",
+    "q": "Derive the torque equation of a three-phase induction motor under running conditions. Obtain the condition for maximum torque and show that the maximum torque does not depend on the rotor resistance."
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Torque-Slip Characteristic",
+    "q": "Draw and explain the complete torque–slip characteristic of an induction machine, covering the motoring, generating and braking regions. Show the effect of rotor resistance."
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Problem on Torque",
+    "q": "For a 6-pole, 50 Hz induction motor with E<sub>2</sub> = 57.7 V, R<sub>2</sub> = 0.08 Ω and X<sub>2</sub> = 0.5 Ω per phase, find (a) the torque at 960 rpm, (b) the starting torque, (c) the maximum torque and its speed, (d) the external resistance per phase for maximum torque at starting."
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Performance of Three-Phase Induction Motor",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Phasor Diagram",
+    "q": "Draw and explain the phasor diagrams of a three-phase induction motor on no load and on load."
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Equivalent Circuit",
+    "q": "Develop the equivalent circuit of a three-phase induction motor referred to the stator. How is the performance found from it?"
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Power Flow and Losses",
+    "q": "Explain the losses and the power flow in a three-phase induction motor. Show that P<sub>2</sub> : P<sub>cu</sub> : P<sub>m</sub> = 1 : s : (1 − s). A 415 V, 4-pole, 50 Hz motor takes 40 kW at a slip of 4%. The stator losses are 1.6 kW and the friction loss is 1.2 kW. Find the rotor copper loss, output, efficiency and shaft torque."
+   },
+   {
+    "id": "m3-q4",
+    "topic": "No-Load and Blocked Rotor Tests",
+    "q": "Explain the no-load and blocked rotor tests on a three-phase induction motor and show how the equivalent circuit is found. A 400 V, star-connected motor gives: no-load test 400 V, 9 A, 690 W; blocked rotor test 100 V, 30 A, 1755 W. The stator resistance is 0.3 Ω per phase. Find the constants."
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Cogging and Crawling",
+    "q": "Explain cogging and crawling in a three-phase induction motor and how they are reduced."
+   },
+   {
+    "id": "m3-q6",
+    "topic": "High Torque Rotors",
+    "q": "Explain the construction and working of double-cage and deep-bar induction motors. Why do they have a high starting torque?"
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Induction Generator and DFIG",
+    "q": "Explain how an induction motor works as an induction generator. Describe the construction and working of a doubly fed induction generator."
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Starting, Speed Control and Single-Phase Motors",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Need of a Starter and Star-Delta Starter",
+    "q": "Why is a starter necessary for a three-phase induction motor? Explain direct on line starting and the star–delta starter. Derive the relation for the starting torque."
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Autotransformer and Rotor Resistance Starters",
+    "q": "Explain with diagrams (a) the autotransformer starter and (b) the rotor resistance starter for three-phase induction motors."
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Problem on Starters",
+    "q": "A 15 kW, 400 V, 50 Hz, 1440 rpm, delta-connected induction motor has a full-load current of 29 A. Its starting current on direct switching is 6 times the full-load value, and the full-load slip is 4%. Find the line current and the starting torque for (a) DOL, (b) star–delta, (c) an autotransformer that limits the supply current to 3 times the full-load value."
+   },
+   {
+    "id": "m4-q4",
+    "topic": "V/f Speed Control",
+    "q": "Explain the speed control of a three-phase induction motor by varying the supply frequency. Why must the ratio V/f be kept constant? A 415 V, 50 Hz, 4-pole motor is run at 40 Hz. Find the voltage and the speed if the slip speed is 60 rpm."
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Double Revolving Field Theory",
+    "q": "Explain the double revolving field theory. Show that a single-phase induction motor is not self-starting."
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Split-Phase and Capacitor Motors",
+    "q": "Explain the construction and operation of (a) split-phase, (b) capacitor-start, and (c) capacitor-start capacitor-run induction motors. The main winding of a 230 V, 50 Hz motor is 4.5 + j3.7 Ω and the auxiliary winding is 9.5 + j3.5 Ω. Find the capacitor that makes the currents 90° apart at starting."
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Shaded Pole Motor and Comparison",
+    "q": "Explain the construction and operation of a shaded pole motor. Compare the single-phase motors with their applications."
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Synchronous Motor and Other Motors",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Principle of Synchronous Motor",
+    "q": "Explain the principle of operation of a synchronous motor. Why is it not self-starting? Describe the methods of starting."
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Phasor Diagrams and Torque Angle",
+    "q": "Draw the phasor diagrams of a synchronous motor at lagging, unity and leading power factors. Define the torque angle and derive the power equation. A 400 V, star-connected, 4-pole, 50 Hz motor has X<sub>s</sub> = 4 Ω per phase and an excitation EMF of 250 V per phase. Find the torque angle for 20 kW and the maximum power and torque."
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Effect of Load and Excitation, V Curves",
+    "q": "Explain the effect of a change of load at constant excitation, and of a change of excitation at constant load, on a synchronous motor. Draw the V curves and inverted V curves."
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Synchronous Condenser",
+    "q": "What is a synchronous condenser? Explain how it improves the power factor and give its advantages. A factory takes 600 kW at 0.7 lagging. Find the kVAR of the condenser that raises the power factor to 0.95 lagging."
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Universal Motor and AC Servomotor",
+    "q": "Explain the construction and operation of (a) the universal motor and (b) the AC servomotor. Give their applications."
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Linear Induction Motor and PMSM",
+    "q": "Explain the construction, operation and applications of (a) the linear induction motor and (b) the permanent magnet synchronous motor."
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Switched Reluctance and BLDC Motors",
+    "q": "Explain the construction, operation and applications of (a) the switched reluctance motor and (b) the brushless DC motor."
+   }
+  ]
+ }
+]

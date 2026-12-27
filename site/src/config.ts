@@ -2,9 +2,9 @@
 export const SITE = {
   name: 'Braintube',
   url: 'https://braintube.site',
-  tagline: 'Free VTU notes, syllabus and SGPA tools',
+  tagline: 'Free VTU notes, SIMP questions, syllabus and SGPA tools',
   description:
-    'Free module-wise notes, syllabus and SGPA/CGPA calculators for VTU 2022 and 2025 scheme students of every branch.',
+    'Free VTU notes, SIMP (important) questions with answers, syllabus and SGPA/CGPA calculators for the 2022 and 2025 schemes, all branches and semesters.',
   email: 'braintube.in@gmail.com',
   whatsapp: 'https://whatsapp.com/channel/0029VbBLfm7K5cDDwzRUOc00',
   // Google AdSense publisher id (also in public/ads.txt)

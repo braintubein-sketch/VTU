@@ -6,11 +6,11 @@ import { SITE } from '../config';
 
 const links = [
   { href: '/notes/', label: 'Notes' },
+  { href: '/simp-questions/', label: 'SIMP Questions' },
   { href: '/2022/', label: 'Branches' },
-  { href: '/calculator/', label: 'SGPA Calculator' },
-  { href: '/updates/', label: 'VTU Updates' },
-  { href: '/results/', label: 'Results' },
-  { href: '/blog/', label: 'Blog' }
+  { href: '/calculator/', label: 'Calculator' },
+  { href: '/updates/', label: 'Updates' },
+  { href: '/results/', label: 'Results' }
 ];
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/2022/' ? /^\/(2022|2025)\//.test(path) : path.startsWith(href));
@@ -23,7 +23,7 @@ const isActive = (href: string) => (href === '/2022/' ? /^\/(2022|2025)\//.test(
     </nav>
     <div class="header-actions">
       <button class="search-trigger" type="button" data-open-search aria-label="Search subjects">
-        <Icon name="search" size={18} /><span>Search subject or code</span><kbd>/</kbd>
+        <Icon name="search" size={18} /><span>Search subjects</span><kbd>/</kbd>
       </button>
       <a class="btn btn-wa wa-header" href={SITE.whatsapp} target="_blank" rel="noopener" aria-label="Join our WhatsApp channel"><WaIcon size={18} /><span>Join WhatsApp</span></a>
       <a class="icon-btn wa-header-icon" href={SITE.whatsapp} target="_blank" rel="noopener" aria-label="Join our WhatsApp channel"><WaIcon size={18} /></a>
@@ -37,6 +37,7 @@ const isActive = (href: string) => (href === '/2022/' ? /^\/(2022|2025)\//.test(
   </div>
   <nav class="mobile-nav" data-open="false" aria-label="Mobile">
     {links.map((l) => <a href={l.href}>{l.label}<Icon name="chevron-right" size={16} /></a>)}
+    <a href="/blog/">Blog<Icon name="chevron-right" size={16} /></a>
     <a href="/about/">About<Icon name="chevron-right" size={16} /></a>
     <a href="/contact/">Contact<Icon name="chevron-right" size={16} /></a>
   </nav>

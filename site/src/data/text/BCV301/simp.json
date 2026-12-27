@@ -1,0 +1,202 @@
+[
+ {
+  "title": "Module 1: Simple Stresses and Strains",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Stress-Strain Diagram",
+    "q": "Draw the stress-strain diagram of mild steel (a ductile material) and explain its salient points. How does the diagram of a brittle material differ?"
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Extension of a Tapering Circular Bar",
+    "q": "Derive an expression for the extension of a uniformly tapering circular bar under an axial load P. Use it for a steel bar 1.2 m long that tapers from 45 mm to 25 mm diameter and carries 80 kN. Take E = 200 GPa."
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Extension of a Tapering Rectangular Bar",
+    "q": "A flat bar of uniform thickness t tapers in width from b<sub>1</sub> to b<sub>2</sub> over a length L and carries an axial load P. Derive the expression for its extension. Find the extension of a steel bar 900 mm long and 12 mm thick whose width tapers from 100 mm to 60 mm under a pull of 90 kN. Take E = 200 GPa."
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Relation Between Elastic Constants",
+    "q": "Define E, G, K and Poisson's ratio. Derive E = 2G(1 + μ) and E = 3K(1 − 2μ), and hence show that E = 9KG/(3K + G)."
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Bar with Several Axial Forces",
+    "q": "State the principle of superposition. The steel bar ABCD shown is in equilibrium under the forces marked on it. Find the stress in each part and the total change in length. Take E = 200 GPa."
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Compound Bar",
+    "q": "What is a compound bar? A steel rod of 30 mm diameter is placed inside a copper tube of 50 mm external and 35 mm internal diameter. Both are 500 mm long and together carry a compressive load of 100 kN. Find the stress and the load in each, and the shortening. E for steel is 200 GPa and for copper 100 GPa."
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Thermal Stress",
+    "q": "What is thermal stress? The steel bar shown is held between two rigid supports and its temperature rises by 50 °C. Find the stress in each part (a) if the supports do not yield, (b) if they yield by 0.2 mm. Take E = 200 GPa and α = 12 × 10⁻⁶ per °C."
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Bending Moment and Shear Force Diagrams",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Types of Beams, Supports and Loads",
+    "q": "Explain the types of supports, and with sketches the types of beams and loads. State the sign convention for shear force and bending moment."
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Relation Between Load, Shear Force and Bending Moment",
+    "q": "Derive the relation between the intensity of load, the shear force and the bending moment, and state its uses."
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Cantilever with Point Loads and UDL",
+    "q": "A cantilever AB, 4 m long, is fixed at A. It carries a UDL of 5 kN/m on the 2 m next to A, a point load of 10 kN at C, 2 m from A, and 8 kN at the free end B. Draw the shear force and bending moment diagrams."
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Simply Supported Beam with UDL",
+    "q": "Draw the shear force and bending moment diagrams for (a) a simply supported beam and (b) a cantilever, each of span L and carrying a UDL of w per unit length over the whole length. Give the maximum values."
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Overhanging Beam and Point of Contraflexure",
+    "q": "A beam ABC is supported at A and B, 6 m apart, and overhangs by BC = 2 m. It carries a UDL of 12 kN/m over AB and a point load of 12 kN at C. Draw the shear force and bending moment diagrams and locate the point of contraflexure."
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Uniformly Varying Load",
+    "q": "Draw the shear force and bending moment diagrams for (a) a simply supported beam of span L with a UVL that increases from zero at A to w at B, and (b) a cantilever with a UVL of zero at the free end and w at the fixed end."
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Beam with UDL, Point Load and Couple",
+    "q": "A simply supported beam AB of span 8 m carries a UDL of 10 kN/m over the first 4 m from A, a point load of 20 kN at C, 4 m from A, and a clockwise couple of 40 kN·m at D, 6 m from A. Draw the shear force and bending moment diagrams."
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Bending and Shear Stresses in Beams, Torsion",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Theory of Simple Bending",
+    "q": "State the assumptions of simple bending and derive the bending equation M/I = σ/y = E/R."
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Moment of Resistance of an I-Section",
+    "q": "A symmetrical I-section is 300 mm deep. Its flanges are 150 mm × 15 mm and its web is 10 mm thick. Find its moment of resistance if the stress must not exceed 150 N/mm², and compare it with a square section of the same area."
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Shear Stress Formula",
+    "q": "Derive the expression τ = VAȳ/(Ib) for the horizontal shear stress in a beam."
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Shear Stress in Rectangular and Circular Sections",
+    "q": "Show that the maximum shear stress is 1.5 times the average in a rectangular section and 4/3 times the average in a circular section."
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Shear Stress Distribution in an I-Section",
+    "q": "A beam of unsymmetrical I-section has a top flange 100 mm × 20 mm, a web 15 mm × 160 mm and a bottom flange 180 mm × 20 mm. The shear force at a section is 60 kN. Find the shear stress at the important points and draw the distribution over the depth."
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Theory of Pure Torsion",
+    "q": "State the assumptions of pure torsion and derive the torsion equation T/J = τ/R = Gθ/L."
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Design of a Hollow Shaft",
+    "q": "A hollow shaft with an internal diameter 0.6 times its external diameter transmits 500 kW at 120 rpm. The maximum torque is 20% more than the mean. The shear stress must not exceed 70 N/mm² and the twist must not exceed 1° in a length of 3 m. Find the diameters. Take G = 80 GPa."
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Deflection of Beams, Columns and Struts",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Differential Equation of the Elastic Curve",
+    "q": "Derive the differential equation EI d<sup>2</sup>y/dx<sup>2</sup> = M for the deflection of a beam, and state how slope, bending moment, shear force and load are obtained from the deflection."
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Simply Supported Beam by Double Integration",
+    "q": "Derive the maximum slope and deflection of a simply supported beam of span L carrying (a) a point load W at mid-span and (b) a UDL of w per unit length over the whole span."
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Cantilever by Double Integration",
+    "q": "Derive the slope and deflection at the free end of a cantilever of length L carrying (a) a point load W at the free end and (b) a UDL of w per unit length. A cantilever 2 m long carries a UDL of 4 kN/m and a load of 10 kN at the free end. Find the slope and deflection at the free end if EI = 8000 kN·m²."
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Macaulay's Method",
+    "q": "A simply supported beam AB of span 6 m carries point loads of 30 kN at 2 m and 60 kN at 4 m from A. Using Macaulay's method find the deflection under each load, and the position and value of the maximum deflection. Take E = 200 GPa and I = 80 × 10⁶ mm⁴."
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Euler's Crippling Load",
+    "q": "State the assumptions of Euler's theory and derive the crippling load for a long column with both ends hinged. Give the effective lengths for the other end conditions."
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Limitations of Euler's Formula and Rankine's Formula",
+    "q": "Explain the limitations of Euler's formula with a graph of critical stress against slenderness ratio. Derive Rankine's formula and explain how it removes the limitation."
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Column Problem by Euler and Rankine",
+    "q": "A hollow cast iron column has an external diameter of 200 mm and an internal diameter of 150 mm. It is 4.5 m long and fixed at both ends. Find the crippling load by Euler's and by Rankine's formula and say which one should be used. Hence find the safe load with a factor of safety of 4. Take E = 100 GPa, σ<sub>c</sub> = 550 N/mm² and a = 1/1600."
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Compound Stresses, Thin and Thick Cylinders",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Stresses on an Inclined Plane",
+    "q": "A rectangular element carries direct stresses σ<sub>x</sub> and σ<sub>y</sub> on two perpendicular planes together with a shear stress τ. Derive the normal and tangential stresses on a plane inclined at θ to the plane of σ<sub>x</sub>."
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Principal Stresses and Principal Planes",
+    "q": "Define principal plane and principal stress and derive the expressions for them. At a point σ<sub>x</sub> = 100 N/mm² (tensile), σ<sub>y</sub> = 40 N/mm² (tensile) and τ = 40 N/mm². Find the principal stresses, the principal planes, the maximum shear stress, and the stresses on a plane at 30° to the plane of σ<sub>x</sub>."
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Mohr's Circle",
+    "q": "Explain how Mohr's circle is drawn for a two-dimensional stress system. Use it to find the principal stresses, the principal planes and the maximum shear stress when σ<sub>x</sub> = 90 N/mm² (tensile), σ<sub>y</sub> = 30 N/mm² (compressive) and τ = 45 N/mm²."
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Thin Cylinder: Hoop and Longitudinal Stress",
+    "q": "What is a thin cylinder? Derive the expressions for the hoop stress and the longitudinal stress in a thin cylinder under internal pressure p."
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Change in Volume of a Thin Cylinder",
+    "q": "Show that the volumetric strain of a thin cylinder is pd(5 − 4μ)/(4tE). A cylinder 2.5 m long, 800 mm in internal diameter and 12 mm thick carries a pressure of 2 N/mm². Find the maximum shear stress and the changes in diameter, length and volume. Take E = 200 GPa and μ = 0.3."
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Lame's Equations for a Thick Cylinder",
+    "q": "State the assumptions of Lame's theory and derive the expressions for the radial and hoop stresses in a thick cylinder."
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Problem on a Thick Cylinder",
+    "q": "A thick cylinder of 200 mm internal and 300 mm external diameter carries an internal pressure of 40 N/mm². Find the hoop stress at the inner, middle and outer surfaces and sketch the variation of the hoop and radial stresses across the wall."
+   }
+  ]
+ }
+]

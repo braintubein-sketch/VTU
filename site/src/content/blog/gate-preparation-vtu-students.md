@@ -10,7 +10,7 @@ The Graduate Aptitude Test in Engineering (GATE) is one of the most important ex
 
 Many students believe that GATE preparation requires expensive coaching and full-time dedication. While coaching can help, the foundation for a good GATE score is built during your regular semester studies. Here is why VTU students are better positioned than they realize:
 
--   **Syllabus Overlap:** For CSE students, approximately 70% of the GATE syllabus is covered in VTU's 3rd to 6th semester subjects — Data Structures, Algorithms, Operating Systems, DBMS, Computer Networks, and Computer Organization. For ME, ECE, EEE, and CV students, the overlap is similarly high.
+-   **Syllabus Overlap:** For CSE students, a large part of the GATE syllabus is covered in VTU's 3rd to 6th semester subjects — Data Structures, Algorithms, Operating Systems, DBMS, Computer Networks, and Computer Organization. For ME, ECE, EEE, and CV students, the overlap is similarly high.
 -   **Exam Pattern Familiarity:** VTU's CIE tests include MCQs and short-answer questions that mirror GATE's format. If you prepare well for internals, you are inadvertently practicing for GATE.
 -   **Time Advantage:** By starting early in the 4th or 5th semester, you have 18-24 months of preparation time while simultaneously completing your degree.
 
@@ -56,4 +56,4 @@ NPTEL video lectures, which are free and taught by IIT professors, cover every t
 
 ## Conclusion
 
-GATE is not an examination that rewards last-minute cramming. It tests deep understanding and analytical thinking built over months of consistent preparation. As a VTU student, you already have 70% of the syllabus covered through your regular coursework. The remaining 30% requires targeted effort spread across four semesters. Start early, practice consistently, and trust the process. A good GATE score can literally change the trajectory of your career, opening doors to M.Tech at IITs, PSU jobs, and research opportunities that are otherwise inaccessible.
+GATE is not an examination that rewards last-minute cramming. It tests deep understanding and analytical thinking built over months of consistent preparation. As a VTU student, you already cover a good part of the syllabus through your regular coursework. The rest requires targeted effort spread across four semesters. Start early, practice consistently, and trust the process. A good GATE score can literally change the trajectory of your career, opening doors to M.Tech at IITs, PSU jobs, and research opportunities that are otherwise inaccessible.

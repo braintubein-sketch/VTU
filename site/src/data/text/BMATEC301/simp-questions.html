@@ -1,0 +1,567 @@
+<h2 id="module-1">Module 1: Fourier Series and Practical Harmonic Analysis</h2>
+<h3 id="m1-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Fourier Series over (0, 2π)</span> Obtain the Fourier series of f(x) = (π − x)/2 in 0 &lt; x &lt; 2π. Hence deduce that π/4 = 1 − 1/3 + 1/5 − 1/7 + ...</span></h3>
+<p class="ans">Answer</p>
+<p>The Fourier series of f(x) of period 2π is</p>
+<p><b>f(x) = a<sub>0</sub>/2 + Σ a<sub>n</sub> cos nx + Σ b<sub>n</sub> sin nx</b>,   n = 1, 2, 3, ...</p>
+<h4>Step 1: a<sub>0</sub></h4>
+<p>a<sub>0</sub> = (1/π) ∫<sub>0</sub><sup>2π</sup> f(x) dx = (1/2π) ∫<sub>0</sub><sup>2π</sup> (π − x) dx = (1/2π) [πx − x<sup>2</sup>/2]<sub>0</sub><sup>2π</sup> = (1/2π)(2π<sup>2</sup> − 2π<sup>2</sup>) = <b>0</b></p>
+<h4>Step 2: a<sub>n</sub></h4>
+<p>a<sub>n</sub> = (1/π) ∫<sub>0</sub><sup>2π</sup> f(x) cos nx dx = (1/2π) ∫<sub>0</sub><sup>2π</sup> (π − x) cos nx dx</p>
+<p>By Bernoulli's rule, a<sub>n</sub> = (1/2π) [(π − x)(sin nx)/n − (−1)(−cos nx/n<sup>2</sup>)]<sub>0</sub><sup>2π</sup></p>
+<p>Since sin 2nπ = sin 0 = 0 and cos 2nπ = cos 0 = 1,</p>
+<p>a<sub>n</sub> = (1/2π) × (−1/n<sup>2</sup>)(1 − 1) = <b>0</b></p>
+<h4>Step 3: b<sub>n</sub></h4>
+<p>b<sub>n</sub> = (1/2π) ∫<sub>0</sub><sup>2π</sup> (π − x) sin nx dx = (1/2π) [(π − x)(−cos nx/n) − (−1)(−sin nx/n<sup>2</sup>)]<sub>0</sub><sup>2π</sup></p>
+<p>b<sub>n</sub> = (1/2π) × (−1/n) [(−π)(1) − (π)(1)] = (1/2π)(2π/n) = <b>1/n</b></p>
+<h4>Fourier series</h4>
+<p><b>(π − x)/2 = Σ (sin nx)/n = sin x + (sin 2x)/2 + (sin 3x)/3 + (sin 4x)/4 + ...</b></p>
+<h4>Deduction</h4>
+<p>Put x = π/2, a point where f is continuous. The left side is (π − π/2)/2 = π/4. On the right sin(π/2) = 1, sin π = 0, sin(3π/2) = −1, sin 2π = 0, sin(5π/2) = 1, and so on. Therefore</p>
+<p><b>π/4 = 1 − 1/3 + 1/5 − 1/7 + ...</b></p>
+<h3 id="m1-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Fourier Series over (−π, π)</span> Find the Fourier series of f(x) = x − x<sup>2</sup> in −π &lt; x &lt; π. Hence deduce that π<sup>2</sup>/12 = 1/1<sup>2</sup> − 1/2<sup>2</sup> + 1/3<sup>2</sup> − 1/4<sup>2</sup> + ...</span></h3>
+<p class="ans">Answer</p>
+<p>f(x) = a<sub>0</sub>/2 + Σ a<sub>n</sub> cos nx + Σ b<sub>n</sub> sin nx. Here x is an odd function and x<sup>2</sup> is an even function, which makes the integrals short.</p>
+<h4>Step 1: a<sub>0</sub></h4>
+<p>a<sub>0</sub> = (1/π) ∫<sub>−π</sub><sup>π</sup> (x − x<sup>2</sup>) dx. The integral of x is 0, because x is odd. So</p>
+<p>a<sub>0</sub> = −(2/π) ∫<sub>0</sub><sup>π</sup> x<sup>2</sup> dx = −(2/π)(π<sup>3</sup>/3) = <b>−2π<sup>2</sup>/3</b></p>
+<h4>Step 2: a<sub>n</sub></h4>
+<p>x cos nx is odd, so its integral is 0. x<sup>2</sup> cos nx is even. So</p>
+<p>a<sub>n</sub> = −(2/π) ∫<sub>0</sub><sup>π</sup> x<sup>2</sup> cos nx dx = −(2/π) [x<sup>2</sup>(sin nx)/n − 2x(−cos nx/n<sup>2</sup>) + 2(−sin nx/n<sup>3</sup>)]<sub>0</sub><sup>π</sup></p>
+<p>Using sin nπ = 0 and cos nπ = (−1)<sup>n</sup>,</p>
+<p>a<sub>n</sub> = −(2/π) × 2π(−1)<sup>n</sup>/n<sup>2</sup> = <b>−4(−1)<sup>n</sup>/n<sup>2</sup></b> = 4(−1)<sup>n+1</sup>/n<sup>2</sup></p>
+<h4>Step 3: b<sub>n</sub></h4>
+<p>x<sup>2</sup> sin nx is odd, so its integral is 0. x sin nx is even. So</p>
+<p>b<sub>n</sub> = (2/π) ∫<sub>0</sub><sup>π</sup> x sin nx dx = (2/π) [x(−cos nx/n) − (1)(−sin nx/n<sup>2</sup>)]<sub>0</sub><sup>π</sup> = (2/π)(−π(−1)<sup>n</sup>/n) = <b>2(−1)<sup>n+1</sup>/n</b></p>
+<h4>Fourier series</h4>
+<p><b>x − x<sup>2</sup> = −π<sup>2</sup>/3 + 4 [cos x/1<sup>2</sup> − cos 2x/2<sup>2</sup> + cos 3x/3<sup>2</sup> − ...] + 2 [sin x − (sin 2x)/2 + (sin 3x)/3 − ...]</b></p>
+<h4>Deduction</h4>
+<p>Put x = 0. The left side is 0, every sine term is 0 and every cosine is 1:</p>
+<p>0 = −π<sup>2</sup>/3 + 4 [1/1<sup>2</sup> − 1/2<sup>2</sup> + 1/3<sup>2</sup> − 1/4<sup>2</sup> + ...]</p>
+<p><b>1/1<sup>2</sup> − 1/2<sup>2</sup> + 1/3<sup>2</sup> − 1/4<sup>2</sup> + ... = π<sup>2</sup>/12</b></p>
+<h3 id="m1-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Fourier Series of an Even Function</span> Obtain the Fourier series of f(x) = |x| in −π ≤ x ≤ π, and draw its graph. Hence show that 1/1<sup>2</sup> + 1/3<sup>2</sup> + 1/5<sup>2</sup> + ... = π<sup>2</sup>/8.</span></h3>
+<p class="ans">Answer</p>
+<p>f(−x) = |−x| = |x| = f(x), so f(x) is an <b>even function</b>. Hence b<sub>n</sub> = 0 and only the constant and the cosine terms are present. For x &gt; 0, |x| = x.</p>
+<figure><svg viewBox="0 0 493.3 141.3" role="img" aria-label="f(x) = |x| repeated with period 2π" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M34.2 102L464.1 102" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M464.1 102L460.4 100.4L460.4 103.6Z" fill="#1f3a5f"/><path d="M246.6 115.1L246.6 22.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M246.6 22.1L245.1 25.8L248.2 25.8Z" fill="#1f3a5f"/><path d="M84.8 102L165.7 41.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M165.7 41.3L246.6 102" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M246.6 102L327.6 41.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M327.6 41.3L408.5 102" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M327.6 102L327.6 41.3" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M165.7 102L165.7 41.3" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="165.7" y="115.1" font-size="8" fill="#1d1d1f" text-anchor="middle">−π</text><text x="327.6" y="115.1" font-size="8" fill="#1d1d1f" text-anchor="middle">π</text><text x="84.8" y="115.1" font-size="8" fill="#1d1d1f" text-anchor="middle">−2π</text><text x="408.5" y="115.1" font-size="8" fill="#1d1d1f" text-anchor="middle">2π</text><text x="254.7" y="115.1" font-size="8" fill="#1d1d1f" text-anchor="middle">0</text><text x="461.1" y="115.1" font-size="8" fill="#1d1d1f" text-anchor="middle">x</text><text x="238.5" y="30.2" font-size="8" fill="#1d1d1f" text-anchor="end">f(x)</text><text x="339.7" y="40.3" font-size="8" fill="#1d1d1f">π</text></svg><figcaption>f(x) = |x| repeated with period 2π</figcaption></figure>
+<p>a<sub>0</sub> = (2/π) ∫<sub>0</sub><sup>π</sup> x dx = (2/π)(π<sup>2</sup>/2) = <b>π</b></p>
+<p>a<sub>n</sub> = (2/π) ∫<sub>0</sub><sup>π</sup> x cos nx dx = (2/π) [x(sin nx)/n − (1)(−cos nx/n<sup>2</sup>)]<sub>0</sub><sup>π</sup></p>
+<p>a<sub>n</sub> = (2/π) [cos nπ − 1]/n<sup>2</sup> = <b>2[(−1)<sup>n</sup> − 1]/(πn<sup>2</sup>)</b></p>
+<p>So a<sub>n</sub> = 0 when n is even, and a<sub>n</sub> = −4/(πn<sup>2</sup>) when n is odd.</p>
+<p><b>|x| = π/2 − (4/π) [cos x/1<sup>2</sup> + cos 3x/3<sup>2</sup> + cos 5x/5<sup>2</sup> + ...]</b></p>
+<h4>Deduction</h4>
+<p>Put x = 0. Then |x| = 0 and every cosine is 1:</p>
+<p>0 = π/2 − (4/π) [1/1<sup>2</sup> + 1/3<sup>2</sup> + 1/5<sup>2</sup> + ...]</p>
+<p><b>1/1<sup>2</sup> + 1/3<sup>2</sup> + 1/5<sup>2</sup> + ... = (π/2)(π/4) = π<sup>2</sup>/8</b></p>
+<h3 id="m1-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Dirichlet's Conditions and the Square Wave</span> Define a periodic function and state Dirichlet's conditions. Find the Fourier series of the periodic rectangular wave f(x) = −k for −π &lt; x &lt; 0 and f(x) = k for 0 &lt; x &lt; π, with f(x + 2π) = f(x).</span></h3>
+<p class="ans">Answer</p>
+<h4>Periodic function</h4>
+<p>A function f(x) is <b>periodic</b> if f(x + T) = f(x) for every x, where T is a positive constant. The smallest such T is the <b>period</b>. Example: sin x has the period 2π.</p>
+<h4>Dirichlet's conditions</h4>
+<p>f(x) can be expanded as a Fourier series in an interval of one period if</p>
+<ol><li>f(x) is periodic, single-valued and finite (bounded),</li><li>f(x) has only a finite number of discontinuities in one period,</li><li>f(x) has only a finite number of maxima and minima in one period.</li></ol>
+<p>At a point of continuity the series converges to f(x). At a jump it converges to the average of the left and right limits.</p>
+<h4>Rectangular wave</h4>
+<figure><svg viewBox="0 0 493.3 145.3" role="img" aria-label="Rectangular (square) wave of period 2π and height k" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M34.2 72.7L464.1 72.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M464.1 72.7L460.4 71.1L460.4 74.2Z" fill="#1f3a5f"/><path d="M246.6 123.2L246.6 20.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M246.6 20.1L245.1 23.8L248.2 23.8Z" fill="#1f3a5f"/><path d="M84.8 38.3L165.7 38.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M165.7 38.3L165.7 107.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M165.7 107.1L246.6 107.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M246.6 107.1L246.6 38.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M246.6 38.3L327.6 38.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M327.6 38.3L327.6 107.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M327.6 107.1L408.5 107.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M408.5 107.1L408.5 38.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><text x="165.7" y="33.2" font-size="8" fill="#1d1d1f" text-anchor="middle">−π</text><text x="335.6" y="84.8" font-size="8" fill="#1d1d1f">π</text><text x="416.6" y="84.8" font-size="8" fill="#1d1d1f">2π</text><text x="461.1" y="85.8" font-size="8" fill="#1d1d1f" text-anchor="middle">x</text><text x="238.5" y="40.3" font-size="8" fill="#1d1d1f" text-anchor="end">k</text><text x="254.7" y="110.1" font-size="8" fill="#1d1d1f">−k</text><text x="254.7" y="27.1" font-size="8" fill="#1d1d1f">f(x)</text></svg><figcaption>Rectangular (square) wave of period 2π and height k</figcaption></figure>
+<p>f(−x) = −f(x), so f(x) is an <b>odd function</b>. Therefore a<sub>0</sub> = 0 and a<sub>n</sub> = 0.</p>
+<p>b<sub>n</sub> = (2/π) ∫<sub>0</sub><sup>π</sup> k sin nx dx = (2k/π) [−cos nx/n]<sub>0</sub><sup>π</sup> = <b>(2k/nπ) [1 − (−1)<sup>n</sup>]</b></p>
+<p>b<sub>n</sub> = 0 when n is even and b<sub>n</sub> = 4k/(nπ) when n is odd.</p>
+<p><b>f(x) = (4k/π) [sin x + (sin 3x)/3 + (sin 5x)/5 + ...]</b></p>
+<p>At x = π/2, f = k gives 1 − 1/3 + 1/5 − ... = π/4, which checks the result.</p>
+<h3 id="m1-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Fourier Series of Arbitrary Period (Triangular Wave)</span> Obtain the Fourier series of f(x) = πx for 0 ≤ x ≤ 1 and f(x) = π(2 − x) for 1 ≤ x ≤ 2. Hence deduce that 1/1<sup>2</sup> + 1/3<sup>2</sup> + 1/5<sup>2</sup> + ... = π<sup>2</sup>/8.</span></h3>
+<p class="ans">Answer</p>
+<p>The interval is (0, 2), so the period is 2l = 2 and <b>l = 1</b>.</p>
+<p>f(x) = a<sub>0</sub>/2 + Σ a<sub>n</sub> cos nπx + Σ b<sub>n</sub> sin nπx</p>
+<p>Also f(2 − x) = π(2 − x) for 0 ≤ x ≤ 1, which is the value of f at 2 − x. So <b>f(2l − x) = f(x)</b>: f is even in (0, 2l). Hence b<sub>n</sub> = 0, and the other integrals are twice the integrals over (0, 1).</p>
+<figure><svg viewBox="0 0 493.3 133.2" role="img" aria-label="Triangular wave of period 2 and height π" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M54.5 96.9L464.1 96.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M464.1 96.9L460.4 95.4L460.4 98.5Z" fill="#1f3a5f"/><path d="M94.9 109.1L94.9 18" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M94.9 18L93.4 21.7L96.5 21.7Z" fill="#1f3a5f"/><path d="M94.9 96.9L175.8 36.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M175.8 36.3L256.8 96.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M256.8 96.9L337.7 36.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M337.7 36.3L418.6 96.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M175.8 96.9L175.8 36.3" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M94.9 36.3L175.8 36.3" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="88.8" y="109.1" font-size="8" fill="#1d1d1f" text-anchor="end">0</text><text x="175.8" y="110.1" font-size="8" fill="#1d1d1f" text-anchor="middle">1</text><text x="256.8" y="110.1" font-size="8" fill="#1d1d1f" text-anchor="middle">2</text><text x="337.7" y="110.1" font-size="8" fill="#1d1d1f" text-anchor="middle">3</text><text x="418.6" y="110.1" font-size="8" fill="#1d1d1f" text-anchor="middle">4</text><text x="461.1" y="110.1" font-size="8" fill="#1d1d1f" text-anchor="middle">x</text><text x="87.8" y="39.3" font-size="8" fill="#1d1d1f" text-anchor="end">π</text><text x="103" y="24.1" font-size="8" fill="#1d1d1f">f(x)</text></svg><figcaption>Triangular wave of period 2 and height π</figcaption></figure>
+<p>a<sub>0</sub> = (2/l) ∫<sub>0</sub><sup>l</sup> f(x) dx = 2 ∫<sub>0</sub><sup>1</sup> πx dx = 2π(1/2) = <b>π</b></p>
+<p>a<sub>n</sub> = 2 ∫<sub>0</sub><sup>1</sup> πx cos nπx dx = 2π [x (sin nπx)/(nπ) + (cos nπx)/(n<sup>2</sup>π<sup>2</sup>)]<sub>0</sub><sup>1</sup></p>
+<p>a<sub>n</sub> = 2π [(cos nπ − 1)/(n<sup>2</sup>π<sup>2</sup>)] = <b>2[(−1)<sup>n</sup> − 1]/(n<sup>2</sup>π)</b></p>
+<p>a<sub>n</sub> = 0 for even n and a<sub>n</sub> = −4/(n<sup>2</sup>π) for odd n.</p>
+<p><b>f(x) = π/2 − (4/π) [cos πx/1<sup>2</sup> + cos 3πx/3<sup>2</sup> + cos 5πx/5<sup>2</sup> + ...]</b></p>
+<h4>Deduction</h4>
+<p>Put x = 0. Then f(0) = 0 and all the cosines are 1:</p>
+<p>0 = π/2 − (4/π)[1/1<sup>2</sup> + 1/3<sup>2</sup> + 1/5<sup>2</sup> + ...], so <b>1/1<sup>2</sup> + 1/3<sup>2</sup> + 1/5<sup>2</sup> + ... = π<sup>2</sup>/8</b></p>
+<h3 id="m1-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Half-Range Cosine and Sine Series</span> (a) Expand f(x) = 2x − 1 as a half-range cosine series in 0 &lt; x &lt; 1. (b) Find the half-range sine series of f(x) = πx − x<sup>2</sup> in 0 &lt; x &lt; π.</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a) Half-range cosine series, l = 1</b></p>
+<p>f(x) = a<sub>0</sub>/2 + Σ a<sub>n</sub> cos nπx, with a<sub>n</sub> = (2/l) ∫<sub>0</sub><sup>l</sup> f(x) cos(nπx/l) dx</p>
+<p>a<sub>0</sub> = 2 ∫<sub>0</sub><sup>1</sup> (2x − 1) dx = 2 [x<sup>2</sup> − x]<sub>0</sub><sup>1</sup> = <b>0</b></p>
+<p>a<sub>n</sub> = 2 ∫<sub>0</sub><sup>1</sup> (2x − 1) cos nπx dx = 2 [(2x − 1)(sin nπx)/(nπ) + 2 (cos nπx)/(n<sup>2</sup>π<sup>2</sup>)]<sub>0</sub><sup>1</sup></p>
+<p>a<sub>n</sub> = <b>4[(−1)<sup>n</sup> − 1]/(n<sup>2</sup>π<sup>2</sup>)</b>: zero for even n, and −8/(n<sup>2</sup>π<sup>2</sup>) for odd n.</p>
+<p><b>2x − 1 = −(8/π<sup>2</sup>) [cos πx/1<sup>2</sup> + cos 3πx/3<sup>2</sup> + cos 5πx/5<sup>2</sup> + ...]</b></p>
+<p><b>(b) Half-range sine series, l = π</b></p>
+<p>f(x) = Σ b<sub>n</sub> sin nx, with b<sub>n</sub> = (2/π) ∫<sub>0</sub><sup>π</sup> f(x) sin nx dx</p>
+<p>b<sub>n</sub> = (2/π) ∫<sub>0</sub><sup>π</sup> (πx − x<sup>2</sup>) sin nx dx</p>
+<p>= (2/π) [(πx − x<sup>2</sup>)(−cos nx/n) − (π − 2x)(−sin nx/n<sup>2</sup>) + (−2)(cos nx/n<sup>3</sup>)]<sub>0</sub><sup>π</sup></p>
+<p>The first term is 0 at both limits, because πx − x<sup>2</sup> = 0 at x = 0 and x = π. The second is 0 because sin nπ = sin 0 = 0. So</p>
+<p>b<sub>n</sub> = (2/π)(−2/n<sup>3</sup>)[cos nπ − 1] = <b>4[1 − (−1)<sup>n</sup>]/(πn<sup>3</sup>)</b>: zero for even n, and 8/(πn<sup>3</sup>) for odd n.</p>
+<p><b>πx − x<sup>2</sup> = (8/π) [sin x/1<sup>3</sup> + sin 3x/3<sup>3</sup> + sin 5x/5<sup>3</sup> + ...]</b></p>
+<h3 id="m1-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Practical Harmonic Analysis</span> The displacement y of a machine part is given below for the angle x. Find the constant term and the first two harmonics of the Fourier series of y.</span></h3>
+<div class="tw"><table><thead><tr><th>x°</th><th>0</th><th>60</th><th>120</th><th>180</th><th>240</th><th>300</th><th>360</th></tr></thead><tbody><tr><td>y</td><td>10</td><td>14</td><td>19</td><td>23</td><td>18</td><td>12</td><td>10</td></tr></tbody></table></div>
+<p class="ans">Answer</p>
+<p>The value at 360° repeats the value at 0°, so it is left out. There are <b>N = 6</b> values.</p>
+<p>y = a<sub>0</sub>/2 + (a<sub>1</sub> cos x + b<sub>1</sub> sin x) + (a<sub>2</sub> cos 2x + b<sub>2</sub> sin 2x) + ...</p>
+<p><b>a<sub>0</sub> = (2/N) Σy,   a<sub>n</sub> = (2/N) Σ y cos nx,   b<sub>n</sub> = (2/N) Σ y sin nx</b></p>
+<div class="tw"><table><thead><tr><th>x°</th><th>y</th><th>cos x</th><th>y cos x</th><th>sin x</th><th>y sin x</th><th>cos 2x</th><th>y cos 2x</th><th>sin 2x</th><th>y sin 2x</th></tr></thead><tbody><tr><td>0</td><td>10</td><td>1</td><td>10</td><td>0</td><td>0</td><td>1</td><td>10</td><td>0</td><td>0</td></tr><tr><td>60</td><td>14</td><td>0.5</td><td>7</td><td>0.866</td><td>12.12</td><td>−0.5</td><td>−7</td><td>0.866</td><td>12.12</td></tr><tr><td>120</td><td>19</td><td>−0.5</td><td>−9.5</td><td>0.866</td><td>16.45</td><td>−0.5</td><td>−9.5</td><td>−0.866</td><td>−16.45</td></tr><tr><td>180</td><td>23</td><td>−1</td><td>−23</td><td>0</td><td>0</td><td>1</td><td>23</td><td>0</td><td>0</td></tr><tr><td>240</td><td>18</td><td>−0.5</td><td>−9</td><td>−0.866</td><td>−15.59</td><td>−0.5</td><td>−9</td><td>0.866</td><td>15.59</td></tr><tr><td>300</td><td>12</td><td>0.5</td><td>6</td><td>−0.866</td><td>−10.39</td><td>−0.5</td><td>−6</td><td>−0.866</td><td>−10.39</td></tr><tr><td><b>Sum</b></td><td><b>96</b></td><td></td><td><b>−18.5</b></td><td></td><td><b>2.59</b></td><td></td><td><b>1.5</b></td><td></td><td><b>0.87</b></td></tr></tbody></table></div>
+<p>a<sub>0</sub> = (2/6)(96) = 32, so the <b>constant term is a<sub>0</sub>/2 = 16</b></p>
+<p>a<sub>1</sub> = (1/3)(−18.5) = <b>−6.17</b>,   b<sub>1</sub> = (1/3)(2.59) = <b>0.86</b></p>
+<p>a<sub>2</sub> = (1/3)(1.5) = <b>0.5</b>,   b<sub>2</sub> = (1/3)(0.87) = <b>0.29</b></p>
+<p><b>First harmonic:</b> −6.17 cos x + 0.86 sin x, with amplitude √(6.17<sup>2</sup> + 0.86<sup>2</sup>) = 6.23</p>
+<p><b>Second harmonic:</b> 0.5 cos 2x + 0.29 sin 2x, with amplitude √(0.5<sup>2</sup> + 0.29<sup>2</sup>) = 0.58</p>
+<p><b>y = 16 − 6.17 cos x + 0.86 sin x + 0.5 cos 2x + 0.29 sin 2x + ...</b></p>
+<h2 id="module-2">Module 2: Infinite Fourier Transforms</h2>
+<h3 id="m2-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Fourier Transform of 1 − x²</span> Find the Fourier transform of f(x) = 1 − x<sup>2</sup> for |x| ≤ 1 and f(x) = 0 for |x| &gt; 1. Hence evaluate the integral from 0 to ∞ of [(x cos x − sin x)/x<sup>3</sup>] cos(x/2) dx.</span></h3>
+<p class="ans">Answer</p>
+<p>The Fourier transform is <b>F(u) = ∫<sub>−∞</sub><sup>∞</sup> f(x) e<sup>iux</sup> dx</b>. Here</p>
+<p>F(u) = ∫<sub>−1</sub><sup>1</sup> (1 − x<sup>2</sup>) e<sup>iux</sup> dx = ∫<sub>−1</sub><sup>1</sup> (1 − x<sup>2</sup>)(cos ux + i sin ux) dx</p>
+<p>(1 − x<sup>2</sup>) sin ux is odd, so its integral is 0, and (1 − x<sup>2</sup>) cos ux is even. So</p>
+<p>F(u) = 2 ∫<sub>0</sub><sup>1</sup> (1 − x<sup>2</sup>) cos ux dx = 2 [(1 − x<sup>2</sup>)(sin ux)/u − (−2x)(−cos ux/u<sup>2</sup>) + (−2)(−sin ux/u<sup>3</sup>)]<sub>0</sub><sup>1</sup></p>
+<p>At x = 1 this gives −2 (cos u)/u<sup>2</sup> + 2 (sin u)/u<sup>3</sup>. At x = 0 every term is 0. Therefore</p>
+<p><b>F(u) = 4 (sin u − u cos u)/u<sup>3</sup></b></p>
+<h4>Evaluation of the integral</h4>
+<p>By the inversion formula, f(x) = (1/2π) ∫<sub>−∞</sub><sup>∞</sup> F(u) e<sup>−iux</sup> du. F(u) is even, so</p>
+<p>f(x) = (1/π) ∫<sub>0</sub><sup>∞</sup> F(u) cos ux du = (4/π) ∫<sub>0</sub><sup>∞</sup> [(sin u − u cos u)/u<sup>3</sup>] cos ux du</p>
+<p>Put x = 1/2. Then f(1/2) = 1 − 1/4 = 3/4:</p>
+<p>(4/π) ∫<sub>0</sub><sup>∞</sup> [(sin u − u cos u)/u<sup>3</sup>] cos(u/2) du = 3/4</p>
+<p>∫<sub>0</sub><sup>∞</sup> [(sin u − u cos u)/u<sup>3</sup>] cos(u/2) du = 3π/16</p>
+<p>Change the sign, and write x for u:</p>
+<p><b>∫<sub>0</sub><sup>∞</sup> [(x cos x − sin x)/x<sup>3</sup>] cos(x/2) dx = −3π/16</b></p>
+<h3 id="m2-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Fourier Transform of a Rectangular Pulse</span> Find the Fourier transform of f(x) = 1 for |x| &lt; a and f(x) = 0 for |x| &gt; a. Hence evaluate the integral of (sin x)/x from 0 to ∞.</span></h3>
+<p class="ans">Answer</p>
+<figure><svg viewBox="0 0 493.3 129.1" role="img" aria-label="The rectangular pulse and its transform, which is 2a at u = 0 and first becomes zero at u = π/a" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M34.2 89.9L216.3 89.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M216.3 89.9L212.6 88.3L212.6 91.4Z" fill="#1f3a5f"/><path d="M125.3 103L125.3 19.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M125.3 19.1L123.7 22.7L126.8 22.7Z" fill="#1f3a5f"/><path d="M79.7 89.9L79.7 44.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M79.7 44.3L170.8 44.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M170.8 44.3L170.8 89.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><text x="79.7" y="103" font-size="8" fill="#1d1d1f" text-anchor="middle">−a</text><text x="170.8" y="103" font-size="8" fill="#1d1d1f" text-anchor="middle">a</text><text x="133.4" y="38.3" font-size="8" fill="#1d1d1f">1</text><text x="212.2" y="103" font-size="8" fill="#1d1d1f" text-anchor="middle">x</text><text x="119.2" y="24.1" font-size="8" fill="#1d1d1f" text-anchor="end">f(x)</text><path d="M266.9 79.7L469.2 79.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M469.2 79.7L465.5 78.2L465.5 81.3Z" fill="#1f3a5f"/><path d="M368 107.1L368 19.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M368 19.1L366.5 22.7L369.6 22.7Z" fill="#1f3a5f"/><path d="M368 29.2L376.1 31.2" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M376.1 31.2L384.2 38.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M384.2 38.3L392.3 49.4" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M392.3 49.4L400.4 62.6" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M400.4 62.6L408.5 73.7" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M408.5 73.7L413.5 79.7" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M413.5 79.7L422.6 86.8" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M422.6 86.8L432.7 89.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M432.7 89.9L442.9 86.8" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M442.9 86.8L455 79.7" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M368 29.2L359.9 31.2" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M359.9 31.2L351.8 38.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M351.8 38.3L343.7 49.4" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M343.7 49.4L335.6 62.6" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M335.6 62.6L327.6 73.7" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M327.6 73.7L322.5 79.7" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M322.5 79.7L313.4 86.8" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M313.4 86.8L303.3 89.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M303.3 89.9L293.2 86.8" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M293.2 86.8L281 79.7" fill="none" stroke="#c0392b" stroke-width="1.2"/><text x="377.1" y="26.1" font-size="8" fill="#1d1d1f">2a</text><text x="415.6" y="73.7" font-size="8" fill="#1d1d1f">π/a</text><text x="465.1" y="92.9" font-size="8" fill="#1d1d1f" text-anchor="middle">u</text><text x="360.9" y="23.1" font-size="8" fill="#1d1d1f" text-anchor="end">F(u)</text></svg><figcaption>The rectangular pulse and its transform, which is 2a at u = 0 and first becomes zero at u = π/a</figcaption></figure>
+<p>F(u) = ∫<sub>−∞</sub><sup>∞</sup> f(x) e<sup>iux</sup> dx = ∫<sub>−a</sub><sup>a</sup> e<sup>iux</sup> dx = [e<sup>iux</sup>/(iu)]<sub>−a</sub><sup>a</sup> = (e<sup>iau</sup> − e<sup>−iau</sup>)/(iu)</p>
+<p>Since e<sup>iθ</sup> − e<sup>−iθ</sup> = 2i sin θ,</p>
+<p><b>F(u) = 2 (sin au)/u for u ≠ 0</b>, and F(0) = 2a.</p>
+<h4>Evaluation of the integral</h4>
+<p>By the inversion formula f(x) = (1/2π) ∫<sub>−∞</sub><sup>∞</sup> F(u) e<sup>−iux</sup> du, so at x = 0</p>
+<p>f(0) = (1/2π) ∫<sub>−∞</sub><sup>∞</sup> 2 (sin au)/u du = 1</p>
+<p>(sin au)/u is an even function of u, so (2/π) ∫<sub>0</sub><sup>∞</sup> (sin au)/u du = 1. Put a = 1:</p>
+<p><b>∫<sub>0</sub><sup>∞</sup> (sin x)/x dx = π/2</b></p>
+<h3 id="m2-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Fourier Sine and Cosine Transforms of an Exponential</span> Find the Fourier cosine and sine transforms of f(x) = e<sup>−ax</sup>, a &gt; 0, x &gt; 0. Hence evaluate the integrals from 0 to ∞ of (cos mx)/(a<sup>2</sup> + x<sup>2</sup>) dx and (x sin mx)/(a<sup>2</sup> + x<sup>2</sup>) dx.</span></h3>
+<p class="ans">Answer</p>
+<p><b>Cosine transform:</b> F<sub>c</sub>(u) = ∫<sub>0</sub><sup>∞</sup> f(x) cos ux dx.   <b>Sine transform:</b> F<sub>s</sub>(u) = ∫<sub>0</sub><sup>∞</sup> f(x) sin ux dx.</p>
+<p>Use ∫ e<sup>−ax</sup> cos ux dx = e<sup>−ax</sup>(−a cos ux + u sin ux)/(a<sup>2</sup> + u<sup>2</sup>) and ∫ e<sup>−ax</sup> sin ux dx = e<sup>−ax</sup>(−a sin ux − u cos ux)/(a<sup>2</sup> + u<sup>2</sup>).</p>
+<p>F<sub>c</sub>(u) = [e<sup>−ax</sup>(−a cos ux + u sin ux)/(a<sup>2</sup> + u<sup>2</sup>)]<sub>0</sub><sup>∞</sup> = 0 − (−a)/(a<sup>2</sup> + u<sup>2</sup>) = <b>a/(a<sup>2</sup> + u<sup>2</sup>)</b></p>
+<p>F<sub>s</sub>(u) = [e<sup>−ax</sup>(−a sin ux − u cos ux)/(a<sup>2</sup> + u<sup>2</sup>)]<sub>0</sub><sup>∞</sup> = 0 − (−u)/(a<sup>2</sup> + u<sup>2</sup>) = <b>u/(a<sup>2</sup> + u<sup>2</sup>)</b></p>
+<h4>Evaluation of the integrals</h4>
+<p><b>Inverse cosine transform:</b> f(x) = (2/π) ∫<sub>0</sub><sup>∞</sup> F<sub>c</sub>(u) cos ux du</p>
+<p>e<sup>−ax</sup> = (2/π) ∫<sub>0</sub><sup>∞</sup> [a/(a<sup>2</sup> + u<sup>2</sup>)] cos ux du, so ∫<sub>0</sub><sup>∞</sup> (cos ux)/(a<sup>2</sup> + u<sup>2</sup>) du = (π/2a) e<sup>−ax</sup></p>
+<p>Write m for x, and then x for u:</p>
+<p><b>∫<sub>0</sub><sup>∞</sup> (cos mx)/(a<sup>2</sup> + x<sup>2</sup>) dx = (π/2a) e<sup>−am</sup></b></p>
+<p><b>Inverse sine transform:</b> f(x) = (2/π) ∫<sub>0</sub><sup>∞</sup> F<sub>s</sub>(u) sin ux du</p>
+<p>e<sup>−ax</sup> = (2/π) ∫<sub>0</sub><sup>∞</sup> [u/(a<sup>2</sup> + u<sup>2</sup>)] sin ux du, and in the same way</p>
+<p><b>∫<sub>0</sub><sup>∞</sup> (x sin mx)/(a<sup>2</sup> + x<sup>2</sup>) dx = (π/2) e<sup>−am</sup></b>,   m &gt; 0</p>
+<h3 id="m2-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Sine Transform with a Parameter</span> (a) Find the Fourier sine transform of e<sup>−|x|</sup> and hence show that the integral from 0 to ∞ of (x sin mx)/(1 + x<sup>2</sup>) dx is (π/2) e<sup>−m</sup>, m &gt; 0. (b) Find the Fourier sine transform of e<sup>−ax</sup>/x, a &gt; 0.</span></h3>
+<p class="ans">Answer</p>
+<h4>(a) Sine transform of e<sup>−|x|</sup></h4>
+<p>For x &gt; 0, |x| = x, so F<sub>s</sub>(u) = ∫<sub>0</sub><sup>∞</sup> e<sup>−x</sup> sin ux dx</p>
+<p>= [e<sup>−x</sup>(−sin ux − u cos ux)/(1 + u<sup>2</sup>)]<sub>0</sub><sup>∞</sup> = <b>u/(1 + u<sup>2</sup>)</b></p>
+<p>By the inverse sine transform, f(x) = (2/π) ∫<sub>0</sub><sup>∞</sup> F<sub>s</sub>(u) sin ux du:</p>
+<p>e<sup>−x</sup> = (2/π) ∫<sub>0</sub><sup>∞</sup> [u/(1 + u<sup>2</sup>)] sin ux du</p>
+<p>∫<sub>0</sub><sup>∞</sup> (u sin ux)/(1 + u<sup>2</sup>) du = (π/2) e<sup>−x</sup></p>
+<p>Put x = m, and change the variable u to x:</p>
+<p><b>∫<sub>0</sub><sup>∞</sup> (x sin mx)/(1 + x<sup>2</sup>) dx = (π/2) e<sup>−m</sup></b>,   m &gt; 0</p>
+<h4>(b) Sine transform of e<sup>−ax</sup>/x</h4>
+<p>F<sub>s</sub>(u) = ∫<sub>0</sub><sup>∞</sup> (e<sup>−ax</sup>/x) sin ux dx</p>
+<p>Differentiate with respect to u under the integral sign:</p>
+<p>dF<sub>s</sub>/du = ∫<sub>0</sub><sup>∞</sup> (e<sup>−ax</sup>/x)(x cos ux) dx = ∫<sub>0</sub><sup>∞</sup> e<sup>−ax</sup> cos ux dx = a/(a<sup>2</sup> + u<sup>2</sup>)</p>
+<p>Integrate with respect to u: F<sub>s</sub>(u) = tan<sup>−1</sup>(u/a) + c</p>
+<p>When u = 0, F<sub>s</sub>(0) = 0, because sin 0 = 0. So c = 0 and</p>
+<p><b>F<sub>s</sub>(u) = tan<sup>−1</sup>(u/a)</b></p>
+<h3 id="m2-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Self-Reciprocal Function</span> Find the Fourier transform of f(x) = e<sup>−a²x²</sup>, a &gt; 0. Hence show that e<sup>−x²/2</sup> is self-reciprocal under the Fourier transform.</span></h3>
+<p class="ans">Answer</p>
+<p>F(u) = ∫<sub>−∞</sub><sup>∞</sup> e<sup>−a²x²</sup> e<sup>iux</sup> dx = ∫<sub>−∞</sub><sup>∞</sup> e<sup>−(a²x² − iux)</sup> dx</p>
+<p><b>Complete the square:</b> a<sup>2</sup>x<sup>2</sup> − iux = (ax − iu/2a)<sup>2</sup> − (iu/2a)<sup>2</sup> = (ax − iu/2a)<sup>2</sup> + u<sup>2</sup>/(4a<sup>2</sup>)</p>
+<p>F(u) = e<sup>−u²/4a²</sup> ∫<sub>−∞</sub><sup>∞</sup> e<sup>−(ax − iu/2a)²</sup> dx</p>
+<p>Put t = ax − iu/2a, so that dx = dt/a. The limits remain −∞ to ∞:</p>
+<p>F(u) = (e<sup>−u²/4a²</sup>/a) ∫<sub>−∞</sub><sup>∞</sup> e<sup>−t²</sup> dt, and ∫<sub>−∞</sub><sup>∞</sup> e<sup>−t²</sup> dt = √π</p>
+<p><b>F(u) = (√π/a) e<sup>−u²/4a²</sup></b></p>
+<h4>Self-reciprocal property</h4>
+<p>A function is <b>self-reciprocal</b> if its transform is the same function of u, except for a constant factor.</p>
+<p>Put a<sup>2</sup> = 1/2, that is a = 1/√2. Then f(x) = e<sup>−x²/2</sup>, and 4a<sup>2</sup> = 2:</p>
+<p>F(u) = √π × √2 × e<sup>−u²/2</sup> = <b>√(2π) e<sup>−u²/2</sup></b></p>
+<p>This is a constant times the same function of u. With the symmetric definition F(u) = (1/√(2π)) ∫<sub>−∞</sub><sup>∞</sup> f(x) e<sup>iux</sup> dx the constant is exactly 1. <b>So e<sup>−x²/2</sup> is self-reciprocal.</b></p>
+<h3 id="m2-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Integral Equation</span> Solve the integral equation: the integral from 0 to ∞ of f(θ) cos αθ dθ equals 1 − α for 0 ≤ α ≤ 1, and 0 for α &gt; 1. Hence evaluate the integral of (sin<sup>2</sup> t)/t<sup>2</sup> from 0 to ∞.</span></h3>
+<p class="ans">Answer</p>
+<p>The left side is the Fourier cosine transform of f(θ). So</p>
+<p>F<sub>c</sub>(α) = ∫<sub>0</sub><sup>∞</sup> f(θ) cos αθ dθ = 1 − α for 0 ≤ α ≤ 1, and 0 for α &gt; 1</p>
+<h4>Solution of the equation</h4>
+<p>By the inverse cosine transform,</p>
+<p>f(θ) = (2/π) ∫<sub>0</sub><sup>∞</sup> F<sub>c</sub>(α) cos αθ dα = (2/π) ∫<sub>0</sub><sup>1</sup> (1 − α) cos αθ dα</p>
+<p>= (2/π) [(1 − α)(sin αθ)/θ − (−1)(−cos αθ/θ<sup>2</sup>)]<sub>0</sub><sup>1</sup></p>
+<p>= (2/π) [0 − (cos θ)/θ<sup>2</sup> − 0 + 1/θ<sup>2</sup>]</p>
+<p><b>f(θ) = 2(1 − cos θ)/(πθ<sup>2</sup>)</b></p>
+<h4>Evaluation of the integral</h4>
+<p>Put this f(θ) back in the given equation:</p>
+<p>(2/π) ∫<sub>0</sub><sup>∞</sup> [(1 − cos θ)/θ<sup>2</sup>] cos αθ dθ = 1 − α,   0 ≤ α ≤ 1</p>
+<p>Let α = 0: ∫<sub>0</sub><sup>∞</sup> (1 − cos θ)/θ<sup>2</sup> dθ = π/2</p>
+<p>But 1 − cos θ = 2 sin<sup>2</sup>(θ/2). So ∫<sub>0</sub><sup>∞</sup> 2 sin<sup>2</sup>(θ/2)/θ<sup>2</sup> dθ = π/2</p>
+<p>Put θ/2 = t, so θ = 2t and dθ = 2 dt: ∫<sub>0</sub><sup>∞</sup> [2 sin<sup>2</sup> t/(4t<sup>2</sup>)] 2 dt = π/2</p>
+<p><b>∫<sub>0</sub><sup>∞</sup> (sin<sup>2</sup> t)/t<sup>2</sup> dt = π/2</b></p>
+<h3 id="m2-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Discrete Fourier Transform and FFT</span> Define the discrete Fourier transform (DFT) and its inverse. Find the 4-point DFT of x(n) = {1, 2, 3, 4}. Verify it with the radix-2 fast Fourier transform (FFT).</span></h3>
+<p class="ans">Answer</p>
+<p><b>DFT:</b> X(k) = Σ x(n) W<sub>N</sub><sup>nk</sup>, with n from 0 to N − 1 and k = 0, 1, ..., N − 1, where <b>W<sub>N</sub> = e<sup>−2πi/N</sup></b>.</p>
+<p><b>Inverse DFT:</b> x(n) = (1/N) Σ X(k) W<sub>N</sub><sup>−nk</sup>, with k from 0 to N − 1.</p>
+<h4>DFT by the matrix</h4>
+<p>For N = 4, W = e<sup>−iπ/2</sup> = −i, so W<sup>0</sup> = 1, W<sup>1</sup> = −i, W<sup>2</sup> = −1, W<sup>3</sup> = i. The rows of the matrix are W<sup>nk</sup>:</p>
+<div class="tw"><table><thead><tr><th>k</th><th>n = 0</th><th>n = 1</th><th>n = 2</th><th>n = 3</th><th>X(k) with x = 1, 2, 3, 4</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1 + 2 + 3 + 4 = <b>10</b></td></tr><tr><td>1</td><td>1</td><td>−i</td><td>−1</td><td>i</td><td>1 − 2i − 3 + 4i = <b>−2 + 2i</b></td></tr><tr><td>2</td><td>1</td><td>−1</td><td>1</td><td>−1</td><td>1 − 2 + 3 − 4 = <b>−2</b></td></tr><tr><td>3</td><td>1</td><td>i</td><td>−1</td><td>−i</td><td>1 + 2i − 3 − 4i = <b>−2 − 2i</b></td></tr></tbody></table></div>
+<h4>FFT (decimation in time)</h4>
+<p>The FFT gives the same result with fewer operations: (N/2) log<sub>2</sub> N complex multiplications in place of N<sup>2</sup>. The input is split into even and odd terms: x(0), x(2) and x(1), x(3).</p>
+<figure><svg viewBox="0 0 493.3 179.7" role="img" aria-label="Four-point decimation-in-time FFT for x(n) = {1, 2, 3, 4}" font-family="Verdana,DejaVu Sans,sans-serif"><text x="56.5" y="42.3" font-size="8" fill="#1d1d1f" text-anchor="end">x(0) = 1</text><text x="56.5" y="74.7" font-size="8" fill="#1d1d1f" text-anchor="end">x(2) = 3</text><text x="56.5" y="113.1" font-size="8" fill="#1d1d1f" text-anchor="end">x(1) = 2</text><text x="56.5" y="145.5" font-size="8" fill="#1d1d1f" text-anchor="end">x(3) = 4</text><path d="M64.6 39.3L201.1 39.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M201.1 39.3L197.4 37.7L197.4 40.8Z" fill="#1f3a5f"/><path d="M64.6 71.7L201.1 71.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M201.1 71.7L197.4 70.1L197.4 73.2Z" fill="#1f3a5f"/><path d="M64.6 39.3L199.1 69.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M199.1 69.6L195.8 67.3L195.2 70.3Z" fill="#1f3a5f"/><path d="M64.6 71.7L199.1 41.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M199.1 41.3L195.2 40.6L195.8 43.6Z" fill="#1f3a5f"/><path d="M64.6 110.1L201.1 110.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M201.1 110.1L197.4 108.5L197.4 111.6Z" fill="#1f3a5f"/><path d="M64.6 142.5L201.1 142.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M201.1 142.5L197.4 140.9L197.4 144Z" fill="#1f3a5f"/><path d="M64.6 110.1L199.1 140.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M199.1 140.4L195.8 138.1L195.2 141.1Z" fill="#1f3a5f"/><path d="M64.6 142.5L199.1 112.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M199.1 112.1L195.2 111.4L195.8 114.4Z" fill="#1f3a5f"/><text x="165.7" y="82.8" font-size="8" fill="#1d1d1f" text-anchor="middle">−1</text><text x="165.7" y="153.6" font-size="8" fill="#1d1d1f" text-anchor="middle">−1</text><text x="208.2" y="34.2" font-size="8" fill="#1d1d1f" font-weight="700">4</text><text x="208.2" y="66.6" font-size="8" fill="#1d1d1f" font-weight="700">−2</text><text x="208.2" y="105" font-size="8" fill="#1d1d1f" font-weight="700">6</text><text x="208.2" y="137.4" font-size="8" fill="#1d1d1f" font-weight="700">−2</text><path d="M228.4 39.3L390.3 39.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M390.3 39.3L386.6 37.7L386.6 40.8Z" fill="#c0392b"/><path d="M228.4 71.7L390.3 71.7" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M390.3 71.7L386.6 70.1L386.6 73.2Z" fill="#c0392b"/><path d="M228.4 110.1L390.3 110.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M390.3 110.1L386.6 108.5L386.6 111.6Z" fill="#c0392b"/><path d="M228.4 142.5L390.3 142.5" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M390.3 142.5L386.6 140.9L386.6 144Z" fill="#c0392b"/><path d="M228.4 39.3L388.2 108.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M388.2 108.1L385.5 105.2L384.2 108Z" fill="#c0392b"/><path d="M228.4 71.7L388.2 140.4" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M388.2 140.4L385.5 137.5L384.2 140.4Z" fill="#c0392b"/><path d="M228.4 110.1L388.2 41.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M388.2 41.3L384.2 41.3L385.5 44.2Z" fill="#c0392b"/><path d="M228.4 142.5L388.2 73.7" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M388.2 73.7L384.2 73.7L385.5 76.6Z" fill="#c0392b"/><text x="248.7" y="122.2" font-size="8" fill="#1d1d1f" text-anchor="middle">× 1</text><text x="252.7" y="154.6" font-size="8" fill="#1d1d1f" text-anchor="middle">× (−i)</text><text x="357.9" y="121.2" font-size="8" fill="#1d1d1f" text-anchor="middle">−1</text><text x="357.9" y="153.6" font-size="8" fill="#1d1d1f" text-anchor="middle">−1</text><text x="398.4" y="42.3" font-size="8" fill="#1d1d1f">X(0) = 10</text><text x="398.4" y="74.7" font-size="8" fill="#1d1d1f">X(1) = −2 + 2i</text><text x="398.4" y="113.1" font-size="8" fill="#1d1d1f">X(2) = −2</text><text x="398.4" y="145.5" font-size="8" fill="#1d1d1f">X(3) = −2 − 2i</text></svg><figcaption>Four-point decimation-in-time FFT for x(n) = {1, 2, 3, 4}</figcaption></figure>
+<p><b>Stage 1:</b> x(0) + x(2) = 4, x(0) − x(2) = −2, x(1) + x(3) = 6, x(1) − x(3) = −2</p>
+<p><b>Stage 2:</b> X(0) = 4 + 6 = 10,   X(2) = 4 − 6 = −2</p>
+<p>X(1) = −2 + (−i)(−2) = −2 + 2i,   X(3) = −2 − (−i)(−2) = −2 − 2i</p>
+<p><b>X(k) = {10, −2 + 2i, −2, −2 − 2i}</b>, the same as before.</p>
+<h2 id="module-3">Module 3: Z-Transforms</h2>
+<h3 id="m3-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Z-Transforms of Standard Functions</span> Define the Z-transform. Find the Z-transforms of a<sup>n</sup>, n and n<sup>2</sup>. Hence find Z(3<sup>n</sup> + 4n + n<sup>2</sup>).</span></h3>
+<p class="ans">Answer</p>
+<p><b>Definition:</b> the Z-transform of u<sub>n</sub>, defined for n = 0, 1, 2, ..., is <b>Z(u<sub>n</sub>) = U(z) = Σ u<sub>n</sub> z<sup>−n</sup></b>, summed from n = 0 to ∞.</p>
+<h4>(i) Z(a<sup>n</sup>)</h4>
+<p>Z(a<sup>n</sup>) = Σ a<sup>n</sup> z<sup>−n</sup> = 1 + (a/z) + (a/z)<sup>2</sup> + ... = 1/(1 − a/z), a geometric series, valid for |z| &gt; |a|.</p>
+<p><b>Z(a<sup>n</sup>) = z/(z − a)</b>.   With a = 1, <b>Z(1) = z/(z − 1)</b>.</p>
+<h4>(ii) Recurrence formula</h4>
+<p>Z(n<sup>p</sup>) = Σ n<sup>p</sup> z<sup>−n</sup>. Now d/dz [Z(n<sup>p−1</sup>)] = Σ n<sup>p−1</sup>(−n) z<sup>−n−1</sup> = −(1/z) Σ n<sup>p</sup> z<sup>−n</sup>. Therefore</p>
+<p><b>Z(n<sup>p</sup>) = −z d/dz [Z(n<sup>p−1</sup>)]</b></p>
+<h4>(iii) Z(n)</h4>
+<p>Put p = 1: Z(n) = −z d/dz [z/(z − 1)] = −z [(z − 1) − z]/(z − 1)<sup>2</sup> = <b>z/(z − 1)<sup>2</sup></b></p>
+<h4>(iv) Z(n<sup>2</sup>)</h4>
+<p>Put p = 2: Z(n<sup>2</sup>) = −z d/dz [z/(z − 1)<sup>2</sup>] = −z [(z − 1)<sup>2</sup> − 2z(z − 1)]/(z − 1)<sup>4</sup></p>
+<p>= −z [(z − 1) − 2z]/(z − 1)<sup>3</sup> = <b>z(z + 1)/(z − 1)<sup>3</sup></b></p>
+<h4>(v) The sum</h4>
+<p>By the linearity property,</p>
+<p><b>Z(3<sup>n</sup> + 4n + n<sup>2</sup>) = z/(z − 3) + 4z/(z − 1)<sup>2</sup> + z(z + 1)/(z − 1)<sup>3</sup></b></p>
+<h3 id="m3-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Z-Transforms of cos nθ and sin nθ</span> Find the Z-transforms of cos nθ and sin nθ. Hence find the Z-transforms of a<sup>n</sup> cos nθ and cos(nπ/2).</span></h3>
+<p class="ans">Answer</p>
+<p>Z(a<sup>n</sup>) = z/(z − a). Put a = e<sup>iθ</sup>:</p>
+<p>Z(e<sup>inθ</sup>) = z/(z − e<sup>iθ</sup>)</p>
+<p>Multiply the numerator and the denominator by (z − e<sup>−iθ</sup>):</p>
+<p>Z(e<sup>inθ</sup>) = z(z − e<sup>−iθ</sup>)/[(z − e<sup>iθ</sup>)(z − e<sup>−iθ</sup>)]</p>
+<p>The denominator is z<sup>2</sup> − z(e<sup>iθ</sup> + e<sup>−iθ</sup>) + 1 = z<sup>2</sup> − 2z cos θ + 1, and e<sup>−iθ</sup> = cos θ − i sin θ. So</p>
+<p>Z(cos nθ + i sin nθ) = [z(z − cos θ) + iz sin θ]/(z<sup>2</sup> − 2z cos θ + 1)</p>
+<p>Equate the real and imaginary parts:</p>
+<p><b>Z(cos nθ) = z(z − cos θ)/(z<sup>2</sup> − 2z cos θ + 1)</b></p>
+<p><b>Z(sin nθ) = z sin θ/(z<sup>2</sup> − 2z cos θ + 1)</b></p>
+<h4>Z-transform of a<sup>n</sup> cos nθ</h4>
+<p><b>Damping rule:</b> if Z(u<sub>n</sub>) = U(z), then Z(a<sup>n</sup> u<sub>n</sub>) = U(z/a). Replace z by z/a:</p>
+<p>Z(a<sup>n</sup> cos nθ) = (z/a)(z/a − cos θ)/[(z/a)<sup>2</sup> − 2(z/a) cos θ + 1]. Multiply above and below by a<sup>2</sup>:</p>
+<p><b>Z(a<sup>n</sup> cos nθ) = z(z − a cos θ)/(z<sup>2</sup> − 2az cos θ + a<sup>2</sup>)</b></p>
+<h4>Z-transform of cos(nπ/2)</h4>
+<p>Put θ = π/2, so cos θ = 0: <b>Z(cos(nπ/2)) = z<sup>2</sup>/(z<sup>2</sup> + 1)</b></p>
+<p>Check: cos(nπ/2) = 1, 0, −1, 0, 1, ... and 1 − 1/z<sup>2</sup> + 1/z<sup>4</sup> − ... = 1/(1 + 1/z<sup>2</sup>) = z<sup>2</sup>/(z<sup>2</sup> + 1).</p>
+<h3 id="m3-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Z-Transforms of cosh nθ and sinh nθ</span> Find the Z-transforms of cosh nθ and sinh nθ. Hence find the Z-transform of 2<sup>n</sup> sinh nθ.</span></h3>
+<p class="ans">Answer</p>
+<h4>Z(cosh nθ)</h4>
+<p>cosh nθ = (e<sup>nθ</sup> + e<sup>−nθ</sup>)/2, and Z(e<sup>nθ</sup>) = Z((e<sup>θ</sup>)<sup>n</sup>) = z/(z − e<sup>θ</sup>). So</p>
+<p>Z(cosh nθ) = ½ [z/(z − e<sup>θ</sup>) + z/(z − e<sup>−θ</sup>)]</p>
+<p>= (z/2) [(z − e<sup>−θ</sup> + z − e<sup>θ</sup>)/((z − e<sup>θ</sup>)(z − e<sup>−θ</sup>))]</p>
+<p>= (z/2) [(2z − (e<sup>θ</sup> + e<sup>−θ</sup>))/(z<sup>2</sup> − z(e<sup>θ</sup> + e<sup>−θ</sup>) + 1)]</p>
+<p>Since e<sup>θ</sup> + e<sup>−θ</sup> = 2 cosh θ,</p>
+<p><b>Z(cosh nθ) = z(z − cosh θ)/(z<sup>2</sup> − 2z cosh θ + 1)</b></p>
+<h4>Z(sinh nθ)</h4>
+<p>Z(sinh nθ) = ½ [z/(z − e<sup>θ</sup>) − z/(z − e<sup>−θ</sup>)]</p>
+<p>= (z/2) [(z − e<sup>−θ</sup> − z + e<sup>θ</sup>)/(z<sup>2</sup> − 2z cosh θ + 1)]</p>
+<p>Since e<sup>θ</sup> − e<sup>−θ</sup> = 2 sinh θ,</p>
+<p><b>Z(sinh nθ) = z sinh θ/(z<sup>2</sup> − 2z cosh θ + 1)</b></p>
+<h4>Z(2<sup>n</sup> sinh nθ)</h4>
+<p>By the damping rule Z(a<sup>n</sup> u<sub>n</sub>) = U(z/a), replace z by z/2:</p>
+<p>Z(2<sup>n</sup> sinh nθ) = (z/2) sinh θ/[z<sup>2</sup>/4 − z cosh θ + 1]. Multiply above and below by 4:</p>
+<p><b>Z(2<sup>n</sup> sinh nθ) = 2z sinh θ/(z<sup>2</sup> − 4z cosh θ + 4)</b></p>
+<h3 id="m3-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Shifting Rules and the Initial Value Theorem</span> State and prove the initial value theorem. State the shifting rules. If U(z) = (2z<sup>2</sup> + 3z + 12)/(z − 1)<sup>4</sup>, find u<sub>0</sub>, u<sub>1</sub>, u<sub>2</sub> and u<sub>3</sub>.</span></h3>
+<p class="ans">Answer</p>
+<p><b>Initial value theorem:</b> if Z(u<sub>n</sub>) = U(z), then <b>u<sub>0</sub> = lim U(z) as z → ∞</b>.</p>
+<p><b>Proof:</b> U(z) = u<sub>0</sub> + u<sub>1</sub>/z + u<sub>2</sub>/z<sup>2</sup> + u<sub>3</sub>/z<sup>3</sup> + ... As z → ∞ every term after the first tends to 0, so the limit is u<sub>0</sub>. In the same way,</p>
+<p>u<sub>1</sub> = lim z[U(z) − u<sub>0</sub>],   u<sub>2</sub> = lim z<sup>2</sup>[U(z) − u<sub>0</sub> − u<sub>1</sub>/z],   u<sub>3</sub> = lim z<sup>3</sup>[U(z) − u<sub>0</sub> − u<sub>1</sub>/z − u<sub>2</sub>/z<sup>2</sup>]</p>
+<p><b>Final value theorem:</b> lim u<sub>n</sub> as n → ∞ is the limit of (z − 1)U(z) as z → 1.</p>
+<h4>Shifting rules</h4>
+<ul><li><b>Right shift:</b> Z(u<sub>n−k</sub>) = z<sup>−k</sup> U(z), k &gt; 0</li><li><b>Left shift:</b> Z(u<sub>n+1</sub>) = z[U(z) − u<sub>0</sub>] and Z(u<sub>n+2</sub>) = z<sup>2</sup>[U(z) − u<sub>0</sub> − u<sub>1</sub>/z]</li></ul>
+<h4>Problem</h4>
+<p>Divide the numerator and the denominator by z<sup>4</sup>:</p>
+<p>U(z) = (1/z<sup>2</sup>) (2 + 3/z + 12/z<sup>2</sup>)/(1 − 1/z)<sup>4</sup></p>
+<p><b>u<sub>0</sub></b> = lim U(z) = 0 × 2 = <b>0</b></p>
+<p><b>u<sub>1</sub></b> = lim z U(z) = lim (1/z)(2 + 3/z + 12/z<sup>2</sup>)/(1 − 1/z)<sup>4</sup> = <b>0</b></p>
+<p><b>u<sub>2</sub></b> = lim z<sup>2</sup> U(z) = lim (2 + 3/z + 12/z<sup>2</sup>)/(1 − 1/z)<sup>4</sup> = <b>2</b></p>
+<p><b>u<sub>3</sub></b> = lim z<sup>3</sup>[U(z) − 2/z<sup>2</sup>] = lim z [(2z<sup>4</sup> + 3z<sup>3</sup> + 12z<sup>2</sup>)/(z − 1)<sup>4</sup> − 2]</p>
+<p>(z − 1)<sup>4</sup> = z<sup>4</sup> − 4z<sup>3</sup> + 6z<sup>2</sup> − 4z + 1, so the bracket is (11z<sup>3</sup> + 8z − 2)/(z − 1)<sup>4</sup></p>
+<p>u<sub>3</sub> = lim z(11z<sup>3</sup> + 8z − 2)/(z − 1)<sup>4</sup> = <b>11</b></p>
+<h3 id="m3-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Inverse Z-Transform by Partial Fractions</span> Find the inverse Z-transforms of (a) (3z<sup>2</sup> + 2z)/[(5z − 1)(5z + 2)] and (b) (4z<sup>2</sup> − 2z)/(z<sup>3</sup> − 5z<sup>2</sup> + 8z − 4).</span></h3>
+<p class="ans">Answer</p>
+<p><b>Method:</b> resolve U(z)/z (not U(z)) into partial fractions, multiply by z, and use Z<sup>−1</sup>[z/(z − a)] = a<sup>n</sup> and Z<sup>−1</sup>[az/(z − a)<sup>2</sup>] = n a<sup>n</sup>.</p>
+<p><b>(a)</b> U(z)/z = (3z + 2)/[(5z − 1)(5z + 2)] = A/(5z − 1) + B/(5z + 2)</p>
+<p>3z + 2 = A(5z + 2) + B(5z − 1)</p>
+<p>Put z = 1/5: 13/5 = 3A, so A = 13/15.   Put z = −2/5: 4/5 = −3B, so B = −4/15.</p>
+<p>U(z) = (13/15) z/(5z − 1) − (4/15) z/(5z + 2) = (13/75) z/(z − 1/5) − (4/75) z/(z + 2/5)</p>
+<p><b>u<sub>n</sub> = (13/75)(1/5)<sup>n</sup> − (4/75)(−2/5)<sup>n</sup></b></p>
+<p>Check: u<sub>0</sub> = 13/75 − 4/75 = 9/75 = 3/25, and the limit of U(z) as z → ∞ is 3/25.</p>
+<p><b>(b)</b> The denominator is z<sup>3</sup> − 5z<sup>2</sup> + 8z − 4 = (z − 1)(z − 2)<sup>2</sup></p>
+<p>U(z)/z = (4z − 2)/[(z − 1)(z − 2)<sup>2</sup>] = A/(z − 1) + B/(z − 2) + C/(z − 2)<sup>2</sup></p>
+<p>4z − 2 = A(z − 2)<sup>2</sup> + B(z − 1)(z − 2) + C(z − 1)</p>
+<p>Put z = 1: A = 2.   Put z = 2: C = 6.   Compare z<sup>2</sup>: A + B = 0, so B = −2.</p>
+<p>U(z) = 2 z/(z − 1) − 2 z/(z − 2) + 3 × 2z/(z − 2)<sup>2</sup></p>
+<p><b>u<sub>n</sub> = 2 − 2(2<sup>n</sup>) + 3n(2<sup>n</sup>) = 2 + (3n − 2) 2<sup>n</sup></b></p>
+<p>Check: u<sub>0</sub> = 2 − 2 = 0, and U(z) → 0 as z → ∞.</p>
+<h3 id="m3-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Difference Equation, Repeated Root</span> Solve y<sub>n+2</sub> + 2y<sub>n+1</sub> + y<sub>n</sub> = n with y<sub>0</sub> = 0 and y<sub>1</sub> = 0, using Z-transforms.</span></h3>
+<p class="ans">Answer</p>
+<p>Take the Z-transform of both sides, with Z(y<sub>n</sub>) = Y(z):</p>
+<p>z<sup>2</sup>[Y − y<sub>0</sub> − y<sub>1</sub>/z] + 2z[Y − y<sub>0</sub>] + Y = z/(z − 1)<sup>2</sup></p>
+<p>Since y<sub>0</sub> = y<sub>1</sub> = 0, (z<sup>2</sup> + 2z + 1) Y = z/(z − 1)<sup>2</sup></p>
+<p><b>Y(z) = z/[(z − 1)<sup>2</sup>(z + 1)<sup>2</sup>]</b></p>
+<h4>Partial fractions</h4>
+<p>Y/z = 1/[(z − 1)<sup>2</sup>(z + 1)<sup>2</sup>] = A/(z − 1) + B/(z − 1)<sup>2</sup> + C/(z + 1) + D/(z + 1)<sup>2</sup></p>
+<p>1 = A(z − 1)(z + 1)<sup>2</sup> + B(z + 1)<sup>2</sup> + C(z + 1)(z − 1)<sup>2</sup> + D(z − 1)<sup>2</sup></p>
+<ul><li>z = 1: 1 = 4B, so B = 1/4</li><li>z = −1: 1 = 4D, so D = 1/4</li><li>coefficient of z<sup>3</sup>: A + C = 0</li><li>z = 0: 1 = −A + B + C + D, so C − A = 1/2</li></ul>
+<p>Therefore C = 1/4 and A = −1/4.</p>
+<p>Y(z) = ¼ [−z/(z − 1) + z/(z − 1)<sup>2</sup> + z/(z + 1) + z/(z + 1)<sup>2</sup>]</p>
+<h4>Inverse transform</h4>
+<p>Z<sup>−1</sup>[z/(z − 1)] = 1,   Z<sup>−1</sup>[z/(z − 1)<sup>2</sup>] = n,   Z<sup>−1</sup>[z/(z + 1)] = (−1)<sup>n</sup></p>
+<p>Z<sup>−1</sup>[az/(z − a)<sup>2</sup>] = n a<sup>n</sup> with a = −1 gives Z<sup>−1</sup>[z/(z + 1)<sup>2</sup>] = −n(−1)<sup>n</sup></p>
+<p>y<sub>n</sub> = ¼ [−1 + n + (−1)<sup>n</sup> − n(−1)<sup>n</sup>]</p>
+<p><b>y<sub>n</sub> = ¼ (n − 1)[1 − (−1)<sup>n</sup>]</b></p>
+<p><b>Check:</b> y<sub>0</sub> = 0, y<sub>1</sub> = 0, y<sub>2</sub> = 0, y<sub>3</sub> = ¼(2)(2) = 1. From the equation with n = 1, y<sub>3</sub> = 1 − 2y<sub>2</sub> − y<sub>1</sub> = 1.</p>
+<h3 id="m3-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Difference Equation, Distinct Roots</span> Solve u<sub>n+2</sub> − 5u<sub>n+1</sub> + 6u<sub>n</sub> = 2<sup>n</sup> with u<sub>0</sub> = 0 and u<sub>1</sub> = 0, using Z-transforms.</span></h3>
+<p class="ans">Answer</p>
+<p>Take the Z-transform of both sides, with Z(u<sub>n</sub>) = U(z):</p>
+<p>z<sup>2</sup>[U − u<sub>0</sub> − u<sub>1</sub>/z] − 5z[U − u<sub>0</sub>] + 6U = z/(z − 2)</p>
+<p>With u<sub>0</sub> = u<sub>1</sub> = 0, (z<sup>2</sup> − 5z + 6)U = z/(z − 2)</p>
+<p>Since z<sup>2</sup> − 5z + 6 = (z − 2)(z − 3),</p>
+<p><b>U(z) = z/[(z − 2)<sup>2</sup>(z − 3)]</b></p>
+<h4>Partial fractions</h4>
+<p>U/z = 1/[(z − 2)<sup>2</sup>(z − 3)] = A/(z − 2) + B/(z − 2)<sup>2</sup> + C/(z − 3)</p>
+<p>1 = A(z − 2)(z − 3) + B(z − 3) + C(z − 2)<sup>2</sup></p>
+<ul><li>z = 2: 1 = −B, so B = −1</li><li>z = 3: C = 1</li><li>coefficient of z<sup>2</sup>: A + C = 0, so A = −1</li></ul>
+<p>U(z) = −z/(z − 2) − z/(z − 2)<sup>2</sup> + z/(z − 3)</p>
+<h4>Inverse transform</h4>
+<p>Z<sup>−1</sup>[z/(z − a)] = a<sup>n</sup>, and Z<sup>−1</sup>[2z/(z − 2)<sup>2</sup>] = n 2<sup>n</sup>, so Z<sup>−1</sup>[z/(z − 2)<sup>2</sup>] = n 2<sup>n−1</sup></p>
+<p><b>u<sub>n</sub> = 3<sup>n</sup> − 2<sup>n</sup> − n 2<sup>n−1</sup></b></p>
+<p><b>Check:</b> u<sub>0</sub> = 1 − 1 − 0 = 0 and u<sub>1</sub> = 3 − 2 − 1 = 0, as given. u<sub>2</sub> = 9 − 4 − 4 = 1, and the equation with n = 0 gives u<sub>2</sub> = 2<sup>0</sup> + 5(0) − 6(0) = 1.</p>
+<h2 id="module-4">Module 4: Ordinary Differential Equations of Higher Order</h2>
+<h3 id="m4-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Homogeneous Equations of Higher Order</span> Solve (a) y''' − 2y'' + 4y' − 8y = 0 and (b) (4D<sup>4</sup> − 8D<sup>3</sup> − 7D<sup>2</sup> + 11D + 6) y = 0.</span></h3>
+<p class="ans">Answer</p>
+<h4>Rules for the complementary function</h4>
+<div class="tw"><table><thead><tr><th>Roots of the auxiliary equation</th><th>Part of the solution</th></tr></thead><tbody><tr><td>Real and different: m<sub>1</sub>, m<sub>2</sub></td><td>c<sub>1</sub>e<sup>m₁x</sup> + c<sub>2</sub>e<sup>m₂x</sup></td></tr><tr><td>Real and equal: m, m</td><td>(c<sub>1</sub> + c<sub>2</sub>x)e<sup>mx</sup></td></tr><tr><td>Complex: α ± iβ</td><td>e<sup>αx</sup>(c<sub>1</sub> cos βx + c<sub>2</sub> sin βx)</td></tr></tbody></table></div>
+<p><b>(a)</b> The equation is (D<sup>3</sup> − 2D<sup>2</sup> + 4D − 8) y = 0, with D = d/dx.</p>
+<p><b>Auxiliary equation:</b> m<sup>3</sup> − 2m<sup>2</sup> + 4m − 8 = 0</p>
+<p>m<sup>2</sup>(m − 2) + 4(m − 2) = 0, so (m − 2)(m<sup>2</sup> + 4) = 0</p>
+<p>m = 2, and m = ±2i</p>
+<p><b>y = c<sub>1</sub>e<sup>2x</sup> + c<sub>2</sub> cos 2x + c<sub>3</sub> sin 2x</b></p>
+<p><b>(b)</b> <b>Auxiliary equation:</b> 4m<sup>4</sup> − 8m<sup>3</sup> − 7m<sup>2</sup> + 11m + 6 = 0</p>
+<p><b>By inspection,</b> m = −1: 4 + 8 − 7 − 11 + 6 = 0, so m = −1 is a root. m = 2: 64 − 64 − 28 + 22 + 6 = 0, so m = 2 is a root.</p>
+<p>Synthetic division:</p>
+<div class="tw"><table><thead><tr><th></th><th>4</th><th>−8</th><th>−7</th><th>11</th><th>6</th></tr></thead><tbody><tr><td>m = −1</td><td></td><td>−4</td><td>12</td><td>−5</td><td>−6</td></tr><tr><td></td><td>4</td><td>−12</td><td>5</td><td>6</td><td><b>0</b></td></tr><tr><td>m = 2</td><td></td><td>8</td><td>−8</td><td>−6</td><td></td></tr><tr><td></td><td>4</td><td>−4</td><td>−3</td><td><b>0</b></td><td></td></tr></tbody></table></div>
+<p>The remaining factor is 4m<sup>2</sup> − 4m − 3 = 0, that is (2m − 3)(2m + 1) = 0, so m = 3/2 and m = −1/2.</p>
+<p>The four roots −1, 2, 3/2 and −1/2 are real and different.</p>
+<p><b>y = c<sub>1</sub>e<sup>−x</sup> + c<sub>2</sub>e<sup>2x</sup> + c<sub>3</sub>e<sup>3x/2</sup> + c<sub>4</sub>e<sup>−x/2</sup></b></p>
+<h3 id="m4-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Particular Integral: Exponential and Sine</span> Solve (D<sup>3</sup> + 2D<sup>2</sup> + D) y = e<sup>2x</sup> + sin 2x.</span></h3>
+<p class="ans">Answer</p>
+<p>The solution is y = complementary function (y<sub>c</sub>) + particular integral (y<sub>p</sub>).</p>
+<h4>Complementary function</h4>
+<p><b>Auxiliary equation:</b> m<sup>3</sup> + 2m<sup>2</sup> + m = 0, so m(m + 1)<sup>2</sup> = 0 and m = 0, −1, −1</p>
+<p>y<sub>c</sub> = c<sub>1</sub> + (c<sub>2</sub> + c<sub>3</sub>x)e<sup>−x</sup></p>
+<h4>Particular integral</h4>
+<p>y<sub>p</sub> = [1/(D<sup>3</sup> + 2D<sup>2</sup> + D)] e<sup>2x</sup> + [1/(D<sup>3</sup> + 2D<sup>2</sup> + D)] sin 2x = P<sub>1</sub> + P<sub>2</sub></p>
+<p><b>P<sub>1</sub>:</b> for e<sup>ax</sup> put D = a = 2: P<sub>1</sub> = e<sup>2x</sup>/(8 + 8 + 2) = <b>e<sup>2x</sup>/18</b></p>
+<p><b>P<sub>2</sub>:</b> for sin ax put D<sup>2</sup> = −a<sup>2</sup> = −4:</p>
+<p>D<sup>3</sup> + 2D<sup>2</sup> + D = D(−4) + 2(−4) + D = −3D − 8</p>
+<p>P<sub>2</sub> = −sin 2x/(3D + 8). Multiply above and below by (3D − 8):</p>
+<p>P<sub>2</sub> = −(3D − 8) sin 2x/(9D<sup>2</sup> − 64) = −(3D − 8) sin 2x/(−36 − 64)</p>
+<p>= (3D − 8) sin 2x/100 = (6 cos 2x − 8 sin 2x)/100 = <b>(3 cos 2x − 4 sin 2x)/50</b></p>
+<h4>Complete solution</h4>
+<p><b>y = c<sub>1</sub> + (c<sub>2</sub> + c<sub>3</sub>x)e<sup>−x</sup> + e<sup>2x</sup>/18 + (3 cos 2x − 4 sin 2x)/50</b></p>
+<h3 id="m4-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Particular Integral: Polynomial</span> Solve y'' + 3y' + 2y = 1 + 3x + x<sup>2</sup>.</span></h3>
+<p class="ans">Answer</p>
+<p>In operator form, (D<sup>2</sup> + 3D + 2) y = 1 + 3x + x<sup>2</sup></p>
+<h4>Complementary function</h4>
+<p>m<sup>2</sup> + 3m + 2 = 0, so (m + 1)(m + 2) = 0 and m = −1, −2</p>
+<p>y<sub>c</sub> = c<sub>1</sub>e<sup>−x</sup> + c<sub>2</sub>e<sup>−2x</sup></p>
+<h4>Particular integral</h4>
+<p>y<sub>p</sub> = [1/(D<sup>2</sup> + 3D + 2)](x<sup>2</sup> + 3x + 1) = ½ [1 + (3D + D<sup>2</sup>)/2]<sup>−1</sup> (x<sup>2</sup> + 3x + 1)</p>
+<p>Expand by (1 + t)<sup>−1</sup> = 1 − t + t<sup>2</sup> − ..., keeping powers up to D<sup>2</sup> only, because the third derivative of x<sup>2</sup> is 0:</p>
+<p>[1 + (3D + D<sup>2</sup>)/2]<sup>−1</sup> = 1 − (3D + D<sup>2</sup>)/2 + 9D<sup>2</sup>/4 = 1 − 3D/2 + 7D<sup>2</sup>/4</p>
+<p>Now D(x<sup>2</sup> + 3x + 1) = 2x + 3 and D<sup>2</sup>(x<sup>2</sup> + 3x + 1) = 2. So</p>
+<p>y<sub>p</sub> = ½ [x<sup>2</sup> + 3x + 1 − (3/2)(2x + 3) + (7/4)(2)]</p>
+<p>= ½ [x<sup>2</sup> + 3x + 1 − 3x − 9/2 + 7/2] = ½ [x<sup>2</sup> + 0] = <b>x<sup>2</sup>/2</b></p>
+<p><b>Check:</b> y = x<sup>2</sup>/2 gives y'' + 3y' + 2y = 1 + 3x + x<sup>2</sup>, the right side.</p>
+<h4>Complete solution</h4>
+<p><b>y = c<sub>1</sub>e<sup>−x</sup> + c<sub>2</sub>e<sup>−2x</sup> + x<sup>2</sup>/2</b></p>
+<h3 id="m4-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Method of Variation of Parameters</span> Solve y'' + y = tan x by the method of variation of parameters.</span></h3>
+<p class="ans">Answer</p>
+<h4>Complementary function</h4>
+<p>m<sup>2</sup> + 1 = 0, so m = ±i and y<sub>c</sub> = c<sub>1</sub> cos x + c<sub>2</sub> sin x</p>
+<h4>Variation of parameters</h4>
+<p>Let the solution be <b>y = A cos x + B sin x</b>, where A and B are functions of x.</p>
+<p>Take y<sub>1</sub> = cos x, y<sub>2</sub> = sin x and φ(x) = tan x.</p>
+<p><b>Wronskian:</b> W = y<sub>1</sub>y<sub>2</sub>' − y<sub>2</sub>y<sub>1</sub>' = cos x (cos x) − sin x (−sin x) = cos<sup>2</sup> x + sin<sup>2</sup> x = 1</p>
+<p><b>A' = −y<sub>2</sub>φ/W   and   B' = y<sub>1</sub>φ/W</b></p>
+<h4>Finding A</h4>
+<p>A' = −sin x tan x = −sin<sup>2</sup> x/cos x = −(1 − cos<sup>2</sup> x)/cos x = −sec x + cos x</p>
+<p>A = ∫(−sec x + cos x) dx = −log(sec x + tan x) + sin x + k<sub>1</sub></p>
+<h4>Finding B</h4>
+<p>B' = cos x tan x = sin x</p>
+<p>B = ∫ sin x dx = −cos x + k<sub>2</sub></p>
+<h4>Complete solution</h4>
+<p>y = [−log(sec x + tan x) + sin x + k<sub>1</sub>] cos x + [−cos x + k<sub>2</sub>] sin x</p>
+<p>The terms sin x cos x and −cos x sin x cancel:</p>
+<p><b>y = k<sub>1</sub> cos x + k<sub>2</sub> sin x − cos x log(sec x + tan x)</b></p>
+<h3 id="m4-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Cauchy's Differential Equation</span> Write the method for Cauchy's linear differential equation. Solve (a) x<sup>2</sup>y'' + xy' + 9y = 16 cos(log x) and (b) x<sup>2</sup>y'' − 3xy' + 4y = 1 + x<sup>2</sup>.</span></h3>
+<p class="ans">Answer</p>
+<h4>Method</h4>
+<p>The equation a<sub>0</sub>x<sup>2</sup>y'' + a<sub>1</sub>xy' + a<sub>2</sub>y = φ(x) has variable coefficients. Put <b>t = log x, that is x = e<sup>t</sup></b>. With D = d/dt,</p>
+<p><b>xy' = Dy   and   x<sup>2</sup>y'' = D(D − 1)y</b></p>
+<p>The equation then has constant coefficients.</p>
+<p><b>(a)</b> [D(D − 1) + D + 9] y = 16 cos t, so (D<sup>2</sup> + 9) y = 16 cos t</p>
+<p>m<sup>2</sup> + 9 = 0, m = ±3i, and y<sub>c</sub> = c<sub>1</sub> cos 3t + c<sub>2</sub> sin 3t</p>
+<p>y<sub>p</sub> = 16 cos t/(D<sup>2</sup> + 9). Put D<sup>2</sup> = −1: y<sub>p</sub> = 16 cos t/8 = 2 cos t</p>
+<p>With t = log x,</p>
+<p><b>y = c<sub>1</sub> cos(3 log x) + c<sub>2</sub> sin(3 log x) + 2 cos(log x)</b></p>
+<p><b>(b)</b> [D(D − 1) − 3D + 4] y = 1 + e<sup>2t</sup>, so (D<sup>2</sup> − 4D + 4) y = 1 + e<sup>2t</sup></p>
+<p>(m − 2)<sup>2</sup> = 0, m = 2, 2, and y<sub>c</sub> = (c<sub>1</sub> + c<sub>2</sub>t)e<sup>2t</sup></p>
+<p><b>For the term 1</b> (that is e<sup>0t</sup>) put D = 0: 1/4</p>
+<p><b>For the term e<sup>2t</sup></b> put D = 2: the denominator (D − 2)<sup>2</sup> becomes 0. So multiply by t and differentiate the denominator, twice:</p>
+<p>e<sup>2t</sup>/(D − 2)<sup>2</sup> = t e<sup>2t</sup>/[2(D − 2)] = t<sup>2</sup>e<sup>2t</sup>/2</p>
+<p>y = (c<sub>1</sub> + c<sub>2</sub>t)e<sup>2t</sup> + 1/4 + t<sup>2</sup>e<sup>2t</sup>/2. Put t = log x and e<sup>2t</sup> = x<sup>2</sup>:</p>
+<p><b>y = (c<sub>1</sub> + c<sub>2</sub> log x) x<sup>2</sup> + 1/4 + (x<sup>2</sup>/2)(log x)<sup>2</sup></b></p>
+<h3 id="m4-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Legendre's Differential Equation</span> Solve (1 + x)<sup>2</sup>y'' + (1 + x)y' + y = sin[2 log(1 + x)].</span></h3>
+<p class="ans">Answer</p>
+<p>This is <b>Legendre's linear equation</b>, of the form (ax + b)<sup>2</sup>y'' + k<sub>1</sub>(ax + b)y' + k<sub>2</sub>y = φ(x), with a = 1 and b = 1.</p>
+<h4>Substitution</h4>
+<p>Put <b>t = log(1 + x), that is 1 + x = e<sup>t</sup></b>. With D = d/dt, the general rules are</p>
+<p>(ax + b)y' = aDy   and   (ax + b)<sup>2</sup>y'' = a<sup>2</sup>D(D − 1)y</p>
+<p>Here a = 1, so (1 + x)y' = Dy and (1 + x)<sup>2</sup>y'' = D(D − 1)y.</p>
+<p>The equation becomes [D(D − 1) + D + 1] y = sin 2t</p>
+<p><b>(D<sup>2</sup> + 1) y = sin 2t</b></p>
+<h4>Complementary function</h4>
+<p>m<sup>2</sup> + 1 = 0, so m = ±i and y<sub>c</sub> = c<sub>1</sub> cos t + c<sub>2</sub> sin t</p>
+<h4>Particular integral</h4>
+<p>y<sub>p</sub> = sin 2t/(D<sup>2</sup> + 1). Put D<sup>2</sup> = −2<sup>2</sup> = −4:</p>
+<p>y<sub>p</sub> = sin 2t/(−4 + 1) = −(1/3) sin 2t</p>
+<h4>Complete solution</h4>
+<p>y = c<sub>1</sub> cos t + c<sub>2</sub> sin t − (1/3) sin 2t. With t = log(1 + x),</p>
+<p><b>y = c<sub>1</sub> cos[log(1 + x)] + c<sub>2</sub> sin[log(1 + x)] − (1/3) sin[2 log(1 + x)]</b></p>
+<h3 id="m4-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Application to L-C-R and L-C Circuits</span> (a) An L-C-R series circuit has L = 1 H, R = 6 Ω, C = 0.04 F and a constant e.m.f. of 100 V. The charge and the current are zero at t = 0. Find the charge and the current at any time t. (b) Write the equation of an L-C circuit with e.m.f. E sin ωt, and find q when ω<sup>2</sup> is not equal to 1/LC.</span></h3>
+<p class="ans">Answer</p>
+<figure><svg viewBox="0 0 493.3 141.3" role="img" aria-label="L-C-R series circuit" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M125.3 36.3L185.9 36.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M185.9 44.3L231.5 44.3L231.5 28.2L185.9 28.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="1.3"/><text x="208.2" y="39.3" font-size="7.5" fill="#1d1d1f" text-anchor="middle">L = 1 H</text><path d="M231.5 36.3L266.9 36.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M266.9 44.3L312.4 44.3L312.4 28.2L266.9 28.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="1.3"/><text x="289.1" y="39.3" font-size="7.5" fill="#1d1d1f" text-anchor="middle">R = 6 Ω</text><path d="M312.4 36.3L368 36.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M368 36.3L368 66.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M351.8 66.6L384.2 66.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M351.8 74.7L384.2 74.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M368 74.7L368 109.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M368 109.1L125.3 109.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M125.3 109.1L125.3 86.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="125.3" cy="72.7" r="14.2" fill="#ddeddd" stroke="#1d1d1f" stroke-width="1.3"/><text x="125.3" y="75.7" font-size="8" fill="#1d1d1f" font-weight="700" text-anchor="middle">E</text><path d="M125.3 58.5L125.3 36.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="391.3" y="73.7" font-size="7.5" fill="#1d1d1f">C = 0.04 F</text><text x="105" y="75.7" font-size="7.5" fill="#1d1d1f" text-anchor="end">100 V</text><path d="M145.5 26.1L173.8 26.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M173.8 26.1L170.1 24.6L170.1 27.7Z" fill="#c0392b"/><text x="159.7" y="22.1" font-size="8" fill="#1d1d1f" text-anchor="middle">i</text></svg><figcaption>L-C-R series circuit</figcaption></figure>
+<h4>(a) L-C-R circuit</h4>
+<p>By Kirchhoff's voltage law, L di/dt + Ri + q/C = E, and i = dq/dt. So</p>
+<p>L d<sup>2</sup>q/dt<sup>2</sup> + R dq/dt + q/C = E, that is <b>q'' + 6q' + 25q = 100</b>, since 1/C = 25</p>
+<p>m<sup>2</sup> + 6m + 25 = 0, so m = [−6 ± √(36 − 100)]/2 = −3 ± 4i</p>
+<p>q<sub>c</sub> = e<sup>−3t</sup>(c<sub>1</sub> cos 4t + c<sub>2</sub> sin 4t),   q<sub>p</sub> = 100/25 = 4</p>
+<p>q = 4 + e<sup>−3t</sup>(c<sub>1</sub> cos 4t + c<sub>2</sub> sin 4t)</p>
+<p>At t = 0, q = 0: c<sub>1</sub> = −4.   At t = 0, i = q' = −3c<sub>1</sub> + 4c<sub>2</sub> = 0: c<sub>2</sub> = −3.</p>
+<p><b>q = 4 − e<sup>−3t</sup>(4 cos 4t + 3 sin 4t) coulomb</b></p>
+<p>i = dq/dt = e<sup>−3t</sup>[3(4 cos 4t + 3 sin 4t) + 16 sin 4t − 12 cos 4t]</p>
+<p><b>i = 25 e<sup>−3t</sup> sin 4t ampere</b></p>
+<p>As t increases the current dies out, and the charge settles at CE = 4 C.</p>
+<h4>(b) L-C circuit</h4>
+<p>L q'' + q/C = E sin ωt. Divide by L and write p<sup>2</sup> = 1/LC: (D<sup>2</sup> + p<sup>2</sup>) q = (E/L) sin ωt</p>
+<p>q<sub>c</sub> = c<sub>1</sub> cos pt + c<sub>2</sub> sin pt,   q<sub>p</sub> = (E/L) sin ωt/(p<sup>2</sup> − ω<sup>2</sup>)</p>
+<p><b>q = c<sub>1</sub> cos pt + c<sub>2</sub> sin pt + E sin ωt/[L(p<sup>2</sup> − ω<sup>2</sup>)]</b></p>
+<p>When ω = p the denominator is zero and the oscillations grow with time: this is <b>resonance</b>.</p>
+<h2 id="module-5">Module 5: Curve Fitting, Correlation and Regression</h2>
+<h3 id="m5-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Fitting a Straight Line</span> Explain the principle of least squares. Fit a straight line y = a + bx to the data below, and estimate y when x = 6.</span></h3>
+<div class="tw"><table><thead><tr><th>x</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>y</td><td>3</td><td>5</td><td>6</td><td>9</td><td>12</td></tr></tbody></table></div>
+<p class="ans">Answer</p>
+<h4>Principle of least squares</h4>
+<p>Let (x<sub>1</sub>, y<sub>1</sub>), ..., (x<sub>n</sub>, y<sub>n</sub>) be the given points and y = f(x) the curve to be fitted. The <b>residual</b> at a point is y<sub>i</sub> − f(x<sub>i</sub>). The curve of best fit is the one for which the <b>sum of the squares of the residuals, S = Σ[y<sub>i</sub> − f(x<sub>i</sub>)]<sup>2</sup>, is the least</b>.</p>
+<p>For y = a + bx, S = Σ(y − a − bx)<sup>2</sup>. For a minimum, ∂S/∂a = 0 and ∂S/∂b = 0. These give the <b>normal equations</b>:</p>
+<p><b>Σy = na + bΣx   and   Σxy = aΣx + bΣx<sup>2</sup></b></p>
+<h4>Table</h4>
+<div class="tw"><table><thead><tr><th>x</th><th>y</th><th>xy</th><th>x<sup>2</sup></th></tr></thead><tbody><tr><td>1</td><td>3</td><td>3</td><td>1</td></tr><tr><td>2</td><td>5</td><td>10</td><td>4</td></tr><tr><td>3</td><td>6</td><td>18</td><td>9</td></tr><tr><td>4</td><td>9</td><td>36</td><td>16</td></tr><tr><td>5</td><td>12</td><td>60</td><td>25</td></tr><tr><td><b>15</b></td><td><b>35</b></td><td><b>127</b></td><td><b>55</b></td></tr></tbody></table></div>
+<h4>Solution</h4>
+<p>Here n = 5. The normal equations are</p>
+<p>5a + 15b = 35   and   15a + 55b = 127</p>
+<p>Multiply the first by 3: 15a + 45b = 105. Subtract from the second: 10b = 22, so <b>b = 2.2</b></p>
+<p>5a = 35 − 33 = 2, so <b>a = 0.4</b></p>
+<p><b>The line of best fit is y = 0.4 + 2.2x</b></p>
+<p>When x = 6, y = 0.4 + 13.2 = <b>13.6</b></p>
+<h3 id="m5-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Fitting a Parabola</span> Fit a second-degree parabola y = a + bx + cx<sup>2</sup> to the data below by the method of least squares.</span></h3>
+<div class="tw"><table><thead><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>y</td><td>2</td><td>3</td><td>7</td><td>12</td><td>20</td></tr></tbody></table></div>
+<p class="ans">Answer</p>
+<p>The <b>normal equations</b> for y = a + bx + cx<sup>2</sup> are</p>
+<p>Σy = na + bΣx + cΣx<sup>2</sup></p>
+<p>Σxy = aΣx + bΣx<sup>2</sup> + cΣx<sup>3</sup></p>
+<p>Σx<sup>2</sup>y = aΣx<sup>2</sup> + bΣx<sup>3</sup> + cΣx<sup>4</sup></p>
+<div class="tw"><table><thead><tr><th>x</th><th>y</th><th>x<sup>2</sup></th><th>x<sup>3</sup></th><th>x<sup>4</sup></th><th>xy</th><th>x<sup>2</sup>y</th></tr></thead><tbody><tr><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>3</td><td>1</td><td>1</td><td>1</td><td>3</td><td>3</td></tr><tr><td>2</td><td>7</td><td>4</td><td>8</td><td>16</td><td>14</td><td>28</td></tr><tr><td>3</td><td>12</td><td>9</td><td>27</td><td>81</td><td>36</td><td>108</td></tr><tr><td>4</td><td>20</td><td>16</td><td>64</td><td>256</td><td>80</td><td>320</td></tr><tr><td><b>10</b></td><td><b>44</b></td><td><b>30</b></td><td><b>100</b></td><td><b>354</b></td><td><b>133</b></td><td><b>459</b></td></tr></tbody></table></div>
+<p>With n = 5 the equations are</p>
+<p>5a + 10b + 30c = 44   ... (1)</p>
+<p>10a + 30b + 100c = 133   ... (2)</p>
+<p>30a + 100b + 354c = 459   ... (3)</p>
+<p>(2) − 2 × (1): 10b + 40c = 45   ... (4)</p>
+<p>(3) − 6 × (1): 40b + 174c = 195   ... (5)</p>
+<p>(5) − 4 × (4): 14c = 15, so <b>c = 1.0714</b></p>
+<p>From (4): b = (45 − 42.857)/10 = <b>0.2143</b></p>
+<p>From (1): a = (44 − 2.143 − 32.143)/5 = <b>1.9429</b></p>
+<p><b>y = 1.943 + 0.214x + 1.071x<sup>2</sup></b></p>
+<p><b>Check:</b> at x = 4, y = 1.943 + 0.857 + 17.143 = 19.94, close to the given value 20.</p>
+<h3 id="m5-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Fitting a Power Curve</span> Fit a curve of the form y = ax<sup>b</sup> to the data below by the method of least squares.</span></h3>
+<div class="tw"><table><thead><tr><th>x</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>y</td><td>1.5</td><td>4.2</td><td>7.9</td><td>11.8</td><td>16.6</td></tr></tbody></table></div>
+<p class="ans">Answer</p>
+<p>Take natural logarithms on both sides of y = ax<sup>b</sup>:</p>
+<p>log y = log a + b log x</p>
+<p>Put <b>Y = log y, X = log x and A = log a</b>. The curve becomes the straight line <b>Y = A + bX</b>, with the normal equations</p>
+<p>ΣY = nA + bΣX   and   ΣXY = AΣX + bΣX<sup>2</sup></p>
+<div class="tw"><table><thead><tr><th>x</th><th>y</th><th>X = log x</th><th>Y = log y</th><th>XY</th><th>X<sup>2</sup></th></tr></thead><tbody><tr><td>1</td><td>1.5</td><td>0</td><td>0.4055</td><td>0</td><td>0</td></tr><tr><td>2</td><td>4.2</td><td>0.6931</td><td>1.4351</td><td>0.9947</td><td>0.4805</td></tr><tr><td>3</td><td>7.9</td><td>1.0986</td><td>2.0669</td><td>2.2707</td><td>1.2069</td></tr><tr><td>4</td><td>11.8</td><td>1.3863</td><td>2.4681</td><td>3.4215</td><td>1.9218</td></tr><tr><td>5</td><td>16.6</td><td>1.6094</td><td>2.8094</td><td>4.5216</td><td>2.5903</td></tr><tr><td><b>Sum</b></td><td></td><td><b>4.7875</b></td><td><b>9.1849</b></td><td><b>11.2085</b></td><td><b>6.1995</b></td></tr></tbody></table></div>
+<p>The normal equations are</p>
+<p>5A + 4.7875b = 9.1849   and   4.7875A + 6.1995b = 11.2085</p>
+<p>b = (nΣXY − ΣXΣY)/(nΣX<sup>2</sup> − (ΣX)<sup>2</sup>) = (56.0425 − 43.9727)/(30.9975 − 22.9202) = 12.0698/8.0773 = <b>1.494</b></p>
+<p>A = (9.1849 − 4.7875 × 1.494)/5 = (9.1849 − 7.1525)/5 = 0.4065</p>
+<p>a = e<sup>A</sup> = e<sup>0.4065</sup> = <b>1.50</b></p>
+<p><b>The curve of best fit is y = 1.50 x<sup>1.494</sup></b></p>
+<p><b>Check:</b> at x = 4, y = 1.50 × 4<sup>1.494</sup> = 1.50 × 7.93 = 11.9, close to 11.8.</p>
+<h3 id="m5-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Coefficient of Correlation and Lines of Regression</span> Define correlation and regression. Find the coefficient of correlation and the two lines of regression for the data below. Estimate y when x = 7.</span></h3>
+<div class="tw"><table><thead><tr><th>x</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th></tr></thead><tbody><tr><td>y</td><td>5</td><td>7</td><td>9</td><td>8</td><td>11</td></tr></tbody></table></div>
+<p class="ans">Answer</p>
+<p><b>Correlation</b> is the relation between two variables in which a change in one goes with a change in the other. Its strength is measured by the <b>coefficient of correlation r</b>, which lies between −1 and 1. <b>Regression</b> is the average relation between the variables, and it is used to estimate one from the other.</p>
+<p><span class="ov">x</span> = 30/5 = 6 and ȳ = 40/5 = 8. Let X = x − <span class="ov">x</span> and Y = y − ȳ.</p>
+<div class="tw"><table><thead><tr><th>x</th><th>y</th><th>X</th><th>Y</th><th>X<sup>2</sup></th><th>Y<sup>2</sup></th><th>XY</th></tr></thead><tbody><tr><td>2</td><td>5</td><td>−4</td><td>−3</td><td>16</td><td>9</td><td>12</td></tr><tr><td>4</td><td>7</td><td>−2</td><td>−1</td><td>4</td><td>1</td><td>2</td></tr><tr><td>6</td><td>9</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>8</td><td>8</td><td>2</td><td>0</td><td>4</td><td>0</td><td>0</td></tr><tr><td>10</td><td>11</td><td>4</td><td>3</td><td>16</td><td>9</td><td>12</td></tr><tr><td><b>30</b></td><td><b>40</b></td><td><b>0</b></td><td><b>0</b></td><td><b>40</b></td><td><b>20</b></td><td><b>26</b></td></tr></tbody></table></div>
+<h4>Coefficient of correlation</h4>
+<p><b>r = ΣXY/√(ΣX<sup>2</sup> ΣY<sup>2</sup>)</b> = 26/√(40 × 20) = 26/28.284 = <b>0.919</b></p>
+<p>There is a high positive correlation between x and y.</p>
+<h4>Lines of regression</h4>
+<p><b>Regression coefficients:</b> b<sub>yx</sub> = ΣXY/ΣX<sup>2</sup> = 26/40 = 0.65 and b<sub>xy</sub> = ΣXY/ΣY<sup>2</sup> = 26/20 = 1.3</p>
+<p><b>y on x:</b> y − ȳ = b<sub>yx</sub>(x − <span class="ov">x</span>): y − 8 = 0.65(x − 6), so <b>y = 0.65x + 4.1</b></p>
+<p><b>x on y:</b> x − <span class="ov">x</span> = b<sub>xy</sub>(y − ȳ): x − 6 = 1.3(y − 8), so <b>x = 1.3y − 4.4</b></p>
+<p><b>Check:</b> r = √(b<sub>yx</sub> b<sub>xy</sub>) = √(0.65 × 1.3) = √0.845 = 0.919</p>
+<p><b>Estimate:</b> when x = 7, y = 0.65 × 7 + 4.1 = <b>8.65</b></p>
+<h3 id="m5-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Rank Correlation</span> Define rank correlation. The marks of eight students in Mathematics and Physics are given below. Find the coefficient of rank correlation and comment on it.</span></h3>
+<div class="tw"><table><thead><tr><th>Student</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr></thead><tbody><tr><td>Mathematics</td><td>62</td><td>75</td><td>48</td><td>90</td><td>55</td><td>81</td><td>40</td><td>68</td></tr><tr><td>Physics</td><td>58</td><td>84</td><td>60</td><td>76</td><td>52</td><td>70</td><td>45</td><td>66</td></tr></tbody></table></div>
+<p class="ans">Answer</p>
+<p><b>Rank correlation</b> is the correlation between the ranks (positions) of the items in two orders of merit, and not between their actual values. It is useful for qualities that can be ranked but not measured, such as beauty or honesty.</p>
+<p><b>Spearman's formula: ρ = 1 − 6Σd<sup>2</sup>/[n(n<sup>2</sup> − 1)]</b>, where d is the difference of the two ranks of an item and n is the number of items.</p>
+<p>Give rank 1 to the highest mark in each subject.</p>
+<div class="tw"><table><thead><tr><th>Student</th><th>Maths</th><th>Physics</th><th>Rank R<sub>1</sub></th><th>Rank R<sub>2</sub></th><th>d = R<sub>1</sub> − R<sub>2</sub></th><th>d<sup>2</sup></th></tr></thead><tbody><tr><td>A</td><td>62</td><td>58</td><td>5</td><td>6</td><td>−1</td><td>1</td></tr><tr><td>B</td><td>75</td><td>84</td><td>3</td><td>1</td><td>2</td><td>4</td></tr><tr><td>C</td><td>48</td><td>60</td><td>7</td><td>5</td><td>2</td><td>4</td></tr><tr><td>D</td><td>90</td><td>76</td><td>1</td><td>2</td><td>−1</td><td>1</td></tr><tr><td>E</td><td>55</td><td>52</td><td>6</td><td>7</td><td>−1</td><td>1</td></tr><tr><td>F</td><td>81</td><td>70</td><td>2</td><td>3</td><td>−1</td><td>1</td></tr><tr><td>G</td><td>40</td><td>45</td><td>8</td><td>8</td><td>0</td><td>0</td></tr><tr><td>H</td><td>68</td><td>66</td><td>4</td><td>4</td><td>0</td><td>0</td></tr><tr><td><b>Sum</b></td><td></td><td></td><td></td><td></td><td><b>0</b></td><td><b>12</b></td></tr></tbody></table></div>
+<p>ρ = 1 − (6 × 12)/[8(64 − 1)] = 1 − 72/504 = 1 − 0.143 = <b>0.857</b></p>
+<p><b>Comment:</b> ρ is positive and close to 1. So a student who is good in Mathematics is generally good in Physics also.</p>
+<p><b>Equal ranks:</b> if m items have the same value, each gets the average of the ranks they would occupy, and (m<sup>3</sup> − m)/12 is added to Σd<sup>2</sup> for every such group.</p>
+<h3 id="m5-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Angle between the Regression Lines</span> Show that if θ is the angle between the two lines of regression, then tan θ = [(1 − r<sup>2</sup>)/r] × [σ<sub>x</sub>σ<sub>y</sub>/(σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup>)]. Explain the cases r = 0 and r = ±1.</span></h3>
+<p class="ans">Answer</p>
+<h4>Slopes of the two lines</h4>
+<p><b>y on x:</b> y − ȳ = r(σ<sub>y</sub>/σ<sub>x</sub>)(x − <span class="ov">x</span>), with slope m<sub>1</sub> = r σ<sub>y</sub>/σ<sub>x</sub></p>
+<p><b>x on y:</b> x − <span class="ov">x</span> = r(σ<sub>x</sub>/σ<sub>y</sub>)(y − ȳ), that is y − ȳ = (σ<sub>y</sub>/(r σ<sub>x</sub>))(x − <span class="ov">x</span>), with slope m<sub>2</sub> = σ<sub>y</sub>/(r σ<sub>x</sub>)</p>
+<h4>Proof</h4>
+<p>tan θ = (m<sub>2</sub> − m<sub>1</sub>)/(1 + m<sub>1</sub>m<sub>2</sub>)</p>
+<p>m<sub>2</sub> − m<sub>1</sub> = (σ<sub>y</sub>/σ<sub>x</sub>)(1/r − r) = (σ<sub>y</sub>/σ<sub>x</sub>)(1 − r<sup>2</sup>)/r</p>
+<p>m<sub>1</sub>m<sub>2</sub> = (r σ<sub>y</sub>/σ<sub>x</sub>) × σ<sub>y</sub>/(r σ<sub>x</sub>) = σ<sub>y</sub><sup>2</sup>/σ<sub>x</sub><sup>2</sup></p>
+<p>1 + m<sub>1</sub>m<sub>2</sub> = (σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup>)/σ<sub>x</sub><sup>2</sup></p>
+<p>tan θ = (σ<sub>y</sub>/σ<sub>x</sub>) × [(1 − r<sup>2</sup>)/r] × σ<sub>x</sub><sup>2</sup>/(σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup>)</p>
+<p><b>tan θ = [(1 − r<sup>2</sup>)/r] × [σ<sub>x</sub>σ<sub>y</sub>/(σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup>)]</b></p>
+<h4>Meaning of the special cases</h4>
+<ul><li><b>r = 0:</b> tan θ = ∞, so θ = 90°. The lines are perpendicular (y = ȳ and x = <span class="ov">x</span>). The variables are not correlated, and neither can be estimated from the other.</li><li><b>r = ±1:</b> tan θ = 0, so θ = 0. The two lines coincide. The correlation is perfect, and each variable gives the other exactly.</li><li>For the values in between, the smaller the angle, the stronger the correlation.</li></ul>
+<h4>Example</h4>
+<p>If σ<sub>x</sub> = σ<sub>y</sub> and r = 0.5, then tan θ = (0.75/0.5) × (1/2) = 0.75, so θ = 36.87°.</p>
+<h3 id="m5-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Means and Correlation from Regression Lines</span> The two regression lines are x − 2y + 12 = 0 and 25x − 32y + 102 = 0, and the variance of x is 16. Find the means of x and y, the coefficient of correlation, the standard deviation of y and the standard error of estimate of y.</span></h3>
+<p class="ans">Answer</p>
+<h4>Means</h4>
+<p>Both lines pass through the point (<span class="ov">x</span>, ȳ). So</p>
+<p><span class="ov">x</span> − 2ȳ = −12   and   25<span class="ov">x</span> − 32ȳ = −102</p>
+<p>From the first, <span class="ov">x</span> = 2ȳ − 12. Put this in the second: 50ȳ − 300 − 32ȳ = −102, so 18ȳ = 198</p>
+<p><b>ȳ = 11   and   <span class="ov">x</span> = 10</b></p>
+<h4>Coefficient of correlation</h4>
+<p>Let the first line be y on x: y = x/2 + 6, so b<sub>yx</sub> = 0.5</p>
+<p>Let the second line be x on y: x = (32/25)y − 102/25, so b<sub>xy</sub> = 1.28</p>
+<p>r<sup>2</sup> = b<sub>yx</sub> b<sub>xy</sub> = 0.5 × 1.28 = 0.64, which is less than 1, so the choice of the lines is right.</p>
+<p>Both coefficients are positive, so <b>r = +0.8</b></p>
+<p>(With the opposite choice, b<sub>xy</sub> = 2 and b<sub>yx</sub> = 25/32, and the product 1.5625 is more than 1, which is impossible.)</p>
+<h4>Standard deviation of y</h4>
+<p>σ<sub>x</sub> = √16 = 4, and b<sub>yx</sub> = r σ<sub>y</sub>/σ<sub>x</sub></p>
+<p>σ<sub>y</sub> = b<sub>yx</sub> σ<sub>x</sub>/r = (0.5 × 4)/0.8 = <b>2.5</b></p>
+<h4>Standard error of estimate of y</h4>
+<p>It measures the average scatter of the observed values of y about the line of regression of y on x:</p>
+<p>S<sub>y</sub> = σ<sub>y</sub> √(1 − r<sup>2</sup>) = 2.5 × √(1 − 0.64) = 2.5 × 0.6 = <b>1.5</b></p>

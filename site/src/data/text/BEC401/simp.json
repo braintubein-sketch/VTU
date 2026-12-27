@@ -1,0 +1,202 @@
+[
+ {
+  "title": "Module 1: Coulomb's Law, Electric Field Intensity and Flux Density",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Gradient, Divergence and Curl",
+    "q": "Explain gradient, divergence and curl and their physical meaning. For <b>A</b> = x²y <b>a</b><sub>x</sub> + y²z <b>a</b><sub>y</sub> + z²x <b>a</b><sub>z</sub> find the divergence and curl at (1, 2, 3). Find the gradient of V = x²yz at the same point."
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Coulomb's Law",
+    "q": "State and explain Coulomb's law in vector form. Extend it to n point charges."
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Problems on Coulomb's Law",
+    "q": "(a) Q<sub>1</sub> = 40 μC is at A(1, 1, 0) and Q<sub>2</sub> = −60 μC is at B(3, 3, 1) m in free space. Find the force on Q<sub>2</sub>. (b) Four charges of 20 μC each are at (±3, 0, 0) and (0, ±3, 0) m. Find the force on a 50 μC charge at (0, 0, 4) m."
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Electric Field Intensity and Volume Charge",
+    "q": "Define electric field intensity. Find the field due to n point charges and due to a continuous volume charge distribution. Find the total charge in the cylinder 0 ≤ ρ ≤ 2 m, 0 ≤ z ≤ 3 m if ρ<sub>v</sub> = 5ρ²z μC/m³."
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Field of an Infinite Line Charge",
+    "q": "Derive an expression for the electric field intensity due to an infinite line charge of density ρ<sub>L</sub>. A line charge of 20 nC/m lies along the z axis. Find E at (3, 4, 5) m."
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Field of an Infinite Sheet of Charge",
+    "q": "Derive an expression for the electric field intensity due to an infinite sheet of uniform charge density ρ<sub>s</sub>. Extend it to two parallel sheets of equal and opposite charge."
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Electric Flux Density",
+    "q": "Define electric flux and electric flux density. Derive the relation between D and E. A point charge of 50 nC is at the origin, a line charge of 6 nC/m lies along the x axis and a sheet of 2 nC/m² is at z = −2 m. Find D and E at P(0, 3, 4) m."
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Gauss's Law, Divergence, Work and Current",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Gauss's Law",
+    "q": "State and prove Gauss's law."
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Applications of Gauss's Law",
+    "q": "Using Gauss's law find the electric field due to (a) a point charge, (b) an infinite line charge, (c) an infinite sheet of charge."
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Sphere of Volume Charge",
+    "q": "A sphere of radius a has a uniform volume charge density ρ<sub>v</sub>. Using Gauss's law find D and E inside and outside the sphere and draw the variation. Find D at r = 5 cm and 20 cm if a = 10 cm and ρ<sub>v</sub> = 3 μC/m³."
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Point Form of Gauss's Law",
+    "q": "Derive the point (differential) form of Gauss's law. Hence obtain Maxwell's first equation and define divergence. If D = 3x²y <b>a</b><sub>x</sub> + (x³ + 2yz) <b>a</b><sub>y</sub> + y² <b>a</b><sub>z</sub> nC/m², find ρ<sub>v</sub> at (2, 1, 3)."
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Divergence Theorem",
+    "q": "State and prove the divergence theorem. Verify it for D = 2xy <b>a</b><sub>x</sub> + yz <b>a</b><sub>y</sub> + xz <b>a</b><sub>z</sub> over the box 0 ≤ x ≤ 1, 0 ≤ y ≤ 2, 0 ≤ z ≤ 3."
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Work Done in Moving a Charge",
+    "q": "Derive the expression for the work done in moving a point charge in an electric field. Find the work done in moving 4 C from B(1, 0, 0) to A(2, 3, 1) in the field E = 2xy <b>a</b><sub>x</sub> + x² <b>a</b><sub>y</sub> + 3 <b>a</b><sub>z</sub> V/m along straight lines parallel to the axes."
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Current Density and Continuity Equation",
+    "q": "Define current and current density. Derive the continuity equation. If J = 10ρz <b>a</b><sub>ρ</sub> A/m², find the current leaving the cylinder ρ = 2 m, 0 ≤ z ≤ 5 m, and ∂ρ<sub>v</sub>/∂t at z = 2 m."
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Laplace's Equation and Steady Magnetic Field",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Poisson's and Laplace's Equations",
+    "q": "Derive Poisson's and Laplace's equations. Write Laplace's equation in the three coordinate systems. Show whether V = 2x² − 3y² + z² satisfies Laplace's equation."
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Parallel Plate Capacitor by Laplace's Equation",
+    "q": "Using Laplace's equation derive the capacitance of a parallel plate capacitor. Find C, E and the charge if the plates are 100 cm² in area and 2 mm apart with ε<sub>r</sub> = 4 and 200 V across them."
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Coaxial Cylinders and Concentric Spheres",
+    "q": "Using Laplace's equation find the potential and the capacitance of (a) a coaxial cable of radii a and b, (b) two concentric spheres of radii a and b. The inner conductor is at V<sub>0</sub> and the outer one at zero."
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Biot–Savart Law",
+    "q": "State and explain the Biot–Savart law. Derive the magnetic field intensity due to an infinitely long straight filament carrying a current I. Find H at the centre of a square loop of side 2 m carrying 5 A."
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Ampere's Circuital Law",
+    "q": "State Ampere's circuital law. Use it to find the magnetic field intensity in all the regions of a coaxial cable with inner radius a, outer conductor between b and c, and current I. Draw the variation of H."
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Curl and Stokes' Theorem",
+    "q": "Explain curl and obtain the point form of Ampere's circuital law. State and prove Stokes' theorem. Verify it for H = −y² <b>a</b><sub>x</sub> + x² <b>a</b><sub>y</sub> over the rectangle 0 ≤ x ≤ 2, 0 ≤ y ≤ 3 in the plane z = 0."
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Magnetic Flux and Flux Density",
+    "q": "Define magnetic flux and magnetic flux density. Show that ∇·B = 0. Find the flux between the conductors of a coaxial line of length d, and its value for I = 20 A, a = 1 mm, b = 5 mm and d = 10 m in air."
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Magnetic Forces and Magnetic Materials",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Force on a Moving Charge",
+    "q": "Derive the Lorentz force equation. A charge of 20 nC moves with v = (3 <b>a</b><sub>x</sub> + 4 <b>a</b><sub>y</sub>) × 10⁶ m/s in the fields B = 2 <b>a</b><sub>z</sub> mT and E = 3 <b>a</b><sub>z</sub> kV/m. Find the force."
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Force on a Current Element",
+    "q": "Derive the force on a differential current element in a magnetic field. Obtain the force on a straight conductor. A conductor 2 m long carries 5 A along <b>a</b><sub>z</sub> in the field B = 0.2 <b>a</b><sub>x</sub> + 0.3 <b>a</b><sub>y</sub> T. Find the force on it."
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Force between Two Current Elements",
+    "q": "Obtain the force between two differential current elements. Derive the force per metre between two long parallel conductors. Find it for 50 A and 30 A in opposite directions, 20 cm apart in air."
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Magnetisation and Permeability",
+    "q": "Explain magnetisation in magnetic materials. Derive the relation B = μ<sub>0</sub>μ<sub>r</sub>H. A material with μ<sub>r</sub> = 50 has B = 0.05 T. Find H, the susceptibility and the magnetisation."
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Magnetic Boundary Conditions",
+    "q": "Derive the magnetic boundary conditions at the interface between two different magnetic materials. Obtain the law of refraction."
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Problem on Boundary Conditions",
+    "q": "The plane z = 0 separates medium 1 (z &lt; 0, μ<sub>r1</sub> = 2) from medium 2 (z &gt; 0, μ<sub>r2</sub> = 5). There is no surface current. If B<sub>1</sub> = 4 <b>a</b><sub>x</sub> + 6 <b>a</b><sub>y</sub> + 10 <b>a</b><sub>z</sub> mT, find B<sub>2</sub>, H<sub>1</sub>, H<sub>2</sub> and the angles made with the normal."
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Magnetic Circuit",
+    "q": "Explain the magnetic circuit and compare it with the electric circuit. An iron ring has a mean length of 50 cm including an air gap of 1 mm, an area of 4 cm², μ<sub>r</sub> = 1000 and 500 turns. Find the current needed for a flux of 0.4 mWb."
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Faraday's Law, Maxwell's Equations and Plane Waves",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Faraday's Law",
+    "q": "State Faraday's law. Derive its integral and point forms. Explain transformer and motional emf. A 100-turn coil of area 200 cm² is normal to B = 0.1 sin 100πt T. Find the induced emf."
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Displacement Current",
+    "q": "Show that Ampere's circuital law is not consistent with the continuity equation for time-varying fields. Explain how Maxwell corrected it. Define displacement current density. A capacitor with plates of 20 cm², 2 mm apart and ε<sub>r</sub> = 5 has v = 100 sin 10⁴t V across it. Find the displacement current."
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Maxwell's Equations",
+    "q": "Write Maxwell's equations in point form and integral form for time-varying fields, with their physical meaning. Write them for static fields, free space, a good conductor and time-harmonic fields."
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Wave Equation and Uniform Plane Wave",
+    "q": "What is a uniform plane wave? Derive the wave equations for E and H in free space from Maxwell's equations and obtain the velocity of propagation."
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Problem on a Plane Wave",
+    "q": "A uniform plane wave in free space has E = 50 cos(10⁸t − βz) <b>a</b><sub>x</sub> V/m. Find the frequency, phase constant, wavelength, velocity, intrinsic impedance, H and the average power density. What changes in a lossless medium with ε<sub>r</sub> = 4?"
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Poynting's Theorem",
+    "q": "State and prove Poynting's theorem. Define the Poynting vector and the average power density of a wave."
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Skin Effect",
+    "q": "What is skin effect? Derive an expression for the depth of penetration in a good conductor. Find the skin depth of copper (σ = 5.8 × 10⁷ S/m) at 50 Hz, 1 MHz and 10 GHz."
+   }
+  ]
+ }
+]

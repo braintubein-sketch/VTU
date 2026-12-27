@@ -7,6 +7,8 @@ import { SITE } from '../../../config';
 import WaIcon from '../../../components/WaIcon.astro';
 import { subjectIndex, syllabus, getBranch, getScheme, subjectsFor, semUrl, typeLabel, type SchemeId } from '../../../lib/catalog';
 import { getAllNotes, getNotes, noteLabel, noteUrl } from '../../../lib/notes';
+import { simpQuestions } from '../../../lib/text';
+import { nextExam, examDate } from '../../../lib/exams';
 
 export function getStaticPaths() {
   return [...subjectIndex.keys()].map((code) => ({ params: { code: code.toLowerCase() } }));
@@ -32,20 +34,28 @@ for (const o of subject.offered) {
 }
 const indexable = files.length > 0 || !!syl;
 const totalPages = notes.reduce((n, f) => n + f.pages, 0);
+const questions = simpQuestions(files[0]?.code ?? subject.code);
+const exam = nextExam(subject.code);
+const branchList = [...new Set(subject.offered.filter((o) => o.scheme === primary.scheme && o.sem === primary.sem).map((o) => getBranch(o.branch)!.short))].join(', ');
+const examText = exam ? `The exam is on ${examDate(exam.date)}, ${exam.time}.` : '';
+const name = `${subject.code} ${subject.name}`;
 const title = notes.length
-  ? `${subject.code} ${subject.name} Notes${simp.length ? ' and SIMP Questions' : ''} (VTU ${pScheme.label})`
-  : simp.length ? `${subject.code} ${subject.name} SIMP Questions with Answers (VTU ${pScheme.label})`
-  : syl ? `${subject.code} ${subject.name} – Syllabus (VTU ${pScheme.label})` : `${subject.code} ${subject.name} (VTU ${pScheme.label})`;
-const description = notes.length
-  ? `Free ${subject.code} ${subject.name} notes for VTU: ${notes.length} module-wise PDFs, ${totalPages} pages. ${simp.length ? 'Also SIMP questions with answers. ' : ''}Read online or download, with the module-wise syllabus.`
-  : simp.length ? `SIMP (most important) questions with full answers for ${subject.code} ${subject.name}, VTU ${pScheme.label}. Read online or download the PDF, free.`
-  : `${subject.code} ${subject.name}: ${subject.credits}-credit ${typeLabel(subject.type).toLowerCase()} course in the VTU ${pScheme.label}, with module-wise syllabus and topics.`;
+  ? `${name} VTU Notes${simp.length ? ' & Important Questions' : ' PDF'} (${primary.scheme} Scheme)`
+  : simp.length ? `${name} Important Questions with Answers – VTU`
+  : `${name}${syl ? ' Syllabus' : ''} – VTU ${pScheme.label}`;
+const have = [notes.length ? 'module-wise notes' : '', simp.length ? 'important (SIMP) questions with full answers' : '', syl ? 'the module-wise syllabus' : ''].filter(Boolean);
+const haveText = have.length > 1 ? `${have.slice(0, -1).join(', ')} and ${have[have.length - 1]}` : have[0] ?? 'course details';
+const intro = `${files.length ? 'Free ' : ''}${haveText} for ${name}, semester ${primary.sem} of ${branchList} in the VTU ${pScheme.label}. ${examText}`.trim();
+const lead = intro[0].toUpperCase() + intro.slice(1);
+const description = `${name} (VTU ${pScheme.label}, sem ${primary.sem}): ${files.length ? 'free ' : ''}${haveText}.${files.length ? ' Read online or download the PDF.' : ''}${exam ? ` Exam: ${examDate(exam.date)}.` : ''}`;
 const ld = {
-  '@context': 'https://schema.org', '@type': 'Course', name: `${subject.code} ${subject.name}`, courseCode: subject.code,
-  description, provider: { '@type': 'Organization', name: SITE.name, sameAs: SITE.url }
+  '@context': 'https://schema.org', '@type': 'Course', name, courseCode: subject.code, url: new URL(Astro.url.pathname, SITE.url).href,
+  description, inLanguage: 'en', isAccessibleForFree: true, educationalLevel: `B.E. semester ${primary.sem}`,
+  provider: { '@type': 'Organization', name: SITE.name, sameAs: SITE.url },
+  ...(syl ? { about: syl.modules.map((m) => m.title) } : {})
 };
 ---
-<Base title={title} description={description} noindex={!indexable} jsonLd={indexable ? ld : undefined}>
+<Base title={title} description={description} noindex={!indexable} ads={files.length > 0} jsonLd={indexable ? ld : undefined}>
   <section class="page-hero">
     <div class="container">
       <Crumbs items={[
@@ -55,7 +65,8 @@ const ld = {
         { label: subject.code }
       ]} />
       <span class="chip code" style="margin-bottom:14px">{subject.code}</span>
-      <h1>{subject.name}</h1>
+      <h1>{subject.name} <span class="h1-code">({subject.code})</span></h1>
+      <p>{lead}</p>
       <div class="chips" style="margin-top:16px">
         <span class="chip">{subject.credits} {subject.credits === 1 ? 'credit' : 'credits'}</span>
         <span class="chip">{typeLabel(subject.type)}</span>
@@ -70,8 +81,8 @@ const ld = {
   <section class="section tight">
     <div class="container subject-layout">
       <div>
-        <div class="panel" id="notes">
-          <div class="panel-head"><h2><Icon name="file" /> Notes</h2>{files.length > 0 && <span class="badge badge-green">Free download</span>}</div>
+        {files.length > 0 && <div class="panel" id="notes">
+          <div class="panel-head"><h2><Icon name="file" /> {subject.code} notes</h2>{files.length > 0 && <span class="badge badge-green">Free download</span>}</div>
           {[...simp, ...notes].map((f) => (
             <div class:list={['module-row', { simp: f.simp }]}>
               <span class="module-num">{f.simp ? <Icon name="sparkles" size={18} /> : f.module ?? <Icon name="layers" size={18} />}</span>
@@ -92,22 +103,26 @@ const ld = {
               <a class="btn btn-wa btn-sm" href={SITE.whatsapp} target="_blank" rel="noopener"><WaIcon size={16} /> Join channel</a>
             </div>
           )}
-          {files.length === 0 && (
-            <div class="empty">
-              <span class="card-icon soft"><Icon name="file" /></span>
-              <h3>Notes for {subject.code} aren't up yet</h3>
-              <p>Get a message on WhatsApp when they're added, or share your own notes and help everyone in your batch.</p>
-              <div class="chips" style="justify-content:center">
-                <a class="btn btn-wa btn-sm" href={SITE.whatsapp} target="_blank" rel="noopener"><WaIcon size={16} /> Notify me on WhatsApp</a>
-                <a class="btn btn-secondary btn-sm" href={`/contribute/?code=${subject.code}`}><Icon name="upload" size={16} /> Share notes</a>
-              </div>
-            </div>
-          )}
-        </div>
+        </div>}
 
-        <div class="panel" id="syllabus">
-          <div class="panel-head"><h2><Icon name="list" /> Syllabus</h2></div>
-          {syl ? (
+        {questions.length > 0 && (
+          <div class="panel" id="important-questions">
+            <div class="panel-head"><h2><Icon name="sparkles" /> {subject.code} important questions</h2><a href={noteUrl(simp[0])}>With answers</a></div>
+            {questions.map((m, i) => (
+              <details class="syllabus-item" open={i === 0}>
+                <summary>
+                  <span class="module-num">{i + 1}</span>
+                  <span class="module-title">{m.title.replace(/^Module \d+:\s*/, '')}</span>
+                  <Icon name="chevron-down" class="chev" />
+                </summary>
+                <ol class="qlist">{m.questions.map((q) => <li><a href={`${noteUrl(simp[0])}#${q.id}`}><b set:html={q.topic} /> <span set:html={q.q} /></a></li>)}</ol>
+              </details>
+            ))}
+          </div>
+        )}
+
+        {syl && <div class="panel" id="syllabus">
+          <div class="panel-head"><h2><Icon name="list" /> {subject.code} syllabus</h2></div>
             <div>
               {syl.modules.map((m, i) => (
                 <details class="syllabus-item" open={i === 0}>
@@ -126,15 +141,18 @@ const ld = {
                 <div class="note"><Icon name="info" /><p>Module topics as listed in the VTU syllabus. Always check the latest official syllabus on <a href={SITE.vtuSyllabusUrl} target="_blank" rel="noopener">vtu.ac.in</a> before exams.</p></div>
               </div>
             </div>
-          ) : (
-            <div class="empty">
-              <span class="card-icon soft"><Icon name="list" /></span>
-              <h3>Module-wise syllabus coming soon</h3>
-              <p>Until then, the official syllabus for {subject.code} is in VTU's scheme and syllabus PDFs.</p>
-              <a class="btn btn-secondary btn-sm" href={SITE.vtuSyllabusUrl} target="_blank" rel="noopener">Open VTU syllabus <Icon name="external" size={15} /></a>
+        </div>}
+
+        {(files.length === 0 || !syl) && (
+          <div class="panel">
+            <div class="panel-head"><h2><Icon name="info" /> About {subject.code}</h2></div>
+            <div class="panel-body more-p">
+              <p>{subject.code} {subject.name} is a {subject.credits}-credit course ({typeLabel(subject.type).toLowerCase()}) in semester {primary.sem} of the VTU {pScheme.label}, offered in {branchList}. {examText}</p>
+              {!syl && <p>The official syllabus of {subject.code} is in the scheme and syllabus PDFs on <a href={SITE.vtuSyllabusUrl} target="_blank" rel="noopener">vtu.ac.in</a>.</p>}
+              {files.length === 0 && <p>Have good notes for this subject? <a href={`/contribute/?code=${subject.code}`}>Share them</a> and we will credit you here. New notes are announced in our <a href={SITE.whatsapp} target="_blank" rel="noopener">WhatsApp channel</a>.</p>}
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
         {related.length > 0 && (
           <div style="margin-top:32px">
@@ -151,6 +169,7 @@ const ld = {
             <dt>Course code</dt><dd class="code">{subject.code}</dd>
             <dt>Credits</dt><dd>{subject.credits}</dd>
             <dt>Course type</dt><dd>{typeLabel(subject.type)}</dd>
+            {exam && <><dt>Next exam</dt><dd>{examDate(exam.date, { day: 'numeric', month: 'short', year: 'numeric' })}<br /><span class="muted" style="font-size:.85rem">{exam.time}</span></dd></>}
           </dl>
           <hr class="divider" />
           <h4 style="font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Offered in</h4>
