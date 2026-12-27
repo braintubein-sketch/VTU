@@ -94,6 +94,11 @@ S = {
     'code': ParagraphStyle('code', fontName='Mono', fontSize=8, leading=10.4, textColor=INK),
     'label': ParagraphStyle('label', fontName='Sans-Bold', fontSize=9.2, leading=13, textColor=GOLD, spaceBefore=10, spaceAfter=5),
     'small': ParagraphStyle('small', fontName='Sans', fontSize=8.3, leading=12.4, textColor=INK),
+    'q': ParagraphStyle('q', fontName='Sans-Bold', fontSize=9.6, leading=14, textColor=NAVY),
+    'qhead': ParagraphStyle('qhead', fontName='Sans-Bold', fontSize=11.6, leading=16, textColor=H('#a8730c'), spaceAfter=1),
+    'sub': ParagraphStyle('sub', fontName='Sans-Bold', fontSize=9.8, leading=13.5, textColor=NAVY, spaceBefore=5, spaceAfter=3, keepWithNext=1),
+    'qside': ParagraphStyle('qside', fontName='Sans-Bold', fontSize=9.6, leading=14, textColor=colors.white, alignment=TA_CENTER),
+    'ans': ParagraphStyle('ans', fontName='Sans-Bold', fontSize=9, leading=12, textColor=GOLD, spaceBefore=5, spaceAfter=3, keepWithNext=1),
     'notetitle': ParagraphStyle('notetitle', fontName='Sans-Bold', fontSize=8.8, leading=12.5, textColor=NAVY),
 }
 
@@ -530,13 +535,21 @@ class Figure(Flowable):
 class Doc(BaseDocTemplate):
     def __init__(self, path, meta):
         super().__init__(path, pagesize=A4, leftMargin=LM, rightMargin=RM, topMargin=58, bottomMargin=60,
-                         title='%s · %s - Module %s' % (meta['code'], meta['subject'], meta['module']),
+                         title='%s · %s - %s' % (meta['code'], meta['subject'], 'SIMP Questions with Answers' if meta.get('kind') == 'simp' else 'Module %s' % meta['module']),
                          author='Braintube', subject='VTU %s notes' % meta['code'], creator='Braintube notes')
-        self.meta = meta
+        self.meta, self.simp, self.part = meta, meta.get('kind') == 'simp', ''
         cover = Frame(LM, 60, CW, PAGE_H - BAND_H - 8 - 22 - 60, id='cover', leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
         body = Frame(LM, 60, CW, PAGE_H - 58 - 60, id='body', leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
         self.addPageTemplates([PageTemplate('cover', [cover], onPage=self.cover_page),
-                               PageTemplate('body', [body], onPage=self.body_page)])
+                               PageTemplate('body', [body], onPage=self.body_page, onPageEnd=self.body_end)])
+
+    def afterFlowable(self, f):
+        self.part = getattr(f, 'part', self.part)
+
+    def body_end(self, c, doc):   # drawn last, when the module that starts on this page is known
+        if self.simp:
+            c.saveState(); c.setFont('Sans', 7.2); c.setFillColor(GREY)
+            c.drawRightString(PAGE_W - RM, PAGE_H - 34, self.part or 'SIMP Questions with Answers'); c.restoreState()
 
     def watermark(self, c):
         c.saveState(); c.setFillColor(WM); c.setFont('Sans-Bold', 88)
@@ -549,11 +562,11 @@ class Doc(BaseDocTemplate):
         c.setFillColor(NAVY); c.rect(0, PAGE_H - BAND_H, PAGE_W, BAND_H, fill=1, stroke=0)
         c.setFillColor(GOLD); c.rect(0, PAGE_H - BAND_H - 8, PAGE_W, 8, fill=1, stroke=0)
         c.setFillColor(colors.white); c.setFont('Sans-Bold', 9.5)
-        c.drawString(LM, PAGE_H - 50, 'BRAINTUBE   ·   STUDY NOTES')
+        c.drawString(LM, PAGE_H - 50, 'BRAINTUBE   ·   ' + ('IMPORTANT QUESTIONS' if self.simp else 'STUDY NOTES'))
         c.setFillColor(H('#c9d4e3')); c.setFont('Sans', 7.8)
         c.drawString(LM, PAGE_H - 70, '%s · %s   ·   %s' % (m['code'], m['subject'], m.get('scheme', 'VTU 2022 Scheme')))
         c.setFillColor(colors.white); c.setFont('Sans-Bold', 30)
-        c.drawString(LM, PAGE_H - 132, 'Module %s' % m['module'])
+        c.drawString(LM, PAGE_H - 132, 'SIMP Questions' if self.simp else 'Module %s' % m['module'])
         c.setFont('Sans', 12.5)
         y = PAGE_H - 166
         for line in simpleSplit(m['title'], 'Sans', 12.5, 300):
@@ -566,7 +579,8 @@ class Doc(BaseDocTemplate):
         c.saveState()
         c.setFont('Sans', 7.2); c.setFillColor(GREY)
         c.drawString(LM, PAGE_H - 34, '%s · %s' % (m['code'], m['subject']))
-        c.drawRightString(PAGE_W - RM, PAGE_H - 34, 'Module %s' % m['module'])
+        if not self.simp:
+            c.drawRightString(PAGE_W - RM, PAGE_H - 34, 'Module %s' % m['module'])
         c.setStrokeColor(H('#d5dbe3')); c.setLineWidth(0.6)
         c.line(LM, PAGE_H - 42, PAGE_W - RM, PAGE_H - 42)
         c.line(LM, 46, PAGE_W - RM, 46)
@@ -596,23 +610,47 @@ def height(f, width=None):
 def keep(story, high, limit):
     """Start a new page unless the next `high` points fit on this one, taking the headings and the short
     lead-in line directly above along, so that these are never left alone at the foot of a page."""
-    if high >= limit:
+    after_heading = story and getattr(getattr(story[-1], 'style', None), 'name', '') in ('h1', 'h2', 'h3', 'ans', 'sub')
+    # directly under a heading the whole block moves with that heading (keepWithNext), so count all of it
+    if high >= limit and not (after_heading and high < 620):
         high = min(high, 110)
     k, lead = len(story), True
     while k:
         p = story[k - 1]
         if isinstance(p, CondPageBreak) and k > 1 and getattr(getattr(story[k - 2], 'style', None), 'name', '') in ('h1', 'h2'):
             k -= 1; continue
+        if hasattr(p, 'question'):
+            high += height(p); k -= 1; continue
         if not isinstance(p, Paragraph):
             break
         name = p.style.name
-        if not (name in ('h1', 'h2', 'h3') or (lead and name == 'body' and height(p) < 45)):
+        if not (name in ('h1', 'h2', 'h3', 'ans', 'sub') or (lead and name == 'body' and height(p) < 45)):
             break
         high += height(p) + p.style.spaceBefore + p.style.spaceAfter; lead = False; k -= 1
     story.insert(k, CondPageBreak(high + 2))
 
 
-def make_table(rows, width=None):
+def question_bar(no, topic, text):
+    t = Table([[Paragraph(no, S['qside']), [Paragraph(inline(topic), S['qhead']), Paragraph(inline(text), S['q'])]]], colWidths=[38, CW - 38])
+    t.setStyle(TableStyle([('BACKGROUND', (0, 0), (0, 0), NAVY), ('BACKGROUND', (1, 0), (1, 0), PANEL_BG),
+                           ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'), ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4),
+                           ('LEFTPADDING', (1, 0), (1, 0), 9), ('RIGHTPADDING', (1, 0), (1, 0), 9),
+                           ('TOPPADDING', (0, 0), (-1, -1), 5), ('BOTTOMPADDING', (0, 0), (-1, -1), 6)]))
+    t.question, t.keepWithNext = no, 1
+    return t
+
+
+def longest_word(text, head=False):
+    """Width in points of the longest unbreakable word of a table cell."""
+    size, best = (S['head'] if head else S['cell']).fontSize, 0
+    for part in re.split(r'(\*\*.+?\*\*|`[^`]+`)', text):
+        font = 'Sans-Bold' if head or part.startswith('**') else 'Mono' if part.startswith('`') else 'Sans'
+        for w in re.sub(r'[*`\\]|[_^](?=\{)|(?<=[_^])\{', '', part).replace('{', '').replace('}', '').split():
+            best = max(best, pdfmetrics.stringWidth(w, font, size))
+    return best
+
+
+def make_table(rows, width=None, size=None):
     data = [split_cells(re.sub(r'^\||(?<!\\)\|$', '', r.strip())) for r in rows if not re.match(r'^\|?\s*:?-{2,}', r.strip())]
     ncol = max(len(r) for r in data)
     data = [r + [''] * (ncol - len(r)) for r in data]
@@ -622,6 +660,14 @@ def make_table(rows, width=None):
     widths = [max(58, width * l / tot) for l in lens]
     scale = width / sum(widths)
     widths = [w * scale for w in widths]
+    # a long word (0x00000018, a function name) must not be cut in two: widen its column
+    # and take the space from the columns that have room to spare
+    need = [max(longest_word(r[i], ri == 0) for ri, r in enumerate(data)) + 11 for i in range(ncol)]
+    if sum(need) < width and any(w < n for w, n in zip(widths, need)):
+        spare = sum(max(0, w - n) for w, n in zip(widths, need))
+        short = sum(max(0, n - w) for w, n in zip(widths, need))
+        widths = [n if w < n else w - (w - n) * short / spare for w, n in zip(widths, need)]
+    cell = ParagraphStyle('cells', parent=S['cell'], fontSize=size, leading=size * 1.32) if size else S['cell']
     cells = []
     for ri, r in enumerate(data):
         row = []
@@ -629,7 +675,7 @@ def make_table(rows, width=None):
             if ri == 0:
                 row.append(Paragraph(inline(v), S['head']))
             else:
-                row.append(Paragraph(inline(v), S['cellb'] if (ci == 0 and v.startswith('**') is False and False) else S['cell']))
+                row.append(Paragraph(inline(v), cell))
         cells.append(row)
     t = Table(cells, colWidths=widths, repeatRows=1, hAlign='LEFT')
     t.setStyle(TableStyle([
@@ -718,6 +764,8 @@ def box_rows(block):
             continue
         text.append(block[i]); i += 1
     out += list_items(gather_list(text))
+    if out and isinstance(out[-1], Spacer):   # else this empty row can end up alone on the next page
+        out.pop()
     return out
 
 
@@ -751,18 +799,34 @@ def build(src, out):
 
     story, contents, fig_no, ex_no = [], [], 0, 0
     para, i = [], 0
+    simp, asked = meta.get('kind') == 'simp', []   # asked: (module heading, [question])
 
     def flush():
-        if para:
+        if para and simp and len(para) == 1 and re.match(r'^\*\*[^*=]{3,80}[^*=.]\*\*(?: \([^()=]+\))?:?$', para[0]):
+            story.append(Paragraph(inline(para[0].replace('**', '').rstrip(':')), S['sub'])); para.clear()
+        elif para:
             story.append(Paragraph(inline(' '.join(para)), S['body'])); para.clear()
 
     while i < len(lines):
         line = lines[i]
         st = line.strip()
-        if st.startswith('# '):
+        if simp and st.startswith('# '):          # a new module starts on a new page
+            flush(); asked.append((st[2:], [])); story.append(PageBreak())
+            h = Paragraph(inline(st[2:]), S['h1']); h.part = st[2:].split(':')[0]; story.append(h)
+        elif simp and st.startswith('## '):       # ## Headline :: question text [7 marks]; the marks only guide the length of the answer
+            flush(); topic, q = re.match(r'^## (.+?) :: (.+?)\s*\[\d+ marks\]$', st).groups()
+            asked[-1][1].append('**%s:** %s' % (topic, q))
+            bar = question_bar('Q%d' % len(asked[-1][1]), topic, q)
+            story += [Spacer(1, 8), CondPageBreak(height(bar) + 75), bar, Paragraph('Answer', S['ans'])]
+        elif st.startswith('# '):
             flush(); contents.append(st[2:]); story.append(CondPageBreak(90)); story.append(Paragraph(inline(st[2:]), S['h1']))
         elif st.startswith('## '):
-            flush(); story.append(CondPageBreak(60)); story.append(Paragraph(inline(st[3:]), S['h2']))
+            flush()
+            if story and getattr(getattr(story[-1], 'style', None), 'name', '') == 'h1':
+                story[-2] = CondPageBreak(125)   # section heading, sub-heading and the first lines stay together
+            else:
+                story.append(CondPageBreak(60))
+            story.append(Paragraph(inline(st[3:]), S['h2']))
         elif st.startswith('### '):
             flush(); story.append(Paragraph(inline(st[4:]), S['h3']))
         elif st.startswith('```'):
@@ -778,7 +842,7 @@ def build(src, out):
             kind, _, title = head.partition(' ')
             if kind == 'fig':
                 fig_no += 1
-                cap = Paragraph('Figure %s.%d %s' % (meta['module'], fig_no, inline(title)), S['caption'])
+                cap = Paragraph('Figure %s%d %s' % ('' if simp else meta['module'] + '.', fig_no, inline(title)), S['caption'])
                 fig = Figure(block); keep(story, height(fig) + height(cap) + 12, 400)
                 story.append(Spacer(1, 4)); story.append(KeepTogether([fig, cap]))
             elif kind == 'panel':
@@ -808,7 +872,9 @@ def build(src, out):
             flush(); block = []
             while i < len(lines) and lines[i].strip() and (lines[i].strip().startswith('- ') or re.match(r'^\d+\.\s', lines[i].strip()) or lines[i].startswith('  ')):
                 block.append(lines[i]); i += 1
-            story += list_items(gather_list(block)); story.append(Spacer(1, 4))
+            items = list_items(gather_list(block))
+            keep(story, sum(height(f) + 4 for f in items[:2]), 1000)   # the lead-in line stays with its list
+            story += items; story.append(Spacer(1, 4))
             continue
         elif not st:
             flush()
@@ -817,7 +883,15 @@ def build(src, out):
         i += 1
     flush()
 
-    cover = [Paragraph('Syllabus covered', S['label']),
+    if simp:
+        contents = [h for h, q in asked]
+        glance = [Paragraph('All questions at a glance', S['h1'])]
+        for h, qs in asked:
+            t = make_table(['| No. | %s |' % h.replace('|', '\\|'), '|---|---|'] + ['| Q%d | %s |' % (n, q.replace('|', '\\|')) for n, q in enumerate(qs, 1)], size=7.1)
+            t._argW[0:2] = [32, CW - 32]
+            glance += [CondPageBreak(120), t, Spacer(1, 9)]
+        story = glance + story
+    cover = [Paragraph('About these questions' if simp else 'Syllabus covered', S['label']),
              bar_table([Paragraph(inline(meta.get('syllabus', '')), S['small'])], NOTE_BG, GOLD, pad=(8, 8)),
              Paragraph('Contents', S['label']),
              bar_table([Paragraph(inline(c), S['bullet'], bulletText='•') for c in contents], PANEL_BG, NAVY, pad=(8, 8)),

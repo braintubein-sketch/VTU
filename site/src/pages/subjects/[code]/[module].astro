@@ -4,12 +4,12 @@ import Icon from '../../../components/Icon.astro';
 import Crumbs from '../../../components/Crumbs.astro';
 import PdfReader from '../../../components/PdfReader.astro';
 import { subjectIndex, syllabus, getBranch, getScheme, semUrl, subjectUrl } from '../../../lib/catalog';
-import { getAllNotes, type NoteFile } from '../../../lib/notes';
+import { getAllNotes, noteLabel, noteUrl, type NoteFile } from '../../../lib/notes';
 
 export async function getStaticPaths() {
   const all = await getAllNotes();
   return [...all.entries()]
-    .filter(([code]) => subjectIndex.has(code))
+    .filter(([code, files]) => subjectIndex.has(code) && files[0].code === code)
     .flatMap(([code, files]) => files.map((f, i) => ({
       params: { code: code.toLowerCase(), module: f.slug },
       props: { file: f, prev: files[i - 1] ?? null, next: files[i + 1] ?? null }
@@ -21,12 +21,15 @@ const primary = subject.offered.find((o) => o.scheme === '2022') ?? subject.offe
 const branch = getBranch(primary.branch)!;
 const scheme = getScheme(primary.scheme)!;
 const mod = file.module != null ? syllabus[file.code]?.modules.find((m) => m.num === file.module) : undefined;
-const heading = file.module != null ? `${subject.code} Module ${file.module} Notes` : `${subject.code} Complete Notes`;
-const linkFor = (f: NoteFile) => `/subjects/${subject.code.toLowerCase()}/${f.slug}/`;
+const heading = file.simp ? `${subject.code} SIMP Questions` : file.module != null ? `${subject.code} Module ${file.module} Notes` : `${subject.code} Complete Notes`;
+const title = file.simp ? `${subject.code} SIMP Questions with Answers (${subject.name})` : `${heading}: ${file.title} (${subject.name})`;
+const description = file.simp
+  ? `Most important questions with full answers for ${subject.code} ${subject.name} (VTU ${scheme.label}), module by module. Read online or download the PDF, free.`
+  : `Read ${heading} for ${subject.name} (VTU ${scheme.label}) online: ${file.title}. ${file.pages} pages, free PDF download.${mod ? ' Covers ' + mod.topics.slice(0, 4).join(', ') + '.' : ''}`;
 ---
 <Base
-  title={`${heading}: ${file.title} (${subject.name})`}
-  description={`Read ${heading} for ${subject.name} (VTU ${scheme.label}) online: ${file.title}. ${file.pages} pages, free PDF download.${mod ? ' Covers ' + mod.topics.slice(0, 4).join(', ') + '.' : ''}`}
+  title={title}
+  description={description}
   type="article">
   <section class="page-hero">
     <div class="container">
@@ -34,10 +37,10 @@ const linkFor = (f: NoteFile) => `/subjects/${subject.code.toLowerCase()}/${f.sl
         { label: branch.short, href: `/${primary.scheme}/${primary.branch}/` },
         { label: `Semester ${primary.sem}`, href: semUrl(primary.scheme, primary.branch, primary.sem) },
         { label: subject.code, href: subjectUrl(subject.code) },
-        { label: file.module != null ? `Module ${file.module}` : 'Complete notes' }
+        { label: file.simp ? 'SIMP questions' : file.module != null ? `Module ${file.module}` : 'Complete notes' }
       ]} />
       <h1>{heading}</h1>
-      <p>{file.title} · {subject.name}</p>
+      <p>{file.simp ? 'Most important questions with full answers' : file.title} · {subject.name}</p>
       <div class="chips" style="margin-top:16px">
         <span class="chip"><Icon name="file" size={14} /> {file.pages} pages</span>
         <span class="chip">{file.size}</span>
@@ -59,9 +62,9 @@ const linkFor = (f: NoteFile) => `/subjects/${subject.code.toLowerCase()}/${f.sl
 
       <div class="grid grid-2" style="margin-top:24px">
         {prev ? (
-          <a class="card card-link" href={linkFor(prev)}>
+          <a class="card card-link" href={noteUrl(prev)}>
             <span class="muted" style="font-size:.85rem;display:flex;gap:6px;align-items:center"><Icon name="arrow-left" size={14} /> Previous</span>
-            <h3 style="margin:6px 0 0">{prev.module != null ? `Module ${prev.module}: ` : ''}{prev.title}</h3>
+            <h3 style="margin:6px 0 0">{noteLabel(prev)}</h3>
           </a>
         ) : (
           <a class="card card-link" href={subjectUrl(subject.code)}>
@@ -70,9 +73,9 @@ const linkFor = (f: NoteFile) => `/subjects/${subject.code.toLowerCase()}/${f.sl
           </a>
         )}
         {next ? (
-          <a class="card card-link" href={linkFor(next)} style="text-align:right">
+          <a class="card card-link" href={noteUrl(next)} style="text-align:right">
             <span class="muted" style="font-size:.85rem;display:flex;gap:6px;align-items:center;justify-content:flex-end">Next <Icon name="arrow-right" size={14} /></span>
-            <h3 style="margin:6px 0 0">{next.module != null ? `Module ${next.module}: ` : ''}{next.title}</h3>
+            <h3 style="margin:6px 0 0">{noteLabel(next)}</h3>
           </a>
         ) : (
           <a class="card card-link" href={subjectUrl(subject.code)} style="text-align:right">

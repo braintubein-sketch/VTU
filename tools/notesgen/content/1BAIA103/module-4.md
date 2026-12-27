@@ -150,7 +150,7 @@ left: Domain expert, Knowledge engineer, User
 center: User interface | questions and answers in user-friendly form | cream
 center: Inference engine | applies rules: forward or backward chaining | green
 center: Knowledge base | facts and IF-THEN rules | blue
-right: Advice / diagnosis, Explanation (why, how)
+right: Advice / diagnosis, Explanation of the result
 :::
 
 - **Knowledge base:** domain knowledge as **facts** and **IF-THEN rules** (production rules), collected from experts.

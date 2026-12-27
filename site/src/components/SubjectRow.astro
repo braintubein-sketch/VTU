@@ -4,6 +4,7 @@ import { subjectUrl, typeLabel, syllabus, type Subject } from '../lib/catalog';
 import type { NoteFile } from '../lib/notes';
 interface Props { subject: Subject; notes?: NoteFile[]; }
 const { subject: s, notes = [] } = Astro.props;
+const modules = notes.filter((f) => !f.simp).length;
 const hasSyllabus = !!syllabus[s.code];
 ---
 <a class="subject-row" href={subjectUrl(s.code)}>
@@ -17,7 +18,8 @@ const hasSyllabus = !!syllabus[s.code];
     </span>
   </span>
   <span class="subject-right">
-    {notes.length > 0 && <span class="badge badge-green"><Icon name="check" size={12} /> {notes.length} {notes.length === 1 ? 'PDF' : 'PDFs'}</span>}
+    {notes.some((f) => f.simp) && <span class="badge badge-amber">SIMP</span>}
+    {modules > 0 && <span class="badge badge-green"><Icon name="check" size={12} /> {modules} {modules === 1 ? 'PDF' : 'PDFs'}</span>}
     <Icon name="chevron-right" />
   </span>
 </a>

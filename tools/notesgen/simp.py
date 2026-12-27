@@ -1,0 +1,145 @@
+"""SIMP (super important) question books: content/<CODE>/simp.md -> out/<CODE>_SIMP_Questions.pdf
+
+simp.md has front matter (code, subject, scheme, title, syllabus), then "# Module N: title" and
+"## Headline :: question text [7 marks]" followed by the answer. The marks are not printed (nor is the
+number of questions): they only tell report() how long the answer should be. A line that is bold from end to end
+becomes a sub-headline of the answer. A line starting with @ copies checked text from
+the module notes, so that an answer never differs from the notes:
+
+  @2 sec 2.1.3             body of section 2.1.3 of module-2.md (up to the next heading)
+  @2 ex 5 skip 1           worked example 5 without its first line (the question)
+  @2 ex 5 skip 1 take 3    ... only the next three lines
+  @2 fig The sense         the figure whose caption starts with these words
+  @2 table | Feature | No  the table with a row that starts like this
+  @2 from Text .. Other    from the line that starts with "Text" to the line that starts with "Other"
+
+Usage: python simp.py CODE [CODE ...]
+"""
+import os
+import re
+import sys
+
+import make_notes
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+class Notes:
+    def __init__(self, code, mod):
+        self.name = '%s module %s' % (code, mod)
+        with open(os.path.join(HERE, 'content', code, 'module-%s.md' % mod), encoding='utf-8') as f:
+            self.lines = f.read().split('\n')
+
+    def find(self, start, what, at=0):
+        for i in range(at, len(self.lines)):
+            if self.lines[i].strip().startswith(start):
+                return i
+        raise SystemExit('%s: no %s starting %r' % (self.name, what, start))
+
+    def block(self, i):
+        j = i + 1
+        while self.lines[j].strip() != ':::':
+            j += 1
+        return self.lines[i:j + 1]
+
+    def sec(self, no):
+        i = next((k for k, l in enumerate(self.lines) if re.match(r'^#+ %s(\s|$)' % re.escape(no), l)), None)
+        if i is None:
+            raise SystemExit('%s: no section %s' % (self.name, no))
+        j, code = i + 1, False
+        while j < len(self.lines) and (code or not re.match(r'^#+ ', self.lines[j])):
+            code ^= self.lines[j].startswith('```')
+            j += 1
+        return self.lines[i + 1:j]
+
+    def ex(self, no, skip=0, take=None):
+        i = next((k for k, l in enumerate(self.lines) if re.match(r'^:::note Example %s\b' % no, l)), None)
+        if i is None:
+            raise SystemExit('%s: no example %s' % (self.name, no))
+        out = []
+        body = self.block(i)[1:-1][skip:]
+        body = body[:take] if take else body
+        code = False
+        for k, l in enumerate(body):       # every line of a worked example is a step of its own
+            code ^= l.startswith('```')
+            out.append(l)
+            nxt = body[k + 1] if k + 1 < len(body) else ''
+            if not code and not (l.startswith(('|', '- ')) and nxt.startswith(('|', '- '))):
+                out.append('')
+        return out
+
+    def table(self, start):
+        i = self.find(start, 'table')
+        while self.lines[i - 1].startswith('|'):
+            i -= 1
+        j = i
+        while self.lines[j].startswith('|'):
+            j += 1
+        return self.lines[i:j]
+
+
+def expand(code):
+    cache, out = {}, []
+    for line in open(os.path.join(HERE, 'content', code, 'simp.md'), encoding='utf-8').read().split('\n'):
+        m = re.match(r'^@(\w+/)?(\d) (sec|ex|fig|table|from) (.+)$', line)
+        if not m:
+            if line.startswith('@'):
+                raise SystemExit('bad directive: ' + line)
+            out.append(line)
+            continue
+        other, mod, what, arg = m.groups()
+        src = (other or code + '/')[:-1]
+        n = cache.setdefault((src, mod), None) or Notes(src, mod)
+        cache[(src, mod)] = n
+        if what == 'sec':
+            got = n.sec(arg.strip())
+        elif what == 'ex':
+            a = re.match(r'^(\w+)(?: skip (\d+))?(?: take (\d+))?$', arg.strip())
+            got = n.ex(a.group(1), int(a.group(2) or 0), int(a.group(3)) if a.group(3) else None)
+        elif what == 'fig':
+            got = n.block(n.find(':::fig ' + arg.strip(), 'figure'))
+        elif what == 'table':
+            got = n.table(arg.strip())
+        else:
+            a, b = (x.strip() for x in arg.split(' .. '))
+            i = n.find(a, 'text')
+            got = n.lines[i:n.find(b, 'text', i + 1 if a == b else i) + 1]
+        out += [''] + got + ['']
+    return re.sub(r'\n{3,}', '\n\n', '\n'.join(out))
+
+
+def report(code, text):
+    """Words per mark for every answer, and references that make sense only inside the notes."""
+    mod = q = 0
+    counts = {}
+    for part in re.split(r'(?m)^(?=#{1,2} )', text)[1:]:
+        head, body = part.split('\n', 1)
+        if head.startswith('# '):
+            mod, q = mod + 1, 0
+            continue
+        q += 1
+        marks = int(re.search(r'\[(\d+) marks\]$', head.strip()).group(1))
+        figs = len(re.findall(r'(?m)^:::fig', body))
+        plain = re.sub(r'(?ms)^:::fig.*?^:::$', ' ', body)
+        words = len(re.findall(r'\S*\w\S*', plain))
+        counts.setdefault(mod, []).append('Q%d %dm %dw%s' % (q, marks, words, ' +%dfig' % figs if figs else ''))
+        if words + 60 * figs < 18 * marks or words > 75 * marks:
+            print('  M%d Q%d: %d words for %d marks' % (mod, q, words, marks))
+        for r in re.findall(r'.{0,40}(?:\bExamples? \d+|\bFigures? \d|\bSections? \d|\bModules? \d|\bWorked|\babove\b|\bearlier\b|\bin the figure).{0,30}', plain):
+            print('  M%d Q%d refers to: %s' % (mod, q, r.strip()))
+    for m, c in counts.items():
+        print('  M%d: %s' % (m, ', '.join(c)))
+        if len(c) != 7:
+            print('  M%d has %d questions, not 7' % (m, len(c)))
+
+
+if __name__ == '__main__':
+    for code in sys.argv[1:]:
+        text = expand(code)
+        os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
+        tmp = os.path.join(HERE, 'out', code + '_simp.md')
+        with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(text)
+        out = os.path.join(HERE, 'out', code + '_SIMP_Questions.pdf')
+        print('%s: %d pages' % (code, make_notes.build(tmp, out)))
+        report(code, text)

@@ -307,6 +307,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .module-title { font-weight: 650; color: var(--ink); line-height: 1.35; }
 .module-meta { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
 .module-actions { display: flex; gap: 8px; }
+.module-row.simp { background: var(--amber-soft); }
+.module-row.simp .module-num { color: var(--amber); background: var(--surface); }
 @media (max-width: 600px) {
   .module-row { grid-template-columns: auto 1fr; padding: 14px 16px; }
   .module-actions { grid-column: 1 / -1; }

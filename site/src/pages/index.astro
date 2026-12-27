@@ -5,7 +5,7 @@ import WaIcon from '../components/WaIcon.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config';
 import { SCHEMES, branches, semestersFor, subjectIndex, subjectUrl, type SchemeId } from '../lib/catalog';
-import { getNotesNewestFirst } from '../lib/notes';
+import { getNotesNewestFirst, notesSummary } from '../lib/notes';
 import { updates, fmtDate } from '../lib/updates';
 
 // newest first, so "Latest notes" and the hero card show the most recently added subjects
@@ -141,7 +141,7 @@ const ld = {
             <a class="card card-link" href={subjectUrl(info!.code)}>
               <span class="badge badge-brand code">{info!.code}</span>
               <h3 style="margin-top:12px">{info!.name}</h3>
-              <p>{files.length} {files.length === 1 ? 'PDF' : 'module PDFs'} · {files.reduce((n, f) => n + f.pages, 0)} pages</p>
+              <p>{notesSummary(files, 'module PDFs')}</p>
               <span class="card-foot">Read notes <Icon name="arrow-right" size={16} /></span>
             </a>
           ))}

@@ -4,7 +4,7 @@ import Icon from '../../components/Icon.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import { SITE } from '../../config';
 import { subjectIndex, subjectUrl, getBranch } from '../../lib/catalog';
-import { getNotesNewestFirst } from '../../lib/notes';
+import { getNotesNewestFirst, notesSummary } from '../../lib/notes';
 
 // newest first; subjects added in the last 7 days get a "New" badge
 const items = (await getNotesNewestFirst())
@@ -31,7 +31,7 @@ const fmtAdded = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { da
               <span style="display:flex;gap:6px;align-self:flex-start"><span class="badge badge-brand code">{s!.code}</span>{isNew(added) && <span class="badge badge-green">New</span>}</span>
               <h3 style="margin-top:12px">{s!.name}</h3>
               <p>{where}</p>
-              <p style="margin-top:6px">{files.length} PDFs · {files.reduce((n, f) => n + f.pages, 0)} pages · added {fmtAdded(added)}</p>
+              <p style="margin-top:6px">{notesSummary(files)} · added {fmtAdded(added)}</p>
               <span class="card-foot">Open notes <Icon name="arrow-right" size={16} /></span>
             </a>
           );

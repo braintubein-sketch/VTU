@@ -443,6 +443,93 @@
       "Illustrate backtracking, branch-and-bound and approximation methods"
     ]
   },
+  "BCS402": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "ARM Embedded Systems and ARM Processor Fundamentals",
+        "hours": 8,
+        "topics": [
+          "The RISC design philosophy",
+          "The ARM design philosophy",
+          "Embedded system hardware",
+          "Embedded system software",
+          "Registers and the Current Program Status Register",
+          "Pipeline",
+          "Exceptions, interrupts and the vector table",
+          "Core extensions"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Introduction to the ARM Instruction Set",
+        "hours": 8,
+        "topics": [
+          "Data processing instructions",
+          "Branch instructions",
+          "Software interrupt instructions",
+          "Program status register instructions",
+          "Coprocessor instructions",
+          "Loading constants"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "C Compilers and Optimization",
+        "hours": 8,
+        "topics": [
+          "Basic C data types",
+          "C looping structures",
+          "Register allocation",
+          "Function calls",
+          "Pointer aliasing",
+          "Portability issues"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Exception and Interrupt Handling, and Firmware",
+        "hours": 8,
+        "topics": [
+          "Exception handling: ARM processor exceptions and modes",
+          "Vector table, exception priorities, link register offsets",
+          "Interrupts: assigning interrupts, interrupt latency",
+          "IRQ and FIQ exceptions",
+          "Basic interrupt stack design and implementation",
+          "Firmware and bootloader: ARM Firmware Suite, Red Hat RedBoot",
+          "Example: Sandstone, its directory layout and code structure"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Caches",
+        "hours": 8,
+        "topics": [
+          "The memory hierarchy and cache memory",
+          "Caches and memory management units",
+          "Cache architecture and the cache controller",
+          "Relationship between cache and main memory, set associativity",
+          "Write buffers and measuring cache efficiency",
+          "Cache policy: write policy, replacement policies, allocation policy on a miss",
+          "Coprocessor 15 and caches"
+        ]
+      }
+    ],
+    "objectives": [
+      "Understand the fundamentals of ARM-based systems and the basic architecture of CISC and RISC.",
+      "Get familiar with ARM programming modules along with registers, CPSR and flags.",
+      "Develop assembly language programs using various instructions to program the ARM controller.",
+      "Understand the exception and interrupt handling mechanism in microcontrollers.",
+      "Discuss the ARM firmware packages and cache memory policies."
+    ],
+    "outcomes": [
+      "Explain the ARM architectural features and instructions.",
+      "Develop programs using the ARM instruction set for an ARM microcontroller.",
+      "Explain C compiler optimizations and portability issues in an ARM microcontroller.",
+      "Apply the concepts of exceptions and interrupt handling mechanisms in developing applications.",
+      "Demonstrate the role of cache management and firmware in microcontrollers."
+    ]
+  },
   "BCS403": {
     "modules": [
       {
@@ -1580,69 +1667,81 @@
     "modules": [
       {
         "num": 1,
-        "title": "Linear Algebra",
-        "hours": 8,
+        "title": "Probability Distributions",
+        "hours": 12,
         "topics": [
-          "Vectors & matrices",
-          "Eigenvalues",
-          "SVD",
-          "Matrix decomposition",
-          "Applications in data science"
+          "Review of basic probability theory",
+          "Random variables (discrete and continuous); probability mass and density functions",
+          "Mathematical expectation, mean and variance",
+          "Binomial, Poisson and normal distributions (mean and SD derivations for binomial and Poisson)",
+          "Exponential distribution"
         ]
       },
       {
         "num": 2,
-        "title": "Multivariate Calculus",
-        "hours": 8,
+        "title": "Joint Probability Distribution and Markov Chain",
+        "hours": 12,
         "topics": [
-          "Partial derivatives",
-          "Gradient",
-          "Hessian",
-          "Chain rule",
-          "Optimization"
+          "Joint probability distribution of two discrete random variables",
+          "Expectation, covariance and correlation",
+          "Stochastic processes, probability vectors and stochastic matrices",
+          "Regular stochastic matrices and Markov chains",
+          "Higher transition probabilities",
+          "Stationary distribution of regular Markov chains and absorbing states"
         ]
       },
       {
         "num": 3,
-        "title": "Probability",
-        "hours": 8,
+        "title": "Statistical Inference 1",
+        "hours": 12,
         "topics": [
-          "Random variables",
-          "Distributions",
-          "Expectation",
-          "Variance",
-          "Bayes theorem"
+          "Sampling distribution and standard error",
+          "Testing of hypothesis and levels of significance",
+          "Tests of significance and confidence limits",
+          "Simple sampling of attributes",
+          "Test of significance for large samples; comparison of large samples"
         ]
       },
       {
         "num": 4,
-        "title": "Statistics",
-        "hours": 8,
+        "title": "Statistical Inference 2",
+        "hours": 12,
         "topics": [
-          "Descriptive statistics",
-          "Hypothesis testing",
-          "Confidence intervals",
-          "Regression"
+          "Sampling variables and the central limit theorem",
+          "Confidence limits for an unknown mean",
+          "Test of significance for means of two small samples",
+          "Student's t distribution",
+          "Chi-square distribution as a test of goodness of fit",
+          "F distribution"
         ]
       },
       {
         "num": 5,
-        "title": "Optimization",
-        "hours": 8,
+        "title": "Design of Experiments and ANOVA",
+        "hours": 12,
         "topics": [
-          "Gradient descent",
-          "Convex optimization",
-          "Lagrange multipliers",
-          "Constrained optimization"
+          "Principles of experimentation in design",
+          "Completely randomised design and randomised block design",
+          "The ANOVA technique and its basic principle",
+          "One-way and two-way ANOVA",
+          "Latin square design",
+          "Analysis of covariance"
         ]
       }
     ],
     "objectives": [
-      "Apply linear algebra to data",
-      "Use probability in ML",
-      "Understand optimization"
+      "Introduce random variables, probability distributions and specific discrete and continuous distributions with applications in computer science",
+      "Provide the principles of statistical inference and the basics of hypothesis testing",
+      "Determine whether an input has a statistically significant effect on a system's response through ANOVA"
     ],
-    "outcomes": []
+    "outcomes": [
+      "Explain the basic concepts of probability, random variables and probability distributions",
+      "Apply suitable probability distribution models for a given scenario",
+      "Apply discrete-time Markov chains and n-step transition probabilities to solve problems",
+      "Use statistical methodology and tools in engineering problem solving",
+      "Compute confidence intervals for the mean of a population",
+      "Apply the ANOVA test to engineering problems"
+    ]
   },
   "BCS714D": {
     "modules": [

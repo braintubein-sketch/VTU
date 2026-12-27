@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config';
 import { SCHEMES, branches, semestersFor, subjectIndex, subjectUrl, syllabus, semUrl, branchUrl } from '../lib/catalog';
-import { getAllNotes } from '../lib/notes';
+import { getAllNotes, noteUrl } from '../lib/notes';
 
 export const GET: APIRoute = async () => {
   const notes = await getAllNotes();
@@ -18,7 +18,7 @@ export const GET: APIRoute = async () => {
   for (const code of subjectIndex.keys()) {
     const files = notes.get(code) ?? [];
     if (files.length || syllabus[code]) urls.push(subjectUrl(code));
-    for (const f of files) urls.push(`/subjects/${code.toLowerCase()}/${f.slug}/`);
+    for (const f of files) if (f.code === code) urls.push(noteUrl(f));
   }
   for (const p of await getCollection('blog')) urls.push(`/blog/${p.id}/`);
 

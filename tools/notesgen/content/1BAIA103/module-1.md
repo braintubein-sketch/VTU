@@ -155,7 +155,7 @@ An **agent** is anything that **perceives its environment through sensors** and 
 
 :::fig An agent interacting with its environment
 type: seq
-lanes: Environment | world | blue, Agent | sensors, program, actuators | cream
+lanes: Environment | world | blue, Agent | sensors; program; actuators | cream
 Environment -> Agent : percepts (via sensors)
 Agent -> Environment : actions (via actuators)
 Environment -> Agent : new percepts
@@ -199,7 +199,7 @@ Uninformed algorithms have **no information about how close a state is to the go
 | **Iterative deepening DFS** | Repeated depth-limited search with limit 0, 1, 2, ... | Yes | Yes (equal step costs) | O(b^{d}) | O(bd) |
 | **Bidirectional search** | Search forward from start and backward from goal until they meet | Yes (with BFS) | Yes (with BFS, equal costs) | O(b^{d/2}) | O(b^{d/2}) |
 
-:::fig Example search tree: start S, goal G, with heuristic values h in brackets
+:::fig Example search tree: start S, goal G, with the heuristic value h beside each node
 type: draw
 size: 150 78
 line 75 66 45 46 thin
