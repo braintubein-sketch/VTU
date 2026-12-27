@@ -817,7 +817,13 @@ def build(src, out):
             flush(); topic, q = re.match(r'^## (.+?) :: (.+?)\s*\[\d+ marks\]$', st).groups()
             asked[-1][1].append('**%s:** %s' % (topic, q))
             bar = question_bar('Q%d' % len(asked[-1][1]), topic, q)
-            story += [Spacer(1, 8), CondPageBreak(height(bar) + 75), bar, Paragraph('Answer', S['ans'])]
+            given = []                            # a table on the very next line is the data of the question
+            while i + 1 < len(lines) and lines[i + 1].startswith('|'):
+                given.append(lines[i + 1]); i += 1
+            data = [Spacer(1, 5), make_table(given)] if given else []
+            for d in data:
+                d.keepWithNext = 1
+            story += [Spacer(1, 8), CondPageBreak(height(bar) + 75 + sum(height(d) for d in data)), bar] + data + [Paragraph('Answer', S['ans'])]
         elif st.startswith('# '):
             flush(); contents.append(st[2:]); story.append(CondPageBreak(90)); story.append(Paragraph(inline(st[2:]), S['h1']))
         elif st.startswith('## '):

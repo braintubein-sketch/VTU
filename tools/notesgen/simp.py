@@ -3,7 +3,7 @@
 simp.md has front matter (code, subject, scheme, title, syllabus), then "# Module N: title" and
 "## Headline :: question text [7 marks]" followed by the answer. The marks are not printed (nor is the
 number of questions): they only tell report() how long the answer should be. A line that is bold from end to end
-becomes a sub-headline of the answer. A line starting with @ copies checked text from
+becomes a sub-headline of the answer. A table on the line right after the heading is data of the question. A line starting with @ copies checked text from
 the module notes, so that an answer never differs from the notes:
 
   @2 sec 2.1.3             body of section 2.1.3 of module-2.md (up to the next heading)
@@ -12,6 +12,7 @@ the module notes, so that an answer never differs from the notes:
   @2 fig The sense         the figure whose caption starts with these words
   @2 table | Feature | No  the table with a row that starts like this
   @2 from Text .. Other    from the line that starts with "Text" to the line that starts with "Other"
+  @q BMATEC301 4.1         a whole question (heading and answer) of another subject's simp.md
 
 Usage: python simp.py CODE [CODE ...]
 """
@@ -78,9 +79,20 @@ class Notes:
         return self.lines[i:j]
 
 
+def question(code, no):
+    """Question 4.1 = the first question of module 4 of another book, with its answer."""
+    mod, q = map(int, no.split('.'))
+    part = re.split(r'(?m)^(?=# )', expand(code))[mod]
+    return re.split(r'(?m)^(?=## )', part)[q].strip().split('\n')
+
+
 def expand(code):
     cache, out = {}, []
     for line in open(os.path.join(HERE, 'content', code, 'simp.md'), encoding='utf-8').read().split('\n'):
+        m = re.match(r'^@q (\w+) (\d\.\d+)$', line)
+        if m:
+            out += [''] + question(*m.groups()) + ['']
+            continue
         m = re.match(r'^@(\w+/)?(\d) (sec|ex|fig|table|from) (.+)$', line)
         if not m:
             if line.startswith('@'):

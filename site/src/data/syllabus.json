@@ -2633,5 +2633,154 @@
       "Build scripts for performing file operations",
       "Illustrate the concepts of object-oriented programming as used in Python"
     ]
+  },
+  "BMATEC301": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Fourier Series and Practical Harmonic Analysis",
+        "hours": 8,
+        "topics": [
+          "Periodic functions, Dirichlet's condition",
+          "Fourier series of functions with period 2π and with arbitrary period",
+          "Periodic rectangular wave, half-wave rectifier, rectangular pulse, saw-tooth wave",
+          "Half-range Fourier series",
+          "Practical harmonic analysis, variation of periodic current"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Infinite Fourier Transforms",
+        "hours": 8,
+        "topics": [
+          "Infinite Fourier transforms",
+          "Fourier cosine and sine transforms",
+          "Inverse Fourier transforms",
+          "Inverse cosine and sine transforms",
+          "Discrete Fourier transform (DFT)",
+          "Fast Fourier transform (FFT)"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Z-Transforms",
+        "hours": 8,
+        "topics": [
+          "Z-transforms of basic sequences and standard functions",
+          "Properties: linearity, scaling, first and second shifting, multiplication by n",
+          "Initial and final value theorems",
+          "Inverse Z-transforms",
+          "Application to difference equations"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Ordinary Differential Equations of Higher Order",
+        "hours": 8,
+        "topics": [
+          "Higher-order linear ODEs with constant coefficients, inverse differential operator",
+          "Cauchy's and Legendre's differential equations",
+          "Application to L-C and L-C-R circuits"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Curve Fitting, Correlation and Regressions",
+        "hours": 8,
+        "topics": [
+          "Principles of least squares",
+          "Fitting y = a + bx, y = a + bx + cx² and y = axᵇ",
+          "Coefficient of correlation",
+          "Lines of regression, angle between regression lines",
+          "Standard error of estimate",
+          "Rank correlation"
+        ]
+      }
+    ],
+    "objectives": [
+      "Learn to use the Fourier series to represent periodic physical phenomena in engineering analysis."
+    ],
+    "outcomes": [
+      "Demonstrate the Fourier series to study the behaviour of periodic functions and their applications in system communications, digital signal processing and field theory.",
+      "Use Fourier transforms to analyse problems involving continuous-time signals.",
+      "Apply Z-transform techniques to solve difference equations.",
+      "Understand that physical systems can be described by differential equations and solve such equations.",
+      "Make use of correlation and regression analysis to fit a suitable mathematical model for statistical data."
+    ]
+  },
+  "BEE301": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Ordinary Differential Equations of Higher Order",
+        "hours": 8,
+        "topics": [
+          "Higher-order linear ODEs with constant coefficients, inverse differential operator",
+          "Cauchy's and Legendre's differential equations",
+          "Application to L-C and L-C-R circuits"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Curve Fitting, Correlation and Regressions",
+        "hours": 8,
+        "topics": [
+          "Principles of least squares",
+          "Fitting y = a + bx, y = a + bx + cx² and y = axᵇ",
+          "Coefficient of correlation",
+          "Lines of regression, angle between regression lines",
+          "Standard error of estimate",
+          "Rank correlation"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Fourier Series",
+        "hours": 8,
+        "topics": [
+          "Periodic functions, Dirichlet's condition",
+          "Fourier series of functions with period 2π and with arbitrary period",
+          "Half-range Fourier series",
+          "Practical harmonic analysis",
+          "Variation of periodic current"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Fourier Transforms and Z-Transforms",
+        "hours": 8,
+        "topics": [
+          "Infinite Fourier transforms, sine and cosine transforms",
+          "Inverse Fourier transforms",
+          "Standard Z-transforms, damping and shifting rules",
+          "Inverse Z-transform and difference equations"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Probability Distributions and Sampling Theory",
+        "hours": 8,
+        "topics": [
+          "Random variables, probability and cumulative distribution functions",
+          "Mean and variance",
+          "Binomial, Poisson, exponential and normal distributions",
+          "Sampling distributions, standard error, Type I and Type II errors",
+          "Student's t-distribution",
+          "Chi-square test of goodness of fit"
+        ]
+      }
+    ],
+    "objectives": [
+      "Get acquainted with differential equations and their applications in electrical engineering.",
+      "Find the association between attributes and the correlation between two variables.",
+      "Learn to use the Fourier series to represent periodic physical phenomena."
+    ],
+    "outcomes": [
+      "Understand that physical systems can be described by differential equations and solve such equations.",
+      "Make use of correlation and regression analysis to fit a suitable mathematical model for statistical data.",
+      "Demonstrate the Fourier series to study the behaviour of periodic functions.",
+      "Use Fourier transforms to analyse continuous-time signals and apply Z-transform techniques to solve difference equations.",
+      "Apply discrete and continuous probability distributions in engineering, and test hypotheses."
+    ]
   }
 }
