@@ -120,3 +120,95 @@ def signs(p):
 
 def curve(f, x1, x2, k=24):
     return [(x1 + (x2 - x1) * i / k, f(x1 + (x2 - x1) * i / k)) for i in range(k + 1)]
+
+
+# ---- general drawing pieces: fig(caption, height, part, part, ...) puts lists of drawing lines into one figure ----
+
+def fig(cap, H, *parts):
+    """H is only a guide: the drawing is trimmed to its content"""
+    ls = [l for p in parts for l in ([p] if isinstance(p, str) else p)]
+    ys = []
+    for l in ls:
+        w = l.split('"')[0].split(); c = w[0]; v = []
+        for q in w[1:]:
+            try:
+                v.append(float(q))
+            except ValueError:
+                break
+        if c == 'circle' or c == 'arc':
+            ys += [v[1] - v[2], v[1] + v[2]]
+        elif c in ('ellipse', 'earc'):
+            ys += [v[1] - v[3], v[1] + v[3]]
+        elif c in ('text', 'dot'):
+            ys += [v[1], v[1] + (6 if c == 'text' else 0)]
+        else:
+            ys += v[1::2]
+    d = 7 - min(ys)
+    for i, l in enumerate(ls):
+        h, *rest = l.split('"'); w = h.split(); c = w[0]; k = 0; m = {'circle': 2, 'arc': 2, 'ellipse': 2, 'earc': 2, 'text': 2, 'dot': 2}.get(c, 10 ** 6)
+        for j in range(1, len(w)):
+            try:
+                x = float(w[j])
+            except ValueError:
+                break
+            if k % 2 and k < m:
+                w[j] = f'{x + d:.1f}'.rstrip('0').rstrip('.')
+            k += 1
+        ls[i] = ' '.join(w) + (' "' + '"'.join(rest) if rest else '')
+    return f':::fig {cap}\ntype: draw\nsize: 460 {n(max(ys) + d + 6)}\n' + '\n'.join(ls) + '\n:::'
+
+
+def text(x, y, t, al='center', size=7.2, sty=''):
+    return [f'text {n(x)} {n(y)} "{t}" {al} {sty} size={size}'.replace('  ', ' ')]
+
+
+def lines(x, y, t, al='center', size=7.2, sty='', gap=8.6):
+    """text of several lines ("\\n"), centred on y"""
+    r = t.split('\n')
+    return [text(x, y + (len(r) - 1) * gap / 2 - i * gap - size * .36, l, al, size, sty)[0] for i, l in enumerate(r)]
+
+
+def box(x, y, w, h, t='', fill='blue', size=7.2, sty=''):
+    """rectangle with its centre at x, y"""
+    a, b, c, d = n(x - w / 2), n(x + w / 2), n(y - h / 2), n(y + h / 2)
+    return [f'poly {a} {c} {b} {c} {b} {d} {a} {d} thin fill={fill}'] + (lines(x, y, t, size=size, sty=sty) if t else [])
+
+
+def turb(x, y, w, h1, h2, t='', fill='pink', size=7.2):
+    """turbine or compressor: left height h1, right height h2"""
+    a, b = n(x - w / 2), n(x + w / 2)
+    return [f'poly {a} {n(y - h1 / 2)} {b} {n(y - h2 / 2)} {b} {n(y + h2 / 2)} {a} {n(y + h1 / 2)} thin fill={fill}'] + (lines(x, y, t, size=size) if t else [])
+
+
+def ball(x, y, r, t='', fill='white', size=7.2):
+    return [f'circle {n(x)} {n(y)} {n(r)} fill={fill} thin'] + (lines(x, y, t, size=size) if t else [])
+
+
+def pipe(*p, sty='navy', head=True):
+    """broken line through the points, with an arrow head at its end"""
+    o = [] if len(p) == 2 and head else ['pline ' + ' '.join(f'{n(x)} {n(y)}' for x, y in (p[:-1] if head else p)) + ' ' + sty]
+    if head:
+        o.append(f'arrow {n(p[-2][0])} {n(p[-2][1])} {n(p[-1][0])} {n(p[-1][1])} {sty}')
+    return o
+
+
+def panel(x0, y0, w, h, xr, yr, xl='', yl='', curves=(), pts=(), fills=(), labels=(), title='', dots=True, axes=True):
+    """graph: xr, yr ranges of the data; curves [(points, style)]; pts [(x, y, label, dx, dy, align)] with a dot; labels the same without a dot"""
+    X = lambda v: x0 + (v - xr[0]) / (xr[1] - xr[0]) * w
+    Y = lambda v: y0 + (v - yr[0]) / (yr[1] - yr[0]) * h
+    P = lambda q: ' '.join(f'{X(x):.1f} {Y(y):.1f}' for x, y in q)
+    o = [f'poly {P(q)} thin fill={c}' for q, c in fills]
+    if axes:
+        o += [f'arrow {n(x0)} {n(y0)} {n(x0 + w + 8)} {n(y0)} navy', f'arrow {n(x0)} {n(y0)} {n(x0)} {n(y0 + h + 8)} navy']
+    o += [f'pline {P(q)} {s}' for q, s in curves]
+    for x, y, t, dx, dy, al in pts:
+        o += ([f'dot {X(x):.1f} {Y(y):.1f}'] if dots else []) + text(X(x) + dx, Y(y) + dy - 2.6, t, al, 7.5, 'bold')
+    for x, y, t, dx, dy, al in labels:
+        o += text(X(x) + dx, Y(y) + dy - 2.6, t, al, 7)
+    if xl:
+        o += text(x0 + w + 6, y0 - 10, xl, 'right', 7.4)
+    if yl:
+        o += text(x0 + 5, y0 + h + 3, yl, 'left', 7.4)
+    if title:
+        o += text(x0 + w / 2, y0 - 21, title, 'center', 7.5, 'bold')
+    return o

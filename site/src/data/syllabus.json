@@ -2935,5 +2935,322 @@
       "Find the deflection of beams and the crippling load of columns.",
       "Evaluate compound stresses and the stresses in thin and thick cylinders."
     ]
+  },
+  "BME401": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Air Standard Cycles and I.C. Engines",
+        "hours": null,
+        "topics": [
+          "Carnot, Otto, Diesel and dual cycles: p-v and T-s diagrams, description, efficiencies and mean effective pressures",
+          "Comparison of Otto and Diesel cycles",
+          "Classification of I.C. engines",
+          "Combustion of SI and CI engines",
+          "Detonation and factors affecting detonation",
+          "Performance analysis of I.C. engines, heat balance, Morse test"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Gas Power Cycles and Jet Propulsion",
+        "hours": null,
+        "topics": [
+          "Gas turbine (Brayton) cycle: description and analysis",
+          "Regenerative, intercooling and reheating in gas turbine cycles",
+          "Jet propulsion cycles: turbojet, turboprop, turbofan, ram jet, rocket, pulse jet, ram rocket"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Vapour Power Cycles",
+        "hours": null,
+        "topics": [
+          "Carnot vapour power cycle and its drawbacks as a reference cycle",
+          "Simple Rankine cycle: description, T-s diagram, analysis for performance",
+          "Comparison of Carnot and Rankine cycles",
+          "Effects of pressure and temperature on Rankine cycle performance",
+          "Actual vapour power cycles",
+          "Regenerative cycle with open and closed feed water heaters",
+          "Reheat Rankine cycle"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Refrigeration, Psychrometrics and Air-Conditioning",
+        "hours": null,
+        "topics": [
+          "Vapour compression refrigeration system: analysis, refrigerating effect, capacity, power required, units of refrigeration, COP",
+          "Refrigerants, their desirable properties and alternate refrigerants",
+          "Vapour absorption refrigeration system",
+          "Psychrometric properties of air and psychrometric chart",
+          "Heating, cooling, dehumidification, humidification and evaporative cooling",
+          "Adiabatic mixing of two moist air streams"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Reciprocating Compressors and Steam Nozzles",
+        "hours": null,
+        "topics": [
+          "Single-stage reciprocating compressors",
+          "Work input through p-v diagram and steady flow analysis",
+          "Effect of clearance and volumetric efficiency",
+          "Adiabatic, isothermal and mechanical efficiencies",
+          "Multi-stage compressor, saving in work, optimum intermediate pressure, inter-cooling, minimum work",
+          "Flow of steam through nozzles, shape of nozzles, effect of friction, critical pressure ratio, supersaturated flow"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": [
+      "Analyse air standard cycles to evaluate the performance of I.C. engines",
+      "Analyse gas power cycles to evaluate the overall efficiency of a gas turbine plant",
+      "Apply thermodynamic concepts to analyse the performance of vapour power cycles",
+      "Analyse vapour compression and vapour absorption systems to improve refrigeration",
+      "Determine the parameters of air compressors and steam nozzles"
+    ]
+  },
+  "BCV401": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction and Analysis of Plane Trusses",
+        "hours": null,
+        "topics": [
+          "Structural forms, conditions of equilibrium, compatibility conditions, degree of freedom",
+          "Linear and nonlinear analysis",
+          "Static and kinematic indeterminacies of structural systems",
+          "Types of trusses and assumptions in analysis",
+          "Analysis of determinate trusses by the method of joints and the method of sections"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Deflection of Beams and Strain Energy",
+        "hours": null,
+        "topics": [
+          "Moment area method: derivation, Mohr's theorems, sign convention",
+          "Application to determinate prismatic beams and beams of varying cross section",
+          "Moment diagram by parts",
+          "Principle of virtual displacements and virtual forces",
+          "Strain energy and complementary energy",
+          "Strain energy due to axial force, bending, shear and torsion",
+          "Castigliano's theorems and deflection of beams, trusses and frames"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Arches and Cable Structures",
+        "hours": null,
+        "topics": [
+          "Three-hinged parabolic arches with supports at the same and different levels",
+          "Normal thrust, radial shear and bending moment",
+          "Cables under point loads and UDL",
+          "Length of cables with supports at the same and different levels",
+          "Stiffening trusses for suspension cables"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Slope Deflection Method",
+        "hours": null,
+        "topics": [
+          "Sign convention and development of the slope deflection equation",
+          "Analysis of continuous beams including settlement of supports",
+          "Analysis of orthogonal rigid plane frames including sway frames with kinematic indeterminacy up to 3"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Moment Distribution Method",
+        "hours": null,
+        "topics": [
+          "Definition of terms and development of the method",
+          "Analysis of continuous beams with support yielding",
+          "Analysis of orthogonal rigid plane frames including sway frames with kinematic indeterminacy up to 3"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": [
+      "Identify the different forms of structural systems and analyse trusses",
+      "Evaluate slope and deflection in beams, frames and trusses by the moment area method and energy principles",
+      "Analyse and determine the stress resultants in arches and cables",
+      "Analyse indeterminate structures and draw BMD and SFD by the slope deflection method",
+      "Analyse indeterminate structures and draw BMD and SFD by the moment distribution method"
+    ]
+  },
+  "BEC401": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Coulomb's Law, Electric Field Intensity and Flux Density",
+        "hours": null,
+        "topics": [
+          "Revision of vector calculus",
+          "Experimental law of Coulomb",
+          "Electric field intensity",
+          "Field due to continuous volume charge distribution",
+          "Field of a line charge",
+          "Field due to a sheet of charge",
+          "Electric flux density",
+          "Numerical problems"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Gauss's Law, Divergence, Energy and Current",
+        "hours": null,
+        "topics": [
+          "Gauss's law and its application to point, line, surface and volume charge",
+          "Point (differential) form of Gauss's law",
+          "Divergence",
+          "Maxwell's first equation (electrostatics)",
+          "Vector operator and divergence theorem",
+          "Work done in moving a point charge in an electric field and the line integral",
+          "Current and current density",
+          "Continuity of current",
+          "Numerical problems"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Poisson's and Laplace's Equations and Steady Magnetic Field",
+        "hours": null,
+        "topics": [
+          "Derivation of Poisson's and Laplace's equations",
+          "Examples of the solution of Laplace's equation",
+          "Biot-Savart law",
+          "Ampere's circuital law",
+          "Curl",
+          "Stokes' theorem",
+          "Magnetic flux and magnetic flux density",
+          "Numerical problems"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Magnetic Forces and Magnetic Materials",
+        "hours": null,
+        "topics": [
+          "Force on a moving charge and on a differential current element",
+          "Force between differential current elements",
+          "Magnetisation and permeability",
+          "Magnetic boundary conditions",
+          "The magnetic circuit",
+          "Numerical problems"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Faraday's Law, Maxwell's Equations and Uniform Plane Waves",
+        "hours": null,
+        "topics": [
+          "Faraday's law of electromagnetic induction in integral and point form",
+          "Inconsistency of Ampere's law with the continuity equation",
+          "Displacement current and conduction current",
+          "Maxwell's equations in point and integral form and for different media",
+          "Wave propagation in free space",
+          "Uniform plane wave",
+          "Poynting's theorem and wave power",
+          "Skin effect or depth of penetration",
+          "Numerical problems"
+        ]
+      }
+    ],
+    "objectives": [
+      "Study the coordinate systems and the physical significance of divergence, curl and gradient",
+      "Understand the applications of Coulomb's law and Gauss's law to different charge distributions and of Laplace's and Poisson's equations to capacitance problems",
+      "Understand the physical significance of Biot-Savart's law, Ampere's law and Stokes' theorem for different current distributions",
+      "Infer the effects of magnetic forces, materials and inductance",
+      "Know the physical interpretation of Maxwell's equations and their application to plane waves in different media",
+      "Acquire knowledge of the Poynting theorem and its application to power flow"
+    ],
+    "outcomes": []
+  },
+  "BEE401": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "DC Motors",
+        "hours": null,
+        "topics": [
+          "Construction and working principle",
+          "Back EMF and its significance",
+          "Torque equation",
+          "Classification",
+          "Characteristics of shunt, series and compound motors",
+          "Speed control of shunt motor",
+          "Applications",
+          "Losses, power flow diagram, efficiency, condition for maximum efficiency",
+          "Testing: Swinburne's test and field's test, merits and demerits"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Three-Phase Induction Motors",
+        "hours": null,
+        "topics": [
+          "Concept and generation of rotating magnetic field",
+          "Principle of operation, construction, classification and types: squirrel cage and slip ring",
+          "Slip and its significance",
+          "Torque equation",
+          "Torque-slip characteristic in motoring, generating and braking regions",
+          "Maximum torque"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Performance of Three-Phase Induction Motor",
+        "hours": null,
+        "topics": [
+          "Phasor diagram on no load and on load",
+          "Equivalent circuit",
+          "Losses and efficiency",
+          "No-load and blocked rotor tests",
+          "Performance from the equivalent circuit",
+          "Cogging and crawling",
+          "High torque rotors: double cage and deep rotor bars",
+          "Induction generator",
+          "Doubly fed induction generator"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Starting and Speed Control, Single-Phase Induction Motor",
+        "hours": null,
+        "topics": [
+          "Necessity of starter",
+          "Direct on line, star-delta and autotransformer starting",
+          "Rotor resistance starting",
+          "Speed control by frequency",
+          "Double revolving field theory and principle of operation",
+          "Split-phase, capacitor start, capacitor run and shaded pole motors",
+          "Comparison and applications of single-phase motors"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Synchronous Motor and Other Motors",
+        "hours": null,
+        "topics": [
+          "Principle of operation, phasor diagrams, torque and torque angle",
+          "Effect of change in load and excitation",
+          "V and inverted V curves",
+          "Synchronous condenser",
+          "Universal motor, AC servomotor, linear induction motor, PMSM, SRM and BLDC motors"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": [
+      "Understand the construction, operation, characteristics and testing of DC motors and determine losses and efficiency",
+      "Understand the construction, operation, classification and types of three-phase induction motors",
+      "Describe the performance characteristics and applications of three-phase induction motors",
+      "Explain the speed control of three-phase induction motors and the types of single-phase induction motors",
+      "Understand the construction, operation, V and inverted V curves of synchronous motors",
+      "Understand the construction and operation of universal motor, AC servomotor, linear induction motor, PMSM, SRM and BLDC motors"
+    ]
   }
 }
