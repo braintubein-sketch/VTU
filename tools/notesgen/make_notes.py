@@ -101,9 +101,9 @@ S = {
 def inline(text):
     """Escape and apply **bold**, *italic*, `code`, ^{sup}, _{sub}."""
     t = text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
-    # backslash escapes \* \_ \\ \` print the literal character and keep it out of the markup below
+    # backslash escapes \* \_ \\ \` \| print the literal character and keep it out of the markup below
     # (C operators such as * and identifiers such as INT_MAX would otherwise turn into italics/subscripts)
-    t = re.sub(r'\\([\\*_`])', lambda m: '\x00%d\x00' % ord(m.group(1)), t)
+    t = re.sub(r'\\([\\*_`|])', lambda m: '\x00%d\x00' % ord(m.group(1)), t)
     t = re.sub(r'`([^`]+)`', r'<font name="Mono">\1</font>', t)
     t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
     # *italic* only when the opening star starts a word (so m_{e}* and ψ* stay literal stars)
@@ -641,7 +641,8 @@ def list_items(lines):
 
 def box_rows(block):
     """Contents of a note or panel box: markdown tables (a header row followed by a |---| row)
-    become real tables; everything else becomes paragraphs and list items."""
+    become real tables, ``` fences become code with its indentation kept; everything else
+    becomes paragraphs and list items."""
     out, text, i = [], [], 0
     while i < len(block):
         s = block[i].strip()
@@ -651,6 +652,17 @@ def box_rows(block):
             while i < len(block) and block[i].strip().startswith('|'):
                 rows.append(block[i]); i += 1
             out.append(make_table(rows, CW - 26)); out.append(Spacer(1, 3))
+            continue
+        if s.startswith('```'):
+            out += list_items(gather_list(text)); text = []; code = []; i += 1
+            while i < len(block) and not block[i].strip().startswith('```'):
+                code.append(block[i].rstrip()); i += 1
+            i += 1
+            t = Table([[Paragraph(inline_code(l) or '&nbsp;', S['code'])] for l in code], colWidths=[CW - 26])
+            t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), CODE_BG), ('LEFTPADDING', (0, 0), (-1, -1), 8),
+                                   ('TOPPADDING', (0, 0), (-1, -1), 1.2), ('BOTTOMPADDING', (0, 0), (-1, -1), 1.2),
+                                   ('TOPPADDING', (0, 0), (-1, 0), 5), ('BOTTOMPADDING', (0, -1), (-1, -1), 5)]))
+            out.append(t); out.append(Spacer(1, 3))
             continue
         text.append(block[i]); i += 1
     out += list_items(gather_list(text))
@@ -722,12 +734,21 @@ def build(src, out):
                 if title:   # title shares a cell with the first paragraph, so it is never left alone at the foot of a page
                     head = Paragraph(inline(title), S['notetitle'])
                     rows = [[head, rows[0]]] + rows[1:] if rows else [head]
-                story.append(bar_table(rows, NOTE_BG, GOLD)); story.append(Spacer(1, 8))
+                box = bar_table(rows, NOTE_BG, GOLD)
+                # start a box on a new page rather than leave its title and a line or two at the foot of this one
+                top = [f for r in rows[:2] for f in (r if isinstance(r, list) else [r])]
+                need = sum(f.wrap(CW - 22, 10000)[1] + 3 for f in top) + 8
+                if need < 420:
+                    story.append(CondPageBreak(need))
+                story.append(box); story.append(Spacer(1, 8))
         elif st.startswith('|'):
             flush(); rows = []
             while i < len(lines) and lines[i].strip().startswith('|'):
                 rows.append(lines[i]); i += 1
-            story.append(make_table(rows)); story.append(Spacer(1, 9))
+            table = make_table(rows); high = table.wrap(CW, 10000)[1]
+            if high < 160:   # a short table is not split across two pages
+                story.append(CondPageBreak(high + 2))
+            story.append(table); story.append(Spacer(1, 9))
             continue
         elif st.startswith('- ') or re.match(r'^\d+\.\s', st):
             flush(); block = []

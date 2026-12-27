@@ -365,62 +365,83 @@
     "modules": [
       {
         "num": 1,
-        "title": "Algorithm Analysis",
+        "title": "Introduction, Analysis of Algorithm Efficiency and Brute Force",
         "hours": 8,
         "topics": [
-          "Asymptotic Notations",
-          "Recurrence Relations"
+          "What is an algorithm; fundamentals of algorithmic problem solving",
+          "Analysis framework",
+          "Asymptotic notations and basic efficiency classes",
+          "Mathematical analysis of non-recursive algorithms",
+          "Mathematical analysis of recursive algorithms",
+          "Brute force: selection sort and bubble sort",
+          "Sequential search and brute-force string matching"
         ]
       },
       {
         "num": 2,
-        "title": "Divide & Conquer",
-        "hours": 10,
+        "title": "Exhaustive Search, Decrease-and-Conquer, Divide-and-Conquer",
+        "hours": 8,
         "topics": [
-          "Merge Sort",
-          "Quick Sort",
-          "Binary Search"
+          "Exhaustive search: travelling salesman problem and knapsack problem",
+          "Insertion sort",
+          "Topological sorting",
+          "Merge sort and quick sort",
+          "Binary tree traversals",
+          "Multiplication of large integers",
+          "Strassen's matrix multiplication"
         ]
       },
       {
         "num": 3,
-        "title": "Greedy Method",
+        "title": "Transform-and-Conquer and Space-Time Trade-offs",
         "hours": 8,
         "topics": [
-          "Knapsack",
-          "Job Sequencing",
-          "MST",
-          "Shortest Path"
+          "Balanced search trees: AVL trees and 2-3 trees",
+          "Heaps and heapsort",
+          "Sorting by counting: comparison counting sort",
+          "Input enhancement in string matching: Horspool's algorithm"
         ]
       },
       {
         "num": 4,
-        "title": "Dynamic Programming",
-        "hours": 10,
+        "title": "Dynamic Programming and the Greedy Method",
+        "hours": 8,
         "topics": [
-          "MCM",
-          "LCS",
-          "0/1 Knapsack",
-          "Floyd-Warshall"
+          "Dynamic programming: three basic examples",
+          "The knapsack problem and memory functions",
+          "Warshall's and Floyd's algorithms",
+          "Greedy method: Prim's algorithm and Kruskal's algorithm",
+          "Dijkstra's algorithm",
+          "Huffman trees and codes"
         ]
       },
       {
         "num": 5,
-        "title": "Backtracking & B&B",
+        "title": "Limitations of Algorithmic Power and Coping with Them",
         "hours": 8,
         "topics": [
-          "N-Queens",
-          "Graph Coloring",
-          "TSP"
+          "Decision trees",
+          "P, NP and NP-complete problems",
+          "Backtracking: n-queens problem and subset-sum problem",
+          "Branch-and-bound: knapsack problem",
+          "Approximation algorithms for NP-hard problems: knapsack problem"
         ]
       }
     ],
     "objectives": [
-      "Analyze algorithm complexity",
-      "Apply design techniques",
-      "Solve optimization problems"
+      "Learn the methods for analysing algorithms and evaluating their performance",
+      "Demonstrate the efficiency of algorithms using asymptotic notations",
+      "Solve problems using brute force, greedy, divide and conquer, decrease and conquer, transform and conquer, dynamic programming, backtracking, and branch and bound",
+      "Learn the concepts of the P and NP complexity classes"
     ],
-    "outcomes": []
+    "outcomes": [
+      "Apply asymptotic notation to analyse the time complexity of algorithms",
+      "Demonstrate divide-and-conquer and decrease-and-conquer approaches to computational problems",
+      "Use transform-and-conquer and dynamic programming to solve real-world or complex problems",
+      "Apply greedy and input enhancement methods to graph and string problems",
+      "Analyse various classes of problems (P, NP and NP-complete)",
+      "Illustrate backtracking, branch-and-bound and approximation methods"
+    ]
   },
   "BCS403": {
     "modules": [
