@@ -72,7 +72,7 @@ def beam(cap, L, sup, loads, V=None, M=None, names=(), dims=(), vl=(), ml=(), ma
             s = -1 if k == 'fixl' else 1
             a(f'line {n(z)} {n(yb - 14)} {n(z)} {n(yb + 15)}'); a(f'hatch {n(z)} {n(yb - 14)} {n(z + 7 * s)} {n(yb - 14)} {n(z + 7 * s)} {n(yb + 15)} {n(z)} {n(yb + 15)}')
     for x, t in names:
-        z = X(x); side = 9 if any(abs(x - s) < 1e-9 and k in ('pin', 'roller') for s, k in sup) else 3
+        z = X(x); side = 9 if any(abs(x - s) < 1e-9 and k in ('pin', 'roller') for s, k in sup) else -11 if any(abs(x - s) < 1e-9 and k == 'fixr' for s, k in sup) else 3
         a(f'text {n(z + side)} {n(yb - 10)} "{t}" left bold navy size=7.6')
     for x1, x2, t in dims:
         a(f'dim {n(X(x1))} {n(yd)} {n(X(x2))} {n(yd)} "{t}"')
@@ -212,3 +212,77 @@ def panel(x0, y0, w, h, xr, yr, xl='', yl='', curves=(), pts=(), fills=(), label
     if title:
         o += text(x0 + w / 2, y0 - 21, title, 'center', 7.5, 'bold')
     return o
+
+
+class Sk:
+    """sketch of a frame, truss, arch or cable: Sk(x0, y0, scale, nodes) maps data coordinates (m) to the drawing"""
+    def __init__(s, x0, y0, sc, nodes=None, sy=None):
+        s.x0, s.y0, s.s, s.t, s.nd = x0, y0, sc, sy or sc, nodes or {}
+
+    def p(s, q):
+        x, y = s.nd[q] if isinstance(q, str) else q
+        return s.x0 + x * s.s, s.y0 + y * s.t
+
+    def mem(s, *ends, sty='navy', joints=False):
+        o = []
+        for i, j in ends:
+            (a, b), (c, d) = s.p(i), s.p(j)
+            o.append(f'line {n(a)} {n(b)} {n(c)} {n(d)} {sty}')
+        if joints:
+            for q in sorted({k for e in ends for k in e}):
+                a, b = s.p(q)
+                o.append(f'circle {n(a)} {n(b)} 2 fill=white thin')
+        return o
+
+    def crv(s, pts, sty='navy'):
+        return ['pline ' + ' '.join(f'{n(a)} {n(b)}' for a, b in map(s.p, pts)) + ' ' + sty]
+
+    def sup(s, q, k):
+        x, y = s.p(q); o = []
+        if k in ('pin', 'roller'):
+            o.append(f'poly {n(x)} {n(y - 1.5)} {n(x - 6)} {n(y - 10.5)} {n(x + 6)} {n(y - 10.5)} thin fill=cream')
+            if k == 'roller':
+                o += [f'circle {n(x - 3)} {n(y - 12.5)} 1.8', f'circle {n(x + 3)} {n(y - 12.5)} 1.8']
+        elif k == 'fix':
+            o += [f'line {n(x - 12)} {n(y)} {n(x + 12)} {n(y)}', f'hatch {n(x - 12)} {n(y)} {n(x - 12)} {n(y - 7)} {n(x + 12)} {n(y - 7)} {n(x + 12)} {n(y)}']
+        elif k in ('fixl', 'fixr', 'pinl', 'pinr'):
+            d = -1 if k[-1] == 'l' else 1
+            if k[:3] == 'pin':
+                o.append(f'poly {n(x + 1.5 * d)} {n(y)} {n(x + 10 * d)} {n(y - 6)} {n(x + 10 * d)} {n(y + 6)} thin fill=cream'); x += 10 * d
+            o += [f'line {n(x)} {n(y - 12)} {n(x)} {n(y + 12)}', f'hatch {n(x)} {n(y - 12)} {n(x + 7 * d)} {n(y - 12)} {n(x + 7 * d)} {n(y + 12)} {n(x)} {n(y + 12)}']
+        return o
+
+    def load(s, q, d, t='', L=24, sty='red', gap=2, size=7.2):
+        """force acting at q in direction d (d, u, l, r); the arrow head touches the point"""
+        x, y = s.p(q); u, v = {'d': (0, -1), 'u': (0, 1), 'l': (-1, 0), 'r': (1, 0)}[d]
+        x1, y1, x2, y2 = x - u * (L + gap), y - v * (L + gap), x - u * gap, y - v * gap
+        o = [f'arrow {n(x1)} {n(y1)} {n(x2)} {n(y2)} {sty}']
+        if t:
+            o += {'d': text(x1, y1 + 3, t, 'center', size), 'u': text(x1, y1 - 9, t, 'center', size), 'l': text(x1 + 3, y1 - 2.6, t, 'left', size), 'r': text(x1 - 3, y1 - 2.6, t, 'right', size)}[d]
+        return o
+
+    def udl(s, a, b, t='', h=11, up=2, size=7.2):
+        (x1, y1), (x2, y2) = s.p(a), s.p(b); y = max(y1, y2) + up
+        o = [f'poly {n(x1)} {n(y)} {n(x2)} {n(y)} {n(x2)} {n(y + h)} {n(x1)} {n(y + h)} thin fill=blue']
+        k = max(2, round((x2 - x1) / 14))
+        o += [f'arrow {n(x1 + (x2 - x1) * i / k)} {n(y + h)} {n(x1 + (x2 - x1) * i / k)} {n(y)} thin' for i in range(k + 1)]
+        return o + (text((x1 + x2) / 2, y + h + 4, t, 'center', size) if t else [])
+
+    def lab(s, q, t, dx=0, dy=0, al='center', size=7.4, sty='bold'):
+        x, y = s.p(q)
+        return text(x + dx, y + dy - 2.6, t, al, size, sty)
+
+    def on(s, i, j, t, d=8, f=.5, size=7, sty='', al='center'):
+        """text beside member i-j at the fraction f, d to the left of the direction i to j"""
+        (a, b), (c, e) = s.p(i), s.p(j); L = math.hypot(c - a, e - b)
+        return text(a + (c - a) * f - (e - b) / L * d, b + (e - b) * f + (c - a) / L * d - 2.6, t, al, size, sty)
+
+    def dim(s, a, b, t):
+        (x1, y1), (x2, y2) = s.p(a), s.p(b)
+        return [f'dim {n(x1)} {n(y1)} {n(x2)} {n(y2)} "{t}"']
+
+    def bmd(s, i, j, pts, k, fill='pink'):
+        """bending moment diagram on the tension side: pts [(x, sagging M)] measured from i, k drawing units per unit of M"""
+        (a, b), (c, e) = s.p(i), s.p(j); L = math.hypot(c - a, e - b); u, v = (c - a) / L, (e - b) / L; l = pts[-1][0]
+        q = [(a, b)] + [(a + u * L * x / l + v * m * k, b + v * L * x / l - u * m * k) for x, m in pts] + [(c, e)]
+        return ['poly ' + ' '.join(f'{n(x)} {n(y)}' for x, y in q) + f' thin fill={fill}']
