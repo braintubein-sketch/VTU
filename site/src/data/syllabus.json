@@ -1,93 +1,4 @@
 {
-  "BPOPS103": {
-    "modules": [
-      {
-        "num": 1,
-        "title": "Introduction to C",
-        "hours": 8,
-        "topics": [
-          "Computer fundamentals",
-          "Algorithms",
-          "Flowcharts",
-          "C program structure",
-          "Data types",
-          "Variables",
-          "Constants",
-          "Operators",
-          "Expressions",
-          "Type conversion",
-          "I/O statements"
-        ]
-      },
-      {
-        "num": 2,
-        "title": "Control Structures",
-        "hours": 8,
-        "topics": [
-          "Decision making statements",
-          "if, if-else, nested if",
-          "switch-case",
-          "Loops",
-          "while, do-while, for",
-          "Break & continue",
-          "Nested loops",
-          "goto statement"
-        ]
-      },
-      {
-        "num": 3,
-        "title": "Arrays & Strings",
-        "hours": 8,
-        "topics": [
-          "One-dimensional arrays",
-          "Two-dimensional arrays",
-          "Multi-dimensional arrays",
-          "String handling",
-          "String functions",
-          "Array of strings",
-          "Sorting & searching"
-        ]
-      },
-      {
-        "num": 4,
-        "title": "Functions & Pointers",
-        "hours": 8,
-        "topics": [
-          "Function definition",
-          "Function declaration",
-          "Function call",
-          "Parameter passing",
-          "Recursion",
-          "Pointers",
-          "Pointer arithmetic",
-          "Pointers & arrays",
-          "Pointers & functions"
-        ]
-      },
-      {
-        "num": 5,
-        "title": "Structures & File Handling",
-        "hours": 8,
-        "topics": [
-          "Structure definition",
-          "Structure members",
-          "Array of structures",
-          "Nested structures",
-          "Structure & functions",
-          "Union",
-          "File operations",
-          "File handling functions"
-        ]
-      }
-    ],
-    "objectives": [
-      "Understand programming fundamentals",
-      "Learn C language constructs",
-      "Develop problem-solving skills",
-      "Write efficient C programs"
-    ],
-    "outcomes": []
-  },
   "BCS301": {
     "modules": [
       {
@@ -172,193 +83,235 @@
     "modules": [
       {
         "num": 1,
-        "title": "Digital Logic",
-        "hours": 10,
+        "title": "Introduction to Digital Design",
+        "hours": 8,
         "topics": [
-          "Boolean Algebra",
-          "Logic Gates",
-          "Combinational Circuits"
+          "Binary logic",
+          "Theorems and properties of Boolean algebra",
+          "Boolean functions and logic gates",
+          "The map method, four-variable map",
+          "Don't-care conditions",
+          "NAND and NOR implementation",
+          "Verilog model of a simple circuit"
         ]
       },
       {
         "num": 2,
-        "title": "Sequential Circuits",
+        "title": "Combinational and Sequential Logic",
         "hours": 8,
         "topics": [
-          "Flip-Flops",
-          "Counters",
-          "Registers",
-          "FSM"
+          "Combinational circuits and design procedure",
+          "Binary adder-subtractor",
+          "Decoders, encoders, multiplexers",
+          "HDL models of adder, multiplexer, encoder",
+          "Sequential circuits",
+          "Latches and flip-flops"
         ]
       },
       {
         "num": 3,
-        "title": "Memory Organization",
+        "title": "Basic Structure of Computers, Machine Instructions and Programs",
         "hours": 8,
         "topics": [
-          "RAM",
-          "ROM",
-          "Cache Memory",
-          "Virtual Memory"
+          "Functional units",
+          "Basic operational concepts",
+          "Bus structure",
+          "Processor clock and basic performance equation",
+          "Memory location and addresses",
+          "Memory operations",
+          "Instructions and instruction sequencing",
+          "Addressing modes"
         ]
       },
       {
         "num": 4,
-        "title": "CPU Organization",
-        "hours": 10,
+        "title": "Input/Output Organization and Memory",
+        "hours": 8,
         "topics": [
-          "Instruction Set",
-          "ALU",
-          "Control Unit",
-          "Pipelining"
+          "Accessing I/O devices",
+          "Interrupt hardware",
+          "Enabling and disabling interrupts",
+          "Handling multiple devices",
+          "Direct memory access and bus arbitration",
+          "Speed, size and cost of memory systems",
+          "Cache mapping functions"
         ]
       },
       {
         "num": 5,
-        "title": "I/O Organization",
-        "hours": 6,
+        "title": "Basic Processing Unit and Pipelining",
+        "hours": 8,
         "topics": [
-          "I/O Interface",
-          "DMA",
-          "Interrupts"
+          "Register transfers",
+          "Performing ALU operations",
+          "Fetching and storing a word in memory",
+          "Execution of a complete instruction",
+          "Basic concepts of pipelining",
+          "Role of cache memory",
+          "Pipeline performance"
         ]
       }
     ],
-    "objectives": [
-      "Design combinational circuits",
-      "Design sequential circuits",
-      "Understand CPU architecture",
-      "Analyze memory hierarchy"
-    ],
+    "objectives": [],
     "outcomes": []
   },
   "BCS303": {
     "modules": [
       {
         "num": 1,
-        "title": "OS Introduction",
+        "title": "Introduction to Operating Systems and System Structures",
         "hours": 8,
         "topics": [
-          "OS Structure",
-          "System Calls",
-          "Process Concept"
+          "What operating systems do",
+          "Computer system organization and architecture",
+          "Operating system structure and operations",
+          "Process, memory and storage management",
+          "Protection and security",
+          "Distributed and special-purpose systems",
+          "Operating system services",
+          "System calls and system programs",
+          "Virtual machines",
+          "System boot"
         ]
       },
       {
         "num": 2,
-        "title": "Process Management",
-        "hours": 10,
+        "title": "Process Management, Threads and Scheduling",
+        "hours": 8,
         "topics": [
-          "Scheduling",
-          "Synchronization",
-          "Deadlocks"
+          "Process concept",
+          "Process scheduling",
+          "Operations on processes",
+          "Inter-process communication",
+          "Multithreading models",
+          "Thread libraries and threading issues",
+          "Scheduling criteria and algorithms",
+          "Multiple-processor scheduling"
         ]
       },
       {
         "num": 3,
-        "title": "Memory Management",
-        "hours": 10,
+        "title": "Process Synchronization and Deadlocks",
+        "hours": 8,
         "topics": [
-          "Paging",
-          "Segmentation",
-          "Virtual Memory"
+          "The critical section problem",
+          "Peterson's solution",
+          "Synchronization hardware",
+          "Semaphores",
+          "Classical problems of synchronization",
+          "Deadlock characterization",
+          "Deadlock prevention and avoidance",
+          "Deadlock detection and recovery"
         ]
       },
       {
         "num": 4,
-        "title": "File Systems",
+        "title": "Memory Management and Virtual Memory",
         "hours": 8,
         "topics": [
-          "File Organization",
-          "Directory",
-          "Allocation Methods"
+          "Swapping",
+          "Contiguous memory allocation",
+          "Paging and structure of the page table",
+          "Segmentation",
+          "Demand paging",
+          "Copy-on-write",
+          "Page replacement",
+          "Allocation of frames",
+          "Thrashing"
         ]
       },
       {
         "num": 5,
-        "title": "I/O & Security",
-        "hours": 6,
+        "title": "File System, Secondary Storage and Protection",
+        "hours": 8,
         "topics": [
-          "Disk Scheduling",
-          "Protection",
-          "Security"
+          "File concept and access methods",
+          "Directory and disk structure",
+          "File system mounting and file sharing",
+          "File system implementation",
+          "Allocation methods",
+          "Free space management",
+          "Disk scheduling and disk management",
+          "Goals and principles of protection",
+          "Access matrix"
         ]
       }
     ],
-    "objectives": [
-      "Understand OS concepts",
-      "Analyze process scheduling",
-      "Implement memory management",
-      "Design file systems"
-    ],
+    "objectives": [],
     "outcomes": []
   },
   "BCS304": {
     "modules": [
       {
         "num": 1,
-        "title": "Introduction",
+        "title": "Introduction, Arrays, Structures and Stacks",
         "hours": 8,
         "topics": [
-          "Arrays",
-          "Structures",
-          "Pointers",
-          "Dynamic Memory"
+          "Classification of data structures",
+          "Data structure operations",
+          "Pointers and dynamic memory allocation",
+          "Dynamically allocated arrays",
+          "Structures and unions",
+          "Polynomials and sparse matrices",
+          "Strings",
+          "Stacks",
+          "Evaluation and conversion of expressions"
         ]
       },
       {
         "num": 2,
-        "title": "Stacks & Queues",
-        "hours": 10,
+        "title": "Queues and Linked Lists",
+        "hours": 8,
         "topics": [
-          "Stack ADT",
-          "Queue ADT",
-          "Applications",
-          "Expression Evaluation"
+          "Queues and circular queues",
+          "Queues using dynamic arrays",
+          "Multiple stacks and queues",
+          "Singly linked lists and chains",
+          "Linked stacks and queues",
+          "Polynomials with linked lists"
         ]
       },
       {
         "num": 3,
-        "title": "Linked Lists",
+        "title": "Linked Lists and Trees",
         "hours": 8,
         "topics": [
-          "Singly",
-          "Doubly",
-          "Circular Lists",
-          "Applications"
+          "Additional list operations",
+          "Sparse matrices",
+          "Doubly linked list",
+          "Binary trees",
+          "Binary tree traversals",
+          "Threaded binary trees"
         ]
       },
       {
         "num": 4,
-        "title": "Trees",
-        "hours": 10,
+        "title": "Trees and Graphs",
+        "hours": 8,
         "topics": [
-          "Binary Trees",
-          "BST",
-          "AVL Trees",
-          "B-Trees",
-          "Heaps"
+          "Binary search trees",
+          "Selection trees",
+          "Forests",
+          "Representation of disjoint sets",
+          "Counting binary trees",
+          "Graph abstract data type",
+          "Elementary graph operations"
         ]
       },
       {
         "num": 5,
-        "title": "Graphs",
-        "hours": 10,
+        "title": "Hashing, Priority Queues and Efficient Search Trees",
+        "hours": 8,
         "topics": [
-          "Representations",
-          "BFS",
-          "DFS",
-          "Shortest Path",
-          "MST"
+          "Static hashing",
+          "Dynamic hashing",
+          "Single and double ended priority queues",
+          "Leftist trees",
+          "Optimal binary search trees"
         ]
       }
     ],
-    "objectives": [
-      "Implement linear data structures",
-      "Apply tree structures",
-      "Implement graph algorithms",
-      "Analyze complexity"
-    ],
+    "objectives": [],
     "outcomes": []
   },
   "BCS401": {
@@ -534,238 +487,307 @@
     "modules": [
       {
         "num": 1,
-        "title": "Introduction",
+        "title": "Introduction to Databases and ER Modelling",
         "hours": 8,
         "topics": [
-          "DBMS Architecture",
-          "Data Models",
-          "ER Model"
+          "Characteristics and advantages of the database approach",
+          "Data models, schemas and instances",
+          "Three-schema architecture and data independence",
+          "Database languages and interfaces",
+          "Entity types and structural constraints",
+          "Weak entity types",
+          "ER diagrams",
+          "Specialization and generalization"
         ]
       },
       {
         "num": 2,
-        "title": "Relational Model",
-        "hours": 10,
+        "title": "Relational Model and Relational Algebra",
+        "hours": 8,
         "topics": [
-          "Relational Algebra",
-          "SQL",
-          "Constraints"
+          "Relational model concepts",
+          "Constraints and relational database schemas",
+          "Update operations and constraint violations",
+          "Unary and binary relational operations",
+          "Aggregate functions and grouping",
+          "ER-to-relational mapping"
         ]
       },
       {
         "num": 3,
-        "title": "Database Design",
-        "hours": 10,
+        "title": "Normalization and SQL",
+        "hours": 8,
         "topics": [
-          "Functional Dependencies",
-          "Normalization"
+          "Informal design guidelines",
+          "Functional dependencies",
+          "Second and third normal forms",
+          "Boyce-Codd normal form",
+          "Multivalued dependency and fourth normal form",
+          "Join dependencies and fifth normal form",
+          "SQL data definition and data types",
+          "Constraints and retrieval queries",
+          "INSERT, DELETE and UPDATE"
         ]
       },
       {
         "num": 4,
-        "title": "Transactions",
+        "title": "Advanced SQL and Transaction Processing",
         "hours": 8,
         "topics": [
-          "ACID",
-          "Concurrency Control",
-          "Recovery"
+          "Complex SQL retrieval queries",
+          "Assertions and triggers",
+          "Views",
+          "Transaction and system concepts",
+          "Desirable properties of transactions",
+          "Schedules based on recoverability",
+          "Serializability",
+          "Transaction support in SQL"
         ]
       },
       {
         "num": 5,
-        "title": "Storage & Indexing",
-        "hours": 6,
+        "title": "Concurrency Control and NoSQL",
+        "hours": 8,
         "topics": [
-          "File Organization",
-          "B+ Trees",
-          "Hashing"
+          "Two-phase locking",
+          "Timestamp ordering",
+          "Multiversion concurrency control",
+          "Validation techniques",
+          "Multiple granularity locking",
+          "The CAP theorem",
+          "Document-based systems and MongoDB",
+          "Key-value and column stores",
+          "Graph databases and Neo4j"
         ]
       }
     ],
-    "objectives": [
-      "Design databases",
-      "Write SQL queries",
-      "Apply normalization",
-      "Manage transactions"
-    ],
+    "objectives": [],
     "outcomes": []
   },
   "BCS501": {
     "modules": [
       {
         "num": 1,
-        "title": "SE Introduction",
-        "hours": 8,
+        "title": "Software Engineering and Process Models",
+        "hours": 10,
         "topics": [
-          "Software Process",
-          "Agile",
-          "Requirements"
+          "The nature of software",
+          "The unique nature of WebApps",
+          "Software engineering practice",
+          "Software myths",
+          "Waterfall model",
+          "Incremental and evolutionary models",
+          "Concurrent and specialized models",
+          "Unified process",
+          "Personal and team process models"
         ]
       },
       {
         "num": 2,
-        "title": "Design",
-        "hours": 10,
+        "title": "Understanding and Modelling Requirements",
+        "hours": 12,
         "topics": [
-          "System Design",
-          "UML",
-          "Design Patterns"
+          "Requirements engineering",
+          "Eliciting requirements",
+          "Developing use cases",
+          "Building the requirements model",
+          "Negotiating and validating requirements",
+          "Scenario-based modelling",
+          "Data modelling concepts",
+          "Class-based modelling",
+          "Flow oriented and behavioural modelling"
         ]
       },
       {
         "num": 3,
-        "title": "Testing",
-        "hours": 8,
+        "title": "Agile Development and Principles that Guide Practice",
+        "hours": 10,
         "topics": [
-          "Testing Strategies",
-          "Test Case Design"
+          "Agility and the cost of change",
+          "What is an agile process",
+          "Extreme programming (XP)",
+          "Other agile process models",
+          "Tool set for the agile process",
+          "Core principles",
+          "Principles that guide each framework activity"
         ]
       },
       {
         "num": 4,
-        "title": "Project Management",
+        "title": "Introduction to Project Management",
         "hours": 10,
         "topics": [
-          "Planning",
-          "Scheduling",
-          "Risk Management"
+          "Importance of project management",
+          "Contract management",
+          "Activities covered by software project management",
+          "Stakeholders and objectives",
+          "Business case",
+          "Project management life cycle",
+          "Traditional and modern practices",
+          "Cost-benefit evaluation",
+          "Risk evaluation"
         ]
       },
       {
         "num": 5,
-        "title": "Quality & Metrics",
-        "hours": 6,
+        "title": "Software Quality and Project Estimation",
+        "hours": 10,
         "topics": [
-          "Software Quality",
-          "Metrics",
-          "SCM"
+          "Importance of software quality",
+          "Defining software quality",
+          "Software quality models",
+          "Product and process quality management",
+          "Observations on estimation",
+          "Decomposition techniques",
+          "Empirical estimation models"
         ]
       }
     ],
-    "objectives": [
-      "Apply SE principles",
-      "Manage software projects",
-      "Ensure software quality"
-    ],
+    "objectives": [],
     "outcomes": []
   },
   "BCS502": {
     "modules": [
       {
         "num": 1,
-        "title": "Introduction",
-        "hours": 8,
+        "title": "Introduction and Physical Layer",
+        "hours": null,
         "topics": [
-          "Network Models",
-          "OSI",
-          "TCP/IP"
+          "Data communications",
+          "Networks and network types",
+          "Protocol layering",
+          "TCP/IP protocol suite",
+          "The OSI model",
+          "Guided and unguided media",
+          "Packet switching and its types"
         ]
       },
       {
         "num": 2,
         "title": "Data Link Layer",
-        "hours": 10,
+        "hours": null,
         "topics": [
-          "Framing",
-          "Error Control",
-          "MAC Protocols"
+          "Block coding and cyclic codes",
+          "Framing, flow control and error control",
+          "Data link layer protocols",
+          "High-level data link control",
+          "Random access",
+          "Controlled access",
+          "Checksum",
+          "Point-to-point protocol"
         ]
       },
       {
         "num": 3,
         "title": "Network Layer",
-        "hours": 10,
+        "hours": null,
         "topics": [
-          "IP Addressing",
-          "Routing Algorithms"
+          "Network layer services",
+          "IPv4 addresses",
+          "IPv4 and IPv6 datagrams",
+          "Distance vector, link state and path vector routing",
+          "RIP, OSPF and BGP",
+          "Multicast routing with MOSPF"
         ]
       },
       {
         "num": 4,
         "title": "Transport Layer",
-        "hours": 8,
+        "hours": null,
         "topics": [
-          "TCP",
-          "UDP",
-          "Congestion Control"
+          "Transport layer protocols",
+          "User datagram protocol",
+          "TCP services, features and segments",
+          "TCP connections",
+          "Flow control",
+          "Error control",
+          "Congestion control"
         ]
       },
       {
         "num": 5,
         "title": "Application Layer",
-        "hours": 6,
+        "hours": null,
         "topics": [
-          "HTTP",
-          "DNS",
-          "Email",
-          "Security"
+          "Client-server programming",
+          "World Wide Web and HTTP",
+          "FTP",
+          "Electronic mail",
+          "Domain name system",
+          "TELNET",
+          "Secure shell (SSH)"
         ]
       }
     ],
-    "objectives": [
-      "Understand network layers",
-      "Analyze protocols",
-      "Design networks"
-    ],
+    "objectives": [],
     "outcomes": []
   },
   "BCS503": {
     "modules": [
       {
         "num": 1,
-        "title": "Automata",
+        "title": "Finite Automata",
         "hours": 10,
         "topics": [
-          "DFA",
-          "NFA",
-          "Regular Expressions"
+          "Structural representations",
+          "Central concepts of automata theory",
+          "Deterministic finite automata",
+          "Nondeterministic finite automata",
+          "Text search",
+          "Finite automata with epsilon-transitions"
         ]
       },
       {
         "num": 2,
-        "title": "Context-Free",
+        "title": "Regular Expressions and Languages",
         "hours": 10,
         "topics": [
-          "CFG",
-          "PDA",
-          "Parsing"
+          "Regular expressions",
+          "Finite automata and regular expressions",
+          "Proving languages not to be regular",
+          "Closure properties",
+          "Equivalence and minimization of automata",
+          "Applications of regular expressions"
         ]
       },
       {
         "num": 3,
-        "title": "Turing Machines",
-        "hours": 8,
+        "title": "Context-Free Grammars and Pushdown Automata",
+        "hours": 10,
         "topics": [
-          "TM Design",
-          "Variants",
-          "Computability"
+          "Context-free grammars",
+          "Parse trees",
+          "Ambiguity in grammars and languages",
+          "Pushdown automata",
+          "The languages of a PDA",
+          "Equivalence of PDAs and CFGs",
+          "Deterministic pushdown automata"
         ]
       },
       {
         "num": 4,
-        "title": "Decidability",
-        "hours": 8,
+        "title": "Properties of Context-Free Languages",
+        "hours": 10,
         "topics": [
-          "Decidable & Undecidable Problems"
+          "Normal forms for context-free grammars",
+          "Pumping lemma for context-free languages",
+          "Closure properties of context-free languages"
         ]
       },
       {
         "num": 5,
-        "title": "Complexity",
-        "hours": 6,
+        "title": "Turing Machines and Undecidability",
+        "hours": 10,
         "topics": [
-          "P",
-          "NP",
-          "NP-Complete",
-          "Reductions"
+          "Problems that computers cannot solve",
+          "The Turing machine",
+          "Programming techniques",
+          "Extensions to the basic Turing machine",
+          "A language that is not recursively enumerable"
         ]
       }
     ],
-    "objectives": [
-      "Design automata",
-      "Analyze computability",
-      "Understand complexity classes"
-    ],
+    "objectives": [],
     "outcomes": []
   },
   "BCS601": {
@@ -944,546 +966,80 @@
       "CO5: Apply IoT concepts to develop real-world applications"
     ]
   },
-  "BCS702": {
-    "modules": [
-      {
-        "num": 1,
-        "title": "Introduction to Parallel Computing",
-        "hours": 8,
-        "topics": [
-          "Parallel Computing Basics",
-          "Flynn Classification",
-          "Parallel Architectures"
-        ]
-      },
-      {
-        "num": 2,
-        "title": "Parallel Algorithm Design",
-        "hours": 8,
-        "topics": [
-          "PRAM Model",
-          "Parallel Algorithm Design Techniques"
-        ]
-      },
-      {
-        "num": 3,
-        "title": "Programming Shared Memory",
-        "hours": 8,
-        "topics": [
-          "OpenMP",
-          "Thread Programming",
-          "Synchronization"
-        ]
-      },
-      {
-        "num": 4,
-        "title": "Programming Distributed Memory",
-        "hours": 8,
-        "topics": [
-          "MPI",
-          "Message Passing",
-          "Point-to-Point Communication"
-        ]
-      },
-      {
-        "num": 5,
-        "title": "GPU Computing",
-        "hours": 8,
-        "topics": [
-          "CUDA Programming",
-          "GPU Architecture",
-          "Parallel Patterns"
-        ]
-      }
-    ],
-    "objectives": [],
-    "outcomes": []
-  },
-  "BCS703": {
-    "modules": [
-      {
-        "num": 1,
-        "title": "Introduction",
-        "hours": 8,
-        "topics": [
-          "Attacks",
-          "Services",
-          "Mechanisms",
-          "Classical Encryption Techniques"
-        ]
-      },
-      {
-        "num": 2,
-        "title": "Symmetric Ciphers",
-        "hours": 10,
-        "topics": [
-          "Block Ciphers",
-          "DES",
-          "AES",
-          "Blowfish",
-          "Stream Ciphers"
-        ]
-      },
-      {
-        "num": 3,
-        "title": "Asymmetric Ciphers",
-        "hours": 10,
-        "topics": [
-          "RSA",
-          "Elliptic Curve",
-          "Key Management",
-          "Diffie-Hellman"
-        ]
-      },
-      {
-        "num": 4,
-        "title": "Hashing & MAC",
-        "hours": 8,
-        "topics": [
-          "MD5",
-          "SHA",
-          "Digital Signatures",
-          "Authentication Protocols"
-        ]
-      },
-      {
-        "num": 5,
-        "title": "Network Security",
-        "hours": 10,
-        "topics": [
-          "IPSec",
-          "Web Security",
-          "SSL/TLS",
-          "Firewalls",
-          "Intruders",
-          "Malicious Software"
-        ]
-      }
-    ],
-    "objectives": [],
-    "outcomes": []
-  },
-  "BESCK104E": {
-    "modules": [
-      {
-        "num": 1,
-        "title": "Semiconductor Diodes",
-        "hours": 8,
-        "topics": [
-          "PN junction diode",
-          "Zener diode",
-          "LED",
-          "Photodiode",
-          "Rectifiers and filters"
-        ]
-      },
-      {
-        "num": 2,
-        "title": "Bipolar Junction Transistors",
-        "hours": 10,
-        "topics": [
-          "BJT construction",
-          "Operation",
-          "Configurations",
-          "Biasing",
-          "Load line analysis"
-        ]
-      },
-      {
-        "num": 3,
-        "title": "Operational Amplifiers",
-        "hours": 10,
-        "topics": [
-          "Op-amp characteristics",
-          "Inverting and non-inverting amplifiers",
-          "Applications of op-amps"
-        ]
-      },
-      {
-        "num": 4,
-        "title": "Digital Electronics Basics",
-        "hours": 10,
-        "topics": [
-          "Number systems",
-          "Logic gates",
-          "Boolean algebra",
-          "Combinational circuits"
-        ]
-      },
-      {
-        "num": 5,
-        "title": "Sequential Circuits",
-        "hours": 8,
-        "topics": [
-          "Flip-flops",
-          "Registers",
-          "Counters",
-          "Introduction to microprocessors"
-        ]
-      }
-    ],
-    "objectives": [
-      "Understand semiconductor device operation",
-      "Learn amplifier circuit design",
-      "Study digital logic fundamentals",
-      "Apply electronics in computing systems"
-    ],
-    "outcomes": [
-      "Analyze semiconductor devices",
-      "Design basic amplifier circuits",
-      "Implement digital logic circuits",
-      "Interface electronic components"
-    ]
-  },
   "BEC303": {
     "modules": [
       {
         "num": 1,
-        "title": "Semiconductor Fundamentals",
-        "hours": 8,
+        "title": "Transistor Biasing, AC Models and Voltage Amplifiers",
+        "hours": null,
         "topics": [
-          "Crystal structure",
-          "Energy bands",
-          "Carrier concentration",
-          "Drift & diffusion",
-          "Continuity equation"
+          "Voltage divider bias",
+          "VDB load line and Q point",
+          "Two-supply emitter bias",
+          "Base biased and emitter biased amplifiers",
+          "AC beta and AC resistance of the emitter diode",
+          "H parameters",
+          "Voltage gain and loading effect",
+          "CC amplifier and output impedance"
         ]
       },
       {
         "num": 2,
-        "title": "PN Junction Diode",
-        "hours": 8,
+        "title": "MOSFET Biasing and Amplifiers",
+        "hours": null,
         "topics": [
-          "PN junction formation",
-          "Forward & reverse bias",
-          "I-V characteristics",
-          "Breakdown mechanisms",
-          "Diode applications"
+          "Fixing VGS and fixing VG",
+          "Drain-to-gate feedback resistor",
+          "Small signal equivalent circuit models",
+          "Transconductance",
+          "T equivalent circuit",
+          "CS amplifier with and without source resistance",
+          "Common gate amplifier",
+          "Source follower"
         ]
       },
       {
         "num": 3,
-        "title": "Bipolar Junction Transistor",
-        "hours": 10,
+        "title": "Op-amp Circuits, Oscillators and the 555 Timer",
+        "hours": null,
         "topics": [
-          "BJT operation",
-          "Current components",
-          "CB, CE, CC configurations",
-          "Biasing",
-          "Small signal model"
+          "Summing amplifier and D/A converter",
+          "Comparators with zero and non-zero reference",
+          "Comparator with hysteresis",
+          "Wien-bridge oscillator",
+          "RC phase shift oscillator",
+          "Colpitts, Hartley and crystal oscillators",
+          "555 timer: monostable and astable"
         ]
       },
       {
         "num": 4,
-        "title": "Field Effect Transistors",
-        "hours": 8,
+        "title": "Negative Feedback and Active Filters",
+        "hours": null,
         "topics": [
-          "JFET operation",
-          "MOSFET types",
-          "CMOS technology",
-          "Biasing",
-          "Small signal analysis"
+          "Four types of negative feedback",
+          "VCVS voltage gain",
+          "ICVS, VCIS and ICIS amplifiers",
+          "Ideal filter responses",
+          "First order stages",
+          "VCVS low pass and high pass filters",
+          "MFB bandpass filters",
+          "Bandstop filters"
         ]
       },
       {
         "num": 5,
-        "title": "Special Devices",
-        "hours": 6,
+        "title": "Power Amplifiers and Thyristors",
+        "hours": null,
         "topics": [
-          "Zener diode",
-          "Tunnel diode",
-          "Photodiode",
-          "LED",
-          "Solar cell",
-          "SCR"
-        ]
-      }
-    ],
-    "objectives": [
-      "Understand semiconductor physics",
-      "Analyze electronic devices",
-      "Design basic circuits"
-    ],
-    "outcomes": []
-  },
-  "BEC502": {
-    "modules": [
-      {
-        "num": 1,
-        "title": "DFT & FFT",
-        "hours": 10,
-        "topics": [
-          "Discrete Fourier Transform",
-          "Properties",
-          "Radix-2 FFT algorithms"
-        ]
-      },
-      {
-        "num": 2,
-        "title": "IIR Filters",
-        "hours": 10,
-        "topics": [
-          "Butterworth",
-          "Chebyshev",
-          "Impulse invariance",
-          "Bilinear transformation"
-        ]
-      },
-      {
-        "num": 3,
-        "title": "FIR Filters",
-        "hours": 10,
-        "topics": [
-          "Windowing techniques",
-          "Frequency sampling",
-          "Linear phase properties"
-        ]
-      },
-      {
-        "num": 4,
-        "title": "Structures",
-        "hours": 8,
-        "topics": [
-          "Direct",
-          "Cascade",
-          "Parallel forms for IIR and FIR"
-        ]
-      },
-      {
-        "num": 5,
-        "title": "Adaptive Filters",
-        "hours": 8,
-        "topics": [
-          "LMS algorithm",
-          "Applications in noise cancellation and echo removal"
-        ]
-      }
-    ],
-    "objectives": [],
-    "outcomes": []
-  },
-  "BEC701": {
-    "modules": [
-      {
-        "num": 1,
-        "title": "Microwave Transmission Lines",
-        "hours": 8,
-        "topics": [
-          "Transmission Lines",
-          "Smith Chart",
-          "Impedance Matching"
-        ]
-      },
-      {
-        "num": 2,
-        "title": "Microwave Components",
-        "hours": 8,
-        "topics": [
-          "Waveguides",
-          "Microwave Junctions",
-          "Ferrite Devices"
-        ]
-      },
-      {
-        "num": 3,
-        "title": "Microwave Tubes",
-        "hours": 8,
-        "topics": [
-          "Klystron",
-          "Magnetron",
-          "TWT",
-          "BWO"
-        ]
-      },
-      {
-        "num": 4,
-        "title": "Antenna Fundamentals",
-        "hours": 8,
-        "topics": [
-          "Antenna Parameters",
-          "Radiation Pattern",
-          "Types of Antennas"
-        ]
-      },
-      {
-        "num": 5,
-        "title": "Antenna Arrays",
-        "hours": 8,
-        "topics": [
-          "Array Factor",
-          "Linear Arrays",
-          "Planar Arrays"
-        ]
-      }
-    ],
-    "objectives": [],
-    "outcomes": []
-  },
-  "BEC702": {
-    "modules": [
-      {
-        "num": 1,
-        "title": "Introduction to Networks",
-        "hours": 8,
-        "topics": [
-          "Network Models",
-          "OSI",
-          "TCP/IP",
-          "Network Topologies"
-        ]
-      },
-      {
-        "num": 2,
-        "title": "Data Link Layer",
-        "hours": 8,
-        "topics": [
-          "Framing",
-          "Error Control",
-          "Flow Control",
-          "MAC Protocols"
-        ]
-      },
-      {
-        "num": 3,
-        "title": "Network Layer",
-        "hours": 8,
-        "topics": [
-          "IP Addressing",
-          "Subnetting",
-          "Routing Algorithms"
-        ]
-      },
-      {
-        "num": 4,
-        "title": "Transport Layer",
-        "hours": 8,
-        "topics": [
-          "TCP",
-          "UDP",
-          "Congestion Control"
-        ]
-      },
-      {
-        "num": 5,
-        "title": "Application Layer",
-        "hours": 8,
-        "topics": [
-          "HTTP",
-          "DNS",
-          "Email Protocols",
-          "Network Security"
-        ]
-      }
-    ],
-    "objectives": [],
-    "outcomes": []
-  },
-  "BEE701": {
-    "modules": [
-      {
-        "num": 1,
-        "title": "Protective Relays",
-        "hours": 8,
-        "topics": [
-          "Relay Classification",
-          "Operating Principles",
-          "Relay Characteristics"
-        ]
-      },
-      {
-        "num": 2,
-        "title": "Overcurrent Protection",
-        "hours": 8,
-        "topics": [
-          "Overcurrent Relays",
-          "Time-Current Characteristics",
-          "Coordination"
-        ]
-      },
-      {
-        "num": 3,
-        "title": "Distance Protection",
-        "hours": 8,
-        "topics": [
-          "Distance Relays",
-          "Impedance Relay",
-          "Mho Relay"
-        ]
-      },
-      {
-        "num": 4,
-        "title": "Generator and Transformer Protection",
-        "hours": 8,
-        "topics": [
-          "Differential Protection",
-          "Buchholz Relay",
-          "REF Protection"
-        ]
-      },
-      {
-        "num": 5,
-        "title": "Circuit Breakers",
-        "hours": 8,
-        "topics": [
-          "Arc Interruption",
-          "Types of CBs",
-          "Testing of CBs"
-        ]
-      }
-    ],
-    "objectives": [],
-    "outcomes": []
-  },
-  "BEE702": {
-    "modules": [
-      {
-        "num": 1,
-        "title": "Fundamentals of Electric Drives",
-        "hours": 8,
-        "topics": [
-          "Drive Components",
-          "Load Characteristics",
-          "Motor Selection"
-        ]
-      },
-      {
-        "num": 2,
-        "title": "DC Motor Drives",
-        "hours": 8,
-        "topics": [
-          "DC Choppers",
-          "Converter Fed DC Drives",
-          "Speed Control"
-        ]
-      },
-      {
-        "num": 3,
-        "title": "Induction Motor Drives",
-        "hours": 8,
-        "topics": [
-          "Variable Voltage Drives",
-          "V/f Control",
-          "Vector Control"
-        ]
-      },
-      {
-        "num": 4,
-        "title": "Synchronous Motor Drives",
-        "hours": 8,
-        "topics": [
-          "PMSM",
-          "BLDC Motors",
-          "Control Strategies"
-        ]
-      },
-      {
-        "num": 5,
-        "title": "Industrial Applications",
-        "hours": 8,
-        "topics": [
-          "Paper Mills",
-          "Textile",
-          "Steel Industry Applications"
+          "Amplifier terms and two load lines",
+          "Class A operation",
+          "Class B push-pull emitter follower",
+          "Class C operation",
+          "The four layer diode",
+          "SCR and SCR phase control",
+          "Bidirectional thyristors",
+          "IGBTs"
         ]
       }
     ],
@@ -1494,169 +1050,74 @@
     "modules": [
       {
         "num": 1,
-        "title": "Properties & Statics",
-        "hours": 10,
+        "title": "Fluid Properties and Fluid Statics",
+        "hours": null,
         "topics": [
-          "Viscosity",
-          "Surface tension",
-          "Pressure measurement",
-          "Manometers"
+          "Properties of fluids",
+          "Viscosity, surface tension and capillarity",
+          "Pascal's law",
+          "Absolute, gauge and vacuum pressure",
+          "Manometers",
+          "Total pressure and centre of pressure"
         ]
       },
       {
         "num": 2,
-        "title": "Fluid Kinematics",
-        "hours": 10,
+        "title": "Fluid Kinematics, Laminar and Turbulent Flow",
+        "hours": null,
         "topics": [
-          "Streamlines",
+          "Types of flow",
+          "Stream, path and streak lines",
+          "Velocity potential and stream function",
           "Continuity equation",
-          "Acceleration",
-          "Potential flow"
+          "Rotation, vorticity and circulation",
+          "Flow through a circular pipe",
+          "Flow between parallel plates",
+          "Poiseuille equation"
         ]
       },
       {
         "num": 3,
-        "title": "Fluid Dynamics",
-        "hours": 10,
+        "title": "Fluid Dynamics and Losses in Pipes",
+        "hours": null,
         "topics": [
-          "Bernoulli's equation",
+          "Momentum equation",
+          "Impact of jets",
           "Euler's equation",
-          "Venturimeter",
-          "Orificemeter"
+          "Bernoulli's theorem",
+          "Venturi meter, orifice meter and pitot tube",
+          "Notches",
+          "Major and minor losses",
+          "Pipes in series and parallel"
         ]
       },
       {
         "num": 4,
-        "title": "Laminar & Turbulent Flow",
-        "hours": 8,
+        "title": "Flow over Bodies and Dimensional Analysis",
+        "hours": null,
         "topics": [
-          "Reynolds number",
-          "Hagen-Poiseuille",
-          "Boundary layer theory"
+          "Development of the boundary layer",
+          "Lift and drag",
+          "Boundary layer separation and its control",
+          "Dimensional homogeneity",
+          "Rayleigh method",
+          "Buckingham Pi theorem",
+          "Dimensionless numbers",
+          "Similitude"
         ]
       },
       {
         "num": 5,
-        "title": "Flow through Pipes",
-        "hours": 10,
+        "title": "Compressible Flow and Introduction to CFD",
+        "hours": null,
         "topics": [
-          "Darcy-Weisbach",
-          "Minor losses",
-          "Pipes in parallel and series"
-        ]
-      }
-    ],
-    "objectives": [],
-    "outcomes": []
-  },
-  "BME701": {
-    "modules": [
-      {
-        "num": 1,
-        "title": "Introduction to FEM",
-        "hours": 8,
-        "topics": [
-          "FEM Basics",
-          "Variational Methods",
-          "Weighted Residual Methods"
-        ]
-      },
-      {
-        "num": 2,
-        "title": "One-Dimensional Problems",
-        "hours": 8,
-        "topics": [
-          "1D Element",
-          "Shape Functions",
-          "Assembly",
-          "Boundary Conditions"
-        ]
-      },
-      {
-        "num": 3,
-        "title": "Two-Dimensional Problems",
-        "hours": 8,
-        "topics": [
-          "CST",
-          "LST Elements",
-          "Isoparametric Formulation"
-        ]
-      },
-      {
-        "num": 4,
-        "title": "Dynamic Analysis",
-        "hours": 8,
-        "topics": [
-          "Mass Matrix",
-          "Free Vibration",
-          "Transient Analysis"
-        ]
-      },
-      {
-        "num": 5,
-        "title": "Heat Transfer and Fluid Flow",
-        "hours": 8,
-        "topics": [
-          "Steady State Heat Transfer",
-          "Convection",
-          "Fluid Flow"
-        ]
-      }
-    ],
-    "objectives": [],
-    "outcomes": []
-  },
-  "BME702": {
-    "modules": [
-      {
-        "num": 1,
-        "title": "Hydraulic Systems",
-        "hours": 8,
-        "topics": [
-          "Hydraulic Principles",
-          "Fluid Properties",
-          "Pascal's Law"
-        ]
-      },
-      {
-        "num": 2,
-        "title": "Hydraulic Components",
-        "hours": 8,
-        "topics": [
-          "Pumps",
-          "Actuators",
-          "Valves",
-          "Accumulators"
-        ]
-      },
-      {
-        "num": 3,
-        "title": "Hydraulic Circuit Design",
-        "hours": 8,
-        "topics": [
-          "Circuit Symbols",
-          "Circuit Design",
-          "Speed Control"
-        ]
-      },
-      {
-        "num": 4,
-        "title": "Pneumatic Systems",
-        "hours": 8,
-        "topics": [
-          "Pneumatic Principles",
-          "Air Preparation",
-          "Compressors"
-        ]
-      },
-      {
-        "num": 5,
-        "title": "Pneumatic Circuits",
-        "hours": 8,
-        "topics": [
-          "Pneumatic Valves",
-          "Circuit Design",
-          "Electro-Pneumatics"
+          "Speed of sound",
+          "Isentropic flow with area change",
+          "Stagnation and sonic properties",
+          "Normal and oblique shocks",
+          "Flow through nozzles",
+          "Necessity and limitations of CFD",
+          "Applications of CFD"
         ]
       }
     ],
@@ -3252,5 +2713,2134 @@
       "Understand the construction, operation, V and inverted V curves of synchronous motors",
       "Understand the construction and operation of universal motor, AC servomotor, linear induction motor, PMSM, SRM and BLDC motors"
     ]
+  },
+  "BCS306A": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Overview of Java, Data Types, Operators and Control Statements",
+        "hours": null,
+        "topics": [
+          "The three OOP principles",
+          "Lexical issues and keywords",
+          "Primitive types and variables",
+          "Type conversion and casting",
+          "Arrays",
+          "Operators and precedence",
+          "Selection statements",
+          "Iteration statements",
+          "Jump statements"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Classes and Methods",
+        "hours": null,
+        "topics": [
+          "Class fundamentals",
+          "Declaring objects",
+          "Constructors and the this keyword",
+          "Garbage collection",
+          "Overloading methods",
+          "Objects as parameters",
+          "Recursion",
+          "Access control",
+          "static and final",
+          "Nested and inner classes"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Inheritance and Interfaces",
+        "hours": null,
+        "topics": [
+          "Inheritance basics",
+          "Using super",
+          "Multilevel hierarchy",
+          "Method overriding",
+          "Dynamic method dispatch",
+          "Abstract classes",
+          "final with inheritance",
+          "The Object class",
+          "Interfaces, default, static and private methods"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Packages and Exceptions",
+        "hours": null,
+        "topics": [
+          "Packages and member access",
+          "Importing packages",
+          "Exception types",
+          "try and catch",
+          "Multiple catch clauses",
+          "throw, throws and finally",
+          "Built-in exceptions",
+          "Creating your own exceptions",
+          "Chained exceptions"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Multithreading, Enumerations and Autoboxing",
+        "hours": null,
+        "topics": [
+          "The Java thread model",
+          "Creating threads",
+          "isAlive() and join()",
+          "Thread priorities",
+          "Synchronization",
+          "Interthread communication",
+          "Suspending, resuming and stopping threads",
+          "Enumerations",
+          "Type wrappers",
+          "Autoboxing"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS306B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Overview of C++, Classes and Objects",
+        "hours": 5,
+        "topics": [
+          "Object-oriented programming",
+          "General form of a C++ program",
+          "Friend functions and friend classes",
+          "Inline functions",
+          "Parameterized constructors",
+          "Static class members",
+          "Scope resolution operator",
+          "Passing and returning objects"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Arrays, Pointers, Overloading and Copy Constructors",
+        "hours": 6,
+        "topics": [
+          "Arrays of objects",
+          "Pointers to objects",
+          "The this pointer",
+          "Pointers to derived types",
+          "Function overloading",
+          "Overloading constructors",
+          "Copy constructors",
+          "Default function arguments"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Operator Overloading and Inheritance",
+        "hours": 6,
+        "topics": [
+          "Member operator functions",
+          "Operator overloading using a friend function",
+          "Overloading new and delete",
+          "Base-class access control",
+          "Protected members",
+          "Multiple base classes",
+          "Constructors, destructors and inheritance",
+          "Virtual base classes"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Virtual Functions, Polymorphism and Templates",
+        "hours": 5,
+        "topics": [
+          "Virtual functions",
+          "Pure virtual functions",
+          "Early and late binding",
+          "Generic functions",
+          "Generic classes",
+          "typename and export"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Exception Handling and C++ I/O",
+        "hours": 6,
+        "topics": [
+          "Exception handling fundamentals",
+          "Derived-class exceptions",
+          "C++ streams and classes",
+          "Formatted I/O",
+          "Opening and closing a file",
+          "Reading and writing text files",
+          "Detecting EOF"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS405A": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Fundamentals of Logic",
+        "hours": 8,
+        "topics": [
+          "Basic connectives and truth tables",
+          "Laws of logic",
+          "Rules of inference",
+          "Quantifiers",
+          "Definitions and proofs of theorems"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Properties of the Integers and Counting",
+        "hours": 8,
+        "topics": [
+          "Mathematical induction",
+          "The well ordering principle",
+          "Recursive definitions",
+          "Rules of sum and product",
+          "Permutations",
+          "Combinations and the binomial theorem",
+          "Combinations with repetition"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Relations and Functions",
+        "hours": 8,
+        "topics": [
+          "Cartesian products and relations",
+          "One-to-one and onto functions",
+          "The pigeonhole principle",
+          "Composition and inverse functions",
+          "Zero-one matrices and directed graphs",
+          "Partial orders and Hasse diagrams",
+          "Equivalence relations and partitions"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Inclusion-Exclusion and Recurrence Relations",
+        "hours": 8,
+        "topics": [
+          "Principle of inclusion and exclusion",
+          "Generalizations of the principle",
+          "Derangements",
+          "Rook polynomials",
+          "First order linear recurrence relation",
+          "Second order linear homogeneous recurrence relation"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Introduction to Group Theory",
+        "hours": 8,
+        "topics": [
+          "Klein 4-group",
+          "Additive group of integers modulo n",
+          "Multiplicative group of integers modulo p",
+          "Permutation groups",
+          "Properties of groups",
+          "Subgroups and cyclic groups",
+          "Cosets and Lagrange's theorem"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS405B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Graphs",
+        "hours": 8,
+        "topics": [
+          "Finite, infinite and bipartite graphs",
+          "Incidence and degree",
+          "Isolated and pendant vertices",
+          "Isomorphism and sub-graphs",
+          "Walks, paths and circuits",
+          "Connected and disconnected graphs"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Eulerian and Hamiltonian Graphs",
+        "hours": 8,
+        "topics": [
+          "Euler graphs",
+          "Operations on graphs",
+          "Hamiltonian paths and circuits",
+          "Travelling salesman problem",
+          "Types of digraphs",
+          "Digraphs and binary relations"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Trees and Connectivity",
+        "hours": 8,
+        "topics": [
+          "Properties of trees",
+          "Distance and centres in a tree",
+          "Rooted and binary trees",
+          "Counting trees",
+          "Spanning trees",
+          "Vertex and edge connectivity",
+          "Cut sets and cut vertices",
+          "Fundamental circuits"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Planar Graphs and Graph Representations",
+        "hours": 8,
+        "topics": [
+          "Kuratowski's theorem",
+          "Representations of planar graphs",
+          "Euler's theorem",
+          "Geometric dual",
+          "Adjacency matrix",
+          "Incidence matrix",
+          "Circuit and path matrices"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Graph Colouring",
+        "hours": 8,
+        "topics": [
+          "Chromatic number",
+          "Chromatic polynomial",
+          "Matchings",
+          "Coverings",
+          "Four colour and five colour problems",
+          "Greedy colouring algorithm"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS405C": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Vector Calculus",
+        "hours": 8,
+        "topics": [
+          "Functions of several variables",
+          "Partial differentials",
+          "Gradients of vector-valued functions",
+          "Gradients of matrices",
+          "Identities for computing gradients",
+          "Linearization and multivariate Taylor series"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Applications of Vector Calculus",
+        "hours": 8,
+        "topics": [
+          "Backpropagation and automatic differentiation",
+          "Gradients in a deep network",
+          "Gradient of quadratic cost",
+          "Descending the gradient of cost",
+          "Gradient of mean squared error"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Convex Optimization 1",
+        "hours": 8,
+        "topics": [
+          "Local and global optima",
+          "Convex sets and functions",
+          "Separating hyperplanes",
+          "Hessian matrix in optimization",
+          "Gradient descent",
+          "3-point search",
+          "Fibonacci search"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Convex Optimization 2",
+        "hours": 8,
+        "topics": [
+          "Method of steepest ascent and descent",
+          "Newton-Raphson method",
+          "Gradient descent",
+          "Mini-batch gradient descent",
+          "Stochastic gradient descent"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Advanced Optimization",
+        "hours": 8,
+        "topics": [
+          "Momentum-based gradient descent",
+          "Adagrad",
+          "RMSprop",
+          "Adam",
+          "Convergence to critical points",
+          "Saddle-point methods"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS405D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Vector Spaces",
+        "hours": 8,
+        "topics": [
+          "Vector spaces and subspaces",
+          "Linear combinations and linear spans",
+          "Row space and column space",
+          "Linear dependence and independence",
+          "Basis and dimension",
+          "Coordinates"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Linear Transformations",
+        "hours": 8,
+        "topics": [
+          "Linear mappings",
+          "Geometric linear transformations",
+          "Kernel and image",
+          "Rank-nullity theorem",
+          "Matrix representation",
+          "Singular and non-singular transformations",
+          "Invertible transformations"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Eigenvalues and Eigenvectors",
+        "hours": 8,
+        "topics": [
+          "Polynomials of matrices",
+          "Applications of the Cayley-Hamilton theorem",
+          "Eigen spaces",
+          "Characteristic and minimal polynomials of block matrices",
+          "Jordan canonical form"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Inner Product Spaces",
+        "hours": 8,
+        "topics": [
+          "Inner products",
+          "Length and orthogonality",
+          "Orthogonal sets and bases",
+          "Projections",
+          "Gram-Schmidt process",
+          "QR factorization",
+          "Least squares problem"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Optimization Techniques in Linear Algebra",
+        "hours": 8,
+        "topics": [
+          "Orthogonal diagonalization of symmetric matrices",
+          "Quadratic forms",
+          "Hessian matrix",
+          "Method of steepest descent",
+          "Singular value decomposition",
+          "Principal component analysis"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS515A": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Graphics Systems and Models",
+        "hours": null,
+        "topics": [
+          "Applications of computer graphics",
+          "A graphics system",
+          "Physical and synthetic images",
+          "The synthetic-camera model",
+          "The programmer's interface",
+          "Graphics architectures",
+          "Programmable pipelines"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Input and Interaction",
+        "hours": null,
+        "topics": [
+          "Input devices",
+          "Clients and servers",
+          "Display lists",
+          "Display lists and modelling",
+          "Event-driven input",
+          "Menus"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Geometric Objects and Transformations",
+        "hours": null,
+        "topics": [
+          "Frames in OpenGL",
+          "Modelling a coloured cube",
+          "Affine transformations",
+          "Rotation, translation and scaling",
+          "Homogeneous coordinates",
+          "Concatenation of transformations"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Viewing, Lighting and Shading",
+        "hours": null,
+        "topics": [
+          "Classical and computer viewing",
+          "Viewing with a computer",
+          "Light and matter",
+          "Light sources",
+          "The Phong lighting model",
+          "Polygonal shading"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "From Vertices to Fragments",
+        "hours": null,
+        "topics": [
+          "Basic implementation strategies",
+          "Cohen-Sutherland clipping",
+          "Liang-Barsky clipping",
+          "DDA algorithm",
+          "Bresenham's line algorithm",
+          "Parallel line algorithms",
+          "Midpoint circle algorithm"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS515B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction and Intelligent Agents",
+        "hours": null,
+        "topics": [
+          "What is AI",
+          "The state of the art",
+          "Agents and environments",
+          "Concept of rationality",
+          "The nature of environments",
+          "The structure of agents"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Problem Solving by Searching",
+        "hours": null,
+        "topics": [
+          "Problem-solving agents",
+          "Example problems",
+          "Searching for solutions",
+          "Uninformed search strategies"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Informed Search and Logical Agents",
+        "hours": null,
+        "topics": [
+          "Informed search strategies",
+          "Heuristic functions",
+          "Knowledge-based agents",
+          "The Wumpus world",
+          "Propositional logic",
+          "Reasoning patterns in propositional logic"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "First Order Logic",
+        "hours": null,
+        "topics": [
+          "Syntax and semantics",
+          "Using first order logic",
+          "Knowledge engineering",
+          "Propositional and first order inference",
+          "Unification",
+          "Forward chaining"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Inference and Classical Planning",
+        "hours": null,
+        "topics": [
+          "Backward chaining",
+          "Resolution",
+          "Definition of classical planning",
+          "Planning as state-space search",
+          "Planning graphs"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS515C": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Unix and Files",
+        "hours": null,
+        "topics": [
+          "Unix architecture and features",
+          "POSIX and the Single Unix Specification",
+          "Basic Unix commands",
+          "Internal and external commands",
+          "Organization of files",
+          "The PATH variable",
+          "Absolute and relative pathnames",
+          "Directory and file commands"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "File Attributes, Shell and Shell Programming",
+        "hours": null,
+        "topics": [
+          "The ls command",
+          "Changing file permissions",
+          "Wild cards",
+          "Redirection and pipes",
+          "Regular expressions with grep and egrep",
+          "Shell variables and .profile",
+          "test, if, while, for and case",
+          "Positional parameters",
+          "here document and trap"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "File I/O and the Process Environment",
+        "hours": null,
+        "topics": [
+          "Unix standardization and implementations",
+          "open, read, write, close and fcntl",
+          "Directory functions",
+          "Process termination",
+          "Memory layout of a C program",
+          "Shared libraries",
+          "Environment variables",
+          "setjmp and longjmp"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Process Control and IPC",
+        "hours": null,
+        "topics": [
+          "fork, vfork, exit and wait",
+          "Race conditions",
+          "exec functions",
+          "Pipes, popen and pclose",
+          "Coprocesses",
+          "FIFOs",
+          "Message queues",
+          "Semaphores",
+          "Shared memory"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Signals and Daemon Processes",
+        "hours": null,
+        "topics": [
+          "Signal concepts and functions",
+          "kill, raise, alarm and pause",
+          "Signal sets",
+          "sigprocmask and sigaction",
+          "Job-control signals",
+          "Daemon characteristics",
+          "Coding rules",
+          "Error logging",
+          "Client-server model"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS515D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Characterization of Distributed Systems and Remote Invocation",
+        "hours": null,
+        "topics": [
+          "Focus on resource sharing",
+          "Challenges",
+          "Request-reply protocols",
+          "Remote procedure call",
+          "Remote method invocation"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Distributed File Systems and Name Services",
+        "hours": null,
+        "topics": [
+          "File service architecture",
+          "Name services",
+          "The domain name system",
+          "Directory services"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Time and Global States",
+        "hours": null,
+        "topics": [
+          "Clocks, events and process states",
+          "Synchronizing physical clocks",
+          "Logical time and logical clocks",
+          "Global states"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Coordination and Agreement",
+        "hours": null,
+        "topics": [
+          "Distributed mutual exclusion",
+          "Elections",
+          "Agreement in group communication",
+          "Consensus and related problems"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Distributed Transactions and Replication",
+        "hours": null,
+        "topics": [
+          "Flat and nested distributed transactions",
+          "Atomic commit protocols",
+          "Concurrency control in distributed transactions",
+          "Distributed deadlocks",
+          "Transaction recovery",
+          "Introduction to replication"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC302": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Principles of Combinational Logic",
+        "hours": null,
+        "topics": [
+          "Canonical forms",
+          "Switching equations from truth tables",
+          "Karnaugh maps up to 4 variables",
+          "Quine-McCluskey minimization",
+          "Quine-McCluskey with don't care terms"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "MSI Components and Programmable Logic Devices",
+        "hours": null,
+        "topics": [
+          "Binary adders and subtractors",
+          "Comparators",
+          "Decoders",
+          "Encoders",
+          "Multiplexers",
+          "Programmable logic devices"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Flip-Flops and their Applications",
+        "hours": null,
+        "topics": [
+          "Master-slave SR and JK flip-flops",
+          "Characteristic equations",
+          "Registers",
+          "Binary ripple counters",
+          "Synchronous binary counters",
+          "Shift-register counters",
+          "Design of synchronous mod-n counters"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Introduction to Verilog and Data Flow Description",
+        "hours": null,
+        "topics": [
+          "Structure of a Verilog module",
+          "Operators",
+          "Data types",
+          "Styles of description",
+          "Structure of data flow description"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Behavioural and Structural Description",
+        "hours": null,
+        "topics": [
+          "Variable assignment",
+          "Sequential statements",
+          "Loop statements",
+          "Behavioural description of multiplexers",
+          "Organization of structural description",
+          "Ripple carry adder"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC304": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Basic Concepts",
+        "hours": null,
+        "topics": [
+          "Practical sources",
+          "Source transformations",
+          "Star-delta transformation",
+          "Loop and node analysis with dependent and independent sources"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Network Theorems",
+        "hours": null,
+        "topics": [
+          "Superposition",
+          "Millman's theorem",
+          "Thevenin's and Norton's theorems",
+          "Maximum power transfer theorem"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Transient Behaviour and Initial Conditions",
+        "hours": null,
+        "topics": [
+          "Behaviour of circuit elements under switching",
+          "Initial and final conditions in RL, RC and RLC circuits",
+          "AC and DC excitation"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Laplace Transformation and Applications",
+        "hours": null,
+        "topics": [
+          "Solution of networks",
+          "Step, ramp and impulse responses",
+          "Waveform synthesis"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Two Port Networks and Resonance",
+        "hours": null,
+        "topics": [
+          "Z, Y, h and transmission parameters",
+          "Relationship between parameter sets",
+          "Series resonance",
+          "Q-factor, selectivity and bandwidth",
+          "Parallel resonance"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC306A": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Semiconductors",
+        "hours": null,
+        "topics": [
+          "Bonding forces in solids",
+          "Energy bands",
+          "Direct and indirect semiconductors",
+          "Electrons and holes",
+          "Intrinsic and extrinsic materials",
+          "Conductivity and mobility",
+          "Hall effect"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "PN Junctions and Optoelectronic Devices",
+        "hours": null,
+        "topics": [
+          "Forward and reverse biased junctions",
+          "Zener and avalanche breakdown",
+          "Rectifiers",
+          "Photodiodes",
+          "Solar cells and photodetectors",
+          "Light emitting diodes"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Bipolar Junction Transistor",
+        "hours": null,
+        "topics": [
+          "Fundamentals of BJT operation",
+          "BJT fabrication",
+          "Ebers-Moll model",
+          "Switching operation",
+          "Drift in the base region",
+          "Base narrowing",
+          "Avalanche breakdown"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Field Effect Transistors",
+        "hours": null,
+        "topics": [
+          "pn JFET operation",
+          "Equivalent circuit and frequency limitations",
+          "Two-terminal MOS structure",
+          "Capacitance-voltage characteristics",
+          "MOSFET structure and current-voltage characteristics"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Fabrication and Integrated Circuits",
+        "hours": null,
+        "topics": [
+          "Thermal oxidation",
+          "Diffusion",
+          "Ion implantation",
+          "Chemical vapour deposition",
+          "Photolithography and etching",
+          "Metallization",
+          "Evolution of ICs",
+          "CMOS process integration"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC402": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Random Variables and Processes",
+        "hours": null,
+        "topics": [
+          "Conditional probability",
+          "Random variables",
+          "Moments",
+          "Random processes",
+          "Mean, correlation and covariance",
+          "Autocorrelation and cross-correlation functions",
+          "Gaussian process"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Amplitude Modulation",
+        "hours": null,
+        "topics": [
+          "Modulation index",
+          "Sidebands and the frequency domain",
+          "AM power",
+          "Single sideband modulation",
+          "Diode, transistor and collector modulators",
+          "Diode detector",
+          "Lattice modulator",
+          "Frequency division multiplexing"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Frequency Modulation and Receivers",
+        "hours": null,
+        "topics": [
+          "Principles of FM and PM",
+          "Modulation index and sidebands",
+          "Noise suppression effects of FM",
+          "FM versus AM",
+          "Voltage controlled oscillators",
+          "Slope detectors",
+          "Phase locked loops",
+          "Superheterodyne receiver",
+          "Mixing principles"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Digital Representation of Analog Signals",
+        "hours": null,
+        "topics": [
+          "The sampling process",
+          "Pulse amplitude modulation",
+          "Time division multiplexing",
+          "Pulse position modulation",
+          "Quantization",
+          "Pulse code modulation",
+          "Line codes",
+          "Differential encoding"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Baseband Transmission and Noise",
+        "hours": null,
+        "topics": [
+          "Intersymbol interference",
+          "Eye pattern",
+          "Nyquist criterion",
+          "Baseband M-ary PAM",
+          "Signal to noise ratio",
+          "External and internal noise",
+          "Noise in cascade stages"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC403": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Control Systems",
+        "hours": null,
+        "topics": [
+          "Types of control systems",
+          "Effect of feedback",
+          "Differential equations of mechanical systems",
+          "Electrical systems",
+          "Analogous systems"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Block Diagrams and Signal Flow Graphs",
+        "hours": null,
+        "topics": [
+          "Transfer functions",
+          "Block diagram algebra",
+          "Signal flow graphs"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Time Response of Feedback Control Systems",
+        "hours": null,
+        "topics": [
+          "Standard test signals",
+          "Unit step response of first and second order systems",
+          "Time response specifications",
+          "Steady state errors and error constants",
+          "PI, PD and PID controllers"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Stability Analysis",
+        "hours": null,
+        "topics": [
+          "Concepts of stability",
+          "Routh stability criterion",
+          "Relative stability",
+          "Root locus concepts",
+          "Construction of root loci"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Frequency Domain Analysis and State Variables",
+        "hours": null,
+        "topics": [
+          "Correlation between time and frequency response",
+          "Bode plots",
+          "Nyquist stability criterion",
+          "State, state variables and state models",
+          "Solution of state equations"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEE302": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Basic Concepts",
+        "hours": null,
+        "topics": [
+          "Active and passive elements",
+          "Ideal and practical sources",
+          "Star-delta transformation",
+          "Network reduction",
+          "Mesh and node voltage methods",
+          "Super-mesh and super-node analysis",
+          "Duality"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Network Theorems",
+        "hours": null,
+        "topics": [
+          "Superposition theorem",
+          "Thevenin's theorem",
+          "Norton's theorem",
+          "Maximum power transfer theorem"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Resonant Circuits and Transient Analysis",
+        "hours": null,
+        "topics": [
+          "Series and parallel RLC resonance",
+          "Resonant frequency, bandwidth and quality factor",
+          "Behaviour of elements under switching",
+          "Initial conditions",
+          "Transients in RL and RC circuits"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Laplace Transformation",
+        "hours": null,
+        "topics": [
+          "Laplace transformation",
+          "Initial and final value theorems",
+          "Solution of electrical circuits"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Unbalanced Three Phase Systems and Two Port Networks",
+        "hours": null,
+        "topics": [
+          "3-wire and 4-wire systems",
+          "Real and reactive power",
+          "Open circuit impedance parameters",
+          "Short circuit admittance parameters",
+          "Transmission parameters"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEE303": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Diode Circuits, Transistor Biasing and Stabilization",
+        "hours": null,
+        "topics": [
+          "Clipping and clamping circuits",
+          "Operating point and load line",
+          "Fixed, emitter stabilized and collector-to-base bias",
+          "Voltage divider bias",
+          "Stability factors",
+          "Bias compensation",
+          "Transistor switching circuits"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Transistor at Low Frequencies and Frequency Response",
+        "hours": null,
+        "topics": [
+          "Hybrid model and h-parameters",
+          "Single stage amplifier analysis",
+          "Miller's theorem and its dual",
+          "Effect of capacitors on frequency response",
+          "Miller effect capacitance",
+          "Hybrid-pi model",
+          "Multistage frequency effects"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Multistage and Feedback Amplifiers",
+        "hours": null,
+        "topics": [
+          "Cascade connection",
+          "CASCODE stage",
+          "Darlington connection",
+          "Classification of feedback amplifiers",
+          "Characteristics of negative feedback",
+          "Input and output resistance with feedback"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Power Amplifiers and Oscillators",
+        "hours": null,
+        "topics": [
+          "Class A, B, AB and C amplifiers",
+          "Harmonic distortion",
+          "Cross-over distortion",
+          "Positive feedback",
+          "RC phase shift and Wien bridge oscillators",
+          "Hartley and Colpitts oscillators",
+          "Crystal oscillator"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "FETs",
+        "hours": null,
+        "topics": [
+          "Construction and characteristics of JFET",
+          "Enhancement and depletion MOSFET",
+          "Fixed, self and voltage divider biasing",
+          "Analysis and design of JFET and MOSFET amplifiers"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEE304": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Single Phase Transformers",
+        "hours": null,
+        "topics": [
+          "Principle, types and construction",
+          "EMF equation",
+          "Equivalent circuit",
+          "Phasor diagrams on no load and on load",
+          "Losses and efficiency",
+          "Open circuit and short circuit tests",
+          "Sumpner's test",
+          "Voltage regulation"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Three Phase Transformers, Parallel Operation and Auto Transformers",
+        "hours": null,
+        "topics": [
+          "Constructional features",
+          "Star and delta connections",
+          "Conditions for parallel operation",
+          "Load sharing",
+          "Autotransformer and copper economy",
+          "No-load and on-load tap changing"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Synchronous Generators",
+        "hours": null,
+        "topics": [
+          "Construction and working",
+          "Armature windings and winding factors",
+          "EMF equation",
+          "Harmonics",
+          "Armature reaction and synchronous reactance",
+          "Short circuit ratio",
+          "Voltage regulation by EMF and MMF methods"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Salient Pole Generators and Performance",
+        "hours": null,
+        "topics": [
+          "Effects of saliency",
+          "Two-reaction theory",
+          "Parallel operation and load sharing",
+          "Synchronization",
+          "Power angle characteristic",
+          "Capability curve",
+          "Hunting and damper windings"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Wind and Solar Power Generators",
+        "hours": null,
+        "topics": [
+          "Components of a wind energy conversion system",
+          "Horizontal and vertical axis generators",
+          "Principle of the solar cell",
+          "Solar photovoltaic system",
+          "Advantages and disadvantages"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEE402": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Power System, Overhead Lines and Insulators",
+        "hours": null,
+        "topics": [
+          "Structure of the electric power system",
+          "Advantages of higher voltage transmission",
+          "Line conductors",
+          "Bundled conductors",
+          "Sag calculation",
+          "Vibration dampers",
+          "Types of insulators",
+          "String efficiency",
+          "Arcing horns"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Line Parameters",
+        "hours": null,
+        "topics": [
+          "Resistance, inductance and capacitance",
+          "Inductance of single and three phase lines",
+          "Transposed and double circuit lines",
+          "GMR and GMD",
+          "Capacitance of single and three phase lines"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Performance of Transmission Lines",
+        "hours": null,
+        "topics": [
+          "Short, medium and long lines",
+          "Line regulation",
+          "Ferranti effect",
+          "Nominal T and nominal pi circuits",
+          "Equivalent circuit of a long line",
+          "ABCD constants"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Corona and Underground Cables",
+        "hours": null,
+        "topics": [
+          "Disruptive and visual critical voltages",
+          "Corona loss and its reduction",
+          "Types of cables",
+          "Insulation resistance",
+          "Thermal rating",
+          "Grading of cables",
+          "Dielectric loss",
+          "AC and DC cables"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Distribution",
+        "hours": null,
+        "topics": [
+          "Radial, parallel and loop feeders",
+          "Three phase 4-wire and single phase 2-wire systems",
+          "AC distributors with concentrated loads",
+          "Effect of disconnection of neutral",
+          "Reliability and power quality"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEE403": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "8051 Microcontroller Basics",
+        "hours": null,
+        "topics": [
+          "Microcontrollers and embedded processors",
+          "Block diagram and pins of the 8051",
+          "PSW and flag bits",
+          "Register banks and stack",
+          "Internal memory",
+          "Special function registers",
+          "External ROM and RAM",
+          "Addressing modes"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Assembly Programming and Instructions",
+        "hours": null,
+        "topics": [
+          "Assembling and running a program",
+          "Data types and directives",
+          "Arithmetic and logic instructions",
+          "Jump, loop and call instructions",
+          "I/O port programming"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "8051 Programming in C and Timers",
+        "hours": null,
+        "topics": [
+          "Data types and time delay",
+          "I/O programming",
+          "Logic operations",
+          "Data conversion",
+          "Data serialization",
+          "Timer programming",
+          "Counter programming"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Serial Port and Interrupt Programming",
+        "hours": null,
+        "topics": [
+          "Basics of serial communication",
+          "RS232 connection",
+          "Serial port programming",
+          "8051 interrupts",
+          "Timer, external and serial interrupts",
+          "Interrupt priority"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Interfacing and Motor Control",
+        "hours": null,
+        "topics": [
+          "LCD and keyboard interfacing",
+          "ADC 0808 and serial ADC",
+          "DAC interfacing",
+          "Sensors and signal conditioning",
+          "Relays and optoisolators",
+          "Stepper and DC motor with PWM",
+          "8255 interfacing"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME302": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Foundry: Patterns, Moulding and Cores",
+        "hours": null,
+        "topics": [
+          "Classification of manufacturing processes",
+          "Pattern types, materials and allowances",
+          "Base sand, binders and additives",
+          "Moulding machines",
+          "Green sand, shell, CO2 and investment moulds",
+          "Cores",
+          "Gating and risers"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Melting Furnaces, Metal Mould Casting and Defects",
+        "hours": null,
+        "topics": [
+          "Pit, resistance, induction and electric arc furnaces",
+          "Cupola furnace",
+          "Gravity and pressure die casting",
+          "Centrifugal, squeeze, slush and continuous casting",
+          "Casting defects and remedies"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Metal Forming Processes",
+        "hours": null,
+        "topics": [
+          "Elastic and plastic deformation",
+          "Yield criteria",
+          "Hot and cold working",
+          "Forging, rolling, extrusion and wire drawing",
+          "Blanking, piercing and bending",
+          "Compound and progressive dies",
+          "High energy rate forming"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Joining Processes",
+        "hours": null,
+        "topics": [
+          "Gas welding and flame characteristics",
+          "Manual metal arc welding",
+          "Gas tungsten arc welding",
+          "Gas metal arc welding",
+          "Submerged arc welding"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Weldability, Defects and Allied Processes",
+        "hours": null,
+        "topics": [
+          "Weldability of materials",
+          "Distortion, shrinkage and residual stresses",
+          "Welding defects and remedies",
+          "Soldering, brazing and adhesive bonding",
+          "Resistance welding",
+          "Friction stir welding"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME303": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Structure of Materials",
+        "hours": null,
+        "topics": [
+          "Classification of materials",
+          "Atomic bonding",
+          "Crystal lattice and unit cell",
+          "Planes and directions",
+          "Atomic packing factor",
+          "Voids",
+          "Bragg's law",
+          "Point, line and surface defects",
+          "Slip and twinning"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Physical Metallurgy",
+        "hours": null,
+        "topics": [
+          "Solid solutions and Hume-Rothery rules",
+          "Diffusion mechanisms",
+          "Fick's laws",
+          "Gibbs phase rule",
+          "Isomorphous systems",
+          "Eutectic, eutectoid and peritectic reactions",
+          "Lever rule",
+          "Iron-carbon diagram"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Nucleation, Heat Treatment and Strengthening",
+        "hours": null,
+        "topics": [
+          "Homogeneous and heterogeneous nucleation",
+          "Annealing, normalizing, hardening and tempering",
+          "Nitriding and cyaniding",
+          "Induction and flame hardening",
+          "TTT diagram",
+          "Recovery, recrystallization and grain growth",
+          "Strengthening mechanisms"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Surface Coating and Powder Metallurgy",
+        "hours": null,
+        "topics": [
+          "Electro-plating",
+          "Chemical vapour deposition",
+          "Physical vapour deposition",
+          "High velocity oxy-fuel coating",
+          "Powder production",
+          "Powder characterization",
+          "Compaction and sintering",
+          "Applications of powder metallurgy"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Engineering Materials and Selection",
+        "hours": null,
+        "topics": [
+          "Grey cast iron and steel",
+          "Copper, brass and bronze",
+          "Composite materials and reinforcements",
+          "MMC, CMC and PMC",
+          "Types of design",
+          "Materials data",
+          "Material property charts",
+          "Material indices"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME304": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Fundamental Concepts, Temperature, Work and Heat",
+        "hours": null,
+        "topics": [
+          "System boundary and control surface",
+          "Zeroth law of thermodynamics",
+          "Temperature scales and measurement",
+          "Gas thermometers and thermocouples",
+          "Thermodynamic definition of work",
+          "Displacement work on p-V diagrams",
+          "Shaft and electrical work",
+          "Heat"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "First Law of Thermodynamics",
+        "hours": null,
+        "topics": [
+          "Joule's experiments",
+          "First law for cyclic and non-cyclic processes",
+          "Energy as a property",
+          "Steady flow energy equation"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Second Law of Thermodynamics and Entropy",
+        "hours": null,
+        "topics": [
+          "Heat engine and heat pump",
+          "Kelvin-Planck and Clausius statements",
+          "Equivalence of the two statements",
+          "Carnot cycle",
+          "Clausius inequality",
+          "Entropy as a property",
+          "Principle of increase in entropy"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Availability and Pure Substances",
+        "hours": null,
+        "topics": [
+          "Available and unavailable energy",
+          "Maximum useful work",
+          "Irreversibility",
+          "P-T and P-V diagrams",
+          "Triple point and critical point",
+          "Dryness fraction",
+          "T-S and H-S diagrams",
+          "Steam tables",
+          "Throttling and separating calorimeters"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Ideal Gases, Real Gases and Thermodynamic Relations",
+        "hours": null,
+        "topics": [
+          "Dalton's law of partial pressures",
+          "Amagat's law of additive volumes",
+          "Air-water mixtures",
+          "Van der Waals equation",
+          "Beattie-Bridgeman equation",
+          "Law of corresponding states",
+          "Compressibility factor",
+          "Maxwell's equations",
+          "TdS equations"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME402": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Metal Cutting and Lathe",
+        "hours": null,
+        "topics": [
+          "Orthogonal and oblique cutting",
+          "Tool signature",
+          "Chip formation and shear angle",
+          "Merchant circle diagram",
+          "Cutting tool materials",
+          "Parts and accessories of a lathe",
+          "Lathe operations",
+          "Turret and capstan lathes"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Milling, Shaping, Drilling and Grinding",
+        "hours": null,
+        "topics": [
+          "Up milling and down milling",
+          "Classification of milling machines",
+          "Simple, compound and differential indexing",
+          "Shaper, slotter and planer mechanisms",
+          "Drilling machines and drill nomenclature",
+          "Machining time",
+          "Cylindrical, surface and centreless grinding"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Thermal Aspects, Tool Wear and Machinability",
+        "hours": null,
+        "topics": [
+          "Heat generation in metal cutting",
+          "Measurement of cutting temperature",
+          "Crater wear and flank wear",
+          "Tool-life criteria",
+          "Tool materials and coatings",
+          "Machinability",
+          "Cutting fluids"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Metrology, Standards, Limits and Fits",
+        "hours": null,
+        "topics": [
+          "Objectives of metrology",
+          "Wavelength standard",
+          "Line and end standards",
+          "Slip gauges",
+          "Interchangeability and selective assembly",
+          "Limits, tolerances and Indian standards",
+          "Types of fits"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Gauges, Comparators and Angular Measurement",
+        "hours": null,
+        "topics": [
+          "Taylor's principle",
+          "GO and NO GO gauges",
+          "Plug, ring and snap gauges",
+          "Mechanical comparators",
+          "Sigma comparator",
+          "Solex air gauge",
+          "LVDT",
+          "Bevel protractor",
+          "Sine bar and angle gauges"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCV302": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Surveying and Distance Measurement",
+        "hours": null,
+        "topics": [
+          "Importance of surveying",
+          "Control, topographical, cadastral and hydrographic surveys",
+          "Chain, compass and plane table surveying",
+          "Tapes and laser distance meter",
+          "Electronic distance measurement"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Levelling, Theodolite and Total Station",
+        "hours": null,
+        "topics": [
+          "Mean sea level and bench marks",
+          "Dumpy level and plane of collimation method",
+          "Horizontal and vertical angles with a theodolite",
+          "Parts and advantages of a total station",
+          "Area and volume with a total station"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Contours, Sections and Coordinate Survey",
+        "hours": null,
+        "topics": [
+          "Characteristics and uses of contours",
+          "Contouring methods",
+          "Plotting contours in CAD",
+          "Longitudinal and cross sections",
+          "Coordinates with a total station",
+          "Data transfer and plotting"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Curves, Areas, Volumes and Construction Surveying",
+        "hours": null,
+        "topics": [
+          "Horizontal curve by Rankine's method",
+          "Compound and reverse curves",
+          "Transition and vertical curves",
+          "Trapezoidal and Simpson's rules",
+          "Prismoidal formula",
+          "Earthwork volumes",
+          "Setting out buildings"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "GPS, Drone Surveying and Remote Sensing",
+        "hours": null,
+        "topics": [
+          "Space, control and user segments",
+          "Absolute and differential positioning",
+          "GAGAN system",
+          "Types of GPS receivers",
+          "Drone platforms and sensors",
+          "Process of drone surveying",
+          "Remote sensing and GIS"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCV303": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Earth Science in Engineering",
+        "hours": 7,
+        "topics": [
+          "Earth's internal structure",
+          "Plate tectonics",
+          "Earthquakes and seismic zonation",
+          "Volcanic eruptions",
+          "Landslides and preventive measures",
+          "Tsunami",
+          "Cyclones"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Earth Materials in Construction",
+        "hours": 5,
+        "topics": [
+          "Rock-forming and ore minerals",
+          "Physical properties of minerals",
+          "Types, structure and texture of rocks",
+          "Decorative stones and railway ballast",
+          "Dressing of stones",
+          "Requirements of good building stones"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Earth Surface Process and Resources",
+        "hours": 7,
+        "topics": [
+          "Types and causes of weathering",
+          "Soil profile and mineralogy",
+          "Types of soil",
+          "Black cotton soil and lateritic soil",
+          "Weathering of monumental rocks",
+          "Soil classification by grain size"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Surface and Subsurface Investigation",
+        "hours": 7,
+        "topics": [
+          "Dip and strike",
+          "Outcrop problems",
+          "Borehole data",
+          "Faults, folds, unconformities and joints",
+          "Significance in tunnel, dam and reservoir projects"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Modern Tools and Geophysical Methods",
+        "hours": 5,
+        "topics": [
+          "Rocks as aquifers",
+          "Water-bearing properties of rocks",
+          "Coefficient of permeability",
+          "Electrical resistivity meter",
+          "Depth of water table",
+          "Seismic studies"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCV304": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Water Demand and Characteristics",
+        "hours": null,
+        "topics": [
+          "Need for protected water supply",
+          "Types of water demand",
+          "Per capita demand",
+          "Peak factor",
+          "Design period",
+          "Population forecasting",
+          "Physico-chemical characteristics",
+          "Sampling"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Water Treatment",
+        "hours": null,
+        "topics": [
+          "Unit flow diagrams",
+          "Aeration",
+          "Sedimentation and settling tanks",
+          "Coagulation and flocculation",
+          "Slow sand, rapid sand and pressure filters",
+          "Design of filters"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Disinfection, Softening and Wastewater",
+        "hours": null,
+        "topics": [
+          "Methods of disinfection",
+          "Breakpoint chlorination",
+          "Lime soda and zeolite processes",
+          "Types of sewerage systems",
+          "Wastewater characteristics",
+          "BOD"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Wastewater Treatment Process",
+        "hours": null,
+        "topics": [
+          "Flow diagram for municipal wastewater",
+          "Screens",
+          "Grit chamber",
+          "Oil and grease removal",
+          "Primary and secondary settling tanks",
+          "Activated sludge process"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Attached Growth Systems and Sludge",
+        "hours": null,
+        "topics": [
+          "Trickling filters",
+          "Bio-towers and rotating biological contactors",
+          "Stabilization ponds",
+          "Oxidation ditch",
+          "Aerobic and anaerobic sludge digesters",
+          "Equalization",
+          "Thickeners and drying beds"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCV402": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Fluid Properties and Hydrostatics",
+        "hours": null,
+        "topics": [
+          "Compressibility, surface tension and capillarity",
+          "Pascal's law",
+          "Hydrostatic law",
+          "Simple and differential manometers",
+          "Total pressure and centre of pressure"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Kinematics and Dynamics of Flow",
+        "hours": null,
+        "topics": [
+          "Types of flow",
+          "Continuity equation",
+          "Velocity potential and stream function",
+          "Flow nets",
+          "Euler's equation of motion",
+          "Bernoulli's equation",
+          "Venturimeter, orifice meter and pitot tube"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Orifices, Notches and Flow through Pipes",
+        "hours": null,
+        "topics": [
+          "Orifices and mouthpieces",
+          "Hydraulic coefficients",
+          "Rectangular, triangular and Cipolletti notches",
+          "Major and minor losses",
+          "Pipes in series and parallel",
+          "Equivalent pipe",
+          "Water hammer and surge tanks"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Open Channel Hydraulics",
+        "hours": null,
+        "topics": [
+          "Classification of flow",
+          "Most economical channel sections",
+          "Uniform flow",
+          "Specific energy",
+          "Hydraulic jump",
+          "Gradually varied flow"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Impact of Jets, Turbines and Pumps",
+        "hours": null,
+        "topics": [
+          "Momentum equation",
+          "Jet on stationary and moving curved vanes",
+          "Pelton wheel",
+          "Francis turbine",
+          "Centrifugal pumps: work done and efficiency",
+          "Multi-stage pumps"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCV403": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Highway Alignment and Geometric Design",
+        "hours": null,
+        "topics": [
+          "Modes of transportation",
+          "Jayakar Committee recommendations",
+          "Road classification and patterns",
+          "Engineering surveys",
+          "Cross-sectional elements",
+          "Sight distances",
+          "Superelevation and extra widening",
+          "Transition curves",
+          "Summit and valley curves"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Highway Materials, Pavements and Drainage",
+        "hours": null,
+        "topics": [
+          "Properties of aggregates, subgrade and bitumen",
+          "Bituminous mixes",
+          "Flexible and rigid pavements",
+          "Joints in rigid pavement",
+          "Critical stresses",
+          "Surface and subsurface drainage",
+          "Cross drainage structures"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Traffic Engineering",
+        "hours": null,
+        "topics": [
+          "Road user and vehicular characteristics",
+          "PIEV theory",
+          "Volume, speed, delay, parking and accident studies",
+          "Origin and destination studies",
+          "PCU concept",
+          "Traffic signs",
+          "Signal design by IRC method",
+          "Types of intersections"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Railway Engineering",
+        "hours": null,
+        "topics": [
+          "Permanent way",
+          "Gauges",
+          "Coning of wheels",
+          "Rails and rail defects",
+          "Sleepers and ballast",
+          "Fittings and fasteners",
+          "Points and crossings",
+          "Stations and yards",
+          "Metro and high speed trains"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Airport Engineering",
+        "hours": null,
+        "topics": [
+          "Layout and site selection",
+          "Aircraft characteristics",
+          "Airport classification",
+          "Runway orientation by wind rose",
+          "Basic runway length and corrections",
+          "Taxiway design",
+          "Exit taxiway"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
   }
 }
