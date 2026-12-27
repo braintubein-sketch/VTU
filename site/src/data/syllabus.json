@@ -2782,5 +2782,158 @@
       "Use Fourier transforms to analyse continuous-time signals and apply Z-transform techniques to solve difference equations.",
       "Apply discrete and continuous probability distributions in engineering, and test hypotheses."
     ]
+  },
+  "BME301": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Simple Stress and Strain",
+        "hours": 8,
+        "topics": [
+          "Stress-strain relations for brittle and ductile materials, Poisson's ratio, volumetric strain",
+          "Elastic constants and the relations between them, generalised Hooke's law",
+          "Stresses in simple and compound bars",
+          "Resilience",
+          "Gradual, sudden, impact and shock loads",
+          "Thermal stresses"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Bi-axial Stress System, Thick and Thin Cylinders",
+        "hours": 8,
+        "topics": [
+          "Plane stress, stresses on inclined sections",
+          "Principal stresses and maximum shear stresses",
+          "Mohr's circle for plane stress",
+          "Thin cylinders: hoop stress, longitudinal stress, change in dimensions and volume",
+          "Thick cylinders: Lame's equations"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Bending Moment and Shear Force",
+        "hours": 8,
+        "topics": [
+          "Types of beams, supports, loads and reactions",
+          "Shear force and bending moment, sign conventions",
+          "Relation between load, shear force and bending moment",
+          "Diagrams for point loads, UDL, UVL and couples",
+          "Point of contraflexure"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Bending and Shear Stresses in Beams",
+        "hours": 8,
+        "topics": [
+          "Theory of simple bending, assumptions, neutral axis",
+          "Section modulus of rectangular, circular, I, T and channel sections",
+          "Design of simple beam sections",
+          "Shear stress formula",
+          "Shear stress distribution in rectangular, circular, triangular, I and T sections"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Torsion of Circular Shafts and Columns",
+        "hours": 8,
+        "topics": [
+          "Pure torsion, assumptions, torsion equation",
+          "Polar modulus, torsional rigidity",
+          "Power transmitted by solid and hollow shafts",
+          "Long and short columns, Euler's formula for different end conditions",
+          "Rankine's formula"
+        ]
+      }
+    ],
+    "objectives": [
+      "Learn the basic concepts of stress, strain and the elastic constants.",
+      "Analyse bars, cylinders, beams, shafts and columns under different loads.",
+      "Draw shear force and bending moment diagrams and use them in design."
+    ],
+    "outcomes": [
+      "Find the simple, compound and thermal stresses and strains in members.",
+      "Analyse plane stress and pressure vessels.",
+      "Draw shear force and bending moment diagrams for different loads.",
+      "Find bending and shear stresses in beams.",
+      "Analyse shafts in torsion and columns under axial load."
+    ]
+  },
+  "BCV301": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Simple Stresses and Strains",
+        "hours": 8,
+        "topics": [
+          "Properties of materials, stress, strain, Hooke's law, Poisson's ratio, stress-strain diagram for structural steel",
+          "Principle of superposition",
+          "Total elongation of tapering bars of circular and rectangular section",
+          "Composite sections, volumetric strain",
+          "Elastic constants and the relations between them",
+          "Thermal stresses, compound bars",
+          "Simple shear"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Bending Moment and Shear Force Diagrams",
+        "hours": 8,
+        "topics": [
+          "Types of beams, loads and supports",
+          "Shear force and bending moment, sign conventions",
+          "Relation between loading, shear force and bending moment",
+          "Diagrams for cantilever, simply supported and overhanging beams with point loads, UDL, UVL and couples"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Bending and Shear Stresses in Beams, Torsion",
+        "hours": 8,
+        "topics": [
+          "Theory of simple bending, bending equation",
+          "Modulus of rupture, section modulus, flexural rigidity",
+          "Transverse shear stress, distribution in circular, rectangular, I and T sections",
+          "Torsion of circular shafts, torsional rigidity, polar modulus, power transmitted"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Deflection of Beams, Columns and Struts",
+        "hours": 8,
+        "topics": [
+          "Moment-curvature relation, slope and deflection",
+          "Double integration method",
+          "Macaulay's method",
+          "Short and long columns, Euler's theory for different end conditions, limitations",
+          "Rankine-Gordon formula"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Compound Stresses, Thin and Thick Cylinders",
+        "hours": 8,
+        "topics": [
+          "Two-dimensional stress system, stresses on inclined planes",
+          "Principal stresses and principal planes",
+          "Mohr's circle",
+          "Thin cylinders: hoop and longitudinal stress, change in volume",
+          "Thick cylinders: Lame's equations"
+        ]
+      }
+    ],
+    "objectives": [
+      "Understand the behaviour of elastic bodies under different loads.",
+      "Draw shear force and bending moment diagrams for beams.",
+      "Find stresses in beams, shafts, columns and cylinders."
+    ],
+    "outcomes": [
+      "Evaluate stresses and strains in bars under axial load and temperature change.",
+      "Draw shear force and bending moment diagrams for beams.",
+      "Find bending, shear and torsional stresses.",
+      "Find the deflection of beams and the crippling load of columns.",
+      "Evaluate compound stresses and the stresses in thin and thick cylinders."
+    ]
   }
 }
