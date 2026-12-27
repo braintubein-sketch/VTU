@@ -2454,5 +2454,85 @@
         ]
       }
     ]
+  },
+  "1BPLC105B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Way of the Program, Variables, Iteration and Functions",
+        "hours": 8,
+        "topics": [
+          "The Python programming language; what is a program",
+          "Debugging: syntax, runtime and semantic errors; experimental debugging",
+          "Values and data types, variables, names and keywords, statements",
+          "Evaluating expressions, operators and operands, type converters, order of operations",
+          "Operations on strings, input, composition, the modulus operator",
+          "Iteration: assignment, updating variables, for loop, while statement, Collatz 3n + 1 sequence",
+          "Tables, two-dimensional tables, break, continue, paired data, nested loops",
+          "Functions with arguments and return values"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Strings, Tuples and Lists",
+        "hours": 8,
+        "topics": [
+          "Strings: parts, length, traversal, slices, comparison, immutability, in and not in",
+          "Find function, looping and counting, optional parameters, built-in find, split, cleaning up strings, format",
+          "Tuples: grouping data, tuple assignment, tuples as return values, composability of data structures",
+          "Lists: accessing elements, length, membership, operations, slices, mutability, deletion",
+          "Objects and references, aliasing, cloning, list parameters, list methods",
+          "Pure functions and modifiers, functions that produce lists",
+          "Strings and lists, list and range, nested lists, matrices"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Dictionaries, NumPy and Files",
+        "hours": 8,
+        "topics": [
+          "Dictionaries: operations, methods, aliasing and copying",
+          "NumPy: about, shape, slicing, masking, broadcasting, dtype",
+          "About files, writing our first file",
+          "Reading a file line-at-a-time, turning a file into a list of lines, reading the whole file at once",
+          "Working with binary files, directories",
+          "Fetching something from the Web"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Modules, Mutability and Object Oriented Programming",
+        "hours": 8,
+        "topics": [
+          "Modules: random numbers, the time module, the math module, creating our own modules",
+          "Namespaces, scope and lookup rules",
+          "Attributes and the dot operator, three import statement variants",
+          "Mutable versus immutable and aliasing",
+          "Classes and objects: the basics, attributes, adding methods to a class",
+          "Instances as arguments and parameters, converting an instance to a string, instances as return values"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Objects, Inheritance and Exceptions",
+        "hours": 8,
+        "topics": [
+          "Objects are mutable, sameness, copying",
+          "Inheritance: pure functions, modifiers, generalization",
+          "Operator overloading",
+          "Polymorphism",
+          "Exceptions: catching exceptions",
+          "Raising our own exceptions"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": [
+      "Develop scripts using the primitive language constructs of Python",
+      "Identify the methods to manipulate primitive Python data structures",
+      "Make use of Python standard libraries for programming",
+      "Build scripts for performing file operations",
+      "Illustrate the concepts of object-oriented programming as used in Python"
+    ]
   }
 }

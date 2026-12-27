@@ -582,8 +582,34 @@ def bar_table(rows, bg, bar, pad=(8, 8), left=12):
           ('LEFTPADDING', (0, 0), (-1, -1), left), ('RIGHTPADDING', (0, 0), (-1, -1), 10),
           ('TOPPADDING', (0, 0), (-1, -1), 1.5), ('BOTTOMPADDING', (0, 0), (-1, -1), 1.5),
           ('TOPPADDING', (0, 0), (-1, 0), pad[0]), ('BOTTOMPADDING', (0, -1), (-1, -1), pad[1])]
+    for i, r in enumerate(rows):   # parts of one long program: no gap between them
+        if getattr(r, 'join_prev', False):
+            st += [('TOPPADDING', (0, i), (-1, i), 0), ('BOTTOMPADDING', (0, i - 1), (-1, i - 1), 0)]
     t.setStyle(TableStyle(st))
     return t
+
+
+def height(f, width=None):
+    return f.wrap(width or CW, 10000)[1]
+
+
+def keep(story, high, limit):
+    """Start a new page unless the next `high` points fit on this one, taking the headings and the short
+    lead-in line directly above along, so that these are never left alone at the foot of a page."""
+    if high >= limit:
+        high = min(high, 110)
+    k, lead = len(story), True
+    while k:
+        p = story[k - 1]
+        if isinstance(p, CondPageBreak) and k > 1 and getattr(getattr(story[k - 2], 'style', None), 'name', '') in ('h1', 'h2'):
+            k -= 1; continue
+        if not isinstance(p, Paragraph):
+            break
+        name = p.style.name
+        if not (name in ('h1', 'h2', 'h3') or (lead and name == 'body' and height(p) < 45)):
+            break
+        high += height(p) + p.style.spaceBefore + p.style.spaceAfter; lead = False; k -= 1
+    story.insert(k, CondPageBreak(high + 2))
 
 
 def make_table(rows, width=None):
@@ -616,7 +642,25 @@ def make_table(rows, width=None):
 
 def code_block(lines):
     rows = [Paragraph((inline_code(l) or '&nbsp;'), S['code']) for l in lines]
-    return bar_table(rows, CODE_BG, CODE_BAR, pad=(7, 7), left=11)
+    t = bar_table(rows, CODE_BG, CODE_BAR, pad=(7, 7), left=11)
+    # if it has to split: never after one or two lines, nor between a >>> statement and its result
+    n = len(lines); cuts = [('NOSPLIT', (0, 0), (0, min(3, n - 1))), ('NOSPLIT', (0, max(0, n - 4)), (0, n - 1))]
+    at = [i for i, l in enumerate(lines) if l.startswith('>>> ')] + [n]
+    cuts += [('NOSPLIT', (0, a), (0, b - 1)) for a, b in zip(at, at[1:]) if b - a > 1]
+    t.setStyle(TableStyle(cuts))
+    return t
+
+
+def code_parts(lines):
+    """A long program in a box may continue on the next page, but only at a blank line."""
+    if len(lines) <= 22:
+        return [lines]
+    parts, cur = [], []
+    for i, l in enumerate(lines):
+        cur.append(l)
+        if not l.strip() and len(cur) >= 8 and len(lines) - i > 6:
+            parts.append(cur); cur = []
+    return parts + [cur]
 
 
 def inline_code(l):
@@ -654,15 +698,23 @@ def box_rows(block):
             out.append(make_table(rows, CW - 26)); out.append(Spacer(1, 3))
             continue
         if s.startswith('```'):
-            out += list_items(gather_list(text)); text = []; code = []; i += 1
+            lead = list_items(gather_list(text)); text = []; code = []; i += 1
             while i < len(block) and not block[i].strip().startswith('```'):
                 code.append(block[i].rstrip()); i += 1
             i += 1
-            t = Table([[Paragraph(inline_code(l) or '&nbsp;', S['code'])] for l in code], colWidths=[CW - 26])
-            t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), CODE_BG), ('LEFTPADDING', (0, 0), (-1, -1), 8),
-                                   ('TOPPADDING', (0, 0), (-1, -1), 1.2), ('BOTTOMPADDING', (0, 0), (-1, -1), 1.2),
-                                   ('TOPPADDING', (0, 0), (-1, 0), 5), ('BOTTOMPADDING', (0, -1), (-1, -1), 5)]))
-            out.append(t); out.append(Spacer(1, 3))
+            parts = code_parts(code)
+            for k, part in enumerate(parts):
+                t = Table([[Paragraph(inline_code(l) or '&nbsp;', S['code'])] for l in part], colWidths=[CW - 26])
+                t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), CODE_BG), ('LEFTPADDING', (0, 0), (-1, -1), 8),
+                                       ('TOPPADDING', (0, 0), (-1, -1), 1.2), ('BOTTOMPADDING', (0, 0), (-1, -1), 1.2)]
+                                      + ([('TOPPADDING', (0, 0), (-1, 0), 5)] if k == 0 else [])
+                                      + ([('BOTTOMPADDING', (0, -1), (-1, -1), 5)] if k == len(parts) - 1 else [])))
+                t.join_prev = k > 0
+                if k == 0 and lead and height(lead[-1], CW - 26) < 40:   # "Output:" stays with its output
+                    out += lead[:-1] + [[lead[-1], t]]
+                else:
+                    out += (lead if k == 0 else []) + [t]
+            out.append(Spacer(1, 3))
             continue
         text.append(block[i]); i += 1
     out += list_items(gather_list(text))
@@ -717,7 +769,8 @@ def build(src, out):
             flush(); block = []; i += 1
             while i < len(lines) and not lines[i].strip().startswith('```'):
                 block.append(lines[i].rstrip()); i += 1
-            story.append(code_block(block)); story.append(Spacer(1, 8))
+            cb = code_block(block); keep(story, height(cb), 250)
+            story.append(cb); story.append(Spacer(1, 8))
         elif st.startswith(':::'):
             flush(); head = st[3:].strip(); block = []; i += 1
             while i < len(lines) and lines[i].strip() != ':::':
@@ -726,28 +779,29 @@ def build(src, out):
             if kind == 'fig':
                 fig_no += 1
                 cap = Paragraph('Figure %s.%d %s' % (meta['module'], fig_no, inline(title)), S['caption'])
-                story.append(Spacer(1, 4)); story.append(KeepTogether([Figure(block), cap]))
+                fig = Figure(block); keep(story, height(fig) + height(cap) + 12, 400)
+                story.append(Spacer(1, 4)); story.append(KeepTogether([fig, cap]))
             elif kind == 'panel':
                 story.append(bar_table(box_rows(block), PANEL_BG, NAVY)); story.append(Spacer(1, 8))
             elif kind == 'note':
                 rows = box_rows(block)
                 if title:   # title shares a cell with the first paragraph, so it is never left alone at the foot of a page
                     head = Paragraph(inline(title), S['notetitle'])
-                    rows = [[head, rows[0]]] + rows[1:] if rows else [head]
+                    first = rows[0] if rows else []
+                    rows = [[head] + (first if isinstance(first, list) else [first])] + rows[1:]
                 box = bar_table(rows, NOTE_BG, GOLD)
                 # start a box on a new page rather than leave its title and a line or two at the foot of this one
-                top = [f for r in rows[:2] for f in (r if isinstance(r, list) else [r])]
-                need = sum(f.wrap(CW - 22, 10000)[1] + 3 for f in top) + 8
-                if need < 420:
-                    story.append(CondPageBreak(need))
+                flat = [r if isinstance(r, list) else [r] for r in rows[:2]]
+                if any(isinstance(f, Table) for f in flat[0]):
+                    flat = flat[:1]
+                keep(story, sum(height(f, CW - 22) + 3 for r in flat for f in r) + 8, 420)
                 story.append(box); story.append(Spacer(1, 8))
         elif st.startswith('|'):
             flush(); rows = []
             while i < len(lines) and lines[i].strip().startswith('|'):
                 rows.append(lines[i]); i += 1
-            table = make_table(rows); high = table.wrap(CW, 10000)[1]
-            if high < 160:   # a short table is not split across two pages
-                story.append(CondPageBreak(high + 2))
+            table = make_table(rows)
+            keep(story, height(table), 160)   # a short table is not split across two pages
             story.append(table); story.append(Spacer(1, 9))
             continue
         elif st.startswith('- ') or re.match(r'^\d+\.\s', st):
