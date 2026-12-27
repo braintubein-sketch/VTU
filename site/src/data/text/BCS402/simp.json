@@ -1,0 +1,202 @@
+[
+ {
+  "title": "Module 1: ARM Embedded Systems and ARM Processor Fundamentals",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "RISC and ARM Design Philosophy",
+    "q": "Explain the RISC design philosophy with its four major design rules. Compare RISC and CISC. How does the ARM design philosophy suit embedded systems?"
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Embedded System Hardware and the AMBA Bus",
+    "q": "With a neat diagram, explain the hardware components of an ARM-based embedded device. Explain the ARM bus technology and the AMBA bus protocol."
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Embedded System Software",
+    "q": "Explain the software components of an embedded system: the initialisation (boot) code, the operating system and the applications. What is memory remapping?"
+   },
+   {
+    "id": "m1-q4",
+    "topic": "ARM Core Dataflow Model and Registers",
+    "q": "With a neat diagram, explain the ARM core dataflow model. Explain the registers that are active in user mode."
+   },
+   {
+    "id": "m1-q5",
+    "topic": "CPSR, Processor Modes and Banked Registers",
+    "q": "Draw the format of the current program status register and explain its fields. Explain the seven processor modes and the banked registers of ARM."
+   },
+   {
+    "id": "m1-q6",
+    "topic": "The ARM Pipeline",
+    "q": "What is a pipeline? Explain the ARM7 three-stage pipeline with a diagram. Compare the pipelines of ARM7, ARM9 and ARM10, and list the pipeline executing characteristics."
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Vector Table and Core Extensions",
+    "q": "What are exceptions and interrupts? Write the ARM vector table. Explain the core extensions: cache and TCM, memory management and coprocessors."
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Introduction to the ARM Instruction Set",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Move Instructions and the Barrel Shifter",
+    "q": "Explain the MOV and MVN instructions. With a diagram, explain the barrel shifter and its operations LSL, LSR, ASR, ROR and RRX with examples."
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Arithmetic, Logical and Comparison Instructions",
+    "q": "Explain the arithmetic, logical and comparison instructions of ARM with syntax and examples, showing the PRE and POST conditions."
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Multiply and Branch Instructions",
+    "q": "Explain the multiply and long multiply instructions. Explain the branch instructions B, BL, BX and BLX, with an example of a forward and a backward branch."
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Load-Store Instructions and Stack Operations",
+    "q": "Explain the single-register load-store instructions with the three index methods. Explain multiple-register transfer and the stack operations of ARM."
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Software Interrupt and Program Status Register Instructions",
+    "q": "What is SWI? Explain with an example what happens when it is executed, and how the handler finds the SWI number. Explain MRS and MSR, with the code to enable IRQ interrupts."
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Coprocessor Instructions and Loading Constants",
+    "q": "Explain the coprocessor instructions with syntax, and write the instruction to read the processor ID. How are 32-bit constants loaded into registers?"
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Assembly Language Programs",
+    "q": "Write ARM assembly language programs (i) to find the sum of the first 10 integers, (ii) to find the largest number in an array of 32 numbers, (iii) to count the ones and zeros in two consecutive memory locations."
+   }
+  ]
+ },
+ {
+  "title": "Module 3: C Compilers and Optimization",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "C Compilers and Basic C Data Types",
+    "q": "Give an overview of C compilers and optimization, with an example of what the compiler cannot know. Explain the basic C data types on ARM."
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Local Variable Types",
+    "q": "Why are char and short not suitable for local variables on ARM? Explain with C code and the compiled assembly code of a checksum function."
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Function Argument Types and Signed or Unsigned Types",
+    "q": "Explain how the type of function arguments affects the code. Compare signed and unsigned types, and explain why the average of two signed numbers needs an extra instruction."
+   },
+   {
+    "id": "m3-q4",
+    "topic": "C Looping Structures",
+    "q": "Explain, with C and assembly code, how to write loops with a fixed and with a variable number of iterations efficiently on ARM. What is loop unrolling?"
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Register Allocation and Function Calls",
+    "q": "Explain register allocation and the ATPCS register usage. What is the four-register rule? How can the overhead of function calls be reduced?"
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Pointer Aliasing",
+    "q": "What is pointer aliasing? Explain with an example why it makes code slower, and show how it can be avoided."
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Portability Issues",
+    "q": "Explain the issues that arise when C code is ported to the ARM architecture."
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Exception and Interrupt Handling, and Firmware",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Exception Handling, Modes and the Vector Table",
+    "q": "What is an exception? With a diagram, explain the ARM processor exceptions and their associated modes. Explain the vector table and the branch instructions used in it."
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Exception Priorities and Link Register Offsets",
+    "q": "Explain the exception priorities of ARM. What are link register offsets? Explain the three ways of returning from an IRQ handler."
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Assigning Interrupts, IRQ and FIQ",
+    "q": "Explain how interrupts are assigned. What happens when an IRQ or an FIQ is raised in user mode? Differentiate between IRQ and FIQ."
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Interrupt Latency and Enabling Interrupts",
+    "q": "What is interrupt latency? Explain the methods to reduce it with a neat diagram. Write the code to enable and disable IRQ and FIQ interrupts."
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Interrupt Stack Design",
+    "q": "Explain the basic interrupt stack design and implementation, with the memory layouts and the code to set up the stacks."
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Firmware and Bootloader",
+    "q": "What are firmware and a bootloader? Explain the firmware execution flow. Explain the ARM Firmware Suite and Red Hat RedBoot."
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Sandstone",
+    "q": "What is Sandstone? Explain its directory layout and its code structure."
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Caches",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Memory Hierarchy and Cache Memory",
+    "q": "What is a cache? Explain the memory hierarchy with a neat diagram. Differentiate between logical and physical caches."
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Cache Architecture and the Cache Controller",
+    "q": "With a neat diagram, explain the basic architecture of a cache memory. Explain the basic operation of a cache controller."
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Cache and Main Memory: Direct Mapping and Thrashing",
+    "q": "Explain the relationship between cache and main memory with a neat diagram. What is thrashing? Explain with an example."
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Set Associativity",
+    "q": "What is set associativity? Explain a 4 KB four-way set associative cache with a neat diagram. What is a content addressable memory (CAM)?"
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Write Buffers and Cache Efficiency",
+    "q": "Explain write buffers. How is the efficiency of a cache measured? Explain with numerical examples."
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Cache Policy",
+    "q": "Explain the three cache policies: write policy, replacement policy and allocation policy on a cache miss."
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Coprocessor 15 and Caches",
+    "q": "How is coprocessor 15 used to configure and control caches? Write the code to flush and enable the caches. What are flushing and cleaning a cache?"
+   }
+  ]
+ }
+]

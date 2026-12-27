@@ -624,7 +624,7 @@ def keep(story, high, limit):
         if not isinstance(p, Paragraph):
             break
         name = p.style.name
-        if not (name in ('h1', 'h2', 'h3', 'ans', 'sub') or (lead and name == 'body' and height(p) < 45)):
+        if not (name in ('h1', 'h2', 'h3', 'ans', 'sub') or (lead and name == 'body' and height(p) < (75 if p.text.rstrip().endswith(':') else 45))):
             break
         high += height(p) + p.style.spaceBefore + p.style.spaceAfter; lead = False; k -= 1
     story.insert(k, CondPageBreak(high + 2))
@@ -852,7 +852,11 @@ def build(src, out):
                 fig = Figure(block); keep(story, height(fig) + height(cap) + 12, 400)
                 story.append(Spacer(1, 4)); story.append(KeepTogether([fig, cap]))
             elif kind == 'panel':
-                story.append(bar_table(box_rows(block), PANEL_BG, NAVY)); story.append(Spacer(1, 8))
+                rows = box_rows(block); box = bar_table(rows, PANEL_BG, NAVY); high = height(box)
+                # a small box stays whole; a longer one starts with at least its title and two more rows
+                flat = [f for r in rows[:3] for f in (r if isinstance(r, list) else [r])]
+                keep(story, high if high < 170 else sum(height(f, CW - 22) + 4 for f in flat) + 8, 420)
+                story.append(box); story.append(Spacer(1, 8))
             elif kind == 'note':
                 rows = box_rows(block)
                 if title:   # title shares a cell with the first paragraph, so it is never left alone at the foot of a page
@@ -864,7 +868,8 @@ def build(src, out):
                 flat = [r if isinstance(r, list) else [r] for r in rows[:2]]
                 if any(isinstance(f, Table) for f in flat[0]):
                     flat = flat[:1]
-                keep(story, sum(height(f, CW - 22) + 3 for r in flat for f in r) + 8, 420)
+                high = height(box)
+                keep(story, high if high < 130 else sum(height(f, CW - 22) + 3 for r in flat for f in r) + 8, 420)
                 story.append(box); story.append(Spacer(1, 8))
         elif st.startswith('|'):
             flush(); rows = []
