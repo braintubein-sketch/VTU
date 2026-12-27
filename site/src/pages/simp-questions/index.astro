@@ -1,5 +1,5 @@
 ---
-// All SIMP books, in the order of the VTU time table.
+// All SIMP books, by scheme and semester.
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import WaIcon from '../../components/WaIcon.astro';
@@ -8,16 +8,17 @@ import { SITE } from '../../config';
 import { subjectIndex, getBranch } from '../../lib/catalog';
 import { getAllNotes, noteUrl } from '../../lib/notes';
 import { simpQuestions } from '../../lib/text';
-import { nextExam, examDate } from '../../lib/exams';
 
 const books = [...(await getAllNotes())]
   .flatMap(([code, files]) => {
     const f = files.find((x) => x.simp && x.code === code);
     const s = subjectIndex.get(code);
-    return f && s ? [{ s, f, exam: nextExam(code), modules: simpQuestions(code) }] : [];
+    return f && s ? [{ s, f, modules: simpQuestions(code) }] : [];
   })
-  .sort((a, b) => (a.exam?.date ?? '9999').localeCompare(b.exam?.date ?? '9999') || a.s.code.localeCompare(b.s.code));
-const days = [...new Set(books.map((b) => b.exam?.date ?? ''))].map((d) => ({ d, list: books.filter((b) => (b.exam?.date ?? '') === d) }));
+  .sort((a, b) => a.s.code.localeCompare(b.s.code));
+const groupOf = (b: (typeof books)[number]) => `${b.s.offered[0].scheme} Scheme · Semester ${b.s.offered[0].sem}`;
+const groups = [...new Set(books.map(groupOf))].sort((a, b) => b.slice(0, 4).localeCompare(a.slice(0, 4)) || a.localeCompare(b))
+  .map((title) => ({ title, list: books.filter((b) => groupOf(b) === title) }));
 const where = (s: (typeof books)[number]['s']) =>
   [...new Set(s.offered.map((o) => `${getBranch(o.branch)!.short} · Sem ${o.sem}`))].slice(0, 4).join(', ');
 const ld = {
@@ -30,18 +31,18 @@ const ld = {
     <div class="container">
       <Crumbs items={[{ label: 'SIMP questions' }]} />
       <h1>VTU SIMP questions with answers</h1>
-      <p>The super important questions of every module, each with a full answer you can write in the exam. Arranged by exam date, free to read or download.</p>
+      <p>The super important questions of every module, each with a full answer you can write in the exam. Free to read or download.</p>
     </div>
   </section>
   <section class="section tight">
     <div class="container">
-      {days.map(({ d, list }) => (
+      {groups.map(({ title, list }) => (
         <>
-          <h2 class="simp-day">{d ? `Exam on ${examDate(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}` : 'More subjects'}</h2>
+          <h2 class="simp-group">{title}</h2>
           <div class="grid grid-3" style="margin-bottom:34px">
-            {list.map(({ s, f, exam, modules }) => (
+            {list.map(({ s, f, modules }) => (
               <a class="card card-link post-card" href={noteUrl(f)}>
-                <span style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge-brand code">{s.code}</span>{exam && <span class="badge badge-amber">{exam.time.split(' to ')[0]}</span>}</span>
+                <span class="badge badge-brand code" style="align-self:flex-start">{s.code}</span>
                 <h3 style="margin-top:12px">{s.name}</h3>
                 <p>{where(s)}</p>
                 <p style="margin-top:8px;font-size:.88rem">{modules.slice(0, 5).map((m) => m.title.replace(/^Module \d+:\s*/, '')).join(' · ')}</p>
@@ -65,5 +66,5 @@ const ld = {
   </section>
 </Base>
 <style>
-  .simp-day { font-size: 1.3rem; margin: 0 0 16px; }
+  .simp-group { font-size: 1.3rem; margin: 0 0 16px; }
 </style>

@@ -6,7 +6,6 @@ import SubjectRow from '../../../components/SubjectRow.astro';
 import { SCHEMES, branches, semestersFor, subjectsFor, semLabel, semUrl, groupSubjects, type SchemeId } from '../../../lib/catalog';
 import { subjectUrl, syllabus } from '../../../lib/catalog';
 import { getAllNotes, noteUrl } from '../../../lib/notes';
-import { nextExam, examDate } from '../../../lib/exams';
 
 export function getStaticPaths() {
   return SCHEMES.flatMap((s) => branches.flatMap((b) => semestersFor(s.id, b.id).map((n) => ({ params: { scheme: s.id, branch: b.id, sem: `sem-${n}` } }))));
@@ -23,20 +22,10 @@ const withNotes = list.filter((s) => notes.has(s.code)).length;
 const nth = `${sem}${['st', 'nd', 'rd'][sem - 1] ?? 'th'}`;
 const hasSyl = list.filter((s) => syllabus[s.code]);
 const ready = list.filter((s) => notes.has(s.code));
-// one row per exam sitting: electives of a group are written at the same time
-const sittings = new Map<string, { date: string; time: string; subjects: typeof list }>();
-for (const s of list) {
-  const e = nextExam(s.code);
-  if (!e) continue;
-  const row = sittings.get(e.date + e.time) ?? { ...e, subjects: [] };
-  row.subjects.push(s);
-  sittings.set(e.date + e.time, row);
-}
-const exams = [...sittings.values()].sort((a, b) => a.date.localeCompare(b.date) || b.time.localeCompare(a.time));
 const names = (l: typeof list) => l.map((s) => s.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
 const label = `${branch.short} · Sem ${sem} · ${scheme}`;
 ---
-<Base title={`VTU ${branch.short} ${nth} Sem Notes, Subjects & Syllabus (${info.label})`} description={`VTU ${nth} sem ${branch.name} notes, important questions, syllabus and exam dates for the ${info.label}: ${list.slice(0, 5).map((s) => `${s.code} ${s.name}`).join(', ')} and more.`} noindex={list.length < 6} ads={ready.length > 0}>
+<Base title={`VTU ${branch.short} ${nth} Sem Notes, Subjects & Syllabus (${info.label})`} description={`VTU ${nth} sem ${branch.name} notes, important questions and syllabus for the ${info.label}: ${list.slice(0, 5).map((s) => `${s.code} ${s.name}`).join(', ')} and more.`} noindex={list.length < 6} ads={ready.length > 0}>
   <section class="page-hero">
     <div class="container">
       <Crumbs items={[{ label: info.label, href: `/${scheme}/` }, { label: branch.short, href: `/${scheme}/${branch.id}/` }, { label: `Semester ${sem}` }]} />
@@ -87,22 +76,6 @@ const label = `${branch.short} · Sem ${sem} · ${scheme}`;
               );
             })}
           </ul>
-        </>
-      )}
-
-      {exams.length > 0 && (
-        <>
-          <h2 class="more-h">{branch.short} {nth} sem exam dates</h2>
-          <div class="table-wrap"><table class="plain">
-            <thead><tr><th>Date</th><th>Time</th><th>Subject</th></tr></thead>
-            <tbody>
-              {exams.map((e) => (
-                <tr><td>{examDate(e.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</td><td>{e.time}</td>
-                <td>{e.subjects.map((s, i) => <>{i > 0 && <br />}<a href={subjectUrl(s.code)}>{s.code}</a> {s.name}</>)}</td></tr>
-              ))}
-            </tbody>
-          </table></div>
-          <p class="muted" style="font-size:.9rem">Dates are from the time table VTU published for the December 2026 / January 2027 exams. VTU can change them, so check <a href="https://vtu.ac.in/" target="_blank" rel="noopener">vtu.ac.in</a> and your hall ticket.</p>
         </>
       )}
 

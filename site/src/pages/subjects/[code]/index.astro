@@ -8,7 +8,6 @@ import WaIcon from '../../../components/WaIcon.astro';
 import { subjectIndex, syllabus, getBranch, getScheme, subjectsFor, semUrl, typeLabel, type SchemeId } from '../../../lib/catalog';
 import { getAllNotes, getNotes, noteLabel, noteUrl } from '../../../lib/notes';
 import { simpQuestions } from '../../../lib/text';
-import { nextExam, examDate } from '../../../lib/exams';
 
 export function getStaticPaths() {
   return [...subjectIndex.keys()].map((code) => ({ params: { code: code.toLowerCase() } }));
@@ -35,9 +34,7 @@ for (const o of subject.offered) {
 const indexable = files.length > 0 || !!syl;
 const totalPages = notes.reduce((n, f) => n + f.pages, 0);
 const questions = simpQuestions(files[0]?.code ?? subject.code);
-const exam = nextExam(subject.code);
 const branchList = [...new Set(subject.offered.filter((o) => o.scheme === primary.scheme && o.sem === primary.sem).map((o) => getBranch(o.branch)!.short))].join(', ');
-const examText = exam ? `The exam is on ${examDate(exam.date)}, ${exam.time}.` : '';
 const name = `${subject.code} ${subject.name}`;
 const title = notes.length
   ? `${name} VTU Notes${simp.length ? ' & Important Questions' : ' PDF'} (${primary.scheme} Scheme)`
@@ -45,9 +42,9 @@ const title = notes.length
   : `${name}${syl ? ' Syllabus' : ''} – VTU ${pScheme.label}`;
 const have = [notes.length ? 'module-wise notes' : '', simp.length ? 'important (SIMP) questions with full answers' : '', syl ? 'the module-wise syllabus' : ''].filter(Boolean);
 const haveText = have.length > 1 ? `${have.slice(0, -1).join(', ')} and ${have[have.length - 1]}` : have[0] ?? 'course details';
-const intro = `${files.length ? 'Free ' : ''}${haveText} for ${name}, semester ${primary.sem} of ${branchList} in the VTU ${pScheme.label}. ${examText}`.trim();
+const intro = `${files.length ? 'Free ' : ''}${haveText} for ${name}, semester ${primary.sem} of ${branchList} in the VTU ${pScheme.label}.`;
 const lead = intro[0].toUpperCase() + intro.slice(1);
-const description = `${name} (VTU ${pScheme.label}, sem ${primary.sem}): ${files.length ? 'free ' : ''}${haveText}.${files.length ? ' Read online or download the PDF.' : ''}${exam ? ` Exam: ${examDate(exam.date)}.` : ''}`;
+const description = `${name} (VTU ${pScheme.label}, sem ${primary.sem}): ${files.length ? 'free ' : ''}${haveText}.${files.length ? ' Read online or download the PDF.' : ''}`;
 const ld = {
   '@context': 'https://schema.org', '@type': 'Course', name, courseCode: subject.code, url: new URL(Astro.url.pathname, SITE.url).href,
   description, inLanguage: 'en', isAccessibleForFree: true, educationalLevel: `B.E. semester ${primary.sem}`,
@@ -147,7 +144,7 @@ const ld = {
           <div class="panel">
             <div class="panel-head"><h2><Icon name="info" /> About {subject.code}</h2></div>
             <div class="panel-body more-p">
-              <p>{subject.code} {subject.name} is a {subject.credits}-credit course ({typeLabel(subject.type).toLowerCase()}) in semester {primary.sem} of the VTU {pScheme.label}, offered in {branchList}. {examText}</p>
+              <p>{subject.code} {subject.name} is a {subject.credits}-credit course ({typeLabel(subject.type).toLowerCase()}) in semester {primary.sem} of the VTU {pScheme.label}, offered in {branchList}.</p>
               {!syl && <p>The official syllabus of {subject.code} is in the scheme and syllabus PDFs on <a href={SITE.vtuSyllabusUrl} target="_blank" rel="noopener">vtu.ac.in</a>.</p>}
               {files.length === 0 && <p>Have good notes for this subject? <a href={`/contribute/?code=${subject.code}`}>Share them</a> and we will credit you here. New notes are announced in our <a href={SITE.whatsapp} target="_blank" rel="noopener">WhatsApp channel</a>.</p>}
             </div>
@@ -169,7 +166,6 @@ const ld = {
             <dt>Course code</dt><dd class="code">{subject.code}</dd>
             <dt>Credits</dt><dd>{subject.credits}</dd>
             <dt>Course type</dt><dd>{typeLabel(subject.type)}</dd>
-            {exam && <><dt>Next exam</dt><dd>{examDate(exam.date, { day: 'numeric', month: 'short', year: 'numeric' })}<br /><span class="muted" style="font-size:.85rem">{exam.time}</span></dd></>}
           </dl>
           <hr class="divider" />
           <h4 style="font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Offered in</h4>

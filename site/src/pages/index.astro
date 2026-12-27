@@ -7,17 +7,17 @@ import { SITE } from '../config';
 import { SCHEMES, branches, semestersFor, subjectIndex, subjectUrl, type SchemeId } from '../lib/catalog';
 import { getNotesNewestFirst, notesSummary } from '../lib/notes';
 import { updates, fmtDate } from '../lib/updates';
-import { nextExam, examDate } from '../lib/exams';
+import { nextExam } from '../lib/exams';
 
 // newest first, so "Latest notes" and the hero card show the most recently added subjects
 const withNotes = (await getNotesNewestFirst())
   .map(({ code, files }) => ({ info: subjectIndex.get(code), files }))
   .filter((x) => x.info);
 const featured = withNotes[0];
-// SIMP books of the next exam days
+// SIMP books, subjects with the nearest exam first (the date itself is not shown)
 const simpNext = withNotes.filter((x) => x.files.some((f) => f.simp))
-  .map((x) => ({ info: x.info!, exam: nextExam(x.info!.code) })).filter((x) => x.exam)
-  .sort((a, b) => a.exam!.date.localeCompare(b.exam!.date) || a.info.code.localeCompare(b.info.code)).slice(0, 12);
+  .map((x) => ({ info: x.info!, order: nextExam(x.info!.code) ?? '9999' }))
+  .sort((a, b) => a.order.localeCompare(b.order) || a.info.code.localeCompare(b.info.code)).slice(0, 12);
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const avail: Record<string, Record<string, number[]>> = {};
 for (const s of SCHEMES) { avail[s.id] = {}; for (const b of branches) avail[s.id][b.id] = semestersFor(s.id as SchemeId, b.id); }
@@ -114,16 +114,16 @@ const ld = {
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow"><Icon name="sparkles" size={14} /> Next exams</span>
+            <span class="eyebrow"><Icon name="sparkles" size={14} /> Exam preparation</span>
             <h2>SIMP questions with answers</h2>
-            <p>The most important questions of each module, with full answers, in the order of the VTU time table.</p>
+            <p>The most important questions of each module, with full answers you can write in the exam.</p>
           </div>
           <a class="btn btn-secondary" href="/simp-questions/">All SIMP questions <Icon name="arrow-right" size={16} /></a>
         </div>
         <div class="grid grid-3">
-          {simpNext.map(({ info, exam }) => (
+          {simpNext.map(({ info }) => (
             <a class="card card-link" href={`${subjectUrl(info.code)}simp-questions/`}>
-              <span style="display:flex;gap:6px"><span class="badge badge-brand code">{info.code}</span><span class="badge badge-amber">{examDate(exam!.date, { day: 'numeric', month: 'short' })}</span></span>
+              <span class="badge badge-brand code" style="align-self:flex-start">{info.code}</span>
               <h3 style="margin-top:12px">{info.name}</h3>
               <span class="card-foot">Important questions <Icon name="arrow-right" size={16} /></span>
             </a>
@@ -224,7 +224,6 @@ const ld = {
       <div class="grid grid-3">
         {posts.map((p) => (
           <a class="card card-link post-card" href={`/blog/${p.id}/`}>
-            <span class="meta"><Icon name="clock" size={14} /> {p.data.date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
             <h3>{p.data.title}</h3>
             <p>{p.data.description}</p>
             <span class="card-foot">Read guide <Icon name="arrow-right" size={16} /></span>

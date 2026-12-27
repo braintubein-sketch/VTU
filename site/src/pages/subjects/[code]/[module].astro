@@ -8,7 +8,6 @@ import { SITE } from '../../../config';
 import { subjectIndex, syllabus, getBranch, getScheme, semUrl, subjectUrl } from '../../../lib/catalog';
 import { getAllNotes, noteLabel, noteUrl, type NoteFile } from '../../../lib/notes';
 import { noteText, simpQuestions, textSections } from '../../../lib/text';
-import { nextExam, examDate } from '../../../lib/exams';
 
 export async function getStaticPaths() {
   const all = await getAllNotes();
@@ -28,7 +27,6 @@ const mod = file.module != null ? syllabus[file.code]?.modules.find((m) => m.num
 const html = noteText(file.code, file.slug);
 const questions = file.simp ? simpQuestions(file.code) : [];
 const sections = file.simp ? [] : textSections(html).filter((x) => !/Quick Revision|Important Exam Questions/.test(x.title));
-const exam = nextExam(file.code);
 const heading = file.simp ? `${subject.code} Important Questions with Answers (SIMP)` : file.module != null ? `${subject.code} Module ${file.module} Notes` : `${subject.code} Complete Notes`;
 const title = file.simp ? `${subject.code} Important Questions with Answers (SIMP) – ${subject.name}`
   : `${heading} – ${subject.name} | VTU ${scheme.label}`;
@@ -40,7 +38,7 @@ const description = file.simp
 const ld = {
   '@context': 'https://schema.org', '@type': 'LearningResource', name: title, description, url: new URL(Astro.url.pathname, SITE.url).href,
   learningResourceType: file.simp ? 'Questions and answers' : 'Lecture notes', educationalLevel: `B.E. semester ${primary.sem}`, inLanguage: 'en',
-  isAccessibleForFree: true, dateModified: file.created.slice(0, 10), about: { '@type': 'Course', name: `${subject.code} ${subject.name}`, courseCode: subject.code, description: `VTU ${scheme.label} course`, provider: { '@type': 'Organization', name: SITE.name, sameAs: SITE.url } },
+  isAccessibleForFree: true, about: { '@type': 'Course', name: `${subject.code} ${subject.name}`, courseCode: subject.code, description: `VTU ${scheme.label} course`, provider: { '@type': 'Organization', name: SITE.name, sameAs: SITE.url } },
   encoding: { '@type': 'MediaObject', contentUrl: new URL(file.url, SITE.url).href, encodingFormat: 'application/pdf' },
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }
 };
@@ -64,7 +62,6 @@ const ld = {
         <span class="chip"><Icon name="file" size={14} /> {file.pages} pages</span>
         <span class="chip">{file.size}</span>
         <span class="chip">{scheme.label}</span>
-        {exam && <span class="chip"><Icon name="clock" size={14} /> Exam: {examDate(exam.date, { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
       </div>
     </div>
   </section>

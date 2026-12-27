@@ -12,12 +12,10 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const others = (await getCollection('blog')).filter((p) => p.id !== post.id).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
-const date = post.data.date.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-const updated = post.data.updated?.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 const mins = Math.max(2, Math.round((post.body ?? '').split(/\s+/).length / 200));
 const ld = {
   '@context': 'https://schema.org', '@type': 'Article', headline: post.data.title, description: post.data.description,
-  datePublished: post.data.date.toISOString(), ...(post.data.updated ? { dateModified: post.data.updated.toISOString() } : {}), author: { '@type': 'Organization', name: post.data.author },
+  author: { '@type': 'Organization', name: post.data.author },
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }
 };
 ---
@@ -26,7 +24,7 @@ const ld = {
     <div class="container narrow">
       <Crumbs items={[{ label: 'Blog', href: '/blog/' }, { label: 'Guide' }]} />
       <h1>{post.data.title}</h1>
-      <p>{post.data.author} · {updated ? `Updated ${updated}` : date} · {mins} min read</p>
+      <p>{post.data.author} · {mins} min read</p>
     </div>
   </section>
   <article class="section tight">

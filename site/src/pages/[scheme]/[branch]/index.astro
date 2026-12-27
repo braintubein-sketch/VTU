@@ -46,7 +46,7 @@ const published = semestersFor(scheme, branch.id);
         ))}
       </div>
       <h2 class="more-h">All {branch.short} subject codes, {info.label}</h2>
-      <div class="more-p"><p>Every course of B.E. {branch.name} in the VTU {info.label}, with its code and credits. Open a semester, then a subject, for its notes, important questions, syllabus and exam date.</p></div>
+      <div class="more-p"><p>Every course of B.E. {branch.name} in the VTU {info.label}, with its code and credits. Open a semester, then a subject, for its notes, important questions and syllabus.</p></div>
       <div class="panel">
         {sems.filter((s) => s.list.length).map((s) => (
           <details class="syllabus-item" open={s.n === 3}>

@@ -11,7 +11,6 @@ const items = (await getNotesNewestFirst())
   .map(({ code, files, added }) => ({ s: subjectIndex.get(code), files, added }))
   .filter((x) => x.s);
 const isNew = (iso: string) => Date.now() - Date.parse(iso) < 7 * 864e5;
-const fmtAdded = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
 ---
 <Base title="VTU Notes PDF – 2022 & 2025 Scheme, Free Download" description="Free VTU notes for the 2022 and 2025 schemes, module by module, for CSE, ISE, AI & ML, Data Science, ECE, EEE, Mechanical and Civil. Read online or download the PDF.">
   <section class="page-hero">
@@ -31,7 +30,7 @@ const fmtAdded = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { da
               <span style="display:flex;gap:6px;align-self:flex-start"><span class="badge badge-brand code">{s!.code}</span>{isNew(added) && <span class="badge badge-green">New</span>}</span>
               <h3 style="margin-top:12px">{s!.name}</h3>
               <p>{where}</p>
-              <p style="margin-top:6px">{notesSummary(files)} · added {fmtAdded(added)}</p>
+              <p style="margin-top:6px">{notesSummary(files)}</p>
               <span class="card-foot">Open notes <Icon name="arrow-right" size={16} /></span>
             </a>
           );
