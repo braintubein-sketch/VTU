@@ -286,3 +286,92 @@ class Sk:
         (a, b), (c, e) = s.p(i), s.p(j); L = math.hypot(c - a, e - b); u, v = (c - a) / L, (e - b) / L; l = pts[-1][0]
         q = [(a, b)] + [(a + u * L * x / l + v * m * k, b + v * L * x / l - u * m * k) for x, m in pts] + [(c, e)]
         return ['poly ' + ' '.join(f'{n(x)} {n(y)}' for x, y in q) + f' thin fill={fill}']
+
+
+# ---- electric circuits: every element is drawn along the line from (x1, y1) to (x2, y2); a label at +d stands to the left of that direction ----
+
+def _al(x1, y1, x2, y2):
+    L = math.hypot(x2 - x1, y2 - y1); u, v = (x2 - x1) / L, (y2 - y1) / L
+    return L, (lambda a, b: (x1 + u * a - v * b, y1 + v * a + u * b))
+
+
+def _pl(pts, sty=''):
+    return ['pline ' + ' '.join(f'{n(x)} {n(y)}' for x, y in pts) + ' ' + sty]
+
+
+def _lab(P, L, t, d, size=7.2):
+    x, y = P(L / 2, d); h = abs(P(0, 1)[0] - P(0, 0)[0]) > .7   # element is vertical: text beside it
+    return text(x, y - 2.6, t, ('left' if x > P(L / 2, 0)[0] else 'right') if h else 'center', size) if t else []
+
+
+def wire(*p, sty=''):
+    return _pl(p, sty)
+
+
+def res(x1, y1, x2, y2, t='', d=10, w=22, h=4, fill='cream', var=False):
+    L, P = _al(x1, y1, x2, y2); a, b = (L - w) / 2, (L + w) / 2
+    o = _pl([P(0, 0), P(a, 0)]) + _pl([P(b, 0), P(L, 0)]) + ['poly ' + ' '.join(f'{n(x)} {n(y)}' for x, y in (P(a, -h), P(b, -h), P(b, h), P(a, h))) + f' thin fill={fill}']
+    if var:
+        (p, q), (r, s) = P(a + 2, -h - 5), P(b - 2, h + 6); o.append(f'arrow {n(p)} {n(q)} {n(r)} {n(s)} thin')
+    return o + _lab(P, L, t, d)
+
+
+def coil(x1, y1, x2, y2, t='', d=10, w=28, k=4, side=1, sty=''):
+    L, P = _al(x1, y1, x2, y2); a, r = (L - w) / 2, w / k / 2
+    q = [P(0, 0), P(a, 0)] + [P(a + r * (2 * i + 1) - r * math.cos(math.pi * j / 6), side * 1.25 * r * math.sin(math.pi * j / 6)) for i in range(k) for j in range(7)] + [P(L, 0)]
+    return _pl(q, sty) + _lab(P, L, t, d)
+
+
+def cap(x1, y1, x2, y2, t='', d=12, g=4, h=8):
+    L, P = _al(x1, y1, x2, y2); a, b = (L - g) / 2, (L + g) / 2
+    return _pl([P(0, 0), P(a, 0)]) + _pl([P(b, 0), P(L, 0)]) + _pl([P(a, -h), P(a, h)], 'thick') + _pl([P(b, -h), P(b, h)], 'thick') + _lab(P, L, t, d)
+
+
+def switch(x1, y1, x2, y2, t='', d=12, w=18, closed=False):
+    L, P = _al(x1, y1, x2, y2); a, b = (L - w) / 2, (L + w) / 2; o = _pl([P(0, 0), P(a, 0)]) + _pl([P(b, 0), P(L, 0)]) + _pl([P(a, 0), P(b - 1, 0 if closed else 8)], 'thick')
+    for q in (P(a, 0), P(b, 0)):
+        o.append(f'circle {n(q[0])} {n(q[1])} 1.6 fill=white')
+    return o + _lab(P, L, t, d)
+
+
+def term(x, y, t='', al='right', dx=5):
+    return [f'circle {n(x)} {n(y)} 2 fill=white'] + (text(x + (-dx if al == 'right' else dx if al == 'left' else 0), y - 2.6 + (8 if al == 'center' else 0), t, al) if t else [])
+
+
+def mach(x, y, t='M', r=13, br='v', fill='blue', size=7.6):
+    """rotating machine: a circle with its brushes (v: above and below, h: left and right)"""
+    o = []
+    if br:
+        o += [f'poly {n(x + a * (r + 1.5) - 3)} {n(y + b * (r + 1.5) - 3)} {n(x + a * (r + 1.5) + 3)} {n(y + b * (r + 1.5) - 3)} {n(x + a * (r + 1.5) + 3)} {n(y + b * (r + 1.5) + 3)} {n(x + a * (r + 1.5) - 3)} {n(y + b * (r + 1.5) + 3)} thin fill=grey' for a, b in (((0, 1), (0, -1)) if br == 'v' else ((1, 0), (-1, 0)))]
+    return o + [f'circle {n(x)} {n(y)} {n(r)} fill={fill}'] + lines(x, y, t, size=size, sty='bold')
+
+
+def meter(x, y, t, r=8):
+    return [f'circle {n(x)} {n(y)} {n(r)} fill=white'] + lines(x, y, t, size=7, sty='bold')
+
+
+def dots(*p):
+    return [f'dot {n(x)} {n(y)}' for x, y in p]
+
+
+def phas(x0, y0, L, ang, t='', sty='navy', off=7, x1=None, y1=None, size=7.4, f=1, side=0):
+    """phasor of length L at ang degrees from x0, y0; the label stands beyond its head, or beside it at the fraction f with side = +1 or -1"""
+    a = math.radians(ang); x, y = x0 + L * math.cos(a), y0 + L * math.sin(a); o = [f'arrow {n(x0)} {n(y0)} {n(x)} {n(y)} {sty}']
+    if t:
+        if side:
+            tx, ty = x0 + L * f * math.cos(a) - side * off * math.sin(a), y0 + L * f * math.sin(a) + side * off * math.cos(a)
+        else:
+            tx, ty = x + off * math.cos(a), y + off * math.sin(a)
+        c = math.cos(a) if not side else -side * math.sin(a)
+        o += text(tx, ty - 2.6, t, 'left' if c > .4 else 'right' if c < -.4 else 'center', size, 'bold')
+    return o
+
+
+def power(cap, st, ls, H=100, w=70):
+    """power flow diagram: st the boxes from input to output, ls the losses that leave between them"""
+    k = len(st); g = (440 - w) / (k - 1); o = []
+    for i, t in enumerate(st):
+        x = 10 + w / 2 + g * i; o += box(x, 70, w, 34, t, 'blue' if 0 < i < k - 1 else 'cream', 6.8)
+        if i < k - 1:
+            o += [f'arrow {n(x + w / 2)} 70 {n(x + g - w / 2)} 70 navy', f'arrow {n(x + g / 2)} 70 {n(x + g / 2)} 34 red'] + lines(x + g / 2, 22, ls[i], size=6.8)
+    return fig(cap, H, o)
