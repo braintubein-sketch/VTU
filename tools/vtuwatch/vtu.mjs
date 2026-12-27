@@ -23,7 +23,7 @@ export async function get(url, type = 'text', tries = 3) {
       await new Promise((res) => setTimeout(res, 3000 * (i + 1)));
     }
   }
-  throw new Error(`${url}: ${last?.message ?? last}`);
+  throw new Error(`${url}: ${last?.message ?? last}${last?.cause?.code ? ` (${last.cause.code})` : ''}`);
 }
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', hellip: '…', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”' };

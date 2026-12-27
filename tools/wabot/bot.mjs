@@ -21,6 +21,11 @@ import makeWASocket, { Browsers, DisconnectReason, fetchLatestBaileysVersion, us
 import pino from 'pino';
 import QRCode from 'qrcode';
 import { vtuPosts, vtuResults } from '../vtuwatch/vtu.mjs';
+import tls from 'node:tls';
+
+// results.vtu.ac.in does not send its intermediate certificate, so Node's own list cannot verify it
+// (UNABLE_TO_VERIFY_LEAF_SIGNATURE). Windows has that certificate: trust the Windows store as well.
+tls.setDefaultCACertificates([...tls.getCACertificates('default'), ...tls.getCACertificates('system')]);
 
 const BOT_DIR = process.env.WABOT_DIR || join(homedir(), '.braintube-wabot');
 const WA_DIR = process.env.WA_DIR || join(homedir(), 'OneDrive', 'Braintube WhatsApp');
@@ -100,8 +105,8 @@ async function vtuUpdates() {
 }
 
 // Direct check of vtu.ac.in and results.vtu.ac.in from this PC, every 5 minutes, with the same rules as
-// the website's checker (tools/vtuwatch/vtu.mjs). GitHub runs the website's checker only every few hours,
-// and results.vtu.ac.in refuses GitHub's servers altogether, so the channel must not depend on it.
+// the website's checker (tools/vtuwatch/vtu.mjs). GitHub runs the website's checker only every few hours and
+// cannot verify results.vtu.ac.in (its intermediate certificate is missing), so the channel must not depend on it.
 let directCache = { at: 0, items: [] };
 async function directUpdates() {
   if (Date.now() - directCache.at < 5 * 60e3) return directCache.items;
