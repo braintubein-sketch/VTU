@@ -786,6 +786,9 @@ def gather_list(lines):
     return items
 
 
+LEAD = ParagraphStyle('sub', parent=S['body'], keepWithNext=1)
+
+
 def build(src, out):
     text = open(src, encoding='utf-8').read()
     meta = {}
@@ -805,7 +808,9 @@ def build(src, out):
         if para and simp and len(para) == 1 and re.match(r'^\*\*[^*=]{3,80}[^*=.]\*\*(?: \([^()=]+\))?:?$', para[0]):
             story.append(Paragraph(inline(para[0].replace('**', '').rstrip(':')), S['sub'])); para.clear()
         elif para:
-            story.append(Paragraph(inline(' '.join(para)), S['body'])); para.clear()
+            # a short bold line that stands alone ("Complete solution") is a small heading: it stays with the next lines
+            lead = len(para) == 1 and re.match(r'^\*\*[^*=]{3,80}\*\*:?$', para[0])
+            story.append(Paragraph(inline(' '.join(para)), LEAD if lead else S['body'])); para.clear()
 
     while i < len(lines):
         line = lines[i]
