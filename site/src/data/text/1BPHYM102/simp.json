@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Oscillations",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Simple Harmonic Motion",
+    "q": "What is simple harmonic motion? Derive its differential equation and write the solution. State the characteristics.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Stiffness Factor and Springs in Series and Parallel",
+    "q": "Define the stiffness factor and state its physical significance. Derive the expressions for springs in series and in parallel.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Types of Springs and their Applications",
+    "q": "Explain the types of springs and their applications.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Damped Oscillations and Types of Damping",
+    "q": "Give the theory of damped oscillations. Explain underdamping, critical damping and overdamping with a graph.",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Engineering Applications of Damped Oscillations",
+    "q": "Explain the engineering applications of damped oscillations.",
+    "page": 8
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Forced Oscillations",
+    "q": "What are forced oscillations? Derive the expressions for the amplitude and the phase.",
+    "page": 9
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Resonance, Sharpness of Resonance and LCR Circuit",
+    "q": "What is resonance? Explain the sharpness of resonance. Explain resonance in LCR circuits.",
+    "page": 9
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Elasticity",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Stress-Strain Curve, Strain Hardening and Softening",
+    "q": "Draw the stress-strain curve and explain the important points. Explain strain hardening and strain softening.",
+    "page": 12
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Elastic Moduli; Static and Dynamic Loading",
+    "q": "Define the elastic moduli and Poisson's ratio. Distinguish between static and dynamic loading.",
+    "page": 13
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Relation between Y, n and σ",
+    "q": "Derive the relation between Y, n and σ. State the relation between K, Y and σ and find the limiting values of Poisson's ratio.",
+    "page": 14
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Bending Moment and Cantilever",
+    "q": "Derive the expression for the bending moment of a beam. Derive the depression at the free end of a cantilever.",
+    "page": 15
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Torsion and Couple per Unit Twist",
+    "q": "What is torsion? Derive the expression for the couple per unit twist of a cylinder.",
+    "page": 17
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Ductile and Brittle Fracture; Stress Concentration",
+    "q": "Distinguish between ductile and brittle fracture. Explain stress concentration.",
+    "page": 18
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Fatigue and S-N Curve",
+    "q": "What is fatigue? Explain the factors that affect fatigue and the S-N (Wohler) curve.",
+    "page": 19
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Thermoelectric Materials and Devices",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Seebeck Effect and Thermo EMF",
+    "q": "Explain thermo emf and thermo current. Explain the Seebeck effect and define the Seebeck coefficient.",
+    "page": 21
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Peltier Effect and Figure of Merit",
+    "q": "Explain the Peltier effect and the Peltier coefficient. What is the figure of merit of a thermoelectric material?",
+    "page": 22
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Expression for the Thermo EMF",
+    "q": "Derive the expression for the thermo emf in terms of T<sub>1</sub> and T<sub>2</sub>. Define neutral temperature and inversion temperature.",
+    "page": 23
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Laws of Thermoelectricity; Thermocouple and Thermopile",
+    "q": "State and explain the laws of thermoelectricity. Explain the thermocouple and the thermopile.",
+    "page": 24
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Thermoelectric Generator (TEG)",
+    "q": "Explain the construction and working of a thermoelectric generator. Find its largest power.",
+    "page": 26
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Thermoelectric Cooler (TEC)",
+    "q": "Explain the construction and working of a thermoelectric cooler.",
+    "page": 27
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Thermoelectric Materials and Applications",
+    "q": "Explain low, mid and high temperature thermoelectric materials. Explain the use in car exhausts, refrigerators and space (RTG).",
+    "page": 28
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Cryogenics",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Carnot's Principle and Efficiency",
+    "q": "Explain the Carnot cycle and derive its efficiency. State Carnot's principle.",
+    "page": 30
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Joule-Thomson Effect (Derivation with Three Cases)",
+    "q": "What is the Joule-Thomson effect? Derive the expression for the change of temperature and discuss the three cases.",
+    "page": 31
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Porous Plug Experiment and Thermodynamical Analysis",
+    "q": "Describe the porous plug experiment. Give the thermodynamical analysis of the Joule-Thomson effect.",
+    "page": 33
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Liquefaction of Oxygen by the Cascade Process",
+    "q": "Describe the liquefaction of oxygen by the cascade process.",
+    "page": 34
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Linde's Air Liquefier",
+    "q": "Describe the construction and working of Linde's air liquefier.",
+    "page": 35
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Liquefaction of Helium and Superfluidity",
+    "q": "Describe the liquefaction of helium. Explain the properties of liquid helium and superfluidity.",
+    "page": 36
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Platinum Resistance Thermometer, Aerospace Applications and Dewar Flask",
+    "q": "Describe the platinum resistance thermometer. Explain the use of cryogenics in aerospace and the Dewar flask.",
+    "page": 37
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Material Characterization and Instrumentation Techniques",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Wave-Particle Dualism, Schrödinger Equation and Wave Function",
+    "q": "Explain the wave-particle dualism. Set up the time-independent Schrödinger equation. Interpret the wave function.",
+    "page": 39
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Particle in an Infinite Potential Well",
+    "q": "Derive the energy values and the wave functions of a particle in an infinite one-dimensional potential well.",
+    "page": 40
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Quantum Confinement and Density of States",
+    "q": "Explain quantum confinement in 0, 1, 2 and 3 dimensions. Write the expressions for the density of states and draw the graphs.",
+    "page": 41
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Optical Properties and Quantum Tunnelling",
+    "q": "Explain the blue shift, absorption and fluorescence due to quantum confinement. Explain quantum tunnelling.",
+    "page": 42
+   },
+   {
+    "id": "m5-q5",
+    "topic": "X-Ray Diffractometer and Scherrer Equation",
+    "q": "Describe the construction and working of the X-ray diffractometer. Explain the Scherrer equation.",
+    "page": 43
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Atomic Force Microscope and Scanning Electron Microscope",
+    "q": "Describe the principle, construction and working of the AFM and of the SEM.",
+    "page": 45
+   },
+   {
+    "id": "m5-q7",
+    "topic": "X-Ray Photoelectron Spectroscopy (XPS)",
+    "q": "Describe the principle, construction and working of XPS. State its applications.",
+    "page": 47
+   }
+  ]
+ }
+]

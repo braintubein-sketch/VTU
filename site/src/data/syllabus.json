@@ -5483,5 +5483,102 @@
       "Explain superconductivity, types of superconductors and their uses",
       "Describe rare earth, ceramic and smart materials in energy systems"
     ]
+  },
+  "1BPHYM102": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Oscillations",
+        "hours": 8,
+        "topics": [
+          "Simple harmonic motion and its differential equation",
+          "Stiffness factor of springs and its physical significance",
+          "Springs in series and in parallel",
+          "Types of springs and their applications",
+          "Damped oscillations and types of damping",
+          "Engineering applications of damped oscillations",
+          "Forced oscillations with derivation",
+          "Resonance and sharpness of resonance",
+          "Resonance in LCR circuits"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Elasticity",
+        "hours": 8,
+        "topics": [
+          "Stress-strain curve, strain hardening and softening",
+          "Elastic moduli and Poisson's ratio",
+          "Relation between Y, n and σ and limiting values of Poisson's ratio",
+          "Static and dynamic loading",
+          "Beams, bending moment and cantilever",
+          "Torsion and couple per unit twist",
+          "Ductile and brittle fracture, stress concentration",
+          "Fatigue and S-N (Wohler) curve"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Thermoelectric Materials and Devices",
+        "hours": 8,
+        "topics": [
+          "Thermo emf and thermo current",
+          "Seebeck effect and Peltier effect",
+          "Figure of merit",
+          "Laws of thermoelectricity",
+          "Expression for thermo emf in terms of T1 and T2",
+          "Thermocouples and thermopile",
+          "Thermoelectric generators and coolers",
+          "Low, mid and high temperature materials",
+          "Car exhaust, refrigerator and radioisotope thermoelectric generator"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Cryogenics",
+        "hours": 8,
+        "topics": [
+          "Introduction to thermodynamics, Carnot's principle and efficiency",
+          "Joule-Thomson effect with three cases",
+          "Porous plug experiment",
+          "Thermodynamical analysis of the Joule-Thomson effect",
+          "Liquefaction of oxygen by the cascade process",
+          "Linde's air liquefier",
+          "Liquefaction of helium and superfluidity",
+          "Platinum resistance thermometer",
+          "Aerospace applications and Dewar flask"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Material Characterization and Instrumentation Techniques",
+        "hours": 8,
+        "topics": [
+          "Wave-particle dualism and Schrödinger equation",
+          "Particle in an infinite 1D potential well",
+          "Quantum confinement in 0, 1, 2 and 3 dimensions",
+          "Density of states",
+          "Blue shift, absorption, fluorescence and quantum tunnelling",
+          "X-ray diffractometer and Scherrer equation",
+          "Atomic force microscope",
+          "X-ray photoelectron spectroscopy",
+          "Scanning electron microscope"
+        ]
+      }
+    ],
+    "objectives": [
+      "Study oscillations, damping and resonance",
+      "Understand the elastic properties and failures of engineering materials",
+      "Study thermoelectric materials and devices",
+      "Understand the production of low temperatures and their applications",
+      "Study quantum confinement and techniques of material characterization"
+    ],
+    "outcomes": [
+      "Explain simple harmonic, damped and forced oscillations and their applications",
+      "Explain elastic properties, bending, torsion and failure of materials",
+      "Explain thermoelectric phenomena, devices and materials",
+      "Explain the Joule-Thomson effect and the liquefaction of gases",
+      "Describe quantum confinement and the instruments XRD, AFM, XPS and SEM"
+    ]
   }
 }
