@@ -19,6 +19,7 @@ Changes to the copied text of the question they stand in (worked examples are nu
   @no 10                   leave out worked example 10
   @4 all 4.2.3             section 4.2.3 with its sub-sections (their headings become bold lines)
   @drop Text               leave out the paragraph, list item, table or box that starts with "Text"
+  @nocode Text             leave out the program whose heading line starts with "Text", with that heading
   @sub old => new          replace words
 
 Usage: python simp.py CODE [CODE ...]
@@ -115,7 +116,7 @@ def expand(code):
         if m:
             out += [''] + question(*m.groups()) + ['']
             continue
-        if re.match(r'^@(no|drop|sub) ', line):
+        if re.match(r'^@(no|drop|nocode|sub) ', line):
             out.append(line)
             continue
         m = re.match(r'^@(\w+/)?(\d) (sec|all|ex|fig|table|from) (.+)$', line)
@@ -150,12 +151,14 @@ def expand(code):
 
 def tidy(q):
     """Apply the @no, @drop and @sub lines of one question and number its worked examples from 1."""
-    todo = re.findall(r'(?m)^@(no|drop|sub) (.+)$', q)
-    q = re.sub(r'(?m)^@(no|drop|sub) .+\n?', '', q)
+    todo = re.findall(r'(?m)^@(no|drop|nocode|sub) (.+)$', q)
+    q = re.sub(r'(?m)^@(no|drop|nocode|sub) .+\n?', '', q)
     for what, arg in todo:
         arg, old = arg.strip(), q
         if what == 'no':
             q = re.sub(r'(?ms)^:::note Example %s\b.*?^:::$\n?' % arg, '', q, count=1)
+        elif what == 'nocode':
+            q = re.sub(r'(?ms)^(\*\*)?%s[^\n]*\n+```.*?^```[^\n]*\n+(For the data [^\n]*\n+)?' % re.escape(arg), '', q, count=1)
         elif what == 'drop':
             i = q.find('\n' + arg)
             if i >= 0:

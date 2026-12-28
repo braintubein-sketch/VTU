@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Introduction to Operating Systems and System Structures",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Operating System, User View and System View",
+    "q": "What is an operating system? Explain the components of a computer system, the user view and the system view.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Multiprocessor and Clustered Systems",
+    "q": "Explain single-processor systems, multiprocessor systems and clustered systems with neat diagrams.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Multiprogramming and Time Sharing",
+    "q": "Explain multiprogramming and time sharing. What are the differences?",
+    "page": 7
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Dual-Mode Operation and Timer",
+    "q": "Explain dual-mode operation with a neat diagram. What is the use of the timer?",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Operating-System Services",
+    "q": "Explain the services of an operating system for the user and for the efficient operation of the system.",
+    "page": 9
+   },
+   {
+    "id": "m1-q6",
+    "topic": "System Calls and their Types",
+    "q": "What are system calls? Explain the handling of a system call, the passing of parameters and the types of system calls.",
+    "page": 10
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Operating-System Structure and Virtual Machines",
+    "q": "Explain the layered approach, microkernels and modules. Explain virtual machines with a neat diagram.",
+    "page": 14
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Process Management and CPU Scheduling",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Process, Process States and PCB",
+    "q": "What is a process? Explain the process states with a neat diagram and the process control block.",
+    "page": 17
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Schedulers and Context Switch",
+    "q": "Explain the scheduling queues, the types of schedulers and the context switch.",
+    "page": 19
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Process Creation and Termination",
+    "q": "Explain the creation and termination of processes with the system calls fork(), exec(), wait() and exit(). Write a C program.",
+    "page": 21
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Interprocess Communication",
+    "q": "What is interprocess communication? Explain the shared-memory and message-passing systems.",
+    "page": 23
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Multithreading Models and Threading Issues",
+    "q": "What are threads? Give the benefits. Explain the multithreading models and the threading issues.",
+    "page": 26
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Scheduling Algorithms: FCFS, SJF, SRTF",
+    "q": "Explain the scheduling criteria. Explain FCFS, SJF and SRTF scheduling with Gantt charts.",
+    "page": 28
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Priority and Round-Robin Scheduling with a Full Problem",
+    "q": "Explain priority, round-robin and multilevel feedback queue scheduling. Find the average waiting time and turnaround time of a set of processes for all algorithms.",
+    "page": 30
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Process Synchronization and Deadlocks",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Critical-Section Problem and Peterson's Solution",
+    "q": "What is a race condition? Explain the critical-section problem and its requirements. Explain Peterson's solution.",
+    "page": 34
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Synchronization Hardware",
+    "q": "Explain mutual exclusion with TestAndSet() and Swap().",
+    "page": 37
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Semaphores",
+    "q": "What are semaphores? Explain their usage and the implementation without busy waiting.",
+    "page": 39
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Bounded-Buffer and Readers-Writers Problems",
+    "q": "Explain the bounded-buffer problem and the readers-writers problem with semaphores.",
+    "page": 41
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Dining-Philosophers Problem",
+    "q": "Explain the dining-philosophers problem and its solution. How can a deadlock be avoided?",
+    "page": 42
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Deadlock: Conditions, Graph and Prevention",
+    "q": "What is a deadlock? State the necessary conditions. Explain the resource-allocation graph and deadlock prevention.",
+    "page": 43
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Banker's Algorithm, Detection and Recovery",
+    "q": "Explain the banker's algorithm with a problem. Explain deadlock detection and the recovery from deadlock.",
+    "page": 46
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Memory Management and Virtual Memory",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Address Binding, Logical and Physical Address",
+    "q": "Explain base and limit registers, address binding and the logical and physical address space.",
+    "page": 50
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Contiguous Memory Allocation and Fragmentation",
+    "q": "Explain contiguous memory allocation. Solve a problem with first fit, best fit and worst fit. What is fragmentation?",
+    "page": 52
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Paging and TLB",
+    "q": "Explain paging with a neat diagram. Explain the paging hardware with a TLB and find the effective access time.",
+    "page": 53
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Structure of the Page Table and Segmentation",
+    "q": "Explain hierarchical paging, hashed page tables and inverted page tables. Explain segmentation with a neat diagram.",
+    "page": 56
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Demand Paging and Copy-on-Write",
+    "q": "What is virtual memory? Explain demand paging and the steps in handling a page fault. Explain copy-on-write.",
+    "page": 59
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Page Replacement: FIFO, Optimal and LRU",
+    "q": "Explain page replacement. Find the number of page faults with FIFO, optimal and LRU replacement.",
+    "page": 61
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Allocation of Frames and Thrashing",
+    "q": "Explain the allocation of frames. What is thrashing? Explain the working-set model and the page-fault frequency.",
+    "page": 63
+   }
+  ]
+ },
+ {
+  "title": "Module 5: File System, Secondary Storage and Protection",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "File Attributes, Operations and Access Methods",
+    "q": "What is a file? Explain the attributes, the operations and the access methods.",
+    "page": 65
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Directory Structures",
+    "q": "Explain the single-level, two-level, tree-structured, acyclic-graph and general graph directories.",
+    "page": 67
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Mounting and File-System Implementation",
+    "q": "Explain file-system mounting. Explain the layered file system and the structures used to implement a file system.",
+    "page": 69
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Allocation Methods",
+    "q": "Explain contiguous, linked and indexed allocation of disk space with neat diagrams.",
+    "page": 72
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Free-Space Management and Disk Structure",
+    "q": "Explain free-space management. Explain the structure of a magnetic disk and find the average access time.",
+    "page": 75
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Disk Scheduling Algorithms",
+    "q": "Explain FCFS, SSTF, SCAN, C-SCAN, LOOK and C-LOOK disk scheduling and find the head movement for a queue of requests.",
+    "page": 77
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Protection: Domains and Access Matrix",
+    "q": "Explain the goals and principles of protection, the domain of protection and the access matrix.",
+    "page": 81
+   }
+  ]
+ }
+]
