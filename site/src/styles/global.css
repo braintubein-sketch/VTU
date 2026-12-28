@@ -343,6 +343,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .plain th { background: var(--surface-2); color: var(--ink); }
 .plain tr:last-child td { border-bottom: 0; }
 
+/* ---------- students online, under the header ---------- */
+.live { margin: 0; min-height: 28px; padding: 4px 12px; text-align: center; font-size: 0.8rem; line-height: 20px; color: var(--ink-2); background: var(--surface-2); border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.live b { color: var(--ink); font-weight: 700; }
+.live i { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--green); animation: live 2s ease-out infinite; }
+@keyframes live { 0% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0.55); } 70%, 100% { box-shadow: 0 0 0 7px rgb(52 211 153 / 0); } }
+
 /* ---------- question lists ---------- */
 .h1-code { font-weight: 600; opacity: 0.72; white-space: nowrap; }
 .qlist { margin: 0; padding: 0 22px 18px 44px; }

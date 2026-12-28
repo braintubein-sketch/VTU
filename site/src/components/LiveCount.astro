@@ -1,0 +1,44 @@
+---
+// A thin line under the header: how many students are on the website right now, and how many have notes open.
+// The numbers are real (server/app.js, /api/live). Until they arrive, or without them, a short sentence stands there.
+import { SITE } from '../config';
+---
+<p class="live" data-live data-api={SITE.apiBase}>
+  <span data-live-off>Free notes for every VTU branch</span>
+  <span data-live-on hidden><i></i><b data-live-online></b> online now<span data-live-notes hidden> · <b></b> using notes</span></span>
+</p>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-live]')!;
+  const off = box.querySelector<HTMLElement>('[data-live-off]')!, on = box.querySelector<HTMLElement>('[data-live-on]')!;
+  const online = box.querySelector<HTMLElement>('[data-live-online]')!, reading = box.querySelector<HTMLElement>('[data-live-notes]')!;
+  const onNotes = !!document.querySelector('[data-reader], #notes');
+  // kept only as long as the tab is open: a random number for this visit, and the last count for the next page
+  const keep = (k: string, v?: string) => { try { if (v !== undefined) sessionStorage.setItem(k, v); return sessionStorage.getItem(k); } catch { return null; } };
+  const visit = keep('live-id') || [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  keep('live-id', visit);
+
+  const show = (c: { online: number; notes: number } | null) => {
+    off.hidden = !!c; on.hidden = !c;
+    if (!c) return;
+    online.textContent = `${c.online.toLocaleString('en-IN')} ${c.online === 1 ? 'student' : 'students'}`;
+    reading.hidden = c.notes < 1;
+    reading.querySelector('b')!.textContent = c.notes.toLocaleString('en-IN');
+  };
+  try { const last = JSON.parse(keep('live-last') ?? ''); if (Date.now() - last.at < 120_000) show(last); } catch { /* first page of the visit */ }
+
+  let sent = 0;
+  const tell = async () => {
+    if (document.hidden || Date.now() - sent < 10_000) return;
+    sent = Date.now();
+    try {
+      const r = await fetch(`${box.dataset.api}/api/live`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: visit, notes: onNotes }) });
+      if (!r.ok) throw 0;
+      const c = await r.json();
+      show(c); keep('live-last', JSON.stringify({ ...c, at: Date.now() }));
+    } catch { show(null); }
+  };
+  tell();
+  setInterval(tell, 40_000);
+  document.addEventListener('visibilitychange', tell);
+</script>
