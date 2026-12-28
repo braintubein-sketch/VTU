@@ -19,7 +19,7 @@ import { branches } from '../lib/catalog';
         <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
         <div class="panel-body form-grid">
           <div class="field"><label for="u-name">Your name</label><input class="input" id="u-name" name="userName" required minlength="2" maxlength="80" autocomplete="name" /></div>
-          <div class="field"><label for="u-code">Subject code</label><input class="input code" id="u-code" name="subjectCode" required pattern="\s*[A-Za-z0-9]{4,12}\s*" title="Letters and numbers only, for example BCS714D" placeholder="e.g. BCS714D" style="text-transform:uppercase" /></div>
+          <div class="field"><label for="u-code">Subject code</label><input class="input code" id="u-code" name="subjectCode" required pattern="[A-Za-z0-9 ]{4,15}" title="Letters and numbers only, for example BCS714D" placeholder="e.g. BCS714D" style="text-transform:uppercase" /></div>
           <div class="field"><label for="u-branch">Branch</label>
             <select class="select" id="u-branch" name="branch">{branches.map((b) => <option value={b.id}>{b.short}</option>)}</select></div>
           <div class="field"><label for="u-sem">Semester</label>
@@ -60,7 +60,7 @@ import { branches } from '../lib/catalog';
       btn.disabled = true;
       status.textContent = 'Braintube is uploading your notes… This can take a minute.';
       const data = new FormData(form);
-      data.set('subjectCode', String(data.get('subjectCode')).trim().toUpperCase());
+      data.set('subjectCode', String(data.get('subjectCode')).replace(/\s+/g, '').toUpperCase());
       try {
         const res = await fetch(api + '/api/contributions/upload', { method: 'POST', body: data });
         if (!res.ok) throw new Error();
