@@ -35,6 +35,44 @@ test('a normal message arrives once, with the visitor as the reply address', asy
   assert.match(s.sent[0].text, /wrong value/);
 });
 
+/** One sign of life from an open website. */
+const visit = (s, n, notes, headers = {}) => fetch(`${s.url}/api/live`, {
+  method: 'POST', headers: { 'Content-Type': 'application/json', Origin: SITE, ...headers },
+  body: JSON.stringify({ id: typeof n === 'number' ? n.toString(16).padStart(24, '0') : n, notes })
+});
+
+test('the live counter counts every open website once and forgets those who left', async (t) => {
+  let now = 1_000_000;
+  const s = await start(t, { live: { clock: () => now } });
+  const get = async (...a) => (await visit(s, ...a)).json();
+  assert.deepEqual(await get(1, false), { online: 1, notes: 0 });
+  assert.deepEqual(await get(2, true), { online: 2, notes: 1 });
+  assert.deepEqual(await get(2, true), { online: 2, notes: 1 });
+  now += 60_000;
+  assert.deepEqual(await get(1, true), { online: 2, notes: 2 });
+  assert.deepEqual(await get(1, false), { online: 2, notes: 1 });
+  now += 60_000;
+  assert.deepEqual(await get(1, false), { online: 1, notes: 0 });
+});
+
+test('the live counter takes only our own pages and only random numbers, and stays small', async (t) => {
+  const s = await start(t, { live: { max: 3 } });
+  assert.equal((await visit(s, 1, true, { Origin: 'https://evil.example' })).status, 403);
+  for (const bad of ['', 'x', 'Asha', '<script>', 'a'.repeat(25), { a: 1 }, null]) assert.equal((await visit(s, bad, true)).status, 400);
+  assert.equal((await visit(s, 'a'.repeat(3000), true)).status, 413);
+  for (let i = 1; i <= 6; i++) await visit(s, i, true);
+  assert.deepEqual(await (await visit(s, 2, true)).json(), { online: 3, notes: 3 });
+  assert.equal((await fetch(`${s.url}/api/live`, { headers: { Origin: SITE } })).status, 404);
+});
+
+test('a hostel behind one address can be counted, and its forms still work', async (t) => {
+  const s = await start(t);
+  const r = await Promise.all(Array.from({ length: 150 }, (_, i) => visit(s, i + 1, i % 2 === 0)));
+  assert.ok(r.every((x) => x.status === 200));
+  assert.deepEqual(await (await visit(s, 1, true)).json(), { online: 150, notes: 75 });
+  assert.equal((await s.contact({})).status, 201);
+});
+
 test('nobody can read messages, buyers or accounts: the old doors are closed', async (t) => {
   const s = await start(t);
   await s.contact({});

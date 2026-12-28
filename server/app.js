@@ -2,9 +2,10 @@
 /**
  * VTU Star forms server.
  *
- * It does two things only: it passes on a message from the contact page and a file from the
- * "Share your notes" page to VTU Star's mailbox. It keeps nothing: no database, no accounts,
- * no payments, no list that can be read. So there is no student data here that could leak.
+ * It passes on a message from the contact page and a file from the "Share your notes" page to
+ * VTU Star's mailbox, and it counts how many students are on the website right now. It keeps
+ * nothing: no database, no accounts, no payments, no list that can be read. So there is no
+ * student data here that could leak.
  */
 const express = require('express');
 const cors = require('cors');
@@ -39,10 +40,27 @@ function visitor(req) {
 }
 
 /**
+ * How many students are here right now. Every open website sends a random number now and then;
+ * it is forgotten when it was not heard for "stay" milliseconds. No names, no addresses, nothing saved.
+ */
+function liveCounter({ clock = Date.now, stay = 100_000, max = 20_000 } = {}) {
+  const seen = new Map(); // the one heard longest ago is always first
+  let notes = 0;
+  const forget = (id) => { if (seen.get(id)?.onNotes) notes -= 1; seen.delete(id); };
+  return (id, onNotes) => {
+    const now = clock();
+    forget(id);
+    for (const [k, v] of seen) { if (now - v.at < stay) break; forget(k); }
+    if (seen.size < max) { seen.set(id, { at: now, onNotes }); if (onNotes) notes += 1; }
+    return { online: seen.size, notes };
+  };
+}
+
+/**
  * @param {object} o
  * @param {(mail: {subject: string, text: string, replyTo?: string, attachments?: {filename: string, content: Buffer}[]}) => Promise<void>} o.send
  */
-function createApp({ send, ready = () => true, perHour = 10, perDay = 90, sites = SITES }) {
+function createApp({ send, ready = () => true, perHour = 10, perDay = 90, sites = SITES, live = {} }) {
   const app = express();
   app.set('trust proxy', 1);
   app.set('query parser', 'simple');
@@ -55,11 +73,20 @@ function createApp({ send, ready = () => true, perHour = 10, perDay = 90, sites 
     handler: (_req, res) => say(res, 429, error)
   });
 
+  // Only VTU Star's own pages may use the counter and the forms
+  const fromSite = (req, res, next) => (sites.includes(req.headers.origin) ? next() : say(res, 403, 'Please use the form on the VTU Star website.'));
+
+  // Before the general limit: a whole hostel can share one address, and the counter must not use up its forms
+  const count = liveCounter(live);
+  app.post('/api/live', fromSite, limit(60_000, 400, visitor, 'Too many requests.'), express.json({ limit: '1kb' }), (req, res) => {
+    const { id, notes } = req.body || {};
+    if (typeof id !== 'string' || !/^[0-9a-f]{24}$/.test(id)) return say(res, 400, 'Not a visit.');
+    res.set('Cache-Control', 'no-store').json(count(id, notes === true));
+  });
+
   app.use(limit(60_000, 60, visitor, 'Too many requests. Please try again in a minute.'));
   app.get('/api/health', (_req, res) => res.json({ status: 'healthy', forms: ready() }));
 
-  // Forms are accepted only from VTU Star's own pages
-  const fromSite = (req, res, next) => (sites.includes(req.headers.origin) ? next() : say(res, 403, 'Please use the form on the VTU Star website.'));
   const perVisitor = limit(3_600_000, perHour, visitor, 'Too many messages. Please try again in an hour.');
   const inTotal = limit(86_400_000, perDay, () => 'all', 'The form is busy today. Please send an email.');
   const guard = [fromSite, perVisitor, inTotal];
