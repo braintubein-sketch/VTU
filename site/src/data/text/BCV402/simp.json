@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Fluid Properties, Pressure and Hydrostatics",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Properties of Fluids and Viscosity",
+    "q": "Define density, specific weight, specific volume, specific gravity and viscosity. State Newton's law of viscosity and classify the fluids. Solve a problem on viscosity.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Surface Tension and Capillarity",
+    "q": "Define surface tension. Derive the pressure inside a drop, a bubble and a jet. Derive the expression for capillary rise and fall.",
+    "page": 6
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Pascal's Law and Hydrostatic Law",
+    "q": "State and prove Pascal's law. Derive the hydrostatic law of pressure variation.",
+    "page": 8
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Absolute, Gauge and Vacuum Pressure; Simple Manometers",
+    "q": "Define absolute, gauge, atmospheric and vacuum pressure with a sketch. Explain the simple manometers with a solved problem.",
+    "page": 10
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Differential Manometers",
+    "q": "Explain the U-tube differential manometer and the inverted U-tube manometer with expressions for the pressure difference. Solve a problem.",
+    "page": 12
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Total Pressure and Centre of Pressure: Vertical Surface",
+    "q": "Define total pressure and centre of pressure. Derive the expressions for a vertical plane surface and solve a problem.",
+    "page": 13
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Total Pressure and Centre of Pressure: Inclined Surface",
+    "q": "Derive the total pressure and the depth of the centre of pressure for an inclined plane surface. Solve a problem.",
+    "page": 16
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Kinematics and Dynamics of Fluids",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Types of Flow and Lines of Flow",
+    "q": "Explain streamline, pathline, streakline and stream tube. Classify the types of fluid flow.",
+    "page": 17
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Continuity Equation",
+    "q": "Derive the continuity equation in three-dimensional Cartesian coordinates. Solve a problem.",
+    "page": 18
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Velocity and Acceleration",
+    "q": "Write the expressions for the velocity and the total acceleration of a fluid particle. Solve a problem.",
+    "page": 19
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Velocity Potential, Stream Function and Flow Net",
+    "q": "Define velocity potential and stream function with their properties. Give the relation between them and explain the flow net.",
+    "page": 19
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Euler's and Bernoulli's Equation",
+    "q": "Derive Euler's equation of motion along a streamline and obtain Bernoulli's equation. State the assumptions.",
+    "page": 21
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Venturimeter",
+    "q": "Derive the expression for the discharge through a venturimeter and solve a problem.",
+    "page": 23
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Orifice Meter and Pitot Tube",
+    "q": "Derive the discharge through an orifice meter. Explain the pitot tube with a solved problem.",
+    "page": 24
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Orifices, Notches and Flow through Pipes",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Hydraulic Coefficients of an Orifice",
+    "q": "Define the hydraulic coefficients and derive the relation between them. Explain how they are measured.",
+    "page": 27
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Mouthpieces",
+    "q": "Classify the mouthpieces. Derive the discharge of an external cylindrical mouthpiece.",
+    "page": 28
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Rectangular and Triangular Notch",
+    "q": "Derive the discharge over a rectangular notch and a triangular notch. Give the advantages of the triangular notch.",
+    "page": 29
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Cipolletti Notch and Broad-Crested Weir",
+    "q": "Explain the Cipolletti notch and show that its side slope is 1 horizontal to 4 vertical. Explain the broad-crested weir.",
+    "page": 30
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Major and Minor Losses in Pipes",
+    "q": "Derive the Darcy-Weisbach formula for the loss of head by friction. Derive the loss at a sudden enlargement and list the minor losses.",
+    "page": 31
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Pipes in Series, Parallel and Equivalent Pipe",
+    "q": "Explain pipes in series and in parallel. Derive Dupuit's equation for an equivalent pipe. Solve a problem.",
+    "page": 33
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Water Hammer and Surge Tanks",
+    "q": "What is water hammer? Give the rise of pressure for gradual and sudden closure. Explain the surge tank with a neat sketch.",
+    "page": 35
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Open Channel Hydraulics",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Classification of Open Channel Flow and Chezy's Formula",
+    "q": "Classify the flow in open channels. Derive Chezy's formula for uniform flow and state Manning's formula.",
+    "page": 37
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Most Economical Rectangular and Triangular Section",
+    "q": "What is a most economical section? Derive the conditions for a rectangular and a triangular channel.",
+    "page": 38
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Most Economical Trapezoidal Section",
+    "q": "Derive the conditions for the most economical trapezoidal section. Solve a design problem.",
+    "page": 39
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Circular Channel: Maximum Velocity and Discharge",
+    "q": "Derive the conditions for the maximum velocity and the maximum discharge in a circular channel. Solve a problem.",
+    "page": 40
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Specific Energy and Critical Depth",
+    "q": "Define specific energy. Draw the specific energy curve. Derive the critical depth, the critical velocity and the minimum specific energy.",
+    "page": 41
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Hydraulic Jump",
+    "q": "What is a hydraulic jump? Derive the conjugate depth and the loss of energy. State its applications and solve a problem.",
+    "page": 42
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Gradually Varied Flow",
+    "q": "Derive the equation of gradually varied flow. Classify the surface profiles with sketches.",
+    "page": 43
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Impact of Jets, Turbines and Pumps",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Impact of a Jet on Stationary and Moving Plates",
+    "q": "Derive the force of a jet on stationary plates and on moving plates. Show that the maximum efficiency of a series of flat plates is 50%.",
+    "page": 46
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Jet on a Moving Curved Vane",
+    "q": "Derive the work done by a jet on a moving curved vane with velocity triangles. Solve a problem.",
+    "page": 47
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Classification of Turbines",
+    "q": "Define the heads and the efficiencies of a hydraulic turbine. Classify the turbines and compare impulse and reaction turbines.",
+    "page": 48
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Pelton Wheel",
+    "q": "Explain the Pelton wheel with a neat diagram. Derive the work done and the maximum hydraulic efficiency.",
+    "page": 50
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Working Proportions and Design of a Pelton Wheel",
+    "q": "State the working proportions of a Pelton wheel. Solve a design problem.",
+    "page": 51
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Francis Turbine",
+    "q": "Explain the Francis turbine with a neat diagram and velocity triangles. State its working proportions and solve a problem.",
+    "page": 52
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Centrifugal and Multi-Stage Pumps",
+    "q": "Explain the working of a centrifugal pump. Derive the work done and define its efficiencies. Explain multi-stage pumps.",
+    "page": 54
+   }
+  ]
+ }
+]
