@@ -5298,5 +5298,97 @@
       "Interpret statistical results with their assumptions and limitations",
       "Find relationships between variables using correlation and regression"
     ]
+  },
+  "1BPHEC102": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Quantum Physics",
+        "hours": 8,
+        "topics": [
+          "de Broglie hypothesis",
+          "Heisenberg's uncertainty principle and broadening of spectral lines",
+          "Principle of complementarity",
+          "Wave function and its physical significance",
+          "Time-independent Schrödinger wave equation",
+          "Expectation value, eigenfunctions and eigenvalues",
+          "Particle in a one-dimensional infinite potential well",
+          "Finite potential well and quantum tunnelling"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Electrical Properties of Metals and Semiconductors",
+        "hours": 8,
+        "topics": [
+          "Failures of the classical free electron theory",
+          "Electron scattering and Matthiessen's rule",
+          "Quantum free electron theory, density of states and Fermi-Dirac statistics",
+          "Fermi energy and Fermi factor",
+          "Electron concentration in intrinsic and extrinsic semiconductors",
+          "Fermi level in semiconductors",
+          "Hall effect"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Superconductivity",
+        "hours": 8,
+        "topics": [
+          "Zero resistance, persistent current and Meissner effect",
+          "Critical temperature, critical field and critical current (Silsbee effect)",
+          "Cooper pairs, two-fluid model and BCS theory",
+          "Low and high electron-phonon coupling",
+          "Type-I and Type-II superconductors, vortices and upper critical field",
+          "Josephson junction and flux quantization",
+          "DC and AC SQUID",
+          "Charge qubit"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Photonics",
+        "hours": 8,
+        "topics": [
+          "Interaction of radiation with matter and Einstein's coefficients",
+          "Prerequisites for lasing action and types of laser",
+          "Semiconductor diode laser",
+          "Attenuators for single photon sources",
+          "Pockels effect and Kerr effect",
+          "Photomultiplier tube and single photon avalanche diode",
+          "Optical fibre: numerical aperture, V-number, modes and losses",
+          "Mach-Zehnder interferometer"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Semiconductor Devices and Sensors",
+        "hours": 8,
+        "topics": [
+          "Direct and indirect band gap",
+          "Band gap engineering",
+          "Zener diode, LED, photodiode and phototransistor",
+          "Light dependent resistor",
+          "Resistance temperature detectors for high, medium and low temperatures",
+          "Sensing mechanisms and piezoelectric sensors",
+          "Metal oxide semiconductor gas sensors",
+          "Hall sensor",
+          "Superconducting nanowire single photon detector"
+        ]
+      }
+    ],
+    "objectives": [
+      "Study the principles of quantum mechanics",
+      "Understand the electrical properties of metals, semiconductors and superconductors",
+      "Study the basics of photonics and photodetectors",
+      "Understand the working of semiconductor devices and sensors"
+    ],
+    "outcomes": [
+      "Explain the principles of quantum mechanics and solve problems with them",
+      "Describe the electrical conduction in metals and semiconductors",
+      "Explain superconductivity and its applications in devices",
+      "Apply the principles of photonics to lasers, detectors and optical fibres",
+      "Explain the working of semiconductor devices and electronic sensors"
+    ]
   }
 }

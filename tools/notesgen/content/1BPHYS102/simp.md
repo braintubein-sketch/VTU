@@ -224,6 +224,8 @@ syllabus: These are the questions worth preparing first, chosen from the VTU syl
 
 @no 5
 
+@sub use the result of Example 1 => critical field 3.37 × 10^{4} A/m at 5 K
+
 ## BCS Theory and Cooper Pairs :: Explain the formation of Cooper pairs with the help of phonons. Explain the BCS theory of superconductivity. [10 marks]
 
 @3 sec 3.3.1
