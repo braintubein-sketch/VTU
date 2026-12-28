@@ -35,9 +35,9 @@ const ld = {
       <div class="subject-layout" style="margin-top:20px" data-panel="sgpa">
         <div class="panel">
           <div class="panel-body" style="border-bottom:1px solid var(--line)">
-            <div class="form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+            <div class="form-grid pick3" style="grid-template-columns:repeat(3,minmax(0,1fr))">
               <div class="field"><label for="c-scheme">Scheme</label>
-                <select class="select" id="c-scheme">{SCHEMES.map((s) => <option value={s.id}>{s.label}</option>)}</select></div>
+                <select class="select" id="c-scheme">{SCHEMES.map((s) => <option value={s.id}>{s.id}</option>)}</select></div>
               <div class="field"><label for="c-branch">Branch</label>
                 <select class="select" id="c-branch">{branches.map((b) => <option value={b.id}>{b.short}</option>)}</select></div>
               <div class="field"><label for="c-sem">Semester</label><select class="select" id="c-sem"></select></div>
@@ -196,7 +196,7 @@ const ld = {
     const fillSems = () => {
       const list = Object.keys(data[scheme.value]?.[branch.value] ?? {});
       const want = sem.dataset.want || sem.value;
-      sem.innerHTML = list.map((n) => `<option value="${n}">Semester ${n}</option>`).join('');
+      sem.innerHTML = list.map((n) => `<option value="${n}">Sem ${n}</option>`).join('');
       if (list.includes(want)) sem.value = want;
       sem.dataset.want = '';
       build();

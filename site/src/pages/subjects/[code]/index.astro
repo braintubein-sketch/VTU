@@ -154,7 +154,7 @@ const ld = {
         )}
 
         {related.length > 0 && (
-          <div style="margin-top:32px">
+          <div style="margin-top:18px">
             <h2 style="font-size:1.3rem">More in {pBranch.short} semester {primary.sem}</h2>
             <div class="subject-list">{related.map((s) => <SubjectRow subject={s} notes={allNotes.get(s.code)} />)}</div>
           </div>

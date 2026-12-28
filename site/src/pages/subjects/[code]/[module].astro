@@ -69,14 +69,14 @@ const ld = {
   <section class="section tight">
     <div class="container">
       {mod && (
-        <div class="panel" style="margin-bottom:24px">
+        <div class="panel" style="margin-bottom:14px">
           <div class="panel-head"><h2><Icon name="list" /> What this module covers</h2></div>
           <div class="panel-body"><div class="chips">{mod.topics.map((t) => <span class="chip">{t}</span>)}</div></div>
         </div>
       )}
 
       {questions.length > 0 && (
-        <details class="panel jump" style="margin-bottom:24px">
+        <details class="panel jump" style="margin-bottom:14px">
           <summary class="panel-head"><h2><Icon name="list" /> Jump to a question</h2><Icon name="chevron-down" class="chev" /></summary>
           {questions.map((m) => (
             <div class="jump-mod"><h3>{m.title}</h3><ol>{m.questions.map((q) => <li><a href={`#${q.id}`} set:html={q.topic} /></li>)}</ol></div>
@@ -84,19 +84,19 @@ const ld = {
         </details>
       )}
       {sections.length > 1 && html && (
-        <nav class="chips" aria-label="Sections" style="margin-bottom:20px">{sections.map((x) => <a class="chip" href={`#${x.id}`} set:html={x.title} />)}</nav>
+        <nav class="chips" aria-label="Sections" style="margin-bottom:14px">{sections.map((x) => <a class="chip" href={`#${x.id}`} set:html={x.title} />)}</nav>
       )}
 
       {html
         ? <NoteReader html={html} src={file.url} fileName={file.fileName} pages={file.pages} size={file.size} />
         : (
           <>
-            {summary && <article class="panel note-text" style="margin-bottom:24px" set:html={summary} />}
+            {summary && <article class="panel note-text" style="margin-bottom:14px" set:html={summary} />}
             <PdfReader src={file.url} fileName={file.fileName} pages={file.pages} />
           </>
         )}
 
-      <div class="grid grid-2" style="margin-top:24px">
+      <div class="grid grid-2" style="margin-top:14px">
         {prev ? (
           <a class="card card-link" href={noteUrl(prev)}>
             <span class="muted" style="font-size:.85rem;display:flex;gap:6px;align-items:center"><Icon name="arrow-left" size={14} /> Previous</span>

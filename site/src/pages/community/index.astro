@@ -34,7 +34,7 @@ const more = [
       <h2 style="font-size:1.5rem">Join your year's group</h2>
       <JoinGroups />
 
-      <div class="cta-band" style="margin-top:28px">
+      <div class="cta-band" style="margin-top:16px">
         <div>
           <h2>Braintube Community</h2>
           <p>The main community for all years. Turn on notifications so you do not miss an update.</p>
@@ -44,21 +44,21 @@ const more = [
         </div>
       </div>
 
-      <h2 style="font-size:1.5rem;margin-top:40px">What you will get</h2>
+      <h2 style="font-size:1.5rem;margin-top:24px">What you will get</h2>
       <div class="grid grid-3">
         {perks.map(([icon, title, text]) => (
           <div class="card"><span class="card-icon soft"><Icon name={icon} /></span><h3>{title}</h3><p>{text}</p></div>
         ))}
       </div>
 
-      <h2 style="font-size:1.5rem;margin-top:40px">More ways to reach us</h2>
+      <h2 style="font-size:1.5rem;margin-top:24px">More ways to reach us</h2>
       <div class="grid grid-4">
         {more.map(([icon, title, text, href]) => (
           <a class="card" href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}><span class="card-icon soft"><Icon name={icon} /></span><h3>{title}</h3><p>{text}</p></a>
         ))}
       </div>
 
-      <div class="note" style="margin-top:28px"><Icon name="info" /><p>In a WhatsApp group other members can see your phone number. If you only want updates and prefer to keep your number private, follow the <a href={SITE.whatsapp} target="_blank" rel="noopener">Braintube WhatsApp channel</a> instead. Never share an OTP, password or bank details in any group.</p></div>
+      <div class="note" style="margin-top:16px"><Icon name="info" /><p>In a WhatsApp group other members can see your phone number. If you only want updates and prefer to keep your number private, follow the <a href={SITE.whatsapp} target="_blank" rel="noopener">Braintube WhatsApp channel</a> instead. Never share an OTP, password or bank details in any group.</p></div>
     </div>
   </section>
 </Base>

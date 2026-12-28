@@ -27,9 +27,6 @@ const isActive = (href: string) => (href === '/2022/' ? /^\/(2022|2025)\//.test(
       </button>
       <a class="btn btn-wa wa-header" href={SITE.whatsapp} target="_blank" rel="noopener" aria-label="Join our WhatsApp channel"><WaIcon size={18} /><span>Join WhatsApp</span></a>
       <a class="icon-btn wa-header-icon" href={SITE.whatsapp} target="_blank" rel="noopener" aria-label="Join our WhatsApp channel"><WaIcon size={18} /></a>
-      <button class="icon-btn theme-toggle" type="button" aria-label="Switch light or dark theme" data-theme-toggle>
-        <Icon name="moon" size={18} class="i-moon" /><Icon name="sun" size={18} class="i-sun" />
-      </button>
       <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-menu-toggle>
         <Icon name="menu" size={18} />
       </button>
@@ -57,13 +54,6 @@ const isActive = (href: string) => (href === '/2022/' ? /^\/(2022|2025)\//.test(
 
 <script>
   import { attachSearch } from '../scripts/search';
-
-  // theme
-  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('bt-theme', next); } catch {}
-  });
 
   // mobile menu
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
