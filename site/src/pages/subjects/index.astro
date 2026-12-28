@@ -1,0 +1,110 @@
+---
+// Every VTU subject code of both schemes on one page, semester by semester.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { SITE } from '../../config';
+import { SCHEMES, subjectIndex, subjectUrl, getBranch, type SubjectInfo } from '../../lib/catalog';
+import { getAllNotes } from '../../lib/notes';
+
+const notes = await getAllNotes();
+const groups = SCHEMES.map((sc) => ({
+  ...sc,
+  sems: [1, 2, 3, 4, 5, 6, 7, 8].map((sem) => ({
+    sem,
+    list: [...subjectIndex.values()]
+      .filter((s) => { const o = s.offered.filter((x) => x.scheme === sc.id); return o.length > 0 && Math.min(...o.map((x) => x.sem)) === sem; })
+      .sort((a, b) => a.code.localeCompare(b.code))
+  })).filter((g) => g.list.length)
+}));
+const where = (s: SubjectInfo, scheme: string) => {
+  const b = [...new Set(s.offered.filter((o) => o.scheme === scheme).map((o) => getBranch(o.branch)!.short))];
+  return b.length > 6 ? 'All branches' : b.join(', ');
+};
+const has = (code: string) => {
+  const f = notes.get(code) ?? [];
+  return { notes: f.some((x) => !x.simp), simp: f.some((x) => x.simp) };
+};
+const ld = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'VTU subject codes list', url: `${SITE.url}/subjects/`,
+  description: 'VTU subject codes and names for the 2022 and 2025 scheme, semester by semester.', inLanguage: 'en',
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url }
+};
+---
+<Base title="VTU Subject Codes List – 2022 & 2025 Scheme, All Semesters" description="All VTU subject codes with subject names for the 2022 and 2025 scheme: CSE, ISE, AI & ML, Data Science, ECE, EEE, Mechanical and Civil, semester 1 to 8. Tap a code for notes and syllabus." jsonLd={ld}>
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[{ label: 'Subject codes' }]} />
+      <h1>VTU subject codes, 2022 and 2025 scheme</h1>
+      <p>Every VTU subject code with its subject name, semester by semester. Tap a code to open its notes, important questions and syllabus.</p>
+      <div class="finder-search codes-find"><Icon name="search" /><input type="search" id="code-filter" placeholder="Type a code or name, e.g. BCS402" aria-label="Find a VTU subject code" autocomplete="off" /></div>
+      <div class="chips" style="margin-top:14px">
+        {groups.map((g) => g.sems.map((x) => <a class="chip" href={`#s${g.id}-${x.sem}`}>{g.id} · Sem {x.sem}</a>))}
+      </div>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="container" id="code-lists">
+      {groups.map((g) => (
+        <>
+          <h2 class="codes-h">VTU {g.label} subject codes</h2>
+          {g.sems.map((x) => (
+            <div class="codes-sem" id={`s${g.id}-${x.sem}`}>
+              <h3>{g.label}, semester {x.sem}</h3>
+              <ul class="codes">
+                {x.list.map((s) => { const h = has(s.code); return (
+                  <li><a href={subjectUrl(s.code)}><b class="code">{s.code}</b><span>{s.name}<small>{where(s, g.id)}{h.notes && <i>Notes</i>}{h.simp && <i>SIMP</i>}</small></span></a></li>
+                ); })}
+              </ul>
+            </div>
+          ))}
+        </>
+      ))}
+      <p class="muted" id="code-none" hidden>No subject found. Check the code, or try a part of the name.</p>
+      <h2 class="codes-h">How to read a VTU subject code</h2>
+      <div class="more-p">
+        <p>Take <b>BCS402</b> of the 2022 scheme. <b>B</b> stands for the B.E. / B.Tech course, <b>CS</b> is the branch (CS Computer Science, IS Information Science, AD Data Science, EC Electronics, EE Electrical, ME Mechanical, CV Civil), <b>4</b> is the semester and <b>02</b> is the number of the subject in that semester.</p>
+        <p>Codes of the 2025 scheme start with <b>1B</b>, for example 1BMATS101. A letter at the end, as in BCS456A, means that the subject is one option of a group, and you choose one from it.</p>
+        <p>Not sure which scheme you are in? If you joined from 2022 to 2024 it is the <a href="/2022/">2022 scheme</a>. If you joined in 2025 or later it is the <a href="/2025/">2025 scheme</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  const box = document.getElementById('code-filter') as HTMLInputElement | null;
+  const sems = [...document.querySelectorAll<HTMLElement>('.codes-sem')];
+  const heads = [...document.querySelectorAll<HTMLElement>('#code-lists > .codes-h')].slice(0, 2);
+  const none = document.getElementById('code-none')!;
+  box?.addEventListener('input', () => {
+    const q = box.value.trim().toLowerCase().split(/\s+/);
+    let any = false;
+    for (const s of sems) {
+      let seen = false;
+      for (const li of s.querySelectorAll<HTMLElement>('li')) {
+        const t = (li.textContent ?? '').toLowerCase();
+        const ok = q.every((w) => t.includes(w));
+        li.hidden = !ok;
+        seen ||= ok;
+      }
+      s.hidden = !seen;
+      any ||= seen;
+    }
+    for (const h of heads) h.hidden = !!box.value.trim();
+    none.hidden = any;
+  });
+</script>
+<style>
+  .codes-find { max-width: 520px; margin-top: 16px; }
+  .codes-h { font-size: 1.3rem; margin: 10px 0 12px; }
+  .codes-sem { margin-bottom: 18px; scroll-margin-top: 90px; }
+  .codes-sem h3 { font-size: 1rem; margin: 0 0 8px; color: var(--muted); }
+  .codes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 6px; }
+  .codes li { min-width: 0; }
+  .codes li[hidden] { display: none; }
+  .codes a { display: flex; gap: 10px; align-items: baseline; height: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); text-decoration: none; }
+  .codes a:hover { border-color: var(--brand); }
+  .codes b { color: var(--brand); font-size: 0.84rem; min-width: 84px; }
+  .codes span { font-size: 0.9rem; line-height: 1.35; min-width: 0; }
+  .codes small { display: block; color: var(--muted); font-size: 0.76rem; }
+  .codes i { font-style: normal; font-weight: 700; color: var(--green); margin-left: 8px; }
+</style>
