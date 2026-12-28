@@ -3,7 +3,7 @@ title: "VTU Lab Exam: Coding Habits That Save Marks"
 description: "How VTU programming lab exams are marked, what to write in the procedure part, how to test and debug under time pressure, and how to answer common viva questions."
 date: 2026-02-02
 updated: 2026-12-27
-author: "Braintube Editorial"
+author: "VTU Star Editorial"
 ---
 Most students lose lab marks for small reasons: a program that works for one input only, a write-up with no algorithm, or a viva answer that stops after one line. These habits fix that, and you can practise them in the weekly lab.
 

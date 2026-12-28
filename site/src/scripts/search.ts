@@ -33,7 +33,7 @@ export function attachSearch(input: HTMLInputElement, box: HTMLElement, opts: { 
   const render = async () => {
     const q = input.value.trim().toLowerCase();
     if (!q) { box.innerHTML = opts.emptyHint ?? ''; items = []; return; }
-    if (!ready) box.innerHTML = '<p class="search-hint">Braintube is searching your subject…</p>';
+    if (!ready) box.innerHTML = '<p class="search-hint">VTU Star is searching your subject…</p>';
     const all = await load();
     if (q !== input.value.trim().toLowerCase()) return; // the visitor typed on while the list was on its way
     if (!ready) { items = []; box.innerHTML = '<p class="search-hint">Could not get the subject list. Check your internet and try again.</p>'; return; }

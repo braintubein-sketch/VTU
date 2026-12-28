@@ -1,5 +1,5 @@
 'use strict';
-/** Sends a mail to Braintube's own mailbox. The receiver is fixed here: a visitor can never choose it. */
+/** Sends a mail to VTU Star's own mailbox. The receiver is fixed here: a visitor can never choose it. */
 const TO = process.env.ADMIN_EMAIL || 'braintube.in@gmail.com';
 
 const ready = () => Boolean(process.env.RESEND_API_KEY);
@@ -10,7 +10,7 @@ async function send({ subject, text, replyTo, attachments = [] }) {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: 'Braintube website <noreply@braintube.site>', to: [TO], subject, text, reply_to: replyTo,
+      from: 'VTU Star website <noreply@braintube.site>', to: [TO], subject, text, reply_to: replyTo,
       attachments: attachments.map((a) => ({ filename: a.filename, content: a.content.toString('base64') }))
     }),
     signal: AbortSignal.timeout(60_000)

@@ -2,7 +2,7 @@
 title: "GATE Preparation Roadmap for VTU Engineering Students"
 description: "A roadmap for VTU students to prepare for the GATE exam — when to start, what to study, how to balance GATE prep with college, and the best resources."
 date: 2026-02-15
-author: "Braintube Editorial"
+author: "VTU Star Editorial"
 ---
 The Graduate Aptitude Test in Engineering (GATE) is one of the most important examinations for Indian engineering students. A good GATE score opens doors to prestigious M.Tech programs at IITs, NITs, and IISc, as well as direct recruitment by Public Sector Undertakings (PSUs) like BHEL, NTPC, IOCL, and ISRO. For VTU students, the advantage is that your VTU syllabus overlaps significantly with the GATE syllabus, especially in core subjects. This means that consistent academic performance at VTU naturally builds a foundation for GATE. However, GATE requires a level of conceptual depth and problem-solving ability that goes beyond what most VTU exams test. This guide provides a practical, semester-by-semester roadmap for preparing for GATE while completing your VTU degree.
 

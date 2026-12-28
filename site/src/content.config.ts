@@ -8,7 +8,7 @@ const blog = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
-    author: z.string().default('Braintube Editorial')
+    author: z.string().default('VTU Star Editorial')
   })
 });
 

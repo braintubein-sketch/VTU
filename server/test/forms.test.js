@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createApp } = require('../app');
 
-const SITE = 'https://braintube.site';
+const SITE = 'https://vtustar.com';
 const PDF = Buffer.from('%PDF-1.7\n1 0 obj\n<<>>\nendobj\n%%EOF');
 
 /** Starts the server on a free port with a pretend mailbox. */
@@ -50,7 +50,7 @@ test('nobody can read messages, buyers or accounts: the old doors are closed', a
 
 test('other websites and scripts cannot use the forms', async (t) => {
   const s = await start(t);
-  for (const Origin of ['https://evil.example', 'https://braintube.site.evil.example', 'http://braintube.site', 'null', '']) {
+  for (const Origin of ['https://evil.example', 'https://vtustar.com.evil.example', 'http://vtustar.com', 'https://braintube.site.evil.example', 'null', '']) {
     const r = await s.contact({}, { Origin });
     assert.equal(r.status, 403, Origin);
     assert.notEqual(r.headers.get('access-control-allow-origin'), Origin || '*');
@@ -140,7 +140,7 @@ test('robots that fill the hidden box are ignored', async (t) => {
   assert.equal(s.sent.length, 0);
 });
 
-test('the braintube pages may call the server, and safe headers are set', async (t) => {
+test('the VTU Star pages may call the server, and safe headers are set', async (t) => {
   const s = await start(t);
   const pre = await fetch(`${s.url}/api/contact`, { method: 'OPTIONS', headers: { Origin: SITE, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type' } });
   assert.equal(pre.headers.get('access-control-allow-origin'), SITE);
@@ -151,4 +151,10 @@ test('the braintube pages may call the server, and safe headers are set', async 
   assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
   assert.match(r.headers.get('content-security-policy'), /default-src 'self'/);
   assert.match(r.headers.get('strict-transport-security'), /max-age=/);
+});
+
+test('forms work from the new and the old address of the website', async (t) => {
+  const s = await start(t);
+  for (const Origin of ['https://vtustar.com', 'https://www.vtustar.com', 'https://braintube.site', 'https://www.braintube.site']) assert.equal((await s.contact({}, { Origin })).status, 201, Origin);
+  assert.equal(s.sent.length, 4);
 });

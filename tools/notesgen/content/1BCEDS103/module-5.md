@@ -313,7 +313,7 @@ line 2 31 170 31 thin
 line 2 17 170 17 thin
 line 70 2 70 46 thin
 line 120 2 120 31 thin
-text 36 36 "BRAINTUBE ENGINEERING LAB" center bold size=6.6
+text 36 36 "VTU STAR ENGINEERING LAB" center bold size=6.6
 text 120 36 "Title: RASPBERRY PI 4 CASE - BASE" center bold size=6.6
 text 36 22 "Drawn: ____   Checked: ____" center size=6.0
 text 95 22 "Material: PLA" center size=6.0

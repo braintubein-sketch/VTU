@@ -2,7 +2,7 @@
 title: "The Ultimate 30-Day VTU Exam Preparation Strategy"
 description: "A complete 30-day VTU exam preparation strategy with day-by-day planning, module prioritization, and last-week revision techniques."
 date: 2026-02-23
-author: "Braintube Editorial"
+author: "VTU Star Editorial"
 ---
 Most VTU students make the same critical mistake: they start preparing for exams only when the timetable is released, usually 15 to 20 days before the first paper. By then, the syllabus feels like an insurmountable mountain. The truth is that a structured 30-day strategy is all you need to transform exam anxiety into confident performance. This guide breaks down exactly what to do, day by day, to maximize your grades in any VTU semester examination.
 
@@ -14,7 +14,7 @@ The first ten days are not about memorization. They are about understanding. Dur
 
 -   **Morning Session (6 AM – 8 AM):** Start with the subject you find most difficult. Your brain is freshest in the morning, and tackling hard material first prevents procrastination later in the day.
 -   **Mid-Morning (8:30 AM – 10:30 AM):** Switch to a theory-heavy subject like management, constitution, or humanities. Use this time for reading and note-taking.
--   **Afternoon (2 PM – 4 PM):** Focus on numerical or problem-solving subjects. Work through solved examples from textbooks and Braintube notes.
+-   **Afternoon (2 PM – 4 PM):** Focus on numerical or problem-solving subjects. Work through solved examples from textbooks and VTU Star notes.
 -   **Evening (5 PM – 7 PM):** Review what you studied in the morning. This second pass dramatically improves retention through the spacing effect.
 
 ## Phase 2: Deep Dive (Days 11–20)
@@ -45,4 +45,4 @@ Answer all questions, even if you are not fully confident. VTU examiners are gen
 
 ## Conclusion
 
-The difference between a student who scores 45 marks and one who scores 75 marks is rarely intelligence. It is strategy. By following this 30-day plan, you give your brain the time and structure it needs to absorb, process, and recall information effectively. Start your preparation early, stick to the schedule, and trust the process. Braintube's curated notes and previous year papers are designed to complement this strategy perfectly.
+The difference between a student who scores 45 marks and one who scores 75 marks is rarely intelligence. It is strategy. By following this 30-day plan, you give your brain the time and structure it needs to absorb, process, and recall information effectively. Start your preparation early, stick to the schedule, and trust the process. VTU Star's curated notes and previous year papers are designed to complement this strategy perfectly.

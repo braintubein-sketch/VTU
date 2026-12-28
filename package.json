@@ -1,7 +1,7 @@
 {
     "name": "braintube",
     "version": "1.0.0",
-    "description": "Braintube - forms server for the VTU notes website",
+    "description": "VTU Star - forms server for the VTU notes website",
     "main": "server/index.js",
     "scripts": {
         "start": "node server/index.js",
@@ -16,7 +16,7 @@
         "question-papers",
         "syllabus"
     ],
-    "author": "Braintube Team",
+    "author": "VTU Star Team",
     "license": "MIT",
     "dependencies": {
         "cors": "^2.8.6",

@@ -86,7 +86,7 @@ Users connect through **telephone lines (DSL)**, **cable**, **optical fibre (FTT
 ## 3.2.2 Internet addressing
 
 - **IP address:** every machine on the Internet has a unique numeric address. **IPv4** addresses are **32 bits**, written in **dotted decimal notation** as four bytes (for example 192.168.1.10). Because IPv4 provides only 2^{32} ≈ 4.3 billion addresses, the Internet is moving to **IPv6** with **128-bit** addresses (2^{128} ≈ 3.4 × 10^{38}).
-- **Domain names:** human-friendly mnemonic addresses such as **braintube.site** or **vtu.ac.in**. A **domain** is a region of the Internet operated by one authority. **Top-level domains (TLDs)** include .com, .org, .edu, .net, .gov and country codes such as **.in**. Names are registered through **registrars** under ICANN.
+- **Domain names:** human-friendly mnemonic addresses such as **example.com** or **vtu.ac.in**. A **domain** is a region of the Internet operated by one authority. **Top-level domains (TLDs)** include .com, .org, .edu, .net, .gov and country codes such as **.in**. Names are registered through **registrars** under ICANN.
 - **Domain name system (DNS):** a worldwide directory of **name servers** that translates domain names into IP addresses (**DNS lookup**), like a telephone directory.
 
 :::note Example 1 (IP addresses)
@@ -114,7 +114,7 @@ The **World Wide Web (WWW)** was proposed by **Tim Berners-Lee** at **CERN** in 
 - **Web page:** a hypertext document; a collection of related pages is a **website**.
 - **Browser:** a client program (Chrome, Firefox, Edge, Safari) that requests pages from **web servers** and displays them.
 - **HTTP (Hypertext Transfer Protocol):** the protocol used between browsers and servers; **HTTPS** is its secure, encrypted version.
-- **URL (uniform resource locator):** the address of a document on the Web, consisting of the **protocol**, the **domain name of the server**, the **path** to the document and the document name: for example **https://braintube.site/subjects/1besc104e/** (protocol https, server braintube.site, path /subjects/1besc104e/).
+- **URL (uniform resource locator):** the address of a document on the Web, consisting of the **protocol**, the **domain name of the server**, the **path** to the document and the document name: for example **https://example.com/subjects/1besc104e/** (protocol https, server example.com, path /subjects/1besc104e/).
 - **HTML (Hypertext Markup Language):** the language in which web pages are written, using **tags** (Module 5). **XML** is a standard for defining markup languages for data.
 - **Client-side versus server-side activities:** programs that run in the browser (**JavaScript**) are client-side; programs that run on the server to build pages (PHP, Python, Java servlets, ASP) are server-side.
 

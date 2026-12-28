@@ -2,7 +2,7 @@
 title: "Engineering Internship Guide: How VTU Students Can Land Their First Internship"
 description: "A complete guide for VTU engineering students on finding and excelling at internships — from applying to completing successfully."
 date: 2026-02-23
-author: "Braintube Editorial"
+author: "VTU Star Editorial"
 ---
 An internship is no longer optional for engineering students in India. Under the VTU 2022 scheme, many branches now mandate a summer internship during the 6th or 7th semester, and it carries credits that directly affect your CGPA. Beyond academics, an internship is the single most important differentiator on your resume when you graduate and compete with thousands of other students for the same job openings. This guide covers everything you need to know, from finding opportunities to making the most of your internship experience.
 
@@ -45,4 +45,4 @@ VTU requires a specific format for the internship report that you submit for aca
 
 ## Conclusion
 
-An internship is not just a box to check on your VTU requirement list. It is the bridge between academic learning and real-world application. Start early, prepare your resume thoughtfully, apply widely, and give your best during the internship. The skills and connections you build during this period will shape the trajectory of your entire career. Braintube is here to support your academic journey with curated notes and resources, so you can focus on building the skills that employers actually care about.
+An internship is not just a box to check on your VTU requirement list. It is the bridge between academic learning and real-world application. Start early, prepare your resume thoughtfully, apply widely, and give your best during the internship. The skills and connections you build during this period will shape the trajectory of your entire career. VTU Star is here to support your academic journey with curated notes and resources, so you can focus on building the skills that employers actually care about.

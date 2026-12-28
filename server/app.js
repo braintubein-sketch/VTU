@@ -1,9 +1,9 @@
 'use strict';
 /**
- * Braintube forms server.
+ * VTU Star forms server.
  *
  * It does two things only: it passes on a message from the contact page and a file from the
- * "Share your notes" page to Braintube's mailbox. It keeps nothing: no database, no accounts,
+ * "Share your notes" page to VTU Star's mailbox. It keeps nothing: no database, no accounts,
  * no payments, no list that can be read. So there is no student data here that could leak.
  */
 const express = require('express');
@@ -12,7 +12,8 @@ const helmet = require('helmet');
 const { rateLimit } = require('express-rate-limit');
 const multer = require('multer');
 
-const SITES = ['https://braintube.site', 'https://www.braintube.site'];
+// The website's address, and the old one as long as it is still open
+const SITES = ['https://vtustar.com', 'https://www.vtustar.com', 'https://braintube.site', 'https://www.braintube.site'];
 const MB = 1024 * 1024;
 const MAX_FILE = 20 * MB;
 
@@ -57,8 +58,8 @@ function createApp({ send, ready = () => true, perHour = 10, perDay = 90, sites 
   app.use(limit(60_000, 60, visitor, 'Too many requests. Please try again in a minute.'));
   app.get('/api/health', (_req, res) => res.json({ status: 'healthy', forms: ready() }));
 
-  // Forms are accepted only from Braintube's own pages
-  const fromSite = (req, res, next) => (sites.includes(req.headers.origin) ? next() : say(res, 403, 'Please use the form on braintube.site.'));
+  // Forms are accepted only from VTU Star's own pages
+  const fromSite = (req, res, next) => (sites.includes(req.headers.origin) ? next() : say(res, 403, 'Please use the form on the VTU Star website.'));
   const perVisitor = limit(3_600_000, perHour, visitor, 'Too many messages. Please try again in an hour.');
   const inTotal = limit(86_400_000, perDay, () => 'all', 'The form is busy today. Please send an email.');
   const guard = [fromSite, perVisitor, inTotal];
@@ -85,7 +86,7 @@ function createApp({ send, ready = () => true, perHour = 10, perDay = 90, sites 
     await deliver(res, {
       subject: `Contact form: ${subject}`,
       replyTo: email,
-      text: `Name: ${name}\nEmail: ${email}\nAbout: ${subject}\n\n${message}\n\n--\nSent from the contact page of braintube.site. Do not open links from people you do not know.`
+      text: `Name: ${name}\nEmail: ${email}\nAbout: ${subject}\n\n${message}\n\n--\nSent from the VTU Star contact page. Do not open links from people you do not know.`
     });
   });
 
@@ -112,7 +113,7 @@ function createApp({ send, ready = () => true, perHour = 10, perDay = 90, sites 
     if (!kind) return say(res, 415, 'Only PDF and Word files can be sent.');
     await deliver(res, {
       subject: `Notes from a student: ${code}`,
-      text: `Name: ${name}\nSubject code: ${code}\nBranch and semester: ${branch}, ${sem}\nIn the file: ${title}\n\n--\nSent from the "Share your notes" page of braintube.site. Look at the file before you publish it.`,
+      text: `Name: ${name}\nSubject code: ${code}\nBranch and semester: ${branch}, ${sem}\nIn the file: ${title}\n\n--\nSent from the "Share your notes" page of VTU Star. Look at the file before you publish it.`,
       attachments: [{ filename: `${code}-notes.${kind.ext}`, content: req.file.buffer }] // our own name, never the sender's
     });
   });

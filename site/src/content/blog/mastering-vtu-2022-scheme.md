@@ -3,7 +3,7 @@ title: "VTU 2022 Scheme Explained: Credits, CIE, SEE, Passing Marks and Grades"
 description: "How the VTU 2022 scheme works: credits, CIE and SEE marks, the minimum you need to pass, the question paper pattern, grade points and SGPA, with worked examples."
 date: 2026-01-28
 updated: 2026-12-27
-author: "Braintube Editorial"
+author: "VTU Star Editorial"
 ---
 If you joined a VTU engineering college between 2022 and 2024, you are in the 2022 scheme. This guide explains how your marks are made up, what you need to pass, and how marks turn into an SGPA. The rules below are the ones printed in VTU's own syllabus documents.
 

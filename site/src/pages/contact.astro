@@ -4,7 +4,7 @@ import Icon from '../components/Icon.astro';
 import Crumbs from '../components/Crumbs.astro';
 import { SITE } from '../config';
 ---
-<Base title="Contact Braintube" description="Contact the Braintube team: report a mistake, request a subject, or ask about notes." ads={false}>
+<Base title="Contact VTU Star" description="Contact the VTU Star team: report a mistake, request a subject, or ask about notes." ads={false}>
   <section class="page-hero">
     <div class="container">
       <Crumbs items={[{ label: 'Contact' }]} />
@@ -40,7 +40,7 @@ import { SITE } from '../config';
           <div><h3>Email</h3><p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></div>
           <div><h3>WhatsApp channel</h3><p>Updates when new notes are added.</p><a class="btn btn-secondary btn-sm" style="margin-top:10px" href={SITE.whatsapp} target="_blank" rel="noopener"><Icon name="bell" size={16} /> Follow</a></div>
           <div><h3>WhatsApp groups</h3><p>Talk to other students of your year.</p><a class="btn btn-secondary btn-sm" style="margin-top:10px" href="/community/"><Icon name="message" size={16} /> See groups</a></div>
-          <div><h3>Telegram, YouTube and Instagram</h3><p>Follow Braintube there too.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"><a class="btn btn-secondary btn-sm" href={SITE.telegram} target="_blank" rel="noopener"><Icon name="send" size={16} /> Telegram</a><a class="btn btn-secondary btn-sm" href={SITE.youtube} target="_blank" rel="noopener"><Icon name="youtube" size={16} /> YouTube</a><a class="btn btn-secondary btn-sm" href={SITE.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={16} /> Instagram</a></div></div>
+          <div><h3>Telegram, YouTube and Instagram</h3><p>Follow VTU Star there too.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"><a class="btn btn-secondary btn-sm" href={SITE.telegram} target="_blank" rel="noopener"><Icon name="send" size={16} /> Telegram</a><a class="btn btn-secondary btn-sm" href={SITE.youtube} target="_blank" rel="noopener"><Icon name="youtube" size={16} /> YouTube</a><a class="btn btn-secondary btn-sm" href={SITE.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={16} /> Instagram</a></div></div>
           <div><h3>Copyright or removal</h3><p>Own something that appears here? Write to us with the page link and we will take it down while we check.</p></div>
           <div><h3>Have notes?</h3><p><a href="/contribute/">Share them with other students</a>.</p></div>
         </div>
@@ -54,7 +54,7 @@ import { SITE } from '../config';
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       btn.disabled = true;
-      status.textContent = 'Braintube is sending your message…';
+      status.textContent = 'VTU Star is sending your message…';
       try {
         const res = await fetch(api + '/api/contact', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },

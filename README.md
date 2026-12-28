@@ -1,7 +1,7 @@
-# Braintube - Modern VTU Student Platform
+# VTU Star - Modern Student Platform
 
 <div align="center">
-  <h1>🎓 Braintube</h1>
+  <h1>🎓 VTU Star</h1>
   <p><strong>Your Gateway to VTU Excellence</strong></p>
   <p>A modern, fast, and student-friendly platform for VTU resources</p>
 </div>
@@ -133,5 +133,5 @@ MIT License - Built with ❤️ for VTU Students
 ---
 
 <div align="center">
-  <strong>Braintube</strong> - Empowering VTU Students
+  <strong>VTU Star</strong> - Empowering VTU Students
 </div>

@@ -19,7 +19,7 @@ syllabus: Introduction to HTML and website development: what is HTML?, Cascading
 
 - A **tag** is a keyword in angle brackets: `<p>`. Most tags come in pairs: an **opening tag** `<p>` and a **closing tag** `</p>`.
 - An **element** is the opening tag, the content and the closing tag: `<p>Welcome</p>`. Some elements are **empty** (no content, no closing tag): `<br>`, `<img>`.
-- **Attributes** give extra information inside the opening tag as name="value" pairs: `<a href="notes.html">`, `<img src="logo.png" alt="Braintube logo">`.
+- **Attributes** give extra information inside the opening tag as name="value" pairs: `<a href="notes.html">`, `<img src="logo.png" alt="VTU Star logo">`.
 - Elements can be **nested** inside each other, and must be closed in the reverse order.
 
 ## 5.1.2 Structure of an HTML document

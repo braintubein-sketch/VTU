@@ -1,5 +1,5 @@
 /* ============================================================
-   Braintube design system
+   VTU Star design system
    Dark theme only, one set of tokens, no framework.
    ============================================================ */
 
@@ -38,7 +38,7 @@
   --shadow-lg: 0 32px 64px -24px rgba(0, 0, 0, 0.7);
 
   --font: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --display: 'Plus Jakarta Sans Variable', var(--font);
+  --display: var(--font);
   --mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
 
   --container: 1180px;
@@ -67,8 +67,8 @@ img, svg, canvas { display: block; max-width: 100%; }
 a { color: var(--brand); text-decoration: none; }
 a:hover { color: var(--brand-ink); }
 h1, h2, h3, h4 { font-family: var(--display); color: var(--ink); line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 0.5em; }
-h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); font-weight: 800; letter-spacing: -0.035em; }
-h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 750; }
+h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); font-weight: 700; letter-spacing: -0.035em; }
+h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 700; }
 h3 { font-size: 1.15rem; font-weight: 700; }
 p { margin: 0 0 1em; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -118,7 +118,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border-bottom: 1px solid var(--line);
 }
 .site-header .container { height: 100%; display: flex; align-items: center; gap: 20px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 1.22rem; letter-spacing: -0.03em; color: var(--ink); }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.03em; color: var(--ink); }
 .logo:hover { color: var(--ink); }
 .logo svg { width: 34px; height: 34px; flex: none; }
 .nav { display: flex; align-items: center; gap: 2px; margin-left: 12px; }

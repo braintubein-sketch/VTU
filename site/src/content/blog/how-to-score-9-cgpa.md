@@ -3,7 +3,7 @@ title: "How to Score a 9 CGPA in VTU: The Marks You Really Need"
 description: "What a 9 CGPA means in marks, how CIE and SEE combine to get there, a table of the exam score you need for each internal score, and a study plan that fits a VTU semester."
 date: 2026-01-29
 updated: 2026-12-27
-author: "Braintube Editorial"
+author: "VTU Star Editorial"
 ---
 A 9 CGPA sounds like a talent. It is easier to plan for when you see it as a set of numbers. This guide works out the marks behind a 9, then turns them into weekly habits.
 

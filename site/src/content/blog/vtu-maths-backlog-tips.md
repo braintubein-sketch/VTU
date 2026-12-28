@@ -3,7 +3,7 @@ title: "How to Clear a VTU Engineering Maths Backlog"
 description: "A practical six-week plan to clear a VTU maths backlog: how to choose modules, build a formula sheet, practise previous papers and collect step marks in the exam."
 date: 2026-02-02
 updated: 2026-12-27
-author: "Braintube Editorial"
+author: "VTU Star Editorial"
 ---
 A maths backlog feels worse than it is. The paper has a fixed pattern, the question types repeat in style, and every correct step earns marks. What usually goes wrong is reading solutions without solving. Here is a plan to change that.
 

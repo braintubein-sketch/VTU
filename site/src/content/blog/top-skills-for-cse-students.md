@@ -3,7 +3,7 @@ title: "5 Skills Worth Learning Alongside Your VTU CSE Degree"
 description: "Five practical skills that build on your VTU subjects: problem solving, Git, SQL and backend work, one web project, and using AI tools properly. With a first step for each."
 date: 2026-01-30
 updated: 2026-12-27
-author: "Braintube Editorial"
+author: "VTU Star Editorial"
 ---
 There are hundreds of courses telling you what to learn. This list is short on purpose. Each skill builds on a subject you already study at VTU, can be started free on an ordinary laptop, and gives you something to show in an interview.
 

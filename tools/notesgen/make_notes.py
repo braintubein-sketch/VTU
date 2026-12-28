@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Braintube study-notes PDF generator.
+"""VTU Star study-notes PDF generator.
 
 Turns a module written in a small Markdown-like format (see README.md) into an
-A4 PDF in the Braintube notes style: navy cover band, gold rule, watermark,
+A4 PDF in the VTU Star notes style: navy cover band, gold rule, watermark,
 syllabus and contents boxes, navy/gold headings, tables, boxed diagrams,
 Quick Revision and Important Questions panels.
 
@@ -536,7 +536,7 @@ class Doc(BaseDocTemplate):
     def __init__(self, path, meta):
         super().__init__(path, pagesize=A4, leftMargin=LM, rightMargin=RM, topMargin=58, bottomMargin=60,
                          title='%s · %s - %s' % (meta['code'], meta['subject'], 'SIMP Questions with Answers' if meta.get('kind') == 'simp' else 'Module %s' % meta['module']),
-                         author='Braintube', subject='VTU %s notes' % meta['code'], creator='Braintube notes')
+                         author='VTU Star', subject='VTU %s notes' % meta['code'], creator='VTU Star notes')
         self.meta, self.simp, self.part = meta, meta.get('kind') == 'simp', ''
         cover = Frame(LM, 60, CW, PAGE_H - BAND_H - 8 - 22 - 60, id='cover', leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
         body = Frame(LM, 60, CW, PAGE_H - 58 - 60, id='body', leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
@@ -553,7 +553,7 @@ class Doc(BaseDocTemplate):
 
     def watermark(self, c):
         c.saveState(); c.setFillColor(WM); c.setFont('Sans-Bold', 88)
-        c.translate(PAGE_W / 2, PAGE_H / 2 - 20); c.rotate(55); c.drawCentredString(0, -30, 'BRAINTUBE'); c.restoreState()
+        c.translate(PAGE_W / 2, PAGE_H / 2 - 20); c.rotate(55); c.drawCentredString(0, -30, 'VTU STAR'); c.restoreState()
 
     def cover_page(self, c, doc):
         m = self.meta
@@ -562,7 +562,7 @@ class Doc(BaseDocTemplate):
         c.setFillColor(NAVY); c.rect(0, PAGE_H - BAND_H, PAGE_W, BAND_H, fill=1, stroke=0)
         c.setFillColor(GOLD); c.rect(0, PAGE_H - BAND_H - 8, PAGE_W, 8, fill=1, stroke=0)
         c.setFillColor(colors.white); c.setFont('Sans-Bold', 9.5)
-        c.drawString(LM, PAGE_H - 50, 'BRAINTUBE   ·   ' + ('IMPORTANT QUESTIONS' if self.simp else 'STUDY NOTES'))
+        c.drawString(LM, PAGE_H - 50, 'VTU STAR   ·   ' + ('IMPORTANT QUESTIONS' if self.simp else 'STUDY NOTES'))
         c.setFillColor(H('#c9d4e3')); c.setFont('Sans', 7.8)
         c.drawString(LM, PAGE_H - 70, '%s · %s   ·   %s' % (m['code'], m['subject'], m.get('scheme', 'VTU 2022 Scheme')))
         c.setFillColor(colors.white); c.setFont('Sans-Bold', 30)
@@ -584,7 +584,7 @@ class Doc(BaseDocTemplate):
         c.setStrokeColor(H('#d5dbe3')); c.setLineWidth(0.6)
         c.line(LM, PAGE_H - 42, PAGE_W - RM, PAGE_H - 42)
         c.line(LM, 46, PAGE_W - RM, 46)
-        c.drawString(LM, 34, 'BRAINTUBE')
+        c.drawString(LM, 34, 'VTU STAR')
         c.drawRightString(PAGE_W - RM, 34, 'Page %d' % doc.page)
         c.restoreState()
 

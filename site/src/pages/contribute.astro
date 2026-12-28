@@ -58,7 +58,7 @@ import { branches } from '../lib/catalog';
       const file = form.file.files[0];
       if (file && file.size > 20 * 1024 * 1024) { status.textContent = 'That file is over 20 MB. Please compress it or split it by module.'; return; }
       btn.disabled = true;
-      status.textContent = 'Braintube is uploading your notes… This can take a minute.';
+      status.textContent = 'VTU Star is uploading your notes… This can take a minute.';
       const data = new FormData(form);
       data.set('subjectCode', String(data.get('subjectCode')).replace(/\s+/g, '').toUpperCase());
       try {

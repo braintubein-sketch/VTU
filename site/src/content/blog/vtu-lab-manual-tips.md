@@ -2,7 +2,7 @@
 title: "How to Write VTU Lab Manuals and Clear Viva With Confidence"
 description: "Essential tips for writing VTU lab manuals and clearing viva voce examinations across all engineering branches."
 date: 2026-02-20
-author: "Braintube Editorial"
+author: "VTU Star Editorial"
 ---
 Lab courses in VTU usually carry 1 credit each, and they are among the easiest places to score an O grade. Despite this, most students treat lab manuals as an afterthought, copying from friends the night before submission. The viva voce component is even more neglected, with students walking in hoping the external examiner will go easy. This approach is a guaranteed way to lose easy marks. This article provides a structured method for writing lab manuals that impress and preparing for viva questions with confidence.
 

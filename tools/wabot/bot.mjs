@@ -211,7 +211,7 @@ if (DRY) {
 // ---------- one bot at a time ----------
 // Holding a local port is the lock: Windows frees it when the process dies, so a stale lock or a
 // process id reused by another program can never keep the bot from starting (a pid file could).
-log(`Braintube bot starting (process ${process.pid}).`);
+log(`VTU Star bot starting (process ${process.pid}).`);
 await new Promise((resolve) => {
   const lock = createServer().once('error', (e) => {
     log(e.code === 'EADDRINUSE' ? 'Another copy of the bot is already running; this one exits.' : `Lock failed: ${e.message}`);
@@ -232,9 +232,9 @@ function qrPage() {
       return res.end(await QRCode.toBuffer(currentQr, { width: 360, margin: 2 }));
     }
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
-    res.end(`<!doctype html><meta name=viewport content="width=device-width"><title>Link Braintube bot</title>
+    res.end(`<!doctype html><meta name=viewport content="width=device-width"><title>Link VTU Star bot</title>
 <body style="font-family:Segoe UI,sans-serif;text-align:center;padding:24px;color:#1f3a5f">
-<h2>Link the Braintube bot to your WhatsApp</h2>
+<h2>Link the VTU Star bot to your WhatsApp</h2>
 <p>On your phone: WhatsApp → ⋮ → <b>Linked devices</b> → <b>Link a device</b>, then scan this code.</p>
 ${currentQr ? '<img id=q src="/qr.png" width=360 height=360 alt="QR code">' : '<p><b>Linked. You can close this page.</b></p>'}
 <p style="color:#666">The code changes every few seconds; this page refreshes itself.</p>
@@ -249,7 +249,7 @@ async function connect() {
   const { state: auth, saveCreds } = await useMultiFileAuthState(AUTH);
   const { version } = await fetchLatestBaileysVersion().catch(() => ({ version: undefined }));
   sock = makeWASocket({
-    auth, version, logger: pino({ level: 'silent' }), browser: Browsers.windows('Braintube Bot'),
+    auth, version, logger: pino({ level: 'silent' }), browser: Browsers.windows('VTU Star Bot'),
     markOnlineOnConnect: false, syncFullHistory: false, shouldSyncHistoryMessage: () => false,
   });
   sock.ev.on('creds.update', saveCreds);

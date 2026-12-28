@@ -1,6 +1,6 @@
-# Braintube notes generator
+# VTU Star notes generator
 
-Builds module notes PDFs in the Braintube style (navy cover, gold rule, watermark,
+Builds module notes PDFs in the VTU Star style (navy cover, gold rule, watermark,
 syllabus + contents boxes, tables, diagrams, Quick Revision, Important Questions).
 
 ```

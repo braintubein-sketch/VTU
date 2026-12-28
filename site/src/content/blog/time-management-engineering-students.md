@@ -2,7 +2,7 @@
 title: "Time Management for Engineering Students: A Practical Guide"
 description: "Proven time management techniques for VTU engineering students to balance academics, projects, internships, and personal life."
 date: 2026-02-18
-author: "Braintube Editorial"
+author: "VTU Star Editorial"
 ---
 Engineering students at VTU face a unique challenge that students in most other degree programs do not: the sheer volume of simultaneous responsibilities. In any given semester, you are expected to attend 6-7 theory classes, complete 2-3 lab courses, work on mini-projects or course assignments, prepare for internal tests, and increasingly, build skills that are not part of the syllabus but are essential for getting placed. Without a deliberate approach to time management, it is easy to fall into a cycle of last-minute cramming and chronic stress. This guide offers practical, tested techniques specifically designed for the VTU academic calendar.
 
@@ -49,4 +49,4 @@ Engineering burnout is real. If you find yourself unable to focus, constantly ti
 
 ## Conclusion
 
-Time management is not about squeezing more hours out of the day. It is about making the hours you have count. By understanding the VTU semester structure, using focused study blocks, prioritizing subjects based on impact, and investing in your long-term skills, you can graduate not just with a good CGPA but with the confidence and competence to thrive in your career. Braintube provides the study materials; you provide the discipline.
+Time management is not about squeezing more hours out of the day. It is about making the hours you have count. By understanding the VTU semester structure, using focused study blocks, prioritizing subjects based on impact, and investing in your long-term skills, you can graduate not just with a good CGPA but with the confidence and competence to thrive in your career. VTU Star provides the study materials; you provide the discipline.
