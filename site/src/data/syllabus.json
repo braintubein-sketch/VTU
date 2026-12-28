@@ -5009,5 +5009,98 @@
       "Describe the concepts of quantifying uncertainty",
       "Use the concepts of expert systems to build applications"
     ]
+  },
+  "BDS402": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction, Physical Layer and Application Protocols",
+        "hours": 8,
+        "topics": [
+          "Network applications, hardware and software",
+          "OSI, TCP/IP and Internet reference models",
+          "X.25 and frame relay",
+          "Theoretical basis for communication",
+          "Guided transmission media",
+          "Wireless transmission",
+          "The Web and HTTP",
+          "Cookies, web caching and the conditional GET",
+          "File transfer: FTP",
+          "Electronic mail: SMTP"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "The Data Link Layer and Medium Access Control",
+        "hours": 8,
+        "topics": [
+          "Data link layer design issues",
+          "Error detection and correction",
+          "Elementary data link protocols",
+          "Sliding window protocols",
+          "The channel allocation problem",
+          "Multiple access protocols"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "The Network Layer",
+        "hours": 8,
+        "topics": [
+          "Network layer design issues",
+          "Routing algorithms",
+          "Congestion control algorithms",
+          "Internetworking",
+          "The network layer in the Internet: IPv4 and IPv6",
+          "Quality of service"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "The Transport Layer",
+        "hours": 8,
+        "topics": [
+          "Transport service",
+          "Elements of transport protocols",
+          "A simple transport protocol",
+          "UDP: segment structure and checksum",
+          "Principles of reliable data transfer",
+          "The TCP connection",
+          "Principles of congestion control"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Network Security and Cryptography",
+        "hours": 8,
+        "topics": [
+          "Overview of network security",
+          "Security attacks and services",
+          "Model for network security",
+          "Classical encryption techniques",
+          "Introduction to number theory",
+          "Principles of public-key cryptosystems",
+          "RSA algorithm",
+          "Key management and distribution of public keys",
+          "Public-key distribution of secret keys",
+          "Elliptic curve cryptography",
+          "Message authentication"
+        ]
+      }
+    ],
+    "objectives": [
+      "Demonstrate application layer protocols",
+      "Discuss transport layer services and understand the UDP and TCP protocols",
+      "Explain routers, IP and routing algorithms in the network layer",
+      "Introduce wireless and mobile networks covering the IEEE 802.11 standard",
+      "Illustrate concepts of multimedia networking, security and network management"
+    ],
+    "outcomes": [
+      "Explain the principles of application layer protocols",
+      "Identify transport layer services and infer the UDP and TCP protocols",
+      "Classify routers, IP and routing algorithms in the network layer",
+      "Illustrate wireless and mobile networks covering the IEEE 802.11 standard",
+      "Demonstrate different types of cryptographic algorithms"
+    ]
   }
 }
