@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Materials for Energy Devices",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "n-type and p-type Semiconductors",
+    "q": "What are semiconductors? Explain n-type and p-type materials (inorganic and organic).",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Organic and Inorganic Semiconductors Compared",
+    "q": "Give the differences between organic and inorganic semiconductors.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Organic Photovoltaics with P3HT and PCBM",
+    "q": "Explain the working principle of organic photovoltaics. Give the properties and applications of P3HT as a donor and PCBM as an acceptor.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Batteries: Classification and Characteristics",
+    "q": "Classify batteries. Explain capacity, power density, shelf life and cycle life.",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Lithium-Ion Battery and its Advantages in Electric Vehicles",
+    "q": "Explain the construction and working of a lithium-ion battery. Give its advantages in electric vehicles.",
+    "page": 8
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Ultra-Small Asymmetric Supercapacitor",
+    "q": "Explain the construction and working of an ultra-small asymmetric supercapacitor. Give its applications in IoT and wearable devices.",
+    "page": 9
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Solar Photovoltaic Cell and MEMS Energy Harvesters",
+    "q": "Explain the construction and working of a solar photovoltaic cell with its advantages and limitations. Explain MEMS-based energy harvesters.",
+    "page": 10
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Nano and Quantum Dot Materials",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Size-Dependent Properties of Nanomaterials",
+    "q": "What are nanomaterials? Explain the size-dependent properties: surface area, catalytic, optical and electrical.",
+    "page": 13
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Synthesis of TiO<sub>2</sub> by the Sol-Gel Method",
+    "q": "Describe the synthesis of TiO<sub>2</sub> nanoparticles by the sol-gel method. Explain the uses in sensors.",
+    "page": 14
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Quantum Dots: Types, Optical and Electronic Properties",
+    "q": "What are quantum dots? Explain their types and their optical and electronic properties.",
+    "page": 15
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Silicon Quantum Dots by the Sol-Gel Method",
+    "q": "Describe the synthesis of silicon quantum dots by the sol-gel method. Give the properties and applications.",
+    "page": 17
+   },
+   {
+    "id": "m2-q5",
+    "topic": "CdSe Quantum Dots by the Hot-Injection Method",
+    "q": "Describe the synthesis of CdSe quantum dots by the hot-injection method. Explain the applications in optoelectronic devices.",
+    "page": 17
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Chitosan-Carbon Quantum Dots Hydrogel",
+    "q": "Explain the synthesis and properties of chitosan-carbon quantum dots hydrogel. Give its applications in flexible and wearable electronics.",
+    "page": 19
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Graphene Quantum Dots by the Citric Acid Method",
+    "q": "Describe the synthesis of graphene quantum dots by the citric acid method. Give the properties and applications.",
+    "page": 20
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Functional Polymers and Hybrid Composites in Flexible Electronics",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Lithography for Micro-Patterned Copper Deposition",
+    "q": "What are stretchable and wearable microelectronics? Explain the principle and working of lithography for micro-patterned copper deposition.",
+    "page": 21
+   },
+   {
+    "id": "m3-q2",
+    "topic": "PDMS: Synthesis, Properties and Uses in E-Skin and RFID",
+    "q": "Describe the synthesis, properties and applications of PDMS. Explain its use in e-skin and RFID.",
+    "page": 22
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Polyaniline: Synthesis and Conduction Mechanism",
+    "q": "Describe the synthesis and the conduction mechanism of polyaniline. Give its applications in electronic devices.",
+    "page": 23
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Number Average and Weight Average Molecular Weight",
+    "q": "Define number average and weight average molecular weight and the polydispersity index. Solve numerical problems.",
+    "page": 24
+   },
+   {
+    "id": "m3-q5",
+    "topic": "PVDF and the E-Nose",
+    "q": "Describe the synthesis and properties of PVDF. Explain its applications in E-nose devices.",
+    "page": 25
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Epoxy Resin-Magnetite Composite by Ultrasonication",
+    "q": "What are polymer composites? Describe the synthesis of the epoxy resin-magnetite composite by ultrasonication and its sensor applications.",
+    "page": 26
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Kevlar Fibre Reinforced Polymer (KFRP)",
+    "q": "Describe the synthesis and properties of Kevlar fibre reinforced polymer. Give its applications in smart electronic devices.",
+    "page": 27
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Electrode System and Electrochemical Sensors",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Types of Electrodes and Nernst Equation",
+    "q": "What is an electrode potential? Explain the types of electrodes. Give the Nernst equation.",
+    "page": 29
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Reference Electrode: Calomel Electrode",
+    "q": "What is a reference electrode? Explain the construction, working and applications of the calomel electrode.",
+    "page": 30
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Glass Electrode and Determination of pH",
+    "q": "What is an ion selective electrode? Explain the construction and working of the glass electrode and the determination of pH.",
+    "page": 31
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Concentration Cell",
+    "q": "What is a concentration cell? Explain its construction and working. Solve numerical problems.",
+    "page": 32
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Colorimetric Sensor: Copper in PCBs",
+    "q": "Explain the principle and instrumentation of a colorimetric sensor. How is copper in a PCB estimated?",
+    "page": 33
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Potentiometric Sensor: Iron in Steel",
+    "q": "Explain the principle and instrumentation of a potentiometric sensor. How is iron in steel estimated?",
+    "page": 34
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Conductometric Sensor: Acid Mixture",
+    "q": "Explain the principle and instrumentation of a conductometric sensor. How is an acid mixture estimated?",
+    "page": 35
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Corrosion Science and E-Waste Management",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Electrochemical Theory of Corrosion",
+    "q": "Define corrosion. Explain the electrochemical theory of corrosion, taking iron as an example.",
+    "page": 37
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Differential Metal, Waterline and Pitting Corrosion",
+    "q": "Explain differential metal corrosion in electronic circuits. Explain differential aeration corrosion with waterline and pitting corrosion.",
+    "page": 38
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Galvanization and Anodization",
+    "q": "Explain corrosion control by galvanization and by anodization.",
+    "page": 40
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Cathodic Protection and Corrosion Penetration Rate",
+    "q": "Explain cathodic protection and the impressed current method. Define the corrosion penetration rate and solve numerical problems.",
+    "page": 41
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Electroplating of Chromium",
+    "q": "What is the importance of metal finishing? Explain the electroplating of chromium (hard and decorative).",
+    "page": 42
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Electroless Plating of Copper on PCBs",
+    "q": "Give the differences between electroplating and electroless plating. Explain the electroless plating of copper on PCBs.",
+    "page": 44
+   },
+   {
+    "id": "m5-q7",
+    "topic": "E-Waste and Extraction of Gold by Bioleaching",
+    "q": "What is e-waste? Give the sources, the effects and the need of management. Explain the extraction of gold by bioleaching.",
+    "page": 45
+   }
+  ]
+ }
+]

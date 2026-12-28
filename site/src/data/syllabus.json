@@ -5680,5 +5680,98 @@
       "Describe the non-destructive testing methods and their use",
       "Describe smart materials and sensors for sustainable structures"
     ]
+  },
+  "1BCHEE102": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Materials for Energy Devices",
+        "hours": 8,
+        "topics": [
+          "Semiconductors: n-type and p-type materials (organic and inorganic)",
+          "Difference between organic and inorganic semiconductors",
+          "Organic photovoltaics: P3HT as donor and PCBM as acceptor",
+          "Classification of batteries and characteristics",
+          "Lithium-ion battery and its advantages in electric vehicles",
+          "Ultra-small asymmetric supercapacitor for IoT and wearable devices",
+          "Solar photovoltaic cell",
+          "MEMS-based energy harvesters"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Nano and Quantum Dot Materials",
+        "hours": 8,
+        "topics": [
+          "Nanomaterials and size-dependent properties",
+          "Synthesis of TiO2 nanoparticles by the sol-gel method and uses in sensors",
+          "Quantum dots: types, optical and electronic properties",
+          "Silicon quantum dots by the sol-gel method",
+          "CdSe quantum dots by the hot-injection method",
+          "Chitosan-carbon quantum dots hydrogel",
+          "Graphene quantum dots by the citric acid method"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Functional Polymers and Hybrid Composites in Flexible Electronics",
+        "hours": 8,
+        "topics": [
+          "Stretchable and wearable microelectronics",
+          "Lithography for micro-patterned copper deposition",
+          "PDMS: synthesis, properties, e-skin and RFID",
+          "Polyaniline: synthesis and conduction mechanism",
+          "Number average and weight average molecular weight",
+          "PVDF and E-nose devices",
+          "Epoxy resin-magnetite composite for sensors",
+          "Kevlar fibre reinforced polymer"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Electrode System and Electrochemical Sensors",
+        "hours": 8,
+        "topics": [
+          "Types of electrodes and Nernst equation",
+          "Calomel electrode",
+          "Ion selective electrode, glass electrode and pH",
+          "Concentration cell and numericals",
+          "Colorimetric sensor: copper in PCBs",
+          "Potentiometric sensor: iron in steel",
+          "Conductometric sensor: acid mixture"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Corrosion Science and E-Waste Management",
+        "hours": 8,
+        "topics": [
+          "Electrochemical theory of corrosion",
+          "Differential metal corrosion in electronic circuits",
+          "Waterline and pitting corrosion",
+          "Galvanization, anodization and cathodic protection",
+          "Corrosion penetration rate and numericals",
+          "Metal finishing: electroplating and electroless plating",
+          "Chromium plating (hard and decorative)",
+          "Electroless copper on PCBs",
+          "E-waste: sources, effects and management",
+          "Extraction of gold by bioleaching"
+        ]
+      }
+    ],
+    "objectives": [
+      "Understand materials for energy storage and conversion devices",
+      "Study nanomaterials and quantum dots for electronic devices",
+      "Study functional polymers and composites for flexible electronics",
+      "Understand electrode systems and electrochemical sensors",
+      "Study corrosion control, metal finishing and e-waste management"
+    ],
+    "outcomes": [
+      "Explain the materials and working of batteries, supercapacitors, solar cells and energy harvesters",
+      "Describe the synthesis, properties and uses of nanomaterials and quantum dots",
+      "Describe functional polymers and composites for flexible electronics",
+      "Explain electrodes, concentration cells and electrochemical sensors and solve problems",
+      "Explain corrosion, its control, metal finishing and the recovery of gold from e-waste"
+    ]
   }
 }
