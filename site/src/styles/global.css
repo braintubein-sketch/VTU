@@ -707,6 +707,9 @@ body { overflow-x: clip; }
   .wa-prompt { left: 12px; right: 12px; width: auto; bottom: calc(80px + env(safe-area-inset-bottom)); padding: 16px; }
 }
 
+.follow-youtube { --wa: #c4161c; --wa-hover: #a01116; }
+.follow-telegram { --wa: #1b76a8; --wa-hover: #155f88; }
+.follow-youtube .wa-logo, .follow-youtube .btn-wa, .follow-telegram .wa-logo, .follow-telegram .btn-wa { box-shadow: none; }
 .wa-groups { display: block; margin-top: 12px; text-align: center; font-size: 0.88rem; font-weight: 600; color: var(--wa-ink); }
 .join-card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .join-card .join-text { display: grid; gap: 2px; }

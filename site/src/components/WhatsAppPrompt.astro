@@ -1,67 +1,96 @@
 ---
-// "Join our WhatsApp channel" card. Slides up in the corner (never blocks the page):
-//  - 10 seconds after a visitor opens a page, and again 10 seconds after every time it is closed
-//  - right after a notes download
-// It waits while the visitor is typing, has a menu or the search open, or is in another tab.
-// Students who tap "Join" are not asked again for 60 days.
+// Corner card that asks visitors to follow Braintube (never blocks the page). It shows the WhatsApp channel,
+// the YouTube channel and the Telegram channel one by one:
+//  - the first card comes 10 seconds after a page is opened, and the next one every 10 seconds after that
+//  - if a card is closed, the next one comes 10 seconds later; the order goes on across pages
+//  - right after a notes download the WhatsApp card is shown
+// It waits while the visitor is typing, points at the card, has a menu or the search open, or is in another tab.
+// A channel that the visitor has opened is not shown again for 60 days.
 import Icon from './Icon.astro';
 import WaIcon from './WaIcon.astro';
 import { SITE } from '../config';
+const cards = [
+  { id: 'whatsapp', title: 'Join Braintube on WhatsApp', text: 'Get new notes, VTU results and exam updates first. Free.', button: 'Join channel', url: SITE.whatsapp },
+  { id: 'youtube', title: 'Watch Braintube on YouTube', text: 'Subscribe so that you do not miss our new videos. Free.', button: 'Subscribe', url: SITE.youtube },
+  { id: 'telegram', title: 'Join Braintube on Telegram', text: 'Follow the Braintube channel on Telegram too. Free.', button: 'Join Telegram', url: SITE.telegram }
+];
 ---
-<aside class="wa-prompt" data-wa-prompt aria-live="polite" aria-label="Join the Braintube WhatsApp channel" hidden>
-  <button class="wa-close" type="button" data-wa-close aria-label="Close"><Icon name="x" size={18} /></button>
-  <div class="wa-top">
-    <span class="wa-logo"><WaIcon size={26} /></span>
-    <div>
-      <div class="wa-title" data-wa-title>Join Braintube on WhatsApp</div>
-      <div class="wa-text" data-wa-text>Get new notes, VTU results and exam updates first. Free.</div>
+<aside class="wa-prompt" data-follow aria-live="polite" aria-label="Follow Braintube" hidden>
+  <button class="wa-close" type="button" data-follow-close aria-label="Close"><Icon name="x" size={18} /></button>
+  {cards.map((c) => (
+    <div class={`follow-${c.id}`} data-card={c.id} hidden>
+      <div class="wa-top">
+        <span class="wa-logo">{c.id === 'whatsapp' ? <WaIcon size={26} /> : <Icon name={c.id === 'youtube' ? 'youtube' : 'send'} size={26} />}</span>
+        <div>
+          <div class="wa-title">{c.title}</div>
+          <div class="wa-text">{c.text}</div>
+        </div>
+      </div>
+      <div class="wa-actions">
+        <a class="btn btn-wa" href={c.url} target="_blank" rel="noopener">{c.id === 'whatsapp' ? <WaIcon size={18} /> : <Icon name={c.id === 'youtube' ? 'youtube' : 'send'} size={18} />} {c.button}</a>
+        <button class="btn btn-ghost" type="button" data-follow-close>Not now</button>
+      </div>
+      {c.id === 'whatsapp' && <a class="wa-groups" href="/community/">Or join your year's student group</a>}
     </div>
-  </div>
-  <div class="wa-actions">
-    <a class="btn btn-wa" href={SITE.whatsapp} target="_blank" rel="noopener" data-wa-join><WaIcon size={18} /> Join channel</a>
-    <button class="btn btn-ghost" type="button" data-wa-later>Not now</button>
-  </div>
-  <a class="wa-groups" href="/community/">Or join your year's student group</a>
+  ))}
 </aside>
 
 <script>
-  const EVERY = 10000; // how often the card comes back, in milliseconds
-  const box = document.querySelector<HTMLElement>('[data-wa-prompt]')!;
-  const title = box.querySelector('[data-wa-title]')!, text = box.querySelector('[data-wa-text]')!;
-  const usual = [title.textContent, text.textContent];
-  const KEY_JOINED = 'bt-wa-joined';
-  const joinedAt = () => { try { return Number(localStorage.getItem(KEY_JOINED)) || 0; } catch { return 0; } };
-  let joinedHere = false; // for browsers that block storage
-  const joined = () => joinedHere || Date.now() - joinedAt() < 60 * 86400000;
-  const markJoined = () => { joinedHere = true; try { localStorage.setItem(KEY_JOINED, String(Date.now())); } catch {} };
-  const busy = () => document.hidden || !!document.activeElement?.matches('input, textarea, select') || !!document.querySelector('dialog[open], [data-menu-toggle][aria-expanded="true"]');
+  const EVERY = 10000; // time between two cards, in milliseconds
+  const REST = 60 * 86400000; // how long a channel stays away after the visitor has opened it
+  const box = document.querySelector<HTMLElement>('[data-follow]')!;
+  const cards = [...box.querySelectorAll<HTMLElement>('[data-card]')];
+  const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
+  const write = (k: string, v: number) => { try { localStorage.setItem(k, String(v)); } catch {} };
+  const key = (id: string) => (id === 'whatsapp' ? 'bt-wa-joined' : `bt-${id}-joined`);
+  const opened = new Set<string>(); // for browsers that block storage
+  const joined = (c: HTMLElement) => opened.has(c.dataset.card!) || Date.now() - Number(read(key(c.dataset.card!)) || 0) < REST;
+  let at = Number(read('bt-follow-next')) || 0;
+
+  const isOpen = () => box.dataset.show === 'true';
+  const inUse = () => isOpen() && (box.matches(':hover') || box.contains(document.activeElement));
+  const busy = () => document.hidden || inUse() || !!document.activeElement?.matches('input, textarea, select') || !!document.querySelector('dialog[open], [data-menu-toggle][aria-expanded="true"]');
 
   let timer = 0;
-  const show = (t = usual[0], x = usual[1]) => {
-    clearTimeout(timer);
-    if (joined()) return;
-    title.textContent = t; text.textContent = x;
-    box.hidden = false;
-    requestAnimationFrame(() => requestAnimationFrame(() => (box.dataset.show = 'true')));
+  const wait = () => { clearTimeout(timer); timer = window.setTimeout(() => (busy() ? wait() : next()), EVERY); };
+  const put = (card: HTMLElement, title?: string, text?: string) => {
+    const change = () => {
+      cards.forEach((c) => (c.hidden = c !== card));
+      if (title) card.querySelector('.wa-title')!.textContent = title;
+      if (text) card.querySelector('.wa-text')!.textContent = text;
+      box.hidden = false;
+      void box.offsetWidth; // makes the browser place the card first, so that it slides in
+      box.dataset.show = 'true';
+    };
+    if (isOpen()) { box.dataset.show = 'false'; box.setAttribute('aria-live', 'off'); setTimeout(change, 300); } else change();
+    wait();
   };
-  const wait = () => { clearTimeout(timer); timer = window.setTimeout(() => (busy() ? wait() : show()), EVERY); };
+  const next = () => {
+    const i = cards.findIndex((_, k) => !joined(cards[(at + k) % cards.length]));
+    if (i < 0) return;
+    const n = (at + i) % cards.length;
+    at = (n + 1) % cards.length;
+    write('bt-follow-next', at);
+    if (isOpen() && !cards[n].hidden) return wait(); // only one channel is left and its card is already open
+    put(cards[n]);
+  };
   const hide = () => {
     box.dataset.show = 'false';
-    box.setAttribute('aria-live', 'off'); // screen readers announce the card once per page only
-    setTimeout(() => { if (box.dataset.show === 'false') box.hidden = true; }, 300);
-    if (!joined()) wait();
+    box.setAttribute('aria-live', 'off'); // screen readers announce only the first card of a page
+    setTimeout(() => { if (!isOpen()) box.hidden = true; }, 300);
+    if (cards.some((c) => !joined(c))) wait(); else clearTimeout(timer);
   };
 
-  box.querySelector('[data-wa-close]')!.addEventListener('click', hide);
-  box.querySelector('[data-wa-later]')!.addEventListener('click', hide);
+  box.querySelectorAll('[data-follow-close]').forEach((b) => b.addEventListener('click', hide));
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a');
     if (!a) return;
-    // any "join WhatsApp" link on the page counts as joining
-    if (/whatsapp\.com\/channel|chat\.whatsapp\.com/.test(a.href)) { markJoined(); if (!box.hidden) hide(); }
-    else if (a.hasAttribute('download'))
-      setTimeout(() => show('Your download has started ✅', 'Join our WhatsApp channel so you get the next notes the moment they are uploaded.'), 900);
+    // any link to one of the channels on the page counts, not only the button of the card
+    const id = /whatsapp\.com\/channel|chat\.whatsapp\.com/.test(a.href) ? 'whatsapp' : /youtube\.com\/@/.test(a.href) ? 'youtube' : /\/\/t\.me\//.test(a.href) ? 'telegram' : '';
+    if (id) { opened.add(id); write(key(id), Date.now()); if (isOpen()) hide(); }
+    else if (a.hasAttribute('download') && !joined(cards[0]))
+      setTimeout(() => put(cards[0], 'Your download has started ✅', 'Join our WhatsApp channel so you get the next notes the moment they are uploaded.'), 900);
   });
 
-  if (!joined()) wait();
+  if (cards.some((c) => !joined(c))) wait();
 </script>
