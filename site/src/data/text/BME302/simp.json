@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Foundry: Patterns, Moulding and Cores",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Manufacturing Processes and Steps in Casting",
+    "q": "Define manufacturing and classify the manufacturing processes. List the metals cast in a foundry and the steps in casting.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Types of Patterns and Pattern Materials",
+    "q": "What is a pattern? Explain the types of patterns with sketches. List the pattern materials.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Pattern Allowances",
+    "q": "Explain the pattern allowances and their importance.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Moulding Sand, Binders and Additives",
+    "q": "Explain the types and requirements of base sand and the properties of moulding sand. What are binders and additives?",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Sand Mould and Moulding Machines",
+    "q": "Draw a sand mould and name its parts. Explain the jolt, squeeze and sand slinger machines.",
+    "page": 9
+   },
+   {
+    "id": "m1-q6",
+    "topic": "CO2, Shell and Investment Moulding",
+    "q": "Explain CO2 moulding, shell moulding and investment moulding with sketches.",
+    "page": 10
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Cores, Gates and Risers",
+    "q": "Explain the types of cores, the types of gates and the types of risers with sketches.",
+    "page": 12
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Melting Furnaces, Metal Mould Casting and Defects",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Pit Furnace and Resistance Furnace",
+    "q": "Classify melting furnaces. Explain the gas fired pit furnace and the resistance furnace with sketches.",
+    "page": 15
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Induction Furnace and Electric Arc Furnace",
+    "q": "Explain the coreless induction furnace and the electric arc furnace with sketches.",
+    "page": 16
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Cupola Furnace",
+    "q": "Explain the construction, the zones and the operation of a cupola furnace with a sketch.",
+    "page": 18
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Gravity and Pressure Die Casting",
+    "q": "Explain gravity die casting. Explain hot chamber and cold chamber die casting with sketches and compare them.",
+    "page": 20
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Centrifugal Casting",
+    "q": "Explain the types of centrifugal casting with sketches.",
+    "page": 22
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Squeeze, Slush, Thixo and Continuous Casting",
+    "q": "Explain squeeze casting, slush casting, thixocasting and continuous casting with sketches.",
+    "page": 23
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Casting Defects",
+    "q": "Explain the casting defects with their causes and remedies.",
+    "page": 25
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Metal Forming Processes",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Stress-Strain Relations and Yield Criteria",
+    "q": "Derive the relation between engineering and true values. Explain the Tresca and von Mises yield criteria and apply them to the tensile test.",
+    "page": 27
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Hot Working, Cold Working and Annealing",
+    "q": "Compare hot working and cold working. Explain the influence of strain rate and temperature and the stages of annealing.",
+    "page": 28
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Forging: Types and Slab Method",
+    "q": "Explain open die and closed die forging. Derive the pressure distribution in plane strain forging by the slab method.",
+    "page": 30
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Rolling: Force and Power",
+    "q": "Explain the terms used in rolling. Give the pressure distribution by the slab method. Find the roll force and the power for given data.",
+    "page": 32
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Extrusion and Wire Drawing",
+    "q": "Compare direct and indirect extrusion. Derive the pressure for extrusion and the stress for wire drawing by the slab method.",
+    "page": 33
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Sheet Metal: Die and Punch, Blanking and Bending",
+    "q": "Explain the die and punch assembly. Compare blanking and piercing. Explain bending and springback.",
+    "page": 35
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Compound Die, Progressive Die and HERF",
+    "q": "Compare compound and progressive dies with sketches. Explain the high energy rate forming processes.",
+    "page": 37
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Joining Processes: Gas and Arc Welding",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Classification of Welding and Types of Joints",
+    "q": "Define welding. Classify the welding processes and sketch the types of joints.",
+    "page": 39
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Oxy-Acetylene Welding and Flames",
+    "q": "Explain the oxy-acetylene equipment with a sketch. Explain the three types of flames.",
+    "page": 40
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Welding Techniques, Polarity and Power Source",
+    "q": "Compare leftward and rightward welding. Explain polarity, arc blow, duty cycle and heat input.",
+    "page": 42
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Manual Metal Arc Welding",
+    "q": "Explain manual metal arc welding with a sketch. What are the functions of the electrode coating?",
+    "page": 44
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Gas Tungsten Arc Welding",
+    "q": "Explain gas tungsten arc welding with a sketch, merits, limits and applications.",
+    "page": 45
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Gas Metal Arc Welding",
+    "q": "Explain gas metal arc welding with a sketch. Explain the types of metal transfer.",
+    "page": 46
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Submerged Arc Welding and Comparison",
+    "q": "Explain submerged arc welding with a sketch. Compare the arc welding processes.",
+    "page": 47
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Weldability, Welding Defects and Other Joining Processes",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Weldability and Carbon Equivalent",
+    "q": "Define weldability. Which factors influence it? Explain the carbon equivalent with an example.",
+    "page": 49
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Thermal Effects, Distortion and Residual Stresses",
+    "q": "Explain the zones of a fusion weld, the types of distortion and their control, and the residual stresses with remedies.",
+    "page": 50
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Welding Defects",
+    "q": "Explain the welding defects with their causes and remedies.",
+    "page": 52
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Soldering and Brazing",
+    "q": "Explain soldering and brazing. Compare them with welding.",
+    "page": 53
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Adhesive Bonding",
+    "q": "Explain adhesive bonding with its types, steps, merits and limits.",
+    "page": 54
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Resistance Welding Processes",
+    "q": "Explain the principle of resistance welding. Explain spot, seam, projection and butt welding with sketches.",
+    "page": 55
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Friction Stir Welding",
+    "q": "Explain friction stir welding with a sketch, merits, limits and applications.",
+    "page": 57
+   }
+  ]
+ }
+]
