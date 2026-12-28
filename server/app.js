@@ -13,7 +13,7 @@ const { rateLimit } = require('express-rate-limit');
 const multer = require('multer');
 
 // The website's address, and the old one as long as it is still open
-const SITES = ['https://vtustar.com', 'https://www.vtustar.com', 'https://braintube.site', 'https://www.braintube.site'];
+const SITES = ['https://vtustar.com', 'https://www.vtustar.com'];
 const MB = 1024 * 1024;
 const MAX_FILE = 20 * MB;
 

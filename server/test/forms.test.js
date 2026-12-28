@@ -50,7 +50,7 @@ test('nobody can read messages, buyers or accounts: the old doors are closed', a
 
 test('other websites and scripts cannot use the forms', async (t) => {
   const s = await start(t);
-  for (const Origin of ['https://evil.example', 'https://vtustar.com.evil.example', 'http://vtustar.com', 'https://braintube.site.evil.example', 'null', '']) {
+  for (const Origin of ['https://evil.example', 'https://vtustar.com.evil.example', 'http://vtustar.com', 'https://braintube.site', 'null', '']) {
     const r = await s.contact({}, { Origin });
     assert.equal(r.status, 403, Origin);
     assert.notEqual(r.headers.get('access-control-allow-origin'), Origin || '*');
@@ -153,8 +153,8 @@ test('the VTU Star pages may call the server, and safe headers are set', async (
   assert.match(r.headers.get('strict-transport-security'), /max-age=/);
 });
 
-test('forms work from the new and the old address of the website', async (t) => {
+test('forms work from both addresses of the website, and no longer from the old one', async (t) => {
   const s = await start(t);
-  for (const Origin of ['https://vtustar.com', 'https://www.vtustar.com', 'https://braintube.site', 'https://www.braintube.site']) assert.equal((await s.contact({}, { Origin })).status, 201, Origin);
-  assert.equal(s.sent.length, 4);
+  for (const Origin of ['https://vtustar.com', 'https://www.vtustar.com']) assert.equal((await s.contact({}, { Origin })).status, 201, Origin);
+  assert.equal(s.sent.length, 2);
 });
