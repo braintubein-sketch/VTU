@@ -5,37 +5,44 @@
    {
     "id": "m1-q1",
     "topic": "Structure of the Power System",
-    "q": "With a neat single line diagram, explain the structure of an electric power system. Define feeder, distributor and service main. What are the advantages of interconnection?"
+    "q": "With a neat single line diagram, explain the structure of an electric power system. Define feeder, distributor and service main. What are the advantages of interconnection?",
+    "page": 4
    },
    {
     "id": "m1-q2",
     "topic": "Advantages of High Voltage Transmission",
-    "q": "Explain the advantages of high voltage transmission. Prove that the conductor volume varies inversely as the square of the voltage. Compare HVAC, EHVAC, UHVAC and HVDC. 50 MW at 0.8 power factor is sent over 100 km with a loss of 10%. Compare the conductor volume at 132 kV and 220 kV (ρ = 2.85 × 10<sup>−8</sup> Ω·m)."
+    "q": "Explain the advantages of high voltage transmission. Prove that the conductor volume varies inversely as the square of the voltage. Compare HVAC, EHVAC, UHVAC and HVDC. 50 MW at 0.8 power factor is sent over 100 km with a loss of 10%. Compare the conductor volume at 132 kV and 220 kV (ρ = 2.85 × 10<sup>−8</sup> Ω·m).",
+    "page": 5
    },
    {
     "id": "m1-q3",
     "topic": "Supports, Line Conductors and Bundled Conductors",
-    "q": "Explain briefly the types of line supports. Describe AAC, AAAC and ACSR conductors and the high temperature conductors. What is a bundled conductor? State its advantages."
+    "q": "Explain briefly the types of line supports. Describe AAC, AAAC and ACSR conductors and the high temperature conductors. What is a bundled conductor? State its advantages.",
+    "page": 7
    },
    {
     "id": "m1-q4",
     "topic": "Sag with Supports at the Same Level",
-    "q": "What is sag and why is it important? Derive the expression for sag when the supports are at the same level. How are wind and ice taken into account? A line has a span of 250 m, conductor diameter 1.95 cm, weight 0.85 kg/m and breaking strength 5200 kg. The factor of safety is 2. Find the sag in still air, and with ice 1 cm thick (910 kg/m³) and a wind pressure of 40 kg/m²."
+    "q": "What is sag and why is it important? Derive the expression for sag when the supports are at the same level. How are wind and ice taken into account? A line has a span of 250 m, conductor diameter 1.95 cm, weight 0.85 kg/m and breaking strength 5200 kg. The factor of safety is 2. Find the sag in still air, and with ice 1 cm thick (910 kg/m³) and a wind pressure of 40 kg/m².",
+    "page": 8
    },
    {
     "id": "m1-q5",
     "topic": "Sag at Unequal Levels and Vibration Dampers",
-    "q": "Derive the sag when the supports are at different levels. A line crosses a river from towers whose conductor supports are 40 m and 52 m above the water. The span is 400 m, the weight 0.9 kg/m and the tension 1800 kg. Find the clearance at the lowest point and at mid-span. Explain line vibration and vibration dampers."
+    "q": "Derive the sag when the supports are at different levels. A line crosses a river from towers whose conductor supports are 40 m and 52 m above the water. The span is 400 m, the weight 0.9 kg/m and the tension 1800 kg. Find the clearance at the lowest point and at mid-span. Explain line vibration and vibration dampers.",
+    "page": 10
    },
    {
     "id": "m1-q6",
     "topic": "Insulators, Ground Wires and Arcing Horns",
-    "q": "Explain, with sketches, the types of overhead line insulators. Compare porcelain, toughened glass and polymer insulators. Explain how ground wires and arcing horns protect a line."
+    "q": "Explain, with sketches, the types of overhead line insulators. Compare porcelain, toughened glass and polymer insulators. Explain how ground wires and arcing horns protect a line.",
+    "page": 11
    },
    {
     "id": "m1-q7",
     "topic": "Potential Distribution and String Efficiency",
-    "q": "Why is the voltage across the discs of a suspension string not equal? Derive the voltage distribution across a string of three discs and define string efficiency. Explain the methods of improving it. A three-disc string is used on a 33 kV line. The capacitance to earth of each link is 0.125 of the disc capacitance. Find the voltage across each disc and the string efficiency."
+    "q": "Why is the voltage across the discs of a suspension string not equal? Derive the voltage distribution across a string of three discs and define string efficiency. Explain the methods of improving it. A three-disc string is used on a 33 kV line. The capacitance to earth of each link is 0.125 of the disc capacitance. Find the voltage across each disc and the string efficiency.",
+    "page": 13
    }
   ]
  },
@@ -45,37 +52,44 @@
    {
     "id": "m2-q1",
     "topic": "Line Parameters and Flux Linkages of a Conductor",
-    "q": "What are the parameters of a transmission line? Explain the resistance of a line and the skin effect. Derive the inductance of a conductor due to internal and external flux."
+    "q": "What are the parameters of a transmission line? Explain the resistance of a line and the skin effect. Derive the inductance of a conductor due to internal and external flux.",
+    "page": 16
    },
    {
     "id": "m2-q2",
     "topic": "Inductance of a Single Phase Line",
-    "q": "Derive the expression for the inductance of a single phase two-wire line. The conductors of a single phase line are 1.2 cm in diameter and 3 m apart. Find the loop inductance per km, and the inductance and reactance of 25 km of the line at 50 Hz."
+    "q": "Derive the expression for the inductance of a single phase two-wire line. The conductors of a single phase line are 1.2 cm in diameter and 3 m apart. Find the loop inductance per km, and the inductance and reactance of 25 km of the line at 50 Hz.",
+    "page": 17
    },
    {
     "id": "m2-q3",
     "topic": "Inductance of a Three Phase Line and Transposition",
-    "q": "Derive the inductance per phase of a three phase line with equilateral spacing, and with unsymmetrical spacing when the line is transposed. What is transposition? Find the inductance and reactance per km of a transposed line whose conductors are 2.5 cm in diameter and spaced 3 m, 4 m and 5 m."
+    "q": "Derive the inductance per phase of a three phase line with equilateral spacing, and with unsymmetrical spacing when the line is transposed. What is transposition? Find the inductance and reactance per km of a transposed line whose conductors are 2.5 cm in diameter and spaced 3 m, 4 m and 5 m.",
+    "page": 18
    },
    {
     "id": "m2-q4",
     "topic": "Composite Conductors: GMR and GMD",
-    "q": "Derive the inductance of a line with composite conductors and define GMR and GMD. Find the GMR of a seven-strand conductor in terms of the strand radius. A 400 kV line has two sub-conductors per phase of radius 1.5 cm, 40 cm apart, and the phases are in a horizontal plane 10 m apart. Find the inductance per km and compare it with a single conductor per phase."
+    "q": "Derive the inductance of a line with composite conductors and define GMR and GMD. Find the GMR of a seven-strand conductor in terms of the strand radius. A 400 kV line has two sub-conductors per phase of radius 1.5 cm, 40 cm apart, and the phases are in a horizontal plane 10 m apart. Find the inductance per km and compare it with a single conductor per phase.",
+    "page": 20
    },
    {
     "id": "m2-q5",
     "topic": "Inductance of a Double Circuit Line",
-    "q": "Derive the inductance per phase of a transposed double circuit three phase line. The conductors are arranged vertically as a, b, c on one side and c′, b′, a′ on the other, 4 m apart vertically, with 6 m between the two sides. The radius is 1 cm. Find the inductance per phase per km. Compare single circuit and double circuit lines."
+    "q": "Derive the inductance per phase of a transposed double circuit three phase line. The conductors are arranged vertically as a, b, c on one side and c′, b′, a′ on the other, 4 m apart vertically, with 6 m between the two sides. The radius is 1 cm. Find the inductance per phase per km. Compare single circuit and double circuit lines.",
+    "page": 21
    },
    {
     "id": "m2-q6",
     "topic": "Capacitance of Single Phase and Three Phase Lines",
-    "q": "Derive the capacitance of a single phase two-wire line and of a three phase line with equilateral spacing. A 66 kV, 50 Hz three phase line, 100 km long, has conductors 1.5 cm in diameter at the corners of an equilateral triangle of side 3 m. Find the capacitance to neutral and the charging current."
+    "q": "Derive the capacitance of a single phase two-wire line and of a three phase line with equilateral spacing. A 66 kV, 50 Hz three phase line, 100 km long, has conductors 1.5 cm in diameter at the corners of an equilateral triangle of side 3 m. Find the capacitance to neutral and the charging current.",
+    "page": 23
    },
    {
     "id": "m2-q7",
     "topic": "Capacitance with Unsymmetrical Spacing",
-    "q": "Derive the capacitance to neutral of a three phase transposed line with unsymmetrical spacing. Extend it to double circuit and bundled conductor lines. A 132 kV, 50 Hz line, 50 km long, has conductors of radius 1 cm in a horizontal plane 4 m apart. Find the capacitance to neutral and the charging current."
+    "q": "Derive the capacitance to neutral of a three phase transposed line with unsymmetrical spacing. Extend it to double circuit and bundled conductor lines. A 132 kV, 50 Hz line, 50 km long, has conductors of radius 1 cm in a horizontal plane 4 m apart. Find the capacitance to neutral and the charging current.",
+    "page": 24
    }
   ]
  },
@@ -85,37 +99,44 @@
    {
     "id": "m3-q1",
     "topic": "Classification of Lines and the Short Line",
-    "q": "Classify transmission lines. Derive the voltage regulation, efficiency and ABCD constants of a short line with a phasor diagram. A three phase line delivers 6 MW at 33 kV and 0.8 power factor lagging. The resistance is 5 Ω and the reactance 8 Ω per phase. Find the sending end voltage, regulation and efficiency."
+    "q": "Classify transmission lines. Derive the voltage regulation, efficiency and ABCD constants of a short line with a phasor diagram. A three phase line delivers 6 MW at 33 kV and 0.8 power factor lagging. The resistance is 5 Ω and the reactance 8 Ω per phase. Find the sending end voltage, regulation and efficiency.",
+    "page": 26
    },
    {
     "id": "m3-q2",
     "topic": "Medium Line: Nominal T Method",
-    "q": "Derive the sending end voltage and current of a medium transmission line by the nominal T method, with circuit and phasor diagram. Find the ABCD constants and show that AD − BC = 1."
+    "q": "Derive the sending end voltage and current of a medium transmission line by the nominal T method, with circuit and phasor diagram. Find the ABCD constants and show that AD − BC = 1.",
+    "page": 27
    },
    {
     "id": "m3-q3",
     "topic": "Medium Line: Nominal π Method",
-    "q": "Derive the sending end voltage and current of a medium transmission line by the nominal π method, with circuit and phasor diagram, and find the ABCD constants. Compare it with the nominal T method."
+    "q": "Derive the sending end voltage and current of a medium transmission line by the nominal π method, with circuit and phasor diagram, and find the ABCD constants. Compare it with the nominal T method.",
+    "page": 29
    },
    {
     "id": "m3-q4",
     "topic": "Problem on a Medium Line",
-    "q": "A 132 kV, 50 Hz, 120 km three phase line delivers 40 MW at 0.8 power factor lagging. Per phase per km the resistance is 0.15 Ω, the reactance 0.5 Ω and the shunt admittance j3 × 10<sup>−6</sup> S. Find the sending end voltage, current and power factor, the regulation and the efficiency by the nominal T method. Check it by the nominal π method."
+    "q": "A 132 kV, 50 Hz, 120 km three phase line delivers 40 MW at 0.8 power factor lagging. Per phase per km the resistance is 0.15 Ω, the reactance 0.5 Ω and the shunt admittance j3 × 10<sup>−6</sup> S. Find the sending end voltage, current and power factor, the regulation and the efficiency by the nominal T method. Check it by the nominal π method.",
+    "page": 30
    },
    {
     "id": "m3-q5",
     "topic": "Long Line: Rigorous Solution",
-    "q": "Derive the voltage and current equations of a long transmission line by the rigorous method and express them in hyperbolic form. What are the propagation constant, surge impedance and surge impedance loading?"
+    "q": "Derive the voltage and current equations of a long transmission line by the rigorous method and express them in hyperbolic form. What are the propagation constant, surge impedance and surge impedance loading?",
+    "page": 32
    },
    {
     "id": "m3-q6",
     "topic": "ABCD Constants and Equivalent Circuit of a Long Line",
-    "q": "Write the ABCD constants of short, medium and long lines. Obtain the equivalent π and T circuits of a long line. A 220 kV, 50 Hz line, 300 km long, has Z = 15 + j120 Ω and Y = j1.2 × 10<sup>−3</sup> S per phase. It delivers 120 MW at 0.9 power factor lagging. Find the ABCD constants and the sending end voltage."
+    "q": "Write the ABCD constants of short, medium and long lines. Obtain the equivalent π and T circuits of a long line. A 220 kV, 50 Hz line, 300 km long, has Z = 15 + j120 Ω and Y = j1.2 × 10<sup>−3</sup> S per phase. It delivers 120 MW at 0.9 power factor lagging. Find the ABCD constants and the sending end voltage.",
+    "page": 33
    },
    {
     "id": "m3-q7",
     "topic": "Ferranti Effect",
-    "q": "What is the Ferranti effect? Explain it with a phasor diagram and derive an expression for the rise in voltage. Why is it not seen in short lines? Find the receiving end voltage at no load of a 300 km, 50 Hz line without losses, if the sending end voltage is 220 kV. How is the effect controlled?"
+    "q": "What is the Ferranti effect? Explain it with a phasor diagram and derive an expression for the rise in voltage. Why is it not seen in short lines? Find the receiving end voltage at no load of a 300 km, 50 Hz line without losses, if the sending end voltage is 220 kV. How is the effect controlled?",
+    "page": 35
    }
   ]
  },
@@ -125,37 +146,44 @@
    {
     "id": "m4-q1",
     "topic": "Corona and Critical Voltages",
-    "q": "Explain corona and the factors that affect it. Derive the critical disruptive voltage and define the visual critical voltage. A 220 kV three phase line has conductors of radius 1 cm with a spacing of 5 m. The temperature is 30 °C and the pressure 74 cm of mercury. Take m<sub>0</sub> = 0.85 and m<sub>v</sub> = 0.75. Find the two critical voltages."
+    "q": "Explain corona and the factors that affect it. Derive the critical disruptive voltage and define the visual critical voltage. A 220 kV three phase line has conductors of radius 1 cm with a spacing of 5 m. The temperature is 30 °C and the pressure 74 cm of mercury. Take m<sub>0</sub> = 0.85 and m<sub>v</sub> = 0.75. Find the two critical voltages.",
+    "page": 37
    },
    {
     "id": "m4-q2",
     "topic": "Corona Loss, Effects and Methods of Reducing Corona",
-    "q": "Write Peek's formula for corona loss. List the advantages and disadvantages of corona and the methods of reducing it. A 220 kV, 50 Hz line, 100 km long, has conductors of radius 1 cm spaced 5 m apart. The air density factor is 0.957 and the critical disruptive voltage is 107.2 kV per phase. Find the corona loss in fair weather and in foul weather."
+    "q": "Write Peek's formula for corona loss. List the advantages and disadvantages of corona and the methods of reducing it. A 220 kV, 50 Hz line, 100 km long, has conductors of radius 1 cm spaced 5 m apart. The air density factor is 0.957 and the critical disruptive voltage is 107.2 kV per phase. Find the corona loss in fair weather and in foul weather.",
+    "page": 38
    },
    {
     "id": "m4-q3",
     "topic": "Construction and Types of Underground Cables",
-    "q": "With a neat sketch, explain the construction of an underground cable. How are cables classified? Explain belted, screened and pressure cables."
+    "q": "With a neat sketch, explain the construction of an underground cable. How are cables classified? Explain belted, screened and pressure cables.",
+    "page": 39
    },
    {
     "id": "m4-q4",
     "topic": "Insulation Resistance, Capacitance and Charging Current of a Cable",
-    "q": "Derive the insulation resistance and capacitance of a single-core cable. A 33 kV, 50 Hz three phase circuit uses three 2 km long single-core cables. The core diameter is 2 cm and the inner diameter of the sheath 5 cm. The resistivity of the insulation is 5 × 10<sup>12</sup> Ω·m and its relative permittivity 3.5. Find the insulation resistance, capacitance and charging current. Explain the capacitance of a three-core cable."
+    "q": "Derive the insulation resistance and capacitance of a single-core cable. A 33 kV, 50 Hz three phase circuit uses three 2 km long single-core cables. The core diameter is 2 cm and the inner diameter of the sheath 5 cm. The resistivity of the insulation is 5 × 10<sup>12</sup> Ω·m and its relative permittivity 3.5. Find the insulation resistance, capacitance and charging current. Explain the capacitance of a three-core cable.",
+    "page": 42
    },
    {
     "id": "m4-q5",
     "topic": "Dielectric Stress and Capacitance Grading",
-    "q": "Derive the expressions for maximum and minimum dielectric stress in a single-core cable and the most economical core diameter. What is grading? Explain capacitance grading. A cable has a core of 2 cm diameter and a sheath of 6 cm inner diameter. It is graded with three dielectrics of relative permittivity 5, 4 and 3, all worked at a peak stress of 40 kV/cm. Find the working voltage."
+    "q": "Derive the expressions for maximum and minimum dielectric stress in a single-core cable and the most economical core diameter. What is grading? Explain capacitance grading. A cable has a core of 2 cm diameter and a sheath of 6 cm inner diameter. It is graded with three dielectrics of relative permittivity 5, 4 and 3, all worked at a peak stress of 40 kV/cm. Find the working voltage.",
+    "page": 43
    },
    {
     "id": "m4-q6",
     "topic": "Intersheath Grading",
-    "q": "Explain intersheath grading of cables and its drawbacks. A single-core cable for a 66 kV three phase system has a 2 cm core, a 3.2 cm intersheath and a sheath of 5 cm inner diameter. The maximum stress is the same in both layers. Find the maximum stress and the voltage of the intersheath. Compare with a cable without an intersheath."
+    "q": "Explain intersheath grading of cables and its drawbacks. A single-core cable for a 66 kV three phase system has a 2 cm core, a 3.2 cm intersheath and a sheath of 5 cm inner diameter. The maximum stress is the same in both layers. Find the maximum stress and the voltage of the intersheath. Compare with a cable without an intersheath.",
+    "page": 45
    },
    {
     "id": "m4-q7",
     "topic": "Dielectric Loss, Thermal Rating and Specification of Cables",
-    "q": "Explain dielectric loss and thermal rating of a cable. The cable circuit of 33 kV, 50 Hz has a capacitance of 0.425 μF per phase and a loss tangent of 0.01. Find the dielectric loss. Compare ac and dc cables. State the limitations and the specification of power cables."
+    "q": "Explain dielectric loss and thermal rating of a cable. The cable circuit of 33 kV, 50 Hz has a capacitance of 0.425 μF per phase and a loss tangent of 0.01. Find the dielectric loss. Compare ac and dc cables. State the limitations and the specification of power cables.",
+    "page": 47
    }
   ]
  },
@@ -165,37 +193,44 @@
    {
     "id": "m5-q1",
     "topic": "Primary AC Distribution Systems",
-    "q": "Explain, with single line diagrams, the radial, parallel, loop and interconnected primary distribution systems. Compare them."
+    "q": "Explain, with single line diagrams, the radial, parallel, loop and interconnected primary distribution systems. Compare them.",
+    "page": 49
    },
    {
     "id": "m5-q2",
     "topic": "Secondary AC Distribution Systems",
-    "q": "Explain the three phase four wire and the single phase two wire secondary distribution systems with circuit diagrams. State the function of the neutral and compare the two systems."
+    "q": "Explain the three phase four wire and the single phase two wire secondary distribution systems with circuit diagrams. State the function of the neutral and compare the two systems.",
+    "page": 51
    },
    {
     "id": "m5-q3",
     "topic": "AC Distributors with Concentrated Loads",
-    "q": "Explain how to solve ac distributors with concentrated loads when the power factors are referred (i) to the receiving end voltage and (ii) to the load voltages. A single phase distributor AB, 350 m long and fed at A, supplies 100 A at 0.9 power factor lagging at C, 200 m from A, and 120 A at 0.8 lagging at B. The go and return impedance is 0.25 + j0.12 Ω per km and V<sub>B</sub> = 230 V. Find the voltage at A, with the power factors referred to V<sub>B</sub>."
+    "q": "Explain how to solve ac distributors with concentrated loads when the power factors are referred (i) to the receiving end voltage and (ii) to the load voltages. A single phase distributor AB, 350 m long and fed at A, supplies 100 A at 0.9 power factor lagging at C, 200 m from A, and 120 A at 0.8 lagging at B. The go and return impedance is 0.25 + j0.12 Ω per km and V<sub>B</sub> = 230 V. Find the voltage at A, with the power factors referred to V<sub>B</sub>.",
+    "page": 52
    },
    {
     "id": "m5-q4",
     "topic": "Unbalanced Loads and Disconnection of the Neutral",
-    "q": "What is the effect of disconnecting the neutral in a three phase four wire system? Resistances of 20 Ω, 40 Ω and 80 Ω are connected between the R, Y and B phases and the neutral of a 400/230 V system. Find the neutral current. Then find the voltage across each load if the neutral wire breaks."
+    "q": "What is the effect of disconnecting the neutral in a three phase four wire system? Resistances of 20 Ω, 40 Ω and 80 Ω are connected between the R, Y and B phases and the neutral of a 400/230 V system. Find the neutral current. Then find the voltage across each load if the neutral wire breaks.",
+    "page": 53
    },
    {
     "id": "m5-q5",
     "topic": "Reliability: Definition, Failure and Probability Concepts",
-    "q": "Define reliability, failure, failure rate, MTBF and availability. Explain the bathtub curve and the probability concepts used in reliability. Derive the reliability of components in series and in parallel. A supply consists of a transformer (0.98), a line (0.95) and a breaker (0.99) in series. Find the reliability, and its value when a second equal line is added in parallel."
+    "q": "Define reliability, failure, failure rate, MTBF and availability. Explain the bathtub curve and the probability concepts used in reliability. Derive the reliability of components in series and in parallel. A supply consists of a transformer (0.98), a line (0.95) and a breaker (0.99) in series. Find the reliability, and its value when a second equal line is added in parallel.",
+    "page": 55
    },
    {
     "id": "m5-q6",
     "topic": "Limitations of Distribution Systems and Reliability Aids",
-    "q": "State the limitations of distribution systems. Explain the reliability aids used to improve the supply. Define SAIFI, SAIDI, CAIDI and ASAI. A feeder with 2000 consumers has three interruptions in a year: 400 consumers for 1.5 h, 1000 for 0.5 h and 150 for 4 h. Find the indices."
+    "q": "State the limitations of distribution systems. Explain the reliability aids used to improve the supply. Define SAIFI, SAIDI, CAIDI and ASAI. A feeder with 2000 consumers has three interruptions in a year: 400 consumers for 1.5 h, 1000 for 0.5 h and 150 for 4 h. Find the indices.",
+    "page": 57
    },
    {
     "id": "m5-q7",
     "topic": "Power Quality",
-    "q": "What is power quality? Explain the main problems with their waveforms, causes, effects and remedies."
+    "q": "What is power quality? Explain the main problems with their waveforms, causes, effects and remedies.",
+    "page": 58
    }
   ]
  }

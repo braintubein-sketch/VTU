@@ -6,7 +6,7 @@ import PdfReader from '../../../components/PdfReader.astro';
 import { SITE } from '../../../config';
 import { subjectIndex, syllabus, getBranch, getScheme, semUrl, subjectUrl } from '../../../lib/catalog';
 import { getAllNotes, noteLabel, noteUrl, type NoteFile } from '../../../lib/notes';
-import { noteText, simpQuestions, textSections } from '../../../lib/text';
+import { simpQuestions } from '../../../lib/text';
 
 export async function getStaticPaths() {
   const all = await getAllNotes();
@@ -23,13 +23,10 @@ const primary = subject.offered.find((o) => o.scheme === '2022') ?? subject.offe
 const branch = getBranch(primary.branch)!;
 const scheme = getScheme(primary.scheme)!;
 const mod = file.module != null ? syllabus[file.code]?.modules.find((m) => m.num === file.module) : undefined;
-const html = noteText(file.code, file.slug);
 const questions = file.simp ? simpQuestions(file.code) : [];
-const sections = file.simp ? [] : textSections(html).filter((x) => !/Quick Revision|Important Exam Questions/.test(x.title));
 const heading = file.simp ? `${subject.code} Important Questions with Answers (SIMP)` : file.module != null ? `${subject.code} Module ${file.module} Notes` : `${subject.code} Complete Notes`;
 const title = file.simp ? `${subject.code} Important Questions with Answers (SIMP) – ${subject.name}`
   : `${heading} – ${subject.name} | VTU ${scheme.label}`;
-const summary = noteText(file.code, `summary-${file.module}`);
 const topics = (file.simp ? questions.flatMap((m) => m.questions.slice(0, 1).map((q) => q.topic)) : mod?.topics.slice(0, 4) ?? []).map((t) => t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'));
 const description = file.simp
   ? `SIMP (super important) questions with full answers for ${subject.code} ${subject.name}, VTU ${scheme.label}, module by module${topics.length ? ': ' + topics.slice(0, 4).join(', ') + ' and more' : ''}. Free PDF.`
@@ -75,19 +72,6 @@ const ld = {
           <div class="panel-body"><div class="chips">{mod.topics.map((t) => <span class="chip">{t}</span>)}</div></div>
         </div>
       )}
-      {!html && summary && <article class="panel note-text" style="margin-top:14px" set:html={summary} />}
-      {html && (
-        <details class="panel jump" data-text style="margin-top:14px">
-          <summary class="panel-head"><h2><Icon name="list" /> {file.simp ? 'All questions as text' : 'This module as text'}</h2><Icon name="chevron-down" class="chev" /></summary>
-          {questions.map((m) => (
-            <div class="jump-mod"><h3>{m.title}</h3><ol>{m.questions.map((q) => <li><a href={`#${q.id}`} set:html={q.topic} /></li>)}</ol></div>
-          ))}
-          {sections.length > 1 && (
-            <nav class="chips panel-body" aria-label="Sections">{sections.map((x) => <a class="chip" href={`#${x.id}`} set:html={x.title} />)}</nav>
-          )}
-          <article class="note-text" set:html={html} />
-        </details>
-      )}
 
       <div class="grid grid-2" style="margin-top:14px">
         {prev ? (
@@ -116,14 +100,3 @@ const ld = {
     </div>
   </section>
 </Base>
-
-<script>
-  // a link to a part of the text opens the text first
-  const show = () => {
-    const el = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-    const box = el?.closest<HTMLDetailsElement>('details[data-text]');
-    if (box && !box.open) { box.open = true; el!.scrollIntoView(); }
-  };
-  addEventListener('hashchange', show);
-  show();
-</script>

@@ -5,37 +5,44 @@
    {
     "id": "m1-q1",
     "topic": "Otto Cycle",
-    "q": "Draw the Otto cycle on p-V and T-s diagrams. Derive expressions for its air standard efficiency and mean effective pressure."
+    "q": "Draw the Otto cycle on p-V and T-s diagrams. Derive expressions for its air standard efficiency and mean effective pressure.",
+    "page": 4
    },
    {
     "id": "m1-q2",
     "topic": "Diesel Cycle",
-    "q": "Draw the Diesel cycle on p-V and T-s diagrams and derive an expression for its air standard efficiency in terms of the compression ratio and the cut-off ratio."
+    "q": "Draw the Diesel cycle on p-V and T-s diagrams and derive an expression for its air standard efficiency in terms of the compression ratio and the cut-off ratio.",
+    "page": 5
    },
    {
     "id": "m1-q3",
     "topic": "Dual Cycle",
-    "q": "Draw the dual (limited pressure) cycle on p-V and T-s diagrams and derive an expression for its air standard efficiency. Show that the Otto and Diesel cycles are its special cases."
+    "q": "Draw the dual (limited pressure) cycle on p-V and T-s diagrams and derive an expression for its air standard efficiency. Show that the Otto and Diesel cycles are its special cases.",
+    "page": 6
    },
    {
     "id": "m1-q4",
     "topic": "Comparison of Otto, Dual and Diesel Cycles",
-    "q": "Compare the Otto, dual and Diesel cycles (a) for the same compression ratio and heat rejection, (b) for the same maximum pressure and temperature."
+    "q": "Compare the Otto, dual and Diesel cycles (a) for the same compression ratio and heat rejection, (b) for the same maximum pressure and temperature.",
+    "page": 7
    },
    {
     "id": "m1-q5",
     "topic": "Problem on the Diesel Cycle",
-    "q": "An engine works on the ideal Diesel cycle with compression ratio 16 and cut-off ratio 2. At the beginning of compression the air is at 1 bar and 27°C. Find the pressure and temperature at the salient points, the heat supplied, the net work, the efficiency and the mean effective pressure."
+    "q": "An engine works on the ideal Diesel cycle with compression ratio 16 and cut-off ratio 2. At the beginning of compression the air is at 1 bar and 27°C. Find the pressure and temperature at the salient points, the heat supplied, the net work, the efficiency and the mean effective pressure.",
+    "page": 8
    },
    {
     "id": "m1-q6",
     "topic": "Combustion and Detonation",
-    "q": "Explain the stages of combustion in an SI engine with a pressure and crank angle diagram. What is detonation? Explain the factors that affect it."
+    "q": "Explain the stages of combustion in an SI engine with a pressure and crank angle diagram. What is detonation? Explain the factors that affect it.",
+    "page": 9
    },
    {
     "id": "m1-q7",
     "topic": "Engine Test, Heat Balance and Morse Test",
-    "q": "(a) Explain the Morse test. (b) In a one-hour trial on a single-cylinder four-stroke engine of 250 mm bore and 400 mm stroke the readings were: speed 250 rpm, mean effective pressure 6.5 bar, net brake load 1000 N, effective brake diameter 1.62 m, fuel used 6.4 kg of calorific value 42 000 kJ/kg, cooling water 460 kg with inlet 22°C and outlet 62°C, air used 150 kg, exhaust 330°C, room 25°C, specific heat of exhaust gas 1.05 kJ/kg K. Find the efficiencies and draw up a heat balance on a minute basis."
+    "q": "(a) Explain the Morse test. (b) In a one-hour trial on a single-cylinder four-stroke engine of 250 mm bore and 400 mm stroke the readings were: speed 250 rpm, mean effective pressure 6.5 bar, net brake load 1000 N, effective brake diameter 1.62 m, fuel used 6.4 kg of calorific value 42 000 kJ/kg, cooling water 460 kg with inlet 22°C and outlet 62°C, air used 150 kg, exhaust 330°C, room 25°C, specific heat of exhaust gas 1.05 kJ/kg K. Find the efficiencies and draw up a heat balance on a minute basis.",
+    "page": 10
    }
   ]
  },
@@ -45,37 +52,44 @@
    {
     "id": "m2-q1",
     "topic": "Brayton Cycle",
-    "q": "With a neat sketch and T-s diagram explain the simple open cycle gas turbine plant. Derive an expression for the efficiency of the ideal Brayton cycle in terms of the pressure ratio."
+    "q": "With a neat sketch and T-s diagram explain the simple open cycle gas turbine plant. Derive an expression for the efficiency of the ideal Brayton cycle in terms of the pressure ratio.",
+    "page": 12
    },
    {
     "id": "m2-q2",
     "topic": "Optimum Pressure Ratio",
-    "q": "Derive an expression for the pressure ratio that gives maximum net work in an ideal Brayton cycle working between fixed temperatures T<sub>1</sub> and T<sub>3</sub>. Find it for 300 K and 1100 K."
+    "q": "Derive an expression for the pressure ratio that gives maximum net work in an ideal Brayton cycle working between fixed temperatures T<sub>1</sub> and T<sub>3</sub>. Find it for 300 K and 1100 K.",
+    "page": 13
    },
    {
     "id": "m2-q3",
     "topic": "Problem on a Gas Turbine Plant",
-    "q": "Air enters the compressor of an open cycle gas turbine at 1 bar and 27°C and is compressed to 6 bar. The maximum temperature is 1100 K. The isentropic efficiencies of the compressor and the turbine are 82% and 86%. The air flow is 10 kg/s. Find the net power, the work ratio and the thermal efficiency. Find the efficiency again when a regenerator of effectiveness 0.75 is added."
+    "q": "Air enters the compressor of an open cycle gas turbine at 1 bar and 27°C and is compressed to 6 bar. The maximum temperature is 1100 K. The isentropic efficiencies of the compressor and the turbine are 82% and 86%. The air flow is 10 kg/s. Find the net power, the work ratio and the thermal efficiency. Find the efficiency again when a regenerator of effectiveness 0.75 is added.",
+    "page": 14
    },
    {
     "id": "m2-q4",
     "topic": "Regeneration in a Gas Turbine",
-    "q": "With a neat sketch and T-s diagram explain the regenerative gas turbine cycle. Derive an expression for its efficiency with an ideal regenerator."
+    "q": "With a neat sketch and T-s diagram explain the regenerative gas turbine cycle. Derive an expression for its efficiency with an ideal regenerator.",
+    "page": 15
    },
    {
     "id": "m2-q5",
     "topic": "Intercooling and Reheating",
-    "q": "With neat sketches explain how intercooling and reheating improve the performance of a gas turbine plant."
+    "q": "With neat sketches explain how intercooling and reheating improve the performance of a gas turbine plant.",
+    "page": 16
    },
    {
     "id": "m2-q6",
     "topic": "Turbojet and Turboprop Engines",
-    "q": "With neat sketches explain the working of a turbojet engine and compare it with turboprop and turbofan engines."
+    "q": "With neat sketches explain the working of a turbojet engine and compare it with turboprop and turbofan engines.",
+    "page": 17
    },
    {
     "id": "m2-q7",
     "topic": "Ram Jet, Pulse Jet and Rocket Engines",
-    "q": "With neat sketches explain the working of the ram jet, the pulse jet and the rocket engine. List their advantages and limitations."
+    "q": "With neat sketches explain the working of the ram jet, the pulse jet and the rocket engine. List their advantages and limitations.",
+    "page": 18
    }
   ]
  },
@@ -85,37 +99,44 @@
    {
     "id": "m3-q1",
     "topic": "Carnot Vapour Cycle and its Drawbacks",
-    "q": "Explain the Carnot vapour power cycle with a T-s diagram. Why is it not used as a reference cycle for steam power plants?"
+    "q": "Explain the Carnot vapour power cycle with a T-s diagram. Why is it not used as a reference cycle for steam power plants?",
+    "page": 20
    },
    {
     "id": "m3-q2",
     "topic": "Rankine Cycle",
-    "q": "With a schematic diagram and a T-s diagram explain the simple Rankine cycle. Derive an expression for its thermal efficiency. Define work ratio and specific steam consumption."
+    "q": "With a schematic diagram and a T-s diagram explain the simple Rankine cycle. Derive an expression for its thermal efficiency. Define work ratio and specific steam consumption.",
+    "page": 21
    },
    {
     "id": "m3-q3",
     "topic": "Factors Affecting the Rankine Cycle",
-    "q": "Explain with T-s diagrams the effect of boiler pressure, condenser pressure and superheat on the performance of the Rankine cycle."
+    "q": "Explain with T-s diagrams the effect of boiler pressure, condenser pressure and superheat on the performance of the Rankine cycle.",
+    "page": 22
    },
    {
     "id": "m3-q4",
     "topic": "Problem on the Rankine Cycle",
-    "q": "Steam at 30 bar and 350°C is supplied to a turbine and exhausts to a condenser at 0.1 bar. Find for the ideal Rankine cycle the dryness fraction at exit, the net work, the efficiency and the specific steam consumption. Find the efficiency and steam consumption again if the turbine and pump efficiencies are 85% and 80%."
+    "q": "Steam at 30 bar and 350°C is supplied to a turbine and exhausts to a condenser at 0.1 bar. Find for the ideal Rankine cycle the dryness fraction at exit, the net work, the efficiency and the specific steam consumption. Find the efficiency and steam consumption again if the turbine and pump efficiencies are 85% and 80%.",
+    "page": 23
    },
    {
     "id": "m3-q5",
     "topic": "Actual Vapour Power Cycle",
-    "q": "Explain with a T-s diagram how the actual vapour power cycle differs from the ideal Rankine cycle. Define the isentropic efficiencies of the turbine and the pump."
+    "q": "Explain with a T-s diagram how the actual vapour power cycle differs from the ideal Rankine cycle. Define the isentropic efficiencies of the turbine and the pump.",
+    "page": 24
    },
    {
     "id": "m3-q6",
     "topic": "Regenerative Cycle",
-    "q": "With a schematic and a T-s diagram explain the regenerative vapour power cycle with one open feed water heater and derive its efficiency. Steam enters a turbine at 40 bar, 400°C; some is bled at 4 bar for the heater; the condenser is at 0.1 bar. Find the mass of steam bled and the cycle efficiency."
+    "q": "With a schematic and a T-s diagram explain the regenerative vapour power cycle with one open feed water heater and derive its efficiency. Steam enters a turbine at 40 bar, 400°C; some is bled at 4 bar for the heater; the condenser is at 0.1 bar. Find the mass of steam bled and the cycle efficiency.",
+    "page": 25
    },
    {
     "id": "m3-q7",
     "topic": "Reheat Cycle",
-    "q": "Explain the reheat Rankine cycle with a schematic and a T-s diagram. Steam at 80 bar, 500°C expands in the high-pressure turbine to 10 bar, is reheated to 400°C and expands to 0.1 bar. Find the dryness fraction at exit, the efficiency and the steam rate."
+    "q": "Explain the reheat Rankine cycle with a schematic and a T-s diagram. Steam at 80 bar, 500°C expands in the high-pressure turbine to 10 bar, is reheated to 400°C and expands to 0.1 bar. Find the dryness fraction at exit, the efficiency and the steam rate.",
+    "page": 26
    }
   ]
  },
@@ -125,37 +146,44 @@
    {
     "id": "m4-q1",
     "topic": "Vapour Compression Refrigeration System",
-    "q": "With a neat sketch, p-h and T-s diagrams explain the vapour compression refrigeration cycle. Derive the expression for COP. Define refrigerating effect and ton of refrigeration."
+    "q": "With a neat sketch, p-h and T-s diagrams explain the vapour compression refrigeration cycle. Derive the expression for COP. Define refrigerating effect and ton of refrigeration.",
+    "page": 28
    },
    {
     "id": "m4-q2",
     "topic": "Problem on Vapour Compression",
-    "q": "A 5 TR refrigerator uses R134a between an evaporator pressure of 2 bar and a condenser pressure of 8 bar. The vapour is dry saturated at the compressor inlet, the compression is isentropic and the liquid leaves the condenser saturated. Find the COP, the mass flow rate, the power input and the heat rejected in the condenser."
+    "q": "A 5 TR refrigerator uses R134a between an evaporator pressure of 2 bar and a condenser pressure of 8 bar. The vapour is dry saturated at the compressor inlet, the compression is isentropic and the liquid leaves the condenser saturated. Find the COP, the mass flow rate, the power input and the heat rejected in the condenser.",
+    "page": 29
    },
    {
     "id": "m4-q3",
     "topic": "Vapour Absorption Refrigeration System",
-    "q": "With a neat sketch explain the working of an ammonia-water vapour absorption refrigeration system. Compare it with the vapour compression system."
+    "q": "With a neat sketch explain the working of an ammonia-water vapour absorption refrigeration system. Compare it with the vapour compression system.",
+    "page": 30
    },
    {
     "id": "m4-q4",
     "topic": "Refrigerants",
-    "q": "What is a refrigerant? List the desirable properties of a good refrigerant. Write a note on common and alternate refrigerants."
+    "q": "What is a refrigerant? List the desirable properties of a good refrigerant. Write a note on common and alternate refrigerants.",
+    "page": 31
    },
    {
     "id": "m4-q5",
     "topic": "Psychrometric Processes",
-    "q": "Define dry bulb, wet bulb and dew point temperatures, specific humidity and relative humidity. Explain the psychrometric processes on a chart."
+    "q": "Define dry bulb, wet bulb and dew point temperatures, specific humidity and relative humidity. Explain the psychrometric processes on a chart.",
+    "page": 32
    },
    {
     "id": "m4-q6",
     "topic": "Winter and Summer Air-Conditioning Systems",
-    "q": "With a neat sketch explain the winter air-conditioning system and show the processes on a psychrometric chart. How does a summer system differ?"
+    "q": "With a neat sketch explain the winter air-conditioning system and show the processes on a psychrometric chart. How does a summer system differ?",
+    "page": 34
    },
    {
     "id": "m4-q7",
     "topic": "Problem on Air-Conditioning",
-    "q": "Outdoor air at 10°C DBT and 70% relative humidity is to be supplied to a hall at 22°C DBT and 55% relative humidity at the rate of 100 m³/min. It is first heated and then humidified adiabatically. Find the temperature after heating, the heating capacity and the water added per hour. Take the atmospheric pressure as 1.01325 bar."
+    "q": "Outdoor air at 10°C DBT and 70% relative humidity is to be supplied to a hall at 22°C DBT and 55% relative humidity at the rate of 100 m³/min. It is first heated and then humidified adiabatically. Find the temperature after heating, the heating capacity and the water added per hour. Take the atmospheric pressure as 1.01325 bar.",
+    "page": 35
    }
   ]
  },
@@ -165,37 +193,44 @@
    {
     "id": "m5-q1",
     "topic": "Work Done by a Single-Stage Compressor",
-    "q": "Derive an expression for the work done by a single-stage reciprocating air compressor without clearance for polytropic compression. Define isothermal, adiabatic and mechanical efficiencies."
+    "q": "Derive an expression for the work done by a single-stage reciprocating air compressor without clearance for polytropic compression. Define isothermal, adiabatic and mechanical efficiencies.",
+    "page": 36
    },
    {
     "id": "m5-q2",
     "topic": "Volumetric Efficiency and Clearance",
-    "q": "What is clearance volume and why is it needed? Derive an expression for the volumetric efficiency of a single-stage reciprocating compressor."
+    "q": "What is clearance volume and why is it needed? Derive an expression for the volumetric efficiency of a single-stage reciprocating compressor.",
+    "page": 37
    },
    {
     "id": "m5-q3",
     "topic": "Multi-Stage Compression",
-    "q": "Why is multi-stage compression used? Derive the condition for minimum work in a two-stage compressor with perfect intercooling. Find the percentage saving in work when air at 1 bar and 27°C is compressed to 16 bar with n = 1.3."
+    "q": "Why is multi-stage compression used? Derive the condition for minimum work in a two-stage compressor with perfect intercooling. Find the percentage saving in work when air at 1 bar and 27°C is compressed to 16 bar with n = 1.3.",
+    "page": 38
    },
    {
     "id": "m5-q4",
     "topic": "Problem on a Single-Stage Compressor",
-    "q": "A single-acting single-stage compressor delivers 2 m³/min of free air from 1 bar, 27°C to 7 bar at 300 rpm. The compression and expansion follow pV<sup>1.3</sup> = constant, the clearance is 5% of the swept volume and the stroke is 1.2 times the bore. The mechanical efficiency is 85% and the drive efficiency is 90%. Find the indicated power, the isothermal efficiency, the motor power and the cylinder dimensions."
+    "q": "A single-acting single-stage compressor delivers 2 m³/min of free air from 1 bar, 27°C to 7 bar at 300 rpm. The compression and expansion follow pV<sup>1.3</sup> = constant, the clearance is 5% of the swept volume and the stroke is 1.2 times the bore. The mechanical efficiency is 85% and the drive efficiency is 90%. Find the indicated power, the isothermal efficiency, the motor power and the cylinder dimensions.",
+    "page": 39
    },
    {
     "id": "m5-q5",
     "topic": "Flow Through Steam Nozzles",
-    "q": "What is a steam nozzle? Explain its shapes. Derive the expression for the exit velocity and the critical pressure ratio for maximum discharge."
+    "q": "What is a steam nozzle? Explain its shapes. Derive the expression for the exit velocity and the critical pressure ratio for maximum discharge.",
+    "page": 40
    },
    {
     "id": "m5-q6",
     "topic": "Problem on a Steam Nozzle",
-    "q": "Dry saturated steam at 10 bar enters a convergent-divergent nozzle and leaves at 1.5 bar. The mass flow is 0.5 kg/s. Friction reduces the total isentropic heat drop by 10%, and all the loss is in the divergent part. Find the throat and exit velocities and diameters."
+    "q": "Dry saturated steam at 10 bar enters a convergent-divergent nozzle and leaves at 1.5 bar. The mass flow is 0.5 kg/s. Friction reduces the total isentropic heat drop by 10%, and all the loss is in the divergent part. Find the throat and exit velocities and diameters.",
+    "page": 41
    },
    {
     "id": "m5-q7",
     "topic": "Friction and Supersaturated Flow in Nozzles",
-    "q": "Explain the effect of friction on the flow through a nozzle. What is supersaturated flow? Explain it with an h-s diagram and list its effects."
+    "q": "Explain the effect of friction on the flow through a nozzle. What is supersaturated flow? Explain it with an h-s diagram and list its effects.",
+    "page": 42
    }
   ]
  }

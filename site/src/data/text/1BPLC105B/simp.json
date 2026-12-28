@@ -5,37 +5,44 @@
    {
     "id": "m1-q1",
     "topic": "Python and How it Runs a Program",
-    "q": "What is Python? List its features. Differentiate between high-level and low-level languages, and between immediate mode and script mode."
+    "q": "What is Python? List its features. Differentiate between high-level and low-level languages, and between immediate mode and script mode.",
+    "page": 4
    },
    {
     "id": "m1-q2",
     "topic": "Debugging and Types of Errors",
-    "q": "What is debugging? Explain syntax errors, runtime errors and semantic errors with examples."
+    "q": "What is debugging? Explain syntax errors, runtime errors and semantic errors with examples.",
+    "page": 5
    },
    {
     "id": "m1-q3",
     "topic": "Data Types, Variables and Keywords",
-    "q": "Explain the basic data types of Python. State the rules for naming variables. What are keywords? Explain the type converter functions."
+    "q": "Explain the basic data types of Python. State the rules for naming variables. What are keywords? Explain the type converter functions.",
+    "page": 5
    },
    {
     "id": "m1-q4",
     "topic": "Operators and Order of Operations",
-    "q": "Explain the operators of Python and the order in which they are evaluated. Write a program to convert a given number of seconds into hours, minutes and seconds."
+    "q": "Explain the operators of Python and the order in which they are evaluated. Write a program to convert a given number of seconds into hours, minutes and seconds.",
+    "page": 7
    },
    {
     "id": "m1-q5",
     "topic": "The for and while Loops",
-    "q": "Explain the for loop and the while loop with examples, and compare them. Write a program to print the Fibonacci sequence of length N."
+    "q": "Explain the for loop and the while loop with examples, and compare them. Write a program to print the Fibonacci sequence of length N.",
+    "page": 8
    },
    {
     "id": "m1-q6",
     "topic": "The break and continue Statements",
-    "q": "Explain the break and continue statements with a neat diagram and examples."
+    "q": "Explain the break and continue statements with a neat diagram and examples.",
+    "page": 9
    },
    {
     "id": "m1-q7",
     "topic": "Functions, Arguments and Return Values",
-    "q": "What is a function? Explain parameters, arguments and return values. Write a function to find the final amount with compound interest."
+    "q": "What is a function? Explain parameters, arguments and return values. Write a function to find the final amount with compound interest.",
+    "page": 11
    }
   ]
  },
@@ -45,37 +52,44 @@
    {
     "id": "m2-q1",
     "topic": "String Indexing and Slicing",
-    "q": "Explain indexing, negative indices and slicing of strings with examples. What is meant by \"strings are immutable\"?"
+    "q": "Explain indexing, negative indices and slicing of strings with examples. What is meant by \"strings are immutable\"?",
+    "page": 12
    },
    {
     "id": "m2-q2",
     "topic": "String Methods",
-    "q": "Explain the commonly used string methods, including split, join, find and format, with examples."
+    "q": "Explain the commonly used string methods, including split, join, find and format, with examples.",
+    "page": 13
    },
    {
     "id": "m2-q3",
     "topic": "Find Function with Optional Parameters",
-    "q": "What are optional parameters? Write a function that finds a character in a string using optional parameters. Explain the in and not in operators with a program to remove the vowels of a string."
+    "q": "What are optional parameters? Write a function that finds a character in a string using optional parameters. Explain the in and not in operators with a program to remove the vowels of a string.",
+    "page": 14
    },
    {
     "id": "m2-q4",
     "topic": "Tuples",
-    "q": "What is a tuple? Explain tuple assignment and tuples as return values. Write a program to find the mean, variance and standard deviation of N numbers."
+    "q": "What is a tuple? Explain tuple assignment and tuples as return values. Write a program to find the mean, variance and standard deviation of N numbers.",
+    "page": 16
    },
    {
     "id": "m2-q5",
     "topic": "Lists and List Methods",
-    "q": "What is a list? Explain the list methods with examples. Write a program to insert, remove, append, find the length, pop and clear the elements of a list."
+    "q": "What is a list? Explain the list methods with examples. Write a program to insert, remove, append, find the length, pop and clear the elements of a list.",
+    "page": 17
    },
    {
     "id": "m2-q6",
     "topic": "Aliasing, Cloning and List Parameters",
-    "q": "Differentiate between aliasing and cloning of lists with state diagrams. What happens when a list is passed to a function?"
+    "q": "Differentiate between aliasing and cloning of lists with state diagrams. What happens when a list is passed to a function?",
+    "page": 18
    },
    {
     "id": "m2-q7",
     "topic": "Pure Functions, Modifiers and Bubble Sort",
-    "q": "Differentiate between pure functions and modifiers with a program. Write a program to read the marks of six subjects and arrange them from highest to lowest by bubble sort."
+    "q": "Differentiate between pure functions and modifiers with a program. Write a program to read the marks of six subjects and arrange them from highest to lowest by bubble sort.",
+    "page": 20
    }
   ]
  },
@@ -85,37 +99,44 @@
    {
     "id": "m3-q1",
     "topic": "Dictionaries and their Methods",
-    "q": "What is a dictionary? Explain the dictionary operations and methods with examples. Write a program to count the letters of a string."
+    "q": "What is a dictionary? Explain the dictionary operations and methods with examples. Write a program to count the letters of a string.",
+    "page": 22
    },
    {
     "id": "m3-q2",
     "topic": "Most Frequent Words of a File",
-    "q": "Write a program to print the 10 most frequently appearing words of a text file. Explain aliasing and copying of dictionaries."
+    "q": "Write a program to print the 10 most frequently appearing words of a text file. Explain aliasing and copying of dictionaries.",
+    "page": 24
    },
    {
     "id": "m3-q3",
     "topic": "NumPy Arrays and Shape",
-    "q": "What is NumPy? Differentiate between a Python list and a NumPy array. Explain the shape and reshaping of arrays, and operations along an axis."
+    "q": "What is NumPy? Differentiate between a Python list and a NumPy array. Explain the shape and reshaping of arrays, and operations along an axis.",
+    "page": 25
    },
    {
     "id": "m3-q4",
     "topic": "Slicing and Masking of Arrays",
-    "q": "Explain the slicing and masking of NumPy arrays with examples."
+    "q": "Explain the slicing and masking of NumPy arrays with examples.",
+    "page": 27
    },
    {
     "id": "m3-q5",
     "topic": "Broadcasting and dtype",
-    "q": "What is broadcasting? State its rule and explain it with examples. What is dtype?"
+    "q": "What is broadcasting? State its rule and explain it with examples. What is dtype?",
+    "page": 28
    },
    {
     "id": "m3-q6",
     "topic": "Writing and Reading Files",
-    "q": "Explain the file opening modes. How is a file written and read line by line? Why is the with statement preferred?"
+    "q": "Explain the file opening modes. How is a file written and read line by line? Why is the with statement preferred?",
+    "page": 29
    },
    {
     "id": "m3-q7",
     "topic": "Reading Methods and Sorting a File",
-    "q": "Differentiate between read, readline and readlines. Write a program to sort the contents of a text file and write them into another file."
+    "q": "Differentiate between read, readline and readlines. Write a program to sort the contents of a text file and write them into another file.",
+    "page": 31
    }
   ]
  },
@@ -125,37 +146,44 @@
    {
     "id": "m4-q1",
     "topic": "The random Module",
-    "q": "What is a module? Explain the functions of the random module. Write a program to generate a list of n different random numbers."
+    "q": "What is a module? Explain the functions of the random module. Write a program to generate a list of n different random numbers.",
+    "page": 33
    },
    {
     "id": "m4-q2",
     "topic": "The time and math Modules",
-    "q": "Explain the time module and the math module with examples."
+    "q": "Explain the time module and the math module with examples.",
+    "page": 35
    },
    {
     "id": "m4-q3",
     "topic": "Creating and Importing Modules",
-    "q": "How are user-defined modules created and used? Explain the use of <code>__name__</code>. Explain the three variants of the import statement."
+    "q": "How are user-defined modules created and used? Explain the use of <code>__name__</code>. Explain the three variants of the import statement.",
+    "page": 36
    },
    {
     "id": "m4-q4",
     "topic": "Namespaces, Scope and Lookup Rules",
-    "q": "What is a namespace? Explain the scope and lookup rules of Python with a program."
+    "q": "What is a namespace? Explain the scope and lookup rules of Python with a program.",
+    "page": 37
    },
    {
     "id": "m4-q5",
     "topic": "Mutable and Immutable Objects",
-    "q": "Differentiate between mutable and immutable objects. Explain the effect of aliasing on them with a program."
+    "q": "Differentiate between mutable and immutable objects. Explain the effect of aliasing on them with a program.",
+    "page": 39
    },
    {
     "id": "m4-q6",
     "topic": "Classes, Objects and Methods",
-    "q": "Define class, object, attribute and method. Explain <code>__init__</code> and self. Write a class Point with a method for the distance from the origin."
+    "q": "Define class, object, attribute and method. Explain <code>__init__</code> and self. Write a class Point with a method for the distance from the origin.",
+    "page": 40
    },
    {
     "id": "m4-q7",
     "topic": "The <code>__str__</code> Method and Returning Objects",
-    "q": "Explain how an object is converted to a string, and how objects are passed to and returned from functions. Write a program for the midpoint of two points and a class for a bank account."
+    "q": "Explain how an object is converted to a string, and how objects are passed to and returned from functions. Write a program for the midpoint of two points and a class for a bank account.",
+    "page": 42
    }
   ]
  },
@@ -165,37 +193,44 @@
    {
     "id": "m5-q1",
     "topic": "Objects are Mutable",
-    "q": "\"Objects are mutable.\" Justify with a Rectangle class that can grow and move. Draw the state diagram."
+    "q": "\"Objects are mutable.\" Justify with a Rectangle class that can grow and move. Draw the state diagram.",
+    "page": 45
    },
    {
     "id": "m5-q2",
     "topic": "Sameness, Shallow Copy and Deep Copy",
-    "q": "Differentiate between shallow equality and deep equality, and between shallow copy and deep copy, with programs."
+    "q": "Differentiate between shallow equality and deep equality, and between shallow copy and deep copy, with programs.",
+    "page": 46
    },
    {
     "id": "m5-q3",
     "topic": "Pure Functions, Modifiers and Generalization",
-    "q": "Explain pure functions, modifiers and generalization with a class for the time of day."
+    "q": "Explain pure functions, modifiers and generalization with a class for the time of day.",
+    "page": 48
    },
    {
     "id": "m5-q4",
     "topic": "Operator Overloading",
-    "q": "What is operator overloading? List the special methods. Write a class Complex and a program to add N complex numbers."
+    "q": "What is operator overloading? List the special methods. Write a class Complex and a program to add N complex numbers.",
+    "page": 50
    },
    {
     "id": "m5-q5",
     "topic": "Inheritance",
-    "q": "What is inheritance? Explain method overriding and <code>super()</code> with a program and a class diagram."
+    "q": "What is inheritance? Explain method overriding and <code>super()</code> with a program and a class diagram.",
+    "page": 51
    },
    {
     "id": "m5-q6",
     "topic": "Polymorphism",
-    "q": "What is polymorphism? Explain it with a function that works on many types and with method overriding."
+    "q": "What is polymorphism? Explain it with a function that works on many types and with method overriding.",
+    "page": 53
    },
    {
     "id": "m5-q7",
     "topic": "Exception Handling",
-    "q": "What are exceptions? Explain try, except, else and finally. How is an exception raised? Write the function DivExp with an assertion for a &gt; 0 and an exception for b = 0."
+    "q": "What are exceptions? Explain try, except, else and finally. How is an exception raised? Write the function DivExp with an assertion for a &gt; 0 and an exception for b = 0.",
+    "page": 55
    }
   ]
  }

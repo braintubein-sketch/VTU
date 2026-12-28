@@ -1,10 +1,10 @@
 """Text pages for the website: the same Markdown that makes the PDFs, as HTML.
 
-  content/<CODE>/module-N.md -> site/src/data/text/<CODE>/module-N.html
-  content/<CODE>/simp.md     -> site/src/data/text/<CODE>/simp-questions.html  and  simp.json (the list of questions)
+  content/<CODE>/simp.md -> site/src/data/text/<CODE>/simp.json (the questions, with their page in the PDF)
 
-Only files whose PDF is already in site/public/assets/notes/<CODE>/ are written. Figures are drawn by the
-same code as in the PDF, on a small canvas that writes SVG.   Usage: python web.py [CODE ...]
+The website shows the notes only as PDF, so the HTML itself is written only with --html, to the folder wip/html.
+Only files whose PDF is already in site/public/assets/notes/<CODE>/ are used. Figures are drawn by the
+same code as in the PDF, on a small canvas that writes SVG.   Usage: python web.py [--html] [CODE ...]
 """
 import glob
 import html
@@ -13,6 +13,8 @@ import math
 import os
 import re
 import sys
+
+import pymupdf
 
 import make_notes as mn
 import simp
@@ -270,27 +272,35 @@ def write(path, t):
     return len(t.encode())
 
 
-def main(codes):
-    total = 0
+def pages(pdf, secs):
+    """Add to every question the page of the PDF where it starts: its "Qn" box with the topic next to it, after the list at the front."""
+    plain = lambda t: re.sub(r'\W+', '', html.unescape(re.sub(r'<[^>]+>', '', t))).lower()
+    texts = [p.get_text() for p in pymupdf.open(pdf)]
+    first = next(i for i, t in enumerate(texts) if '\nAnswer\n' in t)
+    found = iter([(m.group(1), plain(t[m.end():m.end() + 200]), i + 1) for i, t in enumerate(texts) if i >= first for m in re.finditer(r'^Q(\d+)$', t, re.M)])
+    for q in (q for m in secs for q in m['questions']):
+        n, topic = q['id'].split('-q')[1], plain(q['topic'])[:14]
+        q['page'] = next((page for no, after, page in found if no == n and after.startswith(topic)), None)
+        if not q['page']:
+            raise SystemExit('%s: %s "%s" not found' % (os.path.basename(pdf), q['id'], q['topic']))
+
+
+def main(codes, as_html=False):
     for code in codes or sorted(os.listdir(os.path.join(HERE, 'content'))):
-        pdfs = [os.path.basename(p) for p in glob.glob(os.path.join(SITE, 'public', 'assets', 'notes', code, '*.pdf'))]
-        size = []
-        for p in sorted(pdfs):
-            m = re.search(r'Module_(\d+)', p)
+        for p in sorted(glob.glob(os.path.join(SITE, 'public', 'assets', 'notes', code, '*.pdf'))):
+            m = re.search(r'Module_(\d+)', os.path.basename(p))
             src = os.path.join(HERE, 'content', code, 'module-%s.md' % m.group(1) if m else 'simp.md')
-            if not os.path.exists(src):
+            if not os.path.exists(src) or (m and not as_html):
                 continue
             Svg.count = 0
-            text = open(src, encoding='utf-8').read() if m else simp.expand(code)
-            body, secs = convert(text)
-            size.append(write(os.path.join(OUT, code, ('module-%s' % m.group(1) if m else 'simp-questions') + '.html'), body))
+            body, secs = convert(open(src, encoding='utf-8').read() if m else simp.expand(code))
+            if as_html:
+                write(os.path.join(HERE, 'wip', 'html', code, ('module-%s' % m.group(1) if m else 'simp-questions') + '.html'), body)
             if not m:
+                pages(p, secs)
                 write(os.path.join(OUT, code, 'simp.json'), json.dumps(secs, ensure_ascii=False, indent=1) + '\n')
-        if size:
-            total += sum(size)
-            print(code, len(size), 'pages', ' '.join('%dK' % (s / 1024) for s in size))
-    print('total %.1f MB' % (total / 1048576))
+                print(code, sum(len(x['questions']) for x in secs), 'questions')
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    main([a for a in sys.argv[1:] if a != '--html'], '--html' in sys.argv)

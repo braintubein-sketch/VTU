@@ -114,7 +114,7 @@ const ld = {
                   <span class="module-title">{m.title.replace(/^Module \d+:\s*/, '')}</span>
                   <Icon name="chevron-down" class="chev" />
                 </summary>
-                <ol class="qlist">{m.questions.map((q) => <li><a href={`${noteUrl(simp[0])}#${q.id}`}><b set:html={q.topic} /> <span set:html={q.q} /></a></li>)}</ol>
+                <ol class="qlist">{m.questions.map((q) => <li><a href={`${noteUrl(simp[0])}#page=${q.page}`}><b set:html={q.topic} /> <span set:html={q.q} /></a></li>)}</ol>
               </details>
             ))}
           </div>

@@ -31,7 +31,7 @@ const ld = {
     <div class="container">
       <Crumbs items={[{ label: 'SIMP questions' }]} />
       <h1>VTU SIMP questions with answers</h1>
-      <p>The super important questions of every module, each with a full answer you can write in the exam. Free to read or download.</p>
+      <p>The super important questions of every module, each with a full answer you can write in the exam. View or download the PDF, free.</p>
     </div>
   </section>
   <section class="section tight">
@@ -46,7 +46,7 @@ const ld = {
                 <h3 style="margin-top:12px">{s.name}</h3>
                 <p>{where(s)}</p>
                 <p style="margin-top:8px;font-size:.88rem">{modules.slice(0, 5).map((m) => m.title.replace(/^Module \d+:\s*/, '')).join(' · ')}</p>
-                <span class="card-foot">Read questions and answers <Icon name="arrow-right" size={16} /></span>
+                <span class="card-foot">View questions and answers <Icon name="arrow-right" size={16} /></span>
               </a>
             ))}
           </div>

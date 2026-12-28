@@ -12,15 +12,14 @@ const what = /simp/i.test(fileName) ? 'SIMP questions' : 'notes';
     <a class="btn btn-secondary btn-sm" href={src} target="_blank" rel="noopener"><Icon name="external" size={16} /> Open</a>
     <a class="btn btn-primary btn-sm" href={src} download={fileName}><Icon name="download" size={16} /> Download</a>
   </div>
+  <noscript><p class="panel-body">Your browser has JavaScript turned off. <a href={src}>Open the PDF</a> instead.</p></noscript>
   <div class="reader-pages" data-pages>
     {Array.from({ length: Math.max(pages, 1) }, () => <div class="reader-page"><div class="ph"></div></div>)}
   </div>
-  <noscript><p class="panel-body">Your browser has JavaScript turned off. <a href={src}>Open the PDF</a> instead.</p></noscript>
 </div>
 
 <script>
   import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-  // the PDF library is big: fetch it only when a reader is on screen (not while it waits on a closed tab)
   const load = () => import('pdfjs-dist').then((m) => { m.GlobalWorkerOptions.workerSrc = workerUrl; return m; });
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-reader]')) {
@@ -28,12 +27,19 @@ const what = /simp/i.test(fileName) ? 'SIMP questions' : 'notes';
     const status = root.querySelector<HTMLElement>('[data-status]')!;
     let zoom = 1;
 
-    const open = () => load().then((pdfjs) => {
+    // a link ending in #page=5 opens the PDF at page 5
+    const jump = () => {
+      const n = Number(/^#page=(\d+)$/.exec(location.hash)?.[1]);
+      if (n > 1) pagesBox.children[n - 1]?.scrollIntoView({ behavior: 'instant' });
+    };
+    jump();
+    addEventListener('hashchange', jump);
 
+    load().then((pdfjs) => {
     pdfjs.getDocument({ url: new URL(root.dataset.src!, location.href).href }).promise.then((doc) => {
       status.textContent = `${doc.numPages} pages`;
-      pagesBox.innerHTML = '';
-      const slots: HTMLElement[] = [];
+      const slots = Array.from({ length: doc.numPages }, (_, i) => (pagesBox.children[i] ?? pagesBox.appendChild(pagesBox.children[0].cloneNode(true))) as HTMLElement);
+      while (pagesBox.children.length > slots.length) pagesBox.lastElementChild!.remove();
       const done = new Set<number>();
 
       const draw = async (n: number) => {
@@ -48,8 +54,16 @@ const what = /simp/i.test(fileName) ? 'SIMP questions' : 'notes';
         canvas.height = Math.floor(vp.height);
         canvas.setAttribute('aria-label', `Page ${n}`);
         await page.render({ canvas, canvasContext: canvas.getContext('2d')!, viewport: vp }).promise;
-        slot.replaceChildren(canvas);
+        // the words of the page, invisible on top of its picture: for selecting, copying and screen readers
+        const words = document.createElement('div');
+        words.className = 'textLayer';
+        slot.dataset.w = String(base.width);
+        fit(slot);
+        slot.replaceChildren(canvas, words);
+        await new pdfjs.TextLayer({ textContentSource: page.streamTextContent(), container: words, viewport: base }).render();
       };
+      const fit = (slot: HTMLElement) => slot.style.setProperty('--total-scale-factor', String(slot.clientWidth / Number(slot.dataset.w)));
+      new ResizeObserver(() => slots.forEach((s) => s.dataset.w && fit(s))).observe(pagesBox);
 
       const io = new IntersectionObserver((entries) => {
         for (const e of entries) {
@@ -58,15 +72,7 @@ const what = /simp/i.test(fileName) ? 'SIMP questions' : 'notes';
         }
       }, { rootMargin: '800px 0px' });
 
-      for (let n = 1; n <= doc.numPages; n++) {
-        const slot = document.createElement('div');
-        slot.className = 'reader-page';
-        slot.dataset.page = String(n);
-        slot.innerHTML = '<div class="ph"></div>';
-        pagesBox.appendChild(slot);
-        slots.push(slot);
-        io.observe(slot);
-      }
+      slots.forEach((slot, i) => { slot.dataset.page = String(i + 1); io.observe(slot); });
 
       root.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
         zoom = Math.min(1.8, Math.max(0.6, zoom + Number(b.dataset.zoom) * 0.2));
@@ -80,7 +86,5 @@ const what = /simp/i.test(fileName) ? 'SIMP questions' : 'notes';
       pagesBox.innerHTML = `<div class="empty"><p>Use <b>Open</b> or <b>Download</b> above to read it.</p></div>`;
     });
     });
-    if (root.closest('[hidden]')) root.addEventListener('reader:open', open, { once: true });
-    else open();
   }
 </script>

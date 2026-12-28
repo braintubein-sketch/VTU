@@ -321,7 +321,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .reader-bar .status { font-size: 0.88rem; color: var(--muted); margin-right: auto; padding-left: 4px; }
 .reader-pages { padding: 18px; display: grid; gap: 16px; justify-items: center; min-height: 360px; }
 .reader-pages canvas { width: 100%; height: auto; background: #fff; border-radius: 6px; box-shadow: var(--shadow); }
-.reader-page { width: 100%; max-width: var(--page-w, 900px); }
+.reader-page { position: relative; width: 100%; max-width: var(--page-w, 900px); scroll-margin-top: calc(var(--header-h) + 70px); }
+.textLayer { position: absolute; inset: 0; overflow: clip; line-height: 1; text-align: initial; text-size-adjust: none; -webkit-text-size-adjust: none; transform-origin: 0 0; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size, 1)); --min-font-size-inv: calc(1 / var(--min-font-size, 1)); }
+.textLayer :is(span, br) { position: absolute; color: transparent; white-space: pre; cursor: text; transform-origin: 0 0; }
+.textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) { font-size: calc(var(--text-scale-factor) * var(--font-height, 0)); transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1)) scale(var(--min-font-size-inv)); }
+.textLayer .markedContent { display: contents; }
+.textLayer ::selection { background: rgb(60 90 255 / 0.28); color: transparent; }
 .reader-page .ph { aspect-ratio: 1 / 1.414; width: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--surface) 0%, var(--line) 50%, var(--surface) 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
@@ -338,61 +343,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .plain th { background: var(--surface-2); color: var(--ink); }
 .plain tr:last-child td { border-bottom: 0; }
 
-/* ---------- notes as text ---------- */
+/* ---------- question lists ---------- */
 .h1-code { font-weight: 600; opacity: 0.72; white-space: nowrap; }
-.note-text { padding: 24px max(24px, calc((100% - 800px) / 2)); color: var(--ink-2); font-size: 1.02rem; line-height: 1.65; overflow-wrap: break-word; }
-.note-text h2 { font-size: 1.5rem; margin: 1.3em 0 0.5em; padding-top: 0.75em; border-top: 1px solid var(--line); }
-.note-text h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-.note-text h3 { font-size: 1.16rem; margin: 1.2em 0 0.4em; line-height: 1.4; }
-.note-text h4 { font-size: 1.02rem; margin: 1.05em 0 0.3em; color: var(--brand-ink); }
-.note-text [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
-.note-text p { margin: 0 0 0.75em; }
-.note-text ul, .note-text ol { margin: 0 0 0.8em; padding-left: 1.45em; }
-.note-text li { margin: 0.22em 0; }
-.note-text b { color: var(--ink); font-weight: 680; }
-.note-text sub, .note-text sup { font-size: 0.72em; line-height: 0; }
-.note-text .ov { text-decoration: overline; }
-.note-text code { font-family: var(--mono); font-size: 0.88em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
-.note-text pre { font-family: var(--mono); font-size: 0.86rem; line-height: 1.5; margin: 0 0 0.9em; padding: 12px 14px; border-radius: 12px; background: #0b1020; color: #e6e9f5; overflow-x: auto; }
-.note-text .tw { overflow-x: auto; margin: 0 0 0.95em; border: 1px solid var(--line); border-radius: 12px; }
-.note-text table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.5; }
-.note-text th, .note-text td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); min-width: 74px; }
-.note-text td code { overflow-wrap: break-word; }
-.note-text tr:last-child td { border-bottom: 0; }
-.note-text th { background: var(--surface-2); color: var(--ink); font-weight: 680; }
-.note-text figure { margin: 0.8em 0 1em; }
-.note-text figure svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
-.note-text figcaption { margin-top: 5px; text-align: center; font-size: 0.87rem; color: var(--muted); }
-.note-text .bx { margin: 0 0 0.95em; padding: 12px 16px; border-radius: 12px; background: var(--surface-2); border-left: 4px solid var(--brand); }
-.note-text .bx.tip { background: var(--amber-soft); border-left-color: var(--amber); }
-.note-text .bx > :last-child { margin-bottom: 0; }
-.note-text .bt { font-weight: 720; color: var(--ink); margin-bottom: 0.45em; }
-.note-text .sq { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; margin: 1.5em 0 0.6em; padding: 12px 14px; border-radius: 14px; background: var(--brand-soft); font-size: 1.03rem; font-weight: 600; letter-spacing: -0.005em; }
-.note-text .sq .no { display: grid; place-items: center; min-width: 42px; height: 34px; padding: 0 8px; border-radius: 10px; background: var(--brand); color: var(--surface); font-weight: 800; font-size: 0.92rem; }
-.note-text .sq .topic { display: block; font-size: 0.86rem; font-weight: 750; color: var(--brand-ink); margin-bottom: 2px; }
-.note-text .ans { font-weight: 760; color: var(--brand-ink); margin-bottom: 0.4em; }
 .qlist { margin: 0; padding: 0 22px 18px 44px; }
 .qlist li { margin: 0.55em 0; color: var(--muted); }
 .qlist a { color: var(--ink-2); }
 .qlist a:hover { color: var(--brand); }
 .qlist b { color: var(--ink); }
-.jump summary { cursor: pointer; list-style: none; }
-.jump summary::-webkit-details-marker { display: none; }
-.jump:not([open]) summary { border-bottom: 0; }
-.jump .chev { width: 18px; height: 18px; color: var(--muted); transition: transform 0.2s ease; }
-.jump[open] .chev { transform: rotate(180deg); }
-.jump-mod { padding: 16px 22px 4px; }
-.jump-mod h3 { font-size: 0.98rem; margin: 0 0 6px; }
-.jump-mod ol { margin: 0 0 8px; padding-left: 1.4em; columns: 2; column-gap: 28px; font-size: 0.94rem; }
-.jump-mod li { margin: 0.25em 0; break-inside: avoid; }
 @media (max-width: 720px) {
-  .note-text { padding: 14px 14px; font-size: 0.98rem; line-height: 1.58; }
-  .note-text h2 { font-size: 1.28rem; }
-  .note-text figure { overflow-x: auto; }
-  .note-text figure svg { min-width: 520px; }   /* keep the words in a diagram readable: swipe sideways */
-  .note-text .sq { gap: 10px; padding: 12px; }
-  .jump-mod ol { columns: 1; }
-  .jump-mod { padding: 14px 16px 2px; }
   .qlist { padding: 0 16px 14px 36px; }
 }
 

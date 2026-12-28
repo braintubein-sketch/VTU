@@ -5,37 +5,44 @@
    {
     "id": "m1-q1",
     "topic": "Algorithms and Flowcharts",
-    "q": "What is an algorithm? What is a flowchart? Explain the flowchart symbols. Write an algorithm and draw a flowchart to find the largest of three numbers."
+    "q": "What is an algorithm? What is a flowchart? Explain the flowchart symbols. Write an algorithm and draw a flowchart to find the largest of three numbers.",
+    "page": 4
    },
    {
     "id": "m1-q2",
     "topic": "Basic Structure of a C Program",
-    "q": "Explain the basic structure of a C program with a neat diagram and an example."
+    "q": "Explain the basic structure of a C program with a neat diagram and an example.",
+    "page": 5
    },
    {
     "id": "m1-q3",
     "topic": "Compiling and Executing a C Program",
-    "q": "Give a brief history of C and its importance. With a diagram explain the steps in executing a C program."
+    "q": "Give a brief history of C and its importance. With a diagram explain the steps in executing a C program.",
+    "page": 6
    },
    {
     "id": "m1-q4",
     "topic": "C Tokens",
-    "q": "What are tokens in C? Explain keywords, identifiers and constants with examples."
+    "q": "What are tokens in C? Explain keywords, identifiers and constants with examples.",
+    "page": 7
    },
    {
     "id": "m1-q5",
     "topic": "Data Types in C",
-    "q": "Explain the data types of C with their sizes, ranges and format specifiers."
+    "q": "Explain the data types of C with their sizes, ranges and format specifiers.",
+    "page": 8
    },
    {
     "id": "m1-q6",
     "topic": "Variables and Symbolic Constants",
-    "q": "What is a variable? Explain how variables are declared and given values. Explain symbolic constants, const and volatile."
+    "q": "What is a variable? Explain how variables are declared and given values. Explain symbolic constants, const and volatile.",
+    "page": 9
    },
    {
     "id": "m1-q7",
     "topic": "Input and Output Statements",
-    "q": "Explain the formatted and unformatted input/output functions of C with syntax and examples. Write a program to convert a temperature from Celsius to Fahrenheit."
+    "q": "Explain the formatted and unformatted input/output functions of C with syntax and examples. Write a program to convert a temperature from Celsius to Fahrenheit.",
+    "page": 11
    }
   ]
  },
@@ -45,37 +52,44 @@
    {
     "id": "m2-q1",
     "topic": "Operators in C",
-    "q": "What is an operator? Explain the arithmetic, relational, logical, assignment, increment/decrement and conditional operators with examples."
+    "q": "What is an operator? Explain the arithmetic, relational, logical, assignment, increment/decrement and conditional operators with examples.",
+    "page": 13
    },
    {
     "id": "m2-q2",
     "topic": "Precedence of Operators and Evaluation of Expressions",
-    "q": "Explain the precedence and associativity of operators. Evaluate x = a − b/3 + c * 2 − 1 and y = a − b/(3 + c) * (2 − 1) for a = 20, b = 24 and c = 5."
+    "q": "Explain the precedence and associativity of operators. Evaluate x = a − b/3 + c * 2 − 1 and y = a − b/(3 + c) * (2 − 1) for a = 20, b = 24 and c = 5.",
+    "page": 14
    },
    {
     "id": "m2-q3",
     "topic": "Decision Making with if Statements",
-    "q": "Explain the simple if, if-else, nested if-else and else-if ladder with syntax and flowcharts. Write a program to check whether a person is a senior citizen, given the age and gender."
+    "q": "Explain the simple if, if-else, nested if-else and else-if ladder with syntax and flowcharts. Write a program to check whether a person is a senior citizen, given the age and gender.",
+    "page": 15
    },
    {
     "id": "m2-q4",
     "topic": "Roots of a Quadratic Equation",
-    "q": "Write an algorithm and a C program to find all the roots of a quadratic equation ax² + bx + c = 0."
+    "q": "Write an algorithm and a C program to find all the roots of a quadratic equation ax² + bx + c = 0.",
+    "page": 17
    },
    {
     "id": "m2-q5",
     "topic": "The switch Statement",
-    "q": "Explain the switch statement with syntax and a flowchart. Write a program for a simple calculator using switch."
+    "q": "Explain the switch statement with syntax and a flowchart. Write a program for a simple calculator using switch.",
+    "page": 19
    },
    {
     "id": "m2-q6",
     "topic": "The while, do-while and for Loops",
-    "q": "Explain the while, do-while and for loops with syntax and flowcharts. Compare them. Write a program to find the sum of the digits of a number."
+    "q": "Explain the while, do-while and for loops with syntax and flowcharts. Compare them. Write a program to find the sum of the digits of a number.",
+    "page": 21
    },
    {
     "id": "m2-q7",
     "topic": "Jumps in Loops: break, continue and goto",
-    "q": "Explain break, continue and goto with examples. Write programs to check whether a number is prime and to print Floyd's triangle."
+    "q": "Explain break, continue and goto with examples. Write programs to check whether a number is prime and to print Floyd's triangle.",
+    "page": 22
    }
   ]
  },
@@ -85,37 +99,44 @@
    {
     "id": "m3-q1",
     "topic": "One-dimensional Arrays",
-    "q": "What is an array? Explain the declaration and initialization of a one-dimensional array. Write a program to find the sum, average and largest of N numbers."
+    "q": "What is an array? Explain the declaration and initialization of a one-dimensional array. Write a program to find the sum, average and largest of N numbers.",
+    "page": 25
    },
    {
     "id": "m3-q2",
     "topic": "Linear Search",
-    "q": "Explain linear search. Write a program to find a key element in an array using linear search."
+    "q": "Explain linear search. Write a program to find a key element in an array using linear search.",
+    "page": 26
    },
    {
     "id": "m3-q3",
     "topic": "Bubble Sort",
-    "q": "Explain the bubble sort technique with an example. Write a program to sort N numbers in ascending order."
+    "q": "Explain the bubble sort technique with an example. Write a program to sort N numbers in ascending order.",
+    "page": 27
    },
    {
     "id": "m3-q4",
     "topic": "Two-dimensional Arrays and Transpose of a Matrix",
-    "q": "Explain the declaration and initialization of two-dimensional arrays. Write a program to find the transpose of a matrix."
+    "q": "Explain the declaration and initialization of two-dimensional arrays. Write a program to find the transpose of a matrix.",
+    "page": 29
    },
    {
     "id": "m3-q5",
     "topic": "Matrix Multiplication",
-    "q": "Write an algorithm and a C program to multiply two matrices."
+    "q": "Write an algorithm and a C program to multiply two matrices.",
+    "page": 30
    },
    {
     "id": "m3-q6",
     "topic": "Strings: Declaration, Reading and Writing",
-    "q": "What is a string? Explain how strings are declared, initialized, read and written in C. Explain arithmetic operations on characters."
+    "q": "What is a string? Explain how strings are declared, initialized, read and written in C. Explain arithmetic operations on characters.",
+    "page": 32
    },
    {
     "id": "m3-q7",
     "topic": "String-handling Functions",
-    "q": "Explain the string-handling functions strlen, strcpy, strcat and strcmp with examples. Write a program to find the length of a string, copy it and join two strings without using the library functions."
+    "q": "Explain the string-handling functions strlen, strcpy, strcat and strcmp with examples. Write a program to find the length of a string, copy it and join two strings without using the library functions.",
+    "page": 33
    }
   ]
  },
@@ -125,37 +146,44 @@
    {
     "id": "m4-q1",
     "topic": "Need for User-defined Functions",
-    "q": "What is a user-defined function? Why are functions needed? Explain a multi-function program with the flow of control."
+    "q": "What is a user-defined function? Why are functions needed? Explain a multi-function program with the flow of control.",
+    "page": 36
    },
    {
     "id": "m4-q2",
     "topic": "Elements of a User-defined Function",
-    "q": "Explain the elements of a user-defined function: function declaration, function call and function definition, with syntax and an example."
+    "q": "Explain the elements of a user-defined function: function declaration, function call and function definition, with syntax and an example.",
+    "page": 37
    },
    {
     "id": "m4-q3",
     "topic": "Return Values and Actual and Formal Parameters",
-    "q": "Explain the return statement and the types of return values. Differentiate between actual and formal parameters. What is meant by call by value?"
+    "q": "Explain the return statement and the types of return values. Differentiate between actual and formal parameters. What is meant by call by value?",
+    "page": 38
    },
    {
     "id": "m4-q4",
     "topic": "Functions with No Arguments and No Return Value",
-    "q": "List the categories of functions. Explain functions with no arguments and no return values, and functions with arguments but no return values, with programs."
+    "q": "List the categories of functions. Explain functions with no arguments and no return values, and functions with arguments but no return values, with programs.",
+    "page": 40
    },
    {
     "id": "m4-q5",
     "topic": "Functions that Return a Value",
-    "q": "Explain functions with arguments and return values, and functions with no arguments that return a value, with programs."
+    "q": "Explain functions with arguments and return values, and functions with no arguments that return a value, with programs.",
+    "page": 41
    },
    {
     "id": "m4-q6",
     "topic": "Nesting of Functions",
-    "q": "What is nesting of functions? Write a program that uses nested function calls to find the ratio a/(b − c)."
+    "q": "What is nesting of functions? Write a program that uses nested function calls to find the ratio a/(b − c).",
+    "page": 43
    },
    {
     "id": "m4-q7",
     "topic": "GCD and LCM using a Function",
-    "q": "Write a modular C program to find the GCD and LCM of two numbers. Trace it for 48 and 36."
+    "q": "Write a modular C program to find the GCD and LCM of two numbers. Trace it for 48 and 36.",
+    "page": 44
    }
   ]
  },
@@ -165,37 +193,44 @@
    {
     "id": "m5-q1",
     "topic": "Structures: Definition, Declaration and Access",
-    "q": "What is a structure? How is it different from an array? Explain how a structure is defined, declared, initialized and accessed, with an example."
+    "q": "What is a structure? How is it different from an array? Explain how a structure is defined, declared, initialized and accessed, with an example.",
+    "page": 46
    },
    {
     "id": "m5-q2",
     "topic": "Copying and Comparing Structure Variables",
-    "q": "Explain how structure variables are copied and compared, with a program. Which operations are allowed on members?"
+    "q": "Explain how structure variables are copied and compared, with a program. Which operations are allowed on members?",
+    "page": 47
    },
    {
     "id": "m5-q3",
     "topic": "Employee with the Higher Salary",
-    "q": "Write a program to declare a structure for employees and display the record of the employee with the higher salary among two employees."
+    "q": "Write a program to declare a structure for employees and display the record of the employee with the higher salary among two employees.",
+    "page": 48
    },
    {
     "id": "m5-q4",
     "topic": "Array of Structures",
-    "q": "What is an array of structures? Write a program to store the details of books in an array of structures and to check whether a book asked for by the user is available."
+    "q": "What is an array of structures? Write a program to store the details of books in an array of structures and to check whether a book asked for by the user is available.",
+    "page": 50
    },
    {
     "id": "m5-q5",
     "topic": "Arrays within Structures",
-    "q": "Explain arrays within structures. Write a program to find the total marks of each student in three subjects."
+    "q": "Explain arrays within structures. Write a program to find the total marks of each student in three subjects.",
+    "page": 52
    },
    {
     "id": "m5-q6",
     "topic": "Pointers",
-    "q": "What is a pointer? Explain how a pointer is declared, initialized and used to access a variable. List the advantages of pointers."
+    "q": "What is a pointer? Explain how a pointer is declared, initialized and used to access a variable. List the advantages of pointers.",
+    "page": 53
    },
    {
     "id": "m5-q7",
     "topic": "Adding and Exchanging Numbers with Pointers",
-    "q": "Write a program to add two numbers using pointers. Explain call by reference with a program to exchange two numbers."
+    "q": "Write a program to add two numbers using pointers. Explain call by reference with a program to exchange two numbers.",
+    "page": 55
    }
   ]
  }

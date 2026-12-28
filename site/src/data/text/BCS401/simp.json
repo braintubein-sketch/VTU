@@ -5,37 +5,44 @@
    {
     "id": "m1-q1",
     "topic": "Algorithm Design and Analysis Process",
-    "q": "What is an algorithm? With a neat diagram explain the algorithm design and analysis process."
+    "q": "What is an algorithm? With a neat diagram explain the algorithm design and analysis process.",
+    "page": 4
    },
    {
     "id": "m1-q2",
     "topic": "Worst, Best and Average Case Efficiency",
-    "q": "Explain the worst-case, best-case and average-case efficiencies of an algorithm, with sequential search as the example."
+    "q": "Explain the worst-case, best-case and average-case efficiencies of an algorithm, with sequential search as the example.",
+    "page": 5
    },
    {
     "id": "m1-q3",
     "topic": "Asymptotic Notations",
-    "q": "Explain the asymptotic notations O, Ω and Θ with neat graphs and examples."
+    "q": "Explain the asymptotic notations O, Ω and Θ with neat graphs and examples.",
+    "page": 6
    },
    {
     "id": "m1-q4",
     "topic": "Sum Property and Comparing Orders of Growth",
-    "q": "If t<sub>1</sub>(n) ∈ O(g<sub>1</sub>(n)) and t<sub>2</sub>(n) ∈ O(g<sub>2</sub>(n)), prove that t<sub>1</sub>(n) + t<sub>2</sub>(n) ∈ O(max{g<sub>1</sub>(n), g<sub>2</sub>(n)}). Explain how limits are used to compare orders of growth."
+    "q": "If t<sub>1</sub>(n) ∈ O(g<sub>1</sub>(n)) and t<sub>2</sub>(n) ∈ O(g<sub>2</sub>(n)), prove that t<sub>1</sub>(n) + t<sub>2</sub>(n) ∈ O(max{g<sub>1</sub>(n), g<sub>2</sub>(n)}). Explain how limits are used to compare orders of growth.",
+    "page": 6
    },
    {
     "id": "m1-q5",
     "topic": "Analysis of Non-recursive Algorithms",
-    "q": "Give the general plan for analysing the time efficiency of non-recursive algorithms. Apply it to the element uniqueness problem and to matrix multiplication."
+    "q": "Give the general plan for analysing the time efficiency of non-recursive algorithms. Apply it to the element uniqueness problem and to matrix multiplication.",
+    "page": 7
    },
    {
     "id": "m1-q6",
     "topic": "Analysis of Recursive Algorithms",
-    "q": "Give the general plan for analysing the time efficiency of recursive algorithms. Set up and solve the recurrence relation for the Tower of Hanoi."
+    "q": "Give the general plan for analysing the time efficiency of recursive algorithms. Set up and solve the recurrence relation for the Tower of Hanoi.",
+    "page": 8
    },
    {
     "id": "m1-q7",
     "topic": "Selection Sort and Bubble Sort",
-    "q": "Write the selection sort and bubble sort algorithms. Trace both for 89, 45, 68, 90, 29, 34, 17 and derive their time efficiencies."
+    "q": "Write the selection sort and bubble sort algorithms. Trace both for 89, 45, 68, 90, 29, 34, 17 and derive their time efficiencies.",
+    "page": 9
    }
   ]
  },
@@ -45,37 +52,44 @@
    {
     "id": "m2-q1",
     "topic": "Exhaustive Search",
-    "q": "What is exhaustive search? Solve the travelling salesman problem for the graph shown, and the knapsack problem, by exhaustive search."
+    "q": "What is exhaustive search? Solve the travelling salesman problem for the graph shown, and the knapsack problem, by exhaustive search.",
+    "page": 11
    },
    {
     "id": "m2-q2",
     "topic": "Insertion Sort",
-    "q": "Write the insertion sort algorithm. Trace it for 89, 45, 68, 90, 29, 34, 17 and derive its best-case, worst-case and average-case efficiencies."
+    "q": "Write the insertion sort algorithm. Trace it for 89, 45, 68, 90, 29, 34, 17 and derive its best-case, worst-case and average-case efficiencies.",
+    "page": 12
    },
    {
     "id": "m2-q3",
     "topic": "Topological Sorting",
-    "q": "What is topological sorting? Explain the DFS-based method and the source-removal method with an example."
+    "q": "What is topological sorting? Explain the DFS-based method and the source-removal method with an example.",
+    "page": 13
    },
    {
     "id": "m2-q4",
     "topic": "Merge Sort",
-    "q": "Write the merge sort algorithm. Sort 8, 3, 2, 9, 7, 1, 5, 4 with it and derive its time efficiency."
+    "q": "Write the merge sort algorithm. Sort 8, 3, 2, 9, 7, 1, 5, 4 with it and derive its time efficiency.",
+    "page": 14
    },
    {
     "id": "m2-q5",
     "topic": "Quick Sort",
-    "q": "Write the quicksort algorithm. Sort 5, 3, 1, 9, 8, 2, 4, 7 with it and derive its best-case and worst-case efficiencies."
+    "q": "Write the quicksort algorithm. Sort 5, 3, 1, 9, 8, 2, 4, 7 with it and derive its best-case and worst-case efficiencies.",
+    "page": 15
    },
    {
     "id": "m2-q6",
     "topic": "Multiplication of Large Integers",
-    "q": "Explain the divide-and-conquer method of multiplying two large integers. Apply it to 2101 × 1130 and derive its efficiency."
+    "q": "Explain the divide-and-conquer method of multiplying two large integers. Apply it to 2101 × 1130 and derive its efficiency.",
+    "page": 17
    },
    {
     "id": "m2-q7",
     "topic": "Strassen's Matrix Multiplication",
-    "q": "Explain Strassen's matrix multiplication and apply it to A = [1 2; 3 4] and B = [5 6; 7 8]. Derive its time efficiency."
+    "q": "Explain Strassen's matrix multiplication and apply it to A = [1 2; 3 4] and B = [5 6; 7 8]. Derive its time efficiency.",
+    "page": 18
    }
   ]
  },
@@ -85,37 +99,44 @@
    {
     "id": "m3-q1",
     "topic": "AVL Trees and Rotations",
-    "q": "Define an AVL tree and the balance factor. Explain the four types of rotation with neat diagrams."
+    "q": "Define an AVL tree and the balance factor. Explain the four types of rotation with neat diagrams.",
+    "page": 19
    },
    {
     "id": "m3-q2",
     "topic": "Construction of an AVL Tree",
-    "q": "Construct an AVL tree for the list 5, 6, 8, 3, 2, 4, 7 by successive insertions, showing the rotation at each step. What is the efficiency of AVL trees?"
+    "q": "Construct an AVL tree for the list 5, 6, 8, 3, 2, 4, 7 by successive insertions, showing the rotation at each step. What is the efficiency of AVL trees?",
+    "page": 20
    },
    {
     "id": "m3-q3",
     "topic": "2-3 Trees",
-    "q": "Define a 2-3 tree. Construct a 2-3 tree for 9, 5, 8, 3, 2, 4, 7 and derive the bounds on its height."
+    "q": "Define a 2-3 tree. Construct a 2-3 tree for 9, 5, 8, 3, 2, 4, 7 and derive the bounds on its height.",
+    "page": 21
    },
    {
     "id": "m3-q4",
     "topic": "Bottom-Up Heap Construction",
-    "q": "Define a heap and list its properties. Write the bottom-up heap construction algorithm and apply it to 2, 9, 7, 6, 5, 8."
+    "q": "Define a heap and list its properties. Write the bottom-up heap construction algorithm and apply it to 2, 9, 7, 6, 5, 8.",
+    "page": 22
    },
    {
     "id": "m3-q5",
     "topic": "Heapsort",
-    "q": "Explain heapsort. Sort 2, 9, 7, 6, 5, 8 by heapsort and derive its time efficiency."
+    "q": "Explain heapsort. Sort 2, 9, 7, 6, 5, 8 by heapsort and derive its time efficiency.",
+    "page": 23
    },
    {
     "id": "m3-q6",
     "topic": "Comparison Counting Sort",
-    "q": "Write the comparison counting sort algorithm. Apply it to 62, 31, 84, 96, 19, 47 and give its efficiency."
+    "q": "Write the comparison counting sort algorithm. Apply it to 62, 31, 84, 96, 19, 47 and give its efficiency.",
+    "page": 24
    },
    {
     "id": "m3-q7",
     "topic": "Horspool's Algorithm",
-    "q": "Explain Horspool's algorithm and the construction of its shift table. Search for the pattern BARBER in the text JIM_SAW_ME_IN_A_BARBERSHOP."
+    "q": "Explain Horspool's algorithm and the construction of its shift table. Search for the pattern BARBER in the text JIM_SAW_ME_IN_A_BARBERSHOP.",
+    "page": 25
    }
   ]
  },
@@ -125,37 +146,44 @@
    {
     "id": "m4-q1",
     "topic": "Knapsack Problem by Dynamic Programming",
-    "q": "Give the recurrence for the 0/1 knapsack problem. Solve by dynamic programming the instance with capacity W = 5, weights 2, 1, 3, 2 and values 12, 10, 20, 15."
+    "q": "Give the recurrence for the 0/1 knapsack problem. Solve by dynamic programming the instance with capacity W = 5, weights 2, 1, 3, 2 and values 12, 10, 20, 15.",
+    "page": 27
    },
    {
     "id": "m4-q2",
     "topic": "Warshall's Algorithm",
-    "q": "Explain Warshall's algorithm for the transitive closure of a digraph. Apply it to the digraph shown on the left."
+    "q": "Explain Warshall's algorithm for the transitive closure of a digraph. Apply it to the digraph shown on the left.",
+    "page": 28
    },
    {
     "id": "m4-q3",
     "topic": "Floyd's Algorithm",
-    "q": "Explain Floyd's algorithm for the all-pairs shortest-paths problem. Apply it to the digraph shown on the right."
+    "q": "Explain Floyd's algorithm for the all-pairs shortest-paths problem. Apply it to the digraph shown on the right.",
+    "page": 29
    },
    {
     "id": "m4-q4",
     "topic": "Prim's Algorithm",
-    "q": "What is a minimum spanning tree? Write Prim's algorithm and find the minimum spanning tree of the graph shown."
+    "q": "What is a minimum spanning tree? Write Prim's algorithm and find the minimum spanning tree of the graph shown.",
+    "page": 30
    },
    {
     "id": "m4-q5",
     "topic": "Kruskal's Algorithm",
-    "q": "Write Kruskal's algorithm and find the minimum spanning tree of the graph shown. How are cycles detected?"
+    "q": "Write Kruskal's algorithm and find the minimum spanning tree of the graph shown. How are cycles detected?",
+    "page": 31
    },
    {
     "id": "m4-q6",
     "topic": "Dijkstra's Algorithm",
-    "q": "Write Dijkstra's algorithm for single-source shortest paths. Find the shortest paths from the vertex a in the graph shown."
+    "q": "Write Dijkstra's algorithm for single-source shortest paths. Find the shortest paths from the vertex a in the graph shown.",
+    "page": 32
    },
    {
     "id": "m4-q7",
     "topic": "Huffman Trees and Codes",
-    "q": "Explain Huffman's algorithm. Construct the Huffman code for A 0.35, B 0.1, C 0.2, D 0.2 and _ 0.15. Encode DAD, decode 10011011011101 and find the compression ratio."
+    "q": "Explain Huffman's algorithm. Construct the Huffman code for A 0.35, B 0.1, C 0.2, D 0.2 and _ 0.15. Encode DAD, decode 10011011011101 and find the compression ratio.",
+    "page": 34
    }
   ]
  },
@@ -165,37 +193,44 @@
    {
     "id": "m5-q1",
     "topic": "Decision Trees for Sorting",
-    "q": "What is a decision tree? Draw the decision tree for sorting three elements by insertion sort and derive the lower bound for comparison-based sorting."
+    "q": "What is a decision tree? Draw the decision tree for sorting three elements by insertion sort and derive the lower bound for comparison-based sorting.",
+    "page": 35
    },
    {
     "id": "m5-q2",
     "topic": "P, NP and NP-Complete Problems",
-    "q": "Define the classes P and NP, and NP-complete problems, with examples. Explain the relation between them."
+    "q": "Define the classes P and NP, and NP-complete problems, with examples. Explain the relation between them.",
+    "page": 36
    },
    {
     "id": "m5-q3",
     "topic": "Backtracking: the N-Queens Problem",
-    "q": "Explain backtracking. Draw the state-space tree of the 4-queens problem and find a solution."
+    "q": "Explain backtracking. Draw the state-space tree of the 4-queens problem and find a solution.",
+    "page": 37
    },
    {
     "id": "m5-q4",
     "topic": "Subset-Sum Problem",
-    "q": "Explain the subset-sum problem. Apply backtracking to A = {3, 5, 6, 7} and d = 15 and draw the state-space tree."
+    "q": "Explain the subset-sum problem. Apply backtracking to A = {3, 5, 6, 7} and d = 15 and draw the state-space tree.",
+    "page": 39
    },
    {
     "id": "m5-q5",
     "topic": "Backtracking and Branch-and-Bound",
-    "q": "Explain the branch-and-bound method. How does it differ from backtracking?"
+    "q": "Explain the branch-and-bound method. How does it differ from backtracking?",
+    "page": 40
    },
    {
     "id": "m5-q6",
     "topic": "Knapsack Problem by Branch-and-Bound",
-    "q": "Solve by branch-and-bound the knapsack instance with W = 10, weights 4, 7, 5, 3 and values 40, 42, 25, 12. Draw the state-space tree."
+    "q": "Solve by branch-and-bound the knapsack instance with W = 10, weights 4, 7, 5, 3 and values 40, 42, 25, 12. Draw the state-space tree.",
+    "page": 40
    },
    {
     "id": "m5-q7",
     "topic": "Approximation Algorithms for the Knapsack Problem",
-    "q": "Define accuracy ratio and performance ratio. Explain the greedy approximation algorithms for the discrete and the continuous knapsack problem."
+    "q": "Define accuracy ratio and performance ratio. Explain the greedy approximation algorithms for the discrete and the continuous knapsack problem.",
+    "page": 42
    }
   ]
  }

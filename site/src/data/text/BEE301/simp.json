@@ -5,37 +5,44 @@
    {
     "id": "m1-q1",
     "topic": "Homogeneous Equations of Higher Order",
-    "q": "Solve (a) y''' − 2y'' + 4y' − 8y = 0 and (b) (4D<sup>4</sup> − 8D<sup>3</sup> − 7D<sup>2</sup> + 11D + 6) y = 0."
+    "q": "Solve (a) y''' − 2y'' + 4y' − 8y = 0 and (b) (4D<sup>4</sup> − 8D<sup>3</sup> − 7D<sup>2</sup> + 11D + 6) y = 0.",
+    "page": 4
    },
    {
     "id": "m1-q2",
     "topic": "Particular Integral: Exponential and Sine",
-    "q": "Solve (D<sup>3</sup> + 2D<sup>2</sup> + D) y = e<sup>2x</sup> + sin 2x."
+    "q": "Solve (D<sup>3</sup> + 2D<sup>2</sup> + D) y = e<sup>2x</sup> + sin 2x.",
+    "page": 4
    },
    {
     "id": "m1-q3",
     "topic": "Particular Integral: Polynomial",
-    "q": "Solve y'' + 3y' + 2y = 1 + 3x + x<sup>2</sup>."
+    "q": "Solve y'' + 3y' + 2y = 1 + 3x + x<sup>2</sup>.",
+    "page": 5
    },
    {
     "id": "m1-q4",
     "topic": "Method of Variation of Parameters",
-    "q": "Solve y'' + y = tan x by the method of variation of parameters."
+    "q": "Solve y'' + y = tan x by the method of variation of parameters.",
+    "page": 5
    },
    {
     "id": "m1-q5",
     "topic": "Cauchy's Differential Equation",
-    "q": "Write the method for Cauchy's linear differential equation. Solve (a) x<sup>2</sup>y'' + xy' + 9y = 16 cos(log x) and (b) x<sup>2</sup>y'' − 3xy' + 4y = 1 + x<sup>2</sup>."
+    "q": "Write the method for Cauchy's linear differential equation. Solve (a) x<sup>2</sup>y'' + xy' + 9y = 16 cos(log x) and (b) x<sup>2</sup>y'' − 3xy' + 4y = 1 + x<sup>2</sup>.",
+    "page": 6
    },
    {
     "id": "m1-q6",
     "topic": "Legendre's Differential Equation",
-    "q": "Solve (1 + x)<sup>2</sup>y'' + (1 + x)y' + y = sin[2 log(1 + x)]."
+    "q": "Solve (1 + x)<sup>2</sup>y'' + (1 + x)y' + y = sin[2 log(1 + x)].",
+    "page": 6
    },
    {
     "id": "m1-q7",
     "topic": "Application to L-C-R and L-C Circuits",
-    "q": "(a) An L-C-R series circuit has L = 1 H, R = 6 Ω, C = 0.04 F and a constant e.m.f. of 100 V. The charge and the current are zero at t = 0. Find the charge and the current at any time t. (b) Write the equation of an L-C circuit with e.m.f. E sin ωt, and find q when ω<sup>2</sup> is not equal to 1/LC."
+    "q": "(a) An L-C-R series circuit has L = 1 H, R = 6 Ω, C = 0.04 F and a constant e.m.f. of 100 V. The charge and the current are zero at t = 0. Find the charge and the current at any time t. (b) Write the equation of an L-C circuit with e.m.f. E sin ωt, and find q when ω<sup>2</sup> is not equal to 1/LC.",
+    "page": 7
    }
   ]
  },
@@ -45,37 +52,44 @@
    {
     "id": "m2-q1",
     "topic": "Fitting a Straight Line",
-    "q": "Explain the principle of least squares. Fit a straight line y = a + bx to the data below, and estimate y when x = 6."
+    "q": "Explain the principle of least squares. Fit a straight line y = a + bx to the data below, and estimate y when x = 6.",
+    "page": 9
    },
    {
     "id": "m2-q2",
     "topic": "Fitting a Parabola",
-    "q": "Fit a second-degree parabola y = a + bx + cx<sup>2</sup> to the data below by the method of least squares."
+    "q": "Fit a second-degree parabola y = a + bx + cx<sup>2</sup> to the data below by the method of least squares.",
+    "page": 10
    },
    {
     "id": "m2-q3",
     "topic": "Fitting a Power Curve",
-    "q": "Fit a curve of the form y = ax<sup>b</sup> to the data below by the method of least squares."
+    "q": "Fit a curve of the form y = ax<sup>b</sup> to the data below by the method of least squares.",
+    "page": 10
    },
    {
     "id": "m2-q4",
     "topic": "Coefficient of Correlation and Lines of Regression",
-    "q": "Define correlation and regression. Find the coefficient of correlation and the two lines of regression for the data below. Estimate y when x = 7."
+    "q": "Define correlation and regression. Find the coefficient of correlation and the two lines of regression for the data below. Estimate y when x = 7.",
+    "page": 11
    },
    {
     "id": "m2-q5",
     "topic": "Rank Correlation",
-    "q": "Define rank correlation. The marks of eight students in Mathematics and Physics are given below. Find the coefficient of rank correlation and comment on it."
+    "q": "Define rank correlation. The marks of eight students in Mathematics and Physics are given below. Find the coefficient of rank correlation and comment on it.",
+    "page": 12
    },
    {
     "id": "m2-q6",
     "topic": "Angle between the Regression Lines",
-    "q": "Show that if θ is the angle between the two lines of regression, then tan θ = [(1 − r<sup>2</sup>)/r] × [σ<sub>x</sub>σ<sub>y</sub>/(σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup>)]. Explain the cases r = 0 and r = ±1."
+    "q": "Show that if θ is the angle between the two lines of regression, then tan θ = [(1 − r<sup>2</sup>)/r] × [σ<sub>x</sub>σ<sub>y</sub>/(σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup>)]. Explain the cases r = 0 and r = ±1.",
+    "page": 13
    },
    {
     "id": "m2-q7",
     "topic": "Means and Correlation from Regression Lines",
-    "q": "The two regression lines are x − 2y + 12 = 0 and 25x − 32y + 102 = 0, and the variance of x is 16. Find the means of x and y, the coefficient of correlation, the standard deviation of y and the standard error of estimate of y."
+    "q": "The two regression lines are x − 2y + 12 = 0 and 25x − 32y + 102 = 0, and the variance of x is 16. Find the means of x and y, the coefficient of correlation, the standard deviation of y and the standard error of estimate of y.",
+    "page": 13
    }
   ]
  },
@@ -85,37 +99,44 @@
    {
     "id": "m3-q1",
     "topic": "Fourier Series over (0, 2π)",
-    "q": "Obtain the Fourier series of f(x) = (π − x)/2 in 0 &lt; x &lt; 2π. Hence deduce that π/4 = 1 − 1/3 + 1/5 − 1/7 + ..."
+    "q": "Obtain the Fourier series of f(x) = (π − x)/2 in 0 &lt; x &lt; 2π. Hence deduce that π/4 = 1 − 1/3 + 1/5 − 1/7 + ...",
+    "page": 15
    },
    {
     "id": "m3-q2",
     "topic": "Fourier Series over (−π, π)",
-    "q": "Find the Fourier series of f(x) = x − x<sup>2</sup> in −π &lt; x &lt; π. Hence deduce that π<sup>2</sup>/12 = 1/1<sup>2</sup> − 1/2<sup>2</sup> + 1/3<sup>2</sup> − 1/4<sup>2</sup> + ..."
+    "q": "Find the Fourier series of f(x) = x − x<sup>2</sup> in −π &lt; x &lt; π. Hence deduce that π<sup>2</sup>/12 = 1/1<sup>2</sup> − 1/2<sup>2</sup> + 1/3<sup>2</sup> − 1/4<sup>2</sup> + ...",
+    "page": 15
    },
    {
     "id": "m3-q3",
     "topic": "Fourier Series of an Even Function",
-    "q": "Obtain the Fourier series of f(x) = |x| in −π ≤ x ≤ π, and draw its graph. Hence show that 1/1<sup>2</sup> + 1/3<sup>2</sup> + 1/5<sup>2</sup> + ... = π<sup>2</sup>/8."
+    "q": "Obtain the Fourier series of f(x) = |x| in −π ≤ x ≤ π, and draw its graph. Hence show that 1/1<sup>2</sup> + 1/3<sup>2</sup> + 1/5<sup>2</sup> + ... = π<sup>2</sup>/8.",
+    "page": 16
    },
    {
     "id": "m3-q4",
     "topic": "Dirichlet's Conditions and the Square Wave",
-    "q": "Define a periodic function and state Dirichlet's conditions. Find the Fourier series of the periodic rectangular wave f(x) = −k for −π &lt; x &lt; 0 and f(x) = k for 0 &lt; x &lt; π, with f(x + 2π) = f(x)."
+    "q": "Define a periodic function and state Dirichlet's conditions. Find the Fourier series of the periodic rectangular wave f(x) = −k for −π &lt; x &lt; 0 and f(x) = k for 0 &lt; x &lt; π, with f(x + 2π) = f(x).",
+    "page": 17
    },
    {
     "id": "m3-q5",
     "topic": "Fourier Series of Arbitrary Period (Triangular Wave)",
-    "q": "Obtain the Fourier series of f(x) = πx for 0 ≤ x ≤ 1 and f(x) = π(2 − x) for 1 ≤ x ≤ 2. Hence deduce that 1/1<sup>2</sup> + 1/3<sup>2</sup> + 1/5<sup>2</sup> + ... = π<sup>2</sup>/8."
+    "q": "Obtain the Fourier series of f(x) = πx for 0 ≤ x ≤ 1 and f(x) = π(2 − x) for 1 ≤ x ≤ 2. Hence deduce that 1/1<sup>2</sup> + 1/3<sup>2</sup> + 1/5<sup>2</sup> + ... = π<sup>2</sup>/8.",
+    "page": 17
    },
    {
     "id": "m3-q6",
     "topic": "Half-Range Cosine and Sine Series",
-    "q": "(a) Expand f(x) = 2x − 1 as a half-range cosine series in 0 &lt; x &lt; 1. (b) Find the half-range sine series of f(x) = πx − x<sup>2</sup> in 0 &lt; x &lt; π."
+    "q": "(a) Expand f(x) = 2x − 1 as a half-range cosine series in 0 &lt; x &lt; 1. (b) Find the half-range sine series of f(x) = πx − x<sup>2</sup> in 0 &lt; x &lt; π.",
+    "page": 18
    },
    {
     "id": "m3-q7",
     "topic": "Practical Harmonic Analysis",
-    "q": "The displacement y of a machine part is given below for the angle x. Find the constant term and the first two harmonics of the Fourier series of y."
+    "q": "The displacement y of a machine part is given below for the angle x. Find the constant term and the first two harmonics of the Fourier series of y.",
+    "page": 19
    }
   ]
  },
@@ -125,37 +146,44 @@
    {
     "id": "m4-q1",
     "topic": "Fourier Transform of 1 − x²",
-    "q": "Find the Fourier transform of f(x) = 1 − x<sup>2</sup> for |x| ≤ 1 and f(x) = 0 for |x| &gt; 1. Hence evaluate the integral from 0 to ∞ of [(x cos x − sin x)/x<sup>3</sup>] cos(x/2) dx."
+    "q": "Find the Fourier transform of f(x) = 1 − x<sup>2</sup> for |x| ≤ 1 and f(x) = 0 for |x| &gt; 1. Hence evaluate the integral from 0 to ∞ of [(x cos x − sin x)/x<sup>3</sup>] cos(x/2) dx.",
+    "page": 20
    },
    {
     "id": "m4-q2",
     "topic": "Fourier Sine and Cosine Transforms of an Exponential",
-    "q": "Find the Fourier cosine and sine transforms of f(x) = e<sup>−ax</sup>, a &gt; 0, x &gt; 0. Hence evaluate the integrals from 0 to ∞ of (cos mx)/(a<sup>2</sup> + x<sup>2</sup>) dx and (x sin mx)/(a<sup>2</sup> + x<sup>2</sup>) dx."
+    "q": "Find the Fourier cosine and sine transforms of f(x) = e<sup>−ax</sup>, a &gt; 0, x &gt; 0. Hence evaluate the integrals from 0 to ∞ of (cos mx)/(a<sup>2</sup> + x<sup>2</sup>) dx and (x sin mx)/(a<sup>2</sup> + x<sup>2</sup>) dx.",
+    "page": 20
    },
    {
     "id": "m4-q3",
     "topic": "Self-Reciprocal Function",
-    "q": "Find the Fourier transform of f(x) = e<sup>−a²x²</sup>, a &gt; 0. Hence show that e<sup>−x²/2</sup> is self-reciprocal under the Fourier transform."
+    "q": "Find the Fourier transform of f(x) = e<sup>−a²x²</sup>, a &gt; 0. Hence show that e<sup>−x²/2</sup> is self-reciprocal under the Fourier transform.",
+    "page": 21
    },
    {
     "id": "m4-q4",
     "topic": "Z-Transforms of Standard Functions",
-    "q": "Define the Z-transform. Find the Z-transforms of a<sup>n</sup>, n and n<sup>2</sup>. Hence find Z(3<sup>n</sup> + 4n + n<sup>2</sup>)."
+    "q": "Define the Z-transform. Find the Z-transforms of a<sup>n</sup>, n and n<sup>2</sup>. Hence find Z(3<sup>n</sup> + 4n + n<sup>2</sup>).",
+    "page": 21
    },
    {
     "id": "m4-q5",
     "topic": "Z-Transforms of cos nθ and sin nθ",
-    "q": "Find the Z-transforms of cos nθ and sin nθ. Hence find the Z-transforms of a<sup>n</sup> cos nθ and cos(nπ/2)."
+    "q": "Find the Z-transforms of cos nθ and sin nθ. Hence find the Z-transforms of a<sup>n</sup> cos nθ and cos(nπ/2).",
+    "page": 22
    },
    {
     "id": "m4-q6",
     "topic": "Inverse Z-Transform by Partial Fractions",
-    "q": "Find the inverse Z-transforms of (a) (3z<sup>2</sup> + 2z)/[(5z − 1)(5z + 2)] and (b) (4z<sup>2</sup> − 2z)/(z<sup>3</sup> − 5z<sup>2</sup> + 8z − 4)."
+    "q": "Find the inverse Z-transforms of (a) (3z<sup>2</sup> + 2z)/[(5z − 1)(5z + 2)] and (b) (4z<sup>2</sup> − 2z)/(z<sup>3</sup> − 5z<sup>2</sup> + 8z − 4).",
+    "page": 22
    },
    {
     "id": "m4-q7",
     "topic": "Difference Equation, Distinct Roots",
-    "q": "Solve u<sub>n+2</sub> − 5u<sub>n+1</sub> + 6u<sub>n</sub> = 2<sup>n</sup> with u<sub>0</sub> = 0 and u<sub>1</sub> = 0, using Z-transforms."
+    "q": "Solve u<sub>n+2</sub> − 5u<sub>n+1</sub> + 6u<sub>n</sub> = 2<sup>n</sup> with u<sub>0</sub> = 0 and u<sub>1</sub> = 0, using Z-transforms.",
+    "page": 23
    }
   ]
  },
@@ -165,37 +193,44 @@
    {
     "id": "m5-q1",
     "topic": "Probability Mass Function",
-    "q": "Define a probability mass function. A random variable X has the distribution x: 0, 1, 2, 3, 4, 5, 6, 7 with p(x): 0, k, 2k, 2k, 3k, k<sup>2</sup>, 2k<sup>2</sup>, 7k<sup>2</sup> + k. Find k, P(X &lt; 6), P(X ≥ 6), P(0 &lt; X &lt; 5), the mean and the variance."
+    "q": "Define a probability mass function. A random variable X has the distribution x: 0, 1, 2, 3, 4, 5, 6, 7 with p(x): 0, k, 2k, 2k, 3k, k<sup>2</sup>, 2k<sup>2</sup>, 7k<sup>2</sup> + k. Find k, P(X &lt; 6), P(X ≥ 6), P(0 &lt; X &lt; 5), the mean and the variance.",
+    "page": 24
    },
    {
     "id": "m5-q2",
     "topic": "Binomial and Poisson Problems",
-    "q": "(a) Out of 800 families with 4 children each, how many would you expect to have (i) 2 boys and 2 girls (ii) at least one boy (iii) no girl? Assume that boys and girls are equally likely. (b) The chance that a driver has an accident in a year is 0.003. Out of 1000 drivers, find the probability of (i) no accident (ii) more than 2 accidents."
+    "q": "(a) Out of 800 families with 4 children each, how many would you expect to have (i) 2 boys and 2 girls (ii) at least one boy (iii) no girl? Assume that boys and girls are equally likely. (b) The chance that a driver has an accident in a year is 0.003. Out of 1000 drivers, find the probability of (i) no accident (ii) more than 2 accidents.",
+    "page": 24
    },
    {
     "id": "m5-q3",
     "topic": "Normal Distribution",
-    "q": "The marks of 1000 students are normally distributed with mean 65 and standard deviation 8. Find how many students scored (i) less than 57 (ii) more than 77 (iii) between 57 and 73. Given A(1) = 0.3413 and A(1.5) = 0.4332."
+    "q": "The marks of 1000 students are normally distributed with mean 65 and standard deviation 8. Find how many students scored (i) less than 57 (ii) more than 77 (iii) between 57 and 73. Given A(1) = 0.3413 and A(1.5) = 0.4332.",
+    "page": 25
    },
    {
     "id": "m5-q4",
     "topic": "Exponential Distribution",
-    "q": "Find the mean and variance of the exponential distribution. If the length of a telephone call is exponential with mean 5 minutes, find the probability that a call lasts (i) less than 5 minutes (ii) between 5 and 10 minutes (iii) more than 5 minutes."
+    "q": "Find the mean and variance of the exponential distribution. If the length of a telephone call is exponential with mean 5 minutes, find the probability that a call lasts (i) less than 5 minutes (ii) between 5 and 10 minutes (iii) more than 5 minutes.",
+    "page": 26
    },
    {
     "id": "m5-q5",
     "topic": "Basic Terms of Hypothesis Testing",
-    "q": "Explain the terms: null hypothesis, alternative hypothesis, Type I and Type II errors, level of significance, critical region, standard error, and one-tailed and two-tailed tests."
+    "q": "Explain the terms: null hypothesis, alternative hypothesis, Type I and Type II errors, level of significance, critical region, standard error, and one-tailed and two-tailed tests.",
+    "page": 26
    },
    {
     "id": "m5-q6",
     "topic": "Student's t-Test for a Single Mean",
-    "q": "A random sample of 10 boys had the IQs 70, 120, 110, 101, 88, 83, 95, 98, 107, 100. Do these data support the assumption of a population mean IQ of 100? Find the 95% confidence limits for the mean IQ. Given t<sub>0.05</sub> = 2.262 for 9 degrees of freedom."
+    "q": "A random sample of 10 boys had the IQs 70, 120, 110, 101, 88, 83, 95, 98, 107, 100. Do these data support the assumption of a population mean IQ of 100? Find the 95% confidence limits for the mean IQ. Given t<sub>0.05</sub> = 2.262 for 9 degrees of freedom.",
+    "page": 27
    },
    {
     "id": "m5-q7",
     "topic": "Chi-Square Test of Goodness of Fit",
-    "q": "(a) The number of accidents on the seven days of a week was 14, 16, 8, 12, 11, 9, 14. Are the accidents uniformly distributed over the week? (b) Theory predicts that beans of four types occur in the ratio 9 : 3 : 3 : 1. In an experiment with 1600 beans the numbers were 882, 313, 287 and 118. Does the experiment support the theory? Given χ<sup>2</sup><sub>0.05</sub> = 12.59 for 6 and 7.82 for 3 degrees of freedom."
+    "q": "(a) The number of accidents on the seven days of a week was 14, 16, 8, 12, 11, 9, 14. Are the accidents uniformly distributed over the week? (b) Theory predicts that beans of four types occur in the ratio 9 : 3 : 3 : 1. In an experiment with 1600 beans the numbers were 882, 313, 287 and 118. Does the experiment support the theory? Given χ<sup>2</sup><sub>0.05</sub> = 12.59 for 6 and 7.82 for 3 degrees of freedom.",
+    "page": 28
    }
   ]
  }

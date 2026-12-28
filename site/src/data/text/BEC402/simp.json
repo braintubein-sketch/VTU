@@ -5,37 +5,44 @@
    {
     "id": "m1-q1",
     "topic": "Probability and Conditional Probability",
-    "q": "State the axioms of probability. Explain conditional probability, Bayes' rule and statistical independence. In a binary symmetric channel symbol 0 is sent with probability 0.6 and each symbol is received wrongly with probability 0.1. Find the probability that a 0 was sent when a 0 is received."
+    "q": "State the axioms of probability. Explain conditional probability, Bayes' rule and statistical independence. In a binary symmetric channel symbol 0 is sent with probability 0.6 and each symbol is received wrongly with probability 0.1. Find the probability that a 0 was sent when a 0 is received.",
+    "page": 4
    },
    {
     "id": "m1-q2",
     "topic": "Random Variables, CDF and PDF",
-    "q": "What is a random variable? Define the cumulative distribution function and the probability density function and state their properties. A random variable has f<sub>X</sub>(x) = kx² for 0 ≤ x ≤ 3 and zero elsewhere. Find k, F<sub>X</sub>(x) and P(1 &lt; X ≤ 2)."
+    "q": "What is a random variable? Define the cumulative distribution function and the probability density function and state their properties. A random variable has f<sub>X</sub>(x) = kx² for 0 ≤ x ≤ 3 and zero elsewhere. Find k, F<sub>X</sub>(x) and P(1 &lt; X ≤ 2).",
+    "page": 5
    },
    {
     "id": "m1-q3",
     "topic": "Statistical Averages and Moments",
-    "q": "Define the mean, the variance and the moments of a random variable, and the correlation and covariance of two random variables. Find the mean and variance of a uniform random variable in the interval (a, b). If X is uniform in (2, 10) and Y = 3X − 4, find the mean and variance of Y."
+    "q": "Define the mean, the variance and the moments of a random variable, and the correlation and covariance of two random variables. Find the mean and variance of a uniform random variable in the interval (a, b). If X is uniform in (2, 10) and Y = 3X − 4, find the mean and variance of Y.",
+    "page": 6
    },
    {
     "id": "m1-q4",
     "topic": "Random Processes: Mean, Correlation and Covariance",
-    "q": "What is a random process? How does it differ from a random variable? Define its mean, autocorrelation and covariance functions. When is it wide-sense stationary? Test X(t) = A cos 2πf<sub>c</sub>t, where A is uniform in (0, 1)."
+    "q": "What is a random process? How does it differ from a random variable? Define its mean, autocorrelation and covariance functions. When is it wide-sense stationary? Test X(t) = A cos 2πf<sub>c</sub>t, where A is uniform in (0, 1).",
+    "page": 7
    },
    {
     "id": "m1-q5",
     "topic": "Properties of the Autocorrelation Function",
-    "q": "State and prove the properties of the autocorrelation function of a stationary process. Find the autocorrelation function of X(t) = A cos(2πf<sub>c</sub>t + Θ), where Θ is uniform in (−π, π)."
+    "q": "State and prove the properties of the autocorrelation function of a stationary process. Find the autocorrelation function of X(t) = A cos(2πf<sub>c</sub>t + Θ), where Θ is uniform in (−π, π).",
+    "page": 8
    },
    {
     "id": "m1-q6",
     "topic": "Cross-Correlation Functions",
-    "q": "Define the cross-correlation functions of two random processes and state their properties. X(t) is a stationary process. Find the cross-correlation of X<sub>1</sub>(t) = X(t) cos(2πf<sub>c</sub>t + Θ) and X<sub>2</sub>(t) = X(t) sin(2πf<sub>c</sub>t + Θ), where Θ is uniform in (0, 2π) and independent of X(t)."
+    "q": "Define the cross-correlation functions of two random processes and state their properties. X(t) is a stationary process. Find the cross-correlation of X<sub>1</sub>(t) = X(t) cos(2πf<sub>c</sub>t + Θ) and X<sub>2</sub>(t) = X(t) sin(2πf<sub>c</sub>t + Θ), where Θ is uniform in (0, 2π) and independent of X(t).",
+    "page": 9
    },
    {
     "id": "m1-q7",
     "topic": "Gaussian Process and Distribution Function",
-    "q": "Define a Gaussian process and state its properties. Explain the Gaussian distribution function and the Q-function. A noise voltage is Gaussian with zero mean and standard deviation 2 V. Find the probability that it exceeds 3 V, and that its magnitude is below 4 V."
+    "q": "Define a Gaussian process and state its properties. Explain the Gaussian distribution function and the Q-function. A noise voltage is Gaussian with zero mean and standard deviation 2 V. Find the probability that it exceeds 3 V, and that its magnitude is below 4 V.",
+    "page": 10
    }
   ]
  },
@@ -45,37 +52,44 @@
    {
     "id": "m2-q1",
     "topic": "AM Concepts and Modulation Index",
-    "q": "What is modulation and why is it needed? Derive the expression for an AM wave and draw its waveforms. Define the modulation index and percentage of modulation. What happens when m is more than 1? An oscilloscope shows an AM wave with a largest peak-to-peak value of 60 mV and a smallest of 20 mV. Find m, V<sub>c</sub> and V<sub>m</sub>."
+    "q": "What is modulation and why is it needed? Derive the expression for an AM wave and draw its waveforms. Define the modulation index and percentage of modulation. What happens when m is more than 1? An oscilloscope shows an AM wave with a largest peak-to-peak value of 60 mV and a smallest of 20 mV. Find m, V<sub>c</sub> and V<sub>m</sub>.",
+    "page": 12
    },
    {
     "id": "m2-q2",
     "topic": "Sidebands and AM Power",
-    "q": "Show that an AM wave contains a carrier and two sidebands. Draw its spectrum and find the bandwidth. Derive the total power P<sub>T</sub> = P<sub>c</sub>(1 + m²/2) and the current relation. A 400 W carrier is modulated to a depth of 70%. Find the sideband power and the total power."
+    "q": "Show that an AM wave contains a carrier and two sidebands. Draw its spectrum and find the bandwidth. Derive the total power P<sub>T</sub> = P<sub>c</sub>(1 + m²/2) and the current relation. A 400 W carrier is modulated to a depth of 70%. Find the sideband power and the total power.",
+    "page": 13
    },
    {
     "id": "m2-q3",
     "topic": "Single Sideband Modulation",
-    "q": "Explain DSB-SC and single sideband (SSB) modulation with waveforms and spectra. List the advantages, disadvantages and uses of SSB. Find the percentage of power saved by SSB when m = 1 and when m = 0.5. An SSB transmitter gives 120 V peak to peak across a 50 Ω antenna. Find the PEP."
+    "q": "Explain DSB-SC and single sideband (SSB) modulation with waveforms and spectra. List the advantages, disadvantages and uses of SSB. Find the percentage of power saved by SSB when m = 1 and when m = 0.5. An SSB transmitter gives 120 V peak to peak across a 50 Ω antenna. Find the PEP.",
+    "page": 15
    },
    {
     "id": "m2-q4",
     "topic": "Diode and Transistor Modulators",
-    "q": "Explain how a nonlinear device produces AM. With circuit diagrams and waveforms, explain the diode modulator and the transistor modulator."
+    "q": "Explain how a nonlinear device produces AM. With circuit diagrams and waveforms, explain the diode modulator and the transistor modulator.",
+    "page": 16
    },
    {
     "id": "m2-q5",
     "topic": "Collector Modulator and Diode Detector",
-    "q": "Explain high-level AM with a collector modulator. The final amplifier takes 5 A from a 24 V supply and is 75% efficient. Find the modulating power for 100% modulation and the output power. With circuit and waveforms, explain the diode detector and the choice of its RC time constant."
+    "q": "Explain high-level AM with a collector modulator. The final amplifier takes 5 A from a 24 V supply and is 75% efficient. Find the modulating power for 100% modulation and the output power. With circuit and waveforms, explain the diode detector and the choice of its RC time constant.",
+    "page": 18
    },
    {
     "id": "m2-q6",
     "topic": "Lattice (Balanced) Modulator",
-    "q": "What is a balanced modulator? With a neat circuit diagram, explain the operation of the lattice modulator and show that the carrier is suppressed."
+    "q": "What is a balanced modulator? With a neat circuit diagram, explain the operation of the lattice modulator and show that the carrier is suppressed.",
+    "page": 19
    },
    {
     "id": "m2-q7",
     "topic": "Frequency Division Multiplexing",
-    "q": "What is frequency division multiplexing? With neat block diagrams, explain the FDM transmitter-multiplexer and the receiver-demultiplexer. Twenty voice channels of 4 kHz are multiplexed with guard bands of 500 Hz. Find the bandwidth."
+    "q": "What is frequency division multiplexing? With neat block diagrams, explain the FDM transmitter-multiplexer and the receiver-demultiplexer. Twenty voice channels of 4 kHz are multiplexed with guard bands of 500 Hz. Find the bandwidth.",
+    "page": 21
    }
   ]
  },
@@ -85,37 +99,44 @@
    {
     "id": "m3-q1",
     "topic": "Principles of FM and PM",
-    "q": "Explain the principles of frequency modulation and phase modulation with waveforms, and compare them. How is FM obtained from a phase modulator? An FM transmitter at 96.3 MHz has a sensitivity of 25 kHz/V. The message is a 4 kHz tone of 2 V peak. Find the deviation, the carrier swing and the modulation index."
+    "q": "Explain the principles of frequency modulation and phase modulation with waveforms, and compare them. How is FM obtained from a phase modulator? An FM transmitter at 96.3 MHz has a sensitivity of 25 kHz/V. The message is a 4 kHz tone of 2 V peak. Find the deviation, the carrier swing and the modulation index.",
+    "page": 23
    },
    {
     "id": "m3-q2",
     "topic": "Modulation Index and Sidebands of FM",
-    "q": "Define the modulation index and deviation ratio of FM. Explain the sidebands using Bessel functions. How is the bandwidth found from the Bessel table and by Carson's rule? Find the bandwidth by both methods if the deviation is 15 kHz and f<sub>m</sub> is 5 kHz."
+    "q": "Define the modulation index and deviation ratio of FM. Explain the sidebands using Bessel functions. How is the bandwidth found from the Bessel table and by Carson's rule? Find the bandwidth by both methods if the deviation is 15 kHz and f<sub>m</sub> is 5 kHz.",
+    "page": 24
    },
    {
     "id": "m3-q3",
     "topic": "Noise Suppression and FM versus AM",
-    "q": "Explain how FM suppresses noise. Explain the capture effect, pre-emphasis and de-emphasis. The input S/N of an FM receiver is 4, f<sub>m</sub> is 3 kHz and the maximum deviation is 15 kHz. Find the output S/N. Compare FM with AM."
+    "q": "Explain how FM suppresses noise. Explain the capture effect, pre-emphasis and de-emphasis. The input S/N of an FM receiver is 4, f<sub>m</sub> is 3 kHz and the maximum deviation is 15 kHz. Find the output S/N. Compare FM with AM.",
+    "page": 25
    },
    {
     "id": "m3-q4",
     "topic": "Voltage-Controlled Oscillators",
-    "q": "What is a voltage-controlled oscillator? Explain the generation of FM with a varactor VCO and with an IC VCO. For an IC VCO, R<sub>1</sub> = 10 kΩ, C<sub>1</sub> = 1 nF, V<sub>CC</sub> = 12 V and V<sub>C</sub> = 10.5 V. Find the frequency, and the deviation when V<sub>C</sub> changes by ±0.2 V."
+    "q": "What is a voltage-controlled oscillator? Explain the generation of FM with a varactor VCO and with an IC VCO. For an IC VCO, R<sub>1</sub> = 10 kΩ, C<sub>1</sub> = 1 nF, V<sub>CC</sub> = 12 V and V<sub>C</sub> = 10.5 V. Find the frequency, and the deviation when V<sub>C</sub> changes by ±0.2 V.",
+    "page": 27
    },
    {
     "id": "m3-q5",
     "topic": "FM Demodulators: Slope Detector and Phase-Locked Loop",
-    "q": "With circuit and response curve, explain the slope detector. With a block diagram, explain the phase-locked loop as an FM demodulator. Define lock range and capture range. The VCO of a PLL has a sensitivity of 20 kHz/V. Find the output if the deviation is ±50 kHz."
+    "q": "With circuit and response curve, explain the slope detector. With a block diagram, explain the phase-locked loop as an FM demodulator. Define lock range and capture range. The VCO of a PLL has a sensitivity of 20 kHz/V. Find the output if the deviation is ±50 kHz.",
+    "page": 28
    },
    {
     "id": "m3-q6",
     "topic": "Superheterodyne Receiver",
-    "q": "With a neat block diagram, explain the superheterodyne receiver. What is image frequency? A receiver with an IF of 455 kHz is tuned to 1100 kHz. Find the local oscillator frequency and the image frequency."
+    "q": "With a neat block diagram, explain the superheterodyne receiver. What is image frequency? A receiver with an IF of 455 kHz is tuned to 1100 kHz. Find the local oscillator frequency and the image frequency.",
+    "page": 30
    },
    {
     "id": "m3-q7",
     "topic": "Mixing Principles and JFET Mixer",
-    "q": "Explain the principle of frequency conversion (mixing). With a circuit diagram, explain the JFET mixer. A JFET mixer has I<sub>DSS</sub> = 8 mA, V<sub>P</sub> = −4 V, a local oscillator of 1 V peak and a signal of 10 mV peak. The drain tuned circuit has a resistance of 20 kΩ at resonance. Find the IF output voltage."
+    "q": "Explain the principle of frequency conversion (mixing). With a circuit diagram, explain the JFET mixer. A JFET mixer has I<sub>DSS</sub> = 8 mA, V<sub>P</sub> = −4 V, a local oscillator of 1 V peak and a signal of 10 mV peak. The drain tuned circuit has a resistance of 20 kΩ at resonance. Find the IF output voltage.",
+    "page": 31
    }
   ]
  },
@@ -125,37 +146,44 @@
    {
     "id": "m4-q1",
     "topic": "Why Digitize? The Sampling Process",
-    "q": "Why are analog sources digitized? State and prove the sampling theorem for a band-limited signal. What is aliasing? Find the Nyquist rate and Nyquist interval of g(t) = 3 cos 200πt + 5 sin 600πt + 10 cos 1200πt."
+    "q": "Why are analog sources digitized? State and prove the sampling theorem for a band-limited signal. What is aliasing? Find the Nyquist rate and Nyquist interval of g(t) = 3 cos 200πt + 5 sin 600πt + 10 cos 1200πt.",
+    "page": 33
    },
    {
     "id": "m4-q2",
     "topic": "Pulse Amplitude Modulation",
-    "q": "What is PAM? Explain the generation of flat-top PAM by a sample-and-hold operation and derive its spectrum. What is the aperture effect and how is it corrected? For speech of 3.4 kHz sampled at 8 kHz, find the loss at 3.4 kHz when the pulse duration is T = 0.1T<sub>s</sub> and when T = T<sub>s</sub>."
+    "q": "What is PAM? Explain the generation of flat-top PAM by a sample-and-hold operation and derive its spectrum. What is the aperture effect and how is it corrected? For speech of 3.4 kHz sampled at 8 kHz, find the loss at 3.4 kHz when the pulse duration is T = 0.1T<sub>s</sub> and when T = T<sub>s</sub>.",
+    "page": 35
    },
    {
     "id": "m4-q3",
     "topic": "Time-Division Multiplexing",
-    "q": "With a neat block diagram, explain a PAM time-division multiplexing system. Why is synchronisation needed? Ten signals of 5 kHz bandwidth and one synchronising pulse are multiplexed. The sampling rate is 12 kHz and the pulses are 2 μs wide. Find the gap between pulses and the minimum bandwidth."
+    "q": "With a neat block diagram, explain a PAM time-division multiplexing system. Why is synchronisation needed? Ten signals of 5 kHz bandwidth and one synchronising pulse are multiplexed. The sampling rate is 12 kHz and the pulses are 2 μs wide. Find the gap between pulses and the minimum bandwidth.",
+    "page": 37
    },
    {
     "id": "m4-q4",
     "topic": "Pulse Position Modulation",
-    "q": "What is pulse position modulation? Explain, with waveforms, the generation and the detection of PPM waves. Compare PAM, PDM and PPM."
+    "q": "What is pulse position modulation? Explain, with waveforms, the generation and the detection of PPM waves. Compare PAM, PDM and PPM.",
+    "page": 38
    },
    {
     "id": "m4-q5",
     "topic": "The Quantization Process",
-    "q": "What is quantization? Explain midtread and midrise quantizers. Derive the output signal-to-quantization noise ratio of a uniform quantizer and show that it increases by 6 dB for each added bit. A sinusoid of 5 V peak needs a ratio of at least 40 dB. Find the number of bits, the step size and the noise power."
+    "q": "What is quantization? Explain midtread and midrise quantizers. Derive the output signal-to-quantization noise ratio of a uniform quantizer and show that it increases by 6 dB for each added bit. A sinusoid of 5 V peak needs a ratio of at least 40 dB. Find the number of bits, the step size and the noise power.",
+    "page": 40
    },
    {
     "id": "m4-q6",
     "topic": "Pulse Code Modulation",
-    "q": "With a neat block diagram, explain the elements of a PCM system: sampling, quantization, encoding, regeneration, decoding, filtering and multiplexing. Find the bit rate of one voice channel sampled at 8 kHz with 8 bits, and of a 24-channel system with one framing bit per frame."
+    "q": "With a neat block diagram, explain the elements of a PCM system: sampling, quantization, encoding, regeneration, decoding, filtering and multiplexing. Find the bit rate of one voice channel sampled at 8 kHz with 8 bits, and of a 24-channel system with one framing bit per frame.",
+    "page": 41
    },
    {
     "id": "m4-q7",
     "topic": "Line Codes and Differential Encoding",
-    "q": "Explain the unipolar NRZ, polar NRZ, unipolar RZ, bipolar RZ and Manchester line codes. Draw them for the data 1 0 1 1 0 0 1 0. Explain differential encoding for the same data with reference bit 1."
+    "q": "Explain the unipolar NRZ, polar NRZ, unipolar RZ, bipolar RZ and Manchester line codes. Draw them for the data 1 0 1 1 0 0 1 0. Explain differential encoding for the same data with reference bit 1.",
+    "page": 43
    }
   ]
  },
@@ -165,37 +193,44 @@
    {
     "id": "m5-q1",
     "topic": "Baseband Transmission and Intersymbol Interference",
-    "q": "What is baseband transmission? With a block diagram of a baseband binary data system, derive the expression for intersymbol interference (ISI). How can it be reduced?"
+    "q": "What is baseband transmission? With a block diagram of a baseband binary data system, derive the expression for intersymbol interference (ISI). How can it be reduced?",
+    "page": 45
    },
    {
     "id": "m5-q2",
     "topic": "Nyquist Criterion for Distortionless Transmission",
-    "q": "State and derive the Nyquist criterion for distortionless baseband transmission. Explain the ideal Nyquist channel and the raised cosine spectrum. Data is sent at 56 kb/s. Find the bandwidth for roll-off factors 0.25, 0.5, 0.75 and 1."
+    "q": "State and derive the Nyquist criterion for distortionless baseband transmission. Explain the ideal Nyquist channel and the raised cosine spectrum. Data is sent at 56 kb/s. Find the bandwidth for roll-off factors 0.25, 0.5, 0.75 and 1.",
+    "page": 46
    },
    {
     "id": "m5-q3",
     "topic": "Eye Pattern",
-    "q": "What is an eye pattern? How is it obtained? Draw an interpretation of the eye pattern and explain the information it gives."
+    "q": "What is an eye pattern? How is it obtained? Draw an interpretation of the eye pattern and explain the information it gives.",
+    "page": 48
    },
    {
     "id": "m5-q4",
     "topic": "Baseband M-ary PAM Transmission",
-    "q": "Explain baseband M-ary PAM transmission with the waveform of a quaternary system. Compare it with binary PAM. Data at 19.2 kb/s has to be sent over a channel of 4.8 kHz with a roll-off factor of 0.5. Find the number of levels needed."
+    "q": "Explain baseband M-ary PAM transmission with the waveform of a quaternary system. Compare it with binary PAM. Data at 19.2 kb/s has to be sent over a channel of 4.8 kHz with a roll-off factor of 0.5. Find the number of levels needed.",
+    "page": 49
    },
    {
     "id": "m5-q5",
     "topic": "Signal-to-Noise Ratio, External and Internal Noise",
-    "q": "Define the signal-to-noise ratio. Explain the types of external noise and thermal noise. Find the thermal noise voltage of a 2.2 kΩ resistor at 27 °C in a bandwidth of 200 kHz, and the S/N ratio if the signal is 20 μV."
+    "q": "Define the signal-to-noise ratio. Explain the types of external noise and thermal noise. Find the thermal noise voltage of a 2.2 kΩ resistor at 27 °C in a bandwidth of 200 kHz, and the S/N ratio if the signal is 20 μV.",
+    "page": 50
    },
    {
     "id": "m5-q6",
     "topic": "Semiconductor Noise and Expressing Noise Levels",
-    "q": "Explain the types of semiconductor noise. Define noise factor, noise figure, noise temperature and SINAD. The S/N power ratio is 50 at the input of an amplifier and 20 at the output. Find the noise factor, noise figure and noise temperature."
+    "q": "Explain the types of semiconductor noise. Define noise factor, noise figure, noise temperature and SINAD. The S/N power ratio is 50 at the input of an amplifier and 20 at the output. Find the noise factor, noise figure and noise temperature.",
+    "page": 51
    },
    {
     "id": "m5-q7",
     "topic": "Noise in Cascade Stages",
-    "q": "Derive Friis' formula for the noise factor of amplifiers in cascade. Three stages have power gains 8, 12 and 20 and noise factors 2, 4 and 6. Find the total noise factor, noise figure and noise temperature. What happens if the first two stages are interchanged?"
+    "q": "Derive Friis' formula for the noise factor of amplifiers in cascade. Three stages have power gains 8, 12 and 20 and noise factors 2, 4 and 6. Find the total noise factor, noise figure and noise temperature. What happens if the first two stages are interchanged?",
+    "page": 53
    }
   ]
  }
