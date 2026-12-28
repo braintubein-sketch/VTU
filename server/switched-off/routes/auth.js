@@ -12,7 +12,7 @@ const mongoose = require('mongoose');
 
 // Helper to generate JWT Token
 const generateToken = (id) => {
-    return jwt.sign({ id }, process.env.JWT_SECRET || 'default-secret-key', {
+    return jwt.sign({ id }, process.env.JWT_SECRET, {
         expiresIn: process.env.JWT_EXPIRE || '30d'
     });
 };
@@ -154,7 +154,7 @@ router.get('/me', async (req, res) => {
             return res.status(401).json({ success: false, error: 'Not authorized' });
         }
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'default-secret-key');
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
         const user = await User.findById(decoded.id);
 
         if (!user) {

@@ -16,14 +16,15 @@ import { branches } from '../lib/catalog';
   <section class="section tight">
     <div class="container subject-layout">
       <form class="panel" data-upload-form>
+        <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
         <div class="panel-body form-grid">
-          <div class="field"><label for="u-name">Your name</label><input class="input" id="u-name" name="userName" required minlength="2" autocomplete="name" /></div>
-          <div class="field"><label for="u-code">Subject code</label><input class="input code" id="u-code" name="subjectCode" required placeholder="e.g. BCS714D" style="text-transform:uppercase" /></div>
+          <div class="field"><label for="u-name">Your name</label><input class="input" id="u-name" name="userName" required minlength="2" maxlength="80" autocomplete="name" /></div>
+          <div class="field"><label for="u-code">Subject code</label><input class="input code" id="u-code" name="subjectCode" required pattern="\s*[A-Za-z0-9]{4,12}\s*" title="Letters and numbers only, for example BCS714D" placeholder="e.g. BCS714D" style="text-transform:uppercase" /></div>
           <div class="field"><label for="u-branch">Branch</label>
             <select class="select" id="u-branch" name="branch">{branches.map((b) => <option value={b.id}>{b.short}</option>)}</select></div>
           <div class="field"><label for="u-sem">Semester</label>
             <select class="select" id="u-sem" name="semester">{Array.from({ length: 8 }, (_, i) => <option value={i + 1}>Semester {i + 1}</option>)}</select></div>
-          <div class="field full"><label for="u-title">What's in the file?</label><input class="input" id="u-title" name="title" required placeholder="e.g. Module 3 handwritten notes" /></div>
+          <div class="field full"><label for="u-title">What's in the file?</label><input class="input" id="u-title" name="title" required maxlength="150" placeholder="e.g. Module 3 handwritten notes" /></div>
           <div class="field full"><label for="u-file">File (PDF or Word, up to 20 MB)</label><input class="input" id="u-file" name="file" type="file" required accept=".pdf,.doc,.docx" style="padding-top:10px" /></div>
           <label class="full" style="display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--ink-2)">
             <input type="checkbox" required style="margin-top:4px" />

@@ -1,0 +1,132 @@
+'use strict';
+/**
+ * Braintube forms server.
+ *
+ * It does two things only: it passes on a message from the contact page and a file from the
+ * "Share your notes" page to Braintube's mailbox. It keeps nothing: no database, no accounts,
+ * no payments, no list that can be read. So there is no student data here that could leak.
+ */
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const { rateLimit } = require('express-rate-limit');
+const multer = require('multer');
+
+const SITES = ['https://braintube.site', 'https://www.braintube.site'];
+const MB = 1024 * 1024;
+const MAX_FILE = 20 * MB;
+
+/** One line of plain text: no control characters, no line breaks, spaces joined. */
+const line = (v) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim() : '');
+/** Several lines of plain text. */
+const block = (v) => (typeof v === 'string' ? v.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, '').trim() : '');
+const isEmail = (v) => v.length <= 254 && /^[^\s@<>(),;:"[\]\\]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(v);
+
+/** The real kind of a file, read from its content and not from its name. */
+function fileKind(buf) {
+  if (buf.subarray(0, 1024).includes('%PDF-')) return { ext: 'pdf', type: 'application/pdf' };
+  if (buf.subarray(0, 4).equals(Buffer.from([0x50, 0x4b, 3, 4])) && buf.includes('[Content_Types].xml') && buf.includes('word/') && !buf.includes('vbaProject'))
+    return { ext: 'docx', type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+  if (buf.subarray(0, 8).equals(Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]))) return { ext: 'doc', type: 'application/msword' };
+  return null;
+}
+
+/** The visitor's address. Render sits behind Cloudflare, which sets this header itself on every request. */
+function visitor(req) {
+  const ip = String(req.headers['cf-connecting-ip'] || req.ip || 'unknown');
+  return ip.includes(':') && !ip.includes('.') ? ip.split(':').slice(0, 4).join(':') : ip; // an IPv6 home owns a whole /64
+}
+
+/**
+ * @param {object} o
+ * @param {(mail: {subject: string, text: string, replyTo?: string, attachments?: {filename: string, content: Buffer}[]}) => Promise<void>} o.send
+ */
+function createApp({ send, ready = () => true, perHour = 10, perDay = 90, sites = SITES }) {
+  const app = express();
+  app.set('trust proxy', 1);
+  app.set('query parser', 'simple');
+  app.use(helmet());
+  app.use(cors({ origin: sites, methods: ['GET', 'POST'], allowedHeaders: ['Content-Type'], maxAge: 600 }));
+
+  const say = (res, code, error) => res.status(code).json({ success: false, error });
+  const limit = (windowMs, max, keyGenerator, error) => rateLimit({
+    windowMs, limit: max, keyGenerator, standardHeaders: 'draft-7', legacyHeaders: false, validate: false,
+    handler: (_req, res) => say(res, 429, error)
+  });
+
+  app.use(limit(60_000, 60, visitor, 'Too many requests. Please try again in a minute.'));
+  app.get('/api/health', (_req, res) => res.json({ status: 'healthy', forms: ready() }));
+
+  // Forms are accepted only from Braintube's own pages
+  const fromSite = (req, res, next) => (sites.includes(req.headers.origin) ? next() : say(res, 403, 'Please use the form on braintube.site.'));
+  const perVisitor = limit(3_600_000, perHour, visitor, 'Too many messages. Please try again in an hour.');
+  const inTotal = limit(86_400_000, perDay, () => 'all', 'The form is busy today. Please send an email.');
+  const guard = [fromSite, perVisitor, inTotal];
+
+  /** Sends the mail, and tells the visitor honestly if it did not go out. */
+  const deliver = async (res, mail) => {
+    try {
+      await send(mail);
+      res.status(201).json({ success: true });
+    } catch (e) {
+      console.error('Mail was not sent:', e.message);
+      say(res, 502, 'Could not send right now.');
+    }
+  };
+
+  app.post('/api/contact', guard, express.json({ limit: '20kb' }), async (req, res) => {
+    const b = req.body && typeof req.body === 'object' ? req.body : {};
+    if (line(b.website)) return res.status(201).json({ success: true }); // a hidden box that only robots fill in
+    const name = line(b.name), email = line(b.email), subject = line(b.subject), message = block(b.message);
+    if (name.length < 2 || name.length > 80) return say(res, 400, 'Please write your name.');
+    if (!isEmail(email)) return say(res, 400, 'Please check your email address.');
+    if (!subject || subject.length > 120) return say(res, 400, 'Please choose what your message is about.');
+    if (message.length < 10 || message.length > 5000) return say(res, 400, 'Please write a message of 10 to 5000 letters.');
+    await deliver(res, {
+      subject: `Contact form: ${subject}`,
+      replyTo: email,
+      text: `Name: ${name}\nEmail: ${email}\nAbout: ${subject}\n\n${message}\n\n--\nSent from the contact page of braintube.site. Do not open links from people you do not know.`
+    });
+  });
+
+  let busy = 0; // files are held in memory for a moment, so only a few at a time
+  const oneAtATime = (_req, res, next) => {
+    if (busy >= 3) return say(res, 503, 'Many files are arriving right now. Please try again in a minute.');
+    busy += 1;
+    res.on('close', () => { busy -= 1; });
+    next();
+  };
+  const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_FILE, files: 1, fields: 12, fieldSize: 2000, fieldNameSize: 60, parts: 14 } });
+
+  app.post('/api/contributions/upload', guard, oneAtATime, upload.single('file'), async (req, res) => {
+    const b = req.body || {};
+    if (line(b.website)) return res.status(201).json({ success: true });
+    const name = line(b.userName), title = line(b.title), code = line(b.subjectCode).toUpperCase();
+    const branch = line(b.branch), sem = line(b.semester);
+    if (!req.file) return say(res, 400, 'Please choose a file.');
+    if (name.length < 2 || name.length > 80) return say(res, 400, 'Please write your name.');
+    if (!/^[A-Z0-9]{4,12}$/.test(code)) return say(res, 400, 'Please check the subject code.');
+    if (!title || title.length > 150) return say(res, 400, "Please write what's in the file.");
+    if (!/^[a-z0-9-]{1,30}$/i.test(branch) || !/^[1-8]$/.test(sem)) return say(res, 400, 'Please choose the branch and semester.');
+    const kind = fileKind(req.file.buffer);
+    if (!kind) return say(res, 415, 'Only PDF and Word files can be sent.');
+    await deliver(res, {
+      subject: `Notes from a student: ${code}`,
+      text: `Name: ${name}\nSubject code: ${code}\nBranch and semester: ${branch}, ${sem}\nIn the file: ${title}\n\n--\nSent from the "Share your notes" page of braintube.site. Look at the file before you publish it.`,
+      attachments: [{ filename: `${code}-notes.${kind.ext}`, content: req.file.buffer }] // our own name, never the sender's
+    });
+  });
+
+  app.use((_req, res) => say(res, 404, 'Not found'));
+  app.use((err, _req, res, _next) => {
+    if (res.headersSent) return res.destroy();
+    if (err.code === 'LIMIT_FILE_SIZE') return say(res, 413, 'The file is over 20 MB.');
+    if (err instanceof multer.MulterError) return say(res, 400, 'Please send one file with the form.');
+    if (err.status >= 400 && err.status < 500) return say(res, err.status, 'The form could not be read.');
+    console.error('Error:', err.message);
+    say(res, 500, 'Something went wrong.');
+  });
+  return app;
+}
+
+module.exports = { createApp, SITES };

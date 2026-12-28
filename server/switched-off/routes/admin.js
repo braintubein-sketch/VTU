@@ -19,7 +19,7 @@ try {
 }
 
 // Simple admin auth (use env variable for password)
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'braintube2026';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 // Middleware to check admin password
 const checkAdmin = (req, res, next) => {

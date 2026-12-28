@@ -22,7 +22,7 @@ JWT_SECRET=your-super-secret-jwt-key-change-in-production
 JWT_EXPIRE=7d
 
 # Razorpay Payment Gateway
-RAZORPAY_KEY_ID=rzp_live_S25ts3CzL7SySi
+RAZORPAY_KEY_ID=your_razorpay_key_id_here
 RAZORPAY_KEY_SECRET=your_razorpay_key_secret_here
 RAZORPAY_WEBHOOK_SECRET=your_webhook_secret_here
 
@@ -30,7 +30,7 @@ RAZORPAY_WEBHOOK_SECRET=your_webhook_secret_here
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=braintube.in@gmail.com
-SMTP_PASS=rmwvjljmffrpkenc
+SMTP_PASS=your-16-character-app-password
 EMAIL_FROM=Braintube <braintube.in@gmail.com>
 
 # Admin Email - Where you receive purchase notifications
@@ -40,7 +40,7 @@ ADMIN_EMAIL=braintube.in@gmail.com
 CLIENT_URL=https://braintube.site
 
 # Admin Credentials
-ADMIN_PASSWORD=secure-admin-password
+ADMIN_PASSWORD=choose-a-long-password
 "@
 
 # Write to .env file

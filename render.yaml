@@ -4,8 +4,9 @@ services:
     runtime: node
     region: singapore
     plan: free
-    buildCommand: npm install
+    buildCommand: npm ci --omit=dev
     startCommand: npm start
+    healthCheckPath: /api/health
     rootDir: ./
     # Redeploy only when the API itself changes: website, notes, tools and the
     # automatic VTU-update commits never touch the server.
@@ -14,32 +15,13 @@ services:
         - server/**
         - package.json
         - package-lock.json
+    # The server keeps no data and needs no database, payment or login keys.
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
         value: 10000
-      - key: RAZORPAY_KEY_ID
-        sync: false
-      - key: RAZORPAY_KEY_SECRET
-        sync: false
-      - key: RAZORPAY_WEBHOOK_SECRET
-        sync: false
-      - key: SMTP_HOST
-        value: smtp.gmail.com
-      - key: SMTP_PORT
-        value: 587
-      - key: SMTP_USER
-        sync: false
-      - key: SMTP_PASS
-        sync: false
       - key: ADMIN_EMAIL
-        sync: false
-      - key: CLIENT_URL
-        value: https://braintube.site
-      - key: MONGODB_URI
-        sync: false
-      - key: JWT_SECRET
         sync: false
       - key: RESEND_API_KEY
         sync: false
