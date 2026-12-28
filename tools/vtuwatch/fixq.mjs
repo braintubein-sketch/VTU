@@ -23,7 +23,7 @@ const DIR = process.env.FIXQ_DIR || join(homedir(), 'OneDrive', 'Braintube Whats
 const SETS = join(DIR, 'sets');
 const ALERTS = process.env.ALERTS_DIR || join(DIR, '..', 'Exam alerts');
 const NOTES = join(HERE, '..', '..', 'site', 'public', 'assets', 'notes');
-const SITE = 'https://braintube.site';
+const SITE = 'https://vtustar.com';
 const CHANNEL = 'https://whatsapp.com/channel/0029VbBLfm7K5cDDwzRUOc00';
 
 const [cmd = 'pending', ...rest] = process.argv.slice(2);

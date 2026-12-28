@@ -9,7 +9,7 @@ const SKIP_TITLE = /\b(tenders?|quotations?|e-?procurement|recruitment|faculty|f
 const PG_ONLY = /\b(m\.?\s?tech|mba|mca|m\.?\s?arch|ph\.?\s?d|m\.?\s?sc|pg (courses?|students|programmes?|programs?))\b/i;
 const UG = /\b(ug|b\.?\s?e\b|b\.?\s?tech|b\.?\s?arch|b\.?\s?plan)/i;
 
-export const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; BraintubeUpdates/1.0; +https://braintube.site/updates/)' };
+export const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; VTUStarUpdates/1.0; +https://vtustar.com/updates/)' };
 
 export async function get(url, type = 'text', tries = 3) {
   let last;

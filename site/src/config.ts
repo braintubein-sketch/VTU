@@ -1,11 +1,11 @@
 // Site-wide settings: change these in one place.
 export const SITE = {
   name: 'VTU Star',
-  url: 'https://braintube.site',
+  url: 'https://vtustar.com',
   tagline: 'Learn. Prepare. Shine.',
   description:
     'Free VTU notes, SIMP (important) questions with answers, syllabus and SGPA/CGPA calculators for the 2022 and 2025 schemes, all branches and semesters.',
-  email: 'braintube.in@gmail.com',
+  email: 'contact@vtustar.com',
   whatsapp: 'https://whatsapp.com/channel/0029VbBLfm7K5cDDwzRUOc00',
   telegram: 'https://t.me/braintubevtu',
   youtube: 'https://www.youtube.com/@braintube-v9w',

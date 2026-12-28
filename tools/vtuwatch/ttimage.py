@@ -113,9 +113,9 @@ def draw(group, session):
     c.setFillColor(GREY); c.setFont('Sans', 8.5)
     c.drawString(M, y - 16, 'As per the official VTU time table (vtu.ac.in). Check vtu.ac.in for any later changes.')
     c.setFillColor(NAVY); c.setFont('Sans-Bold', 10.5)
-    c.drawString(M, y - 36, 'braintube.site')
+    c.drawString(M, y - 36, 'vtustar.com')
     c.setFillColor(INK); c.setFont('Sans', 10)
-    c.drawString(M + pdfmetrics.stringWidth('braintube.site', 'Sans-Bold', 10.5) + 8, y - 36,
+    c.drawString(M + pdfmetrics.stringWidth('vtustar.com', 'Sans-Bold', 10.5) + 8, y - 36,
                  '·  Free VTU notes, updates and SGPA calculator')
     c.showPage(); c.save()
     doc = pymupdf.open(stream=buf.getvalue(), filetype='pdf')

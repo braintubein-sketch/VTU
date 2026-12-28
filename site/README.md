@@ -1,6 +1,6 @@
 # Braintube website
 
-The braintube.site front end, built with [Astro](https://astro.build) and deployed to GitHub Pages by
+The vtustar.com front end, built with [Astro](https://astro.build) and deployed to GitHub Pages by
 `.github/workflows/deploy.yml` on every push to `main`.
 
 ```powershell

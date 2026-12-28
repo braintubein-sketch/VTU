@@ -37,7 +37,7 @@ const LOCK_PORT = 39391;
 const UPDATES_URL = 'https://raw.githubusercontent.com/braintubein-sketch/VTU/main/site/src/data/updates.json';
 const INVITE = '0029VbBLfm7K5cDDwzRUOc00';
 const CHANNEL = `https://whatsapp.com/channel/${INVITE}`;
-const SITE = 'https://braintube.site';
+const SITE = 'https://vtustar.com';
 
 const GAP_MIN = 4;              // minutes between two posts
 const DAY_CAP = 40;             // posts per IST day at most
