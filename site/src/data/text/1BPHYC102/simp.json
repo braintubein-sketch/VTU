@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Oscillations",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Simple Harmonic Motion",
+    "q": "What is simple harmonic motion? Derive its differential equation and write the solution. State the characteristics.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Stiffness Factor and Springs in Series and Parallel",
+    "q": "Define the stiffness factor and state its physical significance. Derive the expressions for springs in series and in parallel.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Types of Springs and their Applications",
+    "q": "Explain the types of springs and their applications.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Damped Oscillations and Types of Damping",
+    "q": "Give the theory of damped oscillations. Explain underdamping, critical damping and overdamping with a graph.",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Engineering Applications of Damped Oscillations",
+    "q": "Explain the engineering applications of damped oscillations.",
+    "page": 8
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Forced Oscillations",
+    "q": "What are forced oscillations? Derive the expressions for the amplitude and the phase.",
+    "page": 9
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Resonance, Sharpness of Resonance and LCR Circuit",
+    "q": "What is resonance? Explain the sharpness of resonance. Explain resonance in LCR circuits.",
+    "page": 9
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Waves and their Role in Structural Behaviour",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Wave Propagation in Rods, Beams and Slabs",
+    "q": "What are waves? Explain wave propagation in rods, beams and slabs.",
+    "page": 12
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Boundary Effects and Wave Dispersion",
+    "q": "Explain the boundary effects on waves in structures. What is wave dispersion?",
+    "page": 13
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Damping in Structures and Energy Dissipation",
+    "q": "Explain damping in structures and the ways of energy dissipation.",
+    "page": 15
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Earthquakes and Seismic Waves",
+    "q": "Explain the general characteristics and the physics of earthquakes. Explain the seismic waves.",
+    "page": 16
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Ground Motion, Site Effects and Richter Scale",
+    "q": "Explain ground motion and structural response, site effects and the Richter scale.",
+    "page": 17
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Earthquake-Resistant Measures and Tsunami",
+    "q": "Explain the earthquake-resistant measures. What is a tsunami? Explain its causes and characteristics.",
+    "page": 19
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Seismometer, Seismograph and Accelerometer",
+    "q": "Describe the seismometer, the seismograph and the accelerometer.",
+    "page": 20
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Acoustics, Radiometry and Photometry",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Types of Acoustics, Reverberation and Absorption",
+    "q": "Explain the types of acoustics. Define reverberation time, absorption coefficient and absorption power.",
+    "page": 22
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Sabine's Formula (Derivation)",
+    "q": "Derive Sabine's formula for the reverberation time of a hall.",
+    "page": 24
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Measurement of the Absorption Coefficient and Requisites of a Hall",
+    "q": "How is the absorption coefficient measured? State the requisites for good acoustics in an auditorium.",
+    "page": 25
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Factors Affecting the Acoustics and Remedies",
+    "q": "Explain the factors that affect the acoustics of a building and the remedial measures.",
+    "page": 26
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Sound Insulation and Noise in Multi-Storeyed Buildings",
+    "q": "Explain sound insulation and its measurement. Explain noise, its measurement and its impact in multi-storeyed buildings.",
+    "page": 26
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Radiation Quantities and Photometric Quantities",
+    "q": "Explain the radiation quantities and the spectral quantities. Give the relation between luminance and radiant quantities.",
+    "page": 28
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Laws of Photometry, Reflectance and Transmittance",
+    "q": "State and explain the inverse square law and the cosine law. Define reflectance and transmittance.",
+    "page": 29
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Non-Destructive Testing",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Introduction to NDT, Need, Types and Benefits",
+    "q": "What is non-destructive testing? Explain the need for inspection, the types of inspection system and the benefits.",
+    "page": 31
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Visual Inspection and Liquid Penetrant Testing",
+    "q": "Explain visual inspection. Explain the principle, surface preparation, penetrant application and development in liquid penetrant testing.",
+    "page": 32
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Eddy Current Testing",
+    "q": "Explain the principle of eddy current testing, the inspection probes and the display methods.",
+    "page": 33
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Ultrasonic Testing: Principle and Generation of Ultrasonic Waves",
+    "q": "Explain the principle of ultrasonic testing. How are ultrasonic waves generated?",
+    "page": 34
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Ultrasonic Probes and Testing of Concrete",
+    "q": "Explain the ultrasonic probes, the displays and the procedure of the test. How is concrete tested?",
+    "page": 35
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Radiography: Sources and Attenuation of Radiation",
+    "q": "Explain the principle of radiography, the radiation sources and the attenuation of radiation.",
+    "page": 37
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Shadow Formation, Distortion and Identification Markers",
+    "q": "Explain shadow formation and distortion in radiography. What are identification markers? Compare the NDT methods.",
+    "page": 38
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Smart Materials for Sustainable Structures",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Smart Materials and Piezoelectric Materials",
+    "q": "What are smart materials? Explain their types. Explain piezoelectric materials.",
+    "page": 40
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Magnetostrictive and Electrostrictive Materials",
+    "q": "Explain magnetostrictive materials and electrostrictive materials.",
+    "page": 41
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Electrorheological and Magnetorheological Materials",
+    "q": "Explain electrorheological and magnetorheological materials and their applications.",
+    "page": 43
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Shape Memory Alloys and Phase Transformation",
+    "q": "What are shape memory alloys? Explain the phase transformation, the shape memory effect and superelasticity.",
+    "page": 45
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Sensor Technology, Classification and Uses of Sensors",
+    "q": "Give an overview of sensor technology. Classify the sensors and explain their uses in intelligent structures.",
+    "page": 46
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Vibration Sensors and Strain Gauge Sensors",
+    "q": "Explain vibration sensors and strain gauge sensors.",
+    "page": 48
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Structural Health Monitoring",
+    "q": "Explain the basic concepts of structural health monitoring.",
+    "page": 49
+   }
+  ]
+ }
+]

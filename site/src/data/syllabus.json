@@ -5580,5 +5580,105 @@
       "Explain the Joule-Thomson effect and the liquefaction of gases",
       "Describe quantum confinement and the instruments XRD, AFM, XPS and SEM"
     ]
+  },
+  "1BPHYC102": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Oscillations",
+        "hours": 8,
+        "topics": [
+          "Simple harmonic motion and its differential equation",
+          "Stiffness factor of springs and its physical significance",
+          "Springs in series and in parallel",
+          "Types of springs and their applications",
+          "Damped oscillations and types of damping",
+          "Engineering applications of damped oscillations",
+          "Forced oscillations with derivation",
+          "Resonance and sharpness of resonance",
+          "Resonance in LCR circuits"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Waves and their Role in Structural Behaviour",
+        "hours": 8,
+        "topics": [
+          "Wave propagation in rods, beams and slabs",
+          "Boundary effects and wave dispersion",
+          "Damping in structures and energy dissipation",
+          "Earthquakes: general characteristics and physics",
+          "Seismic waves",
+          "Ground motion, structural response and site effects",
+          "Richter scale",
+          "Earthquake-resistant measures",
+          "Tsunami",
+          "Seismometer, seismograph and accelerometer"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Acoustics, Radiometry and Photometry",
+        "hours": 8,
+        "topics": [
+          "Types of acoustics",
+          "Reverberation and reverberation time",
+          "Absorption power and absorption coefficient",
+          "Requisites for acoustics in an auditorium",
+          "Sabine's formula (derivation)",
+          "Measurement of absorption coefficient",
+          "Factors affecting the acoustics and remedial measures",
+          "Sound insulation and noise measurement",
+          "Noise in multi-storeyed buildings",
+          "Radiation and spectral quantities",
+          "Reflectance and transmittance",
+          "Cosine law and inverse square law"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Non-Destructive Testing",
+        "hours": 8,
+        "topics": [
+          "Need for inspection, types of inspection system and benefits of NDT",
+          "Visual inspection",
+          "Liquid penetrant testing",
+          "Eddy current testing, probes and display methods",
+          "Ultrasonic testing, generation of ultrasonic waves and probes",
+          "Radiography and radiation sources",
+          "Attenuation of radiation",
+          "Shadow formation and distortion",
+          "Identification markers"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Smart Materials for Sustainable Structures",
+        "hours": 8,
+        "topics": [
+          "Piezoelectric, magnetostrictive and electrostrictive materials",
+          "Electrorheological and magnetorheological materials",
+          "Shape memory alloys and phase transformation",
+          "Overview and classification of sensors",
+          "Uses of sensors in intelligent structures",
+          "Temperature, vibration and strain gauge sensors",
+          "Basic concepts of structural health monitoring"
+        ]
+      }
+    ],
+    "objectives": [
+      "Study oscillations, damping and resonance",
+      "Understand waves in structures and the physics of earthquakes",
+      "Study acoustics of buildings, radiometry and photometry",
+      "Understand the methods of non-destructive testing",
+      "Study smart materials, sensors and structural health monitoring"
+    ],
+    "outcomes": [
+      "Explain simple harmonic, damped and forced oscillations and their applications",
+      "Explain wave propagation, damping and seismic waves in relation to structures",
+      "Explain acoustics of halls and the laws of photometry",
+      "Describe the non-destructive testing methods and their use",
+      "Describe smart materials and sensors for sustainable structures"
+    ]
   }
 }
