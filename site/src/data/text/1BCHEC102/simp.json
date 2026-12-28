@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Energy Systems and Green Fuels",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Electrode Potential and Nernst Equation",
+    "q": "Define electrode potential. Write the Nernst equation and derive it. Solve numerical problems.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Concentration Cell",
+    "q": "What is a concentration cell? Explain its construction and working and solve numerical problems.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Batteries and Cell Balancing",
+    "q": "Classify batteries. Explain capacity, power density, cell balancing and cycle life.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Lithium-Ion Battery",
+    "q": "Explain the construction, working and applications of a lithium-ion battery.",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Fuel Cell and SOFC",
+    "q": "What is a fuel cell? Give the differences between a battery and a fuel cell. Explain the construction, working and applications of a solid oxide fuel cell.",
+    "page": 8
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Silicon Solar Cell",
+    "q": "Explain the construction and working of a silicon solar cell. Give its applications and limitations.",
+    "page": 10
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Green Hydrogen by Photocatalytic Water Splitting",
+    "q": "What is green hydrogen? Explain its production by photocatalytic water splitting with TiO<sub>2</sub> and its advantages.",
+    "page": 11
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Materials for Structural Integrity",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Types of Polymerisation",
+    "q": "What is polymerisation? Explain the types of polymerisation with examples.",
+    "page": 12
+   },
+   {
+    "id": "m2-q2",
+    "topic": "CPVC and PMMA",
+    "q": "Describe the synthesis, properties and engineering applications of CPVC and PMMA.",
+    "page": 13
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Kevlar Fibre and Carbon Fillers",
+    "q": "Describe the synthesis, properties and applications of Kevlar. Explain graphene and carbon nanotubes as fillers in composites.",
+    "page": 13
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Number Average and Weight Average Molecular Weight",
+    "q": "Define number average and weight average molecular weight. Solve numerical problems.",
+    "page": 15
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Size-Dependent Properties of Nanomaterials",
+    "q": "What are nanomaterials? Explain surface area, catalytic, thermal and antimicrobial properties.",
+    "page": 16
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Nano-Concrete",
+    "q": "Explain concrete as a composite material. Give the composition and advantages of nano-concrete.",
+    "page": 18
+   },
+   {
+    "id": "m2-q7",
+    "topic": "TiO<sub>2</sub> by the Sol-Gel Method for Sensors",
+    "q": "Describe the synthesis of TiO<sub>2</sub> nanoparticles by the sol-gel method and their use in sensors.",
+    "page": 19
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Conventional and Sustainable Construction Materials",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Cement and its Composition",
+    "q": "What is cement? Give the composition of Portland cement and the task of each part.",
+    "page": 21
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Manufacture of Cement: Wet Process",
+    "q": "Describe the manufacture of cement by the wet process with reactions and a neat diagram.",
+    "page": 22
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Setting and Hardening of Cement",
+    "q": "Explain the setting and hardening of cement with reactions.",
+    "page": 23
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Special Cements",
+    "q": "What are special cements? Give their composition, properties and applications.",
+    "page": 24
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Geopolymer Concrete",
+    "q": "What is geopolymer concrete? Explain the mechanism of geopolymerisation and the manufacturing process.",
+    "page": 25
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Polylactic Acid",
+    "q": "What are biopolymers? Describe the synthesis, properties and applications of polylactic acid.",
+    "page": 26
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Photochromic Coatings and Piezoelectric Cement",
+    "q": "Explain spiropyran as a photochromic coating. Explain piezoelectric cement composites and their applications in civil engineering.",
+    "page": 27
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Corrosion Science and Surface Protection",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Metals and Iron Alloys",
+    "q": "Classify metals. Give the composition, properties and applications of pig iron, cast iron, wrought iron and steel.",
+    "page": 30
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Duralumin and Magnalumin",
+    "q": "Give the composition, properties and applications of duralumin and magnalumin.",
+    "page": 31
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Corrosion of Steel in Concrete",
+    "q": "Explain the electrochemical theory of corrosion of steel in concrete. How can it be prevented?",
+    "page": 32
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Types of Corrosion",
+    "q": "Explain differential metal corrosion, waterline corrosion, pitting corrosion and stress corrosion in civil structures.",
+    "page": 33
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Galvanization and Anodization",
+    "q": "Explain corrosion control by galvanization and anodization.",
+    "page": 35
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Corrosion Penetration Rate",
+    "q": "Define the corrosion penetration rate. Solve numerical problems.",
+    "page": 36
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Metal Finishing: Chromium Plating",
+    "q": "What is the technological importance of metal finishing? Explain the electroplating of decorative and hard chromium.",
+    "page": 37
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Water Chemistry and Analytical Techniques",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Water Quality Parameters",
+    "q": "Explain the significance of pH, turbidity, chlorides, dissolved oxygen and alkalinity for environmental and construction applications.",
+    "page": 39
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Hardness of Water by the EDTA Method",
+    "q": "What is hard water? Explain the types. Describe the determination of the total hardness by the EDTA method and solve numerical problems.",
+    "page": 40
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Dissolved Oxygen by Winkler's Method",
+    "q": "Describe the determination of dissolved oxygen by Winkler's method with reactions.",
+    "page": 41
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Chemical Oxygen Demand",
+    "q": "What is waste water? Define COD. Explain its determination and solve numerical problems.",
+    "page": 42
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Potentiometric Sensor: Iron",
+    "q": "Explain the principle and instrumentation of potentiometric sensors and the estimation of iron in industrial effluents.",
+    "page": 44
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Conductometric Sensor: Acid Mixture",
+    "q": "Explain the principle and instrumentation of conductometric sensors and the determination of an acid mixture in industrial effluents.",
+    "page": 45
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Colorimetric Sensor: Copper in Brass",
+    "q": "Explain the principle and instrumentation of a colorimetric sensor and the estimation of copper in brass alloy.",
+    "page": 46
+   }
+  ]
+ }
+]

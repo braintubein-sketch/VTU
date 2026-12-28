@@ -5869,5 +5869,99 @@
       "Explain the synthesis, properties and uses of polymers and composites",
       "Explain lubricants, coolants, COD and electrochemical sensors and solve problems"
     ]
+  },
+  "1BCHEC102": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Energy Systems and Green Fuels",
+        "hours": 8,
+        "topics": [
+          "Electrode potential and Nernst equation",
+          "Concentration cell and numericals",
+          "Classification and characteristics of batteries",
+          "Cell balancing",
+          "Lithium-ion battery",
+          "Solid oxide fuel cell",
+          "Fuel cell and battery compared",
+          "Silicon solar cell",
+          "Green hydrogen by photocatalytic water splitting"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Materials for Structural Integrity",
+        "hours": 8,
+        "topics": [
+          "Types of polymerization",
+          "CPVC, PMMA and Kevlar fibre",
+          "Number average and weight average molecular weight",
+          "Graphene and carbon nanotubes as fillers",
+          "Size-dependent properties of nanomaterials",
+          "Antimicrobial activity",
+          "Concrete as composite and nano-concrete",
+          "TiO2 nanoparticles by the sol-gel method for sensors"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Conventional and Sustainable Construction Materials",
+        "hours": 8,
+        "topics": [
+          "Composition of cement",
+          "Wet process of cement manufacture",
+          "Setting and hardening of cement",
+          "Special cements",
+          "Geopolymer concrete",
+          "Polylactic acid (PLA)",
+          "Photochromic coatings: spiropyran",
+          "Piezoelectric cement composites"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Corrosion Science and Surface Protection",
+        "hours": 8,
+        "topics": [
+          "Ferrous and non-ferrous metals",
+          "Pig iron, cast iron, wrought iron and steel",
+          "Duralumin and magnalumin",
+          "Corrosion of steel in concrete",
+          "Differential metal, differential aeration and stress corrosion",
+          "Galvanization and anodization",
+          "Corrosion penetration rate",
+          "Metal finishing and chromium plating"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Water Chemistry and Analytical Techniques",
+        "hours": 8,
+        "topics": [
+          "Water quality parameters: pH, turbidity, chlorides, DO and alkalinity",
+          "Hard water and its types",
+          "Total hardness by the EDTA method",
+          "Dissolved oxygen by Winkler's method",
+          "COD and numericals",
+          "Potentiometric sensor: iron",
+          "Conductometric sensor: acid mixture",
+          "Colorimetric sensor: copper in brass"
+        ]
+      }
+    ],
+    "objectives": [
+      "Understand electrochemistry, batteries, fuel cells and green fuels",
+      "Study polymers, composites, nanomaterials and nano-concrete",
+      "Study cement, geopolymer concrete and smart construction materials",
+      "Understand metals, corrosion and surface protection in civil structures",
+      "Study water chemistry and analytical techniques"
+    ],
+    "outcomes": [
+      "Solve problems on cells and explain energy systems",
+      "Describe polymers, composites and nanomaterials for structures",
+      "Explain the manufacture and hardening of cement and new construction materials",
+      "Explain corrosion of steel in concrete and its control",
+      "Determine hardness, dissolved oxygen and COD and explain sensors"
+    ]
   }
 }
