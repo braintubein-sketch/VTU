@@ -1,20 +1,20 @@
 // The words shown while the next page is on its way. They fit the page that the visitor is opening.
 const WORDS: [RegExp, string][] = [
-  [/^\/subjects\/[^/]+\/simp-questions\/|^\/simp-questions\//, 'Braintube is getting your SIMP questions…'],
-  [/^\/subjects\/[^/]+\/module-\d+\/|^\/notes\//, 'Braintube is getting your notes…'],
-  [/^\/subjects\//, 'Braintube is opening your subject…'],
-  [/^\/20\d\d\/[^/]+\//, 'Braintube is getting your subjects…'],
-  [/^\/20\d\d\//, 'Braintube is getting your branches…'],
-  [/^\/calculator\//, 'Braintube is opening the SGPA calculator…'],
-  [/^\/updates\//, 'Braintube is getting VTU updates…'],
-  [/^\/results\//, 'Braintube is opening the results guide…'],
-  [/^\/community\//, 'Braintube is opening the student groups…'],
-  [/^\/blog\/|^\/pages\/blog\//, 'Braintube is opening the study tips…'],
-  [/^\/contribute\//, 'Braintube is opening the upload page…'],
-  [/^\/contact\//, 'Braintube is opening the contact page…'],
-  [/^\/$/, 'Braintube is opening the home page…']
+  [/^\/subjects\/[^/]+\/simp-questions\/|^\/simp-questions\//, 'Getting SIMP questions…'],
+  [/^\/subjects\/[^/]+\/module-\d+\/|^\/notes\//, 'Getting notes…'],
+  [/^\/subjects\//, 'Opening subject…'],
+  [/^\/20\d\d\/[^/]+\//, 'Getting subjects…'],
+  [/^\/20\d\d\//, 'Getting branches…'],
+  [/^\/calculator\//, 'Opening calculator…'],
+  [/^\/updates\//, 'Getting updates…'],
+  [/^\/results\//, 'Opening results…'],
+  [/^\/community\//, 'Opening groups…'],
+  [/^\/blog\/|^\/pages\/blog\//, 'Opening study tips…'],
+  [/^\/contribute\//, 'Opening upload page…'],
+  [/^\/contact\//, 'Opening contact page…'],
+  [/^\/$/, 'Opening home…']
 ];
-export const waitWords = (path: string) => WORDS.find(([re]) => re.test(path))?.[1] ?? 'Braintube is opening your page…';
+export const waitWords = (path: string) => WORDS.find(([re]) => re.test(path))?.[1] ?? 'Opening page…';
 
 let timer = 0;
 const box = () => document.querySelector<HTMLElement>('[data-page-wait]');

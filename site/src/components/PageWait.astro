@@ -2,15 +2,14 @@
 // Message in the middle of the screen (words: src/scripts/waiting.ts). It is shown the moment a link is pressed, and the
 // next page opens with its own message already on screen for a short time, so it is seen even when pages open fast.
 // It never holds a page back.
-import Icon from './Icon.astro';
 import { waitWords } from '../scripts/waiting';
 ---
-<div class="page-wait" data-page-wait data-show="true" role="status" data-nosnippet><i aria-hidden="true"><Icon name="book" size={24} /></i><span>{waitWords(Astro.url.pathname)}</span></div>
+<div class="page-wait" data-page-wait data-show="true" role="status" data-nosnippet><i aria-hidden="true"></i><span>{waitWords(Astro.url.pathname)}</span></div>
 <noscript><style is:inline>.page-wait { display: none !important; }</style></noscript>
 
 <script>
   import { hideSoon, hideWait, showWait } from '../scripts/waiting';
-  hideSoon(900); // this runs when the text of the page has arrived
+  hideSoon(600); // this runs when the text of the page has arrived
 
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;

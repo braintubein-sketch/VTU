@@ -748,17 +748,14 @@ body { overflow-x: clip; }
 }
 
 /* ---------- message in the middle of the screen while the next page is on its way ---------- */
+/* no card: only a small ring and the words; the page behind them gets darker so that they can be read */
 .page-wait {
-  position: fixed; z-index: 90; top: 50%; left: 50%; width: 184px;
-  display: grid; justify-items: center; gap: 9px; padding: 14px 12px 13px; border-radius: 18px;
-  background: var(--grad); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: 0 16px 40px -14px rgba(49, 46, 129, 0.75);
-  font-size: 0.86rem; font-weight: 650; line-height: 1.4; text-align: center; text-wrap: balance; pointer-events: none;
-  transform: translate(-50%, -50%) scale(0.94); opacity: 0; visibility: hidden; transition: transform 0.2s, opacity 0.2s, visibility 0.2s;
+  position: fixed; z-index: 90; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(6, 9, 20, 0.88); color: #fff; font-size: 0.95rem; font-weight: 650; white-space: nowrap; pointer-events: none;
+  opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s;
 }
-.page-wait[data-show='true'] { transform: translate(-50%, -50%); opacity: 1; visibility: visible; transition: none; }
-.page-wait i { position: relative; display: grid; place-items: center; width: 38px; height: 38px; }
-.page-wait i svg { width: 17px; height: 17px; }
-.page-wait i::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.3); border-top-color: #fff; animation: page-wait 0.8s linear infinite; }
+.page-wait[data-show='true'] { opacity: 1; visibility: visible; transition: none; }
+.page-wait i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.28); border-top-color: #a5b4fc; animation: page-wait 0.8s linear infinite; }
 @keyframes page-wait { to { transform: rotate(360deg); } }
 
 /* on paper: dark letters on white */
