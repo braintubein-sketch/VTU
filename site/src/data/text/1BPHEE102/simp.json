@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Dielectric and Magnetic Materials",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Electrical Polarization Mechanisms",
+    "q": "What is a dielectric? Explain the electrical polarization mechanisms with diagrams. Derive the electronic polarizability.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Internal Field and Clausius-Mossotti Relation",
+    "q": "What is the internal field? Derive the Clausius-Mossotti relation and state its implications.",
+    "page": 6
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Frequency Dependence of the Dielectric Constant and Dielectric Loss",
+    "q": "Explain the frequency dependence of the dielectric constant. Derive the expression for the dielectric loss.",
+    "page": 7
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Solid, Liquid and Gaseous Dielectrics and their Applications",
+    "q": "Compare solid, liquid and gaseous dielectrics. Explain the use in capacitors, transformers (oil) and high voltage equipment (SF<sub>6</sub>).",
+    "page": 9
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Magnetic Materials, Weiss Theory and Curie Temperature",
+    "q": "Classify the magnetic materials. Explain the Weiss molecular field theory and the importance of the Curie temperature.",
+    "page": 10
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Hysteresis, Domain Theory and Energy Loss",
+    "q": "Explain ferromagnetic hysteresis with the domain theory. Explain the energy losses.",
+    "page": 12
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Hard and Soft Magnetic Materials and their Applications",
+    "q": "Distinguish between hard and soft magnetic materials. Explain the materials for transformer cores, armatures, chokes and permanent magnets.",
+    "page": 13
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Thermoelectric Materials and Devices",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Seebeck Effect and Thermo EMF",
+    "q": "Explain thermo emf and thermo current. Explain the Seebeck effect and define the Seebeck coefficient.",
+    "page": 15
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Peltier Effect and Figure of Merit",
+    "q": "Explain the Peltier effect and the Peltier coefficient. What is the figure of merit of a thermoelectric material?",
+    "page": 16
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Expression for the Thermo EMF",
+    "q": "Derive the expression for the thermo emf in terms of T<sub>1</sub> and T<sub>2</sub>. Define neutral temperature and inversion temperature.",
+    "page": 17
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Laws of Thermoelectricity; Thermocouple and Thermopile",
+    "q": "State and explain the laws of thermoelectricity. Explain the thermocouple and the thermopile.",
+    "page": 18
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Thermoelectric Generator (TEG)",
+    "q": "Explain the construction and working of a thermoelectric generator. Find its largest power.",
+    "page": 20
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Thermoelectric Cooler (TEC)",
+    "q": "Explain the construction and working of a thermoelectric cooler.",
+    "page": 21
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Thermoelectric Materials and Applications",
+    "q": "Explain low, mid and high temperature thermoelectric materials. Explain the use in car exhausts, refrigerators and space (RTG).",
+    "page": 22
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Electrical Properties of Metals and Semiconductors",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Failures of the Classical Free Electron Theory",
+    "q": "State the assumptions of the classical free electron theory and explain its failures.",
+    "page": 24
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Matthiessen's Rule",
+    "q": "Explain the mechanisms of electron scattering. State and explain Matthiessen's rule.",
+    "page": 25
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Quantum Free Electron Theory and Fermi Factor",
+    "q": "State the assumptions of the quantum free electron theory. Define density of states, Fermi energy and Fermi factor. Explain how the Fermi factor changes with energy and temperature.",
+    "page": 25
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Success of the Quantum Free Electron Theory",
+    "q": "Explain how the quantum free electron theory removes the failures of the classical theory. Compare both theories.",
+    "page": 27
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Electron Concentration and Fermi Level",
+    "q": "Derive the expression for the electron concentration in the conduction band. Show that the Fermi level of an intrinsic semiconductor lies near the middle of the band gap.",
+    "page": 28
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Conductivity of Semiconductors",
+    "q": "Explain intrinsic and extrinsic semiconductors. Derive the expression for the conductivity and solve a problem.",
+    "page": 28
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Hall Effect",
+    "q": "What is the Hall effect? Derive the expressions for the Hall coefficient and the Hall voltage. State its uses and solve a problem.",
+    "page": 29
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Superconductivity",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Properties of Superconductors and the Meissner Effect",
+    "q": "What is superconductivity? Explain critical temperature, persistent current, the Meissner effect and the critical field.",
+    "page": 31
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Critical Current and the Silsbee Effect",
+    "q": "Explain the critical current and the Silsbee effect. Derive the critical current of a cylindrical wire.",
+    "page": 32
+   },
+   {
+    "id": "m4-q3",
+    "topic": "BCS Theory and Cooper Pairs",
+    "q": "Explain the formation of Cooper pairs with the help of phonons. Explain the BCS theory and its limitations.",
+    "page": 33
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Two-Fluid Model and High-T<sub>c</sub> Superconductors",
+    "q": "Explain the two-fluid model. Explain the high-T<sub>c</sub> superconductors and their uses.",
+    "page": 34
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Type-I and Type-II Superconductors",
+    "q": "Distinguish between type-I and type-II superconductors. Explain the formation of vortices and the upper critical field.",
+    "page": 35
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Josephson Junction, Flux Quantization and DC SQUID",
+    "q": "Explain the Josephson junction, flux quantization and the DC SQUID.",
+    "page": 36
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Superconducting Magnet and MAGLEV",
+    "q": "Explain the superconducting magnet and the MAGLEV train.",
+    "page": 37
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Electrical Engineering Materials",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Rare Earth Materials and Energy Systems",
+    "q": "What are rare earth materials? Explain their properties and their role in energy systems.",
+    "page": 39
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Phase Diagrams and High Field Applications",
+    "q": "Explain the electrical and magnetic phase diagrams of rare earth materials. Explain their high magnetic field applications.",
+    "page": 40
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Ceramics",
+    "q": "What are ceramics? Explain the types, materials and applications.",
+    "page": 41
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Electrostriction",
+    "q": "What is electrostriction? Show that the strain is proportional to the square of the electric field. Compare it with the piezoelectric effect.",
+    "page": 42
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Electrorheological (ER) Materials",
+    "q": "Explain the principle of electrorheological materials and the change of viscosity in an electric field. State the applications.",
+    "page": 43
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Magnetorheological (MR) Materials",
+    "q": "Explain the principle of magnetorheological materials, the working modes and the MR damper. Compare ER and MR fluids.",
+    "page": 44
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Solved Problems on Engineering Materials",
+    "q": "Solve problems on the force of a magnet, the electrostrictive strain, the ER fluid and the MR brake.",
+    "page": 46
+   }
+  ]
+ }
+]

@@ -5390,5 +5390,98 @@
       "Apply the principles of photonics to lasers, detectors and optical fibres",
       "Explain the working of semiconductor devices and electronic sensors"
     ]
+  },
+  "1BPHEE102": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Dielectric and Magnetic Materials",
+        "hours": 8,
+        "topics": [
+          "Electrical polarization mechanisms",
+          "Internal field in solids and Clausius-Mossotti relation",
+          "Frequency dependence of the dielectric constant and dielectric loss",
+          "Solid, liquid and gaseous dielectrics",
+          "Capacitors, transformer oil and SF6",
+          "Classification of magnetic materials",
+          "Weiss molecular field theory and Curie temperature",
+          "Hysteresis, domain theory and energy loss",
+          "Hard and soft magnetic materials and their applications"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Thermoelectric Materials and Devices",
+        "hours": 8,
+        "topics": [
+          "Thermo emf and thermo current",
+          "Seebeck effect and Peltier effect",
+          "Figure of merit",
+          "Laws of thermoelectricity",
+          "Expression for thermo emf in terms of T1 and T2",
+          "Thermocouples and thermopile",
+          "Thermoelectric generators and coolers",
+          "Low, mid and high temperature materials",
+          "Car exhaust, refrigerator and radioisotope thermoelectric generator"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Electrical Properties of Metals and Semiconductors",
+        "hours": 8,
+        "topics": [
+          "Failures of the classical free electron theory",
+          "Electron scattering and Matthiessen's rule",
+          "Quantum free electron theory, density of states and Fermi-Dirac statistics",
+          "Fermi energy and Fermi factor",
+          "Electron concentration in intrinsic and extrinsic semiconductors",
+          "Fermi level in semiconductors",
+          "Hall effect"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Superconductivity",
+        "hours": 8,
+        "topics": [
+          "Zero resistance, persistent current and Meissner effect",
+          "Critical temperature, critical field and critical current (Silsbee effect)",
+          "Cooper pairs, two-fluid model and BCS theory",
+          "Type-I and Type-II superconductors",
+          "High Tc superconductors",
+          "Vortices and upper critical field",
+          "Josephson junction, flux quantization and DC SQUID",
+          "Superconducting magnet and MAGLEV"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Electrical Engineering Materials",
+        "hours": 8,
+        "topics": [
+          "Rare earth materials and their role in energy systems",
+          "Electrical and magnetic phase diagrams",
+          "High magnetic field applications",
+          "Ceramics: types, materials and applications",
+          "Electrostriction and comparison with the piezoelectric effect",
+          "Electrorheological materials and fluids",
+          "Magnetorheological materials and fluids"
+        ]
+      }
+    ],
+    "objectives": [
+      "Study dielectric and magnetic materials and their electrical applications",
+      "Understand thermoelectric effects and devices",
+      "Study electrical conduction in metals and semiconductors",
+      "Understand superconductors and their applications",
+      "Study rare earth, ceramic and smart materials"
+    ],
+    "outcomes": [
+      "Explain dielectric and magnetic properties of materials and apply them in electrical components",
+      "Explain thermoelectric phenomena, devices and materials",
+      "Discuss electrical transport in metals and semiconductors with classical and quantum models",
+      "Explain superconductivity, types of superconductors and their uses",
+      "Describe rare earth, ceramic and smart materials in energy systems"
+    ]
   }
 }
