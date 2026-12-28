@@ -362,6 +362,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .note-text .tw { overflow-x: auto; margin: 0 0 0.95em; border: 1px solid var(--line); border-radius: 12px; }
 .note-text table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.5; }
 .note-text th, .note-text td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); min-width: 74px; }
+.note-text td code { overflow-wrap: break-word; }
 .note-text tr:last-child td { border-bottom: 0; }
 .note-text th { background: var(--surface-2); color: var(--ink); font-weight: 680; }
 .note-text figure { margin: 0.8em 0 1em; }

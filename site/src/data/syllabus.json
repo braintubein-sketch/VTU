@@ -5102,5 +5102,113 @@
       "Illustrate wireless and mobile networks covering the IEEE 802.11 standard",
       "Demonstrate different types of cryptographic algorithms"
     ]
+  },
+  "BIS402": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "The Collections Framework",
+        "hours": 8,
+        "topics": [
+          "Collections overview",
+          "The collection interfaces",
+          "The collection classes",
+          "Accessing a collection via an iterator",
+          "Storing user-defined classes in collections",
+          "The RandomAccess interface",
+          "Working with maps",
+          "Comparators",
+          "The collection algorithms",
+          "Arrays",
+          "The legacy classes and interfaces"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "String Handling",
+        "hours": 8,
+        "topics": [
+          "The String constructors",
+          "String length and special string operations",
+          "Character extraction",
+          "String comparison",
+          "Searching strings",
+          "Modifying a string",
+          "Data conversion using valueOf()",
+          "Changing the case of characters",
+          "Joining strings",
+          "StringBuffer",
+          "StringBuilder"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Introducing and Exploring Swing",
+        "hours": 8,
+        "topics": [
+          "The origin of Swing",
+          "Swing is built on the AWT",
+          "Two key Swing features",
+          "The MVC connection",
+          "Components and containers",
+          "A simple Swing application",
+          "Event handling",
+          "Painting in Swing",
+          "JLabel and ImageIcon",
+          "JTextField",
+          "JButton, JToggleButton, check boxes and radio buttons"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Servlets and Java Server Pages",
+        "hours": 8,
+        "topics": [
+          "The life cycle of a servlet",
+          "Using Tomcat for servlet development",
+          "The Servlet API",
+          "Reading servlet parameters",
+          "Handling HTTP requests and responses",
+          "Using cookies",
+          "Session tracking",
+          "JSP tags, variables and objects",
+          "Methods, control statements and loops",
+          "Request string",
+          "User sessions, cookies and session objects"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "JDBC Objects",
+        "hours": 8,
+        "topics": [
+          "The concept of JDBC",
+          "JDBC driver types",
+          "JDBC packages",
+          "The JDBC process",
+          "Database connection",
+          "The JDBC/ODBC bridge",
+          "Statement objects",
+          "ResultSet",
+          "Transaction processing",
+          "Metadata",
+          "Data types",
+          "Exceptions"
+        ]
+      }
+    ],
+    "objectives": [
+      "Understand the fundamentals of the collections framework",
+      "Demonstrate the fundamental concepts of string operations and Swing applications",
+      "Design and develop web applications using Java servlets and JSP",
+      "Apply database interaction through Java Database Connectivity"
+    ],
+    "outcomes": [
+      "Apply a suitable collection class or interface to solve a given problem",
+      "Demonstrate the concepts of string operations in Java",
+      "Apply the concepts of Swing to build Java applications",
+      "Develop web-based applications using Java servlets and JSP",
+      "Use JDBC to build database applications"
+    ]
   }
 }
