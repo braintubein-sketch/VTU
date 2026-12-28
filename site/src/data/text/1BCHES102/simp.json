@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Functional Materials for Memory and Display Systems",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Organic Semiconductors: Pentacene and Perfluoropentacene",
+    "q": "What are organic semiconductors? Explain pentacene (p-type) and perfluoropentacene (n-type) used in memory devices.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Organic and Inorganic Memory Devices",
+    "q": "What is a memory device? Give the differences between organic and inorganic memory devices.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Pentacene Semiconductor Chip",
+    "q": "Explain the construction, working and advantages of a pentacene semiconductor chip.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "ReRAM and TiO<sub>2</sub> by the Sol-Gel Method",
+    "q": "What is ReRAM? Describe the synthesis of TiO<sub>2</sub> nanomaterial by the sol-gel method. Give its properties and applications.",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Liquid Crystals",
+    "q": "What are liquid crystals? Explain their classification, properties and applications.",
+    "page": 9
+   },
+   {
+    "id": "m1-q6",
+    "topic": "LED and OLED",
+    "q": "Explain the construction, working principle and applications of LEDs and OLEDs.",
+    "page": 10
+   },
+   {
+    "id": "m1-q7",
+    "topic": "AMOLED and QLED",
+    "q": "Explain the construction, working principle and applications of AMOLED and QLED displays.",
+    "page": 12
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Quantum Materials and Polymers",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Quantum Dots and Size-Dependent Properties",
+    "q": "What are quantum dots? Explain their size-dependent properties.",
+    "page": 14
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Synthesis of CdSe Quantum Dots",
+    "q": "Describe the synthesis of CdSe quantum dots by the wet chemical (hot-injection) method.",
+    "page": 15
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Quantum Dot Sensitised Solar Cell",
+    "q": "Explain the construction, working principle and applications of a quantum dot sensitised solar cell.",
+    "page": 16
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Number-Average and Weight-Average Molecular Weight",
+    "q": "Define number-average and weight-average molecular weight. Solve numerical problems.",
+    "page": 17
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Structure-Property Relationship of Polymers",
+    "q": "Explain the structure-property relationship of polymers: crystallinity, strength, elasticity and chemical resistivity.",
+    "page": 19
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Nylon-6,6, CPVC and PMMA",
+    "q": "Describe the synthesis, properties and device applications of nylon-6,6, CPVC and PMMA.",
+    "page": 19
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Conducting Polymers: Polyaniline",
+    "q": "What are conducting polymers? Describe the synthesis and conduction mechanism of polyaniline. Give its engineering applications.",
+    "page": 20
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Sustainable Energy Systems",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Nernst Equation and Concentration Cell",
+    "q": "Write the Nernst equation. Explain the construction and working of a concentration cell. Solve numerical problems.",
+    "page": 22
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Batteries and the Li-Ion Battery",
+    "q": "Classify batteries. Explain the construction, working and applications of the Li-ion battery.",
+    "page": 23
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Sodium-Ion Battery",
+    "q": "Explain the construction and working of a sodium-ion battery for EV applications. Compare it with a Li-ion battery.",
+    "page": 25
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Ultra-Small Asymmetric Supercapacitor",
+    "q": "Explain the construction and working of an ultra-small asymmetric supercapacitor and its applications in IoT and wearable devices.",
+    "page": 26
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Fuel Cell, Battery and SOFC",
+    "q": "Give the differences between a fuel cell and a battery. Explain the construction, working, applications and limitations of a solid-oxide fuel cell.",
+    "page": 27
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Solar Photovoltaic Cell",
+    "q": "Explain the construction, working principle, applications and limitations of a solar photovoltaic cell.",
+    "page": 28
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Green Hydrogen by Photocatalytic Water Splitting",
+    "q": "Explain the production of green hydrogen by photocatalytic water splitting with TiO<sub>2</sub>. Give its advantages.",
+    "page": 29
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Sensors and Corrosion Science",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Sensor Terms and Conductometric Sensor",
+    "q": "Define sensor, transducer and actuator. Explain the conductometric sensor and the estimation of an acid mixture.",
+    "page": 31
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Colorimetric Sensor: Copper in PCBs",
+    "q": "Explain the principle and instrumentation of a colorimetric sensor and the estimation of copper in a PCB.",
+    "page": 32
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Electrochemical Gas Sensors for NO<sub>x</sub> and SO<sub>x</sub>",
+    "q": "Explain the principle, construction and application of electrochemical gas sensors in the detection of NO<sub>x</sub> and SO<sub>x</sub>.",
+    "page": 34
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Glucose Biosensor",
+    "q": "Explain the principle, construction and working of a biosensor for the detection of glucose in biofluids.",
+    "page": 35
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Electrochemical Theory and Types of Corrosion",
+    "q": "Explain the electrochemical theory of corrosion. Explain differential metal and differential aeration corrosion.",
+    "page": 35
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Galvanization, Anodization and Vapour Corrosion Inhibitors",
+    "q": "Explain galvanization and anodization. How do vapour corrosion inhibitors protect computer circuit boards?",
+    "page": 37
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Corrosion Penetration Rate",
+    "q": "Define the corrosion penetration rate. Explain the factors that affect the rate of corrosion. Solve numerical problems.",
+    "page": 39
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Green Materials and E-Waste Management",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Green Chemistry and Green Solvents",
+    "q": "What is green chemistry? Explain the properties and applications of green solvents for server heat management.",
+    "page": 41
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Glycerol Trioleate",
+    "q": "Describe the synthesis and properties of glycerol trioleate and its uses in IT infrastructure.",
+    "page": 42
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Green Synthesis of ZnO Nanoparticles",
+    "q": "Describe the green synthesis of ZnO nanoparticles and their uses in RFID and IoNT applications.",
+    "page": 43
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Biomaterials: PLA and PEG",
+    "q": "What are biomaterials? Describe the synthesis and properties of PLA and PEG and their uses in touch-screen applications.",
+    "page": 44
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Alginate Hydrogel",
+    "q": "Describe the synthesis and properties of alginate hydrogel and its uses in brain-computer interfaces.",
+    "page": 45
+   },
+   {
+    "id": "m5-q6",
+    "topic": "E-Waste: Sources, Composition and Effects",
+    "q": "What is e-waste? Explain its sources, composition and effects on the environment and human health.",
+    "page": 46
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Artificial Intelligence and Bioleaching of Gold",
+    "q": "Explain the role of artificial intelligence in e-waste management. Explain the extraction of gold from e-waste by bioleaching.",
+    "page": 47
+   }
+  ]
+ }
+]

@@ -115,6 +115,44 @@ The product is washed, neutralised and purified. Using a lipase enzyme is greene
 
 **Synthesis:**
 
+:::fig From the plant to PLA and 3D printing
+type: draw
+size: 460 113.6
+poly 8 59.6 78 59.6 78 89.6 8 89.6 thin fill=green
+text 43 77 "maize, sugar cane" center bold size=6.4
+text 43 65.5 "starch, sugar" center size=6
+arrow 79 74.6 89 74.6 red
+poly 90 59.6 160 59.6 160 89.6 90 89.6 thin fill=cream
+text 125 77 "lactic acid" center bold size=6.4
+text 125 65.5 "fermentation" center size=6
+arrow 161 74.6 171 74.6 red
+poly 172 59.6 242 59.6 242 89.6 172 89.6 thin fill=lav
+text 207 77 "lactide" center bold size=6.4
+text 207 65.5 "ring, H_{2}O leaves" center size=6
+arrow 243 74.6 253 74.6 red
+poly 254 59.6 324 59.6 324 89.6 254 89.6 thin fill=pink
+text 289 77 "PLA" center bold size=6.4
+text 289 65.5 "tin octoate, 180 °C" center size=6
+text 166 35 "[ − O − CH(CH_{3}) − CO − ]_{n}" center bold size=7.8
+text 166 21 "repeating unit of PLA" center size=6.6
+poly 348 19.6 448 19.6 448 25.6 348 25.6 thin fill=grey
+poly 372 25.6 424 25.6 424 31.6 372 31.6 thin fill=cream
+poly 372 31.6 424 31.6 424 37.6 372 37.6 thin fill=cream
+poly 372 37.6 424 37.6 424 43.6 372 43.6 thin fill=cream
+poly 372 43.6 424 43.6 424 49.6 372 49.6 thin fill=cream
+poly 372 49.6 404 49.6 404 55.6 372 55.6 thin fill=cream
+poly 398 67.6 410 67.6 406 57.6 402 57.6 thin fill=grey
+poly 398 67.6 410 67.6 410 81.6 398 81.6 thin fill=pink
+pline 404.0 81.6 404.0 99.6 428.0 107.6 gold
+line 408 75.6 422 81.6 thin
+dot 408.0 75.6
+text 425 79 "nozzle" left size=6.8
+line 426 106.6 432 98.6 thin
+dot 426.0 106.6
+text 435 96 "thread" left size=6.8
+text 398 7 "layer by layer" center bold size=6.8
+:::
+
 1. **Lactic acid** (CH_{3}CH(OH)COOH) is produced by **fermentation** of sugars from corn starch, sugarcane or cassava.
 2. **Route 1, direct polycondensation:** heating lactic acid removes water to give PLA, but only of **low molecular weight**.
 3. **Route 2, ring-opening polymerisation (industrial):** lactic acid is first converted into its cyclic dimer, **lactide**. Lactide is then polymerised by **ring-opening polymerisation** using **tin(II) octoate (stannous octoate)** catalyst at about 140-180 °C, giving **high-molecular-weight PLA**: **n (lactide) → [−O−CH(CH_{3})−CO−]_{2n}**
@@ -149,6 +187,12 @@ The molecular weight is controlled by the ratio of ethylene oxide to initiator.
 **Properties:** very **high water content** (above 90%), **soft and tissue-like**, **biocompatible and biodegradable**, gels under **mild conditions** (room temperature, no toxic chemicals), **ionically conductive**, transparent, tunable mechanical properties; the gel can be dissolved by removing Ca^{2+} (with chelators).
 
 **Uses in brain-computer interfaces (BCIs):** a BCI records electrical signals from the brain (or stimulates it) and connects them to a computer. Hard metal or silicon electrodes damage soft brain tissue and cause inflammation and scarring. Alginate hydrogels are used as **soft coatings and interface layers** on neural electrodes and implants: they **match the softness of brain tissue**, conduct ions between tissue and electrode, reduce inflammation, can **release anti-inflammatory drugs** locally, and are used in **gel EEG electrodes** on the scalp for comfortable, low-impedance recording.
+
+| Biomaterial | Source / synthesis | Key properties | Smart-device use |
+|---|---|---|---|
+| PLA | Lactic acid from fermented sugar → lactide → ring-opening polymerisation | Biodegradable, transparent, rigid, piezoelectric (PLLA) | Biodegradable touch-sensor films, pressure-sensing panels, casings |
+| PEG | Ring-opening polymerisation of ethylene oxide | Water-soluble, biocompatible, hydrophilic, ion-conducting | Anti-smudge coatings, ionic hydrogel touch panels, polymer electrolytes |
+| Alginate hydrogel | Sodium alginate (seaweed) cross-linked by Ca^{2+} | Soft, >90% water, biocompatible, ionically conductive | Neural interfaces and EEG electrodes for BCIs |
 
 # 5.3 E-Waste Management
 
@@ -248,11 +292,6 @@ Gold present = 250 g/t × 0.002 t = 0.5 g;  recovered = 0.5 × 0.80 = **0.4 g**
 (For comparison, about 400 kg of typical gold ore at 1 g/t would be needed to give the same 0.4 g.)
 :::
 
-| Biomaterial | Source / synthesis | Key properties | Smart-device use |
-|---|---|---|---|
-| PLA | Lactic acid from fermented sugar → lactide → ring-opening polymerisation | Biodegradable, transparent, rigid, piezoelectric (PLLA) | Biodegradable touch-sensor films, pressure-sensing panels, casings |
-| PEG | Ring-opening polymerisation of ethylene oxide | Water-soluble, biocompatible, hydrophilic, ion-conducting | Anti-smudge coatings, ionic hydrogel touch panels, polymer electrolytes |
-| Alginate hydrogel | Sodium alginate (seaweed) cross-linked by Ca^{2+} | Soft, >90% water, biocompatible, ionically conductive | Neural interfaces and EEG electrodes for BCIs |
 
 ## 5.3.7 Practice questions (with short answers)
 

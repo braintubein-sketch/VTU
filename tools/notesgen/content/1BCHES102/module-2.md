@@ -23,13 +23,69 @@ syllabus: Quantum dots: introduction, size-dependent properties - quantum confin
 
 The second term (confinement) varies as 1/R^{2} and dominates for small dots. So smaller dots absorb and emit **shorter wavelengths**: CdSe dots of about 2 nm emit **blue**, about 3 nm green, about 4-5 nm yellow-orange and about 6 nm **red** light, although bulk CdSe (E_{g} = 1.74 eV) emits in the near infrared.
 
-:::fig Size of CdSe quantum dots and their emission colour
-type: cards
-cols: 4
-About 2 nm | largest band gap; blue emission | blue
-About 3 nm | green emission | green
-About 4-5 nm | yellow to orange emission | cream
-About 6 nm | smallest band gap; red emission | pink
+:::fig CdSe dots: the smaller the dot, the larger the gap
+type: draw
+size: 460 137.6
+circle 44.0 111.6 5.0 thin fill=blue
+line 26.0 79.6 62.0 79.6 navy
+line 26.0 27.6 62.0 27.6 navy
+arrow 44.0 79.6 44.0 27.6 red
+text 48.0 51 "" left size=6.2
+text 44.0 7 "2 nm: blue" center bold size=6.4
+line 26.0 83.6 62.0 83.6 thin
+line 26.0 23.6 62.0 23.6 thin
+line 26.0 87.6 62.0 87.6 thin
+line 26.0 19.6 62.0 19.6 thin
+circle 98.0 111.6 8.0 thin fill=green
+line 80.0 74.6 116.0 74.6 navy
+line 80.0 32.6 116.0 32.6 navy
+arrow 98.0 74.6 98.0 32.6 red
+text 102.0 51 "" left size=6.2
+text 98.0 7 "3 nm: green" center bold size=6.4
+line 80.0 78.6 116.0 78.6 thin
+line 80.0 28.6 116.0 28.6 thin
+line 80.0 82.6 116.0 82.6 thin
+line 80.0 24.6 116.0 24.6 thin
+circle 152.0 111.6 12.0 thin fill=cream
+line 134.0 70.6 170.0 70.6 navy
+line 134.0 36.6 170.0 36.6 navy
+arrow 152.0 70.6 152.0 36.6 red
+text 156.0 51 "" left size=6.2
+text 152.0 7 "4.5 nm: yellow" center bold size=6.4
+line 134.0 74.6 170.0 74.6 thin
+line 134.0 32.6 170.0 32.6 thin
+line 134.0 78.6 170.0 78.6 thin
+line 134.0 28.6 170.0 28.6 thin
+circle 206.0 111.6 16.0 thin fill=pink
+line 188.0 66.6 224.0 66.6 navy
+line 188.0 40.6 224.0 40.6 navy
+arrow 206.0 66.6 206.0 40.6 red
+text 210.0 51 "" left size=6.2
+text 206.0 7 "6 nm: red" center bold size=6.4
+line 188.0 70.6 224.0 70.6 thin
+line 188.0 36.6 224.0 36.6 thin
+line 188.0 74.6 224.0 74.6 thin
+line 188.0 32.6 224.0 32.6 thin
+circle 260.0 111.6 20.0 thin fill=grey
+line 242.0 62.6 278.0 62.6 navy
+line 242.0 44.6 278.0 44.6 navy
+arrow 260.0 62.6 260.0 44.6 red
+text 264.0 51 "" left size=6.2
+text 260.0 7 "bulk" center bold size=6.4
+poly 242.0 62.6 278.0 62.6 278.0 78.6 242.0 78.6 thin fill=blue
+poly 242.0 28.6 278.0 28.6 278.0 44.6 242.0 44.6 thin fill=cream
+arrow 322.0 35.6 450.0 35.6 navy
+arrow 322.0 35.6 322.0 109.6 navy
+text 386.0 24 "wavelength" center size=6.8
+text 322.0 114 "light" center size=6.8
+pline 326.0 37.7 327.0 37.8 328.0 37.9 329.0 38.2 330.0 38.7 331.0 39.6 332.0 40.9 333.0 42.8 334.0 45.7 335.0 49.5 336.0 54.4 337.0 60.4 338.0 67.3 339.0 74.8 340.0 82.3 341.0 89.2 342.0 94.7 343.0 98.3 344.0 99.6 345.0 98.3 346.0 94.7 347.0 89.2 348.0 82.3 349.0 74.8 350.0 67.3 351.0 60.4 352.0 54.4 353.0 49.5 354.0 45.7 355.0 42.8 356.0 40.9 357.0 39.6 358.0 38.7 359.0 38.2 360.0 37.9 361.0 37.8 362.0 37.7 blue
+pline 354.0 37.7 355.0 37.8 356.0 37.9 357.0 38.2 358.0 38.7 359.0 39.6 360.0 40.9 361.0 42.8 362.0 45.7 363.0 49.5 364.0 54.4 365.0 60.4 366.0 67.3 367.0 74.8 368.0 82.3 369.0 89.2 370.0 94.7 371.0 98.3 372.0 99.6 373.0 98.3 374.0 94.7 375.0 89.2 376.0 82.3 377.0 74.8 378.0 67.3 379.0 60.4 380.0 54.4 381.0 49.5 382.0 45.7 383.0 42.8 384.0 40.9 385.0 39.6 386.0 38.7 387.0 38.2 388.0 37.9 389.0 37.8 390.0 37.7 navy
+pline 382.0 37.7 383.0 37.8 384.0 37.9 385.0 38.2 386.0 38.7 387.0 39.6 388.0 40.9 389.0 42.8 390.0 45.7 391.0 49.5 392.0 54.4 393.0 60.4 394.0 67.3 395.0 74.8 396.0 82.3 397.0 89.2 398.0 94.7 399.0 98.3 400.0 99.6 401.0 98.3 402.0 94.7 403.0 89.2 404.0 82.3 405.0 74.8 406.0 67.3 407.0 60.4 408.0 54.4 409.0 49.5 410.0 45.7 411.0 42.8 412.0 40.9 413.0 39.6 414.0 38.7 415.0 38.2 416.0 37.9 417.0 37.8 418.0 37.7 gold
+pline 410.0 37.7 411.0 37.8 412.0 37.9 413.0 38.2 414.0 38.7 415.0 39.6 416.0 40.9 417.0 42.8 418.0 45.7 419.0 49.5 420.0 54.4 421.0 60.4 422.0 67.3 423.0 74.8 424.0 82.3 425.0 89.2 426.0 94.7 427.0 98.3 428.0 99.6 429.0 98.3 430.0 94.7 431.0 89.2 432.0 82.3 433.0 74.8 434.0 67.3 435.0 60.4 436.0 54.4 437.0 49.5 438.0 45.7 439.0 42.8 440.0 40.9 441.0 39.6 442.0 38.7 443.0 38.2 444.0 37.9 445.0 37.8 446.0 37.7 red
+text 344.0 103 "2" center size=6.4
+text 372.0 103 "3" center size=6.4
+text 400.0 103 "4.5" center size=6.4
+text 428.0 103 "6 nm" center size=6.4
 :::
 
 **(c) Surface-to-volume ratio.** For a spherical particle of radius r, **surface area / volume = 4πr^{2}/((4/3)πr^{3}) = 3/r**. As the particle gets smaller, a much larger fraction of its atoms lie on the **surface**: in a 2 nm dot roughly half the atoms are surface atoms. Consequences:
@@ -95,12 +151,68 @@ Purify | precipitate, centrifuge, redisperse | grey
 4. **Reduction at the counter electrode:** the electrons reduce the oxidised polysulfide: S_{n}^{2−} + 2e^{−} → S_{n−1}^{2−} + S^{2−}.
 5. **Regeneration of the QD:** the holes left in the QDs are filled by oxidising sulfide ions: S^{2−} + 2h^{+} → S, which joins polysulfide. The QDs are regenerated and the cycle repeats.
 
-:::fig Working of a quantum dot sensitised solar cell
-type: flow
-Sunlight on QD | electron-hole pair formed | cream
-Electron into TiO2 | travels to FTO and external load | blue
-Counter electrode | reduces polysulfide | green
-QD regenerated | sulfide fills the hole; cycle repeats | pink
+:::fig Quantum dot sensitised solar cell
+type: draw
+size: 460 124
+poly 60 27.6 74 27.6 74 97.6 60 97.6 thin fill=blue
+poly 190 27.6 204 27.6 204 97.6 190 97.6 thin fill=grey
+poly 74 27.6 190 27.6 190 97.6 74 97.6 thin fill=white
+circle 82.0 35.6 6.4 thin fill=cream
+circle 95.0 35.6 6.4 thin fill=cream
+circle 108.0 35.6 6.4 thin fill=cream
+circle 121.0 35.6 6.4 thin fill=cream
+circle 86.0 49 6.4 thin fill=cream
+circle 99.0 49 6.4 thin fill=cream
+circle 112.0 49 6.4 thin fill=cream
+circle 125.0 49 6.4 thin fill=cream
+circle 82.0 62.4 6.4 thin fill=cream
+circle 95.0 62.4 6.4 thin fill=cream
+circle 108.0 62.4 6.4 thin fill=cream
+circle 121.0 62.4 6.4 thin fill=cream
+circle 86.0 75.8 6.4 thin fill=cream
+circle 99.0 75.8 6.4 thin fill=cream
+circle 112.0 75.8 6.4 thin fill=cream
+circle 125.0 75.8 6.4 thin fill=cream
+circle 82.0 89.2 6.4 thin fill=cream
+circle 95.0 89.2 6.4 thin fill=cream
+circle 108.0 89.2 6.4 thin fill=cream
+circle 121.0 89.2 6.4 thin fill=cream
+circle 126.0 39.6 2.6 thin fill=pink
+circle 130.0 53.6 2.6 thin fill=pink
+circle 128.0 66.6 2.6 thin fill=pink
+circle 130.0 80.6 2.6 thin fill=pink
+circle 126.0 91.6 2.6 thin fill=pink
+circle 96.0 95.6 2.6 thin fill=pink
+circle 112.0 31.6 2.6 thin fill=pink
+line 96 62.6 90 109.6 thin
+dot 96.0 62.6
+text 90 112 "TiO_{2}" center size=6.8
+line 130 80.6 148 109.6 thin
+dot 130.0 80.6
+text 148 112 "quantum dot" center size=6.8
+text 162 59 "S^{2−}/S_{n}^{2−}" center size=6.8
+text 67 13 "FTO" center size=6.6
+text 197 13 "Cu_{2}S" center size=6.6
+text 132 13 "electrolyte" center size=6.6
+arrow 22 47.6 56 47.6 gold
+arrow 22 62.6 56 62.6 gold
+arrow 22 77.6 56 77.6 gold
+text 38 83 "sunlight" center size=6.6
+line 268 73.6 312 73.6 navy
+text 290 60 "TiO_{2} CB" center size=6.4
+line 330 87.6 366 87.6 navy
+line 330 33.6 366 33.6 navy
+text 348 94 "QD: CB" center size=6.4
+text 348 21 "QD: VB" center size=6.4
+arrow 348 36.6 348 84.6 gold
+text 352 47 "hν" left size=7
+arrow 330 86.6 312 75.6 red
+text 318 87 "e^{−}" center size=7
+line 390 51.6 428 51.6 navy
+text 409 39 "S^{2−}/S_{n}^{2−}" center size=6.4
+arrow 390 49.6 367 35.6 red
+text 384 31 "e^{−}" center size=7
+text 338 7 "energy levels" center bold size=6.8
 :::
 
 **Advantages:** band gap (and hence absorbed light) **tunable by dot size**; very high light absorption; possibility of **multiple exciton generation** (one high-energy photon creating more than one electron-hole pair), which raises the theoretical efficiency limit; low-cost solution processing. Laboratory efficiencies above 15% have been reported. **Limitations:** stability of the electrolyte and QDs, toxicity of cadmium and lead. **Applications:** low-cost and flexible photovoltaics, building-integrated PV, power for portable electronics and sensors.
@@ -116,6 +228,22 @@ Polymerisation is of two main kinds: **addition (chain-growth)** polymerisation,
 ## 2.2.2 Number-average and weight-average molecular weight
 
 A polymer sample contains chains of **different lengths**, so its molecular weight is an **average**.
+
+:::fig Chains of different length in a polymer
+type: draw
+size: 460 123
+arrow 90 18.6 360 18.6 navy
+arrow 90 18.6 90 106.6 navy
+text 225 7 "molecular weight M_{i}" center size=6.8
+text 90 111 "number of chains" center size=6.8
+poly 90 18.6 90 18.6 92.5 19.2 95 20.7 97.5 23.1 100 26 102.5 29.5 105 33.3 107.5 37.3 110 41.4 112.5 45.6 115 49.8 117.5 53.9 120 57.9 122.5 61.8 125 65.4 127.5 68.9 130 72.1 132.5 75.1 135 77.9 137.5 80.4 140 82.7 142.5 84.7 145 86.4 147.5 88 150 89.3 152.5 90.3 155 91.2 157.5 91.8 160 92.3 162.5 92.5 165 92.6 167.5 92.5 170 92.3 172.5 91.9 175 91.4 177.5 90.8 180 90 182.5 89.2 185 88.3 187.5 87.2 190 86.1 192.5 85 195 83.8 197.5 82.5 200 81.2 202.5 79.9 205 78.5 207.5 77.1 210 75.7 212.5 74.2 215 72.8 217.5 71.3 220 69.9 222.5 68.4 225 67 227.5 65.6 230 64.2 232.5 62.8 235 61.4 237.5 60 240 58.7 242.5 57.3 245 56 247.5 54.8 250 53.5 252.5 52.3 255 51.1 257.5 49.9 260 48.8 262.5 47.7 265 46.6 267.5 45.5 270 44.5 272.5 43.5 275 42.6 277.5 41.6 280 40.7 282.5 39.8 285 39 287.5 38.2 290 37.4 292.5 36.6 295 35.9 297.5 35.1 300 34.5 302.5 33.8 305 33.1 307.5 32.5 310 31.9 312.5 31.4 315 30.8 317.5 30.3 320 29.8 322.5 29.3 325 28.8 327.5 28.3 330 27.9 332.5 27.5 335 27.1 337.5 26.7 340 26.3 340 18.6 thin fill=blue
+line 200 18.6 200 104.6 red
+text 200 108 "M_{n}" center bold size=7.4
+line 237.5 18.6 237.5 104.6 gold
+text 237.5 108 "M_{w}" center bold size=7.4
+text 286 82 "long chains count more in M_{w}" left size=6.8
+text 286 70 "PDI = M_{w}/M_{n}" left size=6.8
+:::
 
 **Number-average molecular weight** (each molecule counts equally; measured by osmometry and end-group analysis):
 
@@ -238,6 +366,82 @@ Most polymers are insulators, but polymers with a **conjugated backbone** (alter
 ## 2.3.2 Synthesis of polyaniline
 
 Polyaniline is prepared by **chemical oxidative polymerisation** of aniline:
+
+:::fig Doping of polyaniline with acid (simplified)
+type: draw
+size: 460 116
+pline 63.0 90.6 57.5 100.1 46.5 100.1 41.0 90.6 46.5 81.1 57.5 81.1 63.0 90.6 navy
+line 60.4 91.2 56.8 97.6 navy
+line 47.2 97.6 43.6 91.2 navy
+line 48.3 83 55.7 83 navy
+line 63 90.6 77 90.6 navy
+text 83 88 "N" center bold size=7.4
+line 89 90.6 103 90.6 navy
+line 83 95.6 83 101.6 navy
+text 83 104 "H" center size=6.8
+pline 125.0 90.6 119.5 100.1 108.5 100.1 103.0 90.6 108.5 81.1 119.5 81.1 125.0 90.6 navy
+line 122.4 91.2 118.8 97.6 navy
+line 109.2 97.6 105.6 91.2 navy
+line 110.3 83 117.7 83 navy
+line 125 90.6 139 90.6 navy
+text 145 88 "N" center bold size=7.4
+line 151 90.6 165 90.6 navy
+pline 187.0 90.6 181.5 100.1 170.5 100.1 165.0 90.6 170.5 81.1 181.5 81.1 187.0 90.6 navy
+line 184.4 91.2 180.8 97.6 navy
+line 171.2 97.6 167.6 91.2 navy
+line 172.3 83 179.7 83 navy
+line 187 90.6 201 90.6 navy
+text 207 88 "N" center bold size=7.4
+line 213 90.6 227 90.6 navy
+line 207 95.6 207 101.6 navy
+text 207 104 "H" center size=6.8
+pline 249.0 90.6 243.5 100.1 232.5 100.1 227.0 90.6 232.5 81.1 243.5 81.1 249.0 90.6 navy
+line 246.4 91.2 242.8 97.6 navy
+line 233.2 97.6 229.6 91.2 navy
+line 234.3 83 241.7 83 navy
+pline 63.0 40.6 57.5 50.1 46.5 50.1 41.0 40.6 46.5 31.1 57.5 31.1 63.0 40.6 navy
+line 60.4 41.2 56.8 47.6 navy
+line 47.2 47.6 43.6 41.2 navy
+line 48.3 33 55.7 33 navy
+line 63 40.6 77 40.6 navy
+text 83 38 "N" center bold size=7.4
+line 89 40.6 103 40.6 navy
+line 83 45.6 83 51.6 navy
+text 83 54 "H" center size=6.8
+pline 125.0 40.6 119.5 50.1 108.5 50.1 103.0 40.6 108.5 31.1 119.5 31.1 125.0 40.6 navy
+line 122.4 41.2 118.8 47.6 navy
+line 109.2 47.6 105.6 41.2 navy
+line 110.3 33 117.7 33 navy
+line 125 40.6 139 40.6 navy
+text 145 38 "N" center bold size=7.4
+line 151 40.6 165 40.6 navy
+line 145 45.6 145 51.6 navy
+text 145 54 "H" center size=6.8
+pline 187.0 40.6 181.5 50.1 170.5 50.1 165.0 40.6 170.5 31.1 181.5 31.1 187.0 40.6 navy
+line 184.4 41.2 180.8 47.6 navy
+line 171.2 47.6 167.6 41.2 navy
+line 172.3 33 179.7 33 navy
+line 187 40.6 201 40.6 navy
+text 207 38 "N" center bold size=7.4
+line 213 40.6 227 40.6 navy
+line 207 45.6 207 51.6 navy
+text 207 54 "H" center size=6.8
+pline 249.0 40.6 243.5 50.1 232.5 50.1 227.0 40.6 232.5 31.1 243.5 31.1 249.0 40.6 navy
+line 246.4 41.2 242.8 47.6 navy
+line 233.2 47.6 229.6 41.2 navy
+line 234.3 33 241.7 33 navy
+text 91 46 "+" center bold size=7.4
+text 83 25 "Cl^{−}" center bold size=7
+text 215 46 "+" center bold size=7.4
+text 207 25 "Cl^{−}" center bold size=7
+text 290 88 "emeraldine base (blue): insulator" left size=6.8
+text 290 42 "emeraldine salt (green): conductor" left size=6.8
+text 290 32 "positive charge moves along the chain" left size=6.8
+arrow 146 72.6 146 60.6 red
+text 152 64 "HCl" left size=7
+arrow 60 16.6 220 16.6 red
+text 140 7 "movement of the polaron" center size=6.6
+:::
 
 1. Aniline is dissolved in **1 M hydrochloric acid** (which also acts as the dopant) and cooled to **0-5 °C** in an ice bath.
 2. An oxidant, **ammonium persulfate (NH_{4})_{2}S_{2}O_{8}**, dissolved in 1 M HCl, is added slowly with stirring.

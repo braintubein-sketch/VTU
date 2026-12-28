@@ -62,11 +62,32 @@ E_{cell} = E_{right} − E_{left} = [E° + (0.0591/n) log C_{2}] − [E° + (0.0
 The emf is positive only if C_{2} > C_{1}: the electrode in the **more concentrated** solution is the **cathode**. E° does not appear, since both electrodes are the same.
 
 :::fig Copper concentration cell
-type: flow
-Anode: Cu in dilute CuSO4 (C1) | Cu → Cu2+ + 2e−; C1 rises | blue
-External circuit and salt bridge | electrons flow dilute to concentrated | cream
-Cathode: Cu in concentrated CuSO4 (C2) | Cu2+ + 2e− → Cu; C2 falls | green
-Stops | when C1 = C2, emf = 0 | pink
+type: draw
+size: 460 146
+poly 61 22.6 145 22.6 145 69.6 61 69.6 thin fill=cream
+pline 57.0 89.6 60.0 87.6 60.0 21.6 146.0 21.6 146.0 87.6 149.0 89.6 navy
+poly 85.5 31.6 94.5 31.6 94.5 105.6 85.5 105.6 thin fill=pink
+text 103 7 "C_{1}: dilute" center bold size=6.8
+text 72 55 "Cu^{2+}" center size=6.8
+poly 231 22.6 315 22.6 315 69.6 231 69.6 thin fill=blue
+pline 227.0 89.6 230.0 87.6 230.0 21.6 316.0 21.6 316.0 87.6 319.0 89.6 navy
+poly 281.5 31.6 290.5 31.6 290.5 105.6 281.5 105.6 thin fill=pink
+text 273 7 "C_{2}: concentrated" center bold size=6.8
+text 302 55 "Cu^{2+}" center size=6.8
+poly 112 45.6 112 85.6 264 85.6 264 45.6 254 45.6 254 76.6 122 76.6 122 45.6 thin fill=cream
+text 188 78.5 "salt bridge" center size=6.4
+pline 90.0 105.6 90.0 123.6 172.0 123.6 navy
+pline 204.0 123.6 286.0 123.6 286.0 105.6 navy
+circle 188.0 123.6 13.0 thin fill=cream
+text 188 121 "V" center bold size=7.4
+arrow 112 129.6 146 129.6 red
+text 129 134 "electrons" center size=6.4
+text 60 95 "anode (−)" right size=6.8
+text 318 95 "cathode (+)" left size=6.8
+text 346 71 "anode: Cu loses 2e^{−}" left size=6.8
+text 346 59 "C_{1} increases" left size=6.8
+text 346 43 "cathode: Cu^{2+} takes 2e^{−}" left size=6.8
+text 346 31 "C_{2} decreases" left size=6.8
 :::
 
 **Applications of concentration cells:** pH measurement (glass electrode), corrosion due to differential aeration (Module 4), oxygen sensors (lambda sensors in cars) and ion-selective electrodes.
@@ -125,12 +146,62 @@ An EV pack of 60 kWh therefore needs about 60,000/185 ≈ 324 such cells.
 
 During **charging**, an external source drives the reactions in reverse: Li^{+} leaves LiCoO_{2} and is intercalated back into graphite.
 
-:::fig Discharge of a lithium-ion battery
-type: flow
-Graphite anode LixC6 | Li+ and electrons released | blue
-Electrolyte and separator | Li+ moves through electrolyte | cream
-External circuit | electrons power the device | green
-LiCoO2 cathode | accepts Li+ and electrons | pink
+:::fig Lithium-ion battery during discharge
+type: draw
+size: 460 140
+poly 60 21.6 300 21.6 300 97.6 60 97.6 thin fill=blue
+line 76 31.6 118 31.6 thick
+circle 90.0 38.6 3.0 thin fill=pink
+line 76 45.6 118 45.6 thick
+circle 104.0 52.6 3.0 thin fill=pink
+line 76 59.6 118 59.6 thick
+circle 90.0 66.6 3.0 thin fill=pink
+line 76 73.6 118 73.6 thick
+circle 104.0 80.6 3.0 thin fill=pink
+line 76 87.6 118 87.6 thick
+poly 242 27.6 284 27.6 284 34.6 242 34.6 thin fill=lav
+circle 256.0 38.2 3.0 thin fill=pink
+poly 242 41.6 284 41.6 284 48.6 242 48.6 thin fill=lav
+circle 268.0 52.2 3.0 thin fill=pink
+poly 242 55.6 284 55.6 284 62.6 242 62.6 thin fill=lav
+circle 256.0 66.2 3.0 thin fill=pink
+poly 242 69.6 284 69.6 284 76.6 242 76.6 thin fill=lav
+circle 268.0 80.2 3.0 thin fill=pink
+poly 242 83.6 284 83.6 284 90.6 242 90.6 thin fill=lav
+poly 62 25.6 70 25.6 70 93.6 62 93.6 thin fill=cream
+poly 290 25.6 298 25.6 298 93.6 290 93.6 thin fill=grey
+line 180 23.6 180 95.6 dash
+line 184 23.6 184 95.6 dash
+circle 140.0 45.6 4.4 thin fill=pink
+text 140 43 "+" center bold size=6
+arrow 147 45.6 172 45.6 red
+arrow 190 45.6 222 45.6 red
+circle 140.0 73.6 4.4 thin fill=pink
+text 140 71 "+" center bold size=6
+arrow 147 73.6 172 73.6 red
+arrow 190 73.6 222 73.6 red
+text 206 81 "Li^{+}" center bold size=7
+pline 66.0 93.6 66.0 117.6 166.0 117.6 navy
+pline 198.0 117.6 294.0 117.6 294.0 93.6 navy
+poly 166 110.6 198 110.6 198 124.6 166 124.6 thin fill=cream
+text 182 115 "load" center size=6.8
+arrow 96 123.6 130 123.6 red
+text 113 128 "electrons" center size=6.6
+text 97 7 "anode: graphite" center bold size=6.8
+text 263 7 "cathode: LiCoO_{2}" center bold size=6.8
+text 182 7 "separator" center size=6.6
+line 64 61.6 40 61.6 thin
+dot 64.0 61.6
+text 37 59 "Cu foil" right size=6.8
+line 296 61.6 322 61.6 thin
+dot 296.0 61.6
+text 325 59 "Al foil" left size=6.8
+line 210 31.6 322 31.6 thin
+dot 210.0 31.6
+text 325 29 "LiPF_{6} in organic solvent" left size=6.8
+text 322 95 "Discharge: Li^{+} goes" left size=6.6
+text 322 85 "from anode to cathode" left size=6.6
+text 322 75 "Charge: back again" left size=6.6
 :::
 
 **Advantages:** high voltage (3.6-3.7 V), **high energy density** (150-270 W h/kg), lightweight, no memory effect, low self-discharge, long cycle life. **Disadvantages:** cost, safety risk (overheating, **thermal runaway**) if overcharged or damaged, needs a battery management system, uses limited resources (lithium, cobalt). **Applications:** mobile phones, laptops, cameras, wearables, **electric vehicles**, e-bikes, power tools, grid energy storage.
@@ -171,6 +242,65 @@ Na^{+} ions travel through the electrolyte from the hard carbon to the cathode w
 ## 3.5.2 Ultra-small asymmetric supercapacitor
 
 A **supercapacitor** stores energy by accumulating ions at the electrode-electrolyte interface:
+
+:::fig Ultra-small asymmetric supercapacitor: comb electrodes and storage of ions
+type: draw
+size: 460 119
+poly 24 17.6 200 17.6 200 101.6 24 101.6 thin fill=white
+poly 24 17.6 200 17.6 200 27.6 24 27.6 thin fill=pink
+poly 24 91.6 200 91.6 200 101.6 24 101.6 thin fill=blue
+poly 36 27.6 48 27.6 48 79.6 36 79.6 thin fill=pink
+poly 57 39.6 69 39.6 69 91.6 57 91.6 thin fill=blue
+poly 78 27.6 90 27.6 90 79.6 78 79.6 thin fill=pink
+poly 99 39.6 111 39.6 111 91.6 99 91.6 thin fill=blue
+poly 120 27.6 132 27.6 132 79.6 120 79.6 thin fill=pink
+poly 141 39.6 153 39.6 153 91.6 141 91.6 thin fill=blue
+poly 162 27.6 174 27.6 174 79.6 162 79.6 thin fill=pink
+poly 183 39.6 195 39.6 195 91.6 183 91.6 thin fill=blue
+text 112 7 "MnO_{2} fingers (+): surface reaction" center size=6.6
+text 112 107 "carbon fingers (−): double layer" center size=6.6
+line 196 33.6 214 33.6 thin
+dot 196.0 33.6
+text 217 31 "gel electrolyte" left size=6.8
+poly 300 23.6 316 23.6 316 95.6 300 95.6 thin fill=pink
+poly 404 23.6 420 23.6 420 95.6 404 95.6 thin fill=blue
+poly 316 23.6 404 23.6 404 95.6 316 95.6 thin fill=cream
+line 360 25.6 360 93.6 dash
+text 308 29 "+" center bold size=7
+circle 323.0 31.6 3.4 thin fill=white
+text 323 29 "−" center bold size=5.6
+text 412 29 "−" center bold size=7
+circle 397.0 31.6 3.4 thin fill=white
+text 397 29 "+" center bold size=5.6
+text 308 43 "+" center bold size=7
+circle 323.0 45.6 3.4 thin fill=white
+text 323 43 "−" center bold size=5.6
+text 412 43 "−" center bold size=7
+circle 397.0 45.6 3.4 thin fill=white
+text 397 43 "+" center bold size=5.6
+text 308 57 "+" center bold size=7
+circle 323.0 59.6 3.4 thin fill=white
+text 323 57 "−" center bold size=5.6
+text 412 57 "−" center bold size=7
+circle 397.0 59.6 3.4 thin fill=white
+text 397 57 "+" center bold size=5.6
+text 308 71 "+" center bold size=7
+circle 323.0 73.6 3.4 thin fill=white
+text 323 71 "−" center bold size=5.6
+text 412 71 "−" center bold size=7
+circle 397.0 73.6 3.4 thin fill=white
+text 397 71 "+" center bold size=5.6
+text 308 85 "+" center bold size=7
+circle 323.0 87.6 3.4 thin fill=white
+text 323 85 "−" center bold size=5.6
+text 412 85 "−" center bold size=7
+circle 397.0 87.6 3.4 thin fill=white
+text 397 85 "+" center bold size=5.6
+text 360 103 "double layer of ions" center size=6.6
+text 360 11 "E = ½CV^{2}" center bold size=7.4
+arrow 350 45.6 330 45.6 red
+arrow 370 73.6 390 73.6 red
+:::
 
 - **Electric double-layer capacitance (EDLC):** ions form a double layer on high-surface-area **carbon** (activated carbon, graphene, CNTs); no chemical reaction, very fast.
 - **Pseudocapacitance:** fast, reversible **surface redox reactions** on metal oxides (MnO_{2}, RuO_{2}) or conducting polymers store more charge.
@@ -238,12 +368,63 @@ Fuel cells are efficient (they are not limited by the Carnot efficiency of heat 
 - At the **anode**, the fuel is oxidised: **2H_{2} + 2O^{2−} → 2H_{2}O + 4e^{−}** (with carbon monoxide: CO + O^{2−} → CO_{2} + 2e^{−})
 - **Overall:** **2H_{2} + O_{2} → 2H_{2}O**. Electrons flow from the anode through the external load to the cathode.
 
-:::fig Solid-oxide fuel cell
-type: flow
-Fuel (H2, CO, CH4) at anode | Ni-YSZ; fuel oxidised, electrons released | blue
-Solid electrolyte YSZ | O2− ions travel from cathode to anode | cream
-Air at cathode | LSM; O2 + 4e− → 2O2− | green
-External load | electrons from anode to cathode | pink
+:::fig Solid oxide fuel cell
+type: draw
+size: 460 137.6
+poly 96 32.6 140 32.6 140 102.6 96 102.6 thin fill=pink
+poly 140 32.6 180 32.6 180 102.6 140 102.6 thin fill=cream
+poly 180 32.6 224 32.6 224 102.6 180 102.6 thin fill=blue
+circle 104.0 40.6 3.2 thin fill=white
+circle 188.0 40.6 3.2 thin fill=white
+circle 118.0 40.6 3.2 thin fill=white
+circle 202.0 40.6 3.2 thin fill=white
+circle 132.0 40.6 3.2 thin fill=white
+circle 216.0 40.6 3.2 thin fill=white
+circle 104.0 57.6 3.2 thin fill=white
+circle 188.0 57.6 3.2 thin fill=white
+circle 118.0 57.6 3.2 thin fill=white
+circle 202.0 57.6 3.2 thin fill=white
+circle 132.0 57.6 3.2 thin fill=white
+circle 216.0 57.6 3.2 thin fill=white
+circle 104.0 74.6 3.2 thin fill=white
+circle 188.0 74.6 3.2 thin fill=white
+circle 118.0 74.6 3.2 thin fill=white
+circle 202.0 74.6 3.2 thin fill=white
+circle 132.0 74.6 3.2 thin fill=white
+circle 216.0 74.6 3.2 thin fill=white
+circle 104.0 91.6 3.2 thin fill=white
+circle 188.0 91.6 3.2 thin fill=white
+circle 118.0 91.6 3.2 thin fill=white
+circle 202.0 91.6 3.2 thin fill=white
+circle 132.0 91.6 3.2 thin fill=white
+circle 216.0 91.6 3.2 thin fill=white
+arrow 178 56.6 142 56.6 red
+arrow 178 78.6 142 78.6 red
+text 160 61 "O^{2−}" center bold size=7.2
+text 160 83 "O^{2−}" center bold size=7.2
+arrow 52 88.6 92 88.6 red
+text 72 93 "H_{2}, CO" center size=6.8
+arrow 92 46.6 52 46.6 navy
+text 70 36 "H_{2}O, CO_{2}" center size=6.6
+arrow 268 88.6 228 88.6 blue
+text 250 93 "air (O_{2})" center size=6.8
+pline 118.0 102.6 118.0 124.6 142.0 124.6 navy
+pline 178.0 124.6 202.0 124.6 202.0 102.6 navy
+poly 142 117.6 178 117.6 178 131.6 142 131.6 thin fill=green
+text 160 122 "load" center size=6.6
+arrow 122 110.6 140 110.6 red
+text 148 108 "e^{−}" left size=6.8
+text 118 18 "anode" center bold size=6.8
+text 160 18 "electrolyte" center bold size=6.8
+text 202 18 "cathode" center bold size=6.8
+text 118 7 "Ni-YSZ" center size=6.4
+text 160 7 "YSZ" center size=6.4
+text 202 7 "LSM" center size=6.4
+text 300 96 "cathode:" left bold size=6.8
+text 300 86 "O_{2} + 4e^{−} gives 2O^{2−}" left size=7
+text 300 68 "anode:" left bold size=6.8
+text 300 58 "2H_{2} + 2O^{2−} gives 2H_{2}O + 4e^{−}" left size=7
+text 300 38 "600 to 1000 °C" left size=7
 :::
 
 **Applications:** stationary power generation for buildings, hospitals and **data centres**; **combined heat and power (CHP)** systems (the hot exhaust is reused, raising total efficiency to 80% or more); auxiliary power units in vehicles and ships; military and remote power. Because of the high temperature, SOFCs can use **natural gas, biogas, CO and other hydrocarbons** directly (internal reforming) and do not need expensive platinum catalysts.
@@ -253,6 +434,50 @@ External load | electrons from anode to cathode | pink
 ## 3.6.3 Solar photovoltaic (PV) cell
 
 **Construction (crystalline silicon cell):**
+
+:::fig Silicon solar cell
+type: draw
+size: 460 129
+poly 70 17.6 250 17.6 250 25.6 70 25.6 thin fill=grey
+poly 70 25.6 250 25.6 250 61.6 70 61.6 thin fill=pink
+poly 70 61.6 250 61.6 250 75.6 70 75.6 thin fill=blue
+poly 70 75.6 250 75.6 250 79.6 70 79.6 thin fill=lav
+poly 84 79.6 92 79.6 92 86.6 84 86.6 thin fill=grey
+poly 120 79.6 128 79.6 128 86.6 120 86.6 thin fill=grey
+poly 156 79.6 164 79.6 164 86.6 156 86.6 thin fill=grey
+poly 192 79.6 200 79.6 200 86.6 192 86.6 thin fill=grey
+poly 228 79.6 236 79.6 236 86.6 228 86.6 thin fill=grey
+line 70 61.6 250 61.6 dash
+arrow 100 113.6 112 83.6 gold
+arrow 136 113.6 148 83.6 gold
+arrow 172 113.6 184 83.6 gold
+arrow 208 113.6 220 83.6 gold
+text 160 117 "sunlight" center size=6.8
+circle 130.0 57.6 3.2 thin fill=blue
+text 130 55 "−" center bold size=5.6
+arrow 130 61.6 130 73.6 red
+circle 146.0 57.6 3.0 thin fill=white
+text 146 55 "+" center bold size=5.6
+arrow 146 53.6 146 31.6 red
+text 180 41 "p-type silicon" center size=6.8
+text 190 66 "n-type silicon" center size=6.8
+text 160 7 "back contact (Al)" center size=6.6
+text 66 83 "metal grid" right size=6.6
+text 66 73 "anti-reflection" right size=6.6
+text 66 61 "junction" right size=6.6
+pline 236.0 86.6 236.0 97.6 296.0 97.6 296.0 73.6 navy
+poly 286 41.6 306 41.6 306 73.6 286 73.6 thin fill=cream
+text 296 55 "load" center size=6.6
+pline 296.0 41.6 296.0 21.6 250.0 21.6 navy
+arrow 260 104.6 284 104.6 red
+text 272 109 "electrons" center size=6.4
+poly 356 79.6 444 79.6 444 95.6 356 95.6 thin fill=blue
+poly 356 21.6 444 21.6 444 37.6 356 37.6 thin fill=pink
+text 400 85 "conduction band" center size=6.4
+text 400 27 "valence band" center size=6.4
+arrow 386 37.6 386 79.6 red
+text 392 56 "hν > E_{g} = 1.12 eV" left size=6.4
+:::
 
 - A thin **n-type** silicon layer (phosphorus-doped emitter) on top of a thicker **p-type** silicon base (boron-doped), forming a **p-n junction** close to the surface.
 - An **anti-reflection coating** (silicon nitride) and a textured surface to reduce reflection.
@@ -283,12 +508,38 @@ Power = 0.20 × 1000 × 1.6 = **320 W**;  Energy = 320 W × 5 h = **1.6 kWh**
 
 TiO_{2} works because its **conduction band** is more negative than the H^{+}/H_{2} level and its **valence band** is more positive than the O_{2}/H_{2}O level, so its electrons can reduce H^{+} and its holes can oxidise water.
 
-:::fig Photocatalytic water splitting on TiO2
-type: flow
-Sunlight (UV) on TiO2 | electron-hole pairs formed | cream
-Holes at TiO2 surface | oxidise water: O2 and H+ | pink
-Electrons at Pt co-catalyst | reduce H+ to H2 | blue
-Products | H2 fuel and O2; no CO2 | green
+:::fig Photocatalytic water splitting with TiO_{2}
+type: draw
+size: 460 110
+poly 188 61.6 187.4 67.1 185.5 72.5 182.5 77.7 178.4 82.6 173.1 87.2 166.9 91.3 159.8 94.9 152 98 143.6 100.4 134.6 102.2 125.4 103.2 116 103.6 106.6 103.2 97.4 102.2 88.4 100.4 80 98 72.2 94.9 65.1 91.3 58.9 87.2 53.6 82.6 49.5 77.7 46.5 72.5 44.6 67.1 44 61.6 44.6 56.1 46.5 50.7 49.5 45.5 53.6 40.6 58.9 36 65.1 31.9 72.2 28.3 80 25.2 88.4 22.8 97.4 21 106.6 20 116 19.6 125.4 20 134.6 21 143.6 22.8 152 25.2 159.8 28.3 166.9 31.9 173.1 36 178.4 40.6 182.5 45.5 185.5 50.7 187.4 56.1 thin fill=cream
+poly 74 79.6 158 79.6 158 85.6 74 85.6 thin fill=blue
+poly 74 35.6 158 35.6 158 41.6 74 41.6 thin fill=pink
+text 116 91 "conduction band" center size=6.4
+text 116 26 "valence band" center size=6.4
+arrow 110 41.6 110 78.6 red
+text 116 58 "3.2 eV" left size=6.8
+circle 110.0 82.6 3.0 thin fill=white
+circle 110.0 38.6 3.0 thin fill=white
+text 122 80 "e^{−}" center size=6.6
+text 122 36 "h^{+}" center size=6.6
+arrow 16 93.6 56 73.6 gold
+text 22 98 "UV light" center size=6.8
+circle 188.0 75.6 8.0 thin fill=grey
+text 188 73 "Pt" center size=6.2
+pline 197.0 81.6 212.0 93.6 navy
+text 216 95 "4H^{+} + 4e^{−}: 2H_{2}" left bold size=7
+pline 184.0 47.6 212.0 35.6 navy
+text 216 29 "2H_{2}O + 4h^{+}: O_{2} + 4H^{+}" left bold size=7
+text 116 7 "TiO_{2} particle in water" center bold size=7
+poly 362 83.6 398 83.6 398 89.6 362 89.6 thin fill=blue
+poly 362 23.6 398 23.6 398 29.6 362 29.6 thin fill=pink
+line 406 77.6 446 77.6 dash
+line 406 47.6 446 47.6 dash
+text 426 81 "H^{+}/H_{2} 0 V" center size=6.4
+text 426 38 "O_{2}/H_{2}O 1.23 V" center size=6.4
+text 380 94 "CB" center size=6.4
+text 380 13 "VB" center size=6.4
+dim 380.0 29.6 380.0 83.6 ""
 :::
 
 **Advantages:** uses only **sunlight and water**, producing a clean fuel whose combustion or fuel-cell use gives only water; **no CO_{2} emission**; TiO_{2} is **cheap, abundant, non-toxic and very stable** (does not corrode in water); simple process at room temperature; hydrogen can store solar energy for later use. **Challenges:** TiO_{2} absorbs only UV light (about 4-5% of sunlight), so efficiency is low; electron-hole **recombination** wastes energy. Research uses **doping** (N, C), dye or quantum-dot sensitisation and **co-catalysts** to extend absorption into visible light and separate charges.

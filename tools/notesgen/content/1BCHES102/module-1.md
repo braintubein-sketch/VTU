@@ -80,6 +80,57 @@ Together | complementary organic circuits and memories | pink
 
 A pentacene memory chip is built from **organic field-effect transistors (OFETs)** whose threshold voltage can be shifted and held, so each transistor stores one bit.
 
+:::fig Pentacene transistor as a memory cell: section and curve
+type: draw
+size: 460 108
+poly 30 21.6 180 21.6 180 37.6 30 37.6 thin fill=blue
+poly 30 37.6 180 37.6 180 49.6 30 49.6 thin fill=green
+poly 30 49.6 180 49.6 180 59.6 30 59.6 thin fill=pink
+poly 30 59.6 180 59.6 180 75.6 30 75.6 thin fill=cream
+poly 40 75.6 80 75.6 80 85.6 40 85.6 thin fill=grey
+poly 130 75.6 170 75.6 170 85.6 130 85.6 thin fill=grey
+text 84 61.5 "+" center bold size=7.4
+text 92.5 61.5 "+" center bold size=7.4
+text 101 61.5 "+" center bold size=7.4
+text 109.5 61.5 "+" center bold size=7.4
+text 118 61.5 "+" center bold size=7.4
+text 126.5 61.5 "+" center bold size=7.4
+circle 42.0 54.6 2.2 thin fill=grey
+circle 58.0 54.6 2.2 thin fill=grey
+circle 74.0 54.6 2.2 thin fill=grey
+circle 90.0 54.6 2.2 thin fill=grey
+circle 106.0 54.6 2.2 thin fill=grey
+circle 122.0 54.6 2.2 thin fill=grey
+circle 138.0 54.6 2.2 thin fill=grey
+circle 154.0 54.6 2.2 thin fill=grey
+circle 170.0 54.6 2.2 thin fill=grey
+arrow 86 70.6 126 70.6 red
+text 60 91 "source (Au)" center size=6.6
+text 150 91 "drain (Au)" center size=6.6
+line 174 67.6 194 79.6 thin
+dot 174.0 67.6
+text 197 77 "pentacene" left size=6.8
+line 174 54.6 194 59.6 thin
+dot 174.0 54.6
+text 197 57 "stored charge" left size=6.8
+line 174 43.6 194 41.6 thin
+dot 174.0 43.6
+text 197 39 "dielectric" left size=6.8
+line 174 29.6 194 23.6 thin
+dot 174.0 29.6
+text 197 21 "gate" left size=6.8
+text 105 7 "holes form the channel" center size=6.6
+arrow 300 29.6 430 29.6 navy
+arrow 300 29.6 300 91.6 navy
+text 365 18 "gate voltage (V)" center size=6.8
+text 300 96 "current" center size=6.8
+pline 310.0 81.6 334.0 75.6 352.0 51.6 364.0 35.6 420.0 33.6 red
+pline 310.0 79.6 320.0 73.6 330.0 51.6 338.0 35.6 364.0 33.6 blue
+arrow 354 59.6 336 59.6 gold
+text 372 61 "charge stored:" left size=6.4
+text 372 51 "curve moves (0 or 1)" left size=6.4
+:::
+
 **Construction (bottom-gate, top-contact OFET memory cell):**
 
 :::fig Layers of a pentacene OFET memory cell (bottom to top)
@@ -132,12 +183,67 @@ Gate electrode and substrate | doped Si, or metal on a flexible plastic film | b
 
 ReRAM is **fast** (switching in nanoseconds), **low-power**, **highly scalable** (cells of a few nanometres), can be stacked in dense **crossbar arrays**, and can store intermediate resistance values, which makes it attractive for **neuromorphic (brain-like) computing** as artificial synapses (memristors).
 
-:::fig Resistive switching in a TiO2 ReRAM cell
-type: flow
-High-resistance state | logic 0; no filament | blue
-SET voltage | oxygen vacancies drift and line up | cream
-Low-resistance state | logic 1; conducting filament | green
-RESET voltage | filament ruptures; back to 0 | pink
+:::fig Switching of a TiO_{2} ReRAM cell
+type: draw
+size: 460 121
+poly 24 89.6 124 89.6 124 101.6 24 101.6 thin fill=grey
+poly 24 43.6 124 43.6 124 89.6 24 89.6 thin fill=cream
+poly 24 31.6 124 31.6 124 43.6 24 43.6 thin fill=grey
+circle 36.0 53.6 2.6 thin fill=pink
+circle 52.0 75.6 2.6 thin fill=pink
+circle 64.0 59.6 2.6 thin fill=pink
+circle 80.0 79.6 2.6 thin fill=pink
+circle 90.0 51.6 2.6 thin fill=pink
+circle 104.0 69.6 2.6 thin fill=pink
+circle 114.0 55.6 2.6 thin fill=pink
+circle 44.0 65.6 2.6 thin fill=pink
+circle 98.0 81.6 2.6 thin fill=pink
+text 74 91 "Pt" center size=6.6
+text 74 33 "Pt" center size=6.6
+text 74 17 "high resistance: 0" center bold size=6.8
+text 74 7 "vacancies spread out" center size=6.2
+arrow 130 66.6 166 66.6 red
+text 148 71 "SET" center size=6.4
+poly 172 89.6 272 89.6 272 101.6 172 101.6 thin fill=grey
+poly 172 43.6 272 43.6 272 89.6 172 89.6 thin fill=cream
+poly 172 31.6 272 31.6 272 43.6 172 43.6 thin fill=grey
+circle 222.0 47.1 2.6 thin fill=pink
+circle 222.0 52.1 2.6 thin fill=pink
+circle 222.0 57.1 2.6 thin fill=pink
+circle 222.0 62.1 2.6 thin fill=pink
+circle 222.0 67.1 2.6 thin fill=pink
+circle 222.0 72.1 2.6 thin fill=pink
+circle 222.0 77.1 2.6 thin fill=pink
+circle 222.0 82.1 2.6 thin fill=pink
+circle 222.0 87.1 2.6 thin fill=pink
+circle 190.0 65.6 2.6 thin fill=pink
+circle 254.0 57.6 2.6 thin fill=pink
+text 222 91 "Pt" center size=6.6
+text 222 33 "Pt" center size=6.6
+text 222 17 "SET: low resistance: 1" center bold size=6.8
+text 222 7 "filament joins the electrodes" center size=6.2
+arrow 278 66.6 314 66.6 red
+text 296 71 "RESET" center size=6.4
+poly 320 89.6 420 89.6 420 101.6 320 101.6 thin fill=grey
+poly 320 43.6 420 43.6 420 89.6 320 89.6 thin fill=cream
+poly 320 31.6 420 31.6 420 43.6 320 43.6 thin fill=grey
+circle 370.0 47.1 2.6 thin fill=pink
+circle 370.0 52.1 2.6 thin fill=pink
+circle 370.0 57.1 2.6 thin fill=pink
+circle 370.0 62.1 2.6 thin fill=pink
+circle 370.0 67.1 2.6 thin fill=pink
+circle 354.0 79.6 2.6 thin fill=pink
+circle 386.0 77.6 2.6 thin fill=pink
+circle 338.0 65.6 2.6 thin fill=pink
+circle 402.0 57.6 2.6 thin fill=pink
+text 370 91 "Pt" center size=6.6
+text 370 33 "Pt" center size=6.6
+text 370 17 "RESET: 0 again" center bold size=6.8
+text 370 7 "filament is broken" center size=6.2
+line 52 75.6 62 111.6 thin
+dot 52.0 75.6
+text 65 109 "oxygen vacancy" left size=6.8
+text 172 109 "TiO_{2} between two Pt electrodes" left size=6.8
 :::
 
 ## 1.2.2 Synthesis of TiO2 nanomaterial by the sol-gel method
@@ -188,6 +294,178 @@ Each pixel is usually made of red, green and blue **sub-pixels** whose brightnes
 ## 1.3.2 Liquid crystals
 
 **Liquid crystals (LCs)** are substances that exist in a state **between the crystalline solid and the isotropic liquid**: they **flow** like a liquid but their molecules keep some **orientational order** like a crystal. This intermediate state is called a **mesophase**. LC molecules are usually **rod-shaped** (calamitic) or **disc-shaped** (discotic), e.g. 4-cyano-4'-pentylbiphenyl (5CB), cholesteryl benzoate.
+
+:::fig Order of the molecules in crystals, liquid crystals and liquids
+type: draw
+size: 460 108.6
+poly 12 34.6 88 34.6 88 102.6 12 102.6 thin fill=white
+text 50 19 "crystal" center bold size=6.8
+line 18 37.6 18 49.6 navy
+line 18 54.2 18 66.2 navy
+line 18 70.8 18 82.8 navy
+line 18 87.4 18 99.4 navy
+line 26 37.6 26 49.6 navy
+line 26 54.2 26 66.2 navy
+line 26 70.8 26 82.8 navy
+line 26 87.4 26 99.4 navy
+line 34 37.6 34 49.6 navy
+line 34 54.2 34 66.2 navy
+line 34 70.8 34 82.8 navy
+line 34 87.4 34 99.4 navy
+line 42 37.6 42 49.6 navy
+line 42 54.2 42 66.2 navy
+line 42 70.8 42 82.8 navy
+line 42 87.4 42 99.4 navy
+line 50 37.6 50 49.6 navy
+line 50 54.2 50 66.2 navy
+line 50 70.8 50 82.8 navy
+line 50 87.4 50 99.4 navy
+line 58 37.6 58 49.6 navy
+line 58 54.2 58 66.2 navy
+line 58 70.8 58 82.8 navy
+line 58 87.4 58 99.4 navy
+line 66 37.6 66 49.6 navy
+line 66 54.2 66 66.2 navy
+line 66 70.8 66 82.8 navy
+line 66 87.4 66 99.4 navy
+line 74 37.6 74 49.6 navy
+line 74 54.2 74 66.2 navy
+line 74 70.8 74 82.8 navy
+line 74 87.4 74 99.4 navy
+line 82 37.6 82 49.6 navy
+line 82 54.2 82 66.2 navy
+line 82 70.8 82 82.8 navy
+line 82 87.4 82 99.4 navy
+poly 101 34.6 177 34.6 177 102.6 101 102.6 thin fill=white
+text 139 19 "smectic" center bold size=6.8
+line 106.7 37.6 105.7 49.6 navy
+line 107.1 54.2 106.3 66.2 navy
+line 105.8 70.8 105.6 82.8 navy
+line 107.9 87.4 108.6 99.4 navy
+line 116.1 37.6 115.4 49.6 navy
+line 115.4 54.2 114.8 66.2 navy
+line 114.5 70.8 113.5 82.8 navy
+line 113.6 87.4 114.7 99.4 navy
+line 123.6 37.6 124.4 49.6 navy
+line 124.3 54.2 123.5 66.2 navy
+line 122.3 70.8 122.6 82.8 navy
+line 123.3 87.4 124.1 99.4 navy
+line 132.7 37.6 131.6 49.6 navy
+line 131.1 54.2 131.5 66.2 navy
+line 131.4 70.8 130.6 82.8 navy
+line 131.4 87.4 130.4 99.4 navy
+line 139.8 37.6 140.8 49.6 navy
+line 139.4 54.2 138.9 66.2 navy
+line 140.1 70.8 140.3 82.8 navy
+line 139.7 87.4 140.6 99.4 navy
+line 147.1 37.6 146.9 49.6 navy
+line 147.4 54.2 147.2 66.2 navy
+line 146.2 70.8 145.7 82.8 navy
+line 148.5 87.4 147.4 99.4 navy
+line 153.5 37.6 153.8 49.6 navy
+line 154.3 54.2 154.4 66.2 navy
+line 155.1 70.8 154.7 82.8 navy
+line 156.9 87.4 156.1 99.4 navy
+line 163.1 37.6 162.4 49.6 navy
+line 163.7 54.2 163.1 66.2 navy
+line 162.3 70.8 162.9 82.8 navy
+line 162.4 87.4 162.5 99.4 navy
+line 172.7 37.6 171.7 49.6 navy
+line 170 54.2 169.3 66.2 navy
+line 171.7 70.8 171.9 82.8 navy
+line 170.4 87.4 170 99.4 navy
+poly 190 34.6 266 34.6 266 102.6 190 102.6 thin fill=white
+text 228 19 "nematic" center bold size=6.8
+line 197.5 40.6 197.2 52.6 navy
+line 196.5 55.1 197.7 67.1 navy
+line 197.5 69.7 200.1 81.5 navy
+line 197.1 84.3 199.8 95.9 navy
+line 206.3 46.6 205 58.6 navy
+line 206.7 61.2 208.3 73 navy
+line 205.1 75.7 207.7 87.5 navy
+line 205.9 90.2 207.8 102 navy
+line 215.7 40.7 213.9 52.5 navy
+line 216.1 55.2 214 67 navy
+line 213.6 69.8 216.3 81.4 navy
+line 216.3 84.3 213.4 95.9 navy
+line 223.9 46.7 221.9 58.5 navy
+line 224.8 61.1 224 73.1 navy
+line 224.6 75.7 222.2 87.5 navy
+line 225 90.1 224.5 102.1 navy
+line 233.1 40.7 230.5 52.5 navy
+line 232.5 55.2 230.5 67 navy
+line 233.8 69.7 231.7 81.5 navy
+line 231.5 84.1 231.5 96.1 navy
+line 239.1 46.8 241.9 58.4 navy
+line 240.2 61.1 240.3 73.1 navy
+line 241.8 75.6 241.3 87.6 navy
+line 242 90.1 241.9 102.1 navy
+line 249.3 40.6 248.8 52.6 navy
+line 248.9 55.1 248.4 67.1 navy
+line 248 69.7 250.2 81.5 navy
+line 250.3 84.1 250.3 96.1 navy
+line 258 46.6 256.5 58.6 navy
+line 258.5 61.2 256.8 73 navy
+line 256.6 75.7 258.7 87.5 navy
+line 258.8 90.2 256.2 102 navy
+poly 279 34.6 355 34.6 355 102.6 279 102.6 thin fill=white
+text 317 19 "cholesteric" center bold size=6.8
+line 282.8 44.6 299.2 44.6 navy
+line 299.8 44.6 316.2 44.6 navy
+line 316.8 44.6 333.2 44.6 navy
+line 333.8 44.6 350.2 44.6 navy
+line 284.9 56.6 297.1 56.6 navy
+line 301.9 56.6 314.1 56.6 navy
+line 318.9 56.6 331.1 56.6 navy
+line 335.9 56.6 348.1 56.6 navy
+line 289.8 68.6 292.2 68.6 navy
+line 306.8 68.6 309.2 68.6 navy
+line 323.8 68.6 326.2 68.6 navy
+line 340.8 68.6 343.2 68.6 navy
+line 284.9 80.6 297.1 80.6 navy
+line 301.9 80.6 314.1 80.6 navy
+line 318.9 80.6 331.1 80.6 navy
+line 335.9 80.6 348.1 80.6 navy
+line 282.8 92.6 299.2 92.6 navy
+line 299.8 92.6 316.2 92.6 navy
+line 316.8 92.6 333.2 92.6 navy
+line 333.8 92.6 350.2 92.6 navy
+poly 368 34.6 444 34.6 444 102.6 368 102.6 thin fill=white
+text 406 19 "liquid" center bold size=6.8
+line 375.9 49.5 378.1 39.7 navy
+line 372.1 61.6 381.9 59.6 navy
+line 376.9 81.6 377.1 71.6 navy
+line 372.2 91.1 381.8 94.1 navy
+line 385.1 49.4 388.1 39.8 navy
+line 382.2 62.9 391 58.3 navy
+line 383.5 80.6 389.7 72.6 navy
+line 383 96.1 390.2 89.1 navy
+line 391.2 44.5 401.2 44.7 navy
+line 394.8 55.8 397.6 65.4 navy
+line 393.1 72.7 399.3 80.5 navy
+line 394.3 97.2 398.1 88 navy
+line 404.3 49.4 407.3 39.8 navy
+line 404.6 65.5 407 55.7 navy
+line 401.4 74.1 410.2 79.1 navy
+line 401.4 95 410.2 90.2 navy
+line 412.5 48.6 418.3 40.6 navy
+line 410.9 62.8 419.9 58.4 navy
+line 412.7 80.8 418.1 72.4 navy
+line 410.4 93 420.4 92.2 navy
+line 420.6 46.9 429.4 42.3 navy
+line 420.8 63.4 429.2 57.8 navy
+line 421.3 73.3 428.7 79.9 navy
+line 423.8 97.5 426.2 87.7 navy
+line 433.9 49.6 435.3 39.6 navy
+line 433.4 55.7 435.8 65.5 navy
+line 434.1 81.6 435.1 71.6 navy
+line 434 97.6 435.2 87.6 navy
+text 50 7 "order in place and direction" center size=6
+text 139 7 "layers" center size=6
+text 228 7 "same direction" center size=6
+text 317 7 "direction turns" center size=6
+text 406 7 "no order" center size=6
+:::
 
 **Classification:**
 
@@ -274,6 +552,48 @@ Anode (transparent) | indium tin oxide (ITO) on glass or plastic | blue
 
 In an **AMOLED** display, every OLED pixel is driven by its own **thin-film transistor (TFT) circuit** (at least a switching TFT, a driving TFT and a storage capacitor) built on the substrate as an **active-matrix backplane**.
 
+:::fig One AMOLED pixel: T1 switches, C keeps the voltage, T2 drives the OLED
+type: draw
+size: 460 117.6
+line 40 99.6 210 99.6 navy
+text 36 97 "scan" right size=6.8
+line 54 19.6 54 111.6 navy
+text 54 7 "data" center size=6.8
+poly 66 65.6 102 65.6 102 83.6 66 83.6 thin fill=blue
+text 84 72 "T1" center bold size=7
+line 84 83.6 84 99.6 navy
+line 54 74.6 66 74.6 navy
+line 102 74.6 144 74.6 navy
+poly 144 65.6 180 65.6 180 83.6 144 83.6 thin fill=green
+text 162 72 "T2" center bold size=7
+line 122 74.6 122 57.6 navy
+line 114 57.6 130 57.6 navy
+line 114 53.6 130 53.6 navy
+line 122 53.6 122 37.6 navy
+text 112 53 "C" right bold size=7
+line 180 74.6 198 74.6 navy
+line 198 74.6 198 57.6 navy
+poly 188 57.6 208 57.6 198 43.6 thin fill=pink
+line 188 43.6 208 43.6 navy
+line 198 43.6 198 31.6 navy
+text 198 21 "cathode" center size=6.4
+arrow 210 53.6 224 61.6 gold
+arrow 210 47.6 224 53.6 gold
+text 228 47 "OLED" left bold size=7
+text 122 27 "supply" center size=6.4
+poly 300 25.6 450 25.6 450 40.6 300 40.6 thin fill=blue
+text 375 30.5 "thin-film transistors on the substrate" center size=6.4
+poly 300 42.6 450 42.6 450 57.6 300 57.6 thin fill=grey
+text 375 47.5 "anode (ITO)" center size=6.4
+poly 300 59.6 450 59.6 450 74.6 300 74.6 thin fill=pink
+text 375 64.5 "organic layers (red, green, blue)" center size=6.4
+poly 300 76.6 450 76.6 450 91.6 300 91.6 thin fill=grey
+text 375 81.5 "cathode" center size=6.4
+poly 300 93.6 450 93.6 450 108.6 300 108.6 thin fill=green
+text 375 98.5 "encapsulation and touch glass" center size=6.4
+text 375 9 "layers of an AMOLED" center bold size=6.8
+:::
+
 - **Construction:** substrate → **TFT backplane** (low-temperature polysilicon or oxide TFTs) → OLED layers (anode, organic layers, cathode) on top of each pixel circuit → **thin-film encapsulation** → touch layer, polariser and cover glass.
 - **Working:** row and column lines select a pixel; the switching TFT charges the storage capacitor to a voltage that sets the brightness; the **driving TFT** then supplies a **steady current** to the OLED for the whole frame, even while other rows are being addressed.
 - In contrast, **passive-matrix OLEDs (PMOLED)** light each row only briefly during scanning, so they need high instantaneous currents and are limited to small, simple displays.
@@ -283,6 +603,80 @@ In an **AMOLED** display, every OLED pixel is driven by its own **thin-film tran
 ## 1.3.6 Quantum Light Emitting Diodes (QLEDs)
 
 **Quantum dots (QDs)** (Module 2) are semiconductor nanocrystals (CdSe, InP, perovskite) that emit **very pure colours** whose wavelength depends on the **size** of the dot. "QLED" is used for two kinds of displays:
+
+:::fig Quantum dots in a QLED and in a backlight film
+type: draw
+size: 460 121
+poly 30 33.6 150 33.6 150 42.6 30 42.6 thin fill=white
+line 146 38.1 164 32.1 thin
+dot 146.0 38.1
+text 167 29.5 "glass" left size=6.8
+poly 30 42.6 150 42.6 150 51.6 30 51.6 thin fill=cream
+line 146 47.1 164 43.5 thin
+dot 146.0 47.1
+text 167 40.9 "ITO anode" left size=6.8
+poly 30 51.6 150 51.6 150 63.6 30 63.6 thin fill=lav
+line 146 57.6 164 56.4 thin
+dot 146.0 57.6
+text 167 53.8 "hole layer" left size=6.8
+poly 30 63.6 150 63.6 150 79.6 30 79.6 thin fill=white
+line 146 71.6 164 72.8 thin
+dot 146.0 71.6
+text 167 70.2 "quantum dots" left size=6.8
+poly 30 79.6 150 79.6 150 91.6 30 91.6 thin fill=green
+line 146 85.6 164 89.2 thin
+dot 146.0 85.6
+text 167 86.6 "ZnO electron layer" left size=6.8
+poly 30 91.6 150 91.6 150 100.6 30 100.6 thin fill=grey
+line 146 96.1 164 102.1 thin
+dot 146.0 96.1
+text 167 99.5 "Al cathode" left size=6.8
+circle 38.0 71.6 5.4 thin fill=pink
+circle 51.0 71.6 5.4 thin fill=pink
+circle 64.0 71.6 5.4 thin fill=pink
+circle 77.0 71.6 5.4 thin fill=pink
+circle 90.0 71.6 5.4 thin fill=pink
+circle 103.0 71.6 5.4 thin fill=pink
+circle 116.0 71.6 5.4 thin fill=pink
+circle 129.0 71.6 5.4 thin fill=pink
+circle 142.0 71.6 5.4 thin fill=pink
+arrow 54 31.6 54 15.6 red
+arrow 90 31.6 90 15.6 red
+arrow 126 31.6 126 15.6 red
+text 90 7 "light" center size=6.6
+text 90 109 "QLED" center bold size=7
+poly 262 31.6 280 31.6 280 39.6 262 39.6 thin fill=blue
+arrow 271 41.6 271 59.6 blue
+poly 292 31.6 310 31.6 310 39.6 292 39.6 thin fill=blue
+arrow 301 41.6 301 59.6 blue
+poly 322 31.6 340 31.6 340 39.6 322 39.6 thin fill=blue
+arrow 331 41.6 331 59.6 blue
+poly 352 31.6 370 31.6 370 39.6 352 39.6 thin fill=blue
+arrow 361 41.6 361 59.6 blue
+poly 382 31.6 400 31.6 400 39.6 382 39.6 thin fill=blue
+arrow 391 41.6 391 59.6 blue
+poly 258 61.6 404 61.6 404 79.6 258 79.6 thin fill=white
+circle 268.0 70.6 5.4 thin fill=pink
+circle 282.5 70.6 3.0 thin fill=green
+circle 297.0 70.6 5.4 thin fill=pink
+circle 311.5 70.6 3.0 thin fill=green
+circle 326.0 70.6 5.4 thin fill=pink
+circle 340.5 70.6 3.0 thin fill=green
+circle 355.0 70.6 5.4 thin fill=pink
+circle 369.5 70.6 3.0 thin fill=green
+circle 384.0 70.6 5.4 thin fill=pink
+circle 398.5 70.6 3.0 thin fill=green
+arrow 271 81.6 271 99.6 blue
+arrow 301 81.6 301 99.6 navy
+arrow 331 81.6 331 99.6 red
+arrow 361 81.6 361 99.6 blue
+arrow 391 81.6 391 99.6 red
+text 410 33 "blue LEDs" left size=6.6
+text 410 68 "dot film" left size=6.6
+text 410 89 "white light" left size=6.6
+text 330 109 "backlight film of a display" center bold size=7
+text 330 15 "small dots: green, large dots: red" center size=6.6
+:::
 
 - **QD-enhanced LCD (commercial "QLED" TVs):** a **blue LED backlight** shines on a **quantum-dot film** containing red- and green-emitting dots; the dots convert part of the blue light into pure red and green, giving a very wide colour range. The image is still formed by an LCD panel.
 - **Electroluminescent QLED (true QD-LED):** quantum dots form the **emissive layer** of an OLED-like stack: anode (ITO) / hole-injection and hole-transport layers / **QD emissive layer** / electron-transport layer (ZnO nanoparticles) / cathode. Injected electrons and holes recombine **inside the quantum dots**, which emit light directly.

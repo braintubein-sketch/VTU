@@ -40,7 +40,7 @@ The **conductance** of an electrolyte solution depends on the **number of ions**
 
 A **conductivity cell** consists of **two platinum electrodes** (platinised, of fixed area and separation) sealed in a glass tube, dipped in the solution and connected to a **conductivity meter** (an AC Wheatstone-bridge circuit that avoids electrolysis). The solution is stirred after each addition of titrant.
 
-## 4.2.3 Estimation of an acid mixture (HCl + CH3COOH)
+## 4.2.3 Estimation of an acid mixture (HCl + CH_{3}COOH)
 
 A known volume of the mixture of a **strong acid (HCl)** and a **weak acid (CH_{3}COOH)** is titrated against standard **NaOH**, recording the conductance after each addition:
 
@@ -48,12 +48,45 @@ A known volume of the mixture of a **strong acid (HCl)** and a **weak acid (CH_{
 - **Region 2 (conductance rises slowly):** NaOH now neutralises the weak acid, converting poorly ionised CH_{3}COOH into fully ionised sodium acetate: CH_{3}COOH + NaOH → CH_{3}COONa + H_{2}O. Conductance **increases slowly** until all acetic acid is neutralised (second break, volume V_{2}).
 - **Region 3 (conductance rises steeply):** excess NaOH adds highly mobile OH^{−} ions; conductance **increases sharply**.
 
-:::fig Conductometric titration of an acid mixture with NaOH
-type: flow
-Start | H+ from HCl gives high conductance | blue
-Up to V1 | H+ replaced by Na+; conductance falls | cream
-V1 to V2 | CH3COOH to CH3COONa; slow rise | green
-After V2 | excess OH−; steep rise | pink
+:::fig Conductometric titration of an acid mixture
+type: draw
+size: 460 137.6
+poly 41 22.6 131 22.6 131 59.6 41 59.6 thin fill=blue
+pline 37.0 81.6 40.0 79.6 40.0 21.6 132.0 21.6 132.0 79.6 135.0 81.6 navy
+poly 64.5 79.6 71.5 79.6 71.5 121.6 64.5 121.6 thin fill=pink
+pline 64.5 131.6 64.5 79.6 66.6 75.6 66.6 67.6 navy
+pline 71.5 131.6 71.5 79.6 69.4 75.6 69.4 67.6 navy
+line 62 74.6 74 74.6 thick
+poly 92 27.6 118 27.6 118 93.6 92 93.6 thin fill=white
+poly 97 33.6 100 33.6 100 47.6 97 47.6 thin fill=grey
+poly 110 33.6 113 33.6 113 47.6 110 47.6 thin fill=grey
+line 98.5 47.6 98.5 105.6 navy
+line 111.5 47.6 111.5 99.6 navy
+pline 98.5 105.6 162.0 105.6 162.0 93.6 navy
+pline 111.5 99.6 152.0 99.6 152.0 93.6 navy
+poly 142 67.6 182 67.6 182 93.6 142 93.6 thin fill=green
+text 162 78 "meter" center bold size=6.8
+line 98 37.6 34 45.6 thin
+dot 98.0 37.6
+text 31 43 "Pt plates" right size=6.8
+line 68 113.6 48 121.6 thin
+dot 68.0 113.6
+text 45 119 "NaOH" right size=6.8
+text 86 7 "HCl + CH_{3}COOH" center size=6.6
+arrow 250 27.6 446 27.6 navy
+arrow 250 27.6 250 115.6 navy
+text 348 16 "volume of NaOH (mL)" center size=6.8
+text 250 120 "conductance" center size=6.8
+line 258 103.6 320 53.6 red
+line 320 53.6 378 63.6 navy
+line 378 63.6 428 107.6 gold
+line 320 27.6 320 53.6 dash
+line 378 27.6 378 63.6 dash
+text 324 32 "V_{1}" left bold size=7
+text 382 32 "V_{2}" left bold size=7
+text 298 87 "HCl" left size=6.8
+text 348 67 "CH_{3}COOH" center size=6.8
+text 396 91 "extra OH^{−}" right size=6.8
 :::
 
 **Calculations:** volume of NaOH for HCl = V_{1}; for CH_{3}COOH = (V_{2} − V_{1}).
@@ -81,6 +114,43 @@ When monochromatic light passes through a coloured solution, part of it is absor
 where I_{0} and I are the incident and transmitted intensities and ε is the **molar absorptivity** (a constant for the substance at a given wavelength). For a fixed cell (l constant), **A ∝ c**: a graph of absorbance against concentration (**calibration curve**) is a straight line through the origin.
 
 ## 4.3.2 Instrumentation
+
+
+:::fig Colorimeter and calibration line
+type: draw
+size: 460 109
+poly 10 50.6 54 50.6 54 82.6 10 82.6 thin fill=cream
+text 32 64 "lamp" center bold size=6.8
+poly 76 50.6 116 50.6 116 82.6 76 82.6 thin fill=lav
+text 96 64 "filter" center bold size=6.8
+poly 138 50.6 172 50.6 172 82.6 138 82.6 thin fill=blue
+text 155 64 "cell" center bold size=6.8
+poly 194 50.6 242 50.6 242 82.6 194 82.6 thin fill=pink
+text 218 64 "photocell" center bold size=6.8
+poly 264 50.6 308 50.6 308 82.6 264 82.6 thin fill=green
+text 286 64 "meter" center bold size=6.8
+arrow 55 66.6 75 66.6 gold
+arrow 117 66.6 137 66.6 gold
+arrow 173 66.6 193 66.6 gold
+arrow 243 66.6 263 66.6 navy
+text 127 73 "I_{0}" center size=6.8
+text 183 73 "I" center size=6.8
+dim 138.0 42.6 172.0 42.6 ""
+text 155 32 "l" center size=7
+text 155 14 "A = log(I_{0}/I) = εcl" center bold size=7.4
+arrow 346 18.6 450 18.6 navy
+arrow 346 18.6 346 92.6 navy
+text 398 7 "copper (mg)" center size=6.8
+text 346 97 "absorbance A" center size=6.8
+line 346 18.6 438 82.6 red
+circle 363.0 30.4 2.2 thin fill=pink
+circle 380.0 42.3 2.2 thin fill=pink
+circle 397.0 54.1 2.2 thin fill=pink
+circle 414.0 65.9 2.2 thin fill=pink
+circle 431.0 77.7 2.2 thin fill=pink
+pline 346.0 58.6 403.5 58.6 403.5 18.6 dash
+text 408 50 "sample" left size=6.4
+:::
 
 | Component | Function |
 |---|---|
@@ -194,14 +264,37 @@ When a metal is in contact with moisture or an electrolyte, small **galvanic cel
 
 The **anode corrodes**; the cathode is protected. Corrosion is faster when the anode area is **small** compared with the cathode area.
 
-:::fig Electrochemical corrosion of iron
-type: hub
-lefttitle: Anodic area
-righttitle: Cathodic area
-left: Fe → Fe2+ + 2e−
-center: Electrons flow through the metal | anode to cathode | cream
-center: Ions meet in the moisture film | Fe2+ + 2OH− → Fe(OH)2 → rust | green
-right: O2 + 2H2O + 4e− → 4OH−
+:::fig Iron below a water drop: anode in the middle, cathode at the edge
+type: draw
+size: 460 113
+poly 30 17.6 260 17.6 260 49.6 30 49.6 thin fill=grey
+poly 60 49.6 68.5 57.8 77 62.8 85.5 66.9 94 70.3 102.5 73.1 111 75.5 119.5 77.3 128 78.6 136.5 79.3 145 79.6 153.5 79.3 162 78.6 170.5 77.3 179 75.5 187.5 73.1 196 70.3 204.5 66.9 213 62.8 221.5 57.8 230 49.6 thin fill=blue
+poly 122 49.6 122 49.6 125.8 47.3 129.7 45.1 133.5 43.2 137.3 41.8 141.2 40.9 145 40.6 148.8 40.9 152.7 41.8 156.5 43.2 160.3 45.1 164.2 47.3 168 49.6 thin fill=white
+text 145 29 "anode: Fe gives Fe^{2+} + 2e^{−}" center bold size=6.8
+arrow 120 43.6 88 43.6 red
+arrow 170 43.6 202 43.6 red
+text 145 59 "Fe^{2+}" center bold size=7.2
+text 88 58 "OH^{−}" center bold size=7
+text 202 58 "OH^{−}" center bold size=7
+arrow 70 97.6 78 73.6 blue
+text 70 101 "O_{2}" center size=7
+arrow 220 97.6 212 73.6 blue
+text 220 101 "O_{2}" center size=7
+poly 117 67.6 116.9 68 116.7 68.5 116.3 68.9 115.8 69.3 115.1 69.7 114.4 70 113.5 70.3 112.5 70.5 111.4 70.7 110.3 70.9 109.2 71 108 71 106.8 71 105.7 70.9 104.6 70.7 103.5 70.5 102.5 70.3 101.6 70 100.9 69.7 100.2 69.3 99.7 68.9 99.3 68.5 99.1 68 99 67.6 99.1 67.2 99.3 66.7 99.7 66.3 100.2 65.9 100.9 65.5 101.6 65.2 102.5 64.9 103.5 64.7 104.6 64.5 105.7 64.3 106.8 64.2 108 64.2 109.2 64.2 110.3 64.3 111.4 64.5 112.5 64.7 113.5 64.9 114.4 65.2 115.1 65.5 115.8 65.9 116.3 66.3 116.7 66.7 116.9 67.2 thin fill=pink
+poly 191 67.6 190.9 68 190.7 68.5 190.3 68.9 189.8 69.3 189.1 69.7 188.4 70 187.5 70.3 186.5 70.5 185.4 70.7 184.3 70.9 183.2 71 182 71 180.8 71 179.7 70.9 178.6 70.7 177.5 70.5 176.5 70.3 175.6 70 174.9 69.7 174.2 69.3 173.7 68.9 173.3 68.5 173.1 68 173 67.6 173.1 67.2 173.3 66.7 173.7 66.3 174.2 65.9 174.9 65.5 175.6 65.2 176.5 64.9 177.5 64.7 178.6 64.5 179.7 64.3 180.8 64.2 182 64.2 183.2 64.2 184.3 64.3 185.4 64.5 186.5 64.7 187.5 64.9 188.4 65.2 189.1 65.5 189.8 65.9 190.3 66.3 190.7 66.7 190.9 67.2 thin fill=pink
+line 108 68.6 122 99.6 thin
+dot 108.0 68.6
+text 125 97 "rust" left size=6.8
+text 145 7 "iron" center size=6.8
+line 214 51.6 270 69.6 thin
+dot 214.0 51.6
+text 273 67 "cathode: O_{2} + water + e^{−} gives OH^{−}" left size=6.8
+line 158 45.6 270 47.6 thin
+dot 158.0 45.6
+text 273 45 "small anode: iron dissolves" left size=6.8
+line 188 43.6 270 29.6 thin
+dot 188.0 43.6
+text 273 27 "electrons flow through the metal" left size=6.8
 :::
 
 ## 4.6.3 Types of corrosion
@@ -212,6 +305,43 @@ right: O2 + 2H2O + 4e− → 4OH−
 - The greater the difference in potentials and the smaller the anode, the faster the corrosion.
 
 **(b) Differential aeration corrosion:** when different parts of the **same metal** are exposed to **different concentrations of oxygen**, the **less-aerated part becomes the anode and corrodes**, while the well-aerated part acts as the cathode (O_{2} + 2H_{2}O + 4e^{−} → 4OH^{−}). This is a kind of oxygen concentration cell.
+
+:::fig Differential aeration: waterline and pitting corrosion
+type: draw
+size: 460 118
+poly 36 25.6 146 25.6 146 77.6 36 77.6 thin fill=blue
+pline 36.0 107.6 36.0 25.6 146.0 25.6 146.0 107.6 thick
+poly 31 25.6 36 25.6 36 107.6 31 107.6 thin fill=grey
+poly 146 25.6 151 25.6 151 107.6 146 107.6 thin fill=grey
+poly 35 55.6 40 55.6 40 71.6 35 71.6 thin fill=pink
+poly 142 55.6 147 55.6 147 71.6 142 71.6 thin fill=pink
+line 148 77.6 166 91.6 thin
+dot 148.0 77.6
+text 169 89 "waterline: much O_{2}, cathode" left size=6.8
+line 145 63.6 166 67.6 thin
+dot 145.0 63.6
+text 169 65 "just below: little O_{2}, anode" left size=6.8
+text 91 43 "water" center size=6.8
+arrow 76 99.6 76 79.6 blue
+arrow 106 99.6 106 79.6 blue
+text 91 103 "O_{2} from the air" center size=6.6
+text 91 7 "steel tank" center bold size=7
+poly 290 25.6 440 25.6 440 67.6 290 67.6 thin fill=grey
+poly 352 67.6 348 53.6 356 39.6 370 37.6 380 49.6 378 67.6 thin fill=white
+poly 344 67.6 386 67.6 382 75.6 365 79.6 348 75.6 thin fill=cream
+arrow 316 91.6 316 69.6 blue
+text 316 95 "O_{2}" center size=6.8
+arrow 414 91.6 414 69.6 blue
+text 414 95 "O_{2}" center size=6.8
+text 364 47 "Fe^{2+}" center bold size=6.6
+arrow 346 45.6 324 57.6 red
+arrow 382 45.6 404 57.6 red
+line 366 77.6 366 103.6 thin
+dot 366.0 77.6
+text 366 106 "dirt" center size=6.8
+text 318 31 "electrons" center size=6.4
+text 365 7 "pit under dirt: small anode" center bold size=7
+:::
 
 - **Waterline corrosion:** in a steel tank or ship hull partly filled with water, the metal **just below the waterline** (less oxygen) becomes the anode and the metal at the waterline (more oxygen, in contact with air) becomes the cathode. Corrosion is concentrated in a band **just below the waterline**.
 - **Pitting corrosion:** a small spot of the surface covered by dirt, a water drop, or a break in a protective film receives less oxygen and becomes a **small anode** surrounded by a **large cathode**. Corrosion proceeds rapidly **into** the metal, forming deep **pits** that can perforate pipes and tanks while the rest of the surface looks unharmed. It is especially dangerous because it is hard to detect.
@@ -243,6 +373,46 @@ right: O2 + 2H2O + 4e− → 4OH−
 
 **Galvanisation** is the coating of **iron or steel with a layer of zinc**. In **hot-dip galvanising**:
 
+:::fig Hot-dip galvanising and protection by zinc
+type: draw
+size: 460 107
+poly 15 33.6 69 33.6 69 60.6 15 60.6 thin fill=blue
+pline 11.0 72.6 14.0 70.6 14.0 32.6 70.0 32.6 70.0 70.6 73.0 72.6 navy
+poly 36 40.6 48 40.6 48 88.6 36 88.6 thin fill=grey
+text 42 18 "degrease" center bold size=6.8
+text 42 7 "NaOH" center size=6.4
+arrow 74 52.6 90 52.6 red
+poly 95 33.6 149 33.6 149 60.6 95 60.6 thin fill=cream
+pline 91.0 72.6 94.0 70.6 94.0 32.6 150.0 32.6 150.0 70.6 153.0 72.6 navy
+poly 116 40.6 128 40.6 128 88.6 116 88.6 thin fill=grey
+text 122 18 "pickle" center bold size=6.8
+text 122 7 "dilute acid" center size=6.4
+arrow 154 52.6 170 52.6 red
+poly 175 33.6 229 33.6 229 60.6 175 60.6 thin fill=lav
+pline 171.0 72.6 174.0 70.6 174.0 32.6 230.0 32.6 230.0 70.6 233.0 72.6 navy
+poly 196 40.6 208 40.6 208 88.6 196 88.6 thin fill=grey
+text 202 18 "flux" center bold size=6.8
+text 202 7 "ZnCl_{2} + NH_{4}Cl" center size=6.4
+arrow 234 52.6 250 52.6 red
+poly 255 33.6 309 33.6 309 60.6 255 60.6 thin fill=pink
+pline 251.0 72.6 254.0 70.6 254.0 32.6 310.0 32.6 310.0 70.6 313.0 72.6 navy
+poly 276 40.6 288 40.6 288 88.6 276 88.6 thin fill=grey
+text 282 18 "molten zinc" center bold size=6.8
+text 282 7 "450 °C" center size=6.4
+arrow 314 52.6 330 52.6 red
+poly 346 36.6 442 36.6 442 60.6 346 60.6 thin fill=grey
+poly 346 60.6 386 60.6 386 68.6 346 68.6 thin fill=blue
+poly 404 60.6 442 60.6 442 68.6 404 68.6 thin fill=blue
+text 394 46 "steel (cathode)" center size=6.6
+line 366 64.6 356 92.6 thin
+dot 366.0 64.6
+text 356 95 "zinc: anode" center size=6.8
+line 395 62.6 414 86.6 thin
+dot 395.0 62.6
+text 414 89 "scratch" center size=6.8
+text 394 18 "scratch is protected" center bold size=6.8
+:::
+
 1. The article is **degreased** and **pickled** in dilute H_{2}SO_{4} or HCl to remove rust and scale, then washed.
 2. It is dipped in a **flux** (ZnCl_{2} + NH_{4}Cl) to clean the surface and help zinc wet it.
 3. It is **dipped in molten zinc** at about **430-450 °C**; zinc reacts with iron forming iron-zinc alloy layers covered with pure zinc.
@@ -253,6 +423,50 @@ right: O2 + 2H2O + 4e− → 4OH−
 ## 4.7.2 Anodisation
 
 **Anodisation** is the **electrolytic oxidation** of aluminium (and also Ti, Mg) to form a thick, hard, protective **oxide layer**:
+
+:::fig Anodising cell and the oxide layer
+type: draw
+size: 460 130
+poly 31 22.6 139 22.6 139 67.6 31 67.6 thin fill=blue
+pline 27.0 85.6 30.0 83.6 30.0 21.6 140.0 21.6 140.0 83.6 143.0 85.6 navy
+poly 52 31.6 64 31.6 64 93.6 52 93.6 thin fill=grey
+poly 107 31.6 117 31.6 117 93.6 107 93.6 thin fill=white
+pline 58.0 93.6 58.0 113.6 80.0 113.6 navy
+pline 112.0 93.6 112.0 113.6 90.0 113.6 navy
+line 82.5 105.6 82.5 121.6 navy
+line 87.5 109.1 87.5 118.1 thick
+text 74 118 "+" center bold size=7.4
+text 96 118 "−" center bold size=7.4
+text 44 98 "Al article" right size=6.6
+text 126 98 "Pb or steel" left size=6.6
+text 85 7 "dilute H_{2}SO_{4}" center size=6.8
+circle 102.0 55.6 1.8 thin fill=white
+circle 122.0 55.6 1.8 thin fill=white
+circle 106.0 51.6 1.8 thin fill=white
+line 122 51.6 150 57.6 thin
+dot 122.0 51.6
+text 153 55 "H_{2}" left size=6.8
+poly 250 25.6 400 25.6 400 47.6 250 47.6 thin fill=grey
+poly 250 47.6 400 47.6 400 53.6 250 53.6 thin fill=lav
+poly 252 53.6 267 53.6 267 91.6 252 91.6 thin fill=lav
+poly 273.5 53.6 288.5 53.6 288.5 91.6 273.5 91.6 thin fill=lav
+poly 295 53.6 310 53.6 310 91.6 295 91.6 thin fill=lav
+poly 316.5 53.6 331.5 53.6 331.5 91.6 316.5 91.6 thin fill=lav
+poly 338 53.6 353 53.6 353 91.6 338 91.6 thin fill=lav
+poly 359.5 53.6 374.5 53.6 374.5 91.6 359.5 91.6 thin fill=lav
+poly 381 53.6 396 53.6 396 91.6 381 91.6 thin fill=lav
+text 325 34 "aluminium" center size=6.8
+line 396 50.6 414 45.6 thin
+dot 396.0 50.6
+text 417 43 "dense layer" left size=6.8
+line 390 75.6 414 77.6 thin
+dot 390.0 75.6
+text 417 75 "porous Al_{2}O_{3}" left size=6.8
+line 290.5 87.6 302 105.6 thin
+dot 290.5 87.6
+text 305 103 "pores: colour, then sealed in hot water" left size=6.8
+text 325 7 "oxide layer" center bold size=7
+:::
 
 1. The cleaned aluminium article is made the **anode** in an electrolytic bath of **dilute sulphuric acid** (or chromic or oxalic acid); lead or stainless steel is the cathode.
 2. A DC voltage (about 10-20 V) is applied. At the anode, the aluminium is oxidised: **2Al + 3H_{2}O → Al_{2}O_{3} + 6H^{+} + 6e^{−}**; hydrogen is evolved at the cathode.
