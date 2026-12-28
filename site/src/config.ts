@@ -7,6 +7,8 @@ export const SITE = {
     'Free VTU notes, SIMP (important) questions with answers, syllabus and SGPA/CGPA calculators for the 2022 and 2025 schemes, all branches and semesters.',
   email: 'braintube.in@gmail.com',
   whatsapp: 'https://whatsapp.com/channel/0029VbBLfm7K5cDDwzRUOc00',
+  telegram: 'https://t.me/braintubevtu',
+  youtube: 'https://www.youtube.com/@braintube-v9w',
   // WhatsApp community and its year-wise groups (invite links). To change a link, edit it here only.
   community: 'https://chat.whatsapp.com/ICVRvC45uGLChbHdG733oS',
   groups: [

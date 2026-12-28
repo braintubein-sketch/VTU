@@ -14,6 +14,11 @@ const perks = [
   ['laptop', 'Project guidance', 'Help with mini projects and final-year projects.'],
   ['award', 'Career and internships', 'Internship and job information for engineers.']
 ];
+const more = [
+  ['send', 'Telegram channel', 'Follow Braintube on Telegram.', SITE.telegram],
+  ['youtube', 'YouTube channel', 'Watch and subscribe to Braintube on YouTube.', SITE.youtube],
+  ['mail', 'Email', SITE.email, `mailto:${SITE.email}`]
+];
 ---
 <Base title="Join Braintube WhatsApp Groups for VTU Students (1st to Final Year)" description="Join the Braintube WhatsApp community for VTU engineering students: separate groups for 1st, 2nd, 3rd and final year. Notes, question papers, exam updates and project guidance." ads={false}>
   <section class="page-hero">
@@ -42,6 +47,13 @@ const perks = [
       <div class="grid grid-3">
         {perks.map(([icon, title, text]) => (
           <div class="card"><span class="card-icon soft"><Icon name={icon} /></span><h3>{title}</h3><p>{text}</p></div>
+        ))}
+      </div>
+
+      <h2 style="font-size:1.5rem;margin-top:40px">More ways to reach us</h2>
+      <div class="grid grid-3">
+        {more.map(([icon, title, text, href]) => (
+          <a class="card" href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}><span class="card-icon soft"><Icon name={icon} /></span><h3>{title}</h3><p>{text}</p></a>
         ))}
       </div>
 

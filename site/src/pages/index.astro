@@ -26,7 +26,7 @@ for (const s of SCHEMES) { avail[s.id] = {}; for (const b of branches) avail[s.i
 const ld = {
   '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, alternateName: ['Braintube VTU Notes', 'braintube.site'], url: `${SITE.url}/`, description: SITE.description, inLanguage: 'en', publisher: { '@id': `${SITE.url}/#org` } },
-    { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: `${SITE.url}/`, logo: `${SITE.url}/logo.png`, email: SITE.email, sameAs: [SITE.whatsapp] }
+    { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: `${SITE.url}/`, logo: `${SITE.url}/logo.png`, email: SITE.email, sameAs: [SITE.whatsapp, SITE.telegram, SITE.youtube] }
   ]
 };
 ---
