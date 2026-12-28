@@ -5210,5 +5210,93 @@
       "Develop web-based applications using Java servlets and JSP",
       "Use JDBC to build database applications"
     ]
+  },
+  "1BMATCV301": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Descriptive Statistics",
+        "hours": 14,
+        "topics": [
+          "Role of statistics in engineering",
+          "Types of data and scales of measurement",
+          "Collection and presentation of data",
+          "Frequency distribution, histograms, bar diagrams, pie charts and box plots",
+          "Mean, median and mode for grouped and ungrouped data",
+          "Range, variance, standard deviation and coefficient of variation",
+          "Skewness and kurtosis"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Probability and Random Variables",
+        "hours": 14,
+        "topics": [
+          "Sample space, events and axioms of probability",
+          "Conditional probability and independence of events",
+          "Total probability theorem and Bayes theorem",
+          "Discrete and continuous random variables",
+          "Probability mass function, density function and cumulative distribution function",
+          "Expectation and variance",
+          "Joint distributions for two discrete variables"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Probability Distributions",
+        "hours": 14,
+        "topics": [
+          "Binomial distribution",
+          "Geometric distribution",
+          "Poisson distribution",
+          "Uniform distribution",
+          "Exponential distribution",
+          "Normal distribution",
+          "Mean and variance of the distributions, with problems"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Sampling and Estimation",
+        "hours": 14,
+        "topics": [
+          "Population, sample, parameter, statistic, random sampling, bias and standard error",
+          "Sampling distributions and central limit theorem",
+          "Point and interval estimation",
+          "Confidence intervals for mean and proportion",
+          "Null and alternative hypotheses, type I and II errors, one- and two-tailed tests",
+          "Tests for mean and proportion for large samples",
+          "Student's t-distribution",
+          "Chi-square test for goodness of fit"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Correlation and Regression",
+        "hours": 14,
+        "topics": [
+          "Method of least squares",
+          "Fitting y = a + bx and y = a + bx + cx²",
+          "Fitting y = axᵇ and y = ae^(bx)",
+          "Correlation and coefficient of correlation",
+          "Lines of regression and the angle between them",
+          "Rank correlation",
+          "Introduction to multiple regression"
+        ]
+      }
+    ],
+    "objectives": [
+      "Understand the basic concepts of statistics, descriptive measures and visualisation of data",
+      "Apply probability rules, random variables and probability distributions to engineering problems",
+      "Use sampling distributions, estimation and tests of hypothesis",
+      "Study the relation between variables by correlation and regression"
+    ],
+    "outcomes": [
+      "Explain basic statistical concepts, descriptive measures and data visualisation",
+      "Apply probability rules, random variables and probability distributions to engineering problems",
+      "Use sampling distributions, estimation and hypothesis testing to draw conclusions from data",
+      "Interpret statistical results with their assumptions and limitations",
+      "Find relationships between variables using correlation and regression"
+    ]
   }
 }
