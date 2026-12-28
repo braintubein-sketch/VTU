@@ -11,12 +11,12 @@ export const SITE = {
   youtube: 'https://www.youtube.com/@braintube-v9w',
   instagram: 'https://www.instagram.com/braintube_vtu/',
   // WhatsApp community and its year-wise groups (invite links). To change a link, edit it here only.
-  community: 'https://chat.whatsapp.com/ICVRvC45uGLChbHdG733oS',
+  community: 'https://chat.whatsapp.com/LcOSglohf5THPFHFccjcRq',
   groups: [
-    { year: 1, label: '1st Year', sems: 'Semesters 1 and 2', url: 'https://chat.whatsapp.com/KP6ExoYx5OdCNeEcWE3H4D' },
-    { year: 2, label: '2nd Year', sems: 'Semesters 3 and 4', url: 'https://chat.whatsapp.com/EM37kpPh4hLID7wEuWX1J0' },
-    { year: 3, label: '3rd Year', sems: 'Semesters 5 and 6', url: 'https://chat.whatsapp.com/CvIOs9u6df18Svp0RVaH2M' },
-    { year: 4, label: 'Final Year', sems: 'Semesters 7 and 8', url: 'https://chat.whatsapp.com/B9py8Rz9JHG6TreCG8bpU2' }
+    { year: 1, label: '1st Year', sems: 'Semesters 1 and 2', url: 'https://chat.whatsapp.com/IFvmEz6ncy2HBlnquj741A' },
+    { year: 2, label: '2nd Year', sems: 'Semesters 3 and 4', url: 'https://chat.whatsapp.com/Gz6SZBGm4XzLOW0M2kbxMu' },
+    { year: 3, label: '3rd Year', sems: 'Semesters 5 and 6', url: 'https://chat.whatsapp.com/Km5QxBqMLRVKy7LiKR5b2V' },
+    { year: 4, label: 'Final Year', sems: 'Semesters 7 and 8', url: 'https://chat.whatsapp.com/LG6nveHar44GH4L0b0NRtb' }
   ],
   // Google Search Console ownership tag: keep it, or the site loses verification
   googleVerification: '2z3dNUz6FzmMe0W0c6LFRFhiempB92H8OcAx9VgMDaU',
