@@ -4919,5 +4919,95 @@
       "Divide a solution into user-defined functions",
       "Write programs with structures and pointers"
     ]
+  },
+  "BAD402": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to AI and Intelligent Agents",
+        "hours": 8,
+        "topics": [
+          "What is AI?",
+          "Foundations of AI",
+          "History of AI",
+          "Agents and environment",
+          "Concept of rationality",
+          "The nature of environment",
+          "The structure of agents"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Problem Solving and Uninformed Search",
+        "hours": 8,
+        "topics": [
+          "Problem-solving agents",
+          "Example problems",
+          "Searching for solutions",
+          "Breadth-first search",
+          "Depth-first search",
+          "Iterative deepening depth-first search"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Informed Search and Logical Agents",
+        "hours": 8,
+        "topics": [
+          "Heuristic functions",
+          "Greedy best-first search",
+          "A* search",
+          "Knowledge-based agents",
+          "The Wumpus world",
+          "Logic",
+          "Propositional logic",
+          "Reasoning patterns in propositional logic"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "First-Order Logic and Inference",
+        "hours": 8,
+        "topics": [
+          "Representation revisited",
+          "Syntax and semantics of first-order logic",
+          "Using first-order logic",
+          "Propositional versus first-order inference",
+          "Unification",
+          "Forward chaining",
+          "Backward chaining",
+          "Resolution"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Uncertain Knowledge and Expert Systems",
+        "hours": 8,
+        "topics": [
+          "Acting under uncertainty",
+          "Basic probability notation",
+          "Inference using full joint distributions",
+          "Independence",
+          "Bayes' rule and its use",
+          "Wumpus world revisited",
+          "Representing and using domain knowledge",
+          "Expert system shells",
+          "Explanation",
+          "Knowledge acquisition"
+        ]
+      }
+    ],
+    "objectives": [
+      "Gain a historical perspective of AI and its foundations",
+      "Become familiar with the basic principles of AI toward problem solving",
+      "Get to know approaches of inference, perception, knowledge representation and learning"
+    ],
+    "outcomes": [
+      "Apply knowledge of agent architecture, searching and reasoning techniques for different applications",
+      "Compare various searching and inferencing techniques",
+      "Develop knowledge-base sentences using propositional logic and first-order logic",
+      "Describe the concepts of quantifying uncertainty",
+      "Use the concepts of expert systems to build applications"
+    ]
   }
 }
