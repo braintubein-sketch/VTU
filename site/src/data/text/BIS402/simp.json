@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: The Collections Framework",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Collections Framework and Interfaces",
+    "q": "What is the Collections Framework? Explain the collection interfaces with a diagram of the hierarchy.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "ArrayList and LinkedList",
+    "q": "Explain the ArrayList and LinkedList classes with programs. Compare them.",
+    "page": 6
+   },
+   {
+    "id": "m1-q3",
+    "topic": "HashSet, LinkedHashSet and TreeSet",
+    "q": "Explain the HashSet, LinkedHashSet and TreeSet classes with examples.",
+    "page": 8
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Iterators and User-Defined Classes",
+    "q": "Explain Iterator and ListIterator with a program. Store objects of a user-defined class in a collection.",
+    "page": 9
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Working with Maps",
+    "q": "Explain the map interfaces and the map classes with a program.",
+    "page": 13
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Comparators and Collection Algorithms",
+    "q": "What is a comparator? Explain it with a program. Explain the collection algorithms.",
+    "page": 15
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Arrays and Legacy Classes",
+    "q": "Explain the methods of the Arrays class. Explain the legacy classes Vector, Stack, Hashtable and Properties.",
+    "page": 17
+   }
+  ]
+ },
+ {
+  "title": "Module 2: String Handling",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "String Constructors and Immutability",
+    "q": "Why are strings immutable? Explain the String constructors with examples.",
+    "page": 20
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Special String Operations",
+    "q": "Explain string literals, concatenation, and string conversion with toString().",
+    "page": 23
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Character Extraction",
+    "q": "Explain the methods for extracting characters from a string with a program.",
+    "page": 24
+   },
+   {
+    "id": "m2-q4",
+    "topic": "String Comparison",
+    "q": "Explain the string comparison methods with programs. Differentiate between equals() and ==.",
+    "page": 26
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Searching and Modifying Strings",
+    "q": "Explain the methods for searching and modifying a string with programs.",
+    "page": 27
+   },
+   {
+    "id": "m2-q6",
+    "topic": "valueOf(), Changing Case and Joining",
+    "q": "Explain valueOf(), the methods that change the case, and join() with examples. List some additional String methods.",
+    "page": 30
+   },
+   {
+    "id": "m2-q7",
+    "topic": "StringBuffer and StringBuilder",
+    "q": "Explain the StringBuffer constructors and methods with a program. Compare String, StringBuffer and StringBuilder.",
+    "page": 31
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Swing",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Origin and Key Features of Swing",
+    "q": "Explain the origin of Swing. Differentiate between AWT and Swing. Explain the two key features of Swing.",
+    "page": 37
+   },
+   {
+    "id": "m3-q2",
+    "topic": "MVC, Components and Containers",
+    "q": "Explain the MVC connection of Swing. Explain components, containers and the top-level container panes.",
+    "page": 38
+   },
+   {
+    "id": "m3-q3",
+    "topic": "A Simple Swing Application",
+    "q": "Write a simple Swing application and explain it. What is the event dispatching thread?",
+    "page": 41
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Event Handling",
+    "q": "Explain event handling in Swing with a program that has two buttons.",
+    "page": 43
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Painting in Swing",
+    "q": "Explain painting in Swing. How is the paintable area computed? Write a program.",
+    "page": 45
+   },
+   {
+    "id": "m3-q6",
+    "topic": "JLabel, ImageIcon and JTextField",
+    "q": "Explain JLabel, ImageIcon and JTextField with programs.",
+    "page": 47
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Swing Buttons",
+    "q": "Explain JButton, JToggleButton, JCheckBox and JRadioButton with programs.",
+    "page": 50
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Servlets and JSP",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Life Cycle of a Servlet",
+    "q": "What is a servlet? Compare it with CGI. Explain the life cycle of a servlet with a diagram.",
+    "page": 55
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Developing a Simple Servlet",
+    "q": "Explain the steps to develop a servlet with Tomcat. Write a simple servlet and explain it.",
+    "page": 57
+   },
+   {
+    "id": "m4-q3",
+    "topic": "The Servlet API",
+    "q": "Explain the interfaces and classes of the jakarta.servlet package. Read the parameters of a request.",
+    "page": 59
+   },
+   {
+    "id": "m4-q4",
+    "topic": "HTTP Requests and Responses",
+    "q": "Explain how a servlet handles HTTP GET and POST requests, with programs.",
+    "page": 62
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Cookies and Session Tracking",
+    "q": "What is a cookie? Explain cookies and session tracking in servlets with programs.",
+    "page": 65
+   },
+   {
+    "id": "m4-q6",
+    "topic": "JSP and its Tags",
+    "q": "What is JSP? How does it differ from a servlet? Explain the types of JSP tags with examples.",
+    "page": 69
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Methods, Loops and Sessions in JSP",
+    "q": "Explain methods, control statements and loops in JSP. How are the request string, cookies and session objects used in JSP?",
+    "page": 72
+   }
+  ]
+ },
+ {
+  "title": "Module 5: JDBC",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "JDBC and its Drivers",
+    "q": "Explain the concept of JDBC. Explain the four types of JDBC drivers with a diagram.",
+    "page": 76
+   },
+   {
+    "id": "m5-q2",
+    "topic": "The JDBC Process",
+    "q": "Explain the JDBC packages. Explain the steps of the JDBC process with code.",
+    "page": 78
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Database Connection",
+    "q": "Explain how a connection to a database is made: the URL, the connection, the time-out and the connection pool.",
+    "page": 79
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Statement Objects",
+    "q": "Explain Statement, PreparedStatement and CallableStatement with programs.",
+    "page": 80
+   },
+   {
+    "id": "m5-q5",
+    "topic": "ResultSet",
+    "q": "What is a ResultSet? Explain scrollable and updatable ResultSets with programs.",
+    "page": 82
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Transaction Processing",
+    "q": "What is a transaction? Explain commit, rollback, savepoints and batch updates with programs.",
+    "page": 85
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Metadata, Data Types and Exceptions",
+    "q": "Explain metadata, the data types and the exceptions of JDBC.",
+    "page": 87
+   }
+  ]
+ }
+]

@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Metal Cutting and the Lathe",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Orthogonal and Oblique Cutting",
+    "q": "Differentiate between orthogonal and oblique cutting with neat sketches. Classify cutting tools.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Tool Geometry and Tool Signature",
+    "q": "Draw a single-point cutting tool and explain its parts and angles. Explain the tool signature with an example.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Chip Formation and Types of Chips",
+    "q": "Explain the mechanics of chip formation with a sketch. Explain the types of chips and the conditions that produce them.",
+    "page": 7
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Shear Angle and Chip Thickness Ratio",
+    "q": "Define the chip thickness ratio. Derive the expression for the shear angle. Solve a problem on the shear angle.",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Merchant Circle Diagram",
+    "q": "Draw the Merchant circle diagram. State its assumptions and derive the relations between the cutting forces. Solve a problem.",
+    "page": 9
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Lathe Parts, Operations and Taper Turning",
+    "q": "Explain the parts of a centre lathe with a sketch. Explain the methods of taper turning.",
+    "page": 11
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Capstan and Turret Lathes",
+    "q": "Explain capstan and turret lathes with sketches and differentiate between them. How do they differ from a centre lathe?",
+    "page": 12
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Milling, Shaping, Drilling and Grinding",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Up Milling and Down Milling",
+    "q": "Differentiate between up milling and down milling with sketches. Classify milling machines.",
+    "page": 14
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Column and Knee Type Milling Machine",
+    "q": "Explain the column and knee type horizontal milling machine with a neat sketch. How does the vertical milling machine differ from it?",
+    "page": 15
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Milling Operations and Machining Time",
+    "q": "Explain the milling operations with sketches. Find the machining time in plain milling.",
+    "page": 16
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Simple and Compound Indexing",
+    "q": "What is indexing? Explain the dividing head, and simple and compound indexing with examples.",
+    "page": 17
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Differential Indexing",
+    "q": "Explain differential indexing with its procedure. Index the work for 59, 71 and 97 divisions.",
+    "page": 19
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Shaper Quick Return Mechanism",
+    "q": "Explain the crank and slotted lever quick return mechanism of a shaper with a sketch. Differentiate between a shaper and a planer.",
+    "page": 20
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Drilling Machine, Twist Drill and Grinding",
+    "q": "Explain the radial drilling machine and the nomenclature of a twist drill with sketches. Explain centreless grinding.",
+    "page": 22
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Thermal Aspects, Tool Wear and Machinability",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Heat Generation and Temperature Distribution",
+    "q": "Explain the sources of heat in metal cutting and the temperature distribution. How does the cutting speed affect the temperature?",
+    "page": 25
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Measurement of Cutting Temperature",
+    "q": "Explain the tool and work thermocouple method with a neat sketch. List the other methods of measuring the cutting temperature.",
+    "page": 27
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Crater Wear and Flank Wear",
+    "q": "Explain flank wear and crater wear with sketches. Explain the mechanisms of tool wear and the wear and time curve.",
+    "page": 28
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Tool Life and Taylor's Equation",
+    "q": "Define tool life and state the tool-life criteria. Explain Taylor's tool life equation and solve problems on it.",
+    "page": 30
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Cutting Tool Materials",
+    "q": "State the requirements of a cutting tool material. Explain high speed steel, cemented carbide, ceramics, CBN and diamond.",
+    "page": 31
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Tool Coatings and Machinability",
+    "q": "Write a note on tool coatings. Define machinability and the machinability index, and list the factors that affect machinability.",
+    "page": 34
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Cutting Fluids",
+    "q": "Explain the action and functions of cutting fluids. Explain the properties, the types and the methods of applying them.",
+    "page": 35
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Metrology, Standards, Limits and Fits",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Objectives and Classification of Metrology",
+    "q": "Define metrology. State its objectives and explain its classification.",
+    "page": 38
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Standards of Length",
+    "q": "Explain the imperial standard yard, the international prototype metre and the wavelength standard. State the advantages of the wavelength standard.",
+    "page": 38
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Line and End Standards",
+    "q": "Differentiate between line and end standards. Solve a problem on the calibration of length bars.",
+    "page": 40
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Slip Gauges and Wringing",
+    "q": "What are slip gauges? Explain the wringing of slip gauges with sketches. Build 58.975 mm with the M 87 set.",
+    "page": 42
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Interchangeability and Selective Assembly",
+    "q": "Explain the principles of interchangeability and selective assembly. Explain the relation between cost and tolerance.",
+    "page": 43
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Tolerances and their Accumulation",
+    "q": "Define limits, deviation, fundamental deviation, tolerance and allowance. Explain unilateral, bilateral and compound tolerances and the accumulation of tolerances.",
+    "page": 45
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Fits and the IS 919 System",
+    "q": "Explain the types of fits, and the hole basis and shaft basis systems with sketches. Find the limits and the type of fit for 25 H7/g6.",
+    "page": 47
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Gauges, Comparators and Angular Measurement",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Taylor's Principle and Gauge Design",
+    "q": "State and explain Taylor's principle of gauge design. Explain the gauge tolerance and the wear allowance. Design a plug gauge for a 40 mm hole with limits +0.10 and 0.",
+    "page": 49
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Types of Limit Gauges",
+    "q": "Classify gauges. Explain the plug, ring and snap gauges with sketches.",
+    "page": 51
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Comparators",
+    "q": "What is a comparator? State its characteristics and classification. Explain the reed type comparator with a sketch.",
+    "page": 52
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Sigma Comparator",
+    "q": "Explain the construction and working of the Sigma comparator with a neat sketch. Find its magnification.",
+    "page": 54
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Zeiss Ultra-Optimeter and LVDT",
+    "q": "Explain the Zeiss ultra-optimeter and the LVDT with neat sketches.",
+    "page": 55
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Solex Air Gauge",
+    "q": "Explain the Solex pneumatic comparator with a neat sketch. State its advantages and disadvantages.",
+    "page": 57
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Sine Bar, Bevel Protractor and Angle Gauges",
+    "q": "Explain the sine bar and its limitation above 45°. Explain the vernier bevel protractor. Build 57° 34′ 9″ with angle gauges.",
+    "page": 58
+   }
+  ]
+ }
+]

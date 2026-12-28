@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Introduction, Physical Layer and Application Layer",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Network Hardware",
+    "q": "Classify networks by transmission technology and scale. Explain PAN, LAN, MAN and WAN with diagrams.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Protocol Hierarchies and Services",
+    "q": "Explain protocol hierarchies with a diagram and the design issues for the layers. Compare connection-oriented and connectionless service.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "OSI and TCP/IP Reference Models",
+    "q": "Explain the OSI reference model and the TCP/IP model with a diagram. Compare them.",
+    "page": 7
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Theoretical Basis and Maximum Data Rate",
+    "q": "Explain the effect of the bandwidth on a signal. State the theorems of Nyquist and Shannon and solve problems.",
+    "page": 9
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Transmission Media",
+    "q": "Explain the guided transmission media. Explain the electromagnetic spectrum and wireless transmission.",
+    "page": 11
+   },
+   {
+    "id": "m1-q6",
+    "topic": "HTTP",
+    "q": "Explain non-persistent and persistent HTTP connections. Explain the HTTP message formats, cookies and web caching.",
+    "page": 13
+   },
+   {
+    "id": "m1-q7",
+    "topic": "FTP and SMTP",
+    "q": "Explain FTP with its commands and replies. Explain how SMTP transfers e-mail and compare it with HTTP.",
+    "page": 17
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Data Link Layer and the MAC Sublayer",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Design Issues and Framing",
+    "q": "Explain the design issues of the data link layer and the framing methods with examples.",
+    "page": 20
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Hamming Code",
+    "q": "Explain the Hamming code. Encode the given data and correct a single-bit error.",
+    "page": 23
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Error Detection: Parity, Checksum and CRC",
+    "q": "Explain parity, checksum and CRC with worked examples.",
+    "page": 24
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Elementary Data Link Protocols",
+    "q": "Explain the simplex stop-and-wait protocols for an error-free channel and for a noisy channel.",
+    "page": 27
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Sliding Window Protocols",
+    "q": "Explain the sliding window protocols: one-bit, go-back-n and selective repeat. Compare them.",
+    "page": 28
+   },
+   {
+    "id": "m2-q6",
+    "topic": "ALOHA and CSMA",
+    "q": "Explain pure and slotted ALOHA and derive their throughput. Explain CSMA and CSMA/CD.",
+    "page": 31
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Collision-Free and Wireless Protocols",
+    "q": "Explain the collision-free protocols, and the hidden and exposed terminal problems with MACA.",
+    "page": 34
+   }
+  ]
+ },
+ {
+  "title": "Module 3: The Network Layer",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Design Issues of the Network Layer",
+    "q": "Explain the design issues of the network layer. Compare datagram and virtual-circuit networks.",
+    "page": 37
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Shortest Path Routing and Flooding",
+    "q": "Explain the optimality principle and Dijkstra's shortest path algorithm with an example. Explain flooding.",
+    "page": 38
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Distance Vector Routing",
+    "q": "Explain distance vector routing with an example. What is the count-to-infinity problem?",
+    "page": 40
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Link State and Hierarchical Routing",
+    "q": "Explain link state routing with its steps. Explain hierarchical and broadcast routing.",
+    "page": 42
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Congestion Control and Traffic Shaping",
+    "q": "Explain the approaches to congestion control and traffic throttling. Explain the leaky bucket and the token bucket.",
+    "page": 45
+   },
+   {
+    "id": "m3-q6",
+    "topic": "IPv4, Fragmentation and IP Addresses",
+    "q": "Explain the IPv4 header with a diagram. Explain fragmentation, subnetting, CIDR and NAT.",
+    "page": 47
+   },
+   {
+    "id": "m3-q7",
+    "topic": "IPv6, Control Protocols and Routing Protocols",
+    "q": "Explain the IPv6 header. Explain ICMP, ARP and DHCP. Write a note on OSPF and BGP.",
+    "page": 51
+   }
+  ]
+ },
+ {
+  "title": "Module 4: The Transport Layer",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Transport Service and Sockets",
+    "q": "Explain the transport service primitives and the Berkeley sockets.",
+    "page": 54
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Connection Establishment and Release",
+    "q": "Explain connection establishment with the three-way handshake and connection release with diagrams.",
+    "page": 56
+   },
+   {
+    "id": "m4-q3",
+    "topic": "UDP",
+    "q": "Explain the UDP segment structure. Why is UDP used? Compute the UDP checksum.",
+    "page": 58
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Reliable Data Transfer",
+    "q": "Explain rdt 1.0, rdt 2.0 and rdt 3.0 with state diagrams.",
+    "page": 60
+   },
+   {
+    "id": "m4-q5",
+    "topic": "TCP Segment Structure and Timeout",
+    "q": "Explain the TCP segment structure with a diagram. Explain the round-trip time estimation and the timeout.",
+    "page": 62
+   },
+   {
+    "id": "m4-q6",
+    "topic": "TCP Connection Management and Flow Control",
+    "q": "Explain TCP connection management with its states. Explain flow control in TCP.",
+    "page": 64
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Congestion Control",
+    "q": "Explain the causes and the costs of congestion. Explain slow start, congestion avoidance and fast recovery in TCP.",
+    "page": 66
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Network Security",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Security Attacks and Services",
+    "q": "Explain passive and active attacks with diagrams. Explain the security services and the model for network security.",
+    "page": 70
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Substitution Techniques",
+    "q": "Explain the model of symmetric encryption. Explain the Caesar, Playfair and Hill ciphers with examples.",
+    "page": 72
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Transposition Techniques and Number Theory",
+    "q": "Explain the transposition techniques. State Fermat's and Euler's theorems and find an inverse with the Euclidean algorithm.",
+    "page": 74
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Public-Key Cryptosystems",
+    "q": "Explain the principles of public-key cryptosystems for confidentiality and authentication.",
+    "page": 77
+   },
+   {
+    "id": "m5-q5",
+    "topic": "The RSA Algorithm",
+    "q": "Explain the RSA algorithm with an example. Discuss its security.",
+    "page": 78
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Key Management and Diffie-Hellman",
+    "q": "Explain the distribution of public keys. Explain the Diffie-Hellman key exchange with an example and the man-in-the-middle attack.",
+    "page": 81
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Elliptic Curves and Message Authentication",
+    "q": "Explain elliptic curve cryptography. Explain message authentication codes, hash functions and HMAC.",
+    "page": 83
+   }
+  ]
+ }
+]

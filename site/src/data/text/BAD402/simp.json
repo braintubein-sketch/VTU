@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Introduction and Intelligent Agents",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "What is AI? The Four Approaches",
+    "q": "Define artificial intelligence. Explain the four approaches to AI and the Turing test.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Foundations and History of AI",
+    "q": "Explain the disciplines that contributed to AI. Explain the history of AI in brief.",
+    "page": 6
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Agents and Rationality",
+    "q": "Explain agents, percept sequence, agent function and agent program with the vacuum world. What is a rational agent?",
+    "page": 8
+   },
+   {
+    "id": "m1-q4",
+    "topic": "PEAS and Task Environments",
+    "q": "What is PEAS? Give the PEAS description of an automated taxi. Explain the properties of task environments with examples.",
+    "page": 11
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Simple Reflex and Model-Based Agents",
+    "q": "Explain the simple reflex agent and the model-based reflex agent with diagrams and algorithms.",
+    "page": 12
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Goal-Based and Utility-Based Agents",
+    "q": "Explain the goal-based agent and the utility-based agent with neat diagrams.",
+    "page": 15
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Learning Agents",
+    "q": "Explain the general learning agent with a neat diagram. How do the components of agent programs represent states?",
+    "page": 16
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Problem Solving by Searching",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Problem-Solving Agents",
+    "q": "Explain the problem-solving agent with its algorithm. Define the components of a well-defined problem with an example.",
+    "page": 19
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Example Problems",
+    "q": "Formulate the vacuum world, the 8-puzzle and the 8-queens problem.",
+    "page": 21
+   },
+   {
+    "id": "m2-q3",
+    "topic": "The Water Jug Problem",
+    "q": "Formulate the water jug problem with its production rules and give a solution.",
+    "page": 23
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Tree Search and Graph Search",
+    "q": "Explain tree search and graph search with their algorithms. How is the performance of a search algorithm measured?",
+    "page": 23
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Breadth-First and Uniform-Cost Search",
+    "q": "Explain breadth-first search and uniform-cost search with algorithms, examples and properties.",
+    "page": 26
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Depth-First and Iterative Deepening Search",
+    "q": "Explain depth-first search, depth-limited search and iterative deepening search with examples.",
+    "page": 29
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Bidirectional Search and Comparison",
+    "q": "Explain bidirectional search. Compare all the uninformed search strategies.",
+    "page": 32
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Informed Search and Logical Agents",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Greedy Best-First Search",
+    "q": "What is a heuristic function? Explain greedy best-first search with an example.",
+    "page": 34
+   },
+   {
+    "id": "m3-q2",
+    "topic": "A* Search",
+    "q": "Explain the A* algorithm with an example. State the conditions for its optimality.",
+    "page": 35
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Heuristic Functions",
+    "q": "Explain the heuristics h1 and h2 for the 8-puzzle, dominance and the effective branching factor. How are admissible heuristics found?",
+    "page": 38
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Hill Climbing, Simulated Annealing and AO*",
+    "q": "Explain hill climbing and its problems, simulated annealing and the AO* algorithm.",
+    "page": 40
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Knowledge-Based Agents and the Wumpus World",
+    "q": "Explain the knowledge-based agent with its program. Explain the Wumpus world and the reasoning of the agent in it.",
+    "page": 42
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Propositional Logic",
+    "q": "Explain the syntax and semantics of propositional logic. Define entailment, equivalence, validity and satisfiability.",
+    "page": 44
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Resolution and Forward Chaining",
+    "q": "Convert sentences to CNF. Explain resolution, forward chaining and backward chaining in propositional logic with examples.",
+    "page": 47
+   }
+  ]
+ },
+ {
+  "title": "Module 4: First-Order Logic and Inference",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "First-Order Logic: Syntax and Semantics",
+    "q": "Compare propositional logic with first-order logic. Explain the syntax and the semantics of first-order logic.",
+    "page": 50
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Quantifiers",
+    "q": "Explain the universal and existential quantifiers and nested quantifiers. Translate English sentences into first-order logic.",
+    "page": 51
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Using First-Order Logic",
+    "q": "Explain assertions, queries, the kinship domain and the Wumpus world in first-order logic.",
+    "page": 53
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Unification and Generalized Modus Ponens",
+    "q": "Explain the inference rules for quantifiers. State Generalized Modus Ponens. Explain unification with its algorithm and examples.",
+    "page": 54
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Forward Chaining",
+    "q": "Explain first-order definite clauses and forward chaining with an algorithm and a proof tree.",
+    "page": 57
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Backward Chaining",
+    "q": "Explain backward chaining with its algorithm and a proof tree. Write a note on Prolog.",
+    "page": 59
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Resolution in First-Order Logic",
+    "q": "Explain the steps to convert a first-order sentence to CNF. Prove a statement by resolution.",
+    "page": 61
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Uncertain Knowledge and Expert Systems",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Acting under Uncertainty",
+    "q": "Explain acting under uncertainty. Why does logic fail in uncertain domains? Explain rational decisions.",
+    "page": 65
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Basic Probability Notation",
+    "q": "Explain prior and conditional probability, random variables and the axioms of probability.",
+    "page": 66
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Full Joint Distribution and Independence",
+    "q": "Explain inference using full joint distributions with an example. Explain independence.",
+    "page": 67
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Bayes' Rule",
+    "q": "State and prove Bayes' rule. Solve a problem on medical diagnosis. Explain the naive Bayes model.",
+    "page": 70
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Wumpus World with Probability",
+    "q": "Explain how probability is used in the Wumpus world to choose the safest square.",
+    "page": 72
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Architecture of an Expert System",
+    "q": "What is an expert system? Explain its architecture with a neat diagram. How is domain knowledge represented?",
+    "page": 73
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Shells, Explanation and Knowledge Acquisition",
+    "q": "Explain expert system shells, explanation and knowledge acquisition.",
+    "page": 75
+   }
+  ]
+ }
+]
