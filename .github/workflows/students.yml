@@ -3,6 +3,8 @@ name: Save the number of students
 # The free server forgets its numbers when it sleeps. This keeps a copy of the total
 # (how many students have used the website) in the branch "counter"; the server reads it when it starts.
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '7,27,47 * * * *'
   workflow_dispatch:
