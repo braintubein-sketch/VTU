@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Introduction to Digital Design",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Boolean Postulates and Theorems",
+    "q": "State the postulates and theorems of Boolean algebra with the duality principle. Prove any three theorems including DeMorgan's theorem.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Simplification, Complement and Canonical Forms",
+    "q": "Explain Boolean functions with simplification. Find the complement of a function. Explain minterms, maxterms and the canonical forms.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Digital Logic Gates",
+    "q": "Draw the symbols and write the truth tables of the logic gates. Explain positive and negative logic.",
+    "page": 7
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Four-Variable Map and Prime Implicants",
+    "q": "Explain the four-variable map. Define prime implicant and essential prime implicant. Simplify a function with their help.",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Product of Sums and Don't-Care Conditions",
+    "q": "Simplify a function in the sum-of-products and product-of-sums form. Explain don't-care conditions with an example.",
+    "page": 10
+   },
+   {
+    "id": "m1-q6",
+    "topic": "NAND and NOR Implementation",
+    "q": "Show that NAND and NOR are universal gates. Implement a function with NAND gates only and with NOR gates only.",
+    "page": 11
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Verilog HDL: Model, Delay and Test Bench",
+    "q": "What is an HDL? Write the Verilog model of a simple circuit, with gate delays and a test bench.",
+    "page": 13
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Combinational Logic and Sequential Logic",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Design Procedure: BCD to Excess-3",
+    "q": "Explain the design procedure of a combinational circuit. Design a BCD to excess-3 code converter.",
+    "page": 16
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Half Adder, Full Adder and Ripple-Carry Adder",
+    "q": "Design a half adder and a full adder. Explain the 4-bit ripple-carry adder.",
+    "page": 17
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Carry Lookahead Adder and Adder-Subtractor",
+    "q": "Explain carry propagation and the carry lookahead generator. Explain the 4-bit adder-subtractor with overflow.",
+    "page": 19
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Decoders",
+    "q": "What is a decoder? Explain the 3-to-8 line decoder and a decoder with enable input. Implement a full adder with a decoder.",
+    "page": 20
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Priority Encoder and Multiplexers",
+    "q": "Explain the encoder and the 4-input priority encoder. Explain the 4-to-1 multiplexer and implement a Boolean function with it.",
+    "page": 23
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Latches",
+    "q": "Explain the SR latch, the SR latch with control input and the D latch with logic diagrams and function tables.",
+    "page": 25
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Flip-Flops and Characteristic Equations",
+    "q": "Explain the master-slave D flip-flop, the JK and the T flip-flop. Write the characteristic tables and equations.",
+    "page": 27
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Basic Structure of Computers, Machine Instructions and Programs",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Functional Units of a Computer",
+    "q": "Explain the functional units of a computer with a neat diagram.",
+    "page": 29
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Basic Operational Concepts",
+    "q": "Explain the connections between the processor and the memory with a neat diagram. Give the operating steps of an instruction.",
+    "page": 30
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Performance and the Basic Performance Equation",
+    "q": "Derive the basic performance equation. Explain how to improve the performance. Explain SPEC rating with a problem.",
+    "page": 32
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Memory Addresses and Byte Order",
+    "q": "Explain byte addressability, big-endian and little-endian assignment and word alignment with an example.",
+    "page": 34
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Basic Instruction Types and Condition Codes",
+    "q": "Explain three-, two-, one- and zero-address instructions with C = A + B. Explain the condition codes.",
+    "page": 36
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Straight-Line Sequencing and Branching",
+    "q": "Explain instruction execution, straight-line sequencing and branching with a program that adds n numbers.",
+    "page": 37
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Addressing Modes",
+    "q": "What is an addressing mode? Explain the addressing modes with examples.",
+    "page": 39
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Input/Output Organization and Cache Memories",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Accessing I/O Devices",
+    "q": "Explain memory-mapped I/O, the I/O interface and program-controlled I/O with a program.",
+    "page": 42
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Interrupts and Interrupt Hardware",
+    "q": "What is an interrupt? Explain the interrupt hardware. How are interrupts enabled and disabled?",
+    "page": 44
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Handling Multiple Devices",
+    "q": "Explain vectored interrupts, interrupt nesting and simultaneous requests (daisy chain).",
+    "page": 47
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Direct Memory Access",
+    "q": "What is DMA? Explain the registers and the use of DMA controllers in a computer system.",
+    "page": 49
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Bus Arbitration",
+    "q": "Explain centralized and distributed bus arbitration with diagrams.",
+    "page": 51
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Memory Hierarchy and Cache",
+    "q": "Explain the memory hierarchy with speed, size and cost. Explain locality of reference and the read and write operations of a cache.",
+    "page": 53
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Cache Mapping Functions",
+    "q": "Explain direct, associative and set-associative mapping with diagrams.",
+    "page": 55
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Basic Processing Unit and Pipelining",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Single-Bus Organization of the Datapath",
+    "q": "Explain the single-bus organization of the datapath inside a processor with a neat diagram.",
+    "page": 58
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Register Transfers and ALU Operation",
+    "q": "Explain register transfers with input and output gating. Write the control sequence for an arithmetic operation.",
+    "page": 60
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Fetching and Storing a Word",
+    "q": "Explain how a word is fetched from memory and stored in memory with the control steps and the timing diagram.",
+    "page": 62
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Execution of a Complete Instruction",
+    "q": "Write the control sequence for the execution of the instruction Add (R3), R1 and explain each step.",
+    "page": 64
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Branch Instructions",
+    "q": "Write and explain the control sequence for unconditional and conditional branch instructions.",
+    "page": 65
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Pipelining and the Role of Cache",
+    "q": "Explain the two-stage and the four-stage instruction pipeline. What is the role of the cache memory?",
+    "page": 66
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Pipeline Hazards",
+    "q": "What is a pipeline hazard? Explain data, instruction and structural hazards.",
+    "page": 69
+   }
+  ]
+ }
+]

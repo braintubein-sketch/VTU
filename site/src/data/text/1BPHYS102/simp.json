@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Quantum Mechanics",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "de Broglie Waves and the Davisson-Germer Experiment",
+    "q": "State de Broglie's hypothesis. Derive the wavelength of an electron in terms of its accelerating potential. Explain the Davisson-Germer experiment.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Heisenberg's Uncertainty Principle",
+    "q": "State and explain Heisenberg's uncertainty principle. Apply it to the broadening of spectral lines.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Wave Function and its Physical Significance",
+    "q": "What is a wave function? Explain its physical significance, the conditions for it, and the principle of complementarity.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Time-Independent Schrödinger Equation",
+    "q": "Derive the time-independent Schrödinger wave equation. Explain operators, eigenfunctions, eigenvalues and expectation value.",
+    "page": 6
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Particle in an Infinite Potential Well",
+    "q": "Derive the energy eigenvalues and the normalised eigenfunctions of a particle in a one-dimensional infinite potential well. Draw the waveforms.",
+    "page": 7
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Finite Well and Quantum Tunnelling",
+    "q": "Explain the finite potential well and quantum tunnelling with diagrams. Solve a problem on tunnelling.",
+    "page": 9
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Solved Problems on Quantum Mechanics",
+    "q": "Solve problems on the de Broglie wavelength, uncertainty, probability and photon energy in a potential well.",
+    "page": 10
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Electrical Properties of Metals and Semiconductors",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Failures of the Classical Free Electron Theory",
+    "q": "State the assumptions of the classical free electron theory and explain its failures.",
+    "page": 11
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Matthiessen's Rule",
+    "q": "Explain the mechanisms of electron scattering. State and explain Matthiessen's rule.",
+    "page": 12
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Quantum Free Electron Theory and Fermi Factor",
+    "q": "State the assumptions of the quantum free electron theory. Define density of states, Fermi energy and Fermi factor. Explain how the Fermi factor changes with energy and temperature.",
+    "page": 12
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Success of the Quantum Free Electron Theory",
+    "q": "Explain how the quantum free electron theory removes the failures of the classical theory. Compare both theories.",
+    "page": 14
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Electron Concentration and Fermi Level",
+    "q": "Derive the expression for the electron concentration in the conduction band. Show that the Fermi level of an intrinsic semiconductor lies near the middle of the band gap.",
+    "page": 15
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Conductivity of Semiconductors",
+    "q": "Explain intrinsic and extrinsic semiconductors. Derive the expression for the conductivity and solve a problem.",
+    "page": 15
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Hall Effect",
+    "q": "What is the Hall effect? Derive the expressions for the Hall coefficient and the Hall voltage. State its uses and solve a problem.",
+    "page": 16
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Superconductivity",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Properties of Superconductors and the Meissner Effect",
+    "q": "What is superconductivity? Explain critical temperature, persistent current, the Meissner effect and the critical field.",
+    "page": 18
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Critical Current and the Silsbee Effect",
+    "q": "Explain the critical current and the Silsbee effect. Solve problems on the critical field and the critical current.",
+    "page": 19
+   },
+   {
+    "id": "m3-q3",
+    "topic": "BCS Theory and Cooper Pairs",
+    "q": "Explain the formation of Cooper pairs with the help of phonons. Explain the BCS theory of superconductivity.",
+    "page": 20
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Two-Fluid Model and Electron-Phonon Coupling",
+    "q": "Explain the two-fluid model. Explain the systems with low and high electron-phonon coupling.",
+    "page": 21
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Type-I and Type-II Superconductors",
+    "q": "Distinguish between type-I and type-II superconductors. Explain the formation of vortices and the upper critical field.",
+    "page": 22
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Josephson Effect, Flux Quantization and SQUID",
+    "q": "Explain Andreev reflection, the DC and AC Josephson effect, flux quantization and the SQUID.",
+    "page": 23
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Applications of Superconductors",
+    "q": "Explain the applications of superconductors such as MAGLEV, MRI and SQUID.",
+    "page": 24
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Photonics",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Einstein's Coefficients and Energy Density",
+    "q": "Explain induced absorption, spontaneous emission and stimulated emission. Derive the energy density in terms of Einstein's A and B coefficients.",
+    "page": 26
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Lasing Action and Types of Laser",
+    "q": "Explain population inversion, metastable state, pumping and the optical resonator. Name the types of laser.",
+    "page": 27
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Semiconductor Diode Laser",
+    "q": "Explain the construction and the working of a semiconductor diode laser with an energy band diagram. State its applications.",
+    "page": 28
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Single-Photon Sources and Detectors",
+    "q": "Explain a single-photon source with attenuators. Explain the SPAD and the SNSPD.",
+    "page": 28
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Pockels and Kerr Effects; Mach-Zehnder Interferometer",
+    "q": "Explain the Pockels effect and the Kerr effect. Explain the Mach-Zehnder interferometer.",
+    "page": 30
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Numerical Aperture of an Optical Fibre",
+    "q": "Explain the structure of an optical fibre. Derive the expression for the numerical aperture and the acceptance angle. Define the V-number.",
+    "page": 31
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Losses in Optical Fibres",
+    "q": "Explain attenuation and the loss mechanisms in optical fibres. Solve problems on fibres.",
+    "page": 32
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Quantum Computing",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Classical and Quantum Computation",
+    "q": "Explain Moore's law and its end. Compare classical and quantum computation.",
+    "page": 33
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Qubit and its Properties",
+    "q": "What is a qubit? Explain superposition, normalisation and measurement. State and explain the no-cloning theorem.",
+    "page": 34
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Dirac Notation and Bloch Sphere",
+    "q": "Explain the ket, the bra, the inner product and orthogonality. Explain the representation of a qubit on the Bloch sphere.",
+    "page": 35
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Types of Qubits and the Charge Qubit",
+    "q": "Name the types of qubits. Explain why anharmonicity is needed. Explain the charge qubit.",
+    "page": 36
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Quantum Gates",
+    "q": "Explain the Pauli X, Y, Z gates, the Hadamard gate, the phase gate and the T gate with matrices and their action. Explain the CNOT gate.",
+    "page": 37
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Entanglement and Bell States",
+    "q": "What is entanglement? Explain the circuit that makes the Bell states.",
+    "page": 38
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Outputs of Gate Combinations and Applications",
+    "q": "Predict the output of the given gate combinations. State the applications of quantum computing.",
+    "page": 39
+   }
+  ]
+ }
+]

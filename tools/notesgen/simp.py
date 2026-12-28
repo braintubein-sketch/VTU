@@ -17,6 +17,7 @@ the module notes, so that an answer never differs from the notes:
 Changes to the copied text of the question they stand in (worked examples are numbered again in every question):
 
   @no 10                   leave out worked example 10
+  @4 all 4.2.3             section 4.2.3 with its sub-sections (their headings become bold lines)
   @drop Text               leave out the paragraph, list item, table or box that starts with "Text"
   @sub old => new          replace words
 
@@ -58,6 +59,21 @@ class Notes:
             code ^= self.lines[j].startswith('```')
             j += 1
         return self.lines[i + 1:j]
+
+    def whole(self, no):
+        """A section with its sub-sections; their headings become bold lines."""
+        i = next((k for k, l in enumerate(self.lines) if re.match(r'^#+ %s(\s|$)' % re.escape(no), l)), None)
+        if i is None:
+            raise SystemExit('%s: no section %s' % (self.name, no))
+        level = len(self.lines[i]) - len(self.lines[i].lstrip('#'))
+        out, code = [], False
+        for l in self.lines[i + 1:]:
+            h = None if code else re.match(r'^(#+) (?:\d+(?:\.\d+)* )?(.+)$', l)
+            if h and len(h.group(1)) <= level:
+                break
+            code ^= l.startswith('```')
+            out.append('**%s**' % h.group(2) if h else l)
+        return out
 
     def ex(self, no, skip=0, take=None):
         i = next((k for k, l in enumerate(self.lines) if re.match(r'^:::note Example %s\b' % no, l)), None)
@@ -102,7 +118,7 @@ def expand(code):
         if re.match(r'^@(no|drop|sub) ', line):
             out.append(line)
             continue
-        m = re.match(r'^@(\w+/)?(\d) (sec|ex|fig|table|from) (.+)$', line)
+        m = re.match(r'^@(\w+/)?(\d) (sec|all|ex|fig|table|from) (.+)$', line)
         if not m:
             if line.startswith('@'):
                 raise SystemExit('bad directive: ' + line)
@@ -114,6 +130,8 @@ def expand(code):
         cache[(src, mod)] = n
         if what == 'sec':
             got = n.sec(arg.strip())
+        elif what == 'all':
+            got = n.whole(arg.strip())
         elif what == 'ex':
             a = re.match(r'^(\w+)(?: skip (\d+))?(?: take (\d+))?$', arg.strip())
             got = n.ex(a.group(1), int(a.group(2) or 0), int(a.group(3)) if a.group(3) else None)
@@ -150,7 +168,7 @@ def tidy(q):
                     k = (rest + '\n\n').index('\n\n')
                 q = q[:i + 1] + rest[k:].lstrip('\n' if not re.match(r'- |\d+\. ', rest) else '')
         else:
-            a, b = arg.split(' => ')
+            a, b = (arg + ' ').split(' => ')
             q = q.replace(a.strip(), b.strip())
         if q == old:
             raise SystemExit('nothing to change for @%s %s in %s' % (what, arg, q[:70]))
