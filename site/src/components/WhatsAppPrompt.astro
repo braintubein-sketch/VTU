@@ -1,7 +1,8 @@
 ---
-// "Join our WhatsApp channel" card. Slides up (never blocks the page):
-//  - after a student has spent ~15 s on a page or scrolled 40%, unless they closed it in the last 3 days
-//  - right after a notes download, unless they closed it today
+// "Join our WhatsApp channel" card. Slides up in the corner (never blocks the page):
+//  - 10 seconds after a visitor opens a page, and again 10 seconds after every time it is closed
+//  - right after a notes download
+// It waits while the visitor is typing, has a menu or the search open, or is in another tab.
 // Students who tap "Join" are not asked again for 60 days.
 import Icon from './Icon.astro';
 import WaIcon from './WaIcon.astro';
@@ -24,49 +25,43 @@ import { SITE } from '../config';
 </aside>
 
 <script>
+  const EVERY = 10000; // how often the card comes back, in milliseconds
   const box = document.querySelector<HTMLElement>('[data-wa-prompt]')!;
-  const KEY_JOINED = 'bt-wa-joined', KEY_CLOSED = 'bt-wa-closed';
-  const DAY = 86400000;
-  const get = (k: string) => { try { return Number(localStorage.getItem(k)) || 0; } catch { return 0; } };
-  const set = (k: string) => { try { localStorage.setItem(k, String(Date.now())); } catch {} };
-  const since = (k: string) => Date.now() - get(k);
-  const joinedRecently = () => get(KEY_JOINED) > 0 && since(KEY_JOINED) < 60 * DAY;
+  const title = box.querySelector('[data-wa-title]')!, text = box.querySelector('[data-wa-text]')!;
+  const usual = [title.textContent, text.textContent];
+  const KEY_JOINED = 'bt-wa-joined';
+  const joinedAt = () => { try { return Number(localStorage.getItem(KEY_JOINED)) || 0; } catch { return 0; } };
+  let joinedHere = false; // for browsers that block storage
+  const joined = () => joinedHere || Date.now() - joinedAt() < 60 * 86400000;
+  const markJoined = () => { joinedHere = true; try { localStorage.setItem(KEY_JOINED, String(Date.now())); } catch {} };
+  const busy = () => document.hidden || !!document.activeElement?.matches('input, textarea, select') || !!document.querySelector('dialog[open], [data-menu-toggle][aria-expanded="true"]');
 
-  let shown = false;
-  const show = (title?: string, text?: string) => {
-    if (shown || joinedRecently()) return;
-    shown = true;
-    if (title) box.querySelector('[data-wa-title]')!.textContent = title;
-    if (text) box.querySelector('[data-wa-text]')!.textContent = text;
+  let timer = 0;
+  const show = (t = usual[0], x = usual[1]) => {
+    clearTimeout(timer);
+    if (joined()) return;
+    title.textContent = t; text.textContent = x;
     box.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => (box.dataset.show = 'true')));
   };
+  const wait = () => { clearTimeout(timer); timer = window.setTimeout(() => (busy() ? wait() : show()), EVERY); };
   const hide = () => {
     box.dataset.show = 'false';
-    setTimeout(() => (box.hidden = true), 300);
+    box.setAttribute('aria-live', 'off'); // screen readers announce the card once per page only
+    setTimeout(() => { if (box.dataset.show === 'false') box.hidden = true; }, 300);
+    if (!joined()) wait();
   };
 
-  box.querySelector('[data-wa-close]')!.addEventListener('click', () => { set(KEY_CLOSED); hide(); });
-  box.querySelector('[data-wa-later]')!.addEventListener('click', () => { set(KEY_CLOSED); hide(); });
-  box.querySelector('[data-wa-join]')!.addEventListener('click', () => { set(KEY_JOINED); hide(); });
-  // any other "join WhatsApp" link on the page counts as joining too
+  box.querySelector('[data-wa-close]')!.addEventListener('click', hide);
+  box.querySelector('[data-wa-later]')!.addEventListener('click', hide);
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a');
     if (!a) return;
-    if (/whatsapp\.com\/channel|chat\.whatsapp\.com/.test(a.href)) set(KEY_JOINED);
-    else if (a.hasAttribute('download') && (get(KEY_CLOSED) === 0 || since(KEY_CLOSED) > DAY)) {
-      shown = false;
+    // any "join WhatsApp" link on the page counts as joining
+    if (/whatsapp\.com\/channel|chat\.whatsapp\.com/.test(a.href)) { markJoined(); if (!box.hidden) hide(); }
+    else if (a.hasAttribute('download'))
       setTimeout(() => show('Your download has started ✅', 'Join our WhatsApp channel so you get the next notes the moment they are uploaded.'), 900);
-    }
   });
 
-  // timed / scroll prompt
-  if (!joinedRecently() && (get(KEY_CLOSED) === 0 || since(KEY_CLOSED) > 3 * DAY)) {
-    const timer = setTimeout(() => show(), 15000);
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      if (max > 0 && scrollY / max > 0.4) { clearTimeout(timer); removeEventListener('scroll', onScroll); show(); }
-    };
-    addEventListener('scroll', onScroll, { passive: true });
-  }
+  if (!joined()) wait();
 </script>

@@ -17,6 +17,7 @@ const perks = [
 const more = [
   ['send', 'Telegram channel', 'Follow Braintube on Telegram.', SITE.telegram],
   ['youtube', 'YouTube channel', 'Watch and subscribe to Braintube on YouTube.', SITE.youtube],
+  ['instagram', 'Instagram', 'Follow @braintube_vtu on Instagram.', SITE.instagram],
   ['mail', 'Email', SITE.email, `mailto:${SITE.email}`]
 ];
 ---
@@ -51,7 +52,7 @@ const more = [
       </div>
 
       <h2 style="font-size:1.5rem;margin-top:40px">More ways to reach us</h2>
-      <div class="grid grid-3">
+      <div class="grid grid-4">
         {more.map(([icon, title, text, href]) => (
           <a class="card" href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}><span class="card-icon soft"><Icon name={icon} /></span><h3>{title}</h3><p>{text}</p></a>
         ))}
