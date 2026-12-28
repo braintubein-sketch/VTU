@@ -41,17 +41,18 @@ const ld = {
       <div class="finder">
         <div class="finder-search">
           <Icon name="search" />
-          <input type="search" placeholder="Search a subject: BCS714D, Big Data, Mathematics…" autocomplete="off" data-finder-input aria-label="Search subjects" />
+          <input type="search" placeholder="Search subject or code" autocomplete="off" data-finder-input aria-label="Search subjects" />
         </div>
         <div class="finder-results" data-finder-results role="listbox"></div>
         <form class="finder-row" data-finder-form>
-          <select name="scheme" aria-label="Scheme">
-            {SCHEMES.map((s) => <option value={s.id}>{s.label}</option>)}
-          </select>
-          <select name="branch" aria-label="Branch">
-            {branches.map((b) => <option value={b.id}>{b.name}</option>)}
-          </select>
-          <select name="sem" aria-label="Semester"></select>
+          <!-- on phones the <b> shows a short name (CSE, Sem 4) on top of the list, so that nothing is cut off -->
+          <span class="pick"><b aria-hidden="true">{SCHEMES[0].id}</b><select name="scheme" aria-label="Scheme">
+            {SCHEMES.map((s) => <option value={s.id} data-short={s.id}>{s.label}</option>)}
+          </select></span>
+          <span class="pick"><b aria-hidden="true">{branches[0].short}</b><select name="branch" aria-label="Branch">
+            {branches.map((b) => <option value={b.id} data-short={b.short}>{b.name}</option>)}
+          </select></span>
+          <span class="pick"><b aria-hidden="true">Sem</b><select name="sem" aria-label="Semester"></select></span>
           <button class="btn btn-primary" type="submit">Show subjects <Icon name="arrow-right" size={18} /></button>
         </form>
       </div>
@@ -277,14 +278,18 @@ const ld = {
     try { last = JSON.parse(localStorage.getItem('bt-last') || 'null'); } catch {}
     if (last && avail[last.scheme]?.[last.branch]) { scheme.value = last.scheme; branch.value = last.branch; }
 
+    const names = () => [scheme, branch, sem].forEach((s) => (s.previousElementSibling!.textContent = s.selectedOptions[0]?.dataset.short ?? '–'));
     const fillSems = () => {
       const list = avail[scheme.value]?.[branch.value] ?? [];
       const keep = sem.value || String(last?.sem ?? '');
-      sem.innerHTML = list.map((n) => `<option value="${n}">Semester ${n}</option>`).join('') || '<option value="">Not published yet</option>';
+      sem.innerHTML = list.map((n) => `<option value="${n}" data-short="Sem ${n}">Semester ${n}</option>`).join('') || '<option value="" data-short="Soon">Not published yet</option>';
       if (list.map(String).includes(keep)) sem.value = keep;
+      names();
     };
     scheme.addEventListener('change', fillSems);
     branch.addEventListener('change', fillSems);
+    sem.addEventListener('change', names);
+    addEventListener('pageshow', fillSems); // the browser may have put older choices back
     fillSems();
     form.addEventListener('submit', (e) => {
       e.preventDefault();

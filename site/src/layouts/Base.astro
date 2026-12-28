@@ -65,6 +65,7 @@ const showAds = ads && !noindex;
   </head>
   <body>
     <a class="sr-only" href="#main">Skip to content</a>
+    <PageWait />
     <Header />
     <main id="main">
       <slot />
@@ -72,6 +73,5 @@ const showAds = ads && !noindex;
     <Footer />
     <BottomNav />
     <WhatsAppPrompt />
-    <PageWait />
   </body>
 </html>
