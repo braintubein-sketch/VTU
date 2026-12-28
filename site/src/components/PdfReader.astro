@@ -35,8 +35,8 @@ const what = /simp/i.test(fileName) ? 'SIMP questions' : 'notes';
     jump();
     addEventListener('hashchange', jump);
 
-    load().then((pdfjs) => {
-    pdfjs.getDocument({ url: new URL(root.dataset.src!, location.href).href }).promise.then((doc) => {
+    load().then(async (pdfjs) => {
+      const doc = await pdfjs.getDocument({ url: new URL(root.dataset.src!, location.href).href }).promise;
       status.textContent = `${doc.numPages} pages`;
       const slots = Array.from({ length: doc.numPages }, (_, i) => (pagesBox.children[i] ?? pagesBox.appendChild(pagesBox.children[0].cloneNode(true))) as HTMLElement);
       while (pagesBox.children.length > slots.length) pagesBox.lastElementChild!.remove();
@@ -82,9 +82,9 @@ const what = /simp/i.test(fileName) ? 'SIMP questions' : 'notes';
       }));
     }).catch((err) => {
       console.error('PDF reader:', err);
-      status.textContent = 'Could not show the PDF here.';
-      pagesBox.innerHTML = `<div class="empty"><p>Use <b>Open</b> or <b>Download</b> above to read it.</p></div>`;
-    });
+      status.textContent = 'Not loaded';
+      pagesBox.innerHTML = '<div class="empty"><p>Your internet may have stopped for a moment. You can also use <b>Open</b> or <b>Download</b> above.</p><button class="btn btn-primary btn-sm" type="button">Try again</button></div>';
+      pagesBox.querySelector('button')!.addEventListener('click', () => location.reload());
     });
   }
 </script>
