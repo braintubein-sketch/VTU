@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Principles of Combinational Logic",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Combinational Logic and Boolean Laws",
+    "q": "Define combinational logic. Compare combinational and sequential circuits. Write the laws of Boolean algebra.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Canonical Forms",
+    "q": "Define minterm, maxterm, canonical SOP and canonical POS. Convert a SOP and a POS expression into canonical form.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Switching Equations from Truth Tables",
+    "q": "Explain how switching equations are generated from truth tables. Write the equations of a majority circuit and a prime number detector.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Karnaugh Map Simplification",
+    "q": "Explain the rules of the Karnaugh map. Define implicant, prime implicant and essential prime implicant. Simplify a three-variable and a four-variable function.",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "POS Form and Don't-Care Terms",
+    "q": "Simplify maxterm equations with a K-map. Explain don't-care terms and simplify functions with them.",
+    "page": 9
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Quine-McCluskey Method",
+    "q": "Explain the steps of the Quine-McCluskey method. Simplify a four-variable function with it and find the essential prime implicants.",
+    "page": 10
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Quine-McCluskey with Don't-Care Terms",
+    "q": "Simplify a function with don't-care terms with the Quine-McCluskey method. Compare it with the K-map method.",
+    "page": 12
+   }
+  ]
+ },
+ {
+  "title": "Module 2: MSI Components and Programmable Logic Devices",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Half Adder, Full Adder and Parallel Adder",
+    "q": "Design a half adder and a full adder. Explain the 4-bit parallel (ripple-carry) adder.",
+    "page": 14
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Carry Lookahead Adder",
+    "q": "What is the carry propagation delay? Explain the carry lookahead adder with its equations and diagram.",
+    "page": 15
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Subtractors and Adder-Subtractor",
+    "q": "Design a half subtractor and a full subtractor. Explain the 4-bit adder-subtractor.",
+    "page": 16
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Magnitude Comparators",
+    "q": "Design a one-bit and a two-bit magnitude comparator. Explain how comparators are cascaded.",
+    "page": 18
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Decoders and Logic Design with Decoders",
+    "q": "Explain the 3-to-8 decoder and the decoder with enable input. Realize a full adder with a decoder.",
+    "page": 19
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Priority Encoder and Multiplexers",
+    "q": "Design a 4-input priority encoder. Explain the multiplexer and realize Boolean functions with it.",
+    "page": 22
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Programmable Logic Devices: PROM, PLA and PAL",
+    "q": "Explain the structure of PLDs. Compare PROM, PLA and PAL and realize three functions with each of them.",
+    "page": 25
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Flip-Flops and their Applications",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Master-Slave SR Flip-Flop",
+    "q": "Explain the master-slave SR flip-flop with logic diagram, function table and timing diagram.",
+    "page": 28
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Master-Slave JK Flip-Flop",
+    "q": "Explain the master-slave JK flip-flop. What are the race-around condition and 0s and 1s catching?",
+    "page": 29
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Characteristic Equations and Excitation Tables",
+    "q": "Derive the characteristic equations of the SR, JK, D and T flip-flops. Write their excitation tables.",
+    "page": 30
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Registers and Universal Shift Register",
+    "q": "Explain the types of registers. Explain the serial-in shift register, parallel loading and the universal shift register.",
+    "page": 31
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Binary Ripple Counter and Synchronous Counter",
+    "q": "Explain a 4-bit binary ripple counter with timing diagram and a 4-bit synchronous counter. Compare them.",
+    "page": 33
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Ring Counter and Johnson Counter",
+    "q": "Explain the ring counter and the Johnson counter with logic diagrams and state tables.",
+    "page": 35
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Design of a Synchronous Mod-6 Counter",
+    "q": "Design a synchronous mod-6 counter with clocked T, JK, D and SR flip-flops.",
+    "page": 36
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Introduction to Verilog and Data Flow Description",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "HDL and Structure of a Verilog Module",
+    "q": "What is an HDL? Compare Verilog and VHDL. Explain the structure of a Verilog module with an example.",
+    "page": 40
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Data Types of Verilog",
+    "q": "Explain the data types of Verilog with examples. Compare nets and registers.",
+    "page": 42
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Operators of Verilog",
+    "q": "Explain the operators of Verilog with examples.",
+    "page": 43
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Styles of Description",
+    "q": "Explain the styles of description in Verilog with a half adder as an example.",
+    "page": 44
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Structure of Data Flow Description",
+    "q": "Write the highlights of data flow description. Explain signal assignment, constant declaration and delay.",
+    "page": 46
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Data Flow Programs: Multiplexer and Multiplier",
+    "q": "Write data flow descriptions of a 2 × 1 multiplexer with active-low enable and of a 2 × 2 multiplier.",
+    "page": 48
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Data Flow Programs: Adders, Comparator and Code Converters",
+    "q": "Write data flow descriptions of a full adder, a carry lookahead adder, a 2-bit comparator and Gray code converters.",
+    "page": 49
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Behavioral and Structural Description",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Structure of Behavioral Description",
+    "q": "Write the highlights of behavioral description. Explain its structure. Compare blocking and non-blocking assignments.",
+    "page": 52
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Sequential Statements: if and case",
+    "q": "Explain the if, else-if and case statements with syntax and examples. What are casex and casez?",
+    "page": 54
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Loop Statements",
+    "q": "Explain the loop statements for, while, repeat and forever with examples.",
+    "page": 55
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Multiplexers 2:1, 4:1 and 8:1",
+    "q": "Write behavioral descriptions of 2:1, 4:1 and 8:1 multiplexers.",
+    "page": 56
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Flip-Flops, Counters and ALU",
+    "q": "Write behavioral programs for D, T, JK and SR flip-flops, an up/down counter, a BCD counter and a 4-bit ALU.",
+    "page": 59
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Structure of Structural Description",
+    "q": "Write the highlights of structural description. Explain its organization, the built-in gates and the connection of ports.",
+    "page": 61
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Structural Description of a Ripple Carry Adder",
+    "q": "Write a structural description of a 4-bit ripple carry adder with half adders and full adders. Compare the styles of description.",
+    "page": 62
+   }
+  ]
+ }
+]

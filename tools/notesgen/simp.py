@@ -165,7 +165,9 @@ def tidy(q):
                 elif re.match(r'- |\d+\. ', rest):
                     k = (rest + '\n').index('\n')
                 else:
-                    k = (rest + '\n\n').index('\n\n')
+                    k = re.search(r'\n(?=\n|:::$)', rest + '\n\n', re.M).start()
+                    if rest[k:].startswith('\n:::'):   # last lines of a box: keep its end
+                        k += 1
                 q = q[:i + 1] + rest[k:].lstrip('\n' if not re.match(r'- |\d+\. ', rest) else '')
         else:
             a, b = (arg + ' ').split(' => ')
