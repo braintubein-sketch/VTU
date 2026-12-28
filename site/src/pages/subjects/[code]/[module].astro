@@ -3,7 +3,6 @@ import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import Crumbs from '../../../components/Crumbs.astro';
 import PdfReader from '../../../components/PdfReader.astro';
-import NoteReader from '../../../components/NoteReader.astro';
 import { SITE } from '../../../config';
 import { subjectIndex, syllabus, getBranch, getScheme, semUrl, subjectUrl } from '../../../lib/catalog';
 import { getAllNotes, noteLabel, noteUrl, type NoteFile } from '../../../lib/notes';
@@ -34,7 +33,7 @@ const summary = noteText(file.code, `summary-${file.module}`);
 const topics = (file.simp ? questions.flatMap((m) => m.questions.slice(0, 1).map((q) => q.topic)) : mod?.topics.slice(0, 4) ?? []).map((t) => t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'));
 const description = file.simp
   ? `SIMP (super important) questions with full answers for ${subject.code} ${subject.name}, VTU ${scheme.label}, module by module${topics.length ? ': ' + topics.slice(0, 4).join(', ') + ' and more' : ''}. Free PDF.`
-  : `${heading} for ${subject.name} (VTU ${scheme.label}): ${file.title}.${topics.length ? ' Covers ' + topics.join(', ') + '.' : ''} Read online or download the free PDF.`;
+  : `${heading} for ${subject.name} (VTU ${scheme.label}): ${file.title}.${topics.length ? ' Covers ' + topics.join(', ') + '.' : ''} View or download the free PDF.`;
 const ld = {
   '@context': 'https://schema.org', '@type': 'LearningResource', name: title, description, url: new URL(Astro.url.pathname, SITE.url).href,
   learningResourceType: file.simp ? 'Questions and answers' : 'Lecture notes', educationalLevel: `B.E. semester ${primary.sem}`, inLanguage: 'en',
@@ -68,33 +67,27 @@ const ld = {
 
   <section class="section tight">
     <div class="container">
+      <PdfReader src={file.url} fileName={file.fileName} pages={file.pages} />
+
       {mod && (
-        <div class="panel" style="margin-bottom:14px">
+        <div class="panel" style="margin-top:14px">
           <div class="panel-head"><h2><Icon name="list" /> What this module covers</h2></div>
           <div class="panel-body"><div class="chips">{mod.topics.map((t) => <span class="chip">{t}</span>)}</div></div>
         </div>
       )}
-
-      {questions.length > 0 && (
-        <details class="panel jump" style="margin-bottom:14px">
-          <summary class="panel-head"><h2><Icon name="list" /> Jump to a question</h2><Icon name="chevron-down" class="chev" /></summary>
+      {!html && summary && <article class="panel note-text" style="margin-top:14px" set:html={summary} />}
+      {html && (
+        <details class="panel jump" data-text style="margin-top:14px">
+          <summary class="panel-head"><h2><Icon name="list" /> {file.simp ? 'All questions as text' : 'This module as text'}</h2><Icon name="chevron-down" class="chev" /></summary>
           {questions.map((m) => (
             <div class="jump-mod"><h3>{m.title}</h3><ol>{m.questions.map((q) => <li><a href={`#${q.id}`} set:html={q.topic} /></li>)}</ol></div>
           ))}
+          {sections.length > 1 && (
+            <nav class="chips panel-body" aria-label="Sections">{sections.map((x) => <a class="chip" href={`#${x.id}`} set:html={x.title} />)}</nav>
+          )}
+          <article class="note-text" set:html={html} />
         </details>
       )}
-      {sections.length > 1 && html && (
-        <nav class="chips" aria-label="Sections" style="margin-bottom:14px">{sections.map((x) => <a class="chip" href={`#${x.id}`} set:html={x.title} />)}</nav>
-      )}
-
-      {html
-        ? <NoteReader html={html} src={file.url} fileName={file.fileName} pages={file.pages} size={file.size} />
-        : (
-          <>
-            {summary && <article class="panel note-text" style="margin-bottom:14px" set:html={summary} />}
-            <PdfReader src={file.url} fileName={file.fileName} pages={file.pages} />
-          </>
-        )}
 
       <div class="grid grid-2" style="margin-top:14px">
         {prev ? (
@@ -123,3 +116,14 @@ const ld = {
     </div>
   </section>
 </Base>
+
+<script>
+  // a link to a part of the text opens the text first
+  const show = () => {
+    const el = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    const box = el?.closest<HTMLDetailsElement>('details[data-text]');
+    if (box && !box.open) { box.open = true; el!.scrollIntoView(); }
+  };
+  addEventListener('hashchange', show);
+  show();
+</script>

@@ -45,7 +45,7 @@ const have = [notes.length ? 'module-wise notes' : '', simp.length ? 'important 
 const haveText = have.length > 1 ? `${have.slice(0, -1).join(', ')} and ${have[have.length - 1]}` : have[0] ?? 'course details';
 const intro = `${files.length ? 'Free ' : ''}${haveText} for ${name}, semester ${primary.sem} of ${branchList} in the VTU ${pScheme.label}.`;
 const lead = intro[0].toUpperCase() + intro.slice(1);
-const description = `${name} (VTU ${pScheme.label}, sem ${primary.sem}): ${files.length ? 'free ' : ''}${haveText}.${files.length ? ' Read online or download the PDF.' : ''}`;
+const description = `${name} (VTU ${pScheme.label}, sem ${primary.sem}): ${files.length ? 'free ' : ''}${haveText}.${files.length ? ' View or download the PDF.' : ''}`;
 const ld = {
   '@context': 'https://schema.org', '@type': 'Course', name, courseCode: subject.code, url: new URL(Astro.url.pathname, SITE.url).href,
   description, inLanguage: 'en', isAccessibleForFree: true, educationalLevel: `B.E. semester ${primary.sem}`,
@@ -89,7 +89,7 @@ const ld = {
                 <div class="module-meta">{f.simp ? 'Most important questions for the exam · ' : ''}PDF · {f.pages} pages · {f.size}</div>
               </div>
               <div class="module-actions">
-                <a class="btn btn-secondary btn-sm" href={noteUrl(f)}><Icon name="book" size={16} /> Read</a>
+                <a class="btn btn-secondary btn-sm" href={noteUrl(f)}><Icon name="file" size={16} /> View PDF</a>
                 <a class="btn btn-primary btn-sm" href={f.url} download={f.fileName}><Icon name="download" size={16} /> Download</a>
               </div>
             </div>

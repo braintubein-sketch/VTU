@@ -340,11 +340,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- notes as text ---------- */
 .h1-code { font-weight: 600; opacity: 0.72; white-space: nowrap; }
-.nr-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-.nr-tabs { display: inline-flex; padding: 4px; gap: 4px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--line); }
-.nr-tabs button { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border: 0; border-radius: 10px; background: none; color: var(--muted); font: inherit; font-size: 0.9rem; font-weight: 650; cursor: pointer; }
-.nr-tabs button[aria-selected='true'] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
-.nr-size { opacity: 0.8; font-weight: 500; }
 .note-text { padding: 24px max(24px, calc((100% - 800px) / 2)); color: var(--ink-2); font-size: 1.02rem; line-height: 1.65; overflow-wrap: break-word; }
 .note-text h2 { font-size: 1.5rem; margin: 1.3em 0 0.5em; padding-top: 0.75em; border-top: 1px solid var(--line); }
 .note-text h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
@@ -396,9 +391,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .note-text figure { overflow-x: auto; }
   .note-text figure svg { min-width: 520px; }   /* keep the words in a diagram readable: swipe sideways */
   .note-text .sq { gap: 10px; padding: 12px; }
-  .nr-bar > .btn { flex: 1 1 100%; }
-  .nr-tabs { flex: 1; }
-  .nr-tabs button { flex: 1; justify-content: center; }
   .jump-mod ol { columns: 1; }
   .jump-mod { padding: 14px 16px 2px; }
   .qlist { padding: 0 16px 14px 36px; }
