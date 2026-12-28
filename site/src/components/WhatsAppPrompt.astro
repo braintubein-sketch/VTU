@@ -20,6 +20,7 @@ import { SITE } from '../config';
     <a class="btn btn-wa" href={SITE.whatsapp} target="_blank" rel="noopener" data-wa-join><WaIcon size={18} /> Join channel</a>
     <button class="btn btn-ghost" type="button" data-wa-later>Not now</button>
   </div>
+  <a class="wa-groups" href="/community/">Or join your year's student group</a>
 </aside>
 
 <script>
@@ -52,7 +53,7 @@ import { SITE } from '../config';
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a');
     if (!a) return;
-    if (a.href.includes('whatsapp.com/channel')) set(KEY_JOINED);
+    if (/whatsapp\.com\/channel|chat\.whatsapp\.com/.test(a.href)) set(KEY_JOINED);
     else if (a.hasAttribute('download') && (get(KEY_CLOSED) === 0 || since(KEY_CLOSED) > DAY)) {
       shown = false;
       setTimeout(() => show('Your download has started ✅', 'Join our WhatsApp channel so you get the next notes the moment they are uploaded.'), 900);

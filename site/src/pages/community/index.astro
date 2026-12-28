@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import WaIcon from '../../components/WaIcon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import JoinGroups from '../../components/JoinGroups.astro';
+import { SITE } from '../../config';
+
+const perks = [
+  ['book', 'Notes and PDFs', 'Module-wise notes as soon as they are ready.'],
+  ['list', 'Syllabus and schemes', '2022 and 2025 schemes, all branches.'],
+  ['file', 'Question papers', 'Papers and important questions to practise.'],
+  ['bell', 'Exam updates', 'VTU circulars, timetables and results.'],
+  ['laptop', 'Project guidance', 'Help with mini projects and final-year projects.'],
+  ['award', 'Career and internships', 'Internship and job information for engineers.']
+];
+---
+<Base title="Join Braintube WhatsApp Groups for VTU Students (1st to Final Year)" description="Join the Braintube WhatsApp community for VTU engineering students: separate groups for 1st, 2nd, 3rd and final year. Notes, question papers, exam updates and project guidance." ads={false}>
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[{ label: 'Community' }]} />
+      <h1>Welcome to the Braintube Community</h1>
+      <p>WhatsApp groups for engineering students of every year. Pick your year and join. Free.</p>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="container">
+      <h2 style="font-size:1.5rem">Join your year's group</h2>
+      <JoinGroups />
+
+      <div class="cta-band" style="margin-top:28px">
+        <div>
+          <h2>Braintube Community</h2>
+          <p>The main community for all years. Turn on notifications so you do not miss an update.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-wa btn-lg" href={SITE.community} target="_blank" rel="noopener nofollow"><WaIcon size={18} /> Join community</a>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.5rem;margin-top:40px">What you will get</h2>
+      <div class="grid grid-3">
+        {perks.map(([icon, title, text]) => (
+          <div class="card"><span class="card-icon soft"><Icon name={icon} /></span><h3>{title}</h3><p>{text}</p></div>
+        ))}
+      </div>
+
+      <div class="note" style="margin-top:28px"><Icon name="info" /><p>In a WhatsApp group other members can see your phone number. If you only want updates and prefer to keep your number private, follow the <a href={SITE.whatsapp} target="_blank" rel="noopener">Braintube WhatsApp channel</a> instead. Never share an OTP, password or bank details in any group.</p></div>
+    </div>
+  </section>
+</Base>

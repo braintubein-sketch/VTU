@@ -37,6 +37,7 @@ const isActive = (href: string) => (href === '/2022/' ? /^\/(2022|2025)\//.test(
   </div>
   <nav class="mobile-nav" data-open="false" aria-label="Mobile">
     {links.map((l) => <a href={l.href}>{l.label}<Icon name="chevron-right" size={16} /></a>)}
+    <a href="/community/">Join WhatsApp groups<Icon name="chevron-right" size={16} /></a>
     <a href="/blog/">Blog<Icon name="chevron-right" size={16} /></a>
     <a href="/about/">About<Icon name="chevron-right" size={16} /></a>
     <a href="/contact/">Contact<Icon name="chevron-right" size={16} /></a>

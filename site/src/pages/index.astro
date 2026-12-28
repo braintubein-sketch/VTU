@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import WaIcon from '../components/WaIcon.astro';
+import JoinGroups from '../components/JoinGroups.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config';
 import { SCHEMES, branches, semestersFor, subjectIndex, subjectUrl, type SchemeId } from '../lib/catalog';
@@ -132,6 +133,20 @@ const ld = {
       </div>
     </section>
   )}
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><WaIcon size={14} /> Student community</span>
+          <h2>Join your year's WhatsApp group</h2>
+          <p>Notes, question papers, exam updates and help from other VTU students. Free.</p>
+        </div>
+        <a class="btn btn-secondary" href="/community/">About the community <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <JoinGroups />
+    </div>
+  </section>
 
   {updates.length > 0 && (
     <section class="section" style="padding-top:0">

@@ -1,0 +1,14 @@
+---
+// Four cards, one per year, each opening that year's WhatsApp group.
+import WaIcon from './WaIcon.astro';
+import { SITE } from '../config';
+---
+<div class="grid grid-4 join-grid">
+  {SITE.groups.map((g) => (
+    <a class="card card-link join-card" href={g.url} target="_blank" rel="noopener nofollow" aria-label={`Join the ${g.label} WhatsApp group`}>
+      <span class="wa-logo"><WaIcon size={24} /></span>
+      <span class="join-text"><b>{g.label}</b><span>{g.sems}</span></span>
+      <span class="btn btn-wa btn-sm">Join group</span>
+    </a>
+  ))}
+</div>
