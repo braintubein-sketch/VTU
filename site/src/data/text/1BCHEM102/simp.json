@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Corrosion Science and Coating Technologies",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Electrochemical Theory of Corrosion",
+    "q": "Define corrosion. Explain the electrochemical theory of corrosion, taking iron as an example.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Differential Metal, Waterline and Pitting Corrosion",
+    "q": "Explain differential metal corrosion. Explain differential aeration corrosion with waterline and pitting corrosion.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Galvanization and Anodization",
+    "q": "Explain corrosion control by galvanization and by anodization.",
+    "page": 7
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Sacrificial Anode Method and Corrosion Penetration Rate",
+    "q": "Explain cathodic protection by the sacrificial anode method. Define the corrosion penetration rate and solve numerical problems.",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Electroplating of Chromium",
+    "q": "What is the technological importance of metal finishing? Explain the electroplating of chromium (decorative and hard).",
+    "page": 9
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Electroless Plating of Nickel",
+    "q": "Explain the electroless plating of nickel with bath composition and reactions.",
+    "page": 11
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Electroplating and Electroless Plating Compared",
+    "q": "Give the differences between electroplating and electroless plating.",
+    "page": 12
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Sustainable Fuels",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Calorific Value and Bomb Calorimeter",
+    "q": "Define GCV and NCV. Explain the determination of the calorific value with a bomb calorimeter. Solve numerical problems.",
+    "page": 13
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Knocking in IC Engines",
+    "q": "What is knocking? Explain the mechanism of knocking in IC engines and its effects.",
+    "page": 15
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Anti-Knocking Agents, Octane and Cetane Rating",
+    "q": "Explain MTBE and ETBE as anti-knocking agents. Explain the importance of octane and cetane rating.",
+    "page": 16
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Power Alcohol",
+    "q": "What are green fuels? What is power alcohol? Give its properties, applications and limitations.",
+    "page": 17
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Biodiesel by Transesterification",
+    "q": "Explain the synthesis of biodiesel by transesterification. Give its advantages and applications.",
+    "page": 17
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Green Hydrogen by Photocatalytic Water Splitting",
+    "q": "Explain the production of green hydrogen by photocatalytic water splitting. Give its advantages.",
+    "page": 19
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Hydrogen Storage: Metal Hydrides and Ammonia",
+    "q": "Explain hydrogen storage. Give the advantages and limitations of metal hydrides and ammonia as hydrogen carriers.",
+    "page": 20
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Materials for Energy Systems",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "TiO<sub>2</sub> by the Sol-Gel Method and the Catalytic Converter",
+    "q": "What are nanomaterials? Describe the synthesis of TiO<sub>2</sub> nanoparticles by the sol-gel method. Explain the uses in the catalytic converter.",
+    "page": 21
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Size-Dependent Properties of Nanomaterials",
+    "q": "Explain the size-dependent properties: surface area, catalytic, electrical and thermal conductivity.",
+    "page": 22
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Graphene by CVD",
+    "q": "Describe the synthesis of graphene by the chemical vapour deposition method. Give its properties and engineering applications.",
+    "page": 23
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Carbon Nanotubes in Energy Devices",
+    "q": "Explain the role of carbon nanotubes in energy devices.",
+    "page": 24
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Batteries and the Li-Ion Battery",
+    "q": "Classify batteries and explain their characteristics. Explain the construction, working and applications of the Li-ion battery.",
+    "page": 25
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Solid Oxide Fuel Cell and Auxiliary Power Units",
+    "q": "Give the differences between a fuel cell and a battery. Explain the construction and working of an SOFC and its uses in APUs.",
+    "page": 27
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Solar Photovoltaic Cell",
+    "q": "Explain the construction, working, advantages and limitations of a solar photovoltaic cell.",
+    "page": 29
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Materials for Engineering Applications",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Number Average and Weight Average Molecular Weight",
+    "q": "Define number average and weight average molecular weight. Solve numerical problems.",
+    "page": 30
+   },
+   {
+    "id": "m4-q2",
+    "topic": "CPVC and PMMA",
+    "q": "Describe the synthesis, properties and engineering applications of CPVC and PMMA.",
+    "page": 31
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Structure-Property Relationship of Polymers",
+    "q": "What are polymers? Explain the structure-property relationship: crystallinity, strength, elasticity and chemical resistivity.",
+    "page": 32
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Glass Transition Temperature",
+    "q": "Define the glass transition temperature. Explain the factors affecting it and its significance.",
+    "page": 33
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Fibre-Reinforced Polymers and Kevlar",
+    "q": "What are fibre-reinforced polymers? Describe the synthesis, properties and industrial applications of Kevlar.",
+    "page": 34
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Carbon Fibre from PAN",
+    "q": "Explain the preparation of carbon fibre from polyacrylonitrile. Give its properties and industrial applications.",
+    "page": 35
+   },
+   {
+    "id": "m4-q7",
+    "topic": "PLA for 3D Printing",
+    "q": "Describe the synthesis, properties and applications of polylactic acid. Explain its use in 3D printing.",
+    "page": 36
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Fluid Technology and Smart Sensors",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Lubricants",
+    "q": "What are lubricants? Give their classification, ideal properties and applications.",
+    "page": 38
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Viscosity by Ostwald's Viscometer",
+    "q": "Describe the determination of the viscosity of a lubricant with Ostwald's viscometer.",
+    "page": 39
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Industrial Coolants",
+    "q": "What are industrial coolants? Explain water-based and oil-based coolants with their properties and applications.",
+    "page": 40
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Chemical Oxygen Demand",
+    "q": "What are industrial effluents? Define COD. Explain its determination and solve numerical problems.",
+    "page": 41
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Potentiometric Sensor: Iron in Effluent",
+    "q": "What is a sensor? Explain the principle of a potentiometric sensor and the estimation of iron in steel industry effluent.",
+    "page": 42
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Conductometric Sensor: Acid Mixture",
+    "q": "Explain the principle of a conductometric sensor and the estimation of an acid mixture in electrochemical bath effluent.",
+    "page": 44
+   },
+   {
+    "id": "m5-q7",
+    "topic": "pH Sensor: pK<sub>a</sub> of an Acid Electrolyte",
+    "q": "Explain the principle of a pH sensor and the estimation of the pK<sub>a</sub> of an acid electrolyte.",
+    "page": 45
+   }
+  ]
+ }
+]

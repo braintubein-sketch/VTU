@@ -5773,5 +5773,101 @@
       "Explain electrodes, concentration cells and electrochemical sensors and solve problems",
       "Explain corrosion, its control, metal finishing and the recovery of gold from e-waste"
     ]
+  },
+  "1BCHEM102": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Corrosion Science and Coating Technologies",
+        "hours": 8,
+        "topics": [
+          "Electrochemical theory of corrosion",
+          "Differential metal corrosion",
+          "Differential aeration corrosion: waterline and pitting",
+          "Galvanization and anodization",
+          "Cathodic protection: sacrificial anode method",
+          "Corrosion penetration rate and numericals",
+          "Technological importance of coatings",
+          "Electroplating of chromium (decorative and hard)",
+          "Electroless plating of nickel",
+          "Difference between electroplating and electroless plating"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Sustainable Fuels",
+        "hours": 8,
+        "topics": [
+          "Calorific value, GCV and NCV",
+          "Bomb calorimeter and numericals",
+          "Knocking mechanism in IC engines",
+          "Anti-knocking agents: MTBE and ETBE",
+          "Octane and cetane rating",
+          "Power alcohol",
+          "Biodiesel by transesterification",
+          "Green hydrogen by photocatalytic water splitting",
+          "Hydrogen storage: metal hydride and ammonia"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Materials for Energy Systems",
+        "hours": 8,
+        "topics": [
+          "Synthesis of TiO2 nanoparticles by the sol-gel method and catalytic converter",
+          "Size-dependent properties of nanomaterials",
+          "Graphene by the CVD method",
+          "Carbon nanotubes in energy devices",
+          "Classification and characteristics of batteries",
+          "Li-ion battery",
+          "Solid oxide fuel cells and auxiliary power units",
+          "Fuel cell and battery compared",
+          "Solar photovoltaic cells"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Materials for Engineering Applications",
+        "hours": 8,
+        "topics": [
+          "Number average and weight average molecular weight",
+          "CPVC and PMMA",
+          "Structure-property relationship of polymers",
+          "Glass transition temperature",
+          "Fibre-reinforced polymers",
+          "Kevlar",
+          "Carbon fibre from PAN",
+          "Polylactic acid for 3D printing"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Fluid Technology and Smart Sensors",
+        "hours": 8,
+        "topics": [
+          "Lubricants: classification and ideal properties",
+          "Viscosity by Ostwald's viscometer",
+          "Water-based and oil-based coolants",
+          "COD of industrial effluents and numericals",
+          "Potentiometric sensor: iron in effluent",
+          "Conductometric sensor: acid mixture",
+          "pH sensor: pKa of an acid electrolyte"
+        ]
+      }
+    ],
+    "objectives": [
+      "Understand corrosion, its control and coating technologies",
+      "Study fuels, green fuels and hydrogen storage",
+      "Study nanomaterials, batteries, fuel cells and solar cells",
+      "Understand engineering polymers, composites and 3D printing materials",
+      "Study lubricants, coolants, effluents and electrochemical sensors"
+    ],
+    "outcomes": [
+      "Explain corrosion, its control and metal finishing",
+      "Calculate calorific values and explain knocking, green fuels and hydrogen storage",
+      "Describe nanomaterials, batteries, fuel cells and solar cells",
+      "Explain the synthesis, properties and uses of polymers and composites",
+      "Explain lubricants, coolants, COD and electrochemical sensors and solve problems"
+    ]
   }
 }
