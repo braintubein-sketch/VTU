@@ -53,7 +53,7 @@ import { SITE } from '../config';
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       btn.disabled = true;
-      status.textContent = 'Sending…';
+      status.textContent = 'Braintube is sending your message…';
       try {
         const res = await fetch(api + '/api/contact', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },

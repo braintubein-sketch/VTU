@@ -2,10 +2,11 @@
 import Icon from './Icon.astro';
 interface Props { src: string; fileName: string; pages: number; }
 const { src, fileName, pages } = Astro.props;
+const what = /simp/i.test(fileName) ? 'SIMP questions' : 'notes';
 ---
 <div class="reader" data-reader data-src={src}>
   <div class="reader-bar">
-    <span class="status" data-status>Opening your notes…</span>
+    <span class="status" data-status>Braintube is getting your {what}…</span>
     <button class="icon-btn" type="button" data-zoom="-1" aria-label="Zoom out"><Icon name="zoom-out" size={18} /></button>
     <button class="icon-btn" type="button" data-zoom="1" aria-label="Zoom in"><Icon name="zoom-in" size={18} /></button>
     <a class="btn btn-secondary btn-sm" href={src} target="_blank" rel="noopener"><Icon name="external" size={16} /> Open</a>

@@ -1,0 +1,20 @@
+---
+// Small message under the header while the next page is on its way (words: src/scripts/waiting.ts).
+---
+<div class="page-wait" data-page-wait data-show="false" role="status"><i aria-hidden="true"></i><span></span></div>
+
+<script>
+  import { hideWait, showWait } from '../scripts/waiting';
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as HTMLElement).closest('a');
+    if (!a || !a.href || a.target === '_blank' || a.hasAttribute('download')) return;
+    const u = new URL(a.href);
+    // other websites, files and jumps inside this page do not need it
+    if (u.origin !== location.origin || /\.\w+$/.test(u.pathname) || (u.pathname === location.pathname && u.search === location.search)) return;
+    showWait(a.href);
+  });
+  // also when the visitor comes back with the back button
+  addEventListener('pagehide', hideWait);
+  addEventListener('pageshow', hideWait);
+</script>

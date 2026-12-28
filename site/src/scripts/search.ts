@@ -1,10 +1,13 @@
 // Subject search shared by the header dialog and the home page finder.
 // Loads /search.json once (built from the subject lists) and filters it as the user types.
 
+import { showWait } from './waiting';
+
 interface Entry { c: string; n: string; u: string; t: string; h: number; }
 
 let data: Promise<Entry[]> | null = null;
-const load = () => (data ??= fetch('/search.json').then((r) => r.json()).catch(() => []));
+let ready = false; // the subject list has arrived
+const load = () => (data ??= fetch('/search.json').then((r) => r.json()).then((d) => { ready = true; return d; }).catch(() => { data = null; return []; }));
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
 
@@ -30,7 +33,10 @@ export function attachSearch(input: HTMLInputElement, box: HTMLElement, opts: { 
   const render = async () => {
     const q = input.value.trim().toLowerCase();
     if (!q) { box.innerHTML = opts.emptyHint ?? ''; items = []; return; }
+    if (!ready) box.innerHTML = '<p class="search-hint">Braintube is searching your subject…</p>';
     const all = await load();
+    if (q !== input.value.trim().toLowerCase()) return; // the visitor typed on while the list was on its way
+    if (!ready) { items = []; box.innerHTML = '<p class="search-hint">Could not get the subject list. Check your internet and try again.</p>'; return; }
     const words = q.split(/\s+/).filter(Boolean);
     items = all
       .map((e) => [e, rank(e, q, words)] as const)
@@ -54,6 +60,6 @@ export function attachSearch(input: HTMLInputElement, box: HTMLElement, opts: { 
     if (!items.length) return;
     if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, items.length - 1); paint(); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); paint(); }
-    else if (e.key === 'Enter') { e.preventDefault(); location.href = items[active].u; }
+    else if (e.key === 'Enter') { e.preventDefault(); showWait(items[active].u); location.href = items[active].u; }
   });
 }
