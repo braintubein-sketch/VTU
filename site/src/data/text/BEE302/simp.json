@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Basic Concepts",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Sources and Source Transformation",
+    "q": "Explain ideal, practical and dependent sources. Explain source transformation and find a current with it.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Star-Delta Transformation",
+    "q": "Derive the equations for delta to star and star to delta transformation. Find the source current of a bridge circuit.",
+    "page": 6
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Mesh Analysis",
+    "q": "Explain mesh analysis. Find the mesh currents of a network with three meshes and of a network with a dependent source.",
+    "page": 7
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Node Voltage Analysis",
+    "q": "Explain node voltage analysis. Find the node voltages of a network and of a network with a dependent source.",
+    "page": 9
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Super-Mesh and Super-Node",
+    "q": "Explain super-mesh and super-node analysis with an example for each.",
+    "page": 10
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Mesh and Node Analysis of AC Circuits",
+    "q": "Solve an AC network by mesh analysis and an AC network by node analysis. Compare both methods.",
+    "page": 11
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Duality",
+    "q": "Explain the principle of duality with a table of dual quantities. Draw the dual of a given network.",
+    "page": 12
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Network Theorems",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Superposition Theorem",
+    "q": "State and prove the superposition theorem. What are its limits? Find a branch current with it.",
+    "page": 14
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Superposition in AC Circuits",
+    "q": "Explain how sources are switched off. Find the voltage in an AC network with two sources by superposition.",
+    "page": 15
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Thevenin's Theorem",
+    "q": "State and explain Thevenin's theorem with its steps. Find the load current of a DC network for two loads.",
+    "page": 16
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Thevenin's Theorem: Bridge and AC Network",
+    "q": "Find the galvanometer current of an unbalanced bridge and the load current of an AC network with Thevenin's theorem.",
+    "page": 17
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Norton's Theorem",
+    "q": "State and explain Norton's theorem. Show its relation to Thevenin's theorem and find a load current.",
+    "page": 18
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Maximum Power Transfer in DC Circuits",
+    "q": "State and prove the maximum power transfer theorem for DC circuits. Show that the efficiency is 50 %. Solve a problem.",
+    "page": 19
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Maximum Power Transfer in AC Circuits",
+    "q": "Derive the condition for maximum power transfer in AC circuits for an impedance and for a pure resistance. Solve a problem.",
+    "page": 20
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Resonance and Transient Analysis",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Series Resonance and Quality Factor",
+    "q": "What is resonance? Derive the resonant frequency of a series RLC circuit and its quality factor.",
+    "page": 22
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Bandwidth and Half-Power Frequencies",
+    "q": "Derive the bandwidth and the half-power frequencies of a series circuit. Show that f<sub>0</sub> = √(f<sub>1</sub>f<sub>2</sub>). Solve a problem.",
+    "page": 23
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Parallel Resonance",
+    "q": "Derive the resonant frequency of an ideal parallel circuit and of a coil in parallel with a capacitor. Compare series and parallel resonance.",
+    "page": 24
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Initial Conditions",
+    "q": "Explain the behaviour of L and C under switching. Find the current and its derivatives at t = 0<sup>+</sup> for RL, RC and RLC circuits.",
+    "page": 26
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Transients in RL Circuits",
+    "q": "Derive the growth and the decay of the current in an RL circuit with DC. Explain the time constant. Solve a problem.",
+    "page": 27
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Transients in RC Circuits",
+    "q": "Derive the voltage and the current of a capacitor during charging and discharging. Solve a problem.",
+    "page": 29
+   },
+   {
+    "id": "m3-q7",
+    "topic": "General Solution and Switching Problems",
+    "q": "Write the general solution for a circuit with one storage element. Find i(t) and v(t) after a switch is operated.",
+    "page": 30
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Laplace Transformation",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Transforms of Standard Functions",
+    "q": "Define the Laplace transform. Find the transforms of the step, ramp, impulse, exponential, sine and cosine functions.",
+    "page": 32
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Properties of the Laplace Transform",
+    "q": "List the properties of the Laplace transform. Prove the time-shift and the differentiation property. Find the transforms of given functions.",
+    "page": 33
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Waveform Synthesis",
+    "q": "Write a rectangular pulse, a triangular pulse, a trapezoidal pulse and a half sine pulse with step and ramp functions. Find their transforms.",
+    "page": 34
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Periodic Waveforms",
+    "q": "Derive the transform of a periodic function. Find it for a square wave, a sawtooth wave and a rectified sine wave.",
+    "page": 35
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Initial and Final Value Theorems, Inverse Transform",
+    "q": "State and prove the initial and final value theorems. Find inverse transforms with partial fractions.",
+    "page": 35
+   },
+   {
+    "id": "m4-q6",
+    "topic": "RL and RC Circuits with the Laplace Transform",
+    "q": "Draw the transformed circuits of L and C with initial conditions. Solve RL and RC circuits with the Laplace transform.",
+    "page": 36
+   },
+   {
+    "id": "m4-q7",
+    "topic": "RLC and Two-Mesh Circuits",
+    "q": "Find the current of a series RLC circuit after a step for the three cases of damping. Solve a two-mesh circuit.",
+    "page": 38
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Unbalanced Three-Phase Systems and Two-Port Networks",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Unbalanced Delta Load",
+    "q": "What is an unbalanced load? Find the phase currents, line currents and power of an unbalanced delta load.",
+    "page": 40
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Unbalanced Four-Wire Star Load",
+    "q": "Find the line currents, the neutral current and the power of an unbalanced 4-wire star load. What is the use of the neutral wire?",
+    "page": 41
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Unbalanced Three-Wire Star Load",
+    "q": "Derive the displacement voltage of the neutral. Solve a 3-wire star load with node analysis and with mesh analysis.",
+    "page": 42
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Two-Wattmeter Method",
+    "q": "Show that two wattmeters measure the power of any three-wire load. Derive tan φ for a balanced load. Solve two problems.",
+    "page": 43
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Two-Port Networks and Z Parameters",
+    "q": "Define a two-port network and its parameters. State the conditions of reciprocity and symmetry. Find the Z parameters of a T-network.",
+    "page": 45
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Y Parameters",
+    "q": "Define the Y parameters. Find them for a π-network. Express Y in terms of Z and find the Z parameters of the network.",
+    "page": 46
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Transmission (ABCD) Parameters",
+    "q": "Define the ABCD parameters. Show that AD − BC = 1. Find them for a T-network, alone and as a cascade.",
+    "page": 47
+   }
+  ]
+ }
+]

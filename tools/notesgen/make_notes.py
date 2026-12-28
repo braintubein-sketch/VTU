@@ -58,6 +58,22 @@ def fix_glyphs(text, base='Sans'):
     have = GLYPHS[base]
     return ''.join('<font name="Sym">%s</font>' % ch if ord(ch) > 127 and ord(ch) not in have and ord(ch) in SYM_GLYPHS
                    else ch for ch in text)
+
+
+def fig_runs(label, font, size):
+    """Parts of a figure label as (text, font, size, shift): _{..} and ^{..} are small, unknown symbols use the symbol font."""
+    out = []
+    for m in re.finditer(r'([_^])\{([^}]*)\}|(.[^_^]*)', label, re.S):
+        s, z, dy = (m.group(3), size, 0) if m.group(3) else (m.group(2), size * .74, -size * .2 if m.group(1) == '_' else size * .36)
+        for ch in s:
+            f = 'Sym' if ord(ch) > 127 and ord(ch) not in GLYPHS['Sans'] and ord(ch) in SYM_GLYPHS else font
+            if out and out[-1][1:] == (f, z, dy):
+                out[-1] = (out[-1][0] + ch, f, z, dy)
+            else:
+                out.append((ch, f, z, dy))
+    return out
+
+
 addMapping('Sans', 0, 0, 'Sans'); addMapping('Sans', 1, 0, 'Sans-Bold')
 addMapping('Sans', 0, 1, 'Sans-Italic'); addMapping('Sans', 1, 1, 'Sans-BoldItalic')
 addMapping('Mono', 0, 0, 'Mono'); addMapping('Mono', 1, 0, 'Mono-Bold')
@@ -398,12 +414,11 @@ class Figure(Flowable):
                 size = next((float(w[5:]) for w in words if w.startswith('size=')), 6.8)
                 font = 'Sans-Bold' if 'bold' in words else 'Sans-Italic' if 'italic' in words else 'Sans'
                 c.setFillColor(NAVY if style == 'navy' else INK); c.setFont(font, size)
-                if 'center' in words:
-                    c.drawCentredString(tx, ty, label)
-                elif 'right' in words:
-                    c.drawRightString(tx, ty, label)
-                else:
-                    c.drawString(tx, ty, label)
+                runs = fig_runs(label, font, size)
+                run_w = sum(pdfmetrics.stringWidth(*run[:3]) for run in runs)
+                tx -= run_w / 2 if 'center' in words else run_w if 'right' in words else 0
+                for run in runs:
+                    c.setFont(*run[1:3]); c.drawString(tx, ty + run[3], run[0]); tx += pdfmetrics.stringWidth(*run[:3])
             c.restoreState()
 
     def wrap(self, aw, ah):

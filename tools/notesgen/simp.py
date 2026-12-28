@@ -174,6 +174,7 @@ def tidy(q):
             q = q.replace(a.strip(), b.strip())
         if q == old:
             raise SystemExit('nothing to change for @%s %s in %s' % (what, arg, q[:70]))
+    q = re.sub(r'\b([Ii]n|of) Figure \d\.\d+', r'\1 the figure below', q)   # the figures of the book have other numbers
     nos = re.findall(r'(?m)^:::note Example (\d+)\b', q)
     new = {o: str(i + 1) for i, o in enumerate(nos)}
     q = re.sub(r'\bExample (\d+)\b', lambda m: ('Example ' + new[m.group(1)] if len(nos) > 1 else 'Example') if m.group(1) in new else m.group(0), q)
