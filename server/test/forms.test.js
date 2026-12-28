@@ -44,7 +44,7 @@ const visit = (s, n, notes, headers = {}) => fetch(`${s.url}/api/live`, {
 test('the live counter counts every open website once and forgets those who left', async (t) => {
   let now = 1_000_000;
   const s = await start(t, { live: { clock: () => now } });
-  const get = async (...a) => (await visit(s, ...a)).json();
+  const get = async (...a) => { const { online, notes } = await (await visit(s, ...a)).json(); return { online, notes }; };
   assert.deepEqual(await get(1, false), { online: 1, notes: 0 });
   assert.deepEqual(await get(2, true), { online: 2, notes: 1 });
   assert.deepEqual(await get(2, true), { online: 2, notes: 1 });
@@ -61,7 +61,8 @@ test('the live counter takes only our own pages and only random numbers, and sta
   for (const bad of ['', 'x', 'Asha', '<script>', 'a'.repeat(25), { a: 1 }, null]) assert.equal((await visit(s, bad, true)).status, 400);
   assert.equal((await visit(s, 'a'.repeat(3000), true)).status, 413);
   for (let i = 1; i <= 6; i++) await visit(s, i, true);
-  assert.deepEqual(await (await visit(s, 2, true)).json(), { online: 3, notes: 3 });
+  const { online, notes } = await (await visit(s, 2, true)).json();
+  assert.deepEqual({ online, notes }, { online: 3, notes: 3 });
   assert.equal((await fetch(`${s.url}/api/live`, { headers: { Origin: SITE } })).status, 404);
 });
 
@@ -69,8 +70,53 @@ test('a hostel behind one address can be counted, and its forms still work', asy
   const s = await start(t);
   const r = await Promise.all(Array.from({ length: 150 }, (_, i) => visit(s, i + 1, i % 2 === 0)));
   assert.ok(r.every((x) => x.status === 200));
-  assert.deepEqual(await (await visit(s, 1, true)).json(), { online: 150, notes: 75 });
+  const { online, notes } = await (await visit(s, 1, true)).json();
+  assert.deepEqual({ online, notes }, { online: 150, notes: 75 });
   assert.equal((await s.contact({})).status, 201);
+});
+
+/** A page that says whether this browser is new, or shows its card. */
+const come = async (s, n, more = {}, headers = {}) => (await fetch(`${s.url}/api/live`, {
+  method: 'POST', headers: { 'Content-Type': 'application/json', Origin: SITE, ...headers },
+  body: JSON.stringify({ id: n.toString(16).padStart(24, '0'), notes: false, ...more })
+})).json();
+
+test('every browser is counted once in the total', async (t) => {
+  const s = await start(t, { students: { saved: 40 } });
+  assert.equal((await come(s, 1, { first: true })).total, 41);
+  assert.equal((await come(s, 1, { first: true })).total, 41); // the answer got lost and the page asks again
+  const { card } = await come(s, 2, { first: true });
+  assert.equal((await come(s, 2, { card })).total, 42);
+  assert.equal((await come(s, 3, { card })).total, 42); // the next visit of the same browser
+  assert.equal((await come(s, 4)).total, 42); // a browser that cannot keep the card is not counted
+  assert.deepEqual(await (await fetch(`${s.url}/api/students`)).json(), { students: 42 });
+});
+
+test('the total comes back after a restart, and is never too high', async (t) => {
+  const secret = 'the same key';
+  const a = await start(t, { students: { secret, saved: 100 } });
+  const old = (await come(a, 1, { first: true })).card; // 101
+  const last = (await come(a, 2, { first: true })).card; // 102
+  const b = await start(t, { students: { secret, saved: 90 } });
+  assert.equal((await come(b, 3, { first: true })).total, 91);
+  assert.equal((await come(b, 1, { card: old })).total, 102);
+  const now = await come(b, 2, { card: last });
+  assert.equal(now.total, 103); // 102 before the restart and one new
+  for (let i = 0; i < 5; i++) assert.equal((await come(b, 2, { card: now.card })).total, 103); // its own cards add nothing
+});
+
+test('nobody can write their own total or push it up', async (t) => {
+  const s = await start(t, { students: { secret: 'k', saved: 10, perAddress: 5 } });
+  const other = await start(t, { students: { secret: 'another key', saved: 99999 } });
+  const { card } = await come(other, 1);
+  const own = (await come(s, 1)).card;
+  for (const bad of [card, own.replace(/^\d+/, '99999'), '99999', `99999.aaaaaaaa.${'0'.repeat(32)}`, '', 'x'.repeat(500), { total: 9 }, 99999, null, ['1']])
+    assert.equal((await come(s, 1, { card: bad })).total, 10, JSON.stringify(bad));
+  for (const first of ['true', 1, {}, null]) assert.equal((await come(s, 50, { first })).total, 10);
+  for (let i = 100; i < 120; i++) await come(s, i, { first: true }, { 'cf-connecting-ip': '203.0.113.5' });
+  assert.equal((await come(s, 1)).total, 15); // one address: only five a day here
+  assert.equal((await come(s, 300, { first: true }, { 'cf-connecting-ip': '203.0.113.6' })).total, 16);
+  assert.equal((await fetch(`${s.url}/api/students`, { method: 'POST', headers: { Origin: SITE } })).status, 404);
 });
 
 test('nobody can read messages, buyers or accounts: the old doors are closed', async (t) => {

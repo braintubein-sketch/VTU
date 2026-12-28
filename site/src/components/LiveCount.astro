@@ -1,40 +1,51 @@
 ---
-// A thin line under the header: how many students are on the website right now, and how many have notes open.
+// A thin line under the header: how many students are on the website right now, how many have notes open,
+// and how many have used the website so far (every browser is counted once).
 // The numbers are real (server/app.js, /api/live). Until they arrive, or without them, a short sentence stands there.
 import { SITE } from '../config';
 ---
 <p class="live" data-live data-api={SITE.apiBase}>
   <span data-live-off>Free notes for every VTU branch</span>
-  <span data-live-on hidden><i></i><b data-live-online></b> online now<span data-live-notes hidden> · <b></b> using notes</span></span>
+  <span data-live-on hidden><i></i><b data-live-online></b> online<span data-live-notes hidden> · <b></b> using notes</span><span data-live-total hidden> · <b></b> so far</span></span>
 </p>
 
 <script>
   const box = document.querySelector<HTMLElement>('[data-live]')!;
   const off = box.querySelector<HTMLElement>('[data-live-off]')!, on = box.querySelector<HTMLElement>('[data-live-on]')!;
-  const online = box.querySelector<HTMLElement>('[data-live-online]')!, reading = box.querySelector<HTMLElement>('[data-live-notes]')!;
+  const online = box.querySelector<HTMLElement>('[data-live-online]')!, reading = box.querySelector<HTMLElement>('[data-live-notes]')!, total = box.querySelector<HTMLElement>('[data-live-total]')!;
   const onNotes = !!document.querySelector('[data-reader], #notes');
   // kept only as long as the tab is open: a random number for this visit, and the last count for the next page
   const keep = (k: string, v?: string) => { try { if (v !== undefined) sessionStorage.setItem(k, v); return sessionStorage.getItem(k); } catch { return null; } };
   const visit = keep('live-id') || [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
   keep('live-id', visit);
 
-  const show = (c: { online: number; notes: number } | null) => {
+  // Kept in this browser, so that it is counted once: 'new' until the server has counted it, then the server's card with the total
+  const card = (v?: string) => { try { if (v) localStorage.setItem('vtustar-card', v); return localStorage.getItem('vtustar-card'); } catch { return null; } };
+  if (!card()) card('new');
+  const robot = navigator.webdriver || /bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent);
+
+  type Count = { online: number; notes: number; total?: number };
+  const show = (c: Count | null) => {
     off.hidden = !!c; on.hidden = !c;
     if (!c) return;
-    online.textContent = `${c.online.toLocaleString('en-IN')} ${c.online === 1 ? 'student' : 'students'}`;
+    online.textContent = c.online.toLocaleString('en-IN');
     reading.hidden = c.notes < 1;
     reading.querySelector('b')!.textContent = c.notes.toLocaleString('en-IN');
+    total.hidden = !c.total;
+    total.querySelector('b')!.textContent = `${(c.total ?? 0).toLocaleString('en-IN')} ${c.total === 1 ? 'student' : 'students'}`;
   };
   try { const last = JSON.parse(keep('live-last') ?? ''); if (Date.now() - last.at < 120_000) show(last); } catch { /* first page of the visit */ }
 
   let sent = 0;
   const tell = async () => {
-    if (document.hidden || Date.now() - sent < 10_000) return;
+    if (robot || document.hidden || Date.now() - sent < 10_000) return;
     sent = Date.now();
+    const mine = card();
     try {
-      const r = await fetch(`${box.dataset.api}/api/live`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: visit, notes: onNotes }) });
+      const r = await fetch(`${box.dataset.api}/api/live`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: visit, notes: onNotes, ...(mine === 'new' ? { first: true } : mine ? { card: mine } : {}) }) });
       if (!r.ok) throw 0;
       const c = await r.json();
+      if (mine) card(c.card);
       show(c); keep('live-last', JSON.stringify({ ...c, at: Date.now() }));
     } catch { show(null); }
   };

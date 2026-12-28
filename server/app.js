@@ -3,10 +3,11 @@
  * VTU Star forms server.
  *
  * It passes on a message from the contact page and a file from the "Share your notes" page to
- * VTU Star's mailbox, and it counts how many students are on the website right now. It keeps
- * nothing: no database, no accounts, no payments, no list that can be read. So there is no
- * student data here that could leak.
+ * VTU Star's mailbox, and it counts how many students are on the website right now and how many
+ * have used it so far. It keeps nothing about anybody: no database, no accounts, no payments, no
+ * list that can be read. So there is no student data here that could leak.
  */
+const { createHmac, randomBytes, timingSafeEqual } = require('node:crypto');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -48,11 +49,44 @@ function liveCounter({ clock = Date.now, stay = 100_000, max = 20_000 } = {}) {
   let notes = 0;
   const forget = (id) => { if (seen.get(id)?.onNotes) notes -= 1; seen.delete(id); };
   return (id, onNotes) => {
-    const now = clock();
+    const now = clock(), known = seen.has(id);
     forget(id);
     for (const [k, v] of seen) { if (now - v.at < stay) break; forget(k); }
     if (seen.size < max) { seen.set(id, { at: now, onNotes }); if (onNotes) notes += 1; }
-    return { online: seen.size, notes };
+    return { known, online: seen.size, notes };
+  };
+}
+
+/**
+ * How many students have used the website so far: every browser is counted once, on its first visit.
+ *
+ * The free server forgets everything when it sleeps, so the total travels with the visitors: every answer
+ * carries a card with the total and our signature, the browser keeps it and shows it next time. After a
+ * restart the highest real card, or the copy GitHub saves (students.yml), brings the total back. A card
+ * holds only that number, the same for everyone, so it says nothing about who carries it. A restart can
+ * make the total a little too low for a while, never too high.
+ */
+function studentTotal({ saved = 0, secret = randomBytes(32), perAddress = 300, clock = Date.now } = {}) {
+  const run = randomBytes(4).toString('hex'); // this start of the server
+  const sign = (s) => createHmac('sha256', secret).update(`vtustar students ${s}`).digest('hex').slice(0, 32);
+  let before = saved, now = 0, day = 0;
+  const today = new Map(); // new students per address, so that one script cannot push the number up
+  const total = () => before + now;
+  return {
+    total,
+    card: () => { const s = `${total()}.${run}`; return `${s}.${sign(s)}`; },
+    show: (card) => {
+      const m = /^((\d{1,9})\.([0-9a-f]{8}))\.([0-9a-f]{32})$/.exec(card);
+      if (m && m[3] !== run && timingSafeEqual(Buffer.from(m[4]), Buffer.from(sign(m[1])))) before = Math.max(before, Number(m[2]));
+    },
+    add: (address) => {
+      const d = Math.floor(clock() / 86_400_000);
+      if (d !== day) { day = d; today.clear(); }
+      const n = today.get(address) || 0;
+      if (n >= perAddress || (!n && today.size >= 50_000)) return;
+      today.set(address, n + 1);
+      now += 1;
+    }
   };
 }
 
@@ -60,7 +94,7 @@ function liveCounter({ clock = Date.now, stay = 100_000, max = 20_000 } = {}) {
  * @param {object} o
  * @param {(mail: {subject: string, text: string, replyTo?: string, attachments?: {filename: string, content: Buffer}[]}) => Promise<void>} o.send
  */
-function createApp({ send, ready = () => true, perHour = 10, perDay = 90, sites = SITES, live = {} }) {
+function createApp({ send, ready = () => true, perHour = 10, perDay = 90, sites = SITES, live = {}, students = {} }) {
   const app = express();
   app.set('trust proxy', 1);
   app.set('query parser', 'simple');
@@ -77,14 +111,18 @@ function createApp({ send, ready = () => true, perHour = 10, perDay = 90, sites 
   const fromSite = (req, res, next) => (sites.includes(req.headers.origin) ? next() : say(res, 403, 'Please use the form on the VTU Star website.'));
 
   // Before the general limit: a whole hostel can share one address, and the counter must not use up its forms
-  const count = liveCounter(live);
+  const count = liveCounter(live), all = studentTotal(students);
   app.post('/api/live', fromSite, limit(60_000, 400, visitor, 'Too many requests.'), express.json({ limit: '1kb' }), (req, res) => {
-    const { id, notes } = req.body || {};
+    const { id, notes, first, card } = req.body || {};
     if (typeof id !== 'string' || !/^[0-9a-f]{24}$/.test(id)) return say(res, 400, 'Not a visit.');
-    res.set('Cache-Control', 'no-store').json(count(id, notes === true));
+    const { known, ...here } = count(id, notes === true);
+    if (typeof card === 'string') all.show(card);
+    if (first === true && !known) all.add(visitor(req));
+    res.set('Cache-Control', 'no-store').json({ ...here, total: all.total(), card: all.card() });
   });
 
   app.use(limit(60_000, 60, visitor, 'Too many requests. Please try again in a minute.'));
+  app.get('/api/students', (_req, res) => res.set('Cache-Control', 'no-store').json({ students: all.total() })); // GitHub saves this
   app.get('/api/health', (_req, res) => res.json({ status: 'healthy', forms: ready() }));
 
   const perVisitor = limit(3_600_000, perHour, visitor, 'Too many messages. Please try again in an hour.');
