@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Introduction to Surveying and Distance Measurement",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Surveying, its Importance and Principles",
+    "q": "Define surveying and explain its importance for civil engineers. Explain the principles of surveying. Compare plane and geodetic surveying.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Types of Surveying",
+    "q": "Explain the types of surveying with their purpose and examples. List the stages of a survey.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Chain Surveying",
+    "q": "Explain the principle of chain surveying with a sketch. Define the terms used and list its limitations.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Compass Surveying and Local Attraction",
+    "q": "Explain WCB and QB. What is local attraction? Find the stations with local attraction and the correct bearings of the given traverse.",
+    "page": 6
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Plane Table Surveying",
+    "q": "Explain plane table surveying with its equipment, methods, advantages and limitations.",
+    "page": 8
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Tapes and Tape Corrections",
+    "q": "List the types of tapes. Explain the tape corrections and solve the given problems.",
+    "page": 9
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Measuring Wheel, Laser Meter and EDM",
+    "q": "Explain the distance measuring wheel, the laser distance meter and the principle of electronic distance measurement.",
+    "page": 10
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Levelling, Theodolite and Total Station",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Datum and Bench Marks",
+    "q": "Define datum, mean sea level and reduced level. Explain the types of datum and of bench marks.",
+    "page": 12
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Dumpy Level and its Setting Up",
+    "q": "Define the terms used in levelling. Explain the parts and the setting up of a dumpy level.",
+    "page": 13
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Plane of Collimation Method",
+    "q": "Explain differential levelling by the plane of collimation method. Enter the given readings in a level book and find the reduced levels.",
+    "page": 14
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Theodolite and Measurement of a Horizontal Angle",
+    "q": "Explain the parts of a theodolite with a sketch. Explain the measurement of a horizontal angle by the general method and by repetition.",
+    "page": 15
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Vertical Angles and Heights",
+    "q": "Explain the measurement of a vertical angle. Find the height of an object when its base is accessible and when it is not accessible.",
+    "page": 16
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Total Station: Parts and Measurements",
+    "q": "Explain the parts, accessories and advantages of a total station. How are angles, slope distance, horizontal and vertical distance measured?",
+    "page": 17
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Remote Functions, Area and Volume",
+    "q": "Explain REM and RDM. Explain the measurement of an area and the calculation of a volume with a total station.",
+    "page": 19
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Contouring, Sectioning and Coordinate Survey",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Contours, Terms and Contour Interval",
+    "q": "Define contour, contour interval, horizontal equivalent and contour gradient. Which factors decide the contour interval?",
+    "page": 22
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Characteristics of Contours",
+    "q": "Explain the characteristics of contours with sketches.",
+    "page": 23
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Applications of Contour Maps",
+    "q": "Explain the applications of contour maps. Find a route with a given gradient and the capacity of a reservoir.",
+    "page": 24
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Direct and Indirect Contouring",
+    "q": "Compare the direct and the indirect method of contouring. Explain contouring with a level and the interpolation of contours.",
+    "page": 24
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Contouring with Theodolite and Total Station",
+    "q": "Explain contouring with a theodolite and with a total station. How are contours plotted in CAD?",
+    "page": 26
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Longitudinal and Cross Sectioning",
+    "q": "Define longitudinal and cross sectioning and explain their importance. Explain sectioning with a level and with a total station.",
+    "page": 27
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Coordinate Survey with a Total Station",
+    "q": "Explain a coordinate survey: job file, back sight data, recording of coordinates, data transfer, refinement and plotting.",
+    "page": 29
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Curves, Areas, Volumes and Construction Surveying",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Types of Curves and Simple Curve",
+    "q": "Why are curves necessary? Explain the types of curves. State the elements of a simple circular curve with a sketch.",
+    "page": 32
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Rankine's Method of Deflection Angles",
+    "q": "Explain the setting out of a curve by Rankine's method. Prepare the setting out table for the given curve.",
+    "page": 33
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Compound and Reverse Curves",
+    "q": "Explain the components of a compound curve and of a reverse curve. Solve the given problems.",
+    "page": 35
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Transition, Combined and Vertical Curves",
+    "q": "What is a transition curve? Give its functions and requirements. Explain the combined curve and the vertical curves.",
+    "page": 36
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Areas by Trapezoidal and Simpson's Rule",
+    "q": "State the trapezoidal rule and Simpson's rule. Find the area from the given offsets by both rules.",
+    "page": 38
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Volume of Earthwork",
+    "q": "State the trapezoidal and the prismoidal formula. Find the volume of an embankment, of a pit from spot levels and of a hill from contours.",
+    "page": 39
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Setting Out of Structures and Buildings",
+    "q": "Explain the setting out of a structure with a total station and of a building by the centre line method.",
+    "page": 40
+   }
+  ]
+ },
+ {
+  "title": "Module 5: GPS, Drone Surveying, Remote Sensing and GIS",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Segments of GPS",
+    "q": "Explain the space, control and user segments of GPS with a sketch.",
+    "page": 42
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Principle of GPS Positioning and Errors",
+    "q": "Explain the principle of positioning by GPS. Why are four satellites necessary? List the sources of error.",
+    "page": 43
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Coordinate Systems and GPS Receivers",
+    "q": "Explain the reference coordinate systems used in GPS and the types of receivers.",
+    "page": 44
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Absolute and Differential Positioning, GAGAN",
+    "q": "Compare absolute and differential positioning. Explain DGPS with a sketch. What is GAGAN?",
+    "page": 45
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Drone Surveying and Photogrammetric Mapping",
+    "q": "Give the applications, advantages and limitations of drone surveying. Explain photogrammetric mapping and prepare a flight plan.",
+    "page": 46
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Drones, Sensors and Process of a Drone Survey",
+    "q": "Explain the types of drones and sensors. Explain the process of drone surveying with its output maps.",
+    "page": 48
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Remote Sensing and GIS",
+    "q": "Explain remote sensing with its elements. What is GIS? Give the uses of both in civil engineering.",
+    "page": 49
+   }
+  ]
+ }
+]
