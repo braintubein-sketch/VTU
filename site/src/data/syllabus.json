@@ -19894,5 +19894,1434 @@
     ],
     "objectives": [],
     "outcomes": []
+  },
+  "BME502": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction and Thermodynamics of Fluid Flow",
+        "hours": null,
+        "topics": [
+          "Parts of a turbo machine",
+          "Comparison with positive displacement machines",
+          "Unit and specific quantities",
+          "Model studies",
+          "Stage efficiency",
+          "Polytropic efficiency",
+          "Reheat factor"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Energy Exchange and General Analysis",
+        "hours": null,
+        "topics": [
+          "Euler's turbine equation",
+          "Velocity triangles",
+          "Degree of reaction",
+          "Utilization factor",
+          "Radial flow machines",
+          "Axial flow machines",
+          "Blade discharge angle"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Steam Turbines",
+        "hours": null,
+        "topics": [
+          "Impulse turbine",
+          "Maximum blade efficiency",
+          "Methods of compounding",
+          "Multi-stage impulse turbine",
+          "Parsons turbine",
+          "Reaction staging"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Hydraulic Turbines",
+        "hours": null,
+        "topics": [
+          "Classification and efficiencies",
+          "Pelton wheel",
+          "Francis turbine",
+          "Kaplan and propeller turbines",
+          "Design parameters",
+          "Draft tubes"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Centrifugal Pumps and Compressors",
+        "hours": null,
+        "topics": [
+          "Heads and efficiencies",
+          "Minimum starting speed",
+          "Net positive suction head",
+          "Cavitation and priming",
+          "Pumps in series and parallel",
+          "Slip factor",
+          "Surging"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME503": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Mechanisms, Velocity and Acceleration",
+        "hours": null,
+        "topics": [
+          "Kinematic pairs",
+          "Degree of freedom",
+          "Kinematic inversions",
+          "Four bar mechanism",
+          "Slider crank mechanism",
+          "Coriolis component",
+          "Complex algebra method"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Static and Dynamic Force Analysis",
+        "hours": null,
+        "topics": [
+          "Static equilibrium",
+          "Four bar mechanism",
+          "Slider crank mechanism",
+          "D'Alembert's principle",
+          "Flywheel",
+          "Punching and shearing machines"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Spur Gears and Gear Trains",
+        "hours": null,
+        "topics": [
+          "Law of gearing",
+          "Path and arc of contact",
+          "Contact ratio",
+          "Interference",
+          "Minimum number of teeth",
+          "Compound gear trains",
+          "Epicyclic gear trains"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Balancing and Governors",
+        "hours": null,
+        "topics": [
+          "Static and dynamic balancing",
+          "Rotating masses",
+          "Reciprocating masses",
+          "Multi-cylinder engines",
+          "Porter governor",
+          "Hartnell governor",
+          "Sensitiveness and stability"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Free and Forced Vibrations",
+        "hours": null,
+        "topics": [
+          "Longitudinal vibrations",
+          "Natural frequency",
+          "Damped vibrations",
+          "Logarithmic decrement",
+          "Rotating unbalance",
+          "Vibration isolation",
+          "Critical speed"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME515A": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction, Transducers and Sensors",
+        "hours": null,
+        "topics": [
+          "Elements of mechatronics",
+          "Design process",
+          "Feedback control systems",
+          "Antilock braking system",
+          "Automatic washing machine",
+          "LVDT",
+          "Strain gauges",
+          "Hall effect sensors"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Signal Conditioning and Electro Mechanical Drives",
+        "hours": null,
+        "topics": [
+          "Analog to digital conversion",
+          "Filtering noise",
+          "Data acquisition systems",
+          "SCADA",
+          "Relays and solenoids",
+          "Stepper motors",
+          "DC motors",
+          "Pulse width modulation"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Microprocessor and Microcontrollers",
+        "hours": null,
+        "topics": [
+          "Microprocessor systems",
+          "Microcontrollers",
+          "CPU, memory and I/O",
+          "Data registers",
+          "Program counter",
+          "Fetch and write cycles",
+          "8085A microprocessor"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Programmable Logic Controller",
+        "hours": null,
+        "topics": [
+          "Basic structure",
+          "Principle of operation",
+          "Ladder diagrams",
+          "Timers and counters",
+          "Internal relays",
+          "Shift registers",
+          "Selection of PLC",
+          "Applications"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Mechatronics in CNC Machines",
+        "hours": null,
+        "topics": [
+          "Design of modern CNC machines",
+          "Guide ways",
+          "Bearings",
+          "Re-circulating ball screws",
+          "Adaptive controllers",
+          "Stages of design",
+          "Case studies"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME515B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction and Manufacturing Operations",
+        "hours": null,
+        "topics": [
+          "Production system facilities",
+          "Automation principles and strategies",
+          "Product and production relationship",
+          "Mathematical models",
+          "Costs of manufacturing"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Line Balancing and Automated Assembly",
+        "hours": null,
+        "topics": [
+          "Largest candidate rule",
+          "Kilbridge and Wester method",
+          "Ranked positional weights method",
+          "Parts feeding devices",
+          "Single and multi station assembly"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Computerized Planning, AGVS and Robotics",
+        "hours": null,
+        "topics": [
+          "Computer aided process planning",
+          "Material requirement planning",
+          "Automated guided vehicles",
+          "Robot anatomy",
+          "End effectors",
+          "Robot applications"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Inspection and Automatic Identification",
+        "hours": null,
+        "topics": [
+          "Automated inspection",
+          "Coordinate measuring machines",
+          "Machine vision",
+          "Shop floor control",
+          "Bar code technology",
+          "QR code technology"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Additive Manufacturing and Future Factory",
+        "hours": null,
+        "topics": [
+          "Principles of additive manufacturing",
+          "Slicing of CAD models",
+          "Hybrid manufacturing",
+          "Future automated factory",
+          "Social impact"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME515C": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Supply Chain Fundamentals and Sourcing",
+        "hours": null,
+        "topics": [
+          "Role in the economy",
+          "Decision phases",
+          "Drivers of performance",
+          "Performance measures",
+          "Make or buy",
+          "Supplier selection",
+          "Contract negotiation"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Warehouse and Supply Chain Network",
+        "hours": null,
+        "topics": [
+          "Stores management",
+          "Stock verification",
+          "Material handling",
+          "Distribution network design",
+          "Facility location",
+          "Capacity allocation"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Network Optimization and Planning",
+        "hours": null,
+        "topics": [
+          "Network optimization models",
+          "Uncertainty in network design",
+          "Decision trees",
+          "Planning demand",
+          "Inventory management",
+          "Pricing and revenue management"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Current Trends",
+        "hours": null,
+        "topics": [
+          "Supply chain integration",
+          "Bullwhip effect",
+          "Supply chain restructuring",
+          "Agile supply chain",
+          "Reverse supply chain",
+          "E-business"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Introduction to SAP",
+        "hours": null,
+        "topics": [
+          "Material management",
+          "Procurement process",
+          "Master data",
+          "Purchase requisition",
+          "Purchase order",
+          "Inventory management",
+          "Invoice verification"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME515D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Steam Generators and Diesel Power",
+        "hours": null,
+        "topics": [
+          "Coal and ash handling",
+          "Benson, LaMont and Loeffler boilers",
+          "Cooling towers",
+          "Superheaters and economizers",
+          "Starting of diesel engines",
+          "Layout of diesel plant"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Solar and Biomass Energy",
+        "hours": null,
+        "topics": [
+          "Solar radiation measurement",
+          "Flat plate collectors",
+          "Focussing collectors",
+          "Solar pond",
+          "Photovoltaic",
+          "Photosynthesis",
+          "Biogas plants",
+          "Thermal gasification"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Geothermal, Tidal and Wind Energy",
+        "hours": null,
+        "topics": [
+          "Forms of geothermal energy",
+          "Hot dry rock",
+          "Single and double basin systems",
+          "Wind velocity and power",
+          "Horizontal and vertical axis wind mills"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Hydroelectric and Ocean Thermal Energy",
+        "hours": null,
+        "topics": [
+          "Hydrographs",
+          "Flow duration curves",
+          "Storage and pondage",
+          "Surge tanks",
+          "Pumped storage plants",
+          "Water hammer",
+          "Ocean thermal energy conversion"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Nuclear Energy",
+        "hours": null,
+        "topics": [
+          "Fission and fusion",
+          "Nuclear fuels",
+          "Chain reaction",
+          "Pressurized water reactor",
+          "Boiling water reactor",
+          "Fast breeder reactor",
+          "Radiation hazards",
+          "Waste disposal"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME602": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Static Strength and Fatigue",
+        "hours": null,
+        "topics": [
+          "Engineering materials",
+          "Codes and standards",
+          "Combined loading",
+          "Stress concentration",
+          "Theories of failure",
+          "S-N diagram",
+          "Endurance limit"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Shafts, Keys and Couplings",
+        "hours": null,
+        "topics": [
+          "Solid and hollow shafts",
+          "ASME code",
+          "Combined loading",
+          "Sunk keys",
+          "Flange coupling",
+          "Bush and pin type coupling"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Riveted and Welded Joints, Spur Gears",
+        "hours": null,
+        "topics": [
+          "Types of rivets",
+          "Joint efficiency",
+          "Boiler joints",
+          "Butt and fillet welds",
+          "Eccentric loading",
+          "Lewis equation",
+          "Dynamic and wear load"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Helical, Bevel and Worm Gears",
+        "hours": null,
+        "topics": [
+          "Formative number of teeth",
+          "Strength of helical gears",
+          "Bevel gear design",
+          "Worm gear materials",
+          "Efficiency of worm drives"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Clutches, Brakes and Bearings",
+        "hours": null,
+        "topics": [
+          "Single plate clutch",
+          "Multi-plate clutch",
+          "Band brakes",
+          "Block brakes",
+          "Hydrodynamic lubrication",
+          "Bearing modulus",
+          "Minimum oil film thickness"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME613A": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Principles and Quality Management Systems",
+        "hours": null,
+        "topics": [
+          "Definition of TQM",
+          "Gurus of TQM",
+          "TQM framework",
+          "Obstacles and benefits",
+          "ISO 9000 series",
+          "ISO 9001 requirements"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Leadership",
+        "hours": null,
+        "topics": [
+          "Characteristics of quality leaders",
+          "Ethics",
+          "Deming philosophy",
+          "Core values",
+          "Strategic planning",
+          "Decision making"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Customer Satisfaction and Employee Involvement",
+        "hours": null,
+        "topics": [
+          "Customer perception of quality",
+          "Customer complaints",
+          "Service quality",
+          "Motivation",
+          "Teams",
+          "Suggestion system",
+          "Recognition and reward"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Process Improvement and Statistical Process Control",
+        "hours": null,
+        "topics": [
+          "Juran trilogy",
+          "PDSA cycle",
+          "Kaizen",
+          "Six sigma",
+          "Pareto diagram",
+          "Cause and effect diagram",
+          "Control charts",
+          "Scatter diagrams"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "TPM, Quality by Design and EMS",
+        "hours": null,
+        "topics": [
+          "Pillars of TPM",
+          "5S",
+          "Jishu Hozen",
+          "Planned maintenance",
+          "Quality by design",
+          "ISO 14001",
+          "Costs and benefits"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME613C": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Micro and Smart Systems",
+        "hours": null,
+        "topics": [
+          "Miniaturization",
+          "Microsystems and MEMS",
+          "Micro-fabrication",
+          "Smart materials",
+          "Integrated microsystems",
+          "Applications"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Micro and Smart Devices",
+        "hours": null,
+        "topics": [
+          "Capacitive accelerometer",
+          "Piezoresistive pressure sensor",
+          "Blood analyser",
+          "Gas sensor",
+          "Micro mirror array",
+          "Comb-drive",
+          "Magnetic micro relay"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Micromachining Technologies",
+        "hours": null,
+        "topics": [
+          "Silicon wafer preparation",
+          "Thin-film deposition",
+          "Lithography",
+          "Etching",
+          "Surface micromachining",
+          "Bulk micromachining"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Electronics Circuits",
+        "hours": null,
+        "topics": [
+          "Diode",
+          "Schottky diode",
+          "Tunnel diode",
+          "MOSFET",
+          "CMOS circuits",
+          "Op-amp based circuits"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Controllers and Case Studies",
+        "hours": null,
+        "topics": [
+          "Design methodology",
+          "PID controller",
+          "Digital controller",
+          "Microcontroller and PLC",
+          "Pressure sensor case study",
+          "Vibration control"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME613D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Design for Manufacturing",
+        "hours": null,
+        "topics": [
+          "History of DFM",
+          "Steps in design process",
+          "General design rules",
+          "Process capability",
+          "Selection of materials",
+          "Creativity in design"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Machining and Casting Considerations",
+        "hours": null,
+        "topics": [
+          "Design for machinability",
+          "Reduction of machined area",
+          "Design for clampability",
+          "Parting line",
+          "Minimizing cores",
+          "Group technology",
+          "DFMA software"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Assembly and GD&T",
+        "hours": null,
+        "topics": [
+          "Choice of assembly method",
+          "Transfer systems",
+          "Indexing mechanisms",
+          "Three datum concept",
+          "Straightness and concentricity",
+          "Run-out",
+          "True position"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Manual Assembly",
+        "hours": null,
+        "topics": [
+          "General design guidelines",
+          "Assembly efficiency",
+          "Part symmetry",
+          "Handling time",
+          "Insertion time",
+          "Chamfer design"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Design for Environment",
+        "hours": null,
+        "topics": [
+          "Environmental objectives",
+          "Life cycle assessment",
+          "Weighted sum method",
+          "Design for disassembly",
+          "Design for recyclability",
+          "Energy efficiency"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME657B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Virtual Reality",
+        "hours": null,
+        "topics": [
+          "Definition and history",
+          "Human physiology and perception",
+          "Key elements",
+          "Input and output devices",
+          "Visual, aural and haptic displays",
+          "Applications"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Representing the Virtual World",
+        "hours": null,
+        "topics": [
+          "Representation of the virtual world",
+          "Visual representation",
+          "Aural representation",
+          "Haptic representation"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Geometry of Virtual Worlds and Human Vision",
+        "hours": null,
+        "topics": [
+          "Geometric models",
+          "Position and orientation",
+          "Axis-angle rotation",
+          "Viewing transformations",
+          "Human eye",
+          "Eye movements"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Visual Perception and Rendering",
+        "hours": null,
+        "topics": [
+          "Perception of depth, motion and colour",
+          "Ray tracing",
+          "Shading models",
+          "Rasterization",
+          "Optical distortions",
+          "Latency and frame rate"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Motion and Tracking",
+        "hours": null,
+        "topics": [
+          "Velocity and acceleration",
+          "Vestibular system",
+          "Physics in the virtual world",
+          "Vection",
+          "Tracking"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME657D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Augmented Reality",
+        "hours": null,
+        "topics": [
+          "Definition and history",
+          "Relation with other technologies",
+          "Applications",
+          "Concepts",
+          "Ingredients of the experience"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Augmented Reality Hardware",
+        "hours": null,
+        "topics": [
+          "Audio, haptic and visual displays",
+          "Processors",
+          "Tracking and registration",
+          "Mobile sensors",
+          "Optical tracking",
+          "Sensor fusion"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Computer Vision and AR Software",
+        "hours": null,
+        "topics": [
+          "Marker tracking",
+          "Infrared tracking",
+          "Natural feature tracking",
+          "Simultaneous localization and mapping",
+          "Major software components"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Marker based and Marker-less Tracking",
+        "hours": null,
+        "topics": [
+          "Types of markers",
+          "Camera pose",
+          "2D barcode markers",
+          "Localization based augmentation",
+          "Feature based tracking",
+          "Hybrid tracking"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "AR Devices and Components",
+        "hours": null,
+        "topics": [
+          "Scene generator",
+          "Tracking system",
+          "Display",
+          "Optical see-through HMD",
+          "Virtual retinal systems",
+          "Projection displays"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME701": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to FEM and Elasticity",
+        "hours": null,
+        "topics": [
+          "General steps",
+          "Element types",
+          "Convergence criteria",
+          "Plane stress and plane strain",
+          "Potential energy method",
+          "Rayleigh-Ritz method",
+          "Galerkin method"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "One Dimensional Element",
+        "hours": null,
+        "topics": [
+          "Linear bar element",
+          "Shape functions",
+          "Stiffness matrix",
+          "Global stiffness matrix",
+          "Elimination method",
+          "Penalty method",
+          "Stepped bars"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Trusses and Beams",
+        "hours": null,
+        "topics": [
+          "Plane truss element",
+          "Stiffness matrix",
+          "Beam element",
+          "Hermite shape functions",
+          "Load vector",
+          "Beams with point load and UDL"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Two Dimensional Element",
+        "hours": null,
+        "topics": [
+          "Triangular elements",
+          "Quadrilateral elements",
+          "Lagrangian and serendipity elements",
+          "Isoparametric elements",
+          "Axisymmetric elements",
+          "Pascal triangle"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Dynamic Considerations and Heat Transfer",
+        "hours": null,
+        "topics": [
+          "Consistent mass matrices",
+          "Eigenvalues and eigenvectors",
+          "Steady state heat transfer",
+          "Composite wall",
+          "Thin fins"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME702": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Fluid Power Systems",
+        "hours": null,
+        "topics": [
+          "Components and applications",
+          "Pascal's law",
+          "Hydraulic fluids",
+          "Seals",
+          "Filters and strainers",
+          "Contamination control",
+          "Heat exchangers"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Pumps and Actuators",
+        "hours": null,
+        "topics": [
+          "Gear, vane and piston pumps",
+          "Pump performance",
+          "Single and double acting cylinders",
+          "Cushioning",
+          "Hydraulic motors",
+          "Accumulators"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Components and Hydraulic Circuits",
+        "hours": null,
+        "topics": [
+          "Directional control valves",
+          "Pressure control valves",
+          "Flow control valves",
+          "Regenerative circuit",
+          "Sequencing circuit",
+          "Meter-in and meter-out"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Pneumatic Power Systems",
+        "hours": null,
+        "topics": [
+          "Advantages and limitations",
+          "Compressed air",
+          "FRL unit",
+          "Pneumatic cylinders",
+          "Rotary cylinders",
+          "Quick exhaust valve",
+          "Time delay valve"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Pneumatic Control Circuits",
+        "hours": null,
+        "topics": [
+          "Direct and indirect actuation",
+          "Speed control",
+          "OR and AND gates",
+          "Sequential motion control",
+          "Signal elimination",
+          "Cascading method"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME703": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction and Mathematical Models",
+        "hours": null,
+        "topics": [
+          "Open and closed loop systems",
+          "Feedback",
+          "P, PI and PID controllers",
+          "Transfer function",
+          "Mechanical, electrical, thermal and hydraulic systems"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Block Diagrams and System Compensation",
+        "hours": null,
+        "topics": [
+          "Block diagram reduction",
+          "Signal flow graphs",
+          "Mason's gain formula",
+          "Series and feedback compensation",
+          "Lead compensator",
+          "Lag compensator"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Transient and Steady State Response",
+        "hours": null,
+        "topics": [
+          "Test inputs",
+          "First order systems",
+          "Second order systems",
+          "Time constant",
+          "Steady state error",
+          "Error constants"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "System Stability and Root Locus",
+        "hours": null,
+        "topics": [
+          "Routh's stability criterion",
+          "Root loci",
+          "Rules of construction",
+          "Analysis using root locus plots"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Frequency Response Analysis",
+        "hours": null,
+        "topics": [
+          "Polar plots",
+          "Nyquist stability criterion",
+          "Bode plots",
+          "Phase margin",
+          "Gain margin"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME714A": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction and Process Chain",
+        "hours": null,
+        "topics": [
+          "Need for additive manufacturing",
+          "Generic process",
+          "AM and CNC machining",
+          "Classification of processes",
+          "Eight steps",
+          "Design for AM"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Photopolymerization, Powder Bed and Extrusion",
+        "hours": null,
+        "topics": [
+          "Stereolithography",
+          "Resin curing",
+          "Selective laser sintering",
+          "Electron beam melting",
+          "Fused deposition modelling",
+          "Bio-extrusion"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Printing, Lamination and Beam Deposition",
+        "hours": null,
+        "topics": [
+          "Three-dimensional printing",
+          "Binder printing",
+          "Laminated object manufacturing",
+          "Ultrasonic consolidation",
+          "Beam deposition",
+          "Direct write technologies"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Process Selection, Software and Post-Processing",
+        "hours": null,
+        "topics": [
+          "Selection methods",
+          "Production planning",
+          "STL file",
+          "Problems with STL files",
+          "Support removal",
+          "Surface texture improvement"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Multiple Materials and Applications",
+        "hours": null,
+        "topics": [
+          "Multiple material approaches",
+          "Aerospace and automobile",
+          "Bio-medical",
+          "Direct digital manufacturing",
+          "Life cycle costing"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME714B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Product Design",
+        "hours": null,
+        "topics": [
+          "Asimow's model",
+          "Design by evaluation",
+          "Design by innovation",
+          "Essential factors",
+          "Morphology of design",
+          "Role of allowance",
+          "Process capability"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Ergonomics and Industrial Design",
+        "hours": null,
+        "topics": [
+          "Man-machine relationship",
+          "Workstation design",
+          "Working position",
+          "Ergonomics in automated systems",
+          "Anthropometric data"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Aesthetic Concepts",
+        "hours": null,
+        "topics": [
+          "Concept of unity",
+          "Order with variety",
+          "Purpose, style and environment",
+          "Aesthetic expressions",
+          "House style"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Visual Effects of Line, Form and Colour",
+        "hours": null,
+        "topics": [
+          "Mechanics of seeing",
+          "Psychology of seeing",
+          "Colour and light",
+          "Colour and the eye",
+          "Reactions to colour",
+          "Colour on equipment"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Ergonomics of Technology Management",
+        "hours": null,
+        "topics": [
+          "Office systems",
+          "Consumer ergonomics",
+          "Quality and safety",
+          "Quality of life"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME714C": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Classification and Thermodynamic Analysis",
+        "hours": null,
+        "topics": [
+          "Firing order",
+          "Selection of engines",
+          "Materials of components",
+          "Deviation from ideal processes",
+          "Air fuel ratio",
+          "Combustion charts"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Combustion in SI and CI Engines",
+        "hours": null,
+        "topics": [
+          "Mixture requirements",
+          "Simple carburettor",
+          "Knocking",
+          "Octane number",
+          "Pre-ignition",
+          "Stages of combustion in CI engines",
+          "Delay period",
+          "Diesel knock"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Combustion Chambers and Fuels",
+        "hours": null,
+        "topics": [
+          "Requirements",
+          "I-head and F-head",
+          "Air swirl and turbulence",
+          "M-type chamber",
+          "Hydrocarbons",
+          "Alternative fuels",
+          "Biogas"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Fuel Injection and Cooling Systems",
+        "hours": null,
+        "topics": [
+          "Jerk pump",
+          "Injector nozzles",
+          "Petrol injection",
+          "Electronic fuel injection",
+          "Water cooling",
+          "Air cooling",
+          "Thermostat"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Modern Developments and Emission Control",
+        "hours": null,
+        "topics": [
+          "Turbocharging",
+          "Supercharging",
+          "Stratified charge engines",
+          "Multi fuel engines",
+          "Rotary piston engine",
+          "Pollutant formation",
+          "Catalytic converter",
+          "Exhaust gas recirculation"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BME714D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Cryogenic Systems and Gas Liquefaction",
+        "hours": null,
+        "topics": [
+          "Cryogenic propellants",
+          "Joule-Thomson effect",
+          "Adiabatic expansion",
+          "Linde-Hampson system",
+          "Claude system",
+          "Kapitza system",
+          "Hydrogen and helium liquefaction"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Gas Cycle Cryogenic Refrigeration",
+        "hours": null,
+        "topics": [
+          "Stirling cycle cryocooler",
+          "Schmidt's analysis",
+          "Gifford-McMahon refrigerator",
+          "Pulse tube refrigerator",
+          "Solvay cycle",
+          "Regenerators"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Gas Separation and Low Temperature Measurement",
+        "hours": null,
+        "topics": [
+          "Principles of gas separation",
+          "Linde single and double column",
+          "Argon and neon separation",
+          "Dilution refrigerator",
+          "Resistance thermometers",
+          "Level sensors"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Vacuum Technology and Insulation",
+        "hours": null,
+        "topics": [
+          "Production of high vacuum",
+          "Mechanical pumps",
+          "Diffusion pumps",
+          "Cryo-pumping",
+          "Powder insulation",
+          "Multilayer insulation"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Storage, Transfer and Applications",
+        "hours": null,
+        "topics": [
+          "Storage vessel design",
+          "Suspension system",
+          "Fluid transfer",
+          "Food preservation",
+          "Super conductive devices",
+          "Space technology",
+          "Medicine"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCV456C": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to E-Waste Management",
+        "hours": null,
+        "topics": [
+          "Overview of e-waste",
+          "Impact on the environment"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "E-Waste Generation and Composition",
+        "hours": null,
+        "topics": [
+          "Generation of e-waste",
+          "Types of e-waste",
+          "Components of e-waste"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "E-Waste Hazards and Environmental Impacts",
+        "hours": null,
+        "topics": [
+          "Health risks",
+          "Environmental risks",
+          "Hazardous substances"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "E-Waste Collection and Recycling",
+        "hours": null,
+        "topics": [
+          "Methods of collection",
+          "Recycling",
+          "Disposal"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "E-Waste Policies and Regulations",
+        "hours": null,
+        "topics": [
+          "Relevant laws",
+          "Policies",
+          "Regulations in India"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
   }
 }
