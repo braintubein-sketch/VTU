@@ -158,7 +158,7 @@ def tidy(q):
         if what == 'no':
             q = re.sub(r'(?ms)^:::note Example %s\b.*?^:::$\n?' % arg, '', q, count=1)
         elif what == 'nocode':
-            q = re.sub(r'(?ms)^(\*\*)?%s[^\n]*\n+```.*?^```[^\n]*\n+(For the data [^\n]*\n+)?' % re.escape(arg), '', q, count=1)
+            q = re.sub(r'(?ms)^(\*\*)?%s[^\n]*\n+```.*?^```[^\n]*\n+(For the data [^\n]*\n+)?(\*\*Output:?\*\*:?[^\n]*\n+```.*?^```[^\n]*\n+)?' % re.escape(arg), '', q, count=1)
         elif what == 'drop':
             i = q.find('\n' + arg)
             if i >= 0:

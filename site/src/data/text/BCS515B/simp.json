@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Introduction and Intelligent Agents",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "What is AI? The Four Approaches",
+    "q": "Define artificial intelligence. Explain the four approaches to AI and the Turing test.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "The State of the Art of AI",
+    "q": "What is the state of the art of artificial intelligence? Explain with examples from different areas.",
+    "page": 6
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Agents and Rationality",
+    "q": "Explain agents, percept sequence, agent function and agent program with the vacuum world. What is a rational agent?",
+    "page": 8
+   },
+   {
+    "id": "m1-q4",
+    "topic": "PEAS and Task Environments",
+    "q": "What is PEAS? Give the PEAS description of an automated taxi. Explain the properties of task environments with examples.",
+    "page": 10
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Simple Reflex and Model-Based Agents",
+    "q": "Explain the simple reflex agent and the model-based reflex agent with diagrams and algorithms.",
+    "page": 11
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Goal-Based and Utility-Based Agents",
+    "q": "Explain the goal-based agent and the utility-based agent with neat diagrams.",
+    "page": 14
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Learning Agents",
+    "q": "Explain the general learning agent with a neat diagram. How do the components of agent programs represent states?",
+    "page": 15
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Problem Solving by Searching",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Problem-Solving Agents",
+    "q": "Explain the problem-solving agent with its algorithm. Define the components of a well-defined problem with an example.",
+    "page": 18
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Example Problems",
+    "q": "Formulate the vacuum world, the 8-puzzle and the 8-queens problem.",
+    "page": 20
+   },
+   {
+    "id": "m2-q3",
+    "topic": "The Water Jug Problem",
+    "q": "Formulate the water jug problem with its production rules and give a solution.",
+    "page": 22
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Tree Search and Graph Search",
+    "q": "Explain tree search and graph search with their algorithms. How is the performance of a search algorithm measured?",
+    "page": 22
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Breadth-First and Uniform-Cost Search",
+    "q": "Explain breadth-first search and uniform-cost search with algorithms, examples and properties.",
+    "page": 25
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Depth-First and Iterative Deepening Search",
+    "q": "Explain depth-first search, depth-limited search and iterative deepening search with examples.",
+    "page": 28
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Bidirectional Search and Comparison",
+    "q": "Explain bidirectional search. Compare all the uninformed search strategies.",
+    "page": 31
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Informed Search and Logical Agents",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Greedy Best-First Search",
+    "q": "What is a heuristic function? Explain greedy best-first search with an example.",
+    "page": 33
+   },
+   {
+    "id": "m3-q2",
+    "topic": "A* Search",
+    "q": "Explain the A* algorithm with an example. State the conditions for its optimality.",
+    "page": 34
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Heuristic Functions",
+    "q": "Explain the heuristics h1 and h2 for the 8-puzzle, dominance and the effective branching factor. How are admissible heuristics found?",
+    "page": 38
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Knowledge-Based Agents and the Wumpus World",
+    "q": "Explain the knowledge-based agent with its program. Explain the Wumpus world and the reasoning of the agent in it.",
+    "page": 39
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Propositional Logic",
+    "q": "Explain the syntax and semantics of propositional logic. Define entailment, equivalence, validity and satisfiability.",
+    "page": 41
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Inference Rules and Resolution",
+    "q": "Explain the inference rules of propositional logic. Convert a sentence into CNF and explain the resolution algorithm with an example.",
+    "page": 44
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Horn Clauses, Forward and Backward Chaining",
+    "q": "What are Horn clauses and definite clauses? Explain forward chaining and backward chaining in propositional logic with an example.",
+    "page": 46
+   }
+  ]
+ },
+ {
+  "title": "Module 4: First Order Logic",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "First-Order Logic: Syntax and Semantics",
+    "q": "Compare propositional logic with first-order logic. Explain the syntax and the semantics of first-order logic.",
+    "page": 48
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Quantifiers",
+    "q": "Explain the universal and existential quantifiers and nested quantifiers. Translate English sentences into first-order logic.",
+    "page": 49
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Using First-Order Logic",
+    "q": "Explain assertions, queries, the kinship domain and the Wumpus world in first-order logic.",
+    "page": 51
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Knowledge Engineering",
+    "q": "Explain the steps of the knowledge-engineering process in first-order logic. Apply them to the one-bit full adder circuit.",
+    "page": 52
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Propositional versus First-Order Inference",
+    "q": "Explain Universal Instantiation and Existential Instantiation. How is first-order inference reduced to propositional inference?",
+    "page": 54
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Unification and Generalized Modus Ponens",
+    "q": "State Generalized Modus Ponens. Explain unification with its algorithm and examples.",
+    "page": 55
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Forward Chaining",
+    "q": "Explain first-order definite clauses and forward chaining with an algorithm and a proof tree.",
+    "page": 58
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Inference and Classical Planning",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Backward Chaining",
+    "q": "Explain backward chaining with its algorithm and a proof tree. Write a note on Prolog.",
+    "page": 61
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Resolution in First-Order Logic",
+    "q": "Explain the steps to convert a first-order sentence to CNF. Prove a statement by resolution.",
+    "page": 63
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Classical Planning and PDDL",
+    "q": "What is classical planning? Explain the representation of states, actions and goals in PDDL.",
+    "page": 65
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Air Cargo, Spare Tyre and Blocks World",
+    "q": "Write the PDDL descriptions of the air cargo problem, the spare tyre problem and the blocks world. Give a plan for each.",
+    "page": 66
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Planning as State-Space Search",
+    "q": "Explain forward and backward state-space search for planning. Explain the heuristics for planning.",
+    "page": 68
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Planning Graphs and Mutex Links",
+    "q": "What is a planning graph? Explain it with the cake problem. Explain the rules for mutex links.",
+    "page": 70
+   },
+   {
+    "id": "m5-q7",
+    "topic": "The GRAPHPLAN Algorithm",
+    "q": "Explain the GRAPHPLAN algorithm with the spare tyre problem. Explain the heuristics from planning graphs and why GRAPHPLAN always stops.",
+    "page": 72
+   }
+  ]
+ }
+]

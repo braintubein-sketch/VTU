@@ -326,8 +326,6 @@ syllabus: These are the questions worth preparing first, chosen from the VTU syl
 
 @4 sec 4.8.2
 
-@no 14
-
 # Module 5: Uncertain Knowledge and Expert Systems
 
 ## Acting under Uncertainty :: Explain acting under uncertainty. Why does logic fail in uncertain domains? Explain rational decisions. [8 marks]
