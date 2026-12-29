@@ -2,6 +2,7 @@
 const WORDS: [RegExp, string][] = [
   [/^\/subjects\/[^/]+\/mcq-questions\//, 'Getting MCQ questions…'],
   [/^\/subjects\/[^/]+\/simp-questions\/|^\/simp-questions\//, 'Getting SIMP questions…'],
+  [/^\/subjects\/[^/]+\/lab-manual\//, 'Getting lab manual…'],
   [/^\/subjects\/[^/]+\/module-\d+\/|^\/notes\//, 'Getting notes…'],
   [/^\/subjects\//, 'Opening subject…'],
   [/^\/20\d\d\/[^/]+\//, 'Getting subjects…'],

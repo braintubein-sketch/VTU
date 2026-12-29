@@ -20,7 +20,7 @@ const notes = await getAllNotes();
 const sems = semestersFor(scheme, branch.id);
 const withNotes = list.filter((s) => notes.has(s.code)).length;
 const nth = `${sem}${['st', 'nd', 'rd'][sem - 1] ?? 'th'}`;
-const hasSyl = list.filter((s) => syllabus[s.code]);
+const hasSyl = list.filter((s) => syllabus[s.code] && s.type !== 'Lab');   // a lab has experiments, not modules
 const ready = list.filter((s) => notes.has(s.code));
 const names = (l: typeof list) => l.map((s) => s.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
 const label = `${branch.short} · Sem ${sem} · ${scheme}`;
@@ -69,7 +69,7 @@ const label = `${branch.short} · Sem ${sem} · ${scheme}`;
               return (
                 <li>
                   <b>{s.code} {s.name}:</b>{' '}
-                  {f.some((x) => !x.simp) && <a href={subjectUrl(s.code)}>module-wise notes</a>}
+                  {f.some((x) => !x.simp) && <a href={subjectUrl(s.code)}>{f.some((x) => x.lab) ? 'lab manual' : 'module-wise notes'}</a>}
                   {f.some((x) => !x.simp) && simp && ' and '}
                   {simp && <a href={noteUrl(simp)}>{simp.mcq ? 'MCQ' : 'SIMP'} questions with answers</a>}
                 </li>

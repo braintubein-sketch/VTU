@@ -12,6 +12,7 @@ the module notes, so that an answer never differs from the notes:
   @2 fig The sense         the figure whose caption starts with these words
   @2 table | Feature | No  the table with a row that starts like this
   @2 from Text .. Other    from the line that starts with "Text" to the line that starts with "Other"
+  @lab all 9.2             the same for a lab manual (content/<CODE>/lab.md)
   @q BMATEC301 4.1         a whole question (heading and answer) of another subject's simp.md
 
 Changes to the copied text of the question they stand in (worked examples are numbered again in every question):
@@ -36,7 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 class Notes:
     def __init__(self, code, mod):
         self.name = '%s module %s' % (code, mod)
-        with open(os.path.join(HERE, 'content', code, 'module-%s.md' % mod), encoding='utf-8') as f:
+        with open(os.path.join(HERE, 'content', code, 'lab.md' if mod == 'lab' else 'module-%s.md' % mod), encoding='utf-8') as f:
             self.lines = f.read().split('\n')
 
     def find(self, start, what, at=0):
@@ -119,7 +120,7 @@ def expand(code):
         if re.match(r'^@(no|drop|nocode|sub) ', line):
             out.append(line)
             continue
-        m = re.match(r'^@(\w+/)?(\d) (sec|all|ex|fig|table|from) (.+)$', line)
+        m = re.match(r'^@(\w+/)?(\d|lab) (sec|all|ex|fig|table|from) (.+)$', line)
         if not m:
             if line.startswith('@'):
                 raise SystemExit('bad directive: ' + line)

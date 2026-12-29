@@ -30051,69 +30051,138 @@
     "modules": [
       {
         "num": 1,
-        "title": "Tableau Basics (Experiments 1 to 4)",
+        "title": "Getting Started with Tableau",
         "hours": null,
         "topics": [
-          "Tableau workspace and terminology",
-          "Connecting to files and databases",
-          "Tableau joins",
-          "Formatting, filters, calculated fields and parameters",
-          "Dashboards, containers and action filters",
-          "Storytelling"
+          "Tableau workspace",
+          "Terminology",
+          "Basic functions",
+          "First chart"
         ]
       },
       {
         "num": 2,
-        "title": "Power BI Basics (Experiments 5 to 8)",
+        "title": "Connecting to Data Sources and Joins",
         "hours": null,
         "topics": [
-          "Components of Power BI and flow of work",
-          "Power BI Desktop: five main areas",
-          "Querying data from CSV and Excel",
-          "Cleaning and transforming in the Query Editor",
-          "Reports, chart types and formatting",
-          "Filters and dashboards in Power BI"
+          "Files and databases",
+          "Live connection and extract",
+          "Inner, left, right and full outer joins"
         ]
       },
       {
         "num": 3,
-        "title": "Analysis of a Sales Dataset (Experiment 9)",
+        "title": "Creating a View",
+        "hours": null,
+        "topics": [
+          "Formatting charts",
+          "Filters",
+          "Calculated fields",
+          "Parameters"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Dashboard Design and Storytelling",
+        "hours": null,
+        "topics": [
+          "Components of a dashboard",
+          "Containers",
+          "Dashboard actions",
+          "Story"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Introduction to Power BI",
+        "hours": null,
+        "topics": [
+          "Components of Power BI",
+          "Flow of work",
+          "Five main areas",
+          "DAX"
+        ]
+      },
+      {
+        "num": 6,
+        "title": "Querying Data",
+        "hours": null,
+        "topics": [
+          "CSV and Excel files",
+          "Query Editor",
+          "Cleaning and transforming"
+        ]
+      },
+      {
+        "num": 7,
+        "title": "Reports and Visualizations",
+        "hours": null,
+        "topics": [
+          "Types of visuals",
+          "Making a report",
+          "Formatting titles and colours"
+        ]
+      },
+      {
+        "num": 8,
+        "title": "Dashboards and Filters in Power BI",
+        "hours": null,
+        "topics": [
+          "Visual, page and report level filters",
+          "Slicers",
+          "Dashboard"
+        ]
+      },
+      {
+        "num": 9,
+        "title": "Analysis of a Sales Dataset",
         "hours": null,
         "topics": [
           "Choropleth map of the highest revenue state",
           "Line chart of revenue by month",
           "Bins of size 10 for age",
           "Donut chart with a zero axis",
-          "Butterfly chart of female and male revenue",
+          "Butterfly chart",
           "Average revenue per state",
-          "Sales dashboard"
+          "Dashboard"
         ]
       },
       {
-        "num": 4,
-        "title": "Analysis of a GDP Dataset (Experiment 10)",
+        "num": 10,
+        "title": "Analysis of a GDP Dataset",
         "hours": null,
         "topics": [
-          "Symbol map with latitude and longitude",
-          "Bar graph of the GDP of Belgium",
+          "Symbol map",
+          "Bar graph of Belgium",
           "Pie chart of the GDP in 2010",
-          "Bhutan and Costa Rica compared",
-          "Scatter plot and circle views",
-          "Interactive dashboard"
+          "Bhutan and Costa Rica",
+          "Scatter plot and circle view",
+          "Dashboard"
         ]
       },
       {
-        "num": 5,
-        "title": "Analysis of HR and Amazon Prime Datasets (Experiments 11 and 12)",
+        "num": 11,
+        "title": "Analysis of an HR Dataset",
         "hours": null,
         "topics": [
-          "KPIs and attrition rate",
-          "Lollipop chart and pie chart",
+          "KPIs",
+          "Lollipop chart of the attrition rate",
+          "Pie chart by department",
           "Highlight table of job satisfaction",
-          "Multiple donut charts",
-          "Movies and TV shows: donut and area charts",
-          "Top 10 genres and map by country",
-          "Text sheet and dashboard"
+          "Multiple donut charts"
+        ]
+      },
+      {
+        "num": 12,
+        "title": "Analysis of an Amazon Prime Dataset",
+        "hours": null,
+        "topics": [
+          "Donut chart of movies and TV shows",
+          "Area chart by release year",
+          "Top 10 genres",
+          "Map by country",
+          "Text sheet",
+          "Dashboard"
         ]
       }
     ],

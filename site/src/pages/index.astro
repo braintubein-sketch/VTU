@@ -71,7 +71,7 @@ const ld = {
               <span class="art-badge"><Icon name="check" size={12} /> Free PDFs</span>
             </div>
             <div class="art-title">{featured.info!.name}</div>
-            <div class="art-sub">{featured.files.length} modules · {featured.files.reduce((n, f) => n + f.pages, 0)} pages</div>
+            <div class="art-sub">{featured.files.some((f) => f.lab) ? 'Lab manual' : `${featured.files.length} modules`} · {featured.files.reduce((n, f) => n + f.pages, 0)} pages</div>
             <ul>
               {featured.files.slice(0, 4).map((f) => (
                 <li><span class="n">{f.module ?? '•'}</span><span class="t">{f.title}</span><span class="p">{f.pages}p</span></li>

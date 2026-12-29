@@ -1,7 +1,8 @@
 // Notes are read straight from public/assets/notes/<CODE>/ at build time.
 // Drop PDFs there (name them "..._Module_1_...pdf" etc.) and they appear on the site
 // with their size and page count. A file without a module number is listed as complete notes,
-// and one with SIMP in its name as the important questions of the subject.
+// one with SIMP in its name as the important questions of the subject, and one with Lab_Manual in its
+// name as the lab manual of a practical subject (a lab has experiments, not modules).
 import fs from 'node:fs';
 import path from 'node:path';
 import { PDFDocument } from 'pdf-lib';
@@ -12,6 +13,7 @@ export interface NoteFile {
   module: number | null;
   mcq: boolean;      // a book of multiple choice questions (it is also marked simp)
   simp: boolean;     // SIMP (super important) questions with answers
+  lab: boolean;      // the lab manual of a practical subject
   slug: string;
   title: string;
   url: string;
@@ -49,12 +51,12 @@ export const noteLabel = (f: NoteFile): string => (f.module != null ? `Module ${
 export const noteKey = (f: NoteFile): string => `${f.code}/${f.slug}`;
 export const noteUrl = (f: NoteFile): string => `/subjects/${f.code.toLowerCase()}/${f.slug}/`;
 
-/** "5 PDFs" or "5 module PDFs"; a subject that has only the important questions says so. */
+/** "5 PDFs", "5 module PDFs" or "Lab manual"; a subject that has only the important questions says so. */
 export function notesSummary(files: NoteFile[], word = 'PDFs'): string {
   const n = files.filter((f) => !f.simp).length;
   const book = files.some((f) => f.mcq) ? 'MCQ questions' : 'SIMP questions';
   if (!n) return book;
-  return `${n} ${n === 1 ? 'PDF' : word} · ${files.filter((f) => !f.simp).reduce((t, f) => t + f.pages, 0)} pages${files.some((f) => f.simp) ? ` · ${book}` : ''}`;
+  return `${files.some((f) => f.lab) ? 'Lab manual' : `${n} ${n === 1 ? 'PDF' : word}`} · ${files.filter((f) => !f.simp).reduce((t, f) => t + f.pages, 0)} pages${files.some((f) => f.simp) ? ` · ${book}` : ''}`;
 }
 
 // The same course under a second code: one paper for the CSE and the data science branches ...
@@ -88,15 +90,17 @@ export function getAllNotes(): Promise<Map<string, NoteFile[]>> {
         const full = path.join(NOTES_DIR, dir.name, name);
         const m = name.match(/mod(?:ule)?[\s_-]*0?(\d{1,2})/i);
         const mcq = /mcq/i.test(name), simp = mcq || /simp/i.test(name);
-        const module = m && !simp ? Number(m[1]) : null;
+        const lab = !simp && /lab[\s_-]*manual/i.test(name);
+        const module = m && !simp && !lab ? Number(m[1]) : null;
         const sylTitle = module != null ? syllabus[code]?.modules.find((x) => x.num === module)?.title : undefined;
         files.push({
           code,
           module,
           mcq,
           simp,
-          slug: mcq ? 'mcq-questions' : simp ? 'simp-questions' : module != null ? `module-${module}` : name.replace(/\.pdf$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
-          title: mcq ? 'MCQ Questions with Answers' : simp ? 'SIMP Questions with Answers' : module != null ? sylTitle ?? `Module ${module}` : 'Complete notes (all modules)',
+          lab,
+          slug: mcq ? 'mcq-questions' : lab ? 'lab-manual' : simp ? 'simp-questions' : module != null ? `module-${module}` : name.replace(/\.pdf$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+          title: mcq ? 'MCQ Questions with Answers' : lab ? 'Lab Manual with Viva Questions' : simp ? 'SIMP Questions with Answers' : module != null ? sylTitle ?? `Module ${module}` : 'Complete notes (all modules)',
           url: `/assets/notes/${dir.name}/${encodeURIComponent(name)}`,
           fileName: name,
           size: formatSize(fs.statSync(full).size),

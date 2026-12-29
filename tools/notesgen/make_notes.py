@@ -550,9 +550,9 @@ class Figure(Flowable):
 class Doc(BaseDocTemplate):
     def __init__(self, path, meta):
         super().__init__(path, pagesize=A4, leftMargin=LM, rightMargin=RM, topMargin=58, bottomMargin=60,
-                         title='%s · %s - %s' % (meta['code'], meta['subject'], meta.get('book', 'SIMP Questions') + ' with Answers' if meta.get('kind') == 'simp' else 'Module %s' % meta['module']),
+                         title='%s · %s - %s' % (meta['code'], meta['subject'], meta.get('book', 'SIMP Questions') + ' with Answers' if meta.get('kind') == 'simp' else 'Lab Manual' if meta.get('kind') == 'lab' else 'Module %s' % meta['module']),
                          author='VTU Star', subject='VTU %s notes' % meta['code'], creator='VTU Star notes')
-        self.meta, self.simp, self.part = meta, meta.get('kind') == 'simp', ''
+        self.meta, self.simp, self.lab, self.part = meta, meta.get('kind') == 'simp', meta.get('kind') == 'lab', ''
         cover = Frame(LM, 60, CW, PAGE_H - BAND_H - 8 - 22 - 60, id='cover', leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
         body = Frame(LM, 60, CW, PAGE_H - 58 - 60, id='body', leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
         self.addPageTemplates([PageTemplate('cover', [cover], onPage=self.cover_page),
@@ -562,9 +562,9 @@ class Doc(BaseDocTemplate):
         self.part = getattr(f, 'part', self.part)
 
     def body_end(self, c, doc):   # drawn last, when the module that starts on this page is known
-        if self.simp:
+        if self.simp or self.lab:
             c.saveState(); c.setFont('Sans', 7.2); c.setFillColor(GREY)
-            c.drawRightString(PAGE_W - RM, PAGE_H - 34, self.part or self.meta.get('book', 'SIMP Questions') + ' with Answers'); c.restoreState()
+            c.drawRightString(PAGE_W - RM, PAGE_H - 34, self.part or ('Lab Manual' if self.lab else self.meta.get('book', 'SIMP Questions') + ' with Answers')); c.restoreState()
 
     def watermark(self, c):
         c.saveState(); c.setFillColor(WM); c.setFont('Sans-Bold', 88)
@@ -577,11 +577,11 @@ class Doc(BaseDocTemplate):
         c.setFillColor(NAVY); c.rect(0, PAGE_H - BAND_H, PAGE_W, BAND_H, fill=1, stroke=0)
         c.setFillColor(GOLD); c.rect(0, PAGE_H - BAND_H - 8, PAGE_W, 8, fill=1, stroke=0)
         c.setFillColor(colors.white); c.setFont('Sans-Bold', 9.5)
-        c.drawString(LM, PAGE_H - 50, 'VTU STAR   ·   ' + (m.get('band', 'IMPORTANT QUESTIONS') if self.simp else 'STUDY NOTES'))
+        c.drawString(LM, PAGE_H - 50, 'VTU STAR   ·   ' + (m.get('band', 'IMPORTANT QUESTIONS') if self.simp else 'PRACTICAL' if self.lab else 'STUDY NOTES'))
         c.setFillColor(H('#c9d4e3')); c.setFont('Sans', 7.8)
         c.drawString(LM, PAGE_H - 70, '%s · %s   ·   %s' % (m['code'], m['subject'], m.get('scheme', 'VTU 2022 Scheme')))
         c.setFillColor(colors.white); c.setFont('Sans-Bold', 30)
-        c.drawString(LM, PAGE_H - 132, m.get('book', 'SIMP Questions') if self.simp else 'Module %s' % m['module'])
+        c.drawString(LM, PAGE_H - 132, m.get('book', 'SIMP Questions') if self.simp else 'Lab Manual' if self.lab else 'Module %s' % m['module'])
         c.setFont('Sans', 12.5)
         y = PAGE_H - 166
         for line in simpleSplit(m['title'], 'Sans', 12.5, 300):
@@ -594,7 +594,7 @@ class Doc(BaseDocTemplate):
         c.saveState()
         c.setFont('Sans', 7.2); c.setFillColor(GREY)
         c.drawString(LM, PAGE_H - 34, '%s · %s' % (m['code'], m['subject']))
-        if not self.simp:
+        if not self.simp and not self.lab:
             c.drawRightString(PAGE_W - RM, PAGE_H - 34, 'Module %s' % m['module'])
         c.setStrokeColor(H('#d5dbe3')); c.setLineWidth(0.6)
         c.line(LM, PAGE_H - 42, PAGE_W - RM, PAGE_H - 42)
@@ -818,6 +818,7 @@ def build(src, out):
     story, contents, fig_no, ex_no = [], [], 0, 0
     para, i = [], 0
     simp, asked = meta.get('kind') == 'simp', []   # asked: (module heading, [question])
+    lab = meta.get('kind') == 'lab'                # one book: every experiment starts on a new page
 
     def flush():
         if para and simp and len(para) == 1 and re.match(r'^\*\*[^*=]{3,80}[^*=.]\*\*(?: \([^()=]+\))?:?$', para[0]):
@@ -845,7 +846,11 @@ def build(src, out):
                 d.keepWithNext = 1
             story += [Spacer(1, 8), CondPageBreak(height(bar) + 75 + sum(height(d) for d in data)), bar] + data + [Paragraph('Answer', S['ans'])]
         elif st.startswith('# '):
-            flush(); contents.append(st[2:]); story.append(CondPageBreak(90)); story.append(Paragraph(inline(st[2:]), S['h1']))
+            flush(); contents.append(st[2:]); exp = lab and st.startswith('# Experiment ')
+            story.append(PageBreak() if exp else CondPageBreak(90)); h = Paragraph(inline(st[2:]), S['h1'])
+            if lab:
+                h.part = st[2:].split(':')[0]
+            story.append(h)
         elif st.startswith('## '):
             flush()
             if story and getattr(getattr(story[-1], 'style', None), 'name', '') == 'h1':
@@ -868,7 +873,7 @@ def build(src, out):
             kind, _, title = head.partition(' ')
             if kind == 'fig':
                 fig_no += 1
-                cap = Paragraph('Figure %s%d %s' % ('' if simp else meta['module'] + '.', fig_no, inline(title)), S['caption'])
+                cap = Paragraph('Figure %s%d %s' % ('' if simp or lab else meta['module'] + '.', fig_no, inline(title)), S['caption'])
                 fig = Figure(block); keep(story, height(fig) + height(cap) + 12, 400)
                 story.append(Spacer(1, 4)); story.append(KeepTogether([fig, cap]))
             elif kind == 'panel':
@@ -923,7 +928,7 @@ def build(src, out):
             t._argW[0:2] = [32, CW - 32]
             glance += [CondPageBreak(120), t, Spacer(1, 9)]
         story = glance + story
-    cover = [Paragraph('About these questions' if simp else 'Syllabus covered', S['label']),
+    cover = [Paragraph('About these questions' if simp else 'About this manual' if lab else 'Syllabus covered', S['label']),
              bar_table([Paragraph(inline(meta.get('syllabus', '')), S['small'])], NOTE_BG, GOLD, pad=(8, 8)),
              Paragraph('Contents', S['label']),
              bar_table([Paragraph(inline(c), S['bullet'], bulletText='•') for c in contents], PANEL_BG, NAVY, pad=(8, 8)),

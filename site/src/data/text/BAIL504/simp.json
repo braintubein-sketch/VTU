@@ -1,6 +1,6 @@
 [
  {
-  "title": "Module 1: Tableau Basics (Experiments 1 to 4)",
+  "title": "Experiments 1 to 4: Tableau Basics",
   "questions": [
    {
     "id": "m1-q1",
@@ -42,225 +42,225 @@
     "id": "m1-q7",
     "topic": "Viva Questions on Tableau",
     "q": "Answer the viva questions on the basics of Tableau.",
-    "page": 10
+    "page": 11
    }
   ]
  },
  {
-  "title": "Module 2: Power BI Basics (Experiments 5 to 8)",
+  "title": "Experiments 5 to 8: Power BI Basics",
   "questions": [
    {
     "id": "m2-q1",
     "topic": "Components and Flow of Work",
     "q": "Explain the components of Power BI and the flow of work.",
-    "page": 12
+    "page": 13
    },
    {
     "id": "m2-q2",
     "topic": "Five Main Areas of Power BI Desktop",
     "q": "Explain the interface of Power BI Desktop and its five main areas.",
-    "page": 13
+    "page": 14
    },
    {
     "id": "m2-q3",
     "topic": "Relationships and DAX",
     "q": "What is DAX? Write measures for total, profit margin and filtered revenue. Compare a measure with a calculated column.",
-    "page": 13
+    "page": 14
    },
    {
     "id": "m2-q4",
     "topic": "Loading Data from CSV and Excel",
     "q": "Write the procedure to load a CSV file and an Excel file with the Query Editor.",
-    "page": 14
+    "page": 15
    },
    {
     "id": "m2-q5",
     "topic": "Cleaning and Transforming Data",
     "q": "Write the procedure to clean and transform data in the Query Editor.",
-    "page": 15
+    "page": 16
    },
    {
     "id": "m2-q6",
     "topic": "Reports and Formatting",
     "q": "Make a report with different charts and format the titles and the colours.",
-    "page": 16
+    "page": 17
    },
    {
     "id": "m2-q7",
     "topic": "Filters and Dashboards in Power BI",
     "q": "Explain the types of filters in Power BI. Write the steps for filters and for a dashboard.",
-    "page": 17
+    "page": 18
    },
    {
     "id": "m2-q8",
     "topic": "Viva Questions on Power BI",
     "q": "Answer the viva questions on Power BI.",
-    "page": 18
+    "page": 19
    }
   ]
  },
  {
-  "title": "Module 3: Analysis of a Sales Dataset (Experiment 9)",
+  "title": "Experiment 9: Analysis of a Sales Dataset",
   "questions": [
    {
     "id": "m3-q1",
     "topic": "Sales Dataset and Checking Totals",
     "q": "Write the dataset, the preparation steps and the totals for the sales analysis.",
-    "page": 20
+    "page": 21
    },
    {
     "id": "m3-q2",
     "topic": "Choropleth Map",
     "q": "Create a choropleth map to spot the state that has the highest revenue.",
-    "page": 21
+    "page": 22
    },
    {
     "id": "m3-q3",
     "topic": "Line Chart by Month",
     "q": "Create a line chart to show the revenue based on the month of the year.",
-    "page": 22
+    "page": 23
    },
    {
     "id": "m3-q4",
     "topic": "Bins of Size 10",
     "q": "Create a bin of size 10 for the age and show the revenue.",
-    "page": 23
+    "page": 24
    },
    {
     "id": "m3-q5",
     "topic": "Donut Chart with a Zero Axis",
     "q": "Create a donut chart that shows the percentage of revenue per region with a zero axis.",
-    "page": 24
+    "page": 25
    },
    {
     "id": "m3-q6",
     "topic": "Butterfly Chart",
     "q": "Create a butterfly chart to compare female and male revenue by product category.",
-    "page": 25
+    "page": 26
    },
    {
     "id": "m3-q7",
     "topic": "Average Revenue per State",
     "q": "Create a calculated field to show the average revenue per state and the profitable and non-profitable states.",
-    "page": 26
+    "page": 27
    },
    {
     "id": "m3-q8",
     "topic": "Sales Dashboard",
     "q": "Build a dashboard with the charts of the sales dataset.",
-    "page": 27
+    "page": 28
    },
    {
     "id": "m3-q9",
     "topic": "Viva Questions on Experiment 9",
     "q": "Answer the viva questions on the sales dataset.",
-    "page": 28
+    "page": 29
    }
   ]
  },
  {
-  "title": "Module 4: Analysis of a GDP Dataset (Experiment 10)",
+  "title": "Experiment 10: Analysis of a GDP Dataset",
   "questions": [
    {
     "id": "m4-q1",
     "topic": "GDP Dataset and Pivot",
     "q": "Prepare the GDP dataset and change the year columns into rows.",
-    "page": 29
+    "page": 30
    },
    {
     "id": "m4-q2",
     "topic": "Symbol Map",
     "q": "Show the countries on a symbol map with latitude, longitude and country name.",
-    "page": 30
+    "page": 31
    },
    {
     "id": "m4-q3",
     "topic": "Bar Graph of Belgium",
     "q": "Create a bar graph to compare the GDP of Belgium between 2006 and 2026.",
-    "page": 31
+    "page": 32
    },
    {
     "id": "m4-q4",
     "topic": "Pie Chart of 2010",
     "q": "Show the GDP of India, Nepal, Romania, South Asia and Singapore in 2010 with a pie chart.",
-    "page": 32
+    "page": 33
    },
    {
     "id": "m4-q5",
     "topic": "Bhutan and Costa Rica Compared",
     "q": "Show how Bhutan and Costa Rica compete in terms of GDP.",
-    "page": 33
+    "page": 34
    },
    {
     "id": "m4-q6",
     "topic": "Scatter Plot and Circle View",
     "q": "Create a scatter plot or circle view of Mexico, Algeria, Fiji and Estonia from 2004 to 2006.",
-    "page": 34
+    "page": 35
    },
    {
     "id": "m4-q7",
     "topic": "Interactive GDP Dashboard",
     "q": "Build an interactive dashboard for the GDP dataset.",
-    "page": 36
+    "page": 37
    },
    {
     "id": "m4-q8",
     "topic": "Viva Questions on Experiment 10",
     "q": "Answer the viva questions on the GDP dataset.",
-    "page": 36
+    "page": 37
    }
   ]
  },
  {
-  "title": "Module 5: Analysis of HR and Amazon Prime Datasets (Experiments 11 and 12)",
+  "title": "Experiments 11 and 12: HR and Amazon Prime Datasets",
   "questions": [
    {
     "id": "m5-q1",
     "topic": "KPIs of the HR Dataset",
     "q": "Create KPIs for employee count, attrition count, attrition rate, active employees and average age.",
-    "page": 38
+    "page": 39
    },
    {
     "id": "m5-q2",
     "topic": "Lollipop and Pie Charts of Attrition",
     "q": "Create a lollipop chart of the attrition rate by gender and a pie chart of attrition by department.",
-    "page": 39
+    "page": 40
    },
    {
     "id": "m5-q3",
     "topic": "Age Groups and Highlight Table",
     "q": "Show the employees by age group and the job satisfaction of each job role in a highlight table.",
-    "page": 41
+    "page": 42
    },
    {
     "id": "m5-q4",
     "topic": "Education Field and Multiple Donut Charts",
     "q": "Show the attrition by education field, and by gender for each age group with donut charts.",
-    "page": 42
+    "page": 43
    },
    {
     "id": "m5-q5",
     "topic": "Movies and TV Shows",
     "q": "Create a donut chart of movies and TV shows and an area chart by release year and type.",
-    "page": 43
+    "page": 44
    },
    {
     "id": "m5-q6",
     "topic": "Top 10 Genres and Map",
     "q": "Create a bar chart of the top 10 genres and a map of the shows by country.",
-    "page": 44
+    "page": 45
    },
    {
     "id": "m5-q7",
     "topic": "Text Sheet and Dashboard",
     "q": "Create a text sheet with the description of a title and build an interactive dashboard.",
-    "page": 46
+    "page": 47
    },
    {
     "id": "m5-q8",
     "topic": "Viva Questions on Experiments 11 and 12",
     "q": "Answer the viva questions on the HR and Amazon Prime datasets.",
-    "page": 47
+    "page": 48
    }
   ]
  }

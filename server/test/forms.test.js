@@ -143,8 +143,9 @@ test('every download is counted, once for a visit, and saved by GitHub', async (
   assert.deepEqual((await load(s, 1)).files, { 'BCS301/module-1': 4 });
   for (let i = 0; i < 3; i++) assert.deepEqual((await load(s, 1, { file: 'BCS301/module-1' })).files, { 'BCS301/module-1': 5 });
   await load(s, 1, { file: '1BMATS101/simp-questions' });
-  assert.deepEqual((await load(s, 2, { file: 'BCS301/module-1' })).files, { '1BMATS101/simp-questions': 1, 'BCS301/module-1': 6 });
-  assert.deepEqual(await (await fetch(`${s.url}/api/downloads`)).json(), { files: { '1BMATS101/simp-questions': 1, 'BCS301/module-1': 6 } });
+  await load(s, 3, { file: 'BAIL504/lab-manual' });
+  assert.deepEqual((await load(s, 2, { file: 'BCS301/module-1' })).files, { '1BMATS101/simp-questions': 1, 'BAIL504/lab-manual': 1, 'BCS301/module-1': 6 });
+  assert.deepEqual(await (await fetch(`${s.url}/api/downloads`)).json(), { files: { '1BMATS101/simp-questions': 1, 'BAIL504/lab-manual': 1, 'BCS301/module-1': 6 } });
 });
 
 test('the downloads come back after a restart, and are never too high', async (t) => {

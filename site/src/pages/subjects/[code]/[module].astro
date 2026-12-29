@@ -25,18 +25,21 @@ const branch = getBranch(primary.branch)!;
 const scheme = getScheme(primary.scheme)!;
 const mod = file.module != null ? syllabus[file.code]?.modules.find((m) => m.num === file.module) : undefined;
 const questions = file.simp ? simpQuestions(file.code) : [];
-const heading = file.mcq ? `${subject.code} MCQ Questions with Answers` : file.simp ? `${subject.code} Important Questions with Answers (SIMP)` : file.module != null ? `${subject.code} Module ${file.module} Notes` : `${subject.code} Complete Notes`;
-const title = file.mcq ? `${subject.code} MCQ Questions with Answers – ${subject.name}` : file.simp ? `${subject.code} Important Questions with Answers (SIMP) – ${subject.name}`
+const isLab = subject.type === 'Lab';   // a lab has experiments, not modules
+const heading = file.lab ? `${subject.code} Lab Manual` : file.mcq ? `${subject.code} MCQ Questions with Answers` : file.simp ? `${subject.code} Important Questions with Answers (SIMP)` : file.module != null ? `${subject.code} Module ${file.module} Notes` : `${subject.code} Complete Notes`;
+const title = file.lab ? `${subject.code} Lab Manual PDF with Viva Questions – ${subject.name} | VTU ${scheme.label}` : file.mcq ? `${subject.code} MCQ Questions with Answers – ${subject.name}` : file.simp ? `${subject.code} Important Questions with Answers (SIMP) – ${subject.name}`
   : `${heading} – ${subject.name} | VTU ${scheme.label}`;
-const topics = (file.mcq ? syllabus[file.code]?.modules.map((m) => m.title) ?? [] : file.simp ? questions.flatMap((m) => m.questions.slice(0, 1).map((q) => q.topic)) : mod?.topics.slice(0, 4) ?? []).map((t) => t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'));
+const topics = (file.mcq || file.lab ? syllabus[file.code]?.modules.map((m) => m.title) ?? [] : file.simp ? questions.flatMap((m) => m.questions.slice(0, 1).map((q) => q.topic)) : mod?.topics.slice(0, 4) ?? []).map((t) => t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'));
 const description = file.mcq
   ? `Multiple choice questions (MCQ) with answers for ${subject.code} ${subject.name}, VTU ${scheme.label}, with the points repeated in past papers marked${topics.length ? '. ' + topics.join(', ') : ''}. Free PDF.`
+  : file.lab
+  ? `Lab manual of ${subject.code} ${subject.name} (VTU ${scheme.label}) with all experiments: aim, steps, output, result and viva questions with answers${topics.length ? '. ' + topics.slice(0, 4).join(', ') + ' and more' : ''}. View or download the free PDF.`
   : file.simp
-  ? `SIMP (super important) questions with full answers for ${subject.code} ${subject.name}, VTU ${scheme.label}, module by module${topics.length ? ': ' + topics.slice(0, 4).join(', ') + ' and more' : ''}. Free PDF.`
+  ? `SIMP (super important) questions with full answers for ${subject.code} ${subject.name}, VTU ${scheme.label}, ${isLab ? 'experiment by experiment' : 'module by module'}${topics.length ? ': ' + topics.slice(0, 4).join(', ') + ' and more' : ''}. Free PDF.`
   : `${heading} for ${subject.name} (VTU ${scheme.label}): ${file.title}.${topics.length ? ' Covers ' + topics.join(', ') + '.' : ''} View or download the free PDF.`;
 const ld = {
   '@context': 'https://schema.org', '@type': 'LearningResource', name: title, description, url: new URL(Astro.url.pathname, SITE.url).href,
-  learningResourceType: file.simp ? 'Questions and answers' : 'Lecture notes', educationalLevel: `B.E. semester ${primary.sem}`, inLanguage: 'en',
+  learningResourceType: file.simp ? 'Questions and answers' : file.lab ? 'Lab manual' : 'Lecture notes', educationalLevel: `B.E. semester ${primary.sem}`, inLanguage: 'en',
   isAccessibleForFree: true, about: { '@type': 'Course', name: `${subject.code} ${subject.name}`, courseCode: subject.code, description: `VTU ${scheme.label} course`, provider: { '@type': 'Organization', name: SITE.name, sameAs: SITE.url } },
   encoding: { '@type': 'MediaObject', contentUrl: new URL(file.url, SITE.url).href, encodingFormat: 'application/pdf' },
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }
@@ -54,10 +57,10 @@ const ld = {
         { label: branch.short, href: `/${primary.scheme}/${primary.branch}/` },
         { label: `Semester ${primary.sem}`, href: semUrl(primary.scheme, primary.branch, primary.sem) },
         { label: subject.code, href: subjectUrl(subject.code) },
-        { label: file.mcq ? 'MCQ questions' : file.simp ? 'SIMP questions' : file.module != null ? `Module ${file.module}` : 'Complete notes' }
+        { label: file.lab ? 'Lab manual' : file.mcq ? 'MCQ questions' : file.simp ? 'SIMP questions' : file.module != null ? `Module ${file.module}` : 'Complete notes' }
       ]} />
       <h1>{heading}</h1>
-      <p>{file.mcq ? 'Objective questions of all modules with answers, and the points repeated in past papers' : file.simp ? 'Most important questions with full answers' : file.title} · {subject.name}</p>
+      <p>{file.lab ? 'All experiments with aim, steps, output, result and viva questions' : file.mcq ? 'Objective questions of all modules with answers, and the points repeated in past papers' : file.simp ? 'Most important questions with full answers' : file.title} · {subject.name}</p>
       <div class="chips" style="margin-top:16px">
         <span class="chip"><Icon name="file" size={14} /> {file.pages} pages</span>
         <span class="chip">{file.size}</span>
@@ -70,6 +73,13 @@ const ld = {
   <section class="section tight">
     <div class="container">
       <PdfReader src={file.url} fileName={file.fileName} pages={file.pages} file={noteKey(file)} />
+
+      {file.lab && syllabus[file.code] && (
+        <div class="panel" style="margin-top:14px">
+          <div class="panel-head"><h2><Icon name="list" /> Experiments in this manual</h2></div>
+          <div class="panel-body"><div class="chips">{syllabus[file.code].modules.map((m) => <span class="chip">{m.num}. {m.title}</span>)}</div></div>
+        </div>
+      )}
 
       {mod && (
         <div class="panel" style="margin-top:14px">
@@ -87,7 +97,7 @@ const ld = {
         ) : (
           <a class="card card-link" href={subjectUrl(subject.code)}>
             <span class="muted" style="font-size:.85rem;display:flex;gap:6px;align-items:center"><Icon name="arrow-left" size={14} /> Back</span>
-            <h3 style="margin:6px 0 0">All {subject.code} notes &amp; syllabus</h3>
+            <h3 style="margin:6px 0 0">All {subject.code} {isLab ? 'PDFs' : 'notes & syllabus'}</h3>
           </a>
         )}
         {next ? (

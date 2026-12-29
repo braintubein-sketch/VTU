@@ -19,6 +19,7 @@ const subject = subjectIndex.get(String(Astro.params.code).toUpperCase())!;
 const files = await getNotes(subject.code);
 const simp = files.filter((f) => f.simp);
 const notes = files.filter((f) => !f.simp);
+const isLab = subject.type === 'Lab', manual = notes.some((f) => f.lab);   // a lab has experiments, not modules
 const mcq = simp.some((f) => f.mcq);   // the exam of this subject is multiple choice
 const allNotes = await getAllNotes();
 const syl = syllabus[subject.code];
@@ -41,11 +42,12 @@ const totalPages = notes.reduce((n, f) => n + f.pages, 0);
 const questions = simpQuestions(files[0]?.code ?? subject.code);
 const branchList = [...new Set(subject.offered.filter((o) => o.scheme === primary.scheme && o.sem === primary.sem).map((o) => getBranch(o.branch)!.short))].join(', ');
 const name = `${subject.code} ${subject.name}`;
-const title = notes.length
+const title = manual ? `${subject.code} ${subject.name.replace(/ Lab(oratory)?$/i, '')} Lab Manual PDF & Viva Questions (${primary.scheme} Scheme)`
+  : notes.length
   ? `${name} VTU Notes${simp.length ? ' & Important Questions' : ' PDF'} (${primary.scheme} Scheme)`
   : simp.length ? `${name} ${mcq ? 'MCQ' : 'Important'} Questions with Answers – VTU`
   : `${name}${syl ? ' Syllabus' : ''} – VTU ${pScheme.label}`;
-const have = [notes.length ? 'module-wise notes' : '', mcq ? 'multiple choice questions (MCQ) with answers' : simp.length ? 'important (SIMP) questions with full answers' : '', syl ? 'the module-wise syllabus' : ''].filter(Boolean);
+const have = [manual ? 'lab manual with all experiments and viva questions' : notes.length ? 'module-wise notes' : '', mcq ? 'multiple choice questions (MCQ) with answers' : simp.length ? 'important (SIMP) questions with full answers' : '', syl ? (manual ? 'the list of experiments' : isLab ? 'the syllabus' : 'the module-wise syllabus') : ''].filter(Boolean);
 const haveText = have.length > 1 ? `${have.slice(0, -1).join(', ')} and ${have[have.length - 1]}` : have[0] ?? 'course details';
 const intro = `${files.length ? 'Free ' : ''}${haveText} for ${name}, semester ${primary.sem} of ${branchList} in the VTU ${pScheme.label}.`;
 const lead = intro[0].toUpperCase() + intro.slice(1);
@@ -74,7 +76,7 @@ const ld = {
         <span class="chip">{typeLabel(subject.type)}</span>
         <span class="chip">Semester {primary.sem}</span>
         <span class="chip">{pScheme.label}</span>
-        {notes.length > 0 && <span class="chip"><Icon name="check" size={14} /> {notes.length} PDFs · {totalPages} pages</span>}
+        {notes.length > 0 && <span class="chip"><Icon name="check" size={14} /> {manual ? 'Lab manual' : `${notes.length} PDFs`} · {totalPages} pages</span>}
         {simp.length > 0 && <span class="chip"><Icon name="sparkles" size={14} /> {mcq ? 'MCQ' : 'SIMP'} questions</span>}
       </div>
     </div>
@@ -85,7 +87,7 @@ const ld = {
       <div>
         {videosFor(subject.code).map((v) => <VideoCard video={v} />)}
         {files.length > 0 && <div class="panel" id="notes">
-          <div class="panel-head"><h2><Icon name="file" /> {subject.code} {notes.length ? 'notes' : 'questions'}</h2>{files.length > 0 && <span class="badge badge-green">Free download</span>}</div>
+          <div class="panel-head"><h2><Icon name="file" /> {subject.code} {manual ? 'lab manual' : notes.length ? 'notes' : 'questions'}</h2>{files.length > 0 && <span class="badge badge-green">Free download</span>}</div>
           {[...simp, ...notes].map((f) => (
             <div class:list={['module-row', { simp: f.simp }]}>
               <span class="module-num">{f.simp ? <Icon name="sparkles" size={18} /> : f.module ?? <Icon name="layers" size={18} />}</span>
@@ -115,7 +117,7 @@ const ld = {
             {questions.map((m, i) => (
               <details class="syllabus-item" open={i === 0}>
                 <summary>
-                  <span class="module-num">{i + 1}</span>
+                  <span class="module-num">{isLab ? <Icon name="list" size={16} /> : i + 1}</span>
                   <span class="module-title">{m.title.replace(/^Module \d+:\s*/, '')}</span>
                   <Icon name="chevron-down" class="chev" />
                 </summary>
@@ -126,7 +128,7 @@ const ld = {
         )}
 
         {syl && <div class="panel" id="syllabus">
-          <div class="panel-head"><h2><Icon name="list" /> {subject.code} syllabus</h2></div>
+          <div class="panel-head"><h2><Icon name="list" /> {subject.code} {manual ? 'experiments' : 'syllabus'}</h2></div>
             <div>
               {syl.modules.map((m, i) => (
                 <details class="syllabus-item" open={i === 0}>
@@ -142,7 +144,7 @@ const ld = {
                 </details>
               ))}
               <div class="panel-body" style="border-top:1px solid var(--line)">
-                <div class="note"><Icon name="info" /><p>Module topics as listed in the VTU syllabus. Always check the latest official syllabus on <a href={SITE.vtuSyllabusUrl} target="_blank" rel="noopener">vtu.ac.in</a> before exams.</p></div>
+                <div class="note"><Icon name="info" /><p>{manual ? 'Experiments' : isLab ? 'Topics' : 'Module topics'} as listed in the VTU syllabus. Always check the latest official syllabus on <a href={SITE.vtuSyllabusUrl} target="_blank" rel="noopener">vtu.ac.in</a> before exams.</p></div>
               </div>
             </div>
         </div>}

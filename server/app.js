@@ -106,8 +106,8 @@ function studentTotal({ saved = 0, secret = randomBytes(32), perAddress = 300, c
   };
 }
 
-/** A notes PDF of the website: "BCS301/module-1", "BCS301/simp-questions" or "BCS508/mcq-questions". */
-const isFile = (v) => typeof v === 'string' && /^[0-9A-Z]{5,12}\/(module-\d{1,2}|simp-questions|mcq-questions)$/.test(v);
+/** A notes PDF of the website: "BCS301/module-1", "BAIL504/lab-manual", "BCS301/simp-questions" or "BCS508/mcq-questions". */
+const isFile = (v) => typeof v === 'string' && /^[0-9A-Z]{5,12}\/(module-\d{1,2}|lab-manual|simp-questions|mcq-questions)$/.test(v);
 
 /**
  * How often each notes PDF was downloaded. One visit counts once for one PDF, however often the button is pressed.

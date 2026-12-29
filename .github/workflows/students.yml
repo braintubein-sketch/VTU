@@ -41,7 +41,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           FILE: repos/${{ github.repository }}/contents/downloads.json
         run: |
-          only='with_entries(select((.key | test("^[0-9A-Z]{5,12}/(module-[0-9]{1,2}|simp-questions)$")) and (.value | type == "number" and . > 0 and . == floor)))'
+          only='with_entries(select((.key | test("^[0-9A-Z]{5,12}/(module-[0-9]{1,2}|lab-manual|simp-questions|mcq-questions)$")) and (.value | type == "number" and . > 0 and . == floor)))'
           curl -fsS --retry 5 --retry-all-errors --max-time 90 https://braintube-api.onrender.com/api/downloads | jq -eS ".files | $only" > now.json
           gh api "$FILE?ref=counter" > old.json
           jq -r .content old.json | base64 -d | jq -S . > saved.json

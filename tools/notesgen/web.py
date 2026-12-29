@@ -290,7 +290,7 @@ def main(codes, as_html=False):
         for p in sorted(glob.glob(os.path.join(SITE, 'public', 'assets', 'notes', code, '*.pdf'))):
             m = re.search(r'Module_(\d+)', os.path.basename(p))
             src = os.path.join(HERE, 'content', code, 'module-%s.md' % m.group(1) if m else 'simp.md')
-            if not os.path.exists(src) or (m and not as_html):
+            if not os.path.exists(src) or (m and not as_html) or not (m or 'SIMP' in os.path.basename(p)):
                 continue
             Svg.count = 0
             body, secs = convert(open(src, encoding='utf-8').read() if m else simp.expand(code))
