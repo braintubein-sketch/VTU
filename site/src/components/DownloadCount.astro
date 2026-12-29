@@ -1,0 +1,45 @@
+---
+// How often a notes PDF was downloaded, or all PDFs of a subject together. The numbers are real
+// (server/app.js, /api/downloads): one visit counts once for one PDF. They are filled in when they arrive.
+// A download button sends its press along: <a download data-file={noteKey(f)}>.
+import { noteKey, type NoteFile } from '../lib/notes';
+interface Props { files: NoteFile[]; before?: string; }
+const { files, before = '' } = Astro.props;
+---
+<span data-downloads={files.map(noteKey).join(' ')} data-before={before} hidden></span>
+
+<script>
+  import { robot, tellServer } from '../lib/visit';
+  type List = { files: Record<string, number>; card: string };
+  const boxes = document.querySelectorAll<HTMLElement>('[data-downloads]');
+
+  // the last list this browser knows: shown at once, and after a restart of the server it brings the numbers back
+  const known = (v?: List): List | null => { try { if (v) localStorage.setItem('vtustar-downloads', JSON.stringify(v)); return JSON.parse(localStorage.getItem('vtustar-downloads') ?? 'null'); } catch { return null; } };
+  const show = (list: List | null) => {
+    if (!list?.files) return;
+    for (const b of boxes) {
+      const names = b.dataset.downloads!.split(' ');
+      const n = names.reduce((sum, f) => sum + (list.files[f] ?? 0), 0);
+      // a subject in a list shows its number from the first download on; next to a download button it always stands
+      const words = n > 0 || document.querySelector(`[data-file="${names[0]}"]`) ? `${n.toLocaleString('en-IN')} ${n === 1 ? 'download' : 'downloads'}` : '';
+      b.textContent = words && b.dataset.before + words;
+      b.hidden = !words;
+      (b.closest<HTMLElement>('.chip') ?? b).hidden = !words;
+    }
+  };
+  const ask = async (file?: string) => {
+    if (robot) return;
+    try {
+      let list: List = await tellServer('downloads', { file }, true);
+      const old = known();
+      if (old?.card && old.card.slice(0, 8) !== list.card.slice(0, 8)) list = await tellServer('downloads', { old });
+      known(list); show(list);
+    } catch { /* the last known numbers stay */ }
+  };
+  show(known());
+  ask();
+  document.addEventListener('click', (e) => {
+    const file = (e.target as Element).closest?.<HTMLElement>('a[data-file]')?.dataset.file;
+    if (file) ask(file);
+  });
+</script>

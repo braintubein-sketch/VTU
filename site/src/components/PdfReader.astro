@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
-interface Props { src: string; fileName: string; pages: number; }
-const { src, fileName, pages } = Astro.props;
+interface Props { src: string; fileName: string; pages: number; file: string; }
+const { src, fileName, pages, file } = Astro.props;
 const what = /simp/i.test(fileName) ? 'SIMP questions' : 'notes';
 ---
 <div class="reader" data-reader data-src={src}>
@@ -10,7 +10,7 @@ const what = /simp/i.test(fileName) ? 'SIMP questions' : 'notes';
     <button class="icon-btn" type="button" data-zoom="-1" aria-label="Zoom out"><Icon name="zoom-out" size={18} /></button>
     <button class="icon-btn" type="button" data-zoom="1" aria-label="Zoom in"><Icon name="zoom-in" size={18} /></button>
     <a class="btn btn-secondary btn-sm" href={src} target="_blank" rel="noopener"><Icon name="external" size={16} /> Open</a>
-    <a class="btn btn-primary btn-sm" href={src} download={fileName}><Icon name="download" size={16} /> Download</a>
+    <a class="btn btn-primary btn-sm" href={src} download={fileName} data-file={file}><Icon name="download" size={16} /> Download</a>
   </div>
   <noscript><p class="panel-body">Your browser has JavaScript turned off. <a href={src}>Open the PDF</a> instead.</p></noscript>
   <div class="reader-pages" data-pages>

@@ -4,7 +4,7 @@
  *
  * It passes on a message from the contact page and a file from the "Share your notes" page to
  * VTU Star's mailbox, and it counts how many students are on the website right now and how many
- * have used it so far. It keeps nothing about anybody: no database, no accounts, no payments, no
+ * have used it so far, and how often each notes PDF was downloaded. It keeps nothing about anybody: no database, no accounts, no payments, no
  * list that can be read. So there is no student data here that could leak.
  */
 const { createHmac, randomBytes, timingSafeEqual } = require('node:crypto');
@@ -57,6 +57,24 @@ function liveCounter({ clock = Date.now, stay = 100_000, max = 20_000 } = {}) {
   };
 }
 
+/** Lets one address add at most "most" a day, so that one script cannot push a number up. */
+function dailyShare(most, clock) {
+  const today = new Map();
+  let day = 0;
+  return (address) => {
+    const d = Math.floor(clock() / 86_400_000);
+    if (d !== day) { day = d; today.clear(); }
+    const n = today.get(address) || 0;
+    if (n >= most || (!n && today.size >= 50_000)) return false;
+    today.set(address, n + 1);
+    return true;
+  };
+}
+
+/** Our signature under a number that travels with the visitors, and the check that it is really ours. */
+const signer = (secret, what) => (s) => createHmac('sha256', secret).update(`vtustar ${what} ${s}`).digest('hex').slice(0, 32);
+const ours = (given, right) => given.length === right.length && timingSafeEqual(Buffer.from(given), Buffer.from(right));
+
 /**
  * How many students have used the website so far: every browser is counted once, on its first visit.
  *
@@ -68,24 +86,48 @@ function liveCounter({ clock = Date.now, stay = 100_000, max = 20_000 } = {}) {
  */
 function studentTotal({ saved = 0, secret = randomBytes(32), perAddress = 300, clock = Date.now } = {}) {
   const run = randomBytes(4).toString('hex'); // this start of the server
-  const sign = (s) => createHmac('sha256', secret).update(`vtustar students ${s}`).digest('hex').slice(0, 32);
-  let before = saved, now = 0, day = 0;
-  const today = new Map(); // new students per address, so that one script cannot push the number up
+  const sign = signer(secret, 'students'), share = dailyShare(perAddress, clock);
+  let before = saved, now = 0;
   const total = () => before + now;
   return {
     total,
     card: () => { const s = `${total()}.${run}`; return `${s}.${sign(s)}`; },
     show: (card) => {
       const m = /^((\d{1,9})\.([0-9a-f]{8}))\.([0-9a-f]{32})$/.exec(card);
-      if (m && m[3] !== run && timingSafeEqual(Buffer.from(m[4]), Buffer.from(sign(m[1])))) before = Math.max(before, Number(m[2]));
+      if (m && m[3] !== run && ours(m[4], sign(m[1]))) before = Math.max(before, Number(m[2]));
     },
-    add: (address) => {
-      const d = Math.floor(clock() / 86_400_000);
-      if (d !== day) { day = d; today.clear(); }
-      const n = today.get(address) || 0;
-      if (n >= perAddress || (!n && today.size >= 50_000)) return;
-      today.set(address, n + 1);
-      now += 1;
+    add: (address) => { if (share(address)) now += 1; }
+  };
+}
+
+/** A notes PDF of the website: "BCS301/module-1" or "BCS301/simp-questions". */
+const isFile = (v) => typeof v === 'string' && /^[0-9A-Z]{5,12}\/(module-\d{1,2}|simp-questions)$/.test(v);
+
+/**
+ * How often each notes PDF was downloaded. One visit counts once for one PDF, however often the button is pressed.
+ * The numbers survive a restart like the number of students: GitHub saves a copy, and the visitors carry the
+ * signed list. Like there, a restart can make a number a little too low for a while, never too high.
+ */
+function downloadCount({ saved = {}, secret = randomBytes(32), perAddress = 300, max = 3000, clock = Date.now } = {}) {
+  const run = randomBytes(4).toString('hex');
+  const sign = signer(secret, 'downloads'), share = dailyShare(perAddress, clock);
+  const clean = (o) => Object.entries(o && typeof o === 'object' ? o : {}).filter(([f, n]) => isFile(f) && Number.isSafeInteger(n) && n > 0 && n < 1e9).sort(([a], [b]) => (a < b ? -1 : 1));
+  const before = new Map(clean(saved)), now = new Map(), counted = new Set();
+  const files = () => clean(Object.fromEntries([...before.keys(), ...now.keys()].map((f) => [f, (before.get(f) || 0) + (now.get(f) || 0)])));
+  return {
+    list: () => { const all = files(); return { files: Object.fromEntries(all), card: `${run}.${sign(run + JSON.stringify(all))}` }; },
+    show: (old) => {
+      const m = /^([0-9a-f]{8})\.([0-9a-f]{32})$/.exec(typeof old?.card === 'string' ? old.card : '');
+      if (!m || m[1] === run) return;
+      const all = clean(old.files);
+      if (ours(m[2], sign(m[1] + JSON.stringify(all)))) for (const [f, n] of all) before.set(f, Math.max(before.get(f) || 0, n));
+    },
+    add: (file, visit, address) => {
+      const key = `${visit} ${file}`;
+      if (counted.has(key) || (!before.has(file) && !now.has(file) && before.size + now.size >= max) || !share(address)) return;
+      if (counted.size >= 100_000) counted.clear();
+      counted.add(key);
+      now.set(file, (now.get(file) || 0) + 1);
     }
   };
 }
@@ -94,7 +136,7 @@ function studentTotal({ saved = 0, secret = randomBytes(32), perAddress = 300, c
  * @param {object} o
  * @param {(mail: {subject: string, text: string, replyTo?: string, attachments?: {filename: string, content: Buffer}[]}) => Promise<void>} o.send
  */
-function createApp({ send, ready = () => true, perHour = 10, perDay = 90, sites = SITES, live = {}, students = {} }) {
+function createApp({ send, ready = () => true, perHour = 10, perDay = 90, sites = SITES, live = {}, students = {}, downloads = {} }) {
   const app = express();
   app.set('trust proxy', 1);
   app.set('query parser', 'simple');
@@ -111,18 +153,29 @@ function createApp({ send, ready = () => true, perHour = 10, perDay = 90, sites 
   const fromSite = (req, res, next) => (sites.includes(req.headers.origin) ? next() : say(res, 403, 'Please use the form on the VTU Star website.'));
 
   // Before the general limit: a whole hostel can share one address, and the counter must not use up its forms
-  const count = liveCounter(live), all = studentTotal(students);
+  const count = liveCounter(live), all = studentTotal(students), pdfs = downloadCount(downloads);
+  const isVisit = (id) => typeof id === 'string' && /^[0-9a-f]{24}$/.test(id);
   app.post('/api/live', fromSite, limit(60_000, 400, visitor, 'Too many requests.'), express.json({ limit: '1kb' }), (req, res) => {
     const { id, notes, first, card } = req.body || {};
-    if (typeof id !== 'string' || !/^[0-9a-f]{24}$/.test(id)) return say(res, 400, 'Not a visit.');
+    if (!isVisit(id)) return say(res, 400, 'Not a visit.');
     const { known, ...here } = count(id, notes === true);
     if (typeof card === 'string') all.show(card);
     if (first === true && !known) all.add(visitor(req));
     res.set('Cache-Control', 'no-store').json({ ...here, total: all.total(), card: all.card() });
   });
 
+  // The downloads of every notes PDF; a press on a download button sends the PDF's name along
+  app.post('/api/downloads', fromSite, limit(60_000, 400, visitor, 'Too many requests.'), express.json({ limit: '150kb' }), (req, res) => {
+    const { id, file, old } = req.body || {};
+    if (!isVisit(id) || (file !== undefined && !isFile(file))) return say(res, 400, 'Not a download.');
+    pdfs.show(old);
+    if (file) pdfs.add(file, id, visitor(req));
+    res.set('Cache-Control', 'no-store').json(pdfs.list());
+  });
+
   app.use(limit(60_000, 60, visitor, 'Too many requests. Please try again in a minute.'));
   app.get('/api/students', (_req, res) => res.set('Cache-Control', 'no-store').json({ students: all.total() })); // GitHub saves this
+  app.get('/api/downloads', (_req, res) => res.set('Cache-Control', 'no-store').json({ files: pdfs.list().files })); // and this
   app.get('/api/health', (_req, res) => res.json({ status: 'healthy', forms: ready() }));
 
   const perVisitor = limit(3_600_000, perHour, visitor, 'Too many messages. Please try again in an hour.');

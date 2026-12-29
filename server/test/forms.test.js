@@ -119,6 +119,52 @@ test('nobody can write their own total or push it up', async (t) => {
   assert.equal((await fetch(`${s.url}/api/students`, { method: 'POST', headers: { Origin: SITE } })).status, 404);
 });
 
+/** A notes page asking for the downloads, or a press on a download button. */
+const load = async (s, n, more = {}, headers = {}) => {
+  const r = await fetch(`${s.url}/api/downloads`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Origin: SITE, ...headers }, body: JSON.stringify({ id: n.toString(16).padStart(24, '0'), ...more })
+  });
+  return r.status === 200 ? r.json() : r.status;
+};
+
+test('every download is counted, once for a visit, and saved by GitHub', async (t) => {
+  const s = await start(t, { downloads: { saved: { 'BCS301/module-1': 4, 'BCS301/module-2': -3, evil: 7, 'BCS302/module-1': '9' } } });
+  assert.deepEqual((await load(s, 1)).files, { 'BCS301/module-1': 4 });
+  for (let i = 0; i < 3; i++) assert.deepEqual((await load(s, 1, { file: 'BCS301/module-1' })).files, { 'BCS301/module-1': 5 });
+  await load(s, 1, { file: '1BMATS101/simp-questions' });
+  assert.deepEqual((await load(s, 2, { file: 'BCS301/module-1' })).files, { '1BMATS101/simp-questions': 1, 'BCS301/module-1': 6 });
+  assert.deepEqual(await (await fetch(`${s.url}/api/downloads`)).json(), { files: { '1BMATS101/simp-questions': 1, 'BCS301/module-1': 6 } });
+});
+
+test('the downloads come back after a restart, and are never too high', async (t) => {
+  const secret = 'the same key', f = 'BCS301/module-1', g = 'BCS302/module-3';
+  const a = await start(t, { downloads: { secret } });
+  const old = await load(a, 1, { file: f });
+  const last = await load(a, 2, { file: f });
+  const b = await start(t, { downloads: { secret, saved: { [g]: 5 } } });
+  assert.deepEqual((await load(b, 3, { file: f })).files, { [f]: 1, [g]: 5 });
+  assert.deepEqual((await load(b, 2, { old: last })).files, { [f]: 3, [g]: 5 });
+  const now = await load(b, 1, { old });
+  assert.deepEqual(now.files, { [f]: 3, [g]: 5 });
+  assert.deepEqual((await load(b, 1, { old: now })).files, { [f]: 3, [g]: 5 });
+});
+
+test('nobody can write their own downloads or push them up', async (t) => {
+  const s = await start(t, { downloads: { secret: 'k', perAddress: 5, max: 7 } });
+  const other = await start(t, { downloads: { secret: 'another key', saved: { 'BCS301/module-1': 99999 } } });
+  const f = 'BCS301/module-1', strange = await load(other, 1), own = await load(s, 1);
+  for (const old of [strange, { files: strange.files, card: own.card }, { files: strange.files, card: own.card.replace(/^.{8}/, 'aaaaaaaa') }, { files: strange.files }, 'x', 7, null, [], { card: 'a.b', files: null }])
+    assert.deepEqual((await load(s, 1, { old })).files, {}, JSON.stringify(old));
+  for (const file of ['', 'BCS301', 'bcs301/module-1', '../../etc/passwd', 'BCS301/module-1/x', '__proto__', '<b>/module-1', 7, {}, null]) assert.equal(await load(s, 1, { file }), 400, String(file));
+  assert.equal(await load(s, 'zz', { file: f }), 400);
+  assert.equal(await load(s, 1, { file: f }, { Origin: 'https://evil.example' }), 403);
+  assert.equal(await load(s, 1, { old: 'x'.repeat(200_000) }), 413);
+  for (let i = 1; i < 20; i++) await load(s, i, { file: f }, { 'cf-connecting-ip': '203.0.113.5' });
+  assert.deepEqual((await load(s, 1)).files, { [f]: 5 }); // one address: only five a day here
+  for (let i = 1; i < 20; i++) await load(s, i, { file: `BCS4${String(i).padStart(2, '0')}/module-1` }, { 'cf-connecting-ip': `203.0.113.${i + 10}` });
+  assert.equal(Object.keys((await load(s, 1)).files).length, 7); // made-up names cannot fill the memory
+});
+
 test('nobody can read messages, buyers or accounts: the old doors are closed', async (t) => {
   const s = await start(t);
   await s.contact({});

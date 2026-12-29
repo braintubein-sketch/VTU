@@ -44,6 +44,8 @@ export const addedDate = (all: NoteFile[]): string => {
 
 /** "Module 2: Relational Model" / "SIMP Questions with Answers" */
 export const noteLabel = (f: NoteFile): string => (f.module != null ? `Module ${f.module}: ` : '') + f.title;
+/** The name of a PDF in the download counter: "BCS301/module-1" */
+export const noteKey = (f: NoteFile): string => `${f.code}/${f.slug}`;
 export const noteUrl = (f: NoteFile): string => `/subjects/${f.code.toLowerCase()}/${f.slug}/`;
 
 /** "5 PDFs" or "5 module PDFs"; a subject that has only the important questions says so. */

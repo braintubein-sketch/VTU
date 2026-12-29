@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import WaIcon from '../../components/WaIcon.astro';
 import Crumbs from '../../components/Crumbs.astro';
+import DownloadCount from '../../components/DownloadCount.astro';
 import { SITE } from '../../config';
 import { subjectIndex, getBranch } from '../../lib/catalog';
 import { getAllNotes, noteUrl } from '../../lib/notes';
@@ -44,7 +45,7 @@ const ld = {
               <a class="card card-link post-card" href={noteUrl(f)}>
                 <span class="badge badge-brand code" style="align-self:flex-start">{s.code}</span>
                 <h3 style="margin-top:12px">{s.name}</h3>
-                <p>{where(s)}</p>
+                <p>{where(s)}<DownloadCount files={[f]} before=" · " /></p>
                 <p style="margin-top:8px;font-size:.88rem">{modules.slice(0, 5).map((m) => m.title.replace(/^Module \d+:\s*/, '')).join(' · ')}</p>
                 <span class="card-foot">View questions and answers <Icon name="arrow-right" size={16} /></span>
               </a>

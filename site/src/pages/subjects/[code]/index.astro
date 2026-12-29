@@ -4,9 +4,10 @@ import Icon from '../../../components/Icon.astro';
 import Crumbs from '../../../components/Crumbs.astro';
 import SubjectRow from '../../../components/SubjectRow.astro';
 import { SITE, groupForSem } from '../../../config';
+import DownloadCount from '../../../components/DownloadCount.astro';
 import WaIcon from '../../../components/WaIcon.astro';
 import { subjectIndex, syllabus, getBranch, getScheme, subjectsFor, semUrl, typeLabel, type SchemeId } from '../../../lib/catalog';
-import { getAllNotes, getNotes, noteLabel, noteUrl } from '../../../lib/notes';
+import { getAllNotes, getNotes, noteKey, noteLabel, noteUrl } from '../../../lib/notes';
 import { simpQuestions } from '../../../lib/text';
 
 export function getStaticPaths() {
@@ -86,11 +87,11 @@ const ld = {
               <span class="module-num">{f.simp ? <Icon name="sparkles" size={18} /> : f.module ?? <Icon name="layers" size={18} />}</span>
               <div>
                 <div class="module-title">{noteLabel(f)}</div>
-                <div class="module-meta">{f.simp ? 'Most important questions for the exam · ' : ''}PDF · {f.pages} pages · {f.size}</div>
+                <div class="module-meta">{f.simp ? 'Most important questions for the exam · ' : ''}PDF · {f.pages} pages · {f.size}<DownloadCount files={[f]} before=" · " /></div>
               </div>
               <div class="module-actions">
                 <a class="btn btn-secondary btn-sm" href={noteUrl(f)}><Icon name="file" size={16} /> View PDF</a>
-                <a class="btn btn-primary btn-sm" href={f.url} download={f.fileName}><Icon name="download" size={16} /> Download</a>
+                <a class="btn btn-primary btn-sm" href={f.url} download={f.fileName} data-file={noteKey(f)}><Icon name="download" size={16} /> Download</a>
               </div>
             </div>
           ))}

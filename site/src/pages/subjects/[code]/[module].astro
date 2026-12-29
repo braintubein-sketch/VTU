@@ -3,9 +3,10 @@ import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import Crumbs from '../../../components/Crumbs.astro';
 import PdfReader from '../../../components/PdfReader.astro';
+import DownloadCount from '../../../components/DownloadCount.astro';
 import { SITE } from '../../../config';
 import { subjectIndex, syllabus, getBranch, getScheme, semUrl, subjectUrl } from '../../../lib/catalog';
-import { getAllNotes, noteLabel, noteUrl, type NoteFile } from '../../../lib/notes';
+import { getAllNotes, noteKey, noteLabel, noteUrl, type NoteFile } from '../../../lib/notes';
 import { simpQuestions } from '../../../lib/text';
 
 export async function getStaticPaths() {
@@ -57,6 +58,7 @@ const ld = {
       <div class="chips" style="margin-top:16px">
         <span class="chip"><Icon name="file" size={14} /> {file.pages} pages</span>
         <span class="chip">{file.size}</span>
+        <span class="chip" hidden><Icon name="download" size={14} /> <DownloadCount files={[file]} /></span>
         <span class="chip">{scheme.label}</span>
       </div>
     </div>
@@ -64,7 +66,7 @@ const ld = {
 
   <section class="section tight">
     <div class="container">
-      <PdfReader src={file.url} fileName={file.fileName} pages={file.pages} />
+      <PdfReader src={file.url} fileName={file.fileName} pages={file.pages} file={noteKey(file)} />
 
       {mod && (
         <div class="panel" style="margin-top:14px">
