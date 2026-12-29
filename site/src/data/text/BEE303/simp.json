@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Diode Circuits, Transistor Biasing and Stabilization",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Diode Clipping Circuits",
+    "q": "Explain series, shunt, biased and two-level clipping circuits with their waveforms.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Clamping Circuits",
+    "q": "Explain positive and negative clamping circuits with waveforms. Compare clippers and clampers.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Operating Point, Load Line and Fixed Bias",
+    "q": "What is the operating point? Explain the dc load line. Analyse and design the fixed bias circuit.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Emitter-Stabilized and Collector-to-Base Bias",
+    "q": "Analyse the emitter-stabilized bias circuit and the collector-to-base bias circuit. How do they stabilize the Q point?",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Voltage Divider Bias",
+    "q": "Analyse the voltage divider bias circuit by the approximate and the exact method. Write its design steps.",
+    "page": 8
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Stability Factors",
+    "q": "Define the stability factors. Derive S for fixed bias, collector-to-base bias and voltage divider bias.",
+    "page": 9
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Bias Compensation and Transistor Switch",
+    "q": "Explain bias compensation with diodes, thermistor and sensistor. Explain the transistor as a switch.",
+    "page": 10
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Transistor at Low Frequencies and Frequency Response",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Hybrid Model and h-Parameters",
+    "q": "Define the h-parameters of a transistor. Draw the hybrid model and give the values for CE, CB and CC.",
+    "page": 12
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Amplifier Analysis with h-Parameters",
+    "q": "Derive the current gain, voltage gain, input and output impedance of a transistor amplifier with h-parameters. Explain the simplified model.",
+    "page": 13
+   },
+   {
+    "id": "m2-q3",
+    "topic": "CE Amplifier with and without Bypass Capacitor",
+    "q": "Analyse a CE amplifier with voltage divider bias, with bypassed and with unbypassed emitter resistor.",
+    "page": 14
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Emitter Follower",
+    "q": "Analyse the emitter follower circuit with the hybrid model. Why is it used as a buffer?",
+    "page": 15
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Miller's Theorem and its Dual",
+    "q": "State and prove Miller's theorem. Explain its dual and apply the theorem to a collector-to-base bias circuit.",
+    "page": 16
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Low and High Frequency Response",
+    "q": "Explain the effect of the capacitors on the frequency response of an amplifier. Explain the Miller effect capacitance.",
+    "page": 17
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Hybrid-π Model and Multistage Frequency Effects",
+    "q": "Draw the hybrid-π model. Derive the CE short-circuit current gain, f<sub>β</sub> and f<sub>T</sub>. Explain multistage frequency effects.",
+    "page": 18
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Multistage and Feedback Amplifiers",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "CE–CE and CE–CC Cascade Amplifiers",
+    "q": "Derive the voltage gain, input and output resistance of a CE–CE and a CE–CC cascade amplifier.",
+    "page": 20
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Cascode Amplifier",
+    "q": "Explain the cascode amplifier. Derive its gain with bypassed and unbypassed emitter resistor. Why is its bandwidth large?",
+    "page": 21
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Darlington Connection",
+    "q": "Explain the Darlington connection. Derive its current gain and input resistance with the h-parameter model.",
+    "page": 22
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Classification of Amplifiers and Feedback Concept",
+    "q": "Classify amplifiers for feedback. Explain the feedback concept with a block diagram and derive the gain with feedback.",
+    "page": 23
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Characteristics of Negative Feedback",
+    "q": "Explain the general characteristics of negative feedback amplifiers: gain stability, bandwidth, distortion and noise.",
+    "page": 24
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Input and Output Resistance with Feedback",
+    "q": "Draw the four feedback connections. Derive the input and output resistance with feedback.",
+    "page": 25
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Practical Feedback Circuits",
+    "q": "Explain practical circuits for each type of feedback. Explain the design of a two-stage voltage series feedback amplifier.",
+    "page": 26
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Power Amplifiers and Oscillators",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Classification and Class A Amplifiers",
+    "q": "Classify power amplifiers. Explain series-fed and transformer-coupled class A amplifiers and derive their largest efficiency.",
+    "page": 28
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Class B Push-Pull Amplifier and Crossover Distortion",
+    "q": "Explain the class B push-pull amplifier. Derive its largest efficiency. How is crossover distortion eliminated?",
+    "page": 29
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Class C Amplifier",
+    "q": "Explain the tuned class C amplifier with circuit and waveforms.",
+    "page": 31
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Harmonic Distortion",
+    "q": "What is harmonic distortion? Derive the second harmonic distortion. Show that even harmonics cancel in class B.",
+    "page": 32
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Positive Feedback and RC Phase-Shift Oscillator",
+    "q": "Explain the conditions of oscillation. Explain the RC phase-shift oscillator with a transistor.",
+    "page": 33
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Wien-Bridge and Tuned Oscillators",
+    "q": "Explain the Wien-bridge oscillator and the tuned-collector oscillator with their frequencies.",
+    "page": 35
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Hartley, Colpitts and Crystal Oscillators",
+    "q": "Explain the Hartley, Colpitts and crystal oscillators with circuits and frequency.",
+    "page": 37
+   }
+  ]
+ },
+ {
+  "title": "Module 5: FETs",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Construction and Working of the JFET",
+    "q": "Explain the construction and the working of an n-channel JFET. Compare BJT and FET.",
+    "page": 40
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Characteristics of the JFET",
+    "q": "Draw and explain the drain and transfer characteristics of a JFET. Define its parameters.",
+    "page": 41
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Depletion and Enhancement MOSFET",
+    "q": "Explain the construction, the working and the characteristics of depletion and enhancement MOSFETs.",
+    "page": 42
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Biasing of the JFET",
+    "q": "Analyse the fixed bias, self bias and voltage divider bias circuits of a JFET.",
+    "page": 43
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Biasing of MOSFETs",
+    "q": "Explain the bias circuits of depletion and enhancement MOSFETs with examples.",
+    "page": 44
+   },
+   {
+    "id": "m5-q6",
+    "topic": "JFET Common-Source Amplifier",
+    "q": "Analyse the JFET common-source amplifier with fixed bias. Write the design steps.",
+    "page": 46
+   },
+   {
+    "id": "m5-q7",
+    "topic": "MOSFET Amplifiers",
+    "q": "Analyse the enhancement MOSFET amplifier with drain feedback bias. Write the design steps.",
+    "page": 47
+   }
+  ]
+ }
+]
