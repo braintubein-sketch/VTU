@@ -1,18 +1,20 @@
 ---
-// Corner card that asks visitors to follow VTU Star (never blocks the page). It shows the WhatsApp channel,
-// the YouTube channel and the Telegram channel one by one:
-//  - the first card comes 10 seconds after a page is opened, and the next one every 10 seconds after that
-//  - if a card is closed, the next one comes 10 seconds later; the order goes on across pages
+// Corner card that asks visitors to follow VTU Star (never blocks the page). It shows WhatsApp, YouTube,
+// Telegram and Instagram one by one:
+//  - the first card comes 5 seconds after a page is opened, and the next one every 5 seconds after that
+//  - if a card is closed, the next one comes 5 seconds later; the order goes on across pages
 //  - right after a notes download the WhatsApp card is shown
 // It waits while the visitor is typing, points at the card, has a menu or the search open, or is in another tab.
-// A channel that the visitor has opened is not shown again for 60 days.
+// A channel that the visitor has opened is left out for the rest of that visit only.
 import Icon from './Icon.astro';
 import WaIcon from './WaIcon.astro';
 import { SITE } from '../config';
+const icon = { youtube: 'youtube', telegram: 'send', instagram: 'instagram' } as Record<string, string>;
 const cards = [
   { id: 'whatsapp', title: 'Join VTU Star on WhatsApp', text: 'Get new notes, VTU results and exam updates first. Free.', button: 'Join channel', url: SITE.whatsapp },
   { id: 'youtube', title: 'Watch VTU Star on YouTube', text: 'Subscribe so that you do not miss our new videos. Free.', button: 'Subscribe', url: SITE.youtube },
-  { id: 'telegram', title: 'Join VTU Star on Telegram', text: 'Follow the VTU Star channel on Telegram too. Free.', button: 'Join Telegram', url: SITE.telegram }
+  { id: 'telegram', title: 'Join VTU Star on Telegram', text: 'Follow the VTU Star channel on Telegram too. Free.', button: 'Join Telegram', url: SITE.telegram },
+  { id: 'instagram', title: 'Follow VTU Star on Instagram', text: 'See our posts and updates on Instagram too. Free.', button: 'Follow', url: SITE.instagram }
 ];
 ---
 <aside class="wa-prompt" data-follow aria-live="polite" aria-label="Follow VTU Star" hidden>
@@ -20,14 +22,14 @@ const cards = [
   {cards.map((c) => (
     <div class={`follow-${c.id}`} data-card={c.id} hidden>
       <div class="wa-top">
-        <span class="wa-logo">{c.id === 'whatsapp' ? <WaIcon size={26} /> : <Icon name={c.id === 'youtube' ? 'youtube' : 'send'} size={26} />}</span>
+        <span class="wa-logo">{c.id === 'whatsapp' ? <WaIcon size={26} /> : <Icon name={icon[c.id]} size={26} />}</span>
         <div>
           <div class="wa-title">{c.title}</div>
           <div class="wa-text">{c.text}</div>
         </div>
       </div>
       <div class="wa-actions">
-        <a class="btn btn-wa" href={c.url} target="_blank" rel="noopener">{c.id === 'whatsapp' ? <WaIcon size={18} /> : <Icon name={c.id === 'youtube' ? 'youtube' : 'send'} size={18} />} {c.button}</a>
+        <a class="btn btn-wa" href={c.url} target="_blank" rel="noopener">{c.id === 'whatsapp' ? <WaIcon size={18} /> : <Icon name={icon[c.id]} size={18} />} {c.button}</a>
         <button class="btn btn-ghost" type="button" data-follow-close>Not now</button>
       </div>
       {c.id === 'whatsapp' && <a class="wa-groups" href="/community/">Or join your year's student group</a>}
@@ -36,19 +38,20 @@ const cards = [
 </aside>
 
 <script>
-  const EVERY = 10000; // time between two cards, in milliseconds
-  const REST = 60 * 86400000; // how long a channel stays away after the visitor has opened it
+  const EVERY = 5000; // time between two cards, in milliseconds
   const box = document.querySelector<HTMLElement>('[data-follow]')!;
   const cards = [...box.querySelectorAll<HTMLElement>('[data-card]')];
-  const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
-  const write = (k: string, v: number) => { try { localStorage.setItem(k, String(v)); } catch {} };
-  const key = (id: string) => (id === 'whatsapp' ? 'bt-wa-joined' : `bt-${id}-joined`);
-  const opened = new Set<string>(); // for browsers that block storage
-  const joined = (c: HTMLElement) => opened.has(c.dataset.card!) || Date.now() - Number(read(key(c.dataset.card!)) || 0) < REST;
-  let at = Number(read('bt-follow-next')) || 0;
+  // sessionStorage is emptied when the visitor closes the tab
+  const read = (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } };
+  const write = (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch {} };
+  const opened = new Set((read('follow-opened') || '').split(' ').filter(Boolean));
+  const joined = (c: HTMLElement) => opened.has(c.dataset.card!);
+  let at = Number(read('follow-next')) || 0;
 
   const isOpen = () => box.dataset.show === 'true';
-  const inUse = () => isOpen() && (box.matches(':hover') || box.contains(document.activeElement));
+  // phones keep :hover on the last place that was tapped, so it counts only where there is a mouse
+  const mouse = matchMedia('(hover: hover)');
+  const inUse = () => isOpen() && ((mouse.matches && box.matches(':hover')) || box.contains(document.activeElement));
   const busy = () => document.hidden || inUse() || !!document.activeElement?.matches('input, textarea, select') || !!document.querySelector('dialog[open], [data-menu-toggle][aria-expanded="true"]');
 
   let timer = 0;
@@ -70,7 +73,7 @@ const cards = [
     if (i < 0) return;
     const n = (at + i) % cards.length;
     at = (n + 1) % cards.length;
-    write('bt-follow-next', at);
+    write('follow-next', String(at));
     if (isOpen() && !cards[n].hidden) return wait(); // only one channel is left and its card is already open
     put(cards[n]);
   };
@@ -86,8 +89,8 @@ const cards = [
     const a = (e.target as HTMLElement).closest('a');
     if (!a) return;
     // any link to one of the channels on the page counts, not only the button of the card
-    const id = /whatsapp\.com\/channel|chat\.whatsapp\.com/.test(a.href) ? 'whatsapp' : /youtube\.com\/@/.test(a.href) ? 'youtube' : /\/\/t\.me\//.test(a.href) ? 'telegram' : '';
-    if (id) { opened.add(id); write(key(id), Date.now()); if (isOpen()) hide(); }
+    const id = /whatsapp\.com\/channel|chat\.whatsapp\.com/.test(a.href) ? 'whatsapp' : /youtube\.com\/@/.test(a.href) ? 'youtube' : /\/\/t\.me\//.test(a.href) ? 'telegram' : /instagram\.com\//.test(a.href) ? 'instagram' : '';
+    if (id) { opened.add(id); write('follow-opened', [...opened].join(' ')); if (isOpen()) hide(); }
     else if (a.hasAttribute('download') && !joined(cards[0]))
       setTimeout(() => put(cards[0], 'Your download has started ✅', 'Join our WhatsApp channel so you get the next notes the moment they are uploaded.'), 900);
   });
