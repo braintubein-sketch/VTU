@@ -5963,5 +5963,4568 @@
       "Explain corrosion of steel in concrete and its control",
       "Determine hardness, dissolved oxygen and COD and explain sensors"
     ]
+  },
+  "BUHK408": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Value Education",
+        "hours": null,
+        "topics": [
+          "Right understanding, relationship and physical facility",
+          "Meaning of value education",
+          "Self-exploration",
+          "Continuous happiness and prosperity",
+          "Present-day scenario",
+          "Method to fulfil basic human aspirations"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Harmony in the Human Being",
+        "hours": null,
+        "topics": [
+          "Human being as Self and Body together",
+          "Needs of the Self and of the Body",
+          "Body as an instrument of the Self",
+          "Harmony in the Self",
+          "Harmony of the Self with the Body",
+          "Self-regulation and health"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Harmony in the Family and Society",
+        "hours": null,
+        "topics": [
+          "Family as the basic unit",
+          "Trust as the foundation value",
+          "Respect as right evaluation",
+          "Other feelings in relationships",
+          "Justice between human beings",
+          "Harmony in society",
+          "Universal human order"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Harmony in Nature and Existence",
+        "hours": null,
+        "topics": [
+          "The four orders of nature",
+          "Interconnectedness and mutual fulfilment",
+          "Self-regulation in nature",
+          "Existence as co-existence at all levels",
+          "Holistic perception of harmony"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Professional Ethics",
+        "hours": null,
+        "topics": [
+          "Natural acceptance of human values",
+          "Definite ethical human conduct",
+          "Humanistic education and constitution",
+          "Competence in professional ethics",
+          "Holistic technologies and production systems",
+          "Transition towards a value-based life"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS456A": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Green ICT: History and Agenda",
+        "hours": null,
+        "topics": [
+          "Meaning of green ICT",
+          "Industrial revolution",
+          "Growth of information and communication technology",
+          "Agenda for green IT",
+          "Challenges ahead"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Emerging Technologies and the Environment",
+        "hours": null,
+        "topics": [
+          "Growth of connected devices",
+          "Demand for speed and reliability",
+          "Obsolescence and backward compatibility",
+          "Video conferencing instead of travel",
+          "Dematerialization of products",
+          "Smart energy metering",
+          "Building management systems"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Measurements and Sustainability",
+        "hours": null,
+        "topics": [
+          "Technical measures of ICT",
+          "Ecological measures",
+          "Ethical consideration",
+          "Systems engineering for sustainable ICT architectures"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Sustainable Cloud Computing",
+        "hours": null,
+        "topics": [
+          "Cloud as a green technology",
+          "Challenges in its use",
+          "Sustainable cloud applications",
+          "Technologies behind a sustainable cloud",
+          "Future prospects"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Sustainable Software Design",
+        "hours": null,
+        "topics": [
+          "Sustainability effects of software",
+          "Product life cycle",
+          "Energy use at run time",
+          "Measuring the energy of an application",
+          "Compiler techniques to save energy",
+          "Run-time approaches to save energy"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS456B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Goals, Issues and Processes",
+        "hours": null,
+        "topics": [
+          "What capacity planning is",
+          "Quick estimates",
+          "Predicting system failure",
+          "Reading system statistics",
+          "Procurement as a process",
+          "Performance and capacity compared",
+          "Setting capacity goals",
+          "Architecture decisions"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Units of Capacity",
+        "hours": null,
+        "topics": [
+          "Capacity tracking tools",
+          "What to monitor",
+          "Applications of monitoring"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Measurement and Trends",
+        "hours": null,
+        "topics": [
+          "API usage and its effect on capacity",
+          "Worked examples of measurement",
+          "Predicting trends from past data"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Procurement and Deployment",
+        "hours": null,
+        "topics": [
+          "Procurement planning",
+          "Effects of increasing capacity",
+          "Long-term trends",
+          "Iteration and calibration",
+          "Automated deployment",
+          "Installation and configuration tools"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Virtualization and Cloud Computing",
+        "hours": null,
+        "topics": [
+          "Virtualization",
+          "Cloud computing and its definitions",
+          "Cloud capacity",
+          "Cost of unused capacity",
+          "Measuring cloud resources",
+          "Cloud case studies"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS456C": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to User Experience",
+        "hours": null,
+        "topics": [
+          "From usability to user experience",
+          "Emotional impact",
+          "Business case for UX",
+          "User needs and requirements",
+          "Formal requirement extraction",
+          "Methods of requirement extraction"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Design Thinking and Conceptual Design",
+        "hours": null,
+        "topics": [
+          "Design thinking",
+          "Design perspectives",
+          "User personas",
+          "Ideation and sketching",
+          "Mental models",
+          "Conceptual design",
+          "Storyboards"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Design Production and UX Metrics",
+        "hours": null,
+        "topics": [
+          "Detailed design",
+          "Wireframes",
+          "UX goals",
+          "UX measures",
+          "Measuring instruments",
+          "UX metrics and targets"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Prototyping",
+        "hours": null,
+        "topics": [
+          "Depth and breadth of a prototype",
+          "Fidelity of prototypes",
+          "Paper prototypes",
+          "UX and software engineering together",
+          "Challenges in connecting them"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "UX Design Guidelines",
+        "hours": null,
+        "topics": [
+          "Using design guidelines",
+          "Limits of human memory",
+          "Guidelines for planning",
+          "Translation and physical action",
+          "Outcomes and assessment"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BRMK557": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Engineering Research and Ethics",
+        "hours": null,
+        "topics": [
+          "Meaning and objectives of research",
+          "Motivation in engineering research",
+          "Types of research",
+          "Finding a worthwhile problem",
+          "Ethics in research practice",
+          "Research misconduct",
+          "Authorship issues"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Literature Review and Citations",
+        "hours": null,
+        "topics": [
+          "New and existing knowledge",
+          "Prior art analysis",
+          "Bibliographic databases",
+          "Effective search",
+          "Critical and creative reading",
+          "Taking notes",
+          "Reading a datasheet",
+          "Citations and their styles",
+          "Acknowledgements"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Intellectual Property and Patents",
+        "hours": null,
+        "topics": [
+          "Role of IP in development",
+          "History of IP in India",
+          "Conditions for a patent",
+          "Rights of a patent holder",
+          "Non-patentable matters",
+          "Patent infringement",
+          "Process of patenting",
+          "Pre-grant and post-grant opposition",
+          "National bodies for patents"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Copyrights and Trademarks",
+        "hours": null,
+        "topics": [
+          "Classes of copyright",
+          "Criteria and ownership",
+          "Infringement",
+          "Fair use",
+          "Copyright and the internet",
+          "Registration of copyright",
+          "Eligibility for trademarks",
+          "Registration of a trademark"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Industrial Designs and Geographical Indications",
+        "hours": null,
+        "topics": [
+          "Eligibility for design protection",
+          "Registration of a design",
+          "Acts and laws on designs",
+          "Geographical indications",
+          "Goods eligible for GI",
+          "Registration of GI",
+          "Case studies on patents and GI"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS508": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Ecosystem and Sustainability",
+        "hours": null,
+        "topics": [
+          "Structure of an ecosystem",
+          "Forest and desert ecosystems",
+          "Wetland, river and ocean ecosystems",
+          "Sustainability",
+          "The 17 Sustainable Development Goals",
+          "Possible actions"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Natural Resources and Energy",
+        "hours": null,
+        "topics": [
+          "Availability and quality of water",
+          "Water-borne diseases",
+          "Fluoride problem in drinking water",
+          "Conventional energy sources",
+          "Solar energy",
+          "Wind energy",
+          "Hydrogen as an alternative fuel"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Environmental Pollution",
+        "hours": null,
+        "topics": [
+          "Water pollution",
+          "Air pollution",
+          "Noise pollution",
+          "Sources and impacts",
+          "Preventive measures",
+          "Public health aspects"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Waste Management",
+        "hours": null,
+        "topics": [
+          "Types and sources of solid waste",
+          "Functional elements of solid waste management",
+          "Biomedical waste",
+          "Solid Waste Management Rules 2016",
+          "Biomedical Waste Management Rules 2016"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "E-Waste Management",
+        "hours": null,
+        "topics": [
+          "Composition and generation of e-waste",
+          "Global context",
+          "Pollutants and hazardous properties",
+          "Effects on health and environment",
+          "Domestic e-waste disposal",
+          "Principles of e-waste management",
+          "E-waste Rules 2011 and 2022"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS602": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction and Understanding Data",
+        "hours": null,
+        "topics": [
+          "Need for machine learning",
+          "Relation to other fields",
+          "Types of machine learning",
+          "Challenges",
+          "Machine learning process",
+          "Applications",
+          "Big data analysis framework",
+          "Descriptive statistics",
+          "Univariate data and visualization"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Multivariate Data and Learning Theory",
+        "hours": null,
+        "topics": [
+          "Bivariate and multivariate data",
+          "Multivariate statistics",
+          "Mathematics for multivariate data",
+          "Feature engineering",
+          "Dimensionality reduction",
+          "Design of a learning system",
+          "Concept learning",
+          "Modelling"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Similarity, Regression and Decision Trees",
+        "hours": null,
+        "topics": [
+          "Nearest-neighbour learning",
+          "Weighted k-NN",
+          "Nearest centroid classifier",
+          "Locally weighted regression",
+          "Linear regression",
+          "Multiple and polynomial regression",
+          "Logistic regression",
+          "Decision tree induction"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Bayesian Learning and Neural Networks",
+        "hours": null,
+        "topics": [
+          "Bayes theorem",
+          "Classification with a Bayes model",
+          "Naive Bayes for continuous attributes",
+          "Biological and artificial neurons",
+          "Perceptron",
+          "Types of neural networks",
+          "Applications",
+          "Advantages and challenges"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Clustering and Reinforcement Learning",
+        "hours": null,
+        "topics": [
+          "Proximity measures",
+          "Hierarchical clustering",
+          "Partitional clustering",
+          "Density-based and grid-based methods",
+          "Components of reinforcement learning",
+          "Markov decision process",
+          "Multi-arm bandit",
+          "Q-learning",
+          "SARSA"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS613A": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Blockchain Basics",
+        "hours": null,
+        "topics": [
+          "Distributed systems",
+          "CAP theorem",
+          "Byzantine generals problem",
+          "Consensus",
+          "History of blockchain",
+          "Generic elements",
+          "Features",
+          "Applications",
+          "Tiers of blockchain",
+          "Benefits and limitations"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Decentralization and Cryptography",
+        "hours": null,
+        "topics": [
+          "Methods of decentralization",
+          "Smart contracts",
+          "Decentralized organizations and applications",
+          "Platforms",
+          "Symmetric and asymmetric cryptography",
+          "Hash functions",
+          "Merkle trees",
+          "Patricia trees",
+          "Digital signatures",
+          "ECDSA"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Bitcoin and Smart Contracts",
+        "hours": null,
+        "topics": [
+          "Bitcoin transactions",
+          "Transaction life cycle",
+          "Block structure and header",
+          "Genesis block",
+          "Bitcoin network",
+          "Wallets",
+          "Ricardian contracts",
+          "Oracles",
+          "The DAO"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Ethereum",
+        "hours": null,
+        "topics": [
+          "Ethereum clients and stack",
+          "Ether, gas and forks",
+          "Consensus mechanism",
+          "World state",
+          "Contract creation and message calls",
+          "Ethereum virtual machine",
+          "Accounts",
+          "Mining",
+          "Geth client and wallets"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Hyperledger",
+        "hours": null,
+        "topics": [
+          "Hyperledger projects",
+          "Hyperledger as a protocol",
+          "Fabric architecture",
+          "Sawtooth Lake",
+          "Corda"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS613B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Image Formation and Processing",
+        "hours": null,
+        "topics": [
+          "What computer vision is",
+          "Brief history",
+          "Photometric image formation",
+          "The digital camera",
+          "Point operators",
+          "Linear filtering"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "More Image Processing",
+        "hours": null,
+        "topics": [
+          "Neighbourhood operators",
+          "Fourier transforms",
+          "Pyramids",
+          "Wavelets",
+          "Geometric transformations"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Restoration and Segmentation",
+        "hours": null,
+        "topics": [
+          "Image degradation and restoration model",
+          "Noise-only restoration",
+          "Periodic noise reduction",
+          "Point, line and edge detection",
+          "Basic global thresholding",
+          "Region growing",
+          "Region splitting and merging"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Colour Image Processing",
+        "hours": null,
+        "topics": [
+          "Colour fundamentals",
+          "Colour models",
+          "Pseudocolour processing",
+          "Full-colour processing",
+          "Colour transformations",
+          "Smoothing and sharpening",
+          "Colour in segmentation",
+          "Noise in colour images"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Morphology and Classification",
+        "hours": null,
+        "topics": [
+          "Erosion and dilation",
+          "Opening and closing",
+          "Hit-or-miss transform",
+          "Basic morphological algorithms",
+          "Boundary following",
+          "Chain codes",
+          "Minimum distance classifier"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS613C": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Compilers",
+        "hours": null,
+        "topics": [
+          "Language processors",
+          "Structure of a compiler",
+          "Evolution of programming languages",
+          "Applications of compiler technology",
+          "Programming language basics",
+          "Syntax definition",
+          "Syntax-directed translation",
+          "Parsing"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Lexical and Syntax Analysis",
+        "hours": null,
+        "topics": [
+          "Role of the lexical analyzer",
+          "Input buffering",
+          "Specification of tokens",
+          "Recognition of tokens",
+          "Lex",
+          "Context-free grammars",
+          "Writing a grammar"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Top-Down and Bottom-Up Parsing",
+        "hours": null,
+        "topics": [
+          "Recursive descent parsing",
+          "FIRST and FOLLOW",
+          "LL(1) grammars",
+          "Reductions",
+          "Handle pruning",
+          "Shift-reduce parsing"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "LR Parsing and Syntax-Directed Definitions",
+        "hours": null,
+        "topics": [
+          "Simple LR parsing",
+          "LR parsing algorithm",
+          "SLR parsing tables",
+          "Viable prefixes",
+          "Syntax-directed definitions",
+          "Evaluation orders"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Intermediate Code and Code Generation",
+        "hours": null,
+        "topics": [
+          "Variants of syntax trees",
+          "Three-address code",
+          "Types and declarations",
+          "Control flow",
+          "Design issues of a code generator",
+          "Target language"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS613D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Collections Framework",
+        "hours": null,
+        "topics": [
+          "Collection interfaces",
+          "Collection classes",
+          "Iterators",
+          "User-defined classes in collections",
+          "Maps",
+          "Comparators",
+          "Collection algorithms",
+          "Arrays class",
+          "Legacy classes"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "String Handling",
+        "hours": null,
+        "topics": [
+          "String constructors",
+          "Character extraction",
+          "String comparison",
+          "Searching and modifying strings",
+          "valueOf and case conversion",
+          "StringBuffer",
+          "StringBuilder"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Swing",
+        "hours": null,
+        "topics": [
+          "Origin and features of Swing",
+          "MVC connection",
+          "Components and containers",
+          "A simple Swing program",
+          "Event handling",
+          "Painting",
+          "JLabel, JTextField and buttons",
+          "Check boxes and radio buttons"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Servlets and JSP",
+        "hours": null,
+        "topics": [
+          "Life cycle of a servlet",
+          "Tomcat",
+          "Servlet API",
+          "Reading parameters",
+          "HTTP requests and responses",
+          "Cookies and session tracking",
+          "JSP tags",
+          "JSP control statements and sessions"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "JDBC",
+        "hours": null,
+        "topics": [
+          "Concept of JDBC",
+          "Driver types",
+          "JDBC packages",
+          "Steps of the JDBC process",
+          "Database connection",
+          "Statement objects",
+          "ResultSet",
+          "Transactions",
+          "Metadata and exceptions"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS702": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Parallel Hardware and Software",
+        "hours": null,
+        "topics": [
+          "Classification of parallel computers",
+          "SIMD systems",
+          "MIMD systems",
+          "Interconnection networks",
+          "Cache coherence",
+          "Shared and distributed memory",
+          "Coordinating processes and threads"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "GPUs and Performance",
+        "hours": null,
+        "topics": [
+          "GPU programming",
+          "Hybrid systems",
+          "Speedup and efficiency",
+          "Amdahl's law",
+          "Scalability",
+          "Timing MIMD programs",
+          "GPU performance"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Distributed Memory with MPI",
+        "hours": null,
+        "topics": [
+          "MPI functions",
+          "Trapezoidal rule in MPI",
+          "Input and output",
+          "Collective communication",
+          "Derived datatypes",
+          "Performance evaluation",
+          "Parallel sorting"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Shared Memory with OpenMP",
+        "hours": null,
+        "topics": [
+          "Pragmas and directives",
+          "Trapezoidal rule",
+          "Scope of variables",
+          "Reduction clause",
+          "Loop-carried dependency",
+          "Scheduling",
+          "Producers and consumers",
+          "False sharing",
+          "Tasking",
+          "Thread safety"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "GPU Programming with CUDA",
+        "hours": null,
+        "topics": [
+          "GPUs and GPGPU",
+          "GPU architecture",
+          "Heterogeneous computing",
+          "Threads, blocks and grids",
+          "Vector addition",
+          "Returning results from kernels",
+          "Trapezoidal rule in CUDA",
+          "Improving performance"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BCS703": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Classical and Block Ciphers",
+        "hours": null,
+        "topics": [
+          "Model for network security",
+          "Symmetric cipher model",
+          "Caesar, monoalphabetic and Playfair ciphers",
+          "Hill cipher",
+          "Polyalphabetic ciphers",
+          "One-time pad",
+          "Steganography",
+          "DES and its strength",
+          "Block cipher design"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Public Key Cryptography",
+        "hours": null,
+        "topics": [
+          "Linear congruential generator",
+          "Blum Blum Shub generator",
+          "Principles of public key systems",
+          "RSA algorithm and security",
+          "Diffie-Hellman key exchange",
+          "Man-in-the-middle attack",
+          "Elliptic curve cryptography"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Hash Functions and Key Distribution",
+        "hours": null,
+        "topics": [
+          "Applications of hash functions",
+          "Simple hash functions",
+          "Symmetric key distribution",
+          "Distribution of public keys",
+          "X.509 certificates",
+          "Public key infrastructure"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Authentication, Web and Email Security",
+        "hours": null,
+        "topics": [
+          "Remote user authentication",
+          "Kerberos",
+          "Web security",
+          "Transport layer security",
+          "Email threats",
+          "S/MIME",
+          "Pretty Good Privacy"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "IP Security",
+        "hours": null,
+        "topics": [
+          "DomainKeys Identified Mail",
+          "IPsec overview",
+          "IPsec policy",
+          "Encapsulating security payload",
+          "Combining security associations",
+          "Internet key exchange"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BDS306B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Python Basics",
+        "hours": null,
+        "topics": [
+          "Elements of Python",
+          "Block structure",
+          "Variables and assignment",
+          "Data types",
+          "Operators",
+          "Input and output",
+          "Formatted printing"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Decisions and Loops",
+        "hours": null,
+        "topics": [
+          "Forming conditions",
+          "if and if-else",
+          "Nested if-else",
+          "Loop statements",
+          "Built-in functions for looping",
+          "Jump statements"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Lists, Tuples, Sets and Dictionaries",
+        "hours": null,
+        "topics": [
+          "List operations",
+          "Tuple indexing and slicing",
+          "Set operations",
+          "Creating dictionaries",
+          "Nested dictionaries",
+          "Looping over a dictionary"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "NumPy and pandas",
+        "hours": null,
+        "topics": [
+          "The ndarray",
+          "Indexing, slicing and iterating",
+          "Conditions and Boolean arrays",
+          "Array manipulation",
+          "Reading and writing arrays",
+          "pandas data structures",
+          "Operations between them",
+          "Function application and mapping"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Data Reading and Manipulation",
+        "hours": null,
+        "topics": [
+          "CSV and text files",
+          "HTML and XML files",
+          "Excel and JSON data",
+          "Pickle",
+          "Data preparation",
+          "Concatenation",
+          "Binning and permutation",
+          "String manipulation",
+          "Group aggregation"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BDS306C": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Basics of R",
+        "hours": null,
+        "topics": [
+          "Introducing R",
+          "Packages",
+          "Environments and functions",
+          "Flow control",
+          "Loops",
+          "Basic data types",
+          "Vectors"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Data Structures in R",
+        "hours": null,
+        "topics": [
+          "Matrices and arrays",
+          "Lists",
+          "Data frames",
+          "Factors",
+          "Strings",
+          "Dates and times"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Data Preparation",
+        "hours": null,
+        "topics": [
+          "Datasets",
+          "Importing and exporting files",
+          "Accessing databases",
+          "Cleaning data",
+          "Transforming data"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Graphics using R",
+        "hours": null,
+        "topics": [
+          "Exploratory data analysis",
+          "Graphical packages",
+          "Pie charts",
+          "Scatter and line plots",
+          "Histograms",
+          "Box plots",
+          "Bar plots"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Statistical Analysis using R",
+        "hours": null,
+        "topics": [
+          "Basic statistical measures",
+          "Normal distribution",
+          "Binomial distribution",
+          "Correlation analysis",
+          "Linear regression",
+          "Analysis of variance"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BAI358B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Ethical Framework for AI",
+        "hours": null,
+        "topics": [
+          "A good AI society",
+          "Opportunities and risks of AI",
+          "Ethical principles",
+          "Recommendations",
+          "Rules for trustworthy AI"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "From Principles to Practice",
+        "hours": null,
+        "topics": [
+          "Five risks of unethical practice",
+          "Ethics of algorithms",
+          "Key problems and solutions",
+          "Designing AI for social good"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "AI for Social Good and Ethics Tools",
+        "hours": null,
+        "topics": [
+          "Seven essential factors",
+          "Review of AI ethics tools",
+          "Methods to turn principles into practice"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Governance of AI",
+        "hours": null,
+        "topics": [
+          "AI governance",
+          "Fairness in financial services",
+          "Risk management framework",
+          "Near future of AI"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Human-AI Relationship",
+        "hours": null,
+        "topics": [
+          "AI and the workforce",
+          "Autonomous machines and moral decisions",
+          "AI in healthcare",
+          "Regulation and governance of AI ethics"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BBOK407": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Biology",
+        "hours": null,
+        "topics": [
+          "The cell and its functions",
+          "Plant and animal cells",
+          "Prokaryotic and eukaryotic cells",
+          "Stem cells",
+          "Carbohydrates, proteins, lipids and nucleic acids",
+          "Enzymes",
+          "Vitamins and hormones"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Biomolecules and their Applications",
+        "hours": null,
+        "topics": [
+          "Cellulose water filters",
+          "PHA and PLA bioplastics",
+          "DNA and RNA vaccines",
+          "DNA fingerprinting",
+          "Protein foods",
+          "Biodiesel and detergents",
+          "Enzymes in biosensors and bio-bleaching"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Human Organ Systems and Bio-designs",
+        "hours": null,
+        "topics": [
+          "Brain as a CPU",
+          "EEG and robotic arms",
+          "Eye as a camera",
+          "Heart as a pump",
+          "ECG, stents and pacemakers",
+          "Lungs as a purifier",
+          "Ventilators",
+          "Kidney as a filter",
+          "Dialysis"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Nature-Inspired Materials",
+        "hours": null,
+        "topics": [
+          "Echolocation",
+          "Photosynthesis and bionic leaf",
+          "Bird flight",
+          "Lotus leaf effect",
+          "Velcro from plant burrs",
+          "Shark skin",
+          "Kingfisher beak and bullet train",
+          "Blood substitutes"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Trends in Bioengineering",
+        "hours": null,
+        "topics": [
+          "Muscles and bones as scaffolds",
+          "Tissue engineering",
+          "Bioprinting",
+          "3D printed foods",
+          "Electrical tongue and nose",
+          "DNA origami",
+          "Biocomputing",
+          "AI for disease diagnosis",
+          "Self-healing bioconcrete",
+          "Bioremediation"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BAI405B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Theory of Sets",
+        "hours": null,
+        "topics": [
+          "Finite and infinite sets",
+          "Countable and uncountable sets",
+          "Cardinality",
+          "Schroder-Bernstein theorem",
+          "Cantor's theorem",
+          "Arithmetic of cardinal numbers",
+          "Partially ordered sets",
+          "Zorn's lemma",
+          "Set paradoxes"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Concepts in Metric Spaces",
+        "hours": null,
+        "topics": [
+          "Definition and examples",
+          "Open and closed spheres",
+          "Neighbourhoods",
+          "Open and closed sets",
+          "Interior, exterior and boundary",
+          "Limit points",
+          "Bounded sets",
+          "Diameter of a set"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Completeness and Continuity",
+        "hours": null,
+        "topics": [
+          "Cauchy and convergent sequences",
+          "Complete metric spaces",
+          "Cantor's intersection theorem",
+          "Dense and separable spaces",
+          "Baire's category theorem",
+          "Uniform continuity",
+          "Homeomorphism",
+          "Banach contraction principle"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Compactness",
+        "hours": null,
+        "topics": [
+          "Compact spaces",
+          "Sequential compactness",
+          "Bolzano-Weierstrass property",
+          "Finite intersection property",
+          "Heine-Borel theorem",
+          "Totally bounded sets"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Connectedness",
+        "hours": null,
+        "topics": [
+          "Separated sets",
+          "Connected and disconnected sets",
+          "Components",
+          "Connected subsets of R",
+          "Continuous functions on connected sets",
+          "Local and arc-wise connectedness"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BAI405D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Strategic Games",
+        "hours": null,
+        "topics": [
+          "What game theory is",
+          "Theory of rational choice",
+          "Prisoner's dilemma",
+          "Matching pennies",
+          "Nash equilibrium",
+          "Best response functions",
+          "Dominated actions"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Mixed Strategies",
+        "hours": null,
+        "topics": [
+          "Randomized actions",
+          "Mixed strategy Nash equilibrium",
+          "Dominated actions",
+          "Pure equilibrium with randomization",
+          "Expert diagnosis",
+          "Equilibrium in a single population"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Extensive Games",
+        "hours": null,
+        "topics": [
+          "Games with perfect information",
+          "Strategies and outcomes",
+          "Subgame perfect equilibrium",
+          "Backward induction",
+          "Ultimatum game",
+          "Stackelberg duopoly"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Bayesian Games",
+        "hours": null,
+        "topics": [
+          "Motivating examples",
+          "General definitions",
+          "Role of information",
+          "Cournot duopoly with imperfect information",
+          "Providing a public good",
+          "Auctions"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Competitive and Repeated Games",
+        "hours": null,
+        "topics": [
+          "Strictly competitive games",
+          "Maximization",
+          "Repeated games",
+          "Finitely repeated prisoner's dilemma",
+          "Infinitely repeated prisoner's dilemma",
+          "Nash equilibrium payoffs"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BAI515B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Information Retrieval",
+        "hours": null,
+        "topics": [
+          "The IR problem",
+          "IR system",
+          "The web",
+          "User interfaces for search",
+          "How people search",
+          "Visualization in search",
+          "Evaluation of interfaces"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Modeling",
+        "hours": null,
+        "topics": [
+          "IR models",
+          "Classic information retrieval",
+          "Set theoretic models",
+          "Algebraic models",
+          "Probabilistic models"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Evaluation, Feedback and Documents",
+        "hours": null,
+        "topics": [
+          "Retrieval metrics",
+          "Reference collections",
+          "User-based evaluation",
+          "Explicit and implicit relevance feedback",
+          "Metadata and document formats",
+          "Text preprocessing",
+          "Text compression"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Indexing and Searching",
+        "hours": null,
+        "topics": [
+          "Inverted indexes",
+          "Signature files",
+          "Suffix trees and arrays",
+          "Sequential searching",
+          "Multi-dimensional indexing"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Web and Structured Text Retrieval",
+        "hours": null,
+        "topics": [
+          "Search engine architectures",
+          "Ranking",
+          "Managing web data",
+          "User interaction",
+          "Structured text models",
+          "XML retrieval and its evaluation"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BAI601": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction and Language Modeling",
+        "hours": null,
+        "topics": [
+          "What NLP is",
+          "Origins",
+          "Language and knowledge",
+          "Challenges",
+          "Language and grammar",
+          "Processing Indian languages",
+          "Applications",
+          "N-gram model",
+          "Paninian framework and Karaka theory"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Word Level and Syntactic Analysis",
+        "hours": null,
+        "topics": [
+          "Regular expressions",
+          "Finite-state automata",
+          "Morphological parsing",
+          "Spelling error correction",
+          "Part-of-speech tagging",
+          "Context-free grammar",
+          "Top-down and bottom-up parsing",
+          "CYK parsing"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Naive Bayes and Sentiment",
+        "hours": null,
+        "topics": [
+          "Naive Bayes classifier",
+          "Training",
+          "Worked example",
+          "Optimizing for sentiment analysis",
+          "Other text classification tasks",
+          "Naive Bayes as a language model"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Information Retrieval and Lexical Resources",
+        "hours": null,
+        "topics": [
+          "Design of IR systems",
+          "Classical and non-classical models",
+          "Cluster, fuzzy and LSTM models",
+          "Issues in IR",
+          "WordNet",
+          "FrameNet",
+          "Stemmers",
+          "Taggers and corpora"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Machine Translation",
+        "hours": null,
+        "topics": [
+          "Language divergences",
+          "Encoder-decoder model",
+          "Low-resource translation",
+          "Evaluation of translation",
+          "Bias and ethical issues"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BAI602": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction and Understanding Data",
+        "hours": null,
+        "topics": [
+          "Need for machine learning",
+          "Types and challenges",
+          "Machine learning process",
+          "Applications",
+          "Big data analysis framework",
+          "Descriptive statistics",
+          "Univariate data visualization"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Multivariate Data and Testing",
+        "hours": null,
+        "topics": [
+          "Bivariate and multivariate data",
+          "Feature engineering",
+          "Dimensionality reduction",
+          "Overfitting",
+          "Training, testing and validation sets",
+          "Confusion matrix",
+          "Accuracy metrics",
+          "ROC curve",
+          "Unbalanced data"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Similarity Learning and Regression",
+        "hours": null,
+        "topics": [
+          "Nearest-neighbour learning",
+          "Weighted k-NN",
+          "Nearest centroid classifier",
+          "Locally weighted regression",
+          "Linear regression",
+          "Multiple and polynomial regression",
+          "Logistic regression"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Decision Trees and Bayesian Learning",
+        "hours": null,
+        "topics": [
+          "Decision tree model",
+          "Induction algorithms",
+          "Validating and pruning",
+          "Bayes theorem",
+          "Classification with a Bayes model",
+          "Naive Bayes for continuous attributes"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Neural Networks and Clustering",
+        "hours": null,
+        "topics": [
+          "Artificial neurons",
+          "Perceptron",
+          "Types of neural networks",
+          "Applications and challenges",
+          "Proximity measures",
+          "Hierarchical clustering",
+          "Partitional clustering",
+          "Density-based and grid-based methods"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BAI613A": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "What Human-Centred AI Is",
+        "hours": null,
+        "topics": [
+          "Introduction to human-centred AI",
+          "People and computers as different categories",
+          "Automation, robots and unemployment"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Human-Centred AI Framework",
+        "hours": null,
+        "topics": [
+          "Reliable, safe and trustworthy systems",
+          "Two-dimensional HCAI framework",
+          "Design guidelines",
+          "Examples"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Design Metaphors",
+        "hours": null,
+        "topics": [
+          "Science and innovation goals",
+          "Intelligent agents and supertools",
+          "Teammates and tele-bots",
+          "Social robots and active appliances"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Governance Structures 1",
+        "hours": null,
+        "topics": [
+          "Reliable systems through software engineering",
+          "Safety culture through management",
+          "Certification by independent oversight"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Governance Structures 2",
+        "hours": null,
+        "topics": [
+          "Government intervention and regulation",
+          "Assessing trustworthiness",
+          "Driving HCAI forward",
+          "Caring for and learning from older adults"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BIS613D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Distributed System Models",
+        "hours": null,
+        "topics": [
+          "Scalable computing over the internet",
+          "Technologies for network-based systems",
+          "System models for clouds",
+          "Software environments",
+          "Performance, security and energy efficiency"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Virtualization",
+        "hours": null,
+        "topics": [
+          "Levels of virtualization",
+          "Virtualization tools and mechanisms",
+          "CPU, memory and I/O virtualization",
+          "Virtual clusters",
+          "Data center automation"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Cloud Platform Architecture",
+        "hours": null,
+        "topics": [
+          "Cloud service models",
+          "Data center design",
+          "Compute and storage clouds",
+          "GAE, AWS and Azure",
+          "Inter-cloud resource management"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Cloud Security",
+        "hours": null,
+        "topics": [
+          "Top concerns of cloud users",
+          "Privacy impact assessment",
+          "Data encryption",
+          "Database and OS security",
+          "VM security",
+          "Trusted hypervisor",
+          "Defence strategies",
+          "Intrusion detection",
+          "Data protection"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Cloud Programming",
+        "hours": null,
+        "topics": [
+          "Features of cloud and grid platforms",
+          "Parallel and distributed paradigms",
+          "Google App Engine",
+          "Amazon AWS and Microsoft Azure",
+          "Emerging software environments"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BAI613D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Stationary Models",
+        "hours": null,
+        "topics": [
+          "Practical problems in time series",
+          "Autocorrelation",
+          "Spectrum of stationary processes",
+          "General linear process",
+          "Autoregressive processes",
+          "Moving average processes",
+          "Mixed ARMA processes"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Nonstationary Models and Forecasting",
+        "hours": null,
+        "topics": [
+          "ARIMA processes",
+          "Three forms of the ARIMA model",
+          "Integrated moving average",
+          "Minimum mean square error forecasts",
+          "Probability limits",
+          "Updating forecasts",
+          "State-space formulation"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Identification and Estimation",
+        "hours": null,
+        "topics": [
+          "Objectives and techniques of identification",
+          "Initial estimates",
+          "Model multiplicity",
+          "Likelihood and sum of squares",
+          "Nonlinear estimation",
+          "Estimation with Bayes' theorem"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Diagnostic Checking and Seasonal Series",
+        "hours": null,
+        "topics": [
+          "Checking the model",
+          "Overfitting",
+          "Residual checks",
+          "Modifying the model",
+          "Seasonal ARIMA models",
+          "Structural components",
+          "Regression with time series errors"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Multivariate Time Series",
+        "hours": null,
+        "topics": [
+          "Stationary multivariate series",
+          "Vector autoregressive models",
+          "Vector moving average models",
+          "VARMA models and forecasting",
+          "State-space form",
+          "Cointegration"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BAI701": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Deep Learning",
+        "hours": null,
+        "topics": [
+          "Shallow learning",
+          "Deep learning and why it is used",
+          "How deep learning works",
+          "Challenges",
+          "Learning and pure optimization",
+          "Challenges in neural network optimization"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Convolutional Neural Networks",
+        "hours": null,
+        "topics": [
+          "Supervised deep learning",
+          "Evolution of CNN",
+          "Architecture of CNN",
+          "Convolution operation"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Training Deep Networks",
+        "hours": null,
+        "topics": [
+          "Training a CNN",
+          "Gradient descent based optimization",
+          "Challenges in training",
+          "LeNet-5",
+          "AlexNet"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Recurrent Neural Networks",
+        "hours": null,
+        "topics": [
+          "Unfolding computational graphs",
+          "Recurrent networks",
+          "Bidirectional RNN",
+          "Deep recurrent networks",
+          "Recursive networks",
+          "LSTM",
+          "Gated RNNs"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Deep Reinforcement Learning",
+        "hours": null,
+        "topics": [
+          "Introduction",
+          "Multi-armed bandits",
+          "Basic framework of reinforcement learning",
+          "Case studies"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BAI702": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Concept Learning",
+        "hours": null,
+        "topics": [
+          "Well-posed learning problems",
+          "Designing a learning system",
+          "Issues in machine learning",
+          "Find-S algorithm",
+          "Version spaces",
+          "Candidate elimination",
+          "Inductive bias"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Rule and Analytical Learning",
+        "hours": null,
+        "topics": [
+          "Sequential covering",
+          "Learning rule sets",
+          "First-order rules",
+          "FOIL",
+          "Explanation-based learning",
+          "Search control knowledge",
+          "Inductive-analytical approaches"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Ensembles and Clustering",
+        "hours": null,
+        "topics": [
+          "AdaBoost and stumping",
+          "Bagging",
+          "Random forests",
+          "Combining classifiers",
+          "k-means algorithm",
+          "k-means neural network",
+          "Competitive learning"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "SOM and MCMC Methods",
+        "hours": null,
+        "topics": [
+          "Vector quantisation",
+          "Self-organising feature map",
+          "SOM algorithm",
+          "Network dimensions and boundaries",
+          "Random numbers",
+          "Monte Carlo method",
+          "Proposal distribution",
+          "Markov chain Monte Carlo"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Graphical Models",
+        "hours": null,
+        "topics": [
+          "Bayesian networks",
+          "Approximate inference",
+          "Markov random fields",
+          "Hidden Markov models",
+          "Forward algorithm",
+          "Viterbi algorithm",
+          "Baum-Welch algorithm",
+          "Kalman filter",
+          "Particle filter"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BAD703": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Classical and Block Ciphers",
+        "hours": null,
+        "topics": [
+          "Model for network security",
+          "Symmetric cipher model",
+          "Substitution ciphers",
+          "One-time pad",
+          "Steganography",
+          "Traditional block cipher structure",
+          "DES and its strength",
+          "Block cipher design"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Public Key Cryptography",
+        "hours": null,
+        "topics": [
+          "Pseudorandom number generators",
+          "Public key systems",
+          "RSA algorithm",
+          "Diffie-Hellman key exchange",
+          "Man-in-the-middle attack",
+          "Elliptic curve cryptography"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Key Management",
+        "hours": null,
+        "topics": [
+          "Key lengths and lifetimes",
+          "Key generation and establishment",
+          "Key storage and usage",
+          "Governing key management",
+          "Certification of public keys",
+          "Certificate life cycle",
+          "Public-key management models"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Web and IP Security",
+        "hours": null,
+        "topics": [
+          "Web security",
+          "Transport layer security",
+          "IPsec overview and policy",
+          "Encapsulating security payload",
+          "Security associations",
+          "Internet key exchange"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Data Hiding",
+        "hours": null,
+        "topics": [
+          "Features and applications of data hiding",
+          "Watermarking",
+          "Simple digital methods",
+          "Data hiding in text",
+          "Mimic functions",
+          "LSB encoding in images",
+          "BPCS steganography",
+          "Lossless data hiding"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BIS601": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "JavaScript Basics",
+        "hours": null,
+        "topics": [
+          "Statements and comments",
+          "Variables and data types",
+          "Arrays",
+          "Strings",
+          "Functions",
+          "Methods and objects",
+          "Decisions and loops"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Document Object Model and Events",
+        "hours": null,
+        "topics": [
+          "Selecting elements",
+          "Working with DOM nodes",
+          "Updating content and attributes",
+          "Types of events",
+          "Binding an event",
+          "Event listeners",
+          "Event delegation"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Forms, MERN and React Components",
+        "hours": null,
+        "topics": [
+          "Form enhancement and validation",
+          "MERN components",
+          "Hello World without a server",
+          "Issue tracker example",
+          "React classes",
+          "Composing components",
+          "Passing data with properties and children"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "React State, Express and GraphQL",
+        "hours": null,
+        "topics": [
+          "Initial and async state",
+          "Updating and lifting state",
+          "Event handling",
+          "Stateless components",
+          "State and props",
+          "Express and REST API",
+          "GraphQL schema",
+          "List API and Create API",
+          "Input validation and errors"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "MongoDB and Webpack",
+        "hours": null,
+        "topics": [
+          "Documents and collections",
+          "Mongo shell",
+          "CRUD operations",
+          "Projection and aggregation",
+          "Node.js driver",
+          "Back-end and front-end modules",
+          "Webpack bundles",
+          "Hot module replacement",
+          "Production optimization"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BIS613B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction and Network Architecture",
+        "hours": null,
+        "topics": [
+          "Genesis of IoT",
+          "Digitization and impact",
+          "IT and OT convergence",
+          "IoT challenges",
+          "Drivers behind new architectures",
+          "Comparing IoT architectures",
+          "Core functional stack",
+          "Data management and compute stack"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Connecting Smart Things",
+        "hours": null,
+        "topics": [
+          "Communication criteria",
+          "IEEE 802.15.4",
+          "IEEE 802.15.4g and 802.15.4e",
+          "IEEE 1901.2a",
+          "IEEE 802.11ah",
+          "LoRaWAN",
+          "NB-IoT"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "IP as the IoT Network Layer",
+        "hours": null,
+        "topics": [
+          "Business case for IP",
+          "Need for optimization",
+          "Optimizing IP for IoT",
+          "Profiles and compliances"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Application Protocols and Data Analytics",
+        "hours": null,
+        "topics": [
+          "Transport layer",
+          "Application transport methods",
+          "Data analytics for IoT",
+          "Machine learning",
+          "Big data tools",
+          "Edge streaming analytics",
+          "Network analytics"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Security for IoT",
+        "hours": null,
+        "topics": [
+          "Challenges in OT security",
+          "IT and OT security compared",
+          "Risk analysis with OCTAVE and FAIR",
+          "Phased application of security",
+          "Case study on public safety"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BIS701": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Big Data and its Analytics",
+        "hours": null,
+        "topics": [
+          "Classification of data",
+          "Characteristics of data",
+          "Definition of big data",
+          "Business intelligence and big data",
+          "Data warehouse and Hadoop environment",
+          "Classification of analytics",
+          "Analytical tools",
+          "NoSQL"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Hadoop and MapReduce",
+        "hours": null,
+        "topics": [
+          "Why Hadoop",
+          "RDBMS and Hadoop compared",
+          "HDFS",
+          "Processing data with Hadoop",
+          "YARN",
+          "Mapper and reducer",
+          "Combiner and partitioner",
+          "Searching, sorting and compression"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "MongoDB",
+        "hours": null,
+        "topics": [
+          "What MongoDB is",
+          "Why MongoDB",
+          "Terms compared with RDBMS",
+          "Data types",
+          "MongoDB query language"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Hive and Pig",
+        "hours": null,
+        "topics": [
+          "Hive architecture",
+          "Data types and file formats",
+          "Hive query language",
+          "RC file",
+          "User defined functions",
+          "Anatomy of Pig",
+          "Pig Latin",
+          "Execution modes",
+          "Relational operators",
+          "Pig and Hive compared"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Spark, Text and Web Analytics",
+        "hours": null,
+        "topics": [
+          "Introduction to Spark",
+          "Data analysis with Spark",
+          "Text mining",
+          "Web mining",
+          "Web content and usage analytics",
+          "PageRank",
+          "Structure of the web graph"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BIS703": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Classic Cryptography",
+        "hours": null,
+        "topics": [
+          "Terms of cryptography",
+          "Simple substitution cipher and its cryptanalysis",
+          "Definition of secure",
+          "Double transposition cipher",
+          "One-time pad",
+          "Project VENONA",
+          "Codebook cipher",
+          "Taxonomy of cryptography and cryptanalysis"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Hash Functions",
+        "hours": null,
+        "topics": [
+          "What a hash function is",
+          "Birthday problem",
+          "Non-cryptographic hashes",
+          "Tiger hash",
+          "HMAC",
+          "Uses of hash functions",
+          "Secret sharing",
+          "Random numbers",
+          "Information hiding"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Authentication and Protocols",
+        "hours": null,
+        "topics": [
+          "Random number generation",
+          "Providing freshness",
+          "Entity authentication",
+          "Passwords",
+          "Dynamic password schemes",
+          "Zero-knowledge mechanisms",
+          "Protocol basics",
+          "Authentication and key establishment protocols"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Key Management",
+        "hours": null,
+        "topics": [
+          "Key lengths and lifetimes",
+          "Key generation",
+          "Key establishment",
+          "Key storage and usage",
+          "Certification of public keys",
+          "Certificate life cycle",
+          "Public-key management models"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Cryptographic Applications",
+        "hours": null,
+        "topics": [
+          "Cryptography on the internet",
+          "Wireless local area networks",
+          "Mobile telecommunications",
+          "Payment card transactions",
+          "Video broadcasting",
+          "Identity cards"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC306B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Sensor-Based Measurement Systems",
+        "hours": null,
+        "topics": [
+          "General concepts and terms",
+          "Classification of sensors",
+          "Primary sensors",
+          "Materials for sensors",
+          "Microsensor technology"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Self-Generating Sensors",
+        "hours": null,
+        "topics": [
+          "Thermoelectric sensors",
+          "Piezoelectric sensors",
+          "Pyroelectric sensors",
+          "Photovoltaic sensors",
+          "Electrochemical sensors"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Principles of Measurement",
+        "hours": null,
+        "topics": [
+          "Static characteristics",
+          "Errors in measurement",
+          "Multirange ammeter and voltmeter",
+          "Ramp type DVM",
+          "Dual slope DVM",
+          "Successive approximation DVM"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Digital Instruments and Bridges",
+        "hours": null,
+        "topics": [
+          "Digital multimeter",
+          "Digital frequency meter",
+          "Measurement of time",
+          "Function generator",
+          "Wheatstone bridge",
+          "Capacitance and inductance comparison bridges",
+          "Wien bridge"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Transducers",
+        "hours": null,
+        "topics": [
+          "Electrical transducers",
+          "Resistive position transducer",
+          "Strain gauge",
+          "Resistance thermometer",
+          "Thermistor",
+          "LVDT",
+          "Instrumentation amplifier with transducer bridge",
+          "Analog weight scale"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC306C": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Basic Structure of Computers",
+        "hours": null,
+        "topics": [
+          "Computer types",
+          "Functional units",
+          "Bus structures",
+          "Performance equation",
+          "Number representation",
+          "IEEE floating point format",
+          "Memory locations and addresses",
+          "Instruction sequencing"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Machine Instructions and Programs",
+        "hours": null,
+        "topics": [
+          "Addressing modes",
+          "Assembly language",
+          "Basic input and output",
+          "Stacks and queues",
+          "Subroutines",
+          "Additional instructions"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Input/Output Organization",
+        "hours": null,
+        "topics": [
+          "Accessing I/O devices",
+          "Interrupt hardware",
+          "Enabling and disabling interrupts",
+          "Handling many devices",
+          "Controlling device requests",
+          "Direct memory access"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Memory System",
+        "hours": null,
+        "topics": [
+          "Basic concepts",
+          "Internal organization of memory chips",
+          "Static memories",
+          "Asynchronous DRAM",
+          "Read only memories",
+          "Cache memories",
+          "Virtual memories",
+          "Magnetic hard disks"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Basic Processing Unit",
+        "hours": null,
+        "topics": [
+          "Fundamental concepts",
+          "Execution of a complete instruction",
+          "Multiple bus organization",
+          "Hardwired control",
+          "Microprogrammed control"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC306D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Errors and Roots of Equations",
+        "hours": null,
+        "topics": [
+          "Round-off and truncation errors",
+          "Taylor series",
+          "Error propagation",
+          "Fixed point iteration",
+          "Secant method",
+          "Muller's method",
+          "Graeffe's root squaring method",
+          "Aitken's method"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Systems of Linear Equations",
+        "hours": null,
+        "topics": [
+          "Rank and echelon form",
+          "Partition method",
+          "Crout's method",
+          "Relaxation method",
+          "Newton-Raphson for simultaneous equations",
+          "Eigen values and vectors",
+          "Jacobi's method",
+          "Givens method"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Curve Fitting",
+        "hours": null,
+        "topics": [
+          "Linear and polynomial regression",
+          "Multiple linear regression",
+          "Nonlinear regression",
+          "QR factorization",
+          "Fitting sinusoidal functions",
+          "Linear, quadratic and cubic splines",
+          "Bilinear interpolation"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Integration, Difference Equations and Boundary Value Problems",
+        "hours": null,
+        "topics": [
+          "Romberg's method",
+          "Euler-Maclaurin formula",
+          "Gaussian integration",
+          "Double integration",
+          "Linear difference equations",
+          "Shooting method",
+          "Finite difference method"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Partial Differential Equations",
+        "hours": null,
+        "topics": [
+          "Classification of second-order equations",
+          "Finite difference approximations",
+          "Laplace equation",
+          "Poisson equation",
+          "Heat equation",
+          "Wave equation"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC358B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to MATLAB",
+        "hours": null,
+        "topics": [
+          "Basics of MATLAB",
+          "Simple arithmetic",
+          "Arrays and numbers"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Plots, Scripts and Functions",
+        "hours": null,
+        "topics": [
+          "Creating and printing plots",
+          "Script files",
+          "Function files",
+          "Arrays and matrices"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Symbolic Work and Data",
+        "hours": null,
+        "topics": [
+          "Anonymous functions",
+          "Symbolic computations",
+          "Importing and exporting data",
+          "Files and directories"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Interactive Computations",
+        "hours": null,
+        "topics": [
+          "Matrices and vectors",
+          "Matrix and array operations",
+          "Character strings",
+          "Command line functions",
+          "Built-in functions",
+          "Saving and loading data",
+          "Simple plots"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Programming in MATLAB",
+        "hours": null,
+        "topics": [
+          "Script files",
+          "Function files",
+          "Language-specific features"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC358D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "IoT and Smart Infrastructure",
+        "hours": null,
+        "topics": [
+          "IoT and its components",
+          "Smart infrastructure",
+          "Sensors and actuators",
+          "Communication protocols",
+          "Cloud and edge computing",
+          "Security and privacy"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "IoT in Smart Cities",
+        "hours": null,
+        "topics": [
+          "Features of a smart city",
+          "Smart transport and buildings",
+          "Smart grids",
+          "Waste and water management",
+          "Case studies",
+          "Future trends"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "IoT in Smart Buildings",
+        "hours": null,
+        "topics": [
+          "Features of a smart building",
+          "Building automation",
+          "Energy monitoring",
+          "Indoor air quality",
+          "Smart lighting and HVAC",
+          "Case studies",
+          "Future trends"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "IoT in Smart Transportation",
+        "hours": null,
+        "topics": [
+          "Features of smart transportation",
+          "Traffic sensors",
+          "Intelligent transportation systems",
+          "V2V and V2I communication",
+          "Real-time data analysis",
+          "Case studies",
+          "Future trends"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Smart Grids and Energy Management",
+        "hours": null,
+        "topics": [
+          "Features of a smart grid",
+          "Smart meters",
+          "Demand response and load management",
+          "Grid optimization and fault detection",
+          "Renewable energy integration"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC405A": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "8051 Microcontroller",
+        "hours": null,
+        "topics": [
+          "Microprocessor and microcontroller",
+          "Harvard and Princeton architectures",
+          "RISC and CISC",
+          "8051 architecture and registers",
+          "Pin diagram",
+          "I/O ports",
+          "Internal memory",
+          "External memory interfacing"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Instruction Set",
+        "hours": null,
+        "topics": [
+          "Addressing modes",
+          "Data transfer instructions",
+          "Arithmetic instructions",
+          "Logical instructions",
+          "Jump and call instructions",
+          "Stack and subroutines"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Timers and Serial Port",
+        "hours": null,
+        "topics": [
+          "Time delay in 8051 C",
+          "Timer mode 1 and mode 2 programming",
+          "Counter programming",
+          "Serial communication basics",
+          "Connection to RS232",
+          "Sending and receiving serial data"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Interrupts",
+        "hours": null,
+        "topics": [
+          "Basics of interrupts",
+          "8051 interrupts",
+          "Timer interrupts",
+          "Serial communication interrupts",
+          "Interrupt priority"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Interfacing",
+        "hours": null,
+        "topics": [
+          "I/O programming in C",
+          "LCD",
+          "DAC 0808",
+          "ADC 0804",
+          "Stepper motor",
+          "DC motor control with PWM"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC405B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Industrial Power Devices",
+        "hours": null,
+        "topics": [
+          "Power diodes and their types",
+          "Power MOSFETs",
+          "Silicon carbide MOSFETs",
+          "COOLMOS",
+          "Junction field effect transistors",
+          "Bipolar junction transistors",
+          "IGBT"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Power Electronics Circuits",
+        "hours": null,
+        "topics": [
+          "Thyristor characteristics",
+          "Two-transistor model",
+          "Single-phase full converter",
+          "Dual converter",
+          "Three-phase full converter",
+          "Buck, boost and buck-boost regulators"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Inverters and AC Controllers",
+        "hours": null,
+        "topics": [
+          "Principle of inverters",
+          "Single-phase bridge inverter",
+          "Three-phase inverter with 180 and 120 degree conduction",
+          "Current source inverter",
+          "Single-phase AC voltage controllers"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "MEMS Devices and Applications",
+        "hours": null,
+        "topics": [
+          "Sensing principles",
+          "Capacitive, resistive and piezoelectric sensing",
+          "Actuation principles",
+          "Inertial and pressure sensors",
+          "RF MEMS",
+          "Microfluidic components",
+          "Industrial, automotive and biomedical uses"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Protection of Devices and Circuits",
+        "hours": null,
+        "topics": [
+          "Cooling and heat sinks",
+          "Thermal models",
+          "Snubber circuits",
+          "Voltage protection",
+          "Fusing and current protection",
+          "Fault currents",
+          "Electromagnetic interference and shielding"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC405C": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Operating Systems",
+        "hours": null,
+        "topics": [
+          "Goals of an OS",
+          "Operation of an OS",
+          "Computational structures",
+          "Resource allocation",
+          "Batch processing",
+          "Multiprogramming",
+          "Time sharing",
+          "Real-time and distributed systems"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Process Management",
+        "hours": null,
+        "topics": [
+          "OS view of processes",
+          "Process control block",
+          "Process states",
+          "Threads",
+          "FCFS and SRN scheduling",
+          "RR and LCN scheduling",
+          "Scheduling in Unix and Linux"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Memory Management",
+        "hours": null,
+        "topics": [
+          "Contiguous allocation",
+          "Paging",
+          "Segmentation",
+          "Segmentation with paging",
+          "Demand paging",
+          "FIFO and LRU replacement",
+          "Virtual memory in Unix and Linux"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "File Systems",
+        "hours": null,
+        "topics": [
+          "File systems and IOCS",
+          "File operations",
+          "File organizations",
+          "Directory structures",
+          "File protection",
+          "Disk space allocation",
+          "Implementing file access"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Message Passing and Deadlocks",
+        "hours": null,
+        "topics": [
+          "Implementing message passing",
+          "Mailboxes",
+          "Deadlocks in resource allocation",
+          "Deadlock detection algorithm",
+          "Deadlock prevention"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC405D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Arrays, Pointers and Structures",
+        "hours": null,
+        "topics": [
+          "One, two and multidimensional arrays",
+          "Pointers",
+          "Array of pointers",
+          "Structures and unions",
+          "Pointer to structure",
+          "Dynamic memory allocation",
+          "Data structures and algorithms"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Stacks and Recursion",
+        "hours": null,
+        "topics": [
+          "Stack definition and operations",
+          "Stacks in C",
+          "Infix, postfix and prefix",
+          "Conversion of expressions",
+          "Recursive definition",
+          "Recursion in C"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Queues and Lists",
+        "hours": null,
+        "topics": [
+          "Queue and its sequential representation",
+          "Linked lists",
+          "Lists in C",
+          "Circular lists",
+          "Josephus problem",
+          "Doubly linked lists"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Trees and Searching",
+        "hours": null,
+        "topics": [
+          "Binary trees",
+          "Binary tree representations",
+          "Huffman algorithm",
+          "Trees and applications",
+          "Basic searching techniques",
+          "Tree searching"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Hashing and Spanning Trees",
+        "hours": null,
+        "topics": [
+          "Static hashing",
+          "Dynamic hashing",
+          "Kruskal's algorithm",
+          "Prim's algorithm"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC456B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to PLC",
+        "hours": null,
+        "topics": [
+          "Role in automation",
+          "Advantages and disadvantages",
+          "Hardware",
+          "Internal architecture",
+          "Sourcing and sinking",
+          "Input and output devices",
+          "I/O processing",
+          "I/O addresses"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Ladder Programming",
+        "hours": null,
+        "topics": [
+          "Ladder diagrams",
+          "Logic functions",
+          "Latching",
+          "Multiple outputs",
+          "Entering programs",
+          "Function blocks",
+          "Emergency stop switches"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Programming Methods",
+        "hours": null,
+        "topics": [
+          "Instruction lists",
+          "Ladder programs as instruction lists",
+          "Branch codes",
+          "Signal lamp and valve examples",
+          "Sequential function charts",
+          "Branching and convergence"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Internal Relays, Timers and Counters",
+        "hours": null,
+        "topics": [
+          "Battery-backed relays",
+          "One-shot operation",
+          "Set and reset",
+          "Master control relay",
+          "On-delay and off-delay timers",
+          "Pulse timers",
+          "Up and down counters"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Shift Registers and Data Handling",
+        "hours": null,
+        "topics": [
+          "Shift registers",
+          "Ladder programs with shift registers",
+          "Registers and bits",
+          "Data handling",
+          "Arithmetic functions"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC501": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Management and Planning",
+        "hours": null,
+        "topics": [
+          "Importance of management",
+          "Management functions",
+          "Levels of management",
+          "Roles and skills of a manager",
+          "Management as science and art",
+          "Nature and types of planning",
+          "Decision making"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Organizing, Directing and Controlling",
+        "hours": null,
+        "topics": [
+          "Principles of organizing",
+          "Departmentalization",
+          "Centralization and decentralization",
+          "Recruitment and selection",
+          "Motivation theories of Maslow and Herzberg",
+          "Communication",
+          "Leadership",
+          "Coordination",
+          "Control process"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Social Responsibility and Entrepreneurship",
+        "hours": null,
+        "topics": [
+          "Social responsibilities of business",
+          "Social audit",
+          "Business ethics",
+          "Corporate governance",
+          "Characteristics of an entrepreneur",
+          "Types of entrepreneurs",
+          "Myths",
+          "Development cycle",
+          "Problems faced"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Small Business and Idea Generation",
+        "hours": null,
+        "topics": [
+          "Role of small scale industries",
+          "Effect of globalization and WTO",
+          "Government policy",
+          "Sickness in small industries",
+          "Idea generation",
+          "Creativity and innovation",
+          "Market and financial feasibility",
+          "Technical feasibility"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Business Plan, Finance and Network Analysis",
+        "hours": null,
+        "topics": [
+          "Business model",
+          "Contents of a business plan",
+          "Project report",
+          "Sources of finance",
+          "Venture capital",
+          "Government schemes",
+          "Licence and registration",
+          "PERT and CPM"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC502": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Discrete-Time Signals and Systems",
+        "hours": null,
+        "topics": [
+          "Classification of signals",
+          "Frequency in continuous and discrete time",
+          "Discrete-time signals",
+          "Discrete-time systems",
+          "Linear time-invariant systems"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Z-Transform and DFT",
+        "hours": null,
+        "topics": [
+          "The z-transform",
+          "Properties",
+          "System function",
+          "Frequency domain sampling",
+          "DFT as a linear transformation",
+          "Periodicity, linearity and symmetry",
+          "Circular convolution"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "DFT Properties and FFT",
+        "hours": null,
+        "topics": [
+          "Time reversal and circular shifts",
+          "Multiplication of sequences",
+          "Parseval's theorem",
+          "Linear filtering with the DFT",
+          "Direct computation",
+          "Radix-2 decimation-in-time FFT"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Design of FIR Filters",
+        "hours": null,
+        "topics": [
+          "Characteristics of practical filters",
+          "Symmetric and antisymmetric FIR filters",
+          "Rectangular and Bartlett windows",
+          "Hanning, Hamming and Blackman windows",
+          "Direct and cascade forms"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Design of IIR Filters",
+        "hours": null,
+        "topics": [
+          "Bilinear transformation",
+          "Low-pass prototype",
+          "Normalized Butterworth functions",
+          "Frequency warping",
+          "Digital Butterworth low-pass and high-pass design",
+          "Direct form I and II"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC503": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Bandpass Signals and AWGN Channels",
+        "hours": null,
+        "topics": [
+          "Hilbert transform",
+          "Pre-envelope and complex envelope",
+          "Canonical representation",
+          "Geometric representation of signals",
+          "Gram-Schmidt procedure",
+          "ML decoding",
+          "Correlation receiver",
+          "Matched filter receiver"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Digital Modulation Techniques",
+        "hours": null,
+        "topics": [
+          "BPSK",
+          "QPSK",
+          "M-ary PSK",
+          "M-ary QAM",
+          "BFSK with coherent detection",
+          "Noncoherent BFSK",
+          "Differential PSK",
+          "Error probabilities"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Information Theory",
+        "hours": null,
+        "topics": [
+          "Entropy",
+          "Source coding theorem",
+          "Lossless data compression",
+          "Discrete memoryless channels",
+          "Mutual information",
+          "Channel capacity",
+          "Channel coding theorem",
+          "Information capacity law"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Block and Cyclic Codes",
+        "hours": null,
+        "topics": [
+          "Forward error correction",
+          "Linear block codes",
+          "Syndrome decoding",
+          "Minimum distance",
+          "Hamming codes",
+          "Cyclic codes",
+          "Generator and parity check polynomials",
+          "Encoding and syndrome computation"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Convolutional Codes",
+        "hours": null,
+        "topics": [
+          "Convolutional encoder",
+          "Code tree",
+          "Trellis and state graphs",
+          "Recursive systematic codes",
+          "Maximum likelihood decoding",
+          "Viterbi algorithm"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC515A": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to AI and Agents",
+        "hours": null,
+        "topics": [
+          "What AI is",
+          "Foundations and history",
+          "Agents and environments",
+          "Rationality",
+          "Nature of environments",
+          "Structure of agents"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Problem Solving",
+        "hours": null,
+        "topics": [
+          "Problem-solving agents",
+          "Example problems",
+          "Searching for solutions",
+          "Breadth-first search",
+          "Depth-first search",
+          "Iterative deepening search"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Informed Search and Logic",
+        "hours": null,
+        "topics": [
+          "Heuristic functions",
+          "Greedy best-first search",
+          "A* search",
+          "Knowledge-based agents",
+          "Wumpus world",
+          "Propositional logic",
+          "Reasoning patterns"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Machine Learning and Concept Learning",
+        "hours": null,
+        "topics": [
+          "What machine learning is",
+          "Types and challenges",
+          "Designing learning systems",
+          "Find-S",
+          "Version spaces",
+          "Candidate elimination",
+          "Inductive bias"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Machine Learning Project and Classification",
+        "hours": null,
+        "topics": [
+          "Working with real data",
+          "Preparing data",
+          "Selecting and training a model",
+          "Fine tuning",
+          "MNIST and binary classifier",
+          "Performance measures",
+          "Multiclass classification",
+          "Error analysis"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC515B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Logic Design and Threshold Logic",
+        "hours": null,
+        "topics": [
+          "Design with logic gates",
+          "NAND and NOR circuits",
+          "High-speed adders",
+          "MOS transistors and gates",
+          "Threshold element",
+          "Unate functions",
+          "Realization of threshold functions"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Testing of Combinational Circuits",
+        "hours": null,
+        "topics": [
+          "Fault models",
+          "Structural testing",
+          "IDDQ testing",
+          "Delay fault testing",
+          "Synthesis for testability",
+          "Testing for nanotechnologies"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Finite-State Machines",
+        "hours": null,
+        "topics": [
+          "Finite-state model",
+          "Memory elements and excitation functions",
+          "Synthesis of synchronous circuits",
+          "Iterative networks",
+          "State equivalence",
+          "Machine minimization",
+          "Incompletely specified machines"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Asynchronous Circuits and Machine Structure",
+        "hours": null,
+        "topics": [
+          "Modes of operation",
+          "Hazards",
+          "Fundamental-mode circuits",
+          "State assignment with partitions",
+          "Closed partitions",
+          "Output dependency",
+          "State splitting",
+          "Implication graph"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Memory and Information Losslessness",
+        "hours": null,
+        "topics": [
+          "Finite-memory machines",
+          "Definite machines",
+          "Memory span with output sequences",
+          "Information-lossless machines"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC515C": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Software Engineering, Classes and Pointers",
+        "hours": null,
+        "topics": [
+          "Software life cycle",
+          "Development phases",
+          "Classes",
+          "Inheritance",
+          "Polymorphism",
+          "Templates",
+          "Pointers and classes",
+          "Virtual functions",
+          "Abstract classes",
+          "Array-based lists"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Linked Lists and Stacks",
+        "hours": null,
+        "topics": [
+          "Linked list as an ADT",
+          "Ordered and unordered lists",
+          "Doubly linked lists",
+          "Stacks as arrays",
+          "Linked stacks"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Queues, Searching and Sorting",
+        "hours": null,
+        "topics": [
+          "Queue operations",
+          "Queues as arrays",
+          "Linked queues",
+          "STL queue",
+          "Priority queues",
+          "Simulation",
+          "Search algorithms",
+          "Hashing",
+          "Selection, insertion and Shell sort"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Binary Trees and B-Trees",
+        "hours": null,
+        "topics": [
+          "Binary tree traversal",
+          "Binary search trees",
+          "Analysis",
+          "Non-recursive traversal",
+          "AVL trees",
+          "B-trees"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Graphs",
+        "hours": null,
+        "topics": [
+          "Definitions and notation",
+          "Graph representation",
+          "Graph traversals",
+          "Shortest path algorithm",
+          "Minimum spanning tree",
+          "Topological order",
+          "Euler circuits"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC515D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Satellite Orbits",
+        "hours": null,
+        "topics": [
+          "Basic principles",
+          "Orbital parameters",
+          "Injection velocity and trajectory",
+          "Types of orbits",
+          "Perturbations",
+          "Stabilization",
+          "Eclipses",
+          "Look angles"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Satellite Subsystem and Earth Station",
+        "hours": null,
+        "topics": [
+          "Power supply",
+          "Attitude and orbit control",
+          "Tracking, telemetry and command",
+          "Payload",
+          "Types of earth station",
+          "Architecture",
+          "Hardware",
+          "Satellite tracking"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Communication Satellites",
+        "hours": null,
+        "topics": [
+          "Applications",
+          "Frequency bands",
+          "Payloads",
+          "Satellite and terrestrial networks",
+          "Satellite telephony",
+          "Satellite television and radio",
+          "Regional and national systems"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Optical Fibers",
+        "hours": null,
+        "topics": [
+          "Modes and configurations",
+          "Mode theory",
+          "Single-mode fibers",
+          "Fiber materials",
+          "Absorption",
+          "Scattering losses",
+          "Bending loss",
+          "Modal, group and material dispersion"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Optical Sources, Detectors and WDM",
+        "hours": null,
+        "topics": [
+          "LED structures",
+          "Quantum efficiency",
+          "Laser diodes",
+          "Rate equations",
+          "Pin photodetector",
+          "Avalanche photodiode",
+          "WDM",
+          "Isolators and circulators",
+          "Fiber grating filters"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC601": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Embedded Systems",
+        "hours": null,
+        "topics": [
+          "Embedded and general computing systems",
+          "Classification",
+          "Application areas",
+          "Microprocessor and microcontroller",
+          "RISC and CISC",
+          "Harvard and Von Neumann",
+          "Memory",
+          "Sensors and actuators",
+          "Communication interfaces"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Embedded System Design Concepts",
+        "hours": null,
+        "topics": [
+          "Characteristics",
+          "Operational quality attributes",
+          "Non-operational quality attributes",
+          "Application and domain specific systems",
+          "Hardware software co-design",
+          "Firmware design"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "RTOS and Development Environment",
+        "hours": null,
+        "topics": [
+          "Operating system basics",
+          "Tasks, processes and threads",
+          "Preemptive scheduling",
+          "Task communication",
+          "Racing and deadlock",
+          "Choosing an RTOS",
+          "Integration and testing"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "ARM Embedded Systems",
+        "hours": null,
+        "topics": [
+          "RISC and ARM design philosophy",
+          "AMBA bus",
+          "Embedded system software",
+          "ARM core dataflow",
+          "Registers",
+          "Program status register",
+          "Pipeline",
+          "Exceptions and interrupts",
+          "Core extensions"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "ARM Instruction Set",
+        "hours": null,
+        "topics": [
+          "Data processing instructions",
+          "Load and store instructions",
+          "Software interrupt",
+          "Program status register instructions",
+          "Loading constants",
+          "ARMv5E extensions",
+          "Conditional execution"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC602": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to CMOS Circuits",
+        "hours": null,
+        "topics": [
+          "MOS transistors",
+          "MOS transistor switches",
+          "CMOS logic",
+          "Circuit representations",
+          "CMOS and nMOS compared"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "MOS Transistor Theory",
+        "hours": null,
+        "topics": [
+          "nMOS and pMOS enhancement transistors",
+          "Threshold voltage",
+          "Body effect",
+          "Device equations",
+          "CMOS inverter DC characteristics",
+          "Noise margin",
+          "Transmission gate",
+          "Latch-up"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "CMOS Process and Performance",
+        "hours": null,
+        "topics": [
+          "Silicon semiconductor technology",
+          "Layout design rules",
+          "Resistance and capacitance estimation",
+          "Switching characteristics",
+          "Transistor sizing",
+          "Power consumption",
+          "Charge sharing",
+          "Scaling",
+          "Yield"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Circuit and Logic Design",
+        "hours": null,
+        "topics": [
+          "Complementary logic",
+          "Pseudo-nMOS logic",
+          "Dynamic CMOS logic",
+          "Clocked CMOS logic",
+          "Cascade voltage switch logic",
+          "Pass transistor logic",
+          "Layout of logic gates",
+          "I/O pads"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Sequential Circuits and Testing",
+        "hours": null,
+        "topics": [
+          "Bistable elements",
+          "SR latch",
+          "Clocked latch and flip-flop",
+          "Clocked JK latch",
+          "Design styles",
+          "Testing"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC613B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Classical Encryption and Block Ciphers",
+        "hours": null,
+        "topics": [
+          "Symmetric cipher model",
+          "Substitution techniques",
+          "Block cipher structure",
+          "AES cipher",
+          "Block cipher modes of operation"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Number Theory and Finite Fields",
+        "hours": null,
+        "topics": [
+          "Divisibility and division algorithm",
+          "Euclidean algorithm",
+          "Modular arithmetic",
+          "Groups, rings and fields",
+          "GF(p)",
+          "Polynomial arithmetic",
+          "Fields of the form GF(2^m)"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Asymmetric Ciphers",
+        "hours": null,
+        "topics": [
+          "Prime numbers",
+          "Fermat's and Euler's theorems",
+          "Discrete logarithm",
+          "Public-key cryptosystems",
+          "RSA algorithm",
+          "Diffie-Hellman key exchange",
+          "Elliptic curve cryptography"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Hash Functions and MAC",
+        "hours": null,
+        "topics": [
+          "Applications of hash functions",
+          "Two simple hash functions",
+          "Requirements and security",
+          "Hash from cipher block chaining",
+          "SHA-512",
+          "Message authentication functions",
+          "HMAC"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Digital Signatures and Key Distribution",
+        "hours": null,
+        "topics": [
+          "Digital signatures",
+          "NIST digital signature algorithm",
+          "Elliptic curve digital signature algorithm",
+          "Symmetric key distribution",
+          "Distribution of public keys"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC613C": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Digital Image Fundamentals",
+        "hours": null,
+        "topics": [
+          "Origins and uses of image processing",
+          "Fundamental steps",
+          "Components of a system",
+          "Visual perception",
+          "Image sensing and acquisition",
+          "Sampling and quantization",
+          "Relationships between pixels"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Image Transforms",
+        "hours": null,
+        "topics": [
+          "Two-dimensional orthogonal transforms",
+          "Unitary transforms and properties",
+          "Two-dimensional DFT",
+          "Cosine transform",
+          "Haar transform"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Spatial Domain Processing",
+        "hours": null,
+        "topics": [
+          "Intensity transformations",
+          "Histogram processing",
+          "Fundamentals of spatial filtering",
+          "Smoothing filters",
+          "Sharpening filters"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Frequency Domain and Colour",
+        "hours": null,
+        "topics": [
+          "Filtering in the frequency domain",
+          "Image smoothing",
+          "Image sharpening",
+          "Colour fundamentals",
+          "Colour models",
+          "Pseudo-colour processing"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Image Restoration",
+        "hours": null,
+        "topics": [
+          "Degradation and restoration model",
+          "Noise models",
+          "Noise-only restoration",
+          "Frequency domain filtering",
+          "Inverse filtering",
+          "Wiener filtering"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC613D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Programmable Logic Devices",
+        "hours": null,
+        "topics": [
+          "Hazards in combinational circuits",
+          "Overview of programmable logic",
+          "Simple PLDs",
+          "Complex PLDs",
+          "Field-programmable gate arrays"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Digital Design Examples",
+        "hours": null,
+        "topics": [
+          "BCD to 7-segment decoder",
+          "BCD adder",
+          "Traffic light controller",
+          "Synchronization and debouncing",
+          "Shift-and-add multiplier",
+          "Array multiplier",
+          "Signed multiplier",
+          "Keypad scanner"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "SM Charts and Microprogramming",
+        "hours": null,
+        "topics": [
+          "State machine charts",
+          "Deriving SM charts",
+          "Binary multiplier",
+          "Dice game",
+          "Realization of SM charts",
+          "Microprogramming",
+          "Linked state machines"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Floating-Point Arithmetic and Verilog Topics",
+        "hours": null,
+        "topics": [
+          "Representation of floating-point numbers",
+          "Multiplication and addition",
+          "Multivalued logic",
+          "Built-in and user-defined primitives",
+          "SRAM model",
+          "Rise and fall delays"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Designing with FPGAs",
+        "hours": null,
+        "topics": [
+          "Implementing functions",
+          "Shannon's decomposition",
+          "Carry chains",
+          "Cascade chains",
+          "Logic blocks in commercial FPGAs",
+          "Dedicated multipliers",
+          "FPGA capacity",
+          "Design translation"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC701": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Microwave Sources and Transmission Lines",
+        "hours": null,
+        "topics": [
+          "Gunn diode",
+          "Microwave frequencies and devices",
+          "Transmission line equations",
+          "Reflection and transmission coefficients",
+          "Standing wave ratio",
+          "Smith chart",
+          "Single stub matching"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Microwave Networks and Passive Devices",
+        "hours": null,
+        "topics": [
+          "S-matrix of multi-port networks",
+          "Coaxial connectors",
+          "Attenuators",
+          "Phase shifters",
+          "Waveguide tees",
+          "Magic tee",
+          "Circulator",
+          "Isolator"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Strip Lines and Antenna Basics",
+        "hours": null,
+        "topics": [
+          "Microstrip lines",
+          "Parallel strip lines",
+          "Antenna patterns",
+          "Beam area and efficiency",
+          "Directivity and gain",
+          "Antenna aperture",
+          "Radio communication link",
+          "Field zones"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Arrays and Electric Dipole",
+        "hours": null,
+        "topics": [
+          "Point sources",
+          "Power theorem",
+          "Arrays of two isotropic sources",
+          "Pattern multiplication",
+          "Linear arrays",
+          "Short dipole fields",
+          "Radiation resistance",
+          "Thin linear antenna"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Loop, Horn and Other Antennas",
+        "hours": null,
+        "topics": [
+          "Small loop",
+          "Loop and dipole compared",
+          "Radiation resistance of a loop",
+          "Horn antennas",
+          "Yagi-Uda array",
+          "Parabolic reflector",
+          "Microstrip antennas"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC702": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Network Models and Data Link Basics",
+        "hours": null,
+        "topics": [
+          "Data communication",
+          "Types of networks",
+          "TCP/IP protocol suite",
+          "Encapsulation",
+          "OSI model",
+          "Nodes and links",
+          "Link layer addressing",
+          "ARP"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Data Link Control and LANs",
+        "hours": null,
+        "topics": [
+          "Framing",
+          "Flow and error control",
+          "ALOHA",
+          "CSMA, CSMA/CD and CSMA/CA",
+          "Hubs and switches",
+          "Virtual LANs",
+          "Standard Ethernet",
+          "Wireless LAN"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Network Layer",
+        "hours": null,
+        "topics": [
+          "Packetizing, routing and forwarding",
+          "Datagram and virtual circuit approaches",
+          "IPv4 addresses",
+          "DHCP",
+          "NAT",
+          "IP datagram and fragmentation",
+          "IPv6",
+          "Distance vector, link state and path vector routing"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Transport Layer",
+        "hours": null,
+        "topics": [
+          "Transport services",
+          "Simple and stop-and-wait protocols",
+          "Go-Back-N",
+          "Selective repeat",
+          "UDP",
+          "TCP services and features",
+          "TCP connection",
+          "Error control",
+          "Congestion control"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Application Layer",
+        "hours": null,
+        "topics": [
+          "Application layer paradigms",
+          "HTTP",
+          "FTP",
+          "Electronic mail",
+          "Domain name system",
+          "Quality of service"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC703": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Wireless Channel",
+        "hours": null,
+        "topics": [
+          "Wireless communication environment",
+          "Modelling of wireless systems",
+          "Rayleigh fading",
+          "Delay spread",
+          "Coherence bandwidth",
+          "ISI",
+          "Doppler fading",
+          "Coherence time"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "CDMA and OFDM",
+        "hours": null,
+        "topics": [
+          "CDMA mechanism",
+          "PN sequences",
+          "Correlation properties",
+          "Advantages of CDMA",
+          "Multicarrier basics",
+          "OFDM",
+          "MIMO-OFDM",
+          "Peak to average power ratio",
+          "SC-FDMA"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Evolution of Cellular Technologies",
+        "hours": null,
+        "topics": [
+          "First generation systems",
+          "GSM",
+          "3G systems",
+          "Key features of LTE",
+          "LTE network architecture",
+          "Multiple access for OFDM",
+          "OFDMA",
+          "SC-FDMA"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "MIMO Communications",
+        "hours": null,
+        "topics": [
+          "MIMO system model",
+          "Zero forcing receiver",
+          "MMSE receiver",
+          "Singular value decomposition",
+          "MIMO capacity",
+          "Alamouti code",
+          "V-BLAST",
+          "Beamforming"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "LTE Channel Structure",
+        "hours": null,
+        "topics": [
+          "LTE design principles",
+          "Network architecture",
+          "Radio interface protocols",
+          "Logical, transport and physical channels",
+          "Channel mapping",
+          "Downlink OFDMA resources",
+          "Uplink SC-FDMA resources"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC714A": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to ASICs",
+        "hours": null,
+        "topics": [
+          "Full custom, semi-custom and programmable ASICs",
+          "ASIC design flow",
+          "Cell libraries",
+          "Data path elements",
+          "Carry skip, save and select adders",
+          "Booth multiplier",
+          "I/O cells"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Library Design and Programmable Cells",
+        "hours": null,
+        "topics": [
+          "Logical effort",
+          "Predicting delay",
+          "Multi-stage cells",
+          "Optimum number of stages",
+          "Actel ACT modules",
+          "Xilinx LCA",
+          "Altera FLEX and MAX",
+          "I/O blocks"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Design Entry and Partitioning",
+        "hours": null,
+        "topics": [
+          "Schematic entry",
+          "Hierarchical design",
+          "Netlist",
+          "Physical design",
+          "Estimating ASIC size",
+          "Constructive partitioning",
+          "KL, FM and look-ahead algorithms"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Floor Planning and Placement",
+        "hours": null,
+        "topics": [
+          "Goals and objectives",
+          "Measurement of delay",
+          "Channel definition",
+          "Power and clock planning",
+          "Min-cut placement",
+          "Iterative improvement",
+          "Time-driven placement"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Routing",
+        "hours": null,
+        "topics": [
+          "Global routing methods",
+          "Back-annotation",
+          "Detailed routing",
+          "Channel density",
+          "Left-edge algorithm",
+          "Area and multilevel routing",
+          "Circuit extraction and DRC"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC714B": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Computer Security Basics",
+        "hours": null,
+        "topics": [
+          "Need for security",
+          "Security approaches",
+          "Principles of security",
+          "Types of attacks",
+          "Security services and mechanisms",
+          "Model for network security"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Malicious Logic and Vulnerabilities",
+        "hours": null,
+        "topics": [
+          "Trojan horses",
+          "Computer viruses",
+          "Computer worms",
+          "Defences",
+          "Penetration studies",
+          "Vulnerability classification",
+          "Frameworks"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Auditing and Intrusion Detection",
+        "hours": null,
+        "topics": [
+          "Anatomy of an auditing system",
+          "Designing an auditing system",
+          "Auditing mechanisms",
+          "Audit browsing",
+          "Intrusion detection models",
+          "Architecture",
+          "Intrusion response"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Network and System Security",
+        "hours": null,
+        "topics": [
+          "Policy development",
+          "Network organization",
+          "Network flooding",
+          "Anticipating attacks",
+          "Users and authentication",
+          "Processes",
+          "Files"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "User and Program Security",
+        "hours": null,
+        "topics": [
+          "User policy and access",
+          "Files and devices",
+          "Electronic communications",
+          "Program requirements and policy",
+          "Design",
+          "Refinement and implementation"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC714C": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Automotive Fundamentals and Engine Control",
+        "hours": null,
+        "topics": [
+          "Evolution of automotive electronics",
+          "Engine and four stroke cycle",
+          "Ignition system",
+          "Drive train",
+          "Brakes and steering",
+          "Exhaust emissions and fuel economy",
+          "Engine mapping",
+          "Electronic fuel control"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Automotive Sensors and Actuators",
+        "hours": null,
+        "topics": [
+          "Airflow rate sensor",
+          "MAP sensor",
+          "Crankshaft position sensors",
+          "Throttle angle sensor",
+          "Coolant temperature sensor",
+          "Oxygen sensor",
+          "Knock sensor",
+          "Fuel injector",
+          "EGR actuator"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Digital Engine Control",
+        "hours": null,
+        "topics": [
+          "Fuel control modes",
+          "EGR control",
+          "Electronic ignition control",
+          "Integrated engine control",
+          "Evaporative emissions",
+          "System diagnostics",
+          "Control units and software"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Automotive Networking and Motion Control",
+        "hours": null,
+        "topics": [
+          "Bus systems",
+          "CAN and LIN",
+          "MOST, Bluetooth and FlexRay",
+          "Diagnostic interfaces",
+          "Cruise control",
+          "Throttle actuator",
+          "Antilock brake system"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Automotive Diagnostics and Future Systems",
+        "hours": null,
+        "topics": [
+          "Timing light",
+          "Engine analyzer",
+          "On-board and off-board diagnostics",
+          "Expert systems",
+          "Occupant protection",
+          "Alternative fuel engines",
+          "Electric and hybrid vehicles",
+          "Future automotive electronics"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BEC714D": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Radar and the Radar Equation",
+        "hours": null,
+        "topics": [
+          "Basic radar",
+          "Radar block diagram",
+          "Radar frequencies and applications",
+          "Detection in noise",
+          "Receiver noise and SNR",
+          "Integration of pulses",
+          "Radar cross section",
+          "Pulse repetition frequency",
+          "System losses"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "MTI, Pulse Doppler and Tracking Radar",
+        "hours": null,
+        "topics": [
+          "Doppler and MTI radar",
+          "Delay-line cancelers",
+          "Moving target detector",
+          "Pulse Doppler radar",
+          "Monopulse tracking",
+          "Conical scanning",
+          "Sequential lobing",
+          "Tracking in range"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Radar Signals, Clutter and Propagation",
+        "hours": null,
+        "topics": [
+          "Basic radar measurements",
+          "Accuracy",
+          "Surface clutter equation",
+          "Land and sea clutter",
+          "Scattering from flat and round earth",
+          "Atmospheric refraction"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Transmitters and Receivers",
+        "hours": null,
+        "topics": [
+          "Linear beam power tubes",
+          "Solid state RF sources",
+          "Receiver noise figure",
+          "Superheterodyne receiver",
+          "Duplexer"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "SAR, OTHR and Secondary Radar",
+        "hours": null,
+        "topics": [
+          "Synthetic aperture radar",
+          "SAR resolution and signal processing",
+          "Over-the-horizon radar",
+          "Ionospheric effects",
+          "Secondary surveillance radar",
+          "Deficiencies and solutions"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
   }
 }
