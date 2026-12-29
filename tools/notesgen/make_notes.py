@@ -730,9 +730,9 @@ def inline_code(l):
     return fix_glyphs(re.sub(r'(^ +| {2,})', lambda m: '&nbsp;' * len(m.group()), t), 'Mono')
 
 
-def list_items(lines):
+def list_items(lines, start=1):
     """Turn panel/list lines into Paragraphs (bullets, numbers, text)."""
-    out, n = [], 0
+    out, n = [], start - 1
     for kind, text in lines:
         if kind == 'b':
             out.append(Paragraph(inline(text), S['bullet'], bulletText='•'))
@@ -903,7 +903,8 @@ def build(src, out):
             flush(); block = []
             while i < len(lines) and lines[i].strip() and (lines[i].strip().startswith('- ') or re.match(r'^\d+\.\s', lines[i].strip()) or lines[i].startswith('  ')):
                 block.append(lines[i]); i += 1
-            items = list_items(gather_list(block))
+            first = re.match(r'^\s*(\d+)\.\s', block[0])   # steps go on counting after a formula box
+            items = list_items(gather_list(block), int(first.group(1)) if first else 1)
             keep(story, sum(height(f) + 4 for f in items[:2]), 1000)   # the lead-in line stays with its list
             story += items; story.append(Spacer(1, 4))
             continue

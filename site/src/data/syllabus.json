@@ -30046,5 +30046,78 @@
     ],
     "objectives": [],
     "outcomes": []
+  },
+  "BAIL504": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Tableau Basics (Experiments 1 to 4)",
+        "hours": null,
+        "topics": [
+          "Tableau workspace and terminology",
+          "Connecting to files and databases",
+          "Tableau joins",
+          "Formatting, filters, calculated fields and parameters",
+          "Dashboards, containers and action filters",
+          "Storytelling"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Power BI Basics (Experiments 5 to 8)",
+        "hours": null,
+        "topics": [
+          "Components of Power BI and flow of work",
+          "Power BI Desktop: five main areas",
+          "Querying data from CSV and Excel",
+          "Cleaning and transforming in the Query Editor",
+          "Reports, chart types and formatting",
+          "Filters and dashboards in Power BI"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Analysis of a Sales Dataset (Experiment 9)",
+        "hours": null,
+        "topics": [
+          "Choropleth map of the highest revenue state",
+          "Line chart of revenue by month",
+          "Bins of size 10 for age",
+          "Donut chart with a zero axis",
+          "Butterfly chart of female and male revenue",
+          "Average revenue per state",
+          "Sales dashboard"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Analysis of a GDP Dataset (Experiment 10)",
+        "hours": null,
+        "topics": [
+          "Symbol map with latitude and longitude",
+          "Bar graph of the GDP of Belgium",
+          "Pie chart of the GDP in 2010",
+          "Bhutan and Costa Rica compared",
+          "Scatter plot and circle views",
+          "Interactive dashboard"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Analysis of HR and Amazon Prime Datasets (Experiments 11 and 12)",
+        "hours": null,
+        "topics": [
+          "KPIs and attrition rate",
+          "Lollipop chart and pie chart",
+          "Highlight table of job satisfaction",
+          "Multiple donut charts",
+          "Movies and TV shows: donut and area charts",
+          "Top 10 genres and map by country",
+          "Text sheet and dashboard"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
   }
 }
