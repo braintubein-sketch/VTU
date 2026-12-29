@@ -92,6 +92,17 @@ test('every browser is counted once in the total', async (t) => {
   assert.deepEqual(await (await fetch(`${s.url}/api/students`)).json(), { students: 42 });
 });
 
+test('a browser that comes back is never counted twice', async (t) => {
+  const s = await start(t, { students: { saved: 7 } });
+  const first = 'ab'.repeat(12); // kept in the browser, the same in all its tabs
+  const [a, b] = await Promise.all([come(s, 1, { first }), come(s, 2, { first })]); // two tabs at the same moment
+  assert.deepEqual([a.total, b.total].sort(), [8, 8]);
+  assert.equal((await come(s, 9, { first })).total, 8); // the answer got lost and the student came back much later
+  assert.equal((await come(s, 10, { card: a.card })).total, 8); // every later visit
+  assert.equal((await come(s, 11, { first: 'cd'.repeat(12) })).total, 9); // somebody else
+  assert.equal((await come(s, 12, { first: 'cd'.repeat(20) })).total, 9);
+});
+
 test('the total comes back after a restart, and is never too high', async (t) => {
   const secret = 'the same key';
   const a = await start(t, { students: { secret, saved: 100 } });

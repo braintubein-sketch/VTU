@@ -11,15 +11,16 @@ import { SITE } from '../config';
 </p>
 
 <script>
-  import { keep, robot, tellServer } from '../lib/visit';
+  import { keep, robot, tellServer, visit } from '../lib/visit';
   const box = document.querySelector<HTMLElement>('[data-live]')!;
   const off = box.querySelector<HTMLElement>('[data-live-off]')!, on = box.querySelector<HTMLElement>('[data-live-on]')!;
   const online = box.querySelector<HTMLElement>('[data-live-online]')!, reading = box.querySelector<HTMLElement>('[data-live-notes]')!, total = box.querySelector<HTMLElement>('[data-live-total]')!;
   const onNotes = !!document.querySelector('[data-reader], #notes');
 
-  // Kept in this browser, so that it is counted once: 'new' until the server has counted it, then the server's card with the total
+  // Kept in this browser, so that it is counted once, however often it comes back: 'new.' with a random number until the
+  // server has counted it (the server counts that number once, also from two tabs), then the server's card with the total
   const card = (v?: string) => { try { if (v) localStorage.setItem('vtustar-card', v); return localStorage.getItem('vtustar-card'); } catch { return null; } };
-  if (!card()) card('new');
+  if (!card() || card() === 'new') card(`new.${visit}`);
 
   // Home page: the last total this browser knows stands there until the new one arrives
   const big = document.querySelector<HTMLElement>('[data-visitors]');
@@ -50,7 +51,7 @@ import { SITE } from '../config';
     sent = Date.now();
     const mine = card();
     try {
-      const c = await tellServer('live', { notes: onNotes, ...(mine === 'new' ? { first: true } : mine ? { card: mine } : {}) });
+      const c = await tellServer('live', { notes: onNotes, ...(mine?.startsWith('new.') ? { first: mine.slice(4) } : mine ? { card: mine } : {}) });
       if (mine) card(c.card);
       if (big) big.hidden = false;
       show(c); keep('live-last', JSON.stringify({ ...c, at: Date.now() }));

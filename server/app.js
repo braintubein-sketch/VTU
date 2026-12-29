@@ -87,6 +87,7 @@ const ours = (given, right) => given.length === right.length && timingSafeEqual(
 function studentTotal({ saved = 0, secret = randomBytes(32), perAddress = 300, clock = Date.now } = {}) {
   const run = randomBytes(4).toString('hex'); // this start of the server
   const sign = signer(secret, 'students'), share = dailyShare(perAddress, clock);
+  const counted = new Set(); // the first-visit numbers of browsers already counted: two tabs or a lost answer count once
   let before = saved, now = 0;
   const total = () => before + now;
   return {
@@ -96,7 +97,12 @@ function studentTotal({ saved = 0, secret = randomBytes(32), perAddress = 300, c
       const m = /^((\d{1,9})\.([0-9a-f]{8}))\.([0-9a-f]{32})$/.exec(card);
       if (m && m[3] !== run && ours(m[4], sign(m[1]))) before = Math.max(before, Number(m[2]));
     },
-    add: (address) => { if (share(address)) now += 1; }
+    add: (address, browser) => {
+      if (browser && counted.has(browser)) return;
+      if (!share(address)) return;
+      now += 1;
+      if (browser && counted.size < 50_000) counted.add(browser);
+    }
   };
 }
 
@@ -160,7 +166,8 @@ function createApp({ send, ready = () => true, perHour = 10, perDay = 90, sites 
     if (!isVisit(id)) return say(res, 400, 'Not a visit.');
     const { known, ...here } = count(id, notes === true);
     if (typeof card === 'string') all.show(card);
-    if (first === true && !known) all.add(visitor(req));
+    if (isVisit(first)) all.add(visitor(req), first);
+    else if (first === true && !known) all.add(visitor(req)); // pages opened before this was added
     res.set('Cache-Control', 'no-store').json({ ...here, total: all.total(), card: all.card() });
   });
 
