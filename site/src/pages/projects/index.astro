@@ -32,7 +32,7 @@ const rows = [
             <thead><tr><th></th><th>Software</th><th>Hardware + parts</th></tr></thead>
             <tbody>{rows.map(([n, s, h]) => <tr><th>{n}</th><td>{rupees(s)}</td><td>{rupees(h)}</td></tr>)}</tbody>
           </table>
-          <p>The price is for the whole team. We confirm the price, the contents and the delivery time by email before you pay. No payment is taken on this website.</p>
+          <p>The price is for the whole team. We confirm the price, the contents and the delivery time by email before you pay. No payment is taken on this website. The pictures are drawings of the idea.</p>
         </div>
         <div class="card">
           <h2>What you get</h2>
@@ -64,6 +64,7 @@ const rows = [
           <div class="kit-grid">
             {d.projects.map((p) => (
               <article class="card kit" data-kit={p.size}>
+                <img src={`/projects/art/${p.id}.svg`} alt={`Drawing of the project ${p.title}`} width="320" height="180" loading="lazy" decoding="async" />
                 <div class="kit-top">
                   <span class:list={['badge', p.size === 'mini' ? 'badge-green' : 'badge-brand']}>{p.size === 'mini' ? 'Mini' : 'Major'}</span>
                   <b>{rupees(p.price)}</b>
@@ -132,7 +133,8 @@ const rows = [
   .kit-domain h2 :global(svg) { display: inline-block; color: var(--brand); vertical-align: -3px; margin-right: 4px; }
   .kit-domain h2 small { display: inline-block; margin-left: 6px; font-size: 0.82rem; font-weight: 500; color: var(--muted); }
   .kit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .kit { padding: 14px; display: flex; flex-direction: column; }
+  .kit { padding: 14px; display: flex; flex-direction: column; overflow: hidden; }
+  .kit img { display: block; width: calc(100% + 28px); max-width: none; height: auto; aspect-ratio: 16 / 9; margin: -14px -14px 12px; background: var(--surface-2); }
   .kit-top { display: flex; justify-content: space-between; align-items: center; }
   .kit h3 { font-size: 1rem; margin: 9px 0 4px; }
   .kit p { font-size: 0.88rem; line-height: 1.45; }
