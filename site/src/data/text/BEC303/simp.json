@@ -1,0 +1,237 @@
+[
+ {
+  "title": "Module 1: Transistor Biasing, AC Models, Voltage Amplifiers and CC Amplifiers",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Voltage Divider Bias, Load Line and Q Point",
+    "q": "Explain voltage divider bias. Do the approximate and the accurate analysis, and draw the load line with the Q point.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Two-Supply Emitter Bias and Other Types of Bias",
+    "q": "Explain two-supply emitter bias and the other types of bias. Compare their stability.",
+    "page": 6
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Base-Biased and Emitter-Biased Amplifiers",
+    "q": "Explain the base-biased amplifier and the emitter-biased amplifier with circuits and waveforms.",
+    "page": 7
+   },
+   {
+    "id": "m1-q4",
+    "topic": "AC Emitter Resistance and the Two Transistor Models",
+    "q": "Explain small-signal operation, the ac beta and the ac resistance of the emitter diode. Explain the T model and the π model.",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "H Parameters and R Parameters",
+    "q": "Explain the h parameters of a transistor and their relation to the r parameters.",
+    "page": 10
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Voltage Gain and Loading Effect",
+    "q": "Derive the voltage gain of a CE amplifier with both models. Explain the loading effect of the input impedance.",
+    "page": 11
+   },
+   {
+    "id": "m1-q7",
+    "topic": "CC Amplifier (Emitter Follower)",
+    "q": "Explain the common-collector amplifier. Derive its voltage gain, input impedance and output impedance.",
+    "page": 12
+   }
+  ]
+ },
+ {
+  "title": "Module 2: MOSFET Biasing and Amplifiers",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Biasing in MOSFET Amplifier Circuits",
+    "q": "Explain biasing by fixing V<sub>GS</sub>, by fixing V<sub>G</sub> with a source resistance, and with a drain-to-gate feedback resistor.",
+    "page": 14
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Small-Signal Operation and Transconductance",
+    "q": "Explain the small-signal operation of a MOSFET amplifier. Derive the drain current, the transconductance and the voltage gain.",
+    "page": 16
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Small-Signal Equivalent Circuits and T Model",
+    "q": "Draw and explain the small-signal equivalent circuit models of the MOSFET and develop the T model.",
+    "page": 17
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Basic Configurations and Characterizing Amplifiers",
+    "q": "Explain the three basic MOSFET amplifier configurations and the parameters used to characterize amplifiers.",
+    "page": 18
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Common-Source Amplifier",
+    "q": "Explain the common-source amplifier. Derive the input resistance, the voltage gain and the output resistance.",
+    "page": 19
+   },
+   {
+    "id": "m2-q6",
+    "topic": "CS Amplifier with Source Resistance",
+    "q": "Explain the common-source amplifier with a source resistance. What does the source resistance change?",
+    "page": 20
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Common-Gate Amplifier and Source Follower",
+    "q": "Explain the common-gate amplifier and the source follower. Derive their voltage gain and resistances.",
+    "page": 21
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Op-Amp Circuits, Oscillators and the 555 Timer",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Summing Amplifier and D/A Converter",
+    "q": "Explain the summing amplifier. Explain the binary-weighted and the R-2R ladder D/A converter.",
+    "page": 23
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Comparators with Zero and Non-Zero Reference",
+    "q": "Explain the comparator with zero reference and with non-zero reference, with transfer characteristics.",
+    "page": 24
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Comparator with Hysteresis (Schmitt Trigger)",
+    "q": "Explain the comparator with hysteresis. Derive the trip points and the hysteresis.",
+    "page": 26
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Theory of Oscillation and Wien-Bridge Oscillator",
+    "q": "Explain the theory of sinusoidal oscillation. Explain the Wien-bridge oscillator and derive its frequency.",
+    "page": 27
+   },
+   {
+    "id": "m3-q5",
+    "topic": "RC Phase-Shift and Crystal Oscillators",
+    "q": "Explain the RC phase-shift oscillator and the crystal oscillator.",
+    "page": 28
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Colpitts and Hartley Oscillators",
+    "q": "Explain the Colpitts and Hartley oscillators with circuits, frequency and starting condition.",
+    "page": 30
+   },
+   {
+    "id": "m3-q7",
+    "topic": "555 Timer: Monostable and Astable Operation",
+    "q": "Explain the functional diagram of the 555 timer. Explain monostable and astable operation with waveforms.",
+    "page": 32
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Negative Feedback and Active Filters",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Negative Feedback and its Four Types",
+    "q": "What is negative feedback? Explain the four types and compare their input and output impedances.",
+    "page": 34
+   },
+   {
+    "id": "m4-q2",
+    "topic": "VCVS Amplifier: Gain and Other Equations",
+    "q": "Derive the voltage gain of a VCVS amplifier. Explain input impedance, output impedance, distortion and bandwidth.",
+    "page": 36
+   },
+   {
+    "id": "m4-q3",
+    "topic": "ICVS, VCIS and ICIS Amplifiers",
+    "q": "Explain the ICVS, VCIS and ICIS amplifiers with circuits and equations.",
+    "page": 37
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Ideal Filter Responses and First-Order Stages",
+    "q": "Explain the ideal responses of the filters. Explain first-order active low-pass and high-pass stages.",
+    "page": 39
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Second-Order VCVS Low-Pass Filters",
+    "q": "Explain the VCVS unity-gain and the equal-component second-order low-pass filters. How does Q set the response?",
+    "page": 41
+   },
+   {
+    "id": "m4-q6",
+    "topic": "VCVS High-Pass Filter",
+    "q": "Explain the VCVS second-order high-pass filters with circuits and equations.",
+    "page": 42
+   },
+   {
+    "id": "m4-q7",
+    "topic": "MFB Bandpass and Bandstop Filters",
+    "q": "Explain the MFB bandpass filter and the bandstop (notch) filter with circuits, responses and equations.",
+    "page": 43
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Power Amplifiers and Thyristors",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Classes of Operation and Two Load Lines",
+    "q": "Classify power amplifiers. Explain the dc and the ac load line and the maximum peak-to-peak output.",
+    "page": 45
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Class A and Class B Operation",
+    "q": "Explain class A operation with the equations of power and efficiency. Explain class B operation.",
+    "page": 47
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Class B Push-Pull Emitter Follower",
+    "q": "Explain the class B push-pull emitter follower and crossover distortion. Show that the largest efficiency is 78.5 %.",
+    "page": 48
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Class C Operation",
+    "q": "Explain the tuned class C amplifier with circuit, waveforms and equations.",
+    "page": 49
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Four-Layer Diode and SCR",
+    "q": "Explain the four-layer diode with the two-transistor model. Explain working and characteristics of the SCR.",
+    "page": 50
+   },
+   {
+    "id": "m5-q6",
+    "topic": "SCR Phase Control, Diac and Triac",
+    "q": "Explain SCR phase control with waveforms. Explain the diac, the triac and a light dimmer.",
+    "page": 52
+   },
+   {
+    "id": "m5-q7",
+    "topic": "IGBT and Other Thyristors",
+    "q": "Explain the IGBT and compare it with MOSFET and BJT. Write short notes on the other thyristors and the UJT.",
+    "page": 53
+   }
+  ]
+ }
+]
