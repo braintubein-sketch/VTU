@@ -1,7 +1,8 @@
-name: Save the number of students
+name: Save the counters
 
 # The free server forgets its numbers when it sleeps. This keeps a copy of the total
-# (how many students have used the website) in the branch "counter"; the server reads it when it starts.
+# (how many students have used the website) and of the downloads of every notes PDF in the branch
+# "counter"; the server reads both when it starts.
 on:
   push:
     branches: [main]
@@ -33,4 +34,19 @@ jobs:
           if [ "$now" -gt "$saved" ]; then
             gh api -X PUT "$FILE" -f branch=counter -f message="Students so far: $now" -f sha="$(jq -r .sha <<< "$old")" \
               -f content="$(printf '{ "students": %d }\n' "$now" | base64 -w0)" --silent
+          fi
+
+      - name: Save the downloads that went up
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: repos/${{ github.repository }}/contents/downloads.json
+        run: |
+          only='with_entries(select((.key | test("^[0-9A-Z]{5,12}/(module-[0-9]{1,2}|simp-questions)$")) and (.value | type == "number" and . > 0 and . == floor)))'
+          curl -fsS --retry 5 --retry-all-errors --max-time 90 https://braintube-api.onrender.com/api/downloads | jq -eS ".files | $only" > now.json
+          gh api "$FILE?ref=counter" > old.json
+          jq -r .content old.json | base64 -d | jq -S . > saved.json
+          jq -sS '.[0] as $a | .[1] as $b | ($a + $b) | with_entries(.value = ([$a[.key], $b[.key]] | max))' saved.json now.json > new.json
+          echo "downloads: $(jq 'add // 0' now.json), saved: $(jq 'add // 0' saved.json)"
+          if ! cmp -s saved.json new.json; then
+            gh api -X PUT "$FILE" -f branch=counter -f message="Downloads so far: $(jq add new.json)" -f sha="$(jq -r .sha old.json)" -f content="$(base64 -w0 new.json)" --silent
           fi
