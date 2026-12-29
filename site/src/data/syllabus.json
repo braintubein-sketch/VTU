@@ -29624,5 +29624,427 @@
       "Explain corrosion of steel in concrete and its control",
       "Determine hardness, dissolved oxygen and COD and explain sensors"
     ]
+  },
+  "1BBEE105": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "DC Circuits, Electrostatics and Electromagnetism",
+        "hours": null,
+        "topics": [
+          "Ohm's law and Kirchhoff's laws",
+          "Series and parallel circuits",
+          "Power and energy",
+          "Coulomb's law",
+          "Parallel plate capacitor",
+          "Energy in a capacitor",
+          "Magnetic circuit",
+          "MMF, reluctance and permeability"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Electromagnetic Induction",
+        "hours": null,
+        "topics": [
+          "Faraday's laws",
+          "Lenz's law",
+          "Dynamically and statically induced EMF",
+          "Self and mutual inductance",
+          "Coefficient of coupling",
+          "Fleming's rules",
+          "Force on a current-carrying conductor"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Single-phase Circuits",
+        "hours": null,
+        "topics": [
+          "Average and RMS value",
+          "Form factor and peak factor",
+          "Phasors",
+          "R-L, R-C and R-L-C circuits",
+          "Real, reactive and apparent power",
+          "Power factor"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Three-phase Circuits",
+        "hours": null,
+        "topics": [
+          "Phase sequence",
+          "Star and delta connections",
+          "Balanced loads",
+          "Power and power factor",
+          "Two-wattmeter method",
+          "Single phase compared with three phase"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Domestic Wiring, Electricity Bill and Safety",
+        "hours": null,
+        "topics": [
+          "Service mains",
+          "Batten, casing and conduit wiring",
+          "Two-way and three-way control",
+          "Sanctioned load and units",
+          "Two-part tariff",
+          "Fuse and MCB",
+          "Electric shock",
+          "Pipe and plate earthing"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "1BBEE205": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "DC Circuits, Electrostatics and Electromagnetism",
+        "hours": null,
+        "topics": [
+          "Ohm's law and Kirchhoff's laws",
+          "Series and parallel circuits",
+          "Power and energy",
+          "Coulomb's law",
+          "Parallel plate capacitor",
+          "Energy in a capacitor",
+          "Magnetic circuit",
+          "MMF, reluctance and permeability"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Electromagnetic Induction",
+        "hours": null,
+        "topics": [
+          "Faraday's laws",
+          "Lenz's law",
+          "Dynamically and statically induced EMF",
+          "Self and mutual inductance",
+          "Coefficient of coupling",
+          "Fleming's rules",
+          "Force on a current-carrying conductor"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Single-phase Circuits",
+        "hours": null,
+        "topics": [
+          "Average and RMS value",
+          "Form factor and peak factor",
+          "Phasors",
+          "R-L, R-C and R-L-C circuits",
+          "Real, reactive and apparent power",
+          "Power factor"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Three-phase Circuits",
+        "hours": null,
+        "topics": [
+          "Phase sequence",
+          "Star and delta connections",
+          "Balanced loads",
+          "Power and power factor",
+          "Two-wattmeter method",
+          "Single phase compared with three phase"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Domestic Wiring, Electricity Bill and Safety",
+        "hours": null,
+        "topics": [
+          "Service mains",
+          "Batten, casing and conduit wiring",
+          "Two-way and three-way control",
+          "Sanctioned load and units",
+          "Two-part tariff",
+          "Fuse and MCB",
+          "Electric shock",
+          "Pipe and plate earthing"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BICOK107": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to the Constitution",
+        "hours": null,
+        "topics": [
+          "Need for a constitution",
+          "Society before and after the constitution",
+          "Making of the constitution",
+          "Role of the Constituent Assembly"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Preamble and Fundamental Rights",
+        "hours": null,
+        "topics": [
+          "Salient features",
+          "Preamble and its key ideas",
+          "Fundamental rights",
+          "Limits on the rights"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Directive Principles, Duties and Union Executive",
+        "hours": null,
+        "topics": [
+          "Directive principles of state policy",
+          "Fundamental duties",
+          "Parliamentary system",
+          "President",
+          "Prime Minister",
+          "Union cabinet"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Parliament and Judiciary",
+        "hours": null,
+        "topics": [
+          "Lok Sabha and Rajya Sabha",
+          "Parliamentary committees",
+          "Parliamentary terms",
+          "Supreme Court and other courts",
+          "Judicial review and activism"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "State Executive, Elections and Emergency",
+        "hours": null,
+        "topics": [
+          "Governor, Chief Minister and state cabinet",
+          "State legislature",
+          "Election Commission",
+          "Electoral process",
+          "Important amendments",
+          "Emergency provisions"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BICOK207": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to the Constitution",
+        "hours": null,
+        "topics": [
+          "Need for a constitution",
+          "Society before and after the constitution",
+          "Making of the constitution",
+          "Role of the Constituent Assembly"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Preamble and Fundamental Rights",
+        "hours": null,
+        "topics": [
+          "Salient features",
+          "Preamble and its key ideas",
+          "Fundamental rights",
+          "Limits on the rights"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Directive Principles, Duties and Union Executive",
+        "hours": null,
+        "topics": [
+          "Directive principles of state policy",
+          "Fundamental duties",
+          "Parliamentary system",
+          "President",
+          "Prime Minister",
+          "Union cabinet"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Parliament and Judiciary",
+        "hours": null,
+        "topics": [
+          "Lok Sabha and Rajya Sabha",
+          "Parliamentary committees",
+          "Parliamentary terms",
+          "Supreme Court and other courts",
+          "Judicial review and activism"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "State Executive, Elections and Emergency",
+        "hours": null,
+        "topics": [
+          "Governor, Chief Minister and state cabinet",
+          "State legislature",
+          "Election Commission",
+          "Electoral process",
+          "Important amendments",
+          "Emergency provisions"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BENGK106": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Communicative English",
+        "hours": null,
+        "topics": [
+          "Process of communication",
+          "Barriers to communication",
+          "Styles and levels",
+          "Interpersonal skills",
+          "Intrapersonal skills"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Introduction to Phonetics",
+        "hours": null,
+        "topics": [
+          "Phonetic transcription",
+          "Consonants and vowels",
+          "Silent letters",
+          "Syllables",
+          "Word accent and intonation",
+          "Spelling rules",
+          "Common pronunciation errors"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Grammar and Vocabulary Part 1",
+        "hours": null,
+        "topics": [
+          "Parts of speech",
+          "Articles and prepositions",
+          "Question tags",
+          "One word substitutes",
+          "Strong and weak forms",
+          "Types of vocabulary"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Grammar and Vocabulary Part 2",
+        "hours": null,
+        "topics": [
+          "Prefixes and suffixes",
+          "Contractions and abbreviations",
+          "Minimal pairs",
+          "Types of tenses",
+          "Sequence of tenses"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Communication Skills for Employment",
+        "hours": null,
+        "topics": [
+          "Oral presentation",
+          "Extempore and public speaking",
+          "Mother tongue influence",
+          "Reading comprehension",
+          "Listening comprehension"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
+  },
+  "BENGK206": {
+    "modules": [
+      {
+        "num": 1,
+        "title": "Introduction to Communicative English",
+        "hours": null,
+        "topics": [
+          "Process of communication",
+          "Barriers to communication",
+          "Styles and levels",
+          "Interpersonal skills",
+          "Intrapersonal skills"
+        ]
+      },
+      {
+        "num": 2,
+        "title": "Introduction to Phonetics",
+        "hours": null,
+        "topics": [
+          "Phonetic transcription",
+          "Consonants and vowels",
+          "Silent letters",
+          "Syllables",
+          "Word accent and intonation",
+          "Spelling rules",
+          "Common pronunciation errors"
+        ]
+      },
+      {
+        "num": 3,
+        "title": "Grammar and Vocabulary Part 1",
+        "hours": null,
+        "topics": [
+          "Parts of speech",
+          "Articles and prepositions",
+          "Question tags",
+          "One word substitutes",
+          "Strong and weak forms",
+          "Types of vocabulary"
+        ]
+      },
+      {
+        "num": 4,
+        "title": "Grammar and Vocabulary Part 2",
+        "hours": null,
+        "topics": [
+          "Prefixes and suffixes",
+          "Contractions and abbreviations",
+          "Minimal pairs",
+          "Types of tenses",
+          "Sequence of tenses"
+        ]
+      },
+      {
+        "num": 5,
+        "title": "Communication Skills for Employment",
+        "hours": null,
+        "topics": [
+          "Oral presentation",
+          "Extempore and public speaking",
+          "Mother tongue influence",
+          "Reading comprehension",
+          "Listening comprehension"
+        ]
+      }
+    ],
+    "objectives": [],
+    "outcomes": []
   }
 }

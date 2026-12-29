@@ -22,6 +22,8 @@ export const SITE = {
   googleVerification: '2z3dNUz6FzmMe0W0c6LFRFhiempB92H8OcAx9VgMDaU',
   // Google AdSense publisher id (also in public/ads.txt)
   adsenseClient: 'ca-pub-2703338145574896',
+  // Pages that only show a PDF have little text: no ads there until AdSense has approved the site, then set this to true
+  adsOnPdfPages: false,
   // Backend that receives contributed notes
   apiBase: 'https://braintube-api.onrender.com',
   vtuSyllabusUrl: 'https://vtu.ac.in/en/b-e-scheme-syllabus/',
