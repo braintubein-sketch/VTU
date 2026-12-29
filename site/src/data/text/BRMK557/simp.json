@@ -1,0 +1,255 @@
+[
+ {
+  "title": "Module 1: Engineering Research and Research Ethics",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Engineering Research, Aims and Objectives",
+    "q": "Define engineering research. Explain the aims and objectives of engineering research.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Developing and Accessing Knowledge",
+    "q": "Explain the three broad categories of developing and accessing knowledge in research, with a diagram.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Types of Engineering Research",
+    "q": "Explain the types of engineering research. Differentiate between them with examples.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Motivation and a Worthwhile Problem",
+    "q": "Explain the motivation in engineering research and how to find and solve a worthwhile problem.",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Ethics in Engineering Research",
+    "q": "What is ethics in engineering research? Explain ethics in engineering research practice.",
+    "page": 9
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Types of Research Misconduct",
+    "q": "Explain the types of research misconduct: fabrication, falsification and plagiarism.",
+    "page": 11
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Ethical Issues Related to Authorship",
+    "q": "Discuss the key ethical issues and the responsibilities related to authorship.",
+    "page": 12
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Literature Review, Technical Reading and Citations",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "New and Existing Knowledge",
+    "q": "How do new and existing knowledge contribute to the research process?",
+    "page": 15
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Prior Art: Analysis and Synthesis",
+    "q": "Explain the literature review and the analysis and synthesis of prior art.",
+    "page": 15
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Web of Science and Google Scholar",
+    "q": "What are the key features of the bibliographic database Web of Science, and how is it used in research? Compare it with Google Scholar.",
+    "page": 16
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Effective Search for Literature",
+    "q": "How can researchers effectively use search engines to find relevant literature in their field?",
+    "page": 18
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Critical and Creative Reading",
+    "q": "Explain the steps involved in the critical and creative reading process.",
+    "page": 19
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Knowledge Flow through a Citation Network",
+    "q": "Explain how knowledge flows through a citation network using a flow diagram.",
+    "page": 20
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Title and Keywords, and Citations that Fail",
+    "q": "What is the impact of title and keywords on citations? What types of citations fail to achieve their goal and do not benefit the reader?",
+    "page": 21
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Styles for Citations",
+    "q": "State the functions of citations. Explain the most common styles for citation used by engineers, with an example.",
+    "page": 22
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Intellectual Property and Patents",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Intellectual Property Rights and Their Types",
+    "q": "Describe intellectual property rights and explain their types. What is their role in economic and cultural development?",
+    "page": 24
+   },
+   {
+    "id": "m3-q2",
+    "topic": "History of IPR in India",
+    "q": "Discuss the origin and the history of intellectual property rights in India.",
+    "page": 25
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Conditions for a Patent and Non-Patentable Matters",
+    "q": "What are the conditions for obtaining patent protection? List the non-patentable matters.",
+    "page": 27
+   },
+   {
+    "id": "m3-q4",
+    "topic": "The Patent Process from Idea to Grant",
+    "q": "Explain step by step the process of obtaining a patent in India from the idea to the grant, with a flow chart.",
+    "page": 29
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Rights, Infringement and Enforcement",
+    "q": "Explain the rights associated with a patent, patent infringement and the enforcement of patent rights.",
+    "page": 31
+   },
+   {
+    "id": "m3-q6",
+    "topic": "When Indian Residents Need Not File First in India",
+    "q": "In which circumstances are Indian residents not required to file a patent application first in India? Can a worldwide patent be obtained?",
+    "page": 32
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Commercialization and Utility Models",
+    "q": "What strategies are involved in the commercialization of a patent? What are utility models, and how do they differ from patents?",
+    "page": 33
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Copyrights and Trademarks",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Copyright: Classes and Two Exclusive Rights",
+    "q": "Define copyright and write its classes. What are the two exclusive rights owned by the copyright owner?",
+    "page": 35
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Criteria for an Original Work",
+    "q": "Explain the criteria that an original work must meet to qualify for copyright protection. Which works are not protected?",
+    "page": 36
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Infringement: Criminal and Cognizable Offence",
+    "q": "Explain: (i) copyright infringement, (ii) copyright infringement is a criminal offence, (iii) copyright infringement is a cognizable offence. Add a note on fair use.",
+    "page": 37
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Copyright Registration Flow Chart",
+    "q": "Using a flow chart, explain the steps involved in copyright registration. What are its benefits and how long is the copyright valid?",
+    "page": 38
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Copyright Board and Copyright Society",
+    "q": "What are the roles and functions of the copyright board and the copyright society?",
+    "page": 40
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Trademark Registration Flow Chart",
+    "q": "What is a trademark? Using a flow chart, explain the steps involved in the process of trademark registration.",
+    "page": 41
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Eligibility, Classification and Types of Trademarks",
+    "q": "Explain the eligibility criteria, symbols, classification, validity and types of trademarks registered in India.",
+    "page": 42
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Coca-Cola vs. Bisleri",
+    "q": "Discuss the famous trademark case Coca-Cola Company vs. Bisleri International Pvt. Ltd.",
+    "page": 43
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Industrial Designs, Geographical Indications and Case Studies",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Industrial Design Registration",
+    "q": "What is an industrial design? Explain, with a flow chart, the process of industrial design registration.",
+    "page": 45
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Classification and Registration Trend of Designs",
+    "q": "Explain the classification of industrial designs in India and the design registration trend.",
+    "page": 46
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Apple vs. Samsung",
+    "q": "Discuss the famous design case Apple Inc. vs. Samsung Electronics Co.",
+    "page": 47
+   },
+   {
+    "id": "m5-q4",
+    "topic": "GI and the Rights of the Holders",
+    "q": "Define geographical indication with examples. What rights are granted to the holders of a GI?",
+    "page": 47
+   },
+   {
+    "id": "m5-q5",
+    "topic": "GI Registration Flow Chart",
+    "q": "With a flow chart, explain the procedure for GI registration and list the documents required.",
+    "page": 48
+   },
+   {
+    "id": "m5-q6",
+    "topic": "GI Ecosystem in India",
+    "q": "Explain the GI ecosystem in India.",
+    "page": 50
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Turmeric, Neem and Basmati Patents",
+    "q": "Write the case studies of the curcuma (turmeric), neem and basmati patents.",
+    "page": 50
+   },
+   {
+    "id": "m5-q8",
+    "topic": "IP Organizations and Schemes in India",
+    "q": "List the IP organisations in India and explain the schemes and programmes for IP.",
+    "page": 52
+   }
+  ]
+ }
+]

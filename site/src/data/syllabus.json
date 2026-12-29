@@ -6244,7 +6244,7 @@
     "modules": [
       {
         "num": 1,
-        "title": "Engineering Research and Ethics",
+        "title": "Engineering Research and Research Ethics",
         "hours": null,
         "topics": [
           "Meaning and objectives of research",
@@ -6258,7 +6258,7 @@
       },
       {
         "num": 2,
-        "title": "Literature Review and Citations",
+        "title": "Literature Review, Technical Reading and Citations",
         "hours": null,
         "topics": [
           "New and existing knowledge",
@@ -6305,7 +6305,7 @@
       },
       {
         "num": 5,
-        "title": "Industrial Designs and Geographical Indications",
+        "title": "Industrial Designs, Geographical Indications and Case Studies",
         "hours": null,
         "topics": [
           "Eligibility for design protection",
