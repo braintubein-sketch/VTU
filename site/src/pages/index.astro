@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import WaIcon from '../components/WaIcon.astro';
 import JoinGroups from '../components/JoinGroups.astro';
+import VideoCard from '../components/VideoCard.astro';
+import { VIDEOS } from '../data/videos';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config';
 import { SCHEMES, branches, semestersFor, subjectIndex, subjectUrl, type SchemeId } from '../lib/catalog';
@@ -88,6 +90,12 @@ const ld = {
       </aside>
     </div>
   </section>
+
+  {VIDEOS.length > 0 && (
+    <section class="section" id="video" style="padding-bottom:0">
+      <div class="container"><VideoCard video={VIDEOS[0]} big /></div>
+    </section>
+  )}
 
   <section class="section">
     <div class="container">

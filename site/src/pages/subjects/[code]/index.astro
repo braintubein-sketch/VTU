@@ -6,6 +6,8 @@ import SubjectRow from '../../../components/SubjectRow.astro';
 import { SITE, groupForSem } from '../../../config';
 import DownloadCount from '../../../components/DownloadCount.astro';
 import WaIcon from '../../../components/WaIcon.astro';
+import VideoCard from '../../../components/VideoCard.astro';
+import { videosFor } from '../../../data/videos';
 import { subjectIndex, syllabus, getBranch, getScheme, subjectsFor, semUrl, typeLabel, type SchemeId } from '../../../lib/catalog';
 import { getAllNotes, getNotes, noteKey, noteLabel, noteUrl } from '../../../lib/notes';
 import { simpQuestions } from '../../../lib/text';
@@ -81,6 +83,7 @@ const ld = {
   <section class="section tight">
     <div class="container subject-layout">
       <div>
+        {videosFor(subject.code).map((v) => <VideoCard video={v} />)}
         {files.length > 0 && <div class="panel" id="notes">
           <div class="panel-head"><h2><Icon name="file" /> {subject.code} {notes.length ? 'notes' : 'questions'}</h2>{files.length > 0 && <span class="badge badge-green">Free download</span>}</div>
           {[...simp, ...notes].map((f) => (
