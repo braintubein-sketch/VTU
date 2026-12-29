@@ -136,7 +136,42 @@ Deep learning | many-layered neural networks: CNNs, RNNs, Transformers | green
 - **Perception:** acquiring, interpreting and organising sensory information (vision, hearing, touch).
 - **Linguistic intelligence:** understanding and using spoken and written language.
 
-## 1.3.3 Differences between human and machine intelligence
+## 1.3.3 Inductive and deductive reasoning
+
+**Reasoning** is the process of drawing a conclusion from facts that are already known. The two main types work in opposite directions.
+
+:::fig Inductive and deductive reasoning work in opposite directions
+type: layers
+labelw: 130
+Inductive | particular examples; a pattern is noticed; a general rule is formed (probable) | blue
+Deductive | a general rule; it is applied to one case; a definite conclusion (certain) | cream
+:::
+
+- **Inductive reasoning** goes **from particular examples to a general rule**. The rule is only **probable**: one new example can prove it wrong. Example: "Every swan I have seen is white, so all swans are white." (One black swan breaks this rule.) Machine learning works this way: it learns a general model from many examples.
+- **Deductive reasoning** goes **from a general rule to a particular conclusion**. If the rule and the fact are true, the conclusion is **certainly true**. Example: "All students of this class have a USN. Asha is a student of this class. So Asha has a USN." Expert systems and logic programs work this way.
+
+| Basis | Inductive reasoning | Deductive reasoning |
+|---|---|---|
+| Direction | Specific to general (bottom-up) | General to specific (top-down) |
+| Starts from | Observations and examples | A rule or fact accepted as true |
+| Conclusion | Probable; may be wrong | Certain, if the starting statements are true |
+| New knowledge | Forms new general rules | Applies rules that are already known |
+| Use in AI | Machine learning from data | Expert systems, theorem proving |
+
+## 1.3.4 Types of learning
+
+| Type | How learning happens | Example |
+|---|---|---|
+| **Auditory learning** | By listening | A student learning from a recorded lecture |
+| **Episodic learning** | By remembering a sequence of events that one has seen or lived through | Recalling the steps of last week's lab session |
+| **Motor learning** | By repeated movement of the muscles | Learning to write, type or ride a bicycle |
+| **Observational learning** | By watching and copying others | A child copying its parents |
+| **Perceptual learning** | By recognising something met before | Knowing a friend's face in a crowd |
+| **Relational learning** | By comparing things through the relation between them, not their exact values | Adding less salt because the dish was too salty last time |
+| **Spatial learning** | Through maps, pictures and the position of things | Planning a route after studying a map |
+| **Stimulus-response learning** | By giving a particular response to a particular signal | A dog that comes to the door when the bell rings |
+
+## 1.3.5 Differences between human and machine intelligence
 
 | Basis | Human intelligence | Machine intelligence |
 |---|---|---|
@@ -236,6 +271,26 @@ Breadth-first search (left to right): expands level by level: **S, A, B, C, D, E
 Depth-first search (left child first): goes deep before backtracking: **S, A, C, D, B, E, G**. It also reaches G, but on a larger tree it could go down a long useless branch first.
 :::
 
+**Steps of depth-first search:**
+
+1. Put the start node on the **stack**.
+2. If the stack is empty, stop with failure.
+3. Remove the **top node** n from the stack. If n is the goal, stop with success.
+4. If n was not visited before, mark it as visited and push its children on the stack, the right child first, so that the **left child is on top**.
+5. Go to step 2. When a node has no children, the next node on the stack is taken: this is the **backtracking** of DFS.
+
+| Step | Node removed | Stack after the step (top on the left) |
+|---|---|---|
+| 1 | S | A, B |
+| 2 | A | C, D, B |
+| 3 | C | D, B |
+| 4 | D | B |
+| 5 | B | E, G |
+| 6 | E | G |
+| 7 | G | goal reached |
+
+DFS needs **little memory** (only the current path and the waiting children), but it may miss the shortest path and can get lost in a very deep branch.
+
 ## 1.5.2 Informed (heuristic) search algorithms
 
 Informed algorithms use a **heuristic function h(n)**: an **estimate of the cost from node n to the nearest goal** (for example, the straight-line distance to the destination on a map). A good heuristic guides the search towards the goal and saves a lot of time.
@@ -305,7 +360,7 @@ The agent repeatedly **TELLs** the KB what it perceives, **ASKs** the KB what ac
 - History: 1943 neuron model, 1950 Turing test, 1956 Dartmouth (term AI), AI winters, 1997 Deep Blue, 2012 deep learning, 2016 AlphaGo, 2017 Transformer, 2022 ChatGPT.
 - Types by capability: weak/narrow (all current AI), strong/general, super AI. By functionality: reactive machines, limited memory, theory of mind, self-awareness.
 - Augmented intelligence assists humans; cognitive computing simulates human thought; DL ⊂ ML ⊂ AI.
-- Intelligence components: reasoning, learning, problem solving, perception, linguistic intelligence. Humans: creative, adaptable, emotional; machines: fast, exact, need data.
+- Intelligence components: reasoning, learning, problem solving, perception, linguistic intelligence. Inductive reasoning: examples to rule (probable); deductive: rule to conclusion (certain). Humans: creative, adaptable, emotional; machines: fast, exact, need data.
 - Agent: perceives via sensors, acts via actuators; PEAS; reflex, model-based, goal-based, utility-based, learning agents; environment properties.
 - Search problem: initial state, actions, transition model, goal test, path cost. Uninformed: BFS (complete, optimal for equal costs), DFS (low memory, not complete/optimal), UCS, DLS, IDDFS, bidirectional.
 - Informed: heuristic h(n); pure heuristic search with OPEN/CLOSED lists; greedy best-first f(n) = h(n): fast but not optimal or complete; A*: f = g + h.
@@ -322,8 +377,11 @@ The agent repeatedly **TELLs** the KB what it perceives, **ASKs** the KB what ac
 5. Is artificial intelligence the same as augmented intelligence and cognitive computing? Explain.
 6. Differentiate between machine learning and deep learning.
 7. Define intelligence. Explain the components of intelligence and differences between human and machine intelligence.
-8. What is an agent? Explain agent and environment with examples and the PEAS description.
-9. Explain uninformed search algorithms (BFS, DFS, UCS, IDDFS) with their properties.
-10. Explain pure heuristic search and greedy best-first search with an example.
-11. What is a knowledge-based agent? Explain the types of knowledge.
+8. What is reasoning? Differentiate between inductive and deductive reasoning with examples.
+9. Explain the types of learning with examples.
+10. What is an agent? Explain agent and environment with examples and the PEAS description.
+11. Explain uninformed search algorithms (BFS, DFS, UCS, IDDFS) with their properties.
+12. Write the steps of depth-first search and trace it on an example tree.
+13. Explain pure heuristic search and greedy best-first search with an example.
+14. What is a knowledge-based agent? Explain the types of knowledge.
 :::

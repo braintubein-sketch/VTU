@@ -123,6 +123,25 @@ d(Q, D) = √(4 + 4) = 2.83;  d(Q, E) = √(4 + 0) = 2.00
 Three nearest: B (Red), C (Blue), E (Red) ⇒ votes Red 2, Blue 1 ⇒ Q is **Red**.
 :::
 
+**Euclidean distance** between (x_{1}, y_{1}) and (x_{2}, y_{2}): **d = √((x_{2} − x_{1})^{2} + (y_{2} − y_{1})^{2})**. It is the straight-line distance between the two points.
+
+**Practice (nearest neighbour of one point):** find the nearest neighbour of (5, 5) among P(2, 4), Q(7, 6), R(4, 3) and S(8, 2).
+
+| Point | Squared distance from (5, 5) | Distance |
+|---|---|---|
+| P(2, 4) | 3^{2} + 1^{2} = 10 | 3.16 |
+| Q(7, 6) | 2^{2} + 1^{2} = 5 | **2.24** |
+| R(4, 3) | 1^{2} + 2^{2} = 5 | **2.24** |
+| S(8, 2) | 3^{2} + 3^{2} = 18 | 4.24 |
+
+Q and R are equally near, so **both are nearest neighbours**. When two points tie, write both of them in the answer.
+
+| Advantages of k-NN | Disadvantages of k-NN |
+|---|---|
+| Simple to understand and to program | Slow for large data: every distance is calculated for each new point |
+| No training step; new data can be added at any time | Needs memory to keep all the training data |
+| Works for classification and regression, and for many classes | Sensitive to the scale of the features, to noise and to the choice of k |
+
 ## 3.4.2 Decision trees and information gain
 
 A **decision tree** classifies an example by asking questions about its features, from the **root** to a **leaf** that gives the class. To choose the best question at each node, the ID3 algorithm uses **entropy** (impurity) and **information gain**:
@@ -327,10 +346,11 @@ In **reinforcement learning (RL)**, an **agent** learns by **interacting with an
 2. Define machine learning. Explain supervised, unsupervised and reinforcement learning with examples.
 3. Explain the steps in building a machine learning model.
 4. What is regression? Fit a linear regression line to x = 1, 2, 3, 4, 5 and y = 2, 4, 5, 4, 5 and predict y for x = 6.
-5. Explain classification techniques. Define accuracy, precision, recall and F1-score with an example.
-6. Explain the k-means clustering algorithm with an example.
-7. State Bayes' theorem and explain naive Bayes classification with an example.
-8. Explain the structure of an artificial neural network and how it is trained.
-9. Show how a perceptron implements AND and OR gates. Why can it not implement XOR?
-10. Explain support vector machines: hyperplane, margin, support vectors and kernel trick.
+5. Explain the k-nearest neighbour algorithm with its advantages and disadvantages. Find the nearest neighbour of (5, 5) among (2, 4), (7, 6), (4, 3) and (8, 2).
+6. Explain classification techniques. Define accuracy, precision, recall and F1-score with an example.
+7. Explain the k-means clustering algorithm with an example.
+8. State Bayes' theorem and explain naive Bayes classification with an example.
+9. Explain the structure of an artificial neural network and how it is trained.
+10. Show how a perceptron implements AND and OR gates. Why can it not implement XOR?
+11. Explain support vector machines: hyperplane, margin, support vectors and kernel trick.
 :::

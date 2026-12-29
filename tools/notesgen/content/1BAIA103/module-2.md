@@ -240,6 +240,26 @@ A **token** is a piece of text (a word or part of a word); in English, 100 token
 
 **Tips:** ask for many options, then ask the model to **rank or combine** them; request **unusual or opposite** ideas; iterate on the best idea ("make it cheaper", "make it work without internet").
 
+**Five principles for fostering innovation with prompts:**
+
+1. **Ask open questions.** "In how many ways can we ..." brings more ideas than a question with a yes or no answer.
+2. **Remove the usual limits.** "What if cost, or gravity, were not a problem?" leads to ideas that a normal question hides.
+3. **Combine different fields.** Join two areas that rarely meet, such as farming and video games.
+4. **Change the point of view.** Ask as a child, a customer or a competitor.
+5. **Build and refine.** Pick the best idea, ask for its weak points and improve it in the next prompt.
+
+## 2.7.1 From an initial prompt to a refined prompt
+
+The first prompt is a trial. Look at the answer, find what is missing (who, where, tone, length, format) and add it.
+
+| Task | Initial prompt | Refined prompt |
+|---|---|---|
+| A dialogue between two people who have just met | "Write a dialogue between two people." | "Write a friendly dialogue of 10 lines between Riya, a first-year student from Hubballi, and Arjun, a senior, who meet for the first time in the college library. Riya is shy and Arjun is cheerful. They find that both love robotics. End with a plan to meet at the robotics club." |
+| A creative mindset | "How can I be creative?" | "Act as a creativity coach. Give a first-year engineering student a 7-day plan with one 15-minute exercise for each day. Show it as a table with the columns day, exercise and skill." |
+| A digital marketing post | "Write an ad for my shop." | "Write an Instagram caption under 40 words for a new juice shop near a college. Tone: fun. Mention the student discount and end with one clear call to action." |
+
+The refined prompts are better because they fix the **role, characters, place, tone, length and format**. The model has less to guess.
+
 # 2.8 Prompts for Effective Writing
 
 **Introduction:** writing prompts help at every stage of the writing process: **planning, drafting, revising, editing and polishing**. AI can suggest structure, improve clarity and adjust tone, while the writer supplies the ideas, facts and personal voice. (Submitting AI-written work as one's own where it is not allowed is academic dishonesty; use AI as a helper, and check every fact.)
@@ -334,4 +354,6 @@ Text: """..."""
 9. What is self-consistency prompting? How does it improve reasoning accuracy?
 10. How can prompts be used for creative thinking and innovation? Give examples.
 11. Explain how prompts help at each stage of the writing process.
+12. Explain five principles for fostering innovation with prompts.
+13. Write an initial and a refined prompt for a dialogue between two people who meet for the first time. Explain why the refined prompt is better.
 :::

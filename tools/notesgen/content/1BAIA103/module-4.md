@@ -67,6 +67,15 @@ Sustainability | efficient models; environmental care | green
 
 **Regulation:** the **EU AI Act** (adopted 2024) classifies AI systems by risk (unacceptable, high, limited, minimal) and sets strict obligations for high-risk uses; India's **Digital Personal Data Protection Act, 2023** governs the use of personal data. Organisations also use **ethics review boards, bias audits, model documentation (model cards) and explainable AI (XAI) tools**.
 
+## 4.1.3 Impact of AI in different fields
+
+| Field | How AI helps | What needs care |
+|---|---|---|
+| **Medical** | Reads X-rays and scans, warns early about diseases, speeds up the search for new medicines | A wrong result can harm a patient, so the doctor takes the final decision; patient data must stay private |
+| **Automotive** | Driver assistance (lane keeping, automatic braking), self-driving research, finding faults before a breakdown | Who is responsible after an accident; safety in rain, fog and heavy traffic |
+| **Cyber security** | Finds unusual activity, spam and new malware quickly, and works day and night | Attackers also use AI, for example for fake mails and cloned voices; false alarms |
+| **Legal** | Searches old cases, checks contracts and summarises long documents | It can invent cases that do not exist, so a lawyer must check every reference; bias in the data |
+
 # 4.2 AI as a Service (AIaaS)
 
 **AI as a Service (AIaaS)** means **AI capabilities delivered over the cloud on a pay-as-you-use basis**, so that companies and developers can add AI to their products **without building and training models or buying expensive hardware** themselves. It is offered by cloud providers such as **Amazon Web Services (SageMaker, Rekognition, Comprehend), Google Cloud (Vertex AI, Vision AI), Microsoft Azure (Azure AI services, Azure Machine Learning), IBM watsonx** and by model providers through APIs (OpenAI, Anthropic, Google Gemini).
@@ -288,11 +297,12 @@ A factory motor has a vibration sensor sending readings every second. Instead of
 :::panel
 1. Discuss the ethical concerns of AI with examples.
 2. Explain the principles of responsible AI.
-3. What is AI as a Service? Explain its types, advantages and disadvantages.
-4. Write a note on recent trends in AI.
-5. What is an expert system? Explain its architecture with a neat diagram.
-6. Explain forward and backward chaining with an example.
-7. Give the advantages, limitations and applications of expert systems.
-8. What is IoT? Explain its layered architecture.
-9. What is AIoT? How does it differ from IoT? Explain its applications.
+3. Explain the impact of AI in the medical, automotive, cyber security and legal fields.
+4. What is AI as a Service? Explain its types, advantages and disadvantages.
+5. Write a note on recent trends in AI.
+6. What is an expert system? Explain its architecture with a neat diagram.
+7. Explain forward and backward chaining with an example.
+8. Give the advantages, limitations and applications of expert systems.
+9. What is IoT? Explain its layered architecture.
+10. What is AIoT? How does it differ from IoT? Explain its applications.
 :::
