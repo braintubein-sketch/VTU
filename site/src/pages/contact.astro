@@ -23,6 +23,7 @@ import { SITE } from '../config';
             <select class="select" id="f-subject" name="subject" required>
               <option>Request notes for a subject</option>
               <option>Report a mistake</option>
+              <option>Mini or major project kit</option>
               <option>Copyright or removal request</option>
               <option>Feedback or suggestion</option>
               <option>Something else</option>
@@ -51,6 +52,15 @@ import { SITE } from '../config';
     const form = document.querySelector('[data-contact-form]');
     const status = form.querySelector('[data-status]');
     const btn = form.querySelector('[data-submit]');
+    // coming from the projects page: fill in the chosen project
+    try {
+      const ask = sessionStorage.getItem('ask-project');
+      if (ask) {
+        sessionStorage.removeItem('ask-project');
+        form.elements.subject.value = 'Mini or major project kit';
+        form.elements.message.value = ask + '\nMy branch and semester: \nTeam size: \nI need it by: ';
+      }
+    } catch (err) { /* private window: the form stays empty */ }
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       btn.disabled = true;

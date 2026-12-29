@@ -118,17 +118,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border-bottom: 1px solid var(--line);
 }
 .site-header .container { height: 100%; display: flex; align-items: center; gap: 20px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.03em; color: var(--ink); }
+.logo { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.03em; color: var(--ink); }
 .logo:hover { color: var(--ink); }
 .logo svg { width: 34px; height: 34px; flex: none; }
 .nav { display: flex; align-items: center; gap: 2px; margin-left: 12px; }
-.nav a { padding: 8px 11px; border-radius: 10px; white-space: nowrap; color: var(--ink-2); font-weight: 560; font-size: 0.94rem; }
+.nav a { padding: 8px 9px; border-radius: 10px; white-space: nowrap; color: var(--ink-2); font-weight: 560; font-size: 0.94rem; }
 .nav a:hover, .nav a[aria-current='page'] { color: var(--ink); background: var(--surface-2); }
 .header-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .search-trigger {
   display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px 0 12px; min-width: 190px; white-space: nowrap;
   border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--muted); cursor: pointer; font-size: 0.92rem;
 }
+.search-trigger svg { flex: none; }
 .search-trigger:hover { border-color: var(--line-strong); color: var(--ink-2); }
 .search-trigger kbd { margin-left: auto; font-family: var(--font); font-size: 0.72rem; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: var(--muted); }
 .menu-toggle { display: none; }
@@ -626,6 +627,7 @@ body { overflow-x: clip; }
 .wa-header { display: inline-flex; flex: none; height: 40px; padding: 0 14px; border-radius: 11px; font-size: 0.9rem; }
 .wa-header-icon { display: none; background: var(--wa); color: #fff; border-color: transparent; }
 .wa-header-icon:hover { background: var(--wa-hover); color: #fff; }
+@media (max-width: 1340px) { .header-actions .search-trigger { min-width: 0; } .header-actions .search-trigger kbd { display: none; } }
 @media (max-width: 1240px) { .wa-header span { display: none; } .wa-header { width: 40px; padding: 0; } }
 @media (max-width: 1120px) {
   .header-actions .search-trigger { min-width: 0; width: 40px; padding: 0; justify-content: center; }

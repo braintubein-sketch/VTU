@@ -1,0 +1,144 @@
+---
+// Mini and major project kits with prices, by domain. The list and the prices are in src/data/projects.ts.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { SITE } from '../../config';
+import { domains, allProjects, PRICES, rupees } from '../../data/projects';
+
+const ld = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Mini and major project kits for VTU students', url: `${SITE.url}/projects/`,
+  mainEntity: { '@type': 'ItemList', itemListElement: allProjects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title })) }
+};
+const rows = [
+  ['Mini', PRICES.mini.software, PRICES.mini.hardware],
+  ['Major', PRICES.major.software, PRICES.major.hardware]
+] as const;
+---
+<Base title="Mini and Major Projects for VTU Students with Price" description="Mini and major project kits for VTU students in AI, data science, web, cyber security, IoT, VLSI, electrical, mechanical and civil, with price, set-up help and explanation." jsonLd={ld} ads={false}>
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={[{ label: 'Projects' }]} />
+      <h1>Mini and major projects</h1>
+      <p>Project kits for every branch, with the price. You get the working project, help to set it up, and an explanation of every part.</p>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="container">
+      <div class="kit-info">
+        <div class="card">
+          <h2>Price of a kit</h2>
+          <table class="kit-price">
+            <thead><tr><th></th><th>Software</th><th>Hardware + parts</th></tr></thead>
+            <tbody>{rows.map(([n, s, h]) => <tr><th>{n}</th><td>{rupees(s)}</td><td>{rupees(h)}</td></tr>)}</tbody>
+          </table>
+          <p>The price is for the whole team. We confirm the price, the contents and the delivery time by email before you pay. No payment is taken on this website.</p>
+        </div>
+        <div class="card">
+          <h2>What you get</h2>
+          <ul class="kit-list">
+            <li><Icon name="check" size={16} /> Working code, model or parts</li>
+            <li><Icon name="check" size={16} /> Help to set it up and run it</li>
+            <li><Icon name="check" size={16} /> A session that explains how it works</li>
+            <li><Icon name="check" size={16} /> Answers to your questions while you learn it</li>
+          </ul>
+          <p>We do not write reports or papers for you. Use the kit to learn, write your own report, and follow the rules of your college.</p>
+        </div>
+      </div>
+
+      <div class="kit-filter" data-filter hidden>
+        <div class="kit-size" role="group" aria-label="Size of the project">
+          <button type="button" data-size="" aria-pressed="true">All</button>
+          <button type="button" data-size="mini" aria-pressed="false">Mini</button>
+          <button type="button" data-size="major" aria-pressed="false">Major</button>
+        </div>
+        <select class="select" data-domain aria-label="Domain">
+          <option value="">All domains</option>
+          {domains.map((d) => <option value={d.id}>{d.name}</option>)}
+        </select>
+      </div>
+
+      {domains.map((d) => (
+        <section class="kit-domain" id={d.id} data-kits={d.id}>
+          <h2><Icon name={d.icon} size={20} /> {d.name} <small>{d.branches}</small></h2>
+          <div class="kit-grid">
+            {d.projects.map((p) => (
+              <article class="card kit" data-kit={p.size}>
+                <div class="kit-top">
+                  <span class:list={['badge', p.size === 'mini' ? 'badge-green' : 'badge-brand']}>{p.size === 'mini' ? 'Mini' : 'Major'}</span>
+                  <b>{rupees(p.price)}</b>
+                </div>
+                <h3>{p.title}</h3>
+                <p>{p.about}.</p>
+                <p class="kit-tools">{p.tools}</p>
+                <a class="kit-ask" href="/contact/" data-ask={`${p.size === 'mini' ? 'Mini' : 'Major'} project: ${p.title} (${d.name})`}>Ask for this kit <Icon name="arrow-right" size={15} /></a>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <div class="cta-band">
+        <div>
+          <h2>Have your own idea?</h2>
+          <p>Tell us the topic and your branch. We reply with what is possible and the price.</p>
+        </div>
+        <div class="actions"><a class="btn btn-light btn-lg" href="/contact/" data-ask="My own project idea"><Icon name="mail" size={18} /> Send your idea</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  // filter by size and domain
+  const bar = document.querySelector<HTMLElement>('[data-filter]')!;
+  const pick = bar.querySelector<HTMLSelectElement>('[data-domain]')!;
+  const sizes = [...bar.querySelectorAll<HTMLButtonElement>('[data-size]')];
+  let size = '';
+  const show = () => {
+    document.querySelectorAll<HTMLElement>('[data-kits]').forEach((s) => (s.hidden = !!pick.value && s.dataset.kits !== pick.value));
+    document.querySelectorAll<HTMLElement>('[data-kit]').forEach((k) => (k.hidden = !!size && k.dataset.kit !== size));
+  };
+  sizes.forEach((b) => b.addEventListener('click', () => {
+    size = b.dataset.size!;
+    sizes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    show();
+  }));
+  pick.addEventListener('change', show);
+  bar.hidden = false;
+  // the contact form is filled in with the chosen project
+  document.querySelectorAll<HTMLElement>('[data-ask]').forEach((a) => a.addEventListener('click', () => {
+    try { sessionStorage.setItem('ask-project', a.dataset.ask!); } catch { /* private window: the form stays empty */ }
+  }));
+</script>
+<style>
+  .kit-info { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .kit-info h2 { font-size: 1.1rem; margin: 0 0 10px; }
+  .kit-info p { font-size: 0.88rem; margin-top: 10px; }
+  .kit-price { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  .kit-price th { text-align: left; font-weight: 600; color: var(--muted); padding: 6px 8px 6px 0; }
+  .kit-price td { font-weight: 750; padding: 6px 8px 6px 0; }
+  .kit-price tbody tr { border-top: 1px solid var(--line); }
+  .kit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 0.94rem; }
+  .kit-list li { display: flex; align-items: center; gap: 8px; margin: 0; }
+  .kit-list :global(svg) { color: var(--green); flex: none; }
+  .kit-filter { display: flex; gap: 10px; align-items: center; margin-bottom: 18px; position: sticky; top: var(--header-h); z-index: 5; background: var(--bg); padding: 8px 0; }
+  .kit-filter[hidden], .kit[hidden], .kit-domain[hidden] { display: none; }
+  .kit-filter .select { max-width: 330px; }
+  .kit-size { display: flex; border: 1px solid var(--line-strong); border-radius: 11px; overflow: hidden; flex: none; }
+  .kit-size button { border: 0; background: var(--surface); color: var(--ink-2); font: inherit; font-weight: 600; font-size: 0.92rem; padding: 10px 14px; cursor: pointer; }
+  .kit-size button[aria-pressed='true'] { background: var(--brand-soft); color: var(--brand); }
+  .kit-domain { margin-bottom: 22px; scroll-margin-top: calc(var(--header-h) + 64px); }
+  .kit-domain h2 { font-size: 1.2rem; margin: 0 0 12px; }
+  .kit-domain h2 :global(svg) { display: inline-block; color: var(--brand); vertical-align: -3px; margin-right: 4px; }
+  .kit-domain h2 small { display: inline-block; margin-left: 6px; font-size: 0.82rem; font-weight: 500; color: var(--muted); }
+  .kit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .kit { padding: 14px; display: flex; flex-direction: column; }
+  .kit-top { display: flex; justify-content: space-between; align-items: center; }
+  .kit h3 { font-size: 1rem; margin: 9px 0 4px; }
+  .kit p { font-size: 0.88rem; line-height: 1.45; }
+  .kit .kit-tools { font-size: 0.8rem; margin: 6px 0 10px; opacity: 0.85; }
+  .kit-ask { margin-top: auto; font-weight: 650; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 5px; padding: 4px 0; }
+  @media (max-width: 1000px) { .kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) { .kit-info { grid-template-columns: 1fr; gap: 10px; } }
+  @media (max-width: 520px) { .kit-grid { grid-template-columns: 1fr; gap: 10px; } .kit-size button { padding: 10px 11px; } }
+</style>
