@@ -71,7 +71,7 @@ const label = `${branch.short} · Sem ${sem} · ${scheme}`;
                   <b>{s.code} {s.name}:</b>{' '}
                   {f.some((x) => !x.simp) && <a href={subjectUrl(s.code)}>module-wise notes</a>}
                   {f.some((x) => !x.simp) && simp && ' and '}
-                  {simp && <a href={noteUrl(simp)}>SIMP questions with answers</a>}
+                  {simp && <a href={noteUrl(simp)}>{simp.mcq ? 'MCQ' : 'SIMP'} questions with answers</a>}
                 </li>
               );
             })}

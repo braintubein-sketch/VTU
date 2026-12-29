@@ -1,5 +1,6 @@
 // The words shown while the next page is on its way. They fit the page that the visitor is opening.
 const WORDS: [RegExp, string][] = [
+  [/^\/subjects\/[^/]+\/mcq-questions\//, 'Getting MCQ questions…'],
   [/^\/subjects\/[^/]+\/simp-questions\/|^\/simp-questions\//, 'Getting SIMP questions…'],
   [/^\/subjects\/[^/]+\/module-\d+\/|^\/notes\//, 'Getting notes…'],
   [/^\/subjects\//, 'Opening subject…'],

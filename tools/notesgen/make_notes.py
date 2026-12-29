@@ -550,7 +550,7 @@ class Figure(Flowable):
 class Doc(BaseDocTemplate):
     def __init__(self, path, meta):
         super().__init__(path, pagesize=A4, leftMargin=LM, rightMargin=RM, topMargin=58, bottomMargin=60,
-                         title='%s · %s - %s' % (meta['code'], meta['subject'], 'SIMP Questions with Answers' if meta.get('kind') == 'simp' else 'Module %s' % meta['module']),
+                         title='%s · %s - %s' % (meta['code'], meta['subject'], meta.get('book', 'SIMP Questions') + ' with Answers' if meta.get('kind') == 'simp' else 'Module %s' % meta['module']),
                          author='VTU Star', subject='VTU %s notes' % meta['code'], creator='VTU Star notes')
         self.meta, self.simp, self.part = meta, meta.get('kind') == 'simp', ''
         cover = Frame(LM, 60, CW, PAGE_H - BAND_H - 8 - 22 - 60, id='cover', leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
@@ -564,7 +564,7 @@ class Doc(BaseDocTemplate):
     def body_end(self, c, doc):   # drawn last, when the module that starts on this page is known
         if self.simp:
             c.saveState(); c.setFont('Sans', 7.2); c.setFillColor(GREY)
-            c.drawRightString(PAGE_W - RM, PAGE_H - 34, self.part or 'SIMP Questions with Answers'); c.restoreState()
+            c.drawRightString(PAGE_W - RM, PAGE_H - 34, self.part or self.meta.get('book', 'SIMP Questions') + ' with Answers'); c.restoreState()
 
     def watermark(self, c):
         c.saveState(); c.setFillColor(WM); c.setFont('Sans-Bold', 88)
@@ -577,11 +577,11 @@ class Doc(BaseDocTemplate):
         c.setFillColor(NAVY); c.rect(0, PAGE_H - BAND_H, PAGE_W, BAND_H, fill=1, stroke=0)
         c.setFillColor(GOLD); c.rect(0, PAGE_H - BAND_H - 8, PAGE_W, 8, fill=1, stroke=0)
         c.setFillColor(colors.white); c.setFont('Sans-Bold', 9.5)
-        c.drawString(LM, PAGE_H - 50, 'VTU STAR   ·   ' + ('IMPORTANT QUESTIONS' if self.simp else 'STUDY NOTES'))
+        c.drawString(LM, PAGE_H - 50, 'VTU STAR   ·   ' + (m.get('band', 'IMPORTANT QUESTIONS') if self.simp else 'STUDY NOTES'))
         c.setFillColor(H('#c9d4e3')); c.setFont('Sans', 7.8)
         c.drawString(LM, PAGE_H - 70, '%s · %s   ·   %s' % (m['code'], m['subject'], m.get('scheme', 'VTU 2022 Scheme')))
         c.setFillColor(colors.white); c.setFont('Sans-Bold', 30)
-        c.drawString(LM, PAGE_H - 132, 'SIMP Questions' if self.simp else 'Module %s' % m['module'])
+        c.drawString(LM, PAGE_H - 132, m.get('book', 'SIMP Questions') if self.simp else 'Module %s' % m['module'])
         c.setFont('Sans', 12.5)
         y = PAGE_H - 166
         for line in simpleSplit(m['title'], 'Sans', 12.5, 300):

@@ -6,7 +6,7 @@ import JoinGroups from '../components/JoinGroups.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config';
 import { SCHEMES, branches, semestersFor, subjectIndex, subjectUrl, type SchemeId } from '../lib/catalog';
-import { getNotesNewestFirst, notesSummary } from '../lib/notes';
+import { getNotesNewestFirst, notesSummary, noteUrl } from '../lib/notes';
 import { updates, fmtDate } from '../lib/updates';
 import { nextExam } from '../lib/exams';
 
@@ -17,7 +17,7 @@ const withNotes = (await getNotesNewestFirst())
 const featured = withNotes[0];
 // SIMP books, subjects with the nearest exam first (the date itself is not shown)
 const simpNext = withNotes.filter((x) => x.files.some((f) => f.simp))
-  .map((x) => ({ info: x.info!, order: nextExam(x.info!.code) ?? '9999' }))
+  .map((x) => ({ info: x.info!, url: noteUrl(x.files.find((f) => f.simp)!), order: nextExam(x.info!.code) ?? '9999' }))
   .sort((a, b) => a.order.localeCompare(b.order) || a.info.code.localeCompare(b.info.code)).slice(0, 12);
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const avail: Record<string, Record<string, number[]>> = {};
@@ -125,8 +125,8 @@ const ld = {
           <a class="btn btn-secondary" href="/simp-questions/">All SIMP questions <Icon name="arrow-right" size={16} /></a>
         </div>
         <div class="grid grid-3">
-          {simpNext.map(({ info }) => (
-            <a class="card card-link" href={`${subjectUrl(info.code)}simp-questions/`}>
+          {simpNext.map(({ info, url }) => (
+            <a class="card card-link" href={url}>
               <span class="badge badge-brand code" style="align-self:flex-start">{info.code}</span>
               <h3 style="margin-top:12px">{info.name}</h3>
               <span class="card-foot">Important questions <Icon name="arrow-right" size={16} /></span>

@@ -10,6 +10,7 @@ import { subjectIndex, syllabus } from './catalog';
 export interface NoteFile {
   code: string;      // the subject the file belongs to (its folder)
   module: number | null;
+  mcq: boolean;      // a book of multiple choice questions (it is also marked simp)
   simp: boolean;     // SIMP (super important) questions with answers
   slug: string;
   title: string;
@@ -51,8 +52,9 @@ export const noteUrl = (f: NoteFile): string => `/subjects/${f.code.toLowerCase(
 /** "5 PDFs" or "5 module PDFs"; a subject that has only the important questions says so. */
 export function notesSummary(files: NoteFile[], word = 'PDFs'): string {
   const n = files.filter((f) => !f.simp).length;
-  if (!n) return 'SIMP questions';
-  return `${n} ${n === 1 ? 'PDF' : word} · ${files.filter((f) => !f.simp).reduce((t, f) => t + f.pages, 0)} pages${files.some((f) => f.simp) ? ' · SIMP questions' : ''}`;
+  const book = files.some((f) => f.mcq) ? 'MCQ questions' : 'SIMP questions';
+  if (!n) return book;
+  return `${n} ${n === 1 ? 'PDF' : word} · ${files.filter((f) => !f.simp).reduce((t, f) => t + f.pages, 0)} pages${files.some((f) => f.simp) ? ` · ${book}` : ''}`;
 }
 
 // The same course under a second code: one paper for the CSE and the data science branches ...
@@ -85,15 +87,16 @@ export function getAllNotes(): Promise<Map<string, NoteFile[]>> {
       for (const name of fs.readdirSync(path.join(NOTES_DIR, dir.name)).filter((f) => f.toLowerCase().endsWith('.pdf'))) {
         const full = path.join(NOTES_DIR, dir.name, name);
         const m = name.match(/mod(?:ule)?[\s_-]*0?(\d{1,2})/i);
-        const simp = /simp/i.test(name);
+        const mcq = /mcq/i.test(name), simp = mcq || /simp/i.test(name);
         const module = m && !simp ? Number(m[1]) : null;
         const sylTitle = module != null ? syllabus[code]?.modules.find((x) => x.num === module)?.title : undefined;
         files.push({
           code,
           module,
+          mcq,
           simp,
-          slug: simp ? 'simp-questions' : module != null ? `module-${module}` : name.replace(/\.pdf$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
-          title: simp ? 'SIMP Questions with Answers' : module != null ? sylTitle ?? `Module ${module}` : 'Complete notes (all modules)',
+          slug: mcq ? 'mcq-questions' : simp ? 'simp-questions' : module != null ? `module-${module}` : name.replace(/\.pdf$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+          title: mcq ? 'MCQ Questions with Answers' : simp ? 'SIMP Questions with Answers' : module != null ? sylTitle ?? `Module ${module}` : 'Complete notes (all modules)',
           url: `/assets/notes/${dir.name}/${encodeURIComponent(name)}`,
           fileName: name,
           size: formatSize(fs.statSync(full).size),

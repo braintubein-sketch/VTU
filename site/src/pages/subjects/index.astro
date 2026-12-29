@@ -23,7 +23,7 @@ const where = (s: SubjectInfo, scheme: string) => {
 };
 const has = (code: string) => {
   const f = notes.get(code) ?? [];
-  return { notes: f.some((x) => !x.simp), simp: f.some((x) => x.simp) };
+  return { notes: f.some((x) => !x.simp), simp: f.some((x) => x.simp), mcq: f.some((x) => x.mcq) };
 };
 const ld = {
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'VTU subject codes list', url: `${SITE.url}/subjects/`,
@@ -53,7 +53,7 @@ const ld = {
               <h3>{g.label}, semester {x.sem}</h3>
               <ul class="codes">
                 {x.list.map((s) => { const h = has(s.code); return (
-                  <li><a href={subjectUrl(s.code)}><b class="code">{s.code}</b><span>{s.name}<small>{where(s, g.id)}{h.notes && <i>Notes</i>}{h.simp && <i>SIMP</i>}</small></span></a></li>
+                  <li><a href={subjectUrl(s.code)}><b class="code">{s.code}</b><span>{s.name}<small>{where(s, g.id)}{h.notes && <i>Notes</i>}{h.simp && <i>{h.mcq ? 'MCQ' : 'SIMP'}</i>}</small></span></a></li>
                 ); })}
               </ul>
             </div>

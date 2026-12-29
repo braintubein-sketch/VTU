@@ -18,7 +18,7 @@ const hasSyllabus = !!syllabus[s.code];
     </span>
   </span>
   <span class="subject-right">
-    {notes.some((f) => f.simp) && <span class="badge badge-amber">SIMP</span>}
+    {notes.some((f) => f.simp) && <span class="badge badge-amber">{notes.some((f) => f.mcq) ? 'MCQ' : 'SIMP'}</span>}
     {modules > 0 && <span class="badge badge-green"><Icon name="check" size={12} /> {modules} {modules === 1 ? 'PDF' : 'PDFs'}</span>}
     <Icon name="chevron-right" />
   </span>

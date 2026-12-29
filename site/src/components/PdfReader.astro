@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 interface Props { src: string; fileName: string; pages: number; file: string; }
 const { src, fileName, pages, file } = Astro.props;
-const what = /simp/i.test(fileName) ? 'SIMP questions' : 'notes';
+const what = /mcq/i.test(fileName) ? 'MCQ questions' : /simp/i.test(fileName) ? 'SIMP questions' : 'notes';
 ---
 <div class="reader" data-reader data-src={src}>
   <div class="reader-bar">
