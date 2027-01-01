@@ -1,0 +1,369 @@
+[
+ {
+  "title": "Module 1: Introduction to Networks and the Physical Layer",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Data Communication, Components and Data Flow",
+    "q": "What is data communication? Explain its four characteristics and its five components. Explain simplex, half-duplex and full-duplex transmission.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Physical Topologies",
+    "q": "What is a topology? Explain the mesh, star, bus and ring topology, with diagrams, advantages and disadvantages.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Network Criteria and Network Types",
+    "q": "Explain the network criteria. Compare LAN and WAN. What are circuit-switched and packet-switched networks?",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Protocol Layering",
+    "q": "Explain protocol layering, with a scenario. Write its advantages and its two principles.",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "The TCP/IP Protocol Suite",
+    "q": "Explain the layers of the TCP/IP protocol suite, with a diagram.",
+    "page": 9
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Encapsulation and Addressing",
+    "q": "Explain encapsulation and decapsulation, with a diagram. Explain the addressing in TCP/IP, and multiplexing and demultiplexing.",
+    "page": 10
+   },
+   {
+    "id": "m1-q7",
+    "topic": "The OSI Model",
+    "q": "Explain the OSI model. Compare it with TCP/IP. Why was it not successful?",
+    "page": 11
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Guided Media",
+    "q": "Explain the twisted-pair cable, the coaxial cable and the fibre-optic cable, with diagrams and applications.",
+    "page": 13
+   },
+   {
+    "id": "m1-q9",
+    "topic": "Unguided Media",
+    "q": "Explain the three ways of propagation. Explain radio waves, microwaves and infrared waves.",
+    "page": 15
+   },
+   {
+    "id": "m1-q10",
+    "topic": "Datagram and Virtual-Circuit Networks",
+    "q": "Explain datagram networks and virtual-circuit networks, with the delay in both. Compare them.",
+    "page": 17
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Data Link Layer and Media Access Control",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Block Coding and Hamming Distance",
+    "q": "Explain error detection with block coding. What is the Hamming distance? How many errors can a code detect and correct?",
+    "page": 20
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Parity Check and Hamming Code",
+    "q": "What is a linear block code? Explain the parity-check code and the Hamming code, with examples.",
+    "page": 22
+   },
+   {
+    "id": "m2-q3",
+    "topic": "CRC",
+    "q": "Explain the cyclic redundancy check, with an example. What does a CRC detect?",
+    "page": 23
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Internet Checksum",
+    "q": "Explain the Internet checksum, with an example.",
+    "page": 24
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Framing: Byte Stuffing and Bit Stuffing",
+    "q": "What is framing? Explain character-oriented framing with byte stuffing and bit-oriented framing with bit stuffing.",
+    "page": 25
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Simple and Stop-and-Wait Protocol",
+    "q": "Explain the Simple protocol and the Stop-and-Wait protocol, with the finite state machine and a flow diagram.",
+    "page": 26
+   },
+   {
+    "id": "m2-q7",
+    "topic": "HDLC",
+    "q": "Explain the configurations, the transfer modes and the frame types of HDLC.",
+    "page": 27
+   },
+   {
+    "id": "m2-q8",
+    "topic": "PPP",
+    "q": "Explain the Point-to-Point Protocol: services, framing, transition phases and multiplexing.",
+    "page": 30
+   },
+   {
+    "id": "m2-q9",
+    "topic": "Pure and Slotted ALOHA",
+    "q": "Explain pure and slotted ALOHA. Derive the maximum throughput of both. Solve an example.",
+    "page": 32
+   },
+   {
+    "id": "m2-q10",
+    "topic": "CSMA and CSMA/CD",
+    "q": "Explain the persistence methods of CSMA. Explain CSMA/CD, with a flow diagram and the minimum frame size.",
+    "page": 33
+   },
+   {
+    "id": "m2-q11",
+    "topic": "CSMA/CA and the Hidden Station",
+    "q": "Explain CSMA/CA with the interframe space, the contention window, RTS, CTS and NAV. What is the hidden-station problem?",
+    "page": 35
+   },
+   {
+    "id": "m2-q12",
+    "topic": "Controlled Access",
+    "q": "Explain reservation, polling and token passing.",
+    "page": 36
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Network Layer",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Services of the Network Layer",
+    "q": "Explain the services of the network layer. Compare routing and forwarding.",
+    "page": 39
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Datagram and Virtual-Circuit Approach",
+    "q": "Explain the datagram and the virtual-circuit approach at the network layer. Compare them.",
+    "page": 40
+   },
+   {
+    "id": "m3-q3",
+    "topic": "IPv4 Addressing",
+    "q": "Explain classful and classless addressing. Find the first address, the last address and the number of addresses of a block, and divide a block into subnets.",
+    "page": 41
+   },
+   {
+    "id": "m3-q4",
+    "topic": "DHCP and NAT",
+    "q": "Explain DHCP and NAT.",
+    "page": 43
+   },
+   {
+    "id": "m3-q5",
+    "topic": "The IPv4 Datagram and Fragmentation",
+    "q": "Draw and explain the format of the IPv4 datagram. Explain fragmentation, with an example.",
+    "page": 44
+   },
+   {
+    "id": "m3-q6",
+    "topic": "The IPv6 Datagram",
+    "q": "Draw and explain the format of the IPv6 datagram and its extension headers. Compare IPv4 and IPv6.",
+    "page": 45
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Distance-Vector Routing",
+    "q": "Explain distance-vector routing with the Bellman-Ford equation and an example. What is the count-to-infinity problem?",
+    "page": 47
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Link-State Routing and Dijkstra",
+    "q": "Explain link-state routing. Apply Dijkstra's algorithm to a network.",
+    "page": 49
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Path-Vector Routing and BGP",
+    "q": "Explain path-vector routing. Explain BGP: external and internal sessions, path attributes and messages.",
+    "page": 50
+   },
+   {
+    "id": "m3-q10",
+    "topic": "RIP",
+    "q": "Explain the Routing Information Protocol: hop count, messages, algorithm and timers.",
+    "page": 52
+   },
+   {
+    "id": "m3-q11",
+    "topic": "OSPF",
+    "q": "Explain the Open Shortest Path First protocol: metric, areas, advertisements and messages.",
+    "page": 54
+   },
+   {
+    "id": "m3-q12",
+    "topic": "Multicast Routing with MOSPF",
+    "q": "What is multicasting? Explain the multicast routing protocol MOSPF.",
+    "page": 55
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Transport Layer",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Services of the Transport Layer",
+    "q": "Explain the services of the transport layer: process-to-process communication, port numbers, multiplexing and demultiplexing.",
+    "page": 57
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Connectionless and Connection-Oriented Service",
+    "q": "Explain flow control, error control and congestion control at the transport layer. Compare connectionless and connection-oriented protocols.",
+    "page": 58
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Go-Back-N Protocol",
+    "q": "Explain the Go-Back-N protocol with its windows. Why must the send window be smaller than 2<sup>m</sup>?",
+    "page": 59
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Selective-Repeat Protocol",
+    "q": "Explain the Selective-Repeat protocol. Compare it with Go-Back-N.",
+    "page": 60
+   },
+   {
+    "id": "m4-q5",
+    "topic": "User Datagram Protocol",
+    "q": "Explain the user datagram, the services and the applications of UDP. How is the checksum calculated?",
+    "page": 61
+   },
+   {
+    "id": "m4-q6",
+    "topic": "TCP Services, Features and Segment",
+    "q": "Explain the services and the features of TCP. Draw and explain the TCP segment.",
+    "page": 63
+   },
+   {
+    "id": "m4-q7",
+    "topic": "TCP Connection and States",
+    "q": "Explain connection establishment, data transfer and connection termination in TCP. Draw the state transition diagram.",
+    "page": 65
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Flow Control in TCP",
+    "q": "Explain the windows and the flow control of TCP. What is the silly window syndrome, and how is it solved?",
+    "page": 66
+   },
+   {
+    "id": "m4-q9",
+    "topic": "Error Control and Timers in TCP",
+    "q": "Explain error control in TCP with acknowledgements and retransmission. Explain the TCP timers.",
+    "page": 67
+   },
+   {
+    "id": "m4-q10",
+    "topic": "Congestion Control in TCP",
+    "q": "Explain slow start, congestion avoidance and fast recovery. Compare TCP Tahoe and TCP Reno.",
+    "page": 69
+   },
+   {
+    "id": "m4-q11",
+    "topic": "Leaky Bucket Program",
+    "q": "Write a program for congestion control with the leaky bucket algorithm. Compare UDP and TCP.",
+    "page": 70
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Application Layer",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Client-Server and Peer-to-Peer",
+    "q": "Explain the client-server and the peer-to-peer paradigm. Compare them.",
+    "page": 72
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Sockets and Client-Server Programming",
+    "q": "Explain the socket interface. Explain iterative communication using UDP and using TCP, with flow diagrams.",
+    "page": 73
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Program for File Transfer with Sockets",
+    "q": "Using TCP/IP sockets, write a client-server program in which the client sends the file name and the server sends back the contents of the file.",
+    "page": 75
+   },
+   {
+    "id": "m5-q4",
+    "topic": "World Wide Web and HTTP",
+    "q": "Explain the architecture of the WWW. Explain nonpersistent and persistent HTTP connections, with an example.",
+    "page": 76
+   },
+   {
+    "id": "m5-q5",
+    "topic": "HTTP Messages",
+    "q": "Explain the HTTP request and response messages, with their general format.",
+    "page": 78
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Cookies and Web Caching",
+    "q": "Explain cookies and web caching with a proxy server.",
+    "page": 79
+   },
+   {
+    "id": "m5-q7",
+    "topic": "FTP",
+    "q": "Explain FTP with its control connection and its data connection. List the important commands and responses.",
+    "page": 81
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Electronic Mail",
+    "q": "Explain the architecture of e-mail. Explain SMTP with its mail transfer phases.",
+    "page": 82
+   },
+   {
+    "id": "m5-q9",
+    "topic": "POP3, IMAP4 and MIME",
+    "q": "Compare POP3 and IMAP4. Explain MIME.",
+    "page": 84
+   },
+   {
+    "id": "m5-q10",
+    "topic": "TELNET and SSH",
+    "q": "Explain TELNET with local and remote login and NVT. Explain the components and the applications of SSH.",
+    "page": 85
+   },
+   {
+    "id": "m5-q11",
+    "topic": "Domain Name System",
+    "q": "Explain DNS: the domain name space, the distribution of names, and recursive and iterative resolution.",
+    "page": 87
+   },
+   {
+    "id": "m5-q12",
+    "topic": "DNS Messages and Resource Records",
+    "q": "Explain the format of the DNS messages and the types of resource records.",
+    "page": 89
+   }
+  ]
+ }
+]
