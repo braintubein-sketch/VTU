@@ -1,0 +1,309 @@
+[
+ {
+  "title": "Module 1: Overview of Java, Data Types, Operators and Control Statements",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "The Three Principles of OOP",
+    "q": "Explain the three principles of object-oriented programming, with a program.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Bytecode and the Features of Java",
+    "q": "What is bytecode? How does it make Java portable and secure? List the features of Java.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Lexical Issues",
+    "q": "Explain the lexical issues of Java.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Data Types of Java",
+    "q": "Explain the primitive data types of Java, with their sizes and ranges.",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Type Conversion, Casting and Promotion",
+    "q": "Explain type conversion and casting. Write the rules of automatic type promotion, with an example.",
+    "page": 9
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Arrays and Matrix Addition",
+    "q": "What is an array? How are one-dimensional and two-dimensional arrays declared? Write a program to add two matrices of order N.",
+    "page": 10
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Operators of Java",
+    "q": "Explain the arithmetic, logical, shift and ternary operators of Java, with examples.",
+    "page": 13
+   },
+   {
+    "id": "m1-q8",
+    "topic": "if and switch",
+    "q": "Explain the selection statements of Java, with a program.",
+    "page": 14
+   },
+   {
+    "id": "m1-q9",
+    "topic": "Loops and Jump Statements",
+    "q": "Explain the iteration statements of Java with the for-each loop, and the jump statements break, continue and return.",
+    "page": 16
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Classes, Objects, Constructors and Methods",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Classes and Objects",
+    "q": "Define class and object. Explain how objects are declared and how references are assigned. What is garbage collection?",
+    "page": 19
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Constructors and the this Keyword",
+    "q": "What is a constructor? Explain its types, with a program. Write the uses of the keyword this.",
+    "page": 20
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Program for N Student Objects",
+    "q": "Create a class Student with USN, name, branch and phone. Write a Java program to create N Student objects and print their details.",
+    "page": 22
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Stack Program",
+    "q": "Write a Java program for a stack that holds a maximum of 10 integers, with suitable methods.",
+    "page": 24
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Method Overloading",
+    "q": "What is method overloading? Explain with a program. Can constructors be overloaded?",
+    "page": 25
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Argument Passing",
+    "q": "Explain call-by-value and call-by-reference. How are primitive types and objects passed in Java?",
+    "page": 25
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Recursion",
+    "q": "What is recursion? Write recursive programs for the factorial, the Fibonacci numbers and the GCD.",
+    "page": 27
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Access Modifiers",
+    "q": "Explain the access modifiers of Java. Write the class Employee with the method raiseSalary( ).",
+    "page": 28
+   },
+   {
+    "id": "m2-q9",
+    "topic": "static and final",
+    "q": "Explain static variables, static methods and static blocks, with a program. What is the use of final?",
+    "page": 29
+   },
+   {
+    "id": "m2-q10",
+    "topic": "Nested and Inner Classes",
+    "q": "Explain nested and inner classes, with a program.",
+    "page": 30
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Inheritance, Packages and Interfaces",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Inheritance and super",
+    "q": "What is inheritance? Explain it with a program. Write the uses of super.",
+    "page": 32
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Multilevel Inheritance and Constructor Order",
+    "q": "Explain multilevel inheritance. In which order are the constructors executed? Write a program.",
+    "page": 34
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Overriding and Overloading",
+    "q": "What is method overriding? Compare overloading and overriding.",
+    "page": 35
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Dynamic Method Dispatch",
+    "q": "What is dynamic method dispatch? Show run-time polymorphism with the class Shape and its methods draw( ) and erase( ).",
+    "page": 36
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Abstract Classes",
+    "q": "What is an abstract class? Write a program with an abstract class Shape and the subclasses Circle and Triangle.",
+    "page": 37
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Packages",
+    "q": "What is a package? Write the steps to create and import your own package, with a program.",
+    "page": 39
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Access Protection and CLASSPATH",
+    "q": "Explain the access protection of packages, with a table. How does Java find packages?",
+    "page": 41
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Interfaces",
+    "q": "What is an interface? How is it defined and implemented? Explain with the interface Resizable. Compare it with an abstract class.",
+    "page": 42
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Multiple Inheritance with Interfaces",
+    "q": "How does Java support multiple inheritance? Explain with a program. How can interfaces be extended?",
+    "page": 43
+   },
+   {
+    "id": "m3-q10",
+    "topic": "Default, Static and Private Interface Methods",
+    "q": "Explain the default, static and private methods of interfaces, with a program.",
+    "page": 45
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Exceptions and Multithreading",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Exception Handling",
+    "q": "What is an exception? Explain the exception handling of Java with try and catch.",
+    "page": 47
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Exception Types and Built-in Exceptions",
+    "q": "Draw the hierarchy of the exception types. List the checked and unchecked exceptions of Java. What is an uncaught exception?",
+    "page": 48
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Multiple catch Clauses",
+    "q": "Explain multiple catch clauses, with a program.",
+    "page": 50
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Nested try Statements",
+    "q": "Explain nested try statements, with a program.",
+    "page": 51
+   },
+   {
+    "id": "m4-q5",
+    "topic": "throw, throws and finally",
+    "q": "Explain throw, throws and finally, with programs.",
+    "page": 52
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Own Exceptions and Chained Exceptions",
+    "q": "How is an own exception created? Write a program with a custom exception for division by zero. What are chained exceptions?",
+    "page": 54
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Threads and the Java Thread Model",
+    "q": "What is a thread? Compare it with a process. Explain the Java thread model and the main thread.",
+    "page": 56
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Creating Threads",
+    "q": "Explain the two ways to create a thread in Java, with programs.",
+    "page": 57
+   },
+   {
+    "id": "m4-q9",
+    "topic": "isAlive, join and Priorities",
+    "q": "Explain isAlive( ), join( ) and thread priorities, with a program.",
+    "page": 60
+   },
+   {
+    "id": "m4-q10",
+    "topic": "States of a Thread",
+    "q": "Explain the states of a thread, with a diagram and a program.",
+    "page": 61
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Enumerations, Type Wrappers and Generics",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Enumerations",
+    "q": "What is an enumeration? Explain values( ) and valueOf( ). Show that an enumeration can have constructors, fields and methods.",
+    "page": 62
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Program for the Enumeration Department",
+    "q": "Write a program with an enumeration Department. Accept a department name as input and display it with valueOf( ).",
+    "page": 64
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Type Wrappers",
+    "q": "What are type wrappers? Explain the wrappers Character and Boolean and the numeric type wrappers.",
+    "page": 64
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Autoboxing and Auto-Unboxing",
+    "q": "Explain autoboxing and auto-unboxing in methods, in expressions and with Boolean and Character values.",
+    "page": 65
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Program for Total and Average with Wrappers",
+    "q": "Read the marks of three subjects as strings, convert them into wrapper objects, and find the total and the average with autoboxing and unboxing.",
+    "page": 67
+   },
+   {
+    "id": "m5-q6",
+    "topic": "A Simple Generic Class",
+    "q": "What are generics? Explain a simple generic class, with a program. Why are primitive types not allowed?",
+    "page": 67
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Generics and Type Safety",
+    "q": "How do generics improve type safety? Compare a generic class with a class that uses Object.",
+    "page": 69
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Generic Class with Two Type Parameters",
+    "q": "Write a program for a generic class with two type parameters. Write the general form of a generic class.",
+    "page": 70
+   }
+  ]
+ }
+]
