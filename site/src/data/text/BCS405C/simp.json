@@ -1,0 +1,447 @@
+[
+ {
+  "title": "Module 1: Vector Calculus",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Functions of several variables",
+    "q": "What is a function of several variables? Explain level curves and limits. Describe the level curves of x² + 4y² and show that xy/(x² + y²) has no limit at (0, 0).",
+    "page": 5
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Taylor polynomials in one variable",
+    "q": "Define the derivative and the Taylor polynomial of a function of one variable. Find the Taylor polynomial of degree 4 of x⁴ at 1 and the Maclaurin series of e<sup>x</sup> sin x up to x³.",
+    "page": 6
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Partial derivatives and the gradient",
+    "q": "Define partial derivative, gradient and directional derivative. Show that the gradient points in the direction of the steepest increase.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Gradient and directional derivative",
+    "q": "For f(x, y) = x³y + 2xy² find the gradient at (1, 2), the directional derivative in the direction of (3, 4), and the direction of the fastest decrease.",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Chain rule",
+    "q": "State the chain rule for functions of several variables. Find df/dt for f = x² + 3y, x = cos t, y = sin t, and the partial derivatives of f = x²y, x = s + t, y = s − t at s = 2, t = 1.",
+    "page": 8
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Jacobian matrix",
+    "q": "Define the Jacobian matrix of a vector-valued function and write its uses. Find the Jacobian of (x²y, 5x + sin y) at (1, 0) and of (x² + y², 2xy).",
+    "page": 8
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Gradient of Ax and of the least-squares loss",
+    "q": "Show that the gradient of f(x) = Ax is A. Find the gradient of the least-squares loss of a linear model with the chain rule.",
+    "page": 9
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Gradients of matrices",
+    "q": "Explain the gradient of a matrix with respect to a vector or a matrix. What does flattening mean?",
+    "page": 10
+   },
+   {
+    "id": "m1-q9",
+    "topic": "Derivative of Ax with respect to A",
+    "q": "Find the derivative of f = Ax with respect to the matrix A.",
+    "page": 10
+   },
+   {
+    "id": "m1-q10",
+    "topic": "Derivative of a matrix product",
+    "q": "Let R be an M × N matrix and K = R<sup>T</sup>R. Find dK/dR.",
+    "page": 11
+   },
+   {
+    "id": "m1-q11",
+    "topic": "Identities for computing gradients",
+    "q": "Write the useful identities for computing gradients.",
+    "page": 11
+   },
+   {
+    "id": "m1-q12",
+    "topic": "Gradient of a quadratic form",
+    "q": "Prove that the gradient of x<sup>T</sup>Bx is x<sup>T</sup>(B + B<sup>T</sup>). Calculate it for a 2 × 2 matrix.",
+    "page": 11
+   },
+   {
+    "id": "m1-q13",
+    "topic": "Hessian matrix",
+    "q": "Define higher-order partial derivatives and the Hessian matrix. Find the Hessian of x³ + 2xy² + e<sup>xy</sup> at (1, 0).",
+    "page": 12
+   },
+   {
+    "id": "m1-q14",
+    "topic": "Linearization and multivariate Taylor series",
+    "q": "Explain linearization and the multivariate Taylor series. Estimate √(3.02² + 3.97²) with a linearization.",
+    "page": 12
+   },
+   {
+    "id": "m1-q15",
+    "topic": "Taylor series in two variables",
+    "q": "(a) Expand x²y + 3y − 2 in powers of x − 1 and y + 2. (b) Expand e<sup>x</sup> log(1 + y) in powers of x and y up to the terms of the third degree.",
+    "page": 13
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Applications of Vector Calculus",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Gradients in a deep network",
+    "q": "Explain the gradients in a deep network. Write the partial derivatives of the loss with respect to the parameters of each layer.",
+    "page": 14
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Backpropagation algorithm",
+    "q": "Explain the backpropagation algorithm with its forward pass and backward pass.",
+    "page": 15
+   },
+   {
+    "id": "m2-q3",
+    "topic": "One step of backpropagation",
+    "q": "Do one step of backpropagation for a network with 2 inputs, 2 hidden neurons and 1 output (sigmoid).",
+    "page": 15
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Automatic differentiation",
+    "q": "What is automatic differentiation? Compare it with symbolic and numerical differentiation. Compare the forward and the reverse mode.",
+    "page": 16
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Computation graph",
+    "q": "Explain the computation graph and the general rule of automatic differentiation. Find the gradient of f = x<sub>1</sub>x<sub>2</sub> + sin x<sub>1</sub> at (2, 3).",
+    "page": 17
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Automatic differentiation of a given function",
+    "q": "For f(x) = √(x² + e<sup>x²</sup>) + cos(x² + e<sup>x²</sup>) draw the computation graph and find df/dx by automatic differentiation.",
+    "page": 17
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Gradient of a quadratic cost",
+    "q": "Find the gradient and the Hessian of the quadratic cost J(x) = (1/2)x<sup>T</sup>Ax − b<sup>T</sup>x + c. When does it have exactly one minimum?",
+    "page": 18
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Minimum of a quadratic cost",
+    "q": "For J(x) = 2x<sub>1</sub>² + x<sub>1</sub>x<sub>2</sub> + (3/2)x<sub>2</sub>² − x<sub>1</sub> − 2x<sub>2</sub> write A and b, find the gradient and the minimum.",
+    "page": 19
+   },
+   {
+    "id": "m2-q9",
+    "topic": "Gradient descent and the learning rate",
+    "q": "Explain gradient descent. How is the learning rate chosen? Show that it converges for a quadratic cost if 0 &lt; α &lt; 2/λ<sub>max</sub>.",
+    "page": 19
+   },
+   {
+    "id": "m2-q10",
+    "topic": "Steps of gradient descent",
+    "q": "Do three steps of gradient descent with α = 0.2 for J(x) = 2x<sub>1</sub>² + x<sub>1</sub>x<sub>2</sub> + (3/2)x<sub>2</sub>² − x<sub>1</sub> − 2x<sub>2</sub> from (0, 0). What is the largest possible learning rate?",
+    "page": 20
+   },
+   {
+    "id": "m2-q11",
+    "topic": "Effect of the learning rate",
+    "q": "Minimize J(w) = w² from w = 4 with the learning rates 0.1, 0.4, 0.5, 1 and 1.1. What do you see?",
+    "page": 21
+   },
+   {
+    "id": "m2-q12",
+    "topic": "Gradient of the mean squared error",
+    "q": "Derive the gradient of the mean squared error of a linear model and the normal equations.",
+    "page": 21
+   },
+   {
+    "id": "m2-q13",
+    "topic": "Fit a line to three points",
+    "q": "Fit a line to the points (1, 2), (2, 3), (3, 5) with the normal equations and with two steps of gradient descent (α = 0.1).",
+    "page": 22
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Convex Optimization-1",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Local and global optima",
+    "q": "Define local and global optima. State the first-order and the second-order condition.",
+    "page": 23
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Optima of a function of one variable",
+    "q": "Find all local optima of f(x) = 3x⁴ − 4x³ − 12x² + 5. Which one is global? Find the largest value for −2 ≤ x ≤ 3.",
+    "page": 24
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Convex sets",
+    "q": "Define a convex set with examples. Prove that the intersection of two convex sets is convex, and that a half-space and a ball are convex.",
+    "page": 24
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Convex functions",
+    "q": "Define a convex function. Explain the three tests for convexity and the operations that keep convexity.",
+    "page": 25
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Test functions for convexity",
+    "q": "(a) Show with the definition that x² is convex. (b) Are e<sup>x</sup>, x log x, x³ and −log x convex?",
+    "page": 26
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Local minimum of a convex function",
+    "q": "Prove that every local minimum of a convex function is a global minimum. Why is convexity useful?",
+    "page": 26
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Separating hyperplanes",
+    "q": "State and explain the separating hyperplane theorem. Write its uses. Find a separating line for the discs x² + y² ≤ 1 and (x − 4)² + (y − 3)² ≤ 4.",
+    "page": 27
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Hessian matrix in optimization",
+    "q": "Explain how the Hessian matrix is used to find the kind of a stationary point.",
+    "page": 28
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Stationary points of a function of two variables",
+    "q": "Find and classify the stationary points of f(x, y) = x³ + y³ − 3x − 12y + 20.",
+    "page": 28
+   },
+   {
+    "id": "m3-q10",
+    "topic": "Optimum with the Hessian",
+    "q": "(a) Find the optimum of f = x² + y² + z² − xy + yz + x − 2z. (b) Show that 2x² + 3y² − 2xy + x is convex and find its minimum.",
+    "page": 29
+   },
+   {
+    "id": "m3-q11",
+    "topic": "Optimization using gradient descent",
+    "q": "Explain optimization using gradient descent. Do four steps for f = (x − 3)² + 4(y + 1)² from (0, 0) with the step size 0.1.",
+    "page": 29
+   },
+   {
+    "id": "m3-q12",
+    "topic": "Three-point interval search",
+    "q": "Explain the three-point interval search. Find the minimum of x² + 54/x in [1, 9].",
+    "page": 30
+   },
+   {
+    "id": "m3-q13",
+    "topic": "Fibonacci search",
+    "q": "Explain the Fibonacci search method. Minimize x² − 6x + 2 in [0, 8] with n = 5.",
+    "page": 31
+   },
+   {
+    "id": "m3-q14",
+    "topic": "Maximum with the Fibonacci search",
+    "q": "Maximize x(6 − x) + 1 in [0, 8] with the Fibonacci search, n = 6.",
+    "page": 32
+   },
+   {
+    "id": "m3-q15",
+    "topic": "Compare the search methods",
+    "q": "Compare the three-point interval search and the Fibonacci search.",
+    "page": 33
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Convex Optimization-2",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Unconstrained optimization",
+    "q": "What is unconstrained optimization? Explain the general form of the methods and the descent direction.",
+    "page": 34
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Method of steepest descent",
+    "q": "Explain the method of steepest descent (ascent) with its algorithm. Derive the step size for a quadratic function.",
+    "page": 34
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Steepest descent: solved problem",
+    "q": "Minimize f(x, y) = x − y + 2x² + 2xy + y² by steepest descent from (0, 0).",
+    "page": 35
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Steepest ascent: solved problem",
+    "q": "Maximize f(x, y) = 4x + 6y − 2x² − 2xy − 2y² by steepest ascent from (1, 1).",
+    "page": 35
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Line search",
+    "q": "Explain exact and inexact line search. Use the backtracking line search for f = x² + 4y² at (2, 1).",
+    "page": 36
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Newton–Raphson method",
+    "q": "Derive the Newton–Raphson method for optimization and write its algorithm, advantages and disadvantages.",
+    "page": 36
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Newton–Raphson in one variable",
+    "q": "Find the minimum of x⁴ − 3x³ + 2 with the Newton–Raphson method from x = 3.",
+    "page": 38
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Newton–Raphson in two variables",
+    "q": "(a) Minimize x − y + 2x² + 2xy + y² with Newton's method from (0, 0). (b) Do Newton steps for x⁴ + y⁴ − 4xy from (1.5, 1.2).",
+    "page": 38
+   },
+   {
+    "id": "m4-q9",
+    "topic": "When Newton's method fails",
+    "q": "What does Newton's method do for x³ − 3x from 2, −2 and 0? What are quasi-Newton methods?",
+    "page": 39
+   },
+   {
+    "id": "m4-q10",
+    "topic": "Steepest descent and Newton–Raphson compared",
+    "q": "Compare the method of steepest descent and the Newton–Raphson method.",
+    "page": 39
+   },
+   {
+    "id": "m4-q11",
+    "topic": "Batch and stochastic gradient descent",
+    "q": "Explain batch gradient descent and stochastic gradient descent. Why does SGD work? Explain the learning rate schedule.",
+    "page": 39
+   },
+   {
+    "id": "m4-q12",
+    "topic": "Mini-batch gradient descent",
+    "q": "Explain mini-batch gradient descent. Compare batch, stochastic and mini-batch gradient descent.",
+    "page": 40
+   },
+   {
+    "id": "m4-q13",
+    "topic": "The three variants: solved problem",
+    "q": "Fit ŷ = wx to (1, 2), (2, 3), (3, 7), (4, 8) with batch gradient descent, SGD and mini-batch gradient descent (α = 0.05, start w = 0).",
+    "page": 41
+   },
+   {
+    "id": "m4-q14",
+    "topic": "Practical tips for gradient descent",
+    "q": "How are the learning rate and the features prepared for gradient descent? Explain learning curves and early stopping.",
+    "page": 42
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Advanced Optimization",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Problems of plain gradient descent",
+    "q": "Write the problems of plain gradient descent in deep learning and the two main ideas to improve it.",
+    "page": 43
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Momentum-based gradient descent",
+    "q": "Explain momentum-based gradient descent. Why does it reduce the zigzag? What is its limit for a constant gradient?",
+    "page": 43
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Nesterov accelerated gradient",
+    "q": "Explain the Nesterov accelerated gradient. Compare plain gradient descent, momentum and Nesterov for J(w) = w² from w = 4 (α = 0.1, β = 0.9).",
+    "page": 44
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Adagrad",
+    "q": "Explain the Adagrad algorithm with its advantages and disadvantage. Do three steps for J(w) = w² from w = 4 with α = 1.",
+    "page": 45
+   },
+   {
+    "id": "m5-q5",
+    "topic": "RMSprop",
+    "q": "Explain RMSprop. How does it improve Adagrad? Do three steps for J(w) = w² from w = 4 with α = 0.5, ρ = 0.9.",
+    "page": 45
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Adam",
+    "q": "Explain the Adam algorithm. Why is the bias correction needed?",
+    "page": 46
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Adam: solved problem",
+    "q": "(a) Do two steps of Adam for J(w) = w² from w = 4 with α = 0.5, β<sub>1</sub> = 0.9, β<sub>2</sub> = 0.999. (b) Compare the first step of plain gradient descent (α = 0.09) and Adam (α = 0.5) for x² + 10y² from (4, 1).",
+    "page": 47
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Comparison of the optimizers",
+    "q": "Compare SGD, momentum, Nesterov, Adagrad, RMSprop and Adam.",
+    "page": 47
+   },
+   {
+    "id": "m5-q9",
+    "topic": "Non-convex optimization",
+    "q": "What is non-convex optimization? Compare it with convex optimization.",
+    "page": 48
+   },
+   {
+    "id": "m5-q10",
+    "topic": "Convergence to critical points",
+    "q": "Show that gradient descent converges to critical points for an L-smooth function. How many steps guarantee |∇f| ≤ 0.1 for L = 4 and f(x<sub>0</sub>) − f* = 2?",
+    "page": 48
+   },
+   {
+    "id": "m5-q11",
+    "topic": "Saddle points",
+    "q": "What is a saddle point? Why are saddle points important in high dimensions? Show the path of gradient descent near the saddle point of x⁴/4 − x²/2 + y²/2.",
+    "page": 49
+   },
+   {
+    "id": "m5-q12",
+    "topic": "Methods to escape from saddle points",
+    "q": "Explain the methods to escape from saddle points. Compare Newton, gradient descent and saddle-free Newton for x² − y² at (1, 0.5).",
+    "page": 50
+   },
+   {
+    "id": "m5-q13",
+    "topic": "Min–max problems",
+    "q": "Explain min–max (saddle-point) problems, gradient descent–ascent and the extragradient method with the example f(x, y) = xy.",
+    "page": 50
+   }
+  ]
+ }
+]

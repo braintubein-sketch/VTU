@@ -724,6 +724,117 @@ def code_parts(lines):
     return parts + [cur]
 
 
+class MathRow(Flowable):
+    """One displayed formula, from a line that starts with $$. It is text with **bold**, ^{sup} and _{sub} and with
+    ⟦1 & 2; 3 & 4⟧ (matrix), ⟦det 1 & 2; 3 & 4⟧ (determinant), ⟦1 & 2 && 5; 3 & 4 && 6⟧ (line before the last column)
+    and ⟦frac a + b // c⟧ (fraction). A formula that is too long goes on in a new line."""
+    GAP, PITCH = 9, 12.6
+
+    def __init__(self, text, size=9, indent=14):
+        super().__init__()
+        self.size, self.indent, self.style = size, indent, ParagraphStyle('math', spaceBefore=1, spaceAfter=5)
+        self.spaceBefore, self.spaceAfter = 1, 5
+        self.pieces, bold = [], False
+        for part in re.split(r'(⟦.*?⟧(?:\^\{[^}]*\})?)', text.strip()):
+            if part.startswith('⟦'):
+                body, up = re.match(r'⟦(.*?)⟧(?:\^\{([^}]*)\})?$', part).groups()
+                self.pieces.append(self.block(body, up or '', bold))
+                continue
+            for k, t in enumerate(part.split('**')):
+                if k:
+                    bold = not bold
+                for w in re.findall(r' |(?:[_^]\{[^}]*\}|[^ ])+', t):
+                    self.pieces.append(self.word(w, bold) if w != ' ' else None)
+
+    def runs(self, t, bold, size=None):
+        r = fig_runs(t, 'Sans-Bold' if bold else 'Sans', size or self.size)
+        return r, sum(pdfmetrics.stringWidth(x, f, z) for x, f, z, _ in r)
+
+    def word(self, w, bold):
+        r, wide = self.runs(w, bold)
+        return wide, self.size * .62, self.size * .5, lambda c, x: self.text(c, x, 0, r)
+
+    def text(self, c, x, y, runs):
+        for t, f, z, dy in runs:
+            c.setFont(f, z); c.drawString(x, y - self.size * .35 + dy, t); x += pdfmetrics.stringWidth(t, f, z)
+
+    def block(self, body, up, bold):
+        z = self.size - .3
+        if body.startswith('frac '):
+            (a, wa), (b, wb) = (self.runs(t.strip(), bold, z) for t in body[5:].split('//'))
+            w = max(wa, wb) + 4
+
+            def frac(c, x):
+                self.text(c, x + (w - wa) / 2, z * .78, a); self.text(c, x + (w - wb) / 2, -z * .82, b)
+                c.setLineWidth(.7); c.line(x, 0, x + w, 0)
+            return w, z * 1.45, z * 1.45, frac
+        det = body.startswith('det ')
+        rows, bars = [], set()
+        for row in body[4 * det:].split(';'):
+            cells = []
+            for k, cell in enumerate(re.split(r'(&&?)', row)):
+                if k % 2:
+                    bars |= {len(cells)} if cell == '&&' else set()
+                else:
+                    cells.append(self.runs(cell.strip(), bold, z))
+            rows.append(cells)
+        cols = [max(r[k][1] for r in rows) for k in range(len(rows[0]))]
+        w, h = sum(cols) + self.GAP * (len(cols) - 1) + 9, len(rows) * self.PITCH / 2 + .8
+        u, uw = self.runs(up, bold, self.size * .74)
+
+        def matrix(c, x):
+            c.setLineWidth(.8)
+            for side, d in ((x + 1, 2.6), (x + w - 1, -2.6)):
+                c.line(side, -h, side, h)
+                if not det:
+                    c.line(side, h, side + d, h); c.line(side, -h, side + d, -h)
+            for i, r in enumerate(rows):
+                cx, cy = x + 4.5, (len(rows) - 1) * self.PITCH / 2 - i * self.PITCH
+                for k, (run, wide) in enumerate(r):
+                    self.text(c, cx + (cols[k] - wide) / 2, cy, run)
+                    cx += cols[k] + self.GAP
+            cx = x + 4.5
+            for k in range(1, len(cols)):
+                cx += cols[k - 1] + self.GAP
+                if k in bars:
+                    c.line(cx - self.GAP / 2, -h, cx - self.GAP / 2, h)
+            if up:
+                self.text(c, x + w + 1, h - 1, u)
+        return w + (uw + 2 if up else 0), h + (3 if up else 0), h, matrix
+
+    def wrap(self, avail, _):
+        space = pdfmetrics.stringWidth(' ', 'Sans', self.size) * 1.15
+        # words that touch each other stay together; the space before a word is lost at the start of a line
+        groups, new = [], True
+        for p in self.pieces:
+            if p is None:
+                new = True
+            elif new:
+                groups.append([p]); new = False
+            else:
+                groups[-1].append(p)
+        self.rows, x = [], 0
+        for g in groups:
+            w = sum(p[0] for p in g)
+            if not self.rows or x + w > avail - 6:
+                x = self.indent * (1 if not self.rows else 2); self.rows.append([])
+            for p in g:
+                self.rows[-1].append((x, p)); x += p[0]
+            x += space
+        self.high = [(max(p[1] for _, p in r), max(p[2] for _, p in r)) for r in self.rows]
+        self.width, self.height = avail, sum(a + b + 4 for a, b in self.high)
+        return avail, self.height
+
+    def draw(self):
+        c, y = self.canv, self.height
+        c.setFillColor(INK); c.setStrokeColor(INK)
+        for r, (a, b) in zip(self.rows, self.high):
+            y -= a + 2
+            for x, p in r:
+                c.saveState(); c.translate(0, y); p[3](c, x); c.restoreState()
+            y -= b + 2
+
+
 def inline_code(l):
     t = l.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
     # keep indentation and runs of spaces (aligned comments); single spaces stay breakable
@@ -757,6 +868,9 @@ def box_rows(block):
             while i < len(block) and block[i].strip().startswith('|'):
                 rows.append(block[i]); i += 1
             out.append(make_table(rows, CW - 26)); out.append(Spacer(1, 3))
+            continue
+        if s.startswith('$$'):
+            out += list_items(gather_list(text)) + [MathRow(s[2:], 8.4, 6)]; text = []; i += 1
             continue
         if s.startswith('```'):
             lead = list_items(gather_list(text)); text = []; code = []; i += 1
@@ -866,6 +980,8 @@ def build(src, out):
                 block.append(lines[i].rstrip()); i += 1
             cb = code_block(block); keep(story, height(cb), 250)
             story.append(cb); story.append(Spacer(1, 8))
+        elif st.startswith('$$'):                 # a displayed formula with matrices or fractions
+            flush(); row = MathRow(st[2:]); keep(story, height(row) + 6, 300); story.append(row)
         elif st.startswith(':::'):
             flush(); head = st[3:].strip(); block = []; i += 1
             while i < len(lines) and lines[i].strip() != ':::':
