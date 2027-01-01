@@ -1,0 +1,255 @@
+[
+ {
+  "title": "Module 1: Modular Arithmetic",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Congruences and Remainders",
+    "q": "Define congruence modulo n and state its properties, with proofs of the product rule and the cancellation rule. Find (a) the remainder when 1! + 2! + 3! + … + 100! is divided by 12, (b) the last digit of 7<sup>2026</sup>. Show that 2<sup>23</sup> − 1 is divisible by 47.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Linear Congruences",
+    "q": "When does ax ≡ b (mod n) have a solution, and how many solutions are there? Solve (a) 14x ≡ 12 (mod 18), (b) 6x ≡ 5 (mod 9), (c) 19x ≡ 4 (mod 140).",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Chinese Remainder Theorem",
+    "q": "State and prove the remainder theorem for a system of congruences. Solve (a) x ≡ 2 (mod 3), x ≡ 3 (mod 5), x ≡ 2 (mod 7) and (b) x ≡ 5 (mod 6), x ≡ 4 (mod 11), x ≡ 3 (mod 17).",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Polynomial and Simultaneous Congruences",
+    "q": "(a) Solve x<sup>2</sup> + 3x + 2 ≡ 0 (mod 15) and x<sup>2</sup> + x + 7 ≡ 0 (mod 27). (b) Solve 7x + 3y ≡ 10 (mod 16), 2x + 5y ≡ 9 (mod 16).",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Linear Diophantine Equations",
+    "q": "State and prove the condition for the solvability of ax + by = c in integers. Find the general solution of 70x + 112y = 168. A customer spends ₹1000 on books at ₹172 and pens at ₹20. How many of each are bought?",
+    "page": 8
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Fermat's Little Theorem and Wilson's Theorem",
+    "q": "State and prove Fermat's little theorem and Wilson's theorem. Find the remainder when (a) 3<sup>1000</sup> is divided by 7, (b) 24<sup>1947</sup> is divided by 17, (c) 14! is divided by 17. Show that 4(29)! + 5! is divisible by 31.",
+    "page": 9
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Euler's Theorem",
+    "q": "Define Euler's phi function. State and prove Euler's theorem. Find the last three digits of 3<sup>402</sup> and the remainder when 245<sup>1040</sup> is divided by 18. Solve 35x ≡ 47 (mod 24).",
+    "page": 10
+   },
+   {
+    "id": "m1-q8",
+    "topic": "RSA Algorithm",
+    "q": "Explain the RSA algorithm and why it works. In an RSA system p = 5, q = 11 and e = 3: find the private key, encrypt M = 14 and decrypt the result. Encrypt the message STOP with the key (2537, 13).",
+    "page": 11
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Statistics",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Fitting a Straight Line",
+    "q": "Explain the principle of least squares. Fit a straight line y = a + bx to the data below, and estimate y when x = 6.",
+    "page": 13
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Fitting a Parabola",
+    "q": "Fit a second-degree parabola y = a + bx + cx<sup>2</sup> to the data below by the method of least squares.",
+    "page": 14
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Fitting a Power Curve",
+    "q": "Fit a curve of the form y = ax<sup>b</sup> to the data below by the method of least squares.",
+    "page": 14
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Coefficient of Correlation and Lines of Regression",
+    "q": "Define correlation and regression. Find the coefficient of correlation and the two lines of regression for the data below. Estimate y when x = 7.",
+    "page": 15
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Rank Correlation",
+    "q": "Define rank correlation. The marks of eight students in Mathematics and Physics are given below. Find the coefficient of rank correlation and comment on it.",
+    "page": 16
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Angle between the Regression Lines",
+    "q": "Show that if θ is the angle between the two lines of regression, then tan θ = [(1 − r<sup>2</sup>)/r] × [σ<sub>x</sub>σ<sub>y</sub>/(σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup>)]. Explain the cases r = 0 and r = ±1.",
+    "page": 17
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Means and Correlation from Regression Lines",
+    "q": "The two regression lines are x − 2y + 12 = 0 and 25x − 32y + 102 = 0, and the variance of x is 16. Find the means of x and y, the coefficient of correlation and the standard deviation of y.",
+    "page": 17
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Probability Distributions",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Probability Mass Function",
+    "q": "Define a probability mass function. A random variable X has the distribution x: 0, 1, 2, 3, 4, 5, 6, 7 with p(x): 0, k, 2k, 2k, 3k, k<sup>2</sup>, 2k<sup>2</sup>, 7k<sup>2</sup> + k. Find k, P(X &lt; 6), P(X ≥ 6), P(0 &lt; X &lt; 5), the mean and the variance.",
+    "page": 19
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Probability Density Function",
+    "q": "A continuous random variable has the density f(x) = kx<sup>2</sup> for 0 ≤ x ≤ 3 and 0 elsewhere. Find k, P(1 ≤ X ≤ 2), P(X ≤ 1), P(X &gt; 1), the mean and the variance.",
+    "page": 19
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Binomial Distribution: Mean and SD",
+    "q": "Derive the mean and the standard deviation of the binomial distribution.",
+    "page": 20
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Poisson Distribution: Mean and Variance",
+    "q": "Derive the mean and the variance of the Poisson distribution.",
+    "page": 20
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Binomial and Poisson Problems",
+    "q": "(a) Out of 800 families with 4 children each, how many would you expect to have (i) 2 boys and 2 girls (ii) at least one boy (iii) no girl? Assume that boys and girls are equally likely. (b) The chance that a driver has an accident in a year is 0.003. Out of 1000 drivers, find the probability of (i) no accident (ii) more than 2 accidents.",
+    "page": 21
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Poisson as a Limit of the Binomial, and Fitting",
+    "q": "Show that the Poisson distribution is the limit of the binomial distribution. Fit a Poisson distribution to the typing errors on 200 pages: 0 errors on 109 pages, 1 on 65, 2 on 22, 3 on 3 and 4 on 1 page.",
+    "page": 21
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Normal Distribution",
+    "q": "The marks of 1000 students are normally distributed with mean 65 and standard deviation 8. Find how many students scored (i) less than 57 (ii) more than 77 (iii) between 57 and 73. Given A(1) = 0.3413 and A(1.5) = 0.4332.",
+    "page": 22
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Joint Probability Distribution and Markov Chain",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Joint Distribution, Covariance and Correlation",
+    "q": "The joint distribution of X and Y is given by P(1, −4) = 1/8, P(1, 2) = 1/4, P(1, 7) = 1/8, P(5, −4) = 1/4, P(5, 2) = 1/8, P(5, 7) = 1/8. Find the marginal distributions, E(X), E(Y), E(XY), the covariance and the correlation of X and Y. Are they independent?",
+    "page": 24
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Joint Probability Function with a Constant k",
+    "q": "The joint probability function of X and Y is f(x, y) = k(2x + y) for x = 0, 1, 2 and y = 0, 1, 2, 3. Find k, P(X = 2, Y = 1), P(X ≥ 1, Y ≤ 2) and the marginal distributions. Show that X and Y are dependent.",
+    "page": 24
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Joint Distribution from Coin Tosses",
+    "q": "A fair coin is tossed three times. X = 1 or 0 according as the first toss is a head or a tail, and Y is the number of heads. Find the joint distribution of X and Y, the marginal distributions, Cov(X, Y) and ρ(X, Y).",
+    "page": 25
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Stochastic Matrix and Fixed Probability Vector",
+    "q": "Define probability vector, stochastic matrix, regular stochastic matrix and fixed probability vector. Show that A = [[0, 2/3, 1/3], [1/2, 0, 1/2], [1/2, 1/2, 0]] is regular and find its unique fixed probability vector.",
+    "page": 26
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Markov Chain: Three Boys and a Ball",
+    "q": "Three boys A, B and C are throwing a ball to each other. A always throws to B, B always throws to C, but C is just as likely to throw to B as to A. If C was the first person to throw the ball, find the probability that after three throws (i) A has the ball (ii) B has the ball (iii) C has the ball. Who has the ball most often in the long run?",
+    "page": 26
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Markov Chain: Salesman in Three Cities",
+    "q": "A salesman's area has three cities A, B and C. He never sells in the same city on two successive days. If he sells in A, the next day he sells in B. If he sells in B or C, the next day he is twice as likely to sell in A as in the other city. How often does he sell in each city in the long run?",
+    "page": 27
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Markov Chain: Gambler's Luck",
+    "q": "A gambler's luck follows a pattern. If he wins a game, the probability of winning the next is 0.6. If he loses a game, the probability of losing the next is 0.7. There is an even chance that he wins the first game. Find the probability that he wins (i) the second game (ii) the third game (iii) in the long run.",
+    "page": 28
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Absorbing States",
+    "q": "Define a Markov chain, an absorbing state and an absorbing chain. A player has ₹1 and bets ₹1 at a time, winning or losing with probability 1/2 each, and stops with ₹0 or ₹3. Find the probability that he reaches ₹3, and the expected number of bets.",
+    "page": 28
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Statistical Inference",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Basic Terms of Hypothesis Testing",
+    "q": "Explain the terms: null hypothesis, alternative hypothesis, Type I and Type II errors, level of significance, critical region, standard error, and one-tailed and two-tailed tests.",
+    "page": 30
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Test for a Single Proportion",
+    "q": "In a random sample of 1000 people from a state, 540 are rice eaters and the rest are wheat eaters. Can we assume that rice and wheat are equally popular at the 1% level of significance? Find the 95% confidence limits for the proportion of rice eaters.",
+    "page": 31
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Large Samples: Single Mean and Two Means",
+    "q": "(a) A sample of 900 members has a mean of 3.4 cm and SD 2.61 cm. Can the sample be regarded as drawn from a large population of mean 3.25 cm? Find the 95% and 99% confidence limits for the population mean. (b) In an intelligence test, 121 girls had a mean score of 75 with SD 8, and 81 boys had a mean score of 70 with SD 10. Test at the 1% level whether the difference of the means is significant, and find the 95% confidence limits for the difference.",
+    "page": 31
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Test for the Difference of Two Proportions",
+    "q": "(a) In a sample of 400 students of one university 80 were smokers, and in a sample of 600 students of another 90 were smokers. Is the difference of the proportions significant? (b) A machine produced 16 defective articles in a batch of 500. After it was overhauled it produced 3 defectives in a batch of 100. Has the machine improved?",
+    "page": 32
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Central Limit Theorem and t Distribution",
+    "q": "State the central limit theorem. A population has mean 60 and standard deviation 10. If a random sample of size 64 is drawn, find the probability that the sample mean lies between 58 and 62. Write the properties of Student's t distribution. Given A(1.6) = 0.4452.",
+    "page": 33
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Student's t-Test for a Single Mean",
+    "q": "A random sample of 10 boys had the IQs 70, 120, 110, 101, 88, 83, 95, 98, 107, 100. Do these data support the assumption of a population mean IQ of 100? Find the 95% confidence limits for the mean IQ. Given t<sub>0.05</sub> = 2.262 for 9 degrees of freedom.",
+    "page": 33
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Student's t-Test for Two Means",
+    "q": "Two horses A and B were timed (in seconds) on a track. Horse A: 28, 30, 32, 33, 33, 29, 34. Horse B: 29, 30, 30, 24, 27, 29. Test whether the two horses have the same running capacity. Given t<sub>0.05</sub> = 2.2 for 11 degrees of freedom.",
+    "page": 34
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Chi-Square Test of Goodness of Fit",
+    "q": "(a) The number of accidents on the seven days of a week was 14, 16, 8, 12, 11, 9, 14. Are the accidents uniformly distributed over the week? (b) Theory predicts that beans of four types occur in the ratio 9 : 3 : 3 : 1. In an experiment with 1600 beans the numbers were 882, 313, 287 and 118. Does the experiment support the theory? Given χ<sup>2</sup><sub>0.05</sub> = 12.59 for 6 and 7.82 for 3 degrees of freedom.",
+    "page": 34
+   }
+  ]
+ }
+]
