@@ -1,0 +1,459 @@
+[
+ {
+  "title": "Module 1: Vector Spaces",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Vector space",
+    "q": "Define a vector space and write its axioms. Give examples. Prove that 0u = 0.",
+    "page": 5
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Show that a set is a vector space",
+    "q": "(a) Show that the positive real numbers with x ⊕ y = xy and k ⊙ x = x<sup>k</sup> form a vector space. (b) Is R² with the usual addition and k(a, b) = (ka, b) a vector space?",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Subspaces",
+    "q": "State and prove the test for a subspace. Show that the intersection of two subspaces is a subspace, but the union is in general not.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Test subsets",
+    "q": "Which of these are subspaces? (a) x + y + z = 0 in R³, (b) x + 2y = 1 in R², (c) xy ≥ 0 in R², (d) symmetric matrices, (e) 2 × 2 matrices with det A = 0.",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Linear combination and linear span",
+    "q": "Define linear combination and linear span. Show that span(S) is the smallest subspace that contains S.",
+    "page": 7
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Linear combinations: solved problems",
+    "q": "(a) Write (−1, 3, −4) as a linear combination of (1, 2, −1) and (3, 1, 2). Is (−1, 3, 0) also one? (b) For which (a, b, c) is the vector in the span of (1, 2, 3), (0, 1, 2), (−1, 0, 1)?",
+    "page": 8
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Row space, column space and null space",
+    "q": "Define the row space, the column space and the null space of a matrix. How are their bases found? How are their dimensions related?",
+    "page": 8
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Bases of the three spaces",
+    "q": "Find bases of the row space, the column space and the null space of the matrix A with the rows (1, −2, 0, 3, −1), (2, −4, 1, 8, 0), (−1, 2, 1, −1, 3), (1, −2, 1, 5, 1).",
+    "page": 9
+   },
+   {
+    "id": "m1-q9",
+    "topic": "Linear dependence and independence",
+    "q": "Define linearly dependent and independent vectors. Write the main facts and prove that vectors are dependent if and only if one of them is a linear combination of the others.",
+    "page": 9
+   },
+   {
+    "id": "m1-q10",
+    "topic": "Test for linear dependence",
+    "q": "Are these dependent? (a) (1, 2, 1), (1, 3, 2), (2, 1, −1); (b) 1 + t, t + t², 1 + t²; (c) e<sup>t</sup>, e<sup>2t</sup>. (d) If u, v, w are independent, show that u + v, v + w, w + u are independent.",
+    "page": 10
+   },
+   {
+    "id": "m1-q11",
+    "topic": "Basis and dimension",
+    "q": "Define basis and dimension. Show that each vector can be written with a basis in exactly one way. Write the main theorems on the dimension.",
+    "page": 10
+   },
+   {
+    "id": "m1-q12",
+    "topic": "Basis of a subspace",
+    "q": "(a) Show that (1, 1, 1), (1, 1, 0), (1, 0, 0) form a basis of R³. (b) Find a basis and the dimension of the subspace of R⁴ spanned by (1, 2, −1, 3), (2, 5, 0, 4), (1, 3, 1, 1), (3, 7, −1, 7) and extend it to a basis of R⁴.",
+    "page": 11
+   },
+   {
+    "id": "m1-q13",
+    "topic": "Dimension of a solution space, of a sum and of an intersection",
+    "q": "(a) Find a basis and the dimension of the solution space of x + 2y + z + 3w = 0, 2x + 4y + 3z + 7w = 0, 3x + 6y + 4z + 10w = 0. (b) U: x + y + z = 0 and W: x = y in R³. Find the dimensions of U, W, U ∩ W, U + W.",
+    "page": 12
+   },
+   {
+    "id": "m1-q14",
+    "topic": "Coordinates",
+    "q": "Define the coordinates of a vector relative to a basis. Find the coordinates of (a) (5, 3, 1) relative to (1, 1, 1), (1, 1, 0), (1, 0, 0), (b) 2 + 3t + t² relative to 1 + t, t + t², 1 + t².",
+    "page": 12
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Linear Transformations",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Linear transformation",
+    "q": "Define a linear transformation with examples. Are these linear? (a) T(x, y) = (x + y, x − 2y, 3x), (b) T(x, y) = (x + 1, y), (c) T(x, y) = xy.",
+    "page": 14
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Find T from the images of a basis",
+    "q": "T: R² → R² is linear with T(1, 1) = (3, 1) and T(1, 2) = (5, 1). Find T(x, y).",
+    "page": 14
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Geometric transformations of the plane",
+    "q": "Write the matrices of the geometric linear transformations of R²: reflections, scaling, shear, projections and rotation.",
+    "page": 15
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Composition and rotation",
+    "q": "(a) Find the matrix for: first a reflection in y = x, then a rotation by 90°. What is it? What happens in the other order? (b) Rotate (4, 2) by 90° and by 45°.",
+    "page": 16
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Reflection in a line y = mx",
+    "q": "Derive the matrices of the projection on and the reflection in the line y = mx. Use them for the point (5, 0) and the line y = 2x.",
+    "page": 17
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Kernel and image",
+    "q": "Define the kernel and the image of a linear transformation and show that they are subspaces. State the rank–nullity theorem and its results.",
+    "page": 17
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Kernel, image, rank and nullity: R³ → R³",
+    "q": "Find bases and dimensions of the kernel and the image of T(x, y, z) = (x + 2y − z, y + z, x + y − 2z). Verify the rank–nullity theorem.",
+    "page": 18
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Kernel and rank: more problems",
+    "q": "(a) Find the kernel and the rank of T(x, y, z, w) = (x − y + 2z + 3w, y − 4z + 3w, x − 2z + 6w). (b) Find a linear mapping R³ → R³ whose image is spanned by (1, 2, 3) and (4, 5, 6). (c) Find the kernel and the rank of F(A) = BA on the 2 × 2 matrices, B with the rows (1, 1), (2, 2).",
+    "page": 18
+   },
+   {
+    "id": "m2-q9",
+    "topic": "Operations with linear transformations",
+    "q": "Explain sum, multiple, composition and power of linear transformations. For F(x, y) = (x + y, y) and G(x, y) = (2x, x − y) find 2F − 3G, F ∘ G, G ∘ F and F².",
+    "page": 19
+   },
+   {
+    "id": "m2-q10",
+    "topic": "Matrix representation",
+    "q": "Explain the matrix representation of a linear transformation. Show that the matrices of T in two bases are similar.",
+    "page": 19
+   },
+   {
+    "id": "m2-q11",
+    "topic": "Matrix relative to given bases",
+    "q": "(a) Find the matrix of T(x, y) = (4x − 2y, x + y) relative to {(1, 1), (2, 1)}. (b) Find the matrix of T(x, y, z) = (2x − y + z, x + 3y − 2z) relative to {(1, 1, 1), (1, 1, 0), (1, 0, 0)} and {(1, 1), (1, 2)}.",
+    "page": 20
+   },
+   {
+    "id": "m2-q12",
+    "topic": "Derivative as a matrix",
+    "q": "Find the matrix, the rank and the nullity of D(f) = f′ on P<sub>3</sub>(t) in the basis {1, t, t², t³}.",
+    "page": 21
+   },
+   {
+    "id": "m2-q13",
+    "topic": "Singular and non-singular transformations",
+    "q": "Define singular and non-singular transformations. Show that T is non-singular if and only if it is one-to-one. Test (a) T(x, y) = (x − y, x − 2y), (b) T(x, y) = (2x − 4y, 3x − 6y), (c) T(x, y, z) = (x + z, x + y + 2z, y + z).",
+    "page": 21
+   },
+   {
+    "id": "m2-q14",
+    "topic": "Invertible transformations",
+    "q": "Define an invertible linear transformation and show that its inverse is linear. Show that T(x, y, z) = (x + y, y + z, z + x) is invertible and find T<sup>−1</sup>.",
+    "page": 21
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Eigenvalues and Eigenvectors",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Eigenvalues and eigenvectors",
+    "q": "Define eigenvalue and eigenvector. How are they found? Write their properties. Find them for the matrix with the rows (1, 4), (2, 3).",
+    "page": 23
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Eigenvalues of a transformation on polynomials",
+    "q": "Find the eigenvalues and eigenvectors of T(f) = f + (t + 1)f′ on P<sub>2</sub>(t).",
+    "page": 24
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Polynomials of matrices",
+    "q": "Define a polynomial of a matrix and write the rules. For A with the rows (1, 4), (2, 3) find 2A² − 3A + 5I and A² − 4A − 5I.",
+    "page": 24
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Cayley–Hamilton theorem",
+    "q": "State and prove the Cayley–Hamilton theorem. Write its applications.",
+    "page": 25
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Verify the theorem, find the inverse and A⁴",
+    "q": "Verify the Cayley–Hamilton theorem for the matrix A with the rows (2, 1, 0), (1, 3, 1), (0, 1, 2). Find A<sup>−1</sup> and A⁴ with it.",
+    "page": 25
+   },
+   {
+    "id": "m3-q6",
+    "topic": "High powers with the theorem",
+    "q": "For A with the rows (1, 4), (2, 3) find (a) A⁸, (b) 2A⁴ − 8A³ − 9A² − 3A − 4I.",
+    "page": 26
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Eigenspaces",
+    "q": "Define eigenspace, algebraic and geometric multiplicity. When is a transformation diagonalizable?",
+    "page": 26
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Eigenspaces: solved problems",
+    "q": "(a) Find the eigenvalues and bases of the eigenspaces of T(x, y, z) = (3x − y + z, 2y, x − y + 3z). Is T diagonalizable? (b) Show that the matrix with the rows (3, 1), (−1, 1) is not diagonalizable.",
+    "page": 27
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Minimal polynomial",
+    "q": "Define the minimal polynomial and show that it divides the characteristic polynomial. Find it for the matrix with the rows (3, −1, 1), (0, 2, 0), (1, −1, 3).",
+    "page": 27
+   },
+   {
+    "id": "m3-q10",
+    "topic": "Block matrices",
+    "q": "Explain the characteristic and the minimal polynomial of block triangular and block diagonal matrices.",
+    "page": 28
+   },
+   {
+    "id": "m3-q11",
+    "topic": "Polynomials of a block diagonal matrix",
+    "q": "Find the characteristic and the minimal polynomial of the matrix M with the diagonal blocks (3, 4; 0, 3), (1, 2; 3, 2) and (4).",
+    "page": 28
+   },
+   {
+    "id": "m3-q12",
+    "topic": "Jordan canonical form",
+    "q": "Explain the Jordan canonical form. How are the sizes and the number of the blocks found? How is the matrix P found?",
+    "page": 29
+   },
+   {
+    "id": "m3-q13",
+    "topic": "Possible Jordan forms",
+    "q": "Find all possible Jordan forms for (a) Δ(t) = (t − 2)³(t − 5)², m(t) = (t − 2)²(t − 5), (b) Δ(t) = (t − 2)⁴, m(t) = (t − 2)².",
+    "page": 30
+   },
+   {
+    "id": "m3-q14",
+    "topic": "Jordan form J and the matrix P",
+    "q": "Find the Jordan form J and P with P<sup>−1</sup>AP = J for the matrix A with the rows (3, 1, 0), (−1, 1, 0), (1, 1, 2).",
+    "page": 30
+   },
+   {
+    "id": "m3-q15",
+    "topic": "Jordan form: more problems",
+    "q": "Find J and P for the matrix with the rows (a) (1, 1, 1), (0, 1, 2), (0, 0, 1); (b) (4, 1, −1), (0, 3, 1), (0, 0, 3).",
+    "page": 31
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Inner Product Spaces",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Inner product space",
+    "q": "Define an inner product and an inner product space with examples. (a) Show that x<sub>1</sub>y<sub>1</sub> − x<sub>1</sub>y<sub>2</sub> − x<sub>2</sub>y<sub>1</sub> + 3x<sub>2</sub>y<sub>2</sub> is an inner product on R². (b) Is x<sub>1</sub>y<sub>1</sub> − x<sub>2</sub>y<sub>2</sub> one?",
+    "page": 32
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Cauchy–Schwarz and triangle inequality",
+    "q": "Define length, distance and angle. State and prove the Cauchy–Schwarz inequality, the triangle inequality and the parallelogram law.",
+    "page": 33
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Length and angle: solved problems",
+    "q": "(a) For u = (1, 2, 2, 4), v = (2, −1, 2, 0) find the lengths, the distance and the angle. (b) For ⟨f, g⟩ = ∫ f g dt from 0 to 1, f = 3t − 1, g = t, find ⟨f, g⟩, ‖g‖ and k for which t and 3t − k are orthogonal. (c) For ⟨A, B⟩ = tr(B<sup>T</sup>A) find the angle between A with the rows (1, 2), (3, 4) and B with the rows (2, 0), (−1, 1).",
+    "page": 33
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Orthogonal complement",
+    "q": "Define the orthogonal complement and write its properties. Find a basis of W<sup>⟂</sup> for W spanned by (1, 0, 1, 1) and (1, 2, 0, 1) in R⁴.",
+    "page": 34
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Orthogonal sets and bases",
+    "q": "Show that an orthogonal set of non-zero vectors is linearly independent. What is an orthogonal matrix? Show that (1, 1, 1), (1, −2, 1), (1, 0, −1) is an orthogonal basis and write (4, 1, 2) in it.",
+    "page": 34
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Projections",
+    "q": "Define the orthogonal projection on a line and on a subspace. State and prove the best approximation theorem.",
+    "page": 35
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Projection on a plane",
+    "q": "Find the projection of (1, 2, 3) on the subspace spanned by (2, 5, −1) and (−2, 1, 1), and the distance from it.",
+    "page": 35
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Projection matrix",
+    "q": "Explain the projection matrix and its properties. Find it for the plane spanned by (1, 2, 2)/3 and (2, 1, −2)/3 and project (1, 5, −1).",
+    "page": 36
+   },
+   {
+    "id": "m4-q9",
+    "topic": "Gram–Schmidt process",
+    "q": "Explain the Gram–Schmidt process. Find an orthonormal basis of R³ from (1, 1, 0), (1, 0, 1), (0, 1, 1).",
+    "page": 36
+   },
+   {
+    "id": "m4-q10",
+    "topic": "Gram–Schmidt process for polynomials",
+    "q": "Apply the Gram–Schmidt process to 1, t, t² with ⟨f, g⟩ = ∫ f g dt from 0 to 1.",
+    "page": 37
+   },
+   {
+    "id": "m4-q11",
+    "topic": "QR factorization",
+    "q": "Explain the QR factorization. Find it for the matrix with the columns (1, 2, 2) and (4, 5, 2).",
+    "page": 37
+   },
+   {
+    "id": "m4-q12",
+    "topic": "QR factorization of a 3 × 3 matrix",
+    "q": "Find the QR factorization of the matrix with the columns (1, 1, 0), (1, 0, 1), (0, 1, 1).",
+    "page": 38
+   },
+   {
+    "id": "m4-q13",
+    "topic": "Least squares problem",
+    "q": "What is a least squares solution? Derive the normal equations. What is the least square error?",
+    "page": 38
+   },
+   {
+    "id": "m4-q14",
+    "topic": "Least squares solution and error",
+    "q": "Find the least squares solution of Ax = b and the error for A with the columns (1, 2, 2), (4, 5, 2) and b = (1, 5, −1), with the normal equations and with A = QR.",
+    "page": 39
+   },
+   {
+    "id": "m4-q15",
+    "topic": "Least squares line and parabola",
+    "q": "(a) Fit a line to (1, 1), (2, 3), (3, 4), (4, 4). (b) Fit a parabola to (−2, 5), (−1, 1), (0, 0), (1, 1), (2, 3). Find the least square errors.",
+    "page": 39
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Optimization Techniques in Linear Algebra",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Diagonalization",
+    "q": "When is a matrix diagonalizable? Prove the theorem. Diagonalize the matrix with the rows (3, −1, 1), (0, 2, 0), (1, −1, 3) and find A⁵.",
+    "page": 41
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Real symmetric matrices",
+    "q": "State the spectral theorem. Prove that eigenvectors of a symmetric matrix for different eigenvalues are orthogonal. Write the steps of the orthogonal diagonalization.",
+    "page": 41
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Orthogonal diagonalization: solved problems",
+    "q": "Diagonalize orthogonally (a) the matrix with the rows (6, −2), (−2, 3), (b) the matrix with the rows (3, 1, 1), (1, 3, 1), (1, 1, 3).",
+    "page": 42
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Quadratic forms",
+    "q": "Define a quadratic form and its matrix. State the principal axes theorem. Explain the classification of quadratic forms.",
+    "page": 42
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Reduce a quadratic form",
+    "q": "Remove the mixed term of Q = 6x² − 4xy + 3y² with an orthogonal transformation. Classify Q. Which curve is Q = 14?",
+    "page": 43
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Classify quadratic forms",
+    "q": "Write the matrices and classify: (a) x² + 5y² + 6z² + 4xy − 2xz, (b) x² + 4xy + y², (c) −2x² + 2xy − 3y², (d) x² − 2xy + y².",
+    "page": 43
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Hessian matrix",
+    "q": "Define the Hessian matrix. How does it show the kind of a critical point? Find and classify the critical points of x³ + y³ − 3xy.",
+    "page": 44
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Method of steepest descent",
+    "q": "Explain the method of steepest descent with its algorithm. Derive the step size for a quadratic function and write the properties.",
+    "page": 44
+   },
+   {
+    "id": "m5-q9",
+    "topic": "Steepest descent: solved problem",
+    "q": "Minimize x² + xy + y² − 3x by steepest descent from (0, 0). Do four steps and compare with the exact minimum.",
+    "page": 45
+   },
+   {
+    "id": "m5-q10",
+    "topic": "Singular value decomposition",
+    "q": "State and explain the singular value decomposition. Write the steps, its meaning and its uses.",
+    "page": 46
+   },
+   {
+    "id": "m5-q11",
+    "topic": "SVD of a 2 × 2 matrix",
+    "q": "Find the SVD of the matrix with the rows (4, 0), (3, 5) and its best approximation of rank 1.",
+    "page": 47
+   },
+   {
+    "id": "m5-q12",
+    "topic": "SVD of a 3 × 2 matrix",
+    "q": "Find the SVD of the matrix with the rows (1, 1), (1, 1), (1, −1).",
+    "page": 48
+   },
+   {
+    "id": "m5-q13",
+    "topic": "Dimensionality reduction and PCA",
+    "q": "What is dimensionality reduction? Explain principal component analysis with its algorithm. Why are the eigenvectors of the covariance matrix used?",
+    "page": 48
+   },
+   {
+    "id": "m5-q14",
+    "topic": "PCA: solved problem",
+    "q": "Find the principal components of (1, 2), (2, 1), (3, 4), (4, 3), (5, 5). Reduce the data to one dimension. How much of the variance is kept?",
+    "page": 49
+   }
+  ]
+ }
+]
