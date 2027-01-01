@@ -1,0 +1,447 @@
+[
+ {
+  "title": "Module 1: Fundamentals of Logic",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Connectives, Tautology and Contradiction",
+    "q": "Define statement, tautology and contradiction. Write the truth tables of the connectives. Show that [(p ∨ q) ∧ (p → r) ∧ (q → r)] → r is a tautology.",
+    "page": 5
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Truth Values from One Given Fact",
+    "q": "It is known that (p ∧ q) → (r ∨ s) is false. Find the truth values of p, q, r, s and of (a) (p → r) ∨ (q ↔ s), (b) ¬p → (r ∧ q).",
+    "page": 6
+   },
+   {
+    "id": "m1-q3",
+    "topic": "The Laws of Logic",
+    "q": "Define logical equivalence and state the laws of logic. Prove ¬(p ∧ q) ⇔ ¬p ∨ ¬q with a truth table.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Simplify with the Laws of Logic",
+    "q": "Simplify (a) (p ∨ q) ∧ ¬(¬p ∧ q), (b) ¬[¬((p ∨ q) ∧ r) ∨ ¬q], with the names of the laws. (c) Prove that (p → q) ∧ [¬q ∧ (r ∨ ¬q)] ⇔ ¬(q ∨ p).",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Converse, Inverse and Contrapositive",
+    "q": "Define the converse, the inverse and the contrapositive of an implication. Write them for \"If a number is divisible by 6, then it is divisible by 3\".",
+    "page": 8
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Switching Networks",
+    "q": "Show how switches in series and in parallel follow the laws of logic. Simplify (p ∨ q ∨ r) ∧ (p ∨ t ∨ ¬q) ∧ (p ∨ ¬t ∨ r).",
+    "page": 9
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Rules of Inference",
+    "q": "When is an argument valid? State the rules of inference.",
+    "page": 9
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Validity of Arguments",
+    "q": "Establish the validity of these arguments: (a) p → r, ¬p → q, q → s, therefore ¬r → s; (b) p → q, q → (r ∧ s), ¬r ∨ (¬t ∨ u), p ∧ t, therefore u.",
+    "page": 10
+   },
+   {
+    "id": "m1-q9",
+    "topic": "An Argument in Words, and an Invalid Argument",
+    "q": "(a) Test: \"If Ravi gets the job and works hard, he will be promoted. If he is promoted, he will be happy. He is not happy. So he did not get the job or he did not work hard.\" (b) Test: p → q, r ∨ q, ¬r ∨ s, therefore p ∨ s.",
+    "page": 11
+   },
+   {
+    "id": "m1-q10",
+    "topic": "Proof by Contradiction in Logic",
+    "q": "Use the method of contradiction to show that ¬p ↔ q, q → r, ¬r lead to p.",
+    "page": 12
+   },
+   {
+    "id": "m1-q11",
+    "topic": "Quantifiers",
+    "q": "Define open statement, universal quantifier and existential quantifier. For all integers let p(x): x &gt; 0, q(x): x is even, r(x): x is a perfect square, s(x): x is divisible by 4. Find the truth values of (a) ∃x q(x), (b) ∀x [r(x) → p(x)], (c) ∀x [s(x) → q(x)], (d) ∃x [p(x) ∧ q(x) ∧ r(x)], (e) ∀x [q(x) → s(x)].",
+    "page": 12
+   },
+   {
+    "id": "m1-q12",
+    "topic": "Negation of Quantified Statements",
+    "q": "Write the rules for the negation of quantified statements. Negate (a) ∀x [p(x) → q(x)], (b) ∃x [p(x) ∧ ¬q(x)], (c) ∀x ∃y [(p(x, y) ∧ q(x, y)) → r(x, y)], (d) \"All students who study pass\", (e) \"Some computers are slow and old\".",
+    "page": 13
+   },
+   {
+    "id": "m1-q13",
+    "topic": "Universal Specification and Generalization",
+    "q": "State the rules of universal specification and universal generalization. Prove that ∀x [p(x) → q(x)] and ∀x [q(x) → r(x)] give ∀x [p(x) → r(x)].",
+    "page": 14
+   },
+   {
+    "id": "m1-q14",
+    "topic": "Direct, Indirect and Contradiction Proofs",
+    "q": "Explain the methods of proof. Give (a) a direct proof, (b) an indirect proof, (c) a proof by contradiction of \"If n is an odd integer, then n + 11 is an even integer\".",
+    "page": 14
+   },
+   {
+    "id": "m1-q15",
+    "topic": "More Proofs",
+    "q": "(a) Prove that for odd integers k and l, k + l is even and kl is odd. (b) Prove that for positive real x and y, if xy &gt; 25, then x &gt; 5 or y &gt; 5.",
+    "page": 15
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Properties of the Integers",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Mathematical Induction",
+    "q": "State the well-ordering principle and the principle of mathematical induction. Prove that 1<sup>2</sup> + 2<sup>2</sup> + 3<sup>2</sup> + … + n<sup>2</sup> = n(n + 1)(2n + 1)/6.",
+    "page": 16
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Induction: Products and Divisibility",
+    "q": "Prove by induction (a) 1·3 + 2·4 + 3·5 + … + n(n + 2) = n(n + 1)(2n + 7)/6, (b) 5 divides n<sup>5</sup> − n, and 3 divides 7<sup>n</sup> − 4<sup>n</sup>.",
+    "page": 17
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Induction: Inequalities",
+    "q": "Prove by induction (a) 4n &lt; n<sup>2</sup> − 7 for all n ≥ 6, (b) 2<sup>n</sup> &lt; n! for all n ≥ 4.",
+    "page": 17
+   },
+   {
+    "id": "m2-q4",
+    "topic": "The Alternative Form of Induction",
+    "q": "State the alternative form of induction. Prove that every integer n ≥ 14 is a sum of 3s and/or 8s.",
+    "page": 18
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Recursive Definitions",
+    "q": "What is a recursive definition? (a) Find an explicit formula for a<sub>1</sub> = 4, a<sub>n</sub> = a<sub>n−1</sub> + n, n ≥ 2. (b) Find recursive definitions of c<sub>n</sub> = 5n, d<sub>n</sub> = n<sup>2</sup> and e<sub>n</sub> = 3<sup>n</sup>, n ≥ 1.",
+    "page": 18
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Fibonacci and Lucas Numbers",
+    "q": "Define the Fibonacci and the Lucas numbers. Prove that (a) L<sub>n</sub> = F<sub>n−1</sub> + F<sub>n+1</sub>, (b) F<sub>0</sub><sup>2</sup> + F<sub>1</sub><sup>2</sup> + … + F<sub>n</sub><sup>2</sup> = F<sub>n</sub>F<sub>n+1</sub>.",
+    "page": 19
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Rules of Sum and Product",
+    "q": "State the rules of sum and product. A code has two different letters followed by three digits. (a) How many codes are possible? (b) How many have only vowels and even digits? (c) How many codes have 1 letter and 4 digits or 2 letters and 3 digits, with repetition?",
+    "page": 19
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Permutations",
+    "q": "Write the formulas for permutations. Find the number of arrangements of the letters of SUCCESS (a) in all, (b) with the two Cs together, (c) with no two Ss together.",
+    "page": 20
+   },
+   {
+    "id": "m2-q9",
+    "topic": "Numbers from Digits and Round Tables",
+    "q": "(a) How many positive integers larger than 5,000,000 can be formed with the digits 3, 4, 4, 5, 5, 6, 7? (b) In how many ways can six people sit at a round table, and in how many ways if three women and three men sit alternately?",
+    "page": 21
+   },
+   {
+    "id": "m2-q10",
+    "topic": "Combinations",
+    "q": "Write the formula for combinations. (a) In how many ways can 7 of 10 questions be answered without a condition, with 3 from the first five and 4 from the last five, and with at least 3 from the first five? (b) A committee of 12 is selected from 10 men and 10 women: with 6 men and 6 women, with an even number of women, with more women than men.",
+    "page": 22
+   },
+   {
+    "id": "m2-q11",
+    "topic": "Binomial and Multinomial Theorem",
+    "q": "State the binomial and the multinomial theorem. Find (a) the coefficients of x<sup>9</sup>y<sup>3</sup> in (2x − 3y)<sup>12</sup>, of x<sup>5</sup>y<sup>2</sup> in (x + y)<sup>7</sup> and of a<sup>2</sup>b<sup>3</sup>c<sup>2</sup>d<sup>5</sup> in (a + 2b − 3c + 2d + 5)<sup>16</sup>; (b) the constant term in (3x<sup>2</sup> − 2/x)<sup>15</sup>.",
+    "page": 22
+   },
+   {
+    "id": "m2-q12",
+    "topic": "Combinations with Repetition",
+    "q": "Explain combinations with repetition. In how many ways can 10 identical marbles be given to 6 boxes, and in how many ways if no box may be empty?",
+    "page": 23
+   },
+   {
+    "id": "m2-q13",
+    "topic": "Integer Solutions of Equations",
+    "q": "Find the number of integer solutions of x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub> + x<sub>4</sub> = 32 with (a) x<sub>i</sub> ≥ 0, (b) x<sub>i</sub> &gt; 0, (c) x<sub>1</sub>, x<sub>2</sub> ≥ 5 and x<sub>3</sub>, x<sub>4</sub> ≥ 7. (d) How many nonnegative solutions has x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub> + x<sub>4</sub> &lt; 10?",
+    "page": 24
+   },
+   {
+    "id": "m2-q14",
+    "topic": "Messages with Blank Spaces",
+    "q": "A message has 12 different symbols and 45 blank spaces, with at least 3 spaces between each two consecutive symbols. In how many ways can it be sent?",
+    "page": 24
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Relations and Functions",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Cartesian Product and Relations",
+    "q": "Define the Cartesian product and a relation. For A = {1, 2, 3, 4}, B = {2, 5}, C = {3, 4, 7} find A × B, B × A and the number of elements of A × B × C. How many relations from A to B are there? How many contain (1, 2) and (1, 5)? How many have exactly five elements? Prove that A × (B ∪ C) = (A × B) ∪ (A × C).",
+    "page": 25
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Functions: Images and Preimages",
+    "q": "Define function, domain, codomain and range. For f(x) = 3x − 5 (x &gt; 0) and −3x + 1 (x ≤ 0) find f(0), f(−1), f(5/3), f<sup>−1</sup>(0), f<sup>−1</sup>(1), f<sup>−1</sup>(−3) and f<sup>−1</sup>([−5, 5]).",
+    "page": 26
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Onto Functions and Stirling Numbers",
+    "q": "Define an onto function and the Stirling number of the second kind, with the formulas. For sets A with 7 and B with 4 elements find the number of functions, onto functions and one-to-one functions, and S(7, 4).",
+    "page": 27
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Pigeonhole Principle",
+    "q": "State and prove the pigeonhole principle. Show that (a) among 13 people two have their birthday in the same month, (b) among 5 integers from 1 to 8 two have the sum 9, (c) among 5 points in an equilateral triangle of side 1 cm two are not more than 1/2 cm apart, (d) one of 30 dictionaries with 61,327 pages in total has at least 2,045 pages.",
+    "page": 27
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Pigeonhole Principle: Games in Six Weeks",
+    "q": "A player plays at least one game a day for 42 days, but not more than 60 games in total. Show that there is a period of consecutive days with exactly 23 games.",
+    "page": 28
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Composition of Functions",
+    "q": "Define the composition of functions and write its properties. (a) For f(x) = x<sup>2</sup>, g(x) = x + 5, h(x) = √(x<sup>2</sup> + 2) find g ∘ f and f ∘ g, and verify (h ∘ g) ∘ f = h ∘ (g ∘ f). (b) For f(x) = ax + b, g(x) = 1 − x + x<sup>2</sup> and (g ∘ f)(x) = 9x<sup>2</sup> − 9x + 3 find a and b.",
+    "page": 28
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Invertible Functions",
+    "q": "Prove that a function is invertible if and only if it is one-to-one and onto. Show that f(x) = 2x + 5 is invertible on the real numbers and that f(x) = x<sup>2</sup> is not.",
+    "page": 29
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Properties of Relations",
+    "q": "Define reflexive, symmetric, antisymmetric and transitive relations. Test R<sub>1</sub> = {(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (4, 4)}, R<sub>2</sub> = {(1, 2), (2, 3), (1, 3)} and R<sub>3</sub> = {(1, 1), (2, 2), (3, 3), (4, 4), (1, 2), (2, 3)} on A = {1, 2, 3, 4}. How many relations on A are reflexive, symmetric, both, antisymmetric?",
+    "page": 30
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Matrix and Digraph of a Relation",
+    "q": "Explain the zero-one matrix and the directed graph of a relation. For A = {1, 2, 3, 4} and R = {(1, 2), (1, 3), (2, 4), (3, 2)} write M(R), draw the digraph and find R<sup>2</sup> and R<sup>3</sup>.",
+    "page": 31
+   },
+   {
+    "id": "m3-q10",
+    "topic": "Partial Order and Hasse Diagram",
+    "q": "Define a partial order and explain the Hasse diagram. Draw the Hasse diagram of the divisors of 36 for \"x divides y\". Find lub and glb of {4, 6}.",
+    "page": 32
+   },
+   {
+    "id": "m3-q11",
+    "topic": "Equivalence Relations and Partitions",
+    "q": "Define an equivalence relation, an equivalence class and a partition. Show that \"4 divides x − y\" is an equivalence relation on the integers and find the partition.",
+    "page": 33
+   },
+   {
+    "id": "m3-q12",
+    "topic": "Equivalence Relation on Ordered Pairs",
+    "q": "For A = {1, 2, 3, 4, 5} define (x<sub>1</sub>, y<sub>1</sub>) R (x<sub>2</sub>, y<sub>2</sub>) on A × A if x<sub>1</sub> + y<sub>1</sub> = x<sub>2</sub> + y<sub>2</sub>. Verify that R is an equivalence relation. Find the classes [(1, 3)], [(2, 4)], [(1, 1)] and the number of classes.",
+    "page": 34
+   },
+   {
+    "id": "m3-q13",
+    "topic": "Relation from a Partition",
+    "q": "A = {1, 2, 3, 4, 5, 6, 7} has the partition {1, 2}, {3}, {4, 5, 7}, {6}. Find the equivalence relation R. How many equivalence relations are there on a set with 4 elements?",
+    "page": 34
+   }
+  ]
+ },
+ {
+  "title": "Module 4: The Principle of Inclusion and Exclusion",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Principle of Inclusion and Exclusion",
+    "q": "State and prove the principle of inclusion and exclusion.",
+    "page": 35
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Numbers and Students",
+    "q": "(a) How many integers from 1 to 100 are not divisible by 2, 3 or 5? (b) Of 100 students 45 take C, 40 Java, 35 Python, 15 C and Java, 12 C and Python, 10 Java and Python, and 5 all three. How many take none, only C, exactly two?",
+    "page": 35
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Integer Solutions with Upper Limits",
+    "q": "Find the number of solutions of x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub> + x<sub>4</sub> = 18 in integers with 0 ≤ x<sub>i</sub> ≤ 7.",
+    "page": 36
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Permutations without Patterns",
+    "q": "In how many arrangements of the 26 letters of the alphabet does none of the patterns CAR, DOG, PUN, BYTE occur?",
+    "page": 36
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Exactly m and At Least m Conditions",
+    "q": "Write the formulas for E<sub>m</sub> and L<sub>m</sub>. In how many arrangements of the letters of CORRESPONDENTS are there (a) no pairs of consecutive identical letters, (b) exactly two pairs, (c) at least three pairs?",
+    "page": 37
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Derangements",
+    "q": "Define a derangement and derive the formula of d<sub>n</sub>. Ten letters are put at random into 10 addressed envelopes: in how many ways is (a) no letter right, (b) at least one right, (c) exactly 4 right? (d) Find the probability of (a).",
+    "page": 37
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Derangements in Parts",
+    "q": "In how many ways can 1, 2, …, 10 be arranged in a line so that (a) no even number is in its natural place, (b) the first five places hold 1 to 5 in some order but no number is in its own place?",
+    "page": 38
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Rook Polynomials",
+    "q": "Define the rook polynomial. State the product rule and the expansion formula. Find the rook polynomial of (a) the board in part (b) of the figure, (b) the board with the squares (1, 1), (1, 2), (2, 2), (2, 3), (3, 1), (3, 3).",
+    "page": 38
+   },
+   {
+    "id": "m4-q9",
+    "topic": "Arrangements with Forbidden Positions",
+    "q": "Four people P<sub>1</sub> to P<sub>4</sub> sit at five tables T<sub>1</sub> to T<sub>5</sub>, one at each table. P<sub>1</sub> will not sit at T<sub>1</sub> or T<sub>2</sub>, P<sub>2</sub> not at T<sub>2</sub>, P<sub>3</sub> not at T<sub>3</sub> or T<sub>4</sub>, P<sub>4</sub> not at T<sub>4</sub> or T<sub>5</sub>. In how many ways can they be seated?",
+    "page": 39
+   },
+   {
+    "id": "m4-q10",
+    "topic": "First-Order Recurrence Relations",
+    "q": "Explain the solution of first-order linear recurrence relations. Solve (a) a<sub>n</sub> = 7a<sub>n−1</sub>, a<sub>2</sub> = 98; (b) 4a<sub>n</sub> − 5a<sub>n−1</sub> = 0, a<sub>0</sub> = 1; (c) a<sub>n</sub>/a<sub>n−1</sub> = d with a<sub>3</sub> = 153/49, a<sub>5</sub> = 1377/2401.",
+    "page": 40
+   },
+   {
+    "id": "m4-q11",
+    "topic": "Nonhomogeneous Relations",
+    "q": "Solve (a) a<sub>n</sub> = a<sub>n−1</sub> + 3n<sup>2</sup>, a<sub>0</sub> = 7; (b) a<sub>n</sub> = 2a<sub>n−1</sub> + 1, a<sub>1</sub> = 1; (c) a<sub>n</sub> = 3a<sub>n−1</sub> + 5 × 3<sup>n</sup>, a<sub>0</sub> = 2. (d) Find and solve the recurrence relation for the number of comparisons of the bubble sort.",
+    "page": 41
+   },
+   {
+    "id": "m4-q12",
+    "topic": "Compound Interest with a Recurrence Relation",
+    "q": "Rs 1,00,000 is deposited at 6% per year, compounded monthly. Find a recurrence relation and the amount after one year. After how many months is the money doubled?",
+    "page": 41
+   },
+   {
+    "id": "m4-q13",
+    "topic": "Second-Order Homogeneous Relations",
+    "q": "Explain the three cases of the second-order linear homogeneous recurrence relation. Solve (a) a<sub>n</sub> + a<sub>n−1</sub> − 6a<sub>n−2</sub> = 0, a<sub>0</sub> = −1, a<sub>1</sub> = 8; (b) a<sub>n</sub> = 2(a<sub>n−1</sub> − a<sub>n−2</sub>), a<sub>0</sub> = 1, a<sub>1</sub> = 2; (c) a<sub>n+2</sub> = 4a<sub>n+1</sub> − 4a<sub>n</sub>, a<sub>0</sub> = 1, a<sub>1</sub> = 3.",
+    "page": 41
+   },
+   {
+    "id": "m4-q14",
+    "topic": "Fibonacci Relation and Binary Strings",
+    "q": "(a) Solve F<sub>n+2</sub> = F<sub>n+1</sub> + F<sub>n</sub>, F<sub>0</sub> = 0, F<sub>1</sub> = 1. (b) Find a recurrence relation for the number of binary strings of length n with no two consecutive 0s, and a<sub>6</sub>.",
+    "page": 42
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Introduction to Group Theory",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Definition of a Group",
+    "q": "Define a group and an abelian group, with examples. Show that a ∘ b = a + b + ab on the real numbers except −1 gives an abelian group, and solve 2 ∘ x = 8.",
+    "page": 43
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Group of Positive Rational Numbers",
+    "q": "On the positive rational numbers define a ∗ b = ab/2. Show that this is an abelian group and find the inverse of 8.",
+    "page": 43
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Klein 4-Group",
+    "q": "Define the Klein 4-group, write its table and show that it is abelian but not cyclic.",
+    "page": 44
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Groups of Integers Modulo n and p",
+    "q": "Explain the additive group of integers modulo n and the multiplicative group modulo p, with their tables. Find the units modulo 9, their inverses, and solve 5x ≡ 4 (mod 9).",
+    "page": 44
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Permutation Groups",
+    "q": "What is a permutation group? Show that the symmetries of an equilateral triangle form a group that is not abelian.",
+    "page": 45
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Product and Inverse of Permutations",
+    "q": "In S<sub>4</sub> let α send 1, 2, 3, 4 to 2, 4, 3, 1 and β send 1, 2, 3, 4 to 3, 1, 4, 2. Find αβ, βα, α<sup>−1</sup>, β<sup>2</sup> and the order of α.",
+    "page": 46
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Properties of Groups",
+    "q": "Prove that in a group the identity and the inverses are unique, the cancellation laws hold, and (ab)<sup>−1</sup> = b<sup>−1</sup>a<sup>−1</sup>.",
+    "page": 46
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Conditions for an Abelian Group",
+    "q": "Prove that a group G is abelian if and only if (a) (ab)<sup>2</sup> = a<sup>2</sup>b<sup>2</sup> for all a, b; (b) (ab)<sup>−1</sup> = a<sup>−1</sup>b<sup>−1</sup> for all a, b. (c) If a<sup>2</sup> = e for all a, show that G is abelian.",
+    "page": 47
+   },
+   {
+    "id": "m5-q9",
+    "topic": "Subgroups",
+    "q": "Define a subgroup. State and prove the condition for a nonempty subset to be a subgroup. (a) Show that the even integers are a subgroup of (Z, +). (b) Which of {0, 2, 4}, {0, 3}, {0, 1, 2} are subgroups of (Z<sub>6</sub>, +)? (c) Prove that the intersection of two subgroups is a subgroup. (d) Is the union a subgroup?",
+    "page": 47
+   },
+   {
+    "id": "m5-q10",
+    "topic": "Cyclic Groups",
+    "q": "Define a cyclic group and a generator. Prove that every subgroup of a cyclic group is cyclic. (a) Show that Z<sub>7</sub>* is cyclic and find its generators. (b) Find all generators and subgroups of (Z<sub>12</sub>, +).",
+    "page": 48
+   },
+   {
+    "id": "m5-q11",
+    "topic": "Orders of Elements",
+    "q": "Find the order of each element of U<sub>9</sub> = {1, 2, 4, 5, 7, 8}. Is U<sub>9</sub> cyclic? Is U<sub>8</sub> = {1, 3, 5, 7} cyclic?",
+    "page": 49
+   },
+   {
+    "id": "m5-q12",
+    "topic": "Cosets",
+    "q": "Define left and right cosets. Prove that two left cosets are equal or disjoint. Find the cosets of H = {0, 4, 8} in (Z<sub>12</sub>, +).",
+    "page": 49
+   },
+   {
+    "id": "m5-q13",
+    "topic": "Lagrange's Theorem",
+    "q": "State and prove Lagrange's theorem. Show that every group of prime order is cyclic.",
+    "page": 49
+   },
+   {
+    "id": "m5-q14",
+    "topic": "Use of Lagrange's Theorem",
+    "q": "(a) Which orders can the subgroups of a group with 24 elements have? (b) H and K are subgroups of G with 10 and 21 elements. Find H ∩ K. (c) G has 660 elements, K has 66 elements and K ⊂ H ⊂ G (proper subgroups). Find the possible orders of H.",
+    "page": 50
+   }
+  ]
+ }
+]
