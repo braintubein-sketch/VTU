@@ -1,0 +1,255 @@
+[
+ {
+  "title": "Module 1: Software and Software Engineering, Process Models",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Nature and Characteristics of Software",
+    "q": "What is software? Explain its characteristics with the failure curves, and the software application domains.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "The Unique Nature of WebApps",
+    "q": "Explain the unique nature of web applications.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Software Engineering Layers and the Process Framework",
+    "q": "Define software engineering. Explain its layers, the process framework activities and the umbrella activities.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "General Principles of Software Engineering Practice",
+    "q": "Explain the essence of software engineering practice and the seven general principles of David Hooker.",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Software Myths",
+    "q": "What are software myths? Explain the management, customer and practitioner myths with their realities.",
+    "page": 8
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Waterfall and Incremental Models",
+    "q": "Explain the waterfall model and the incremental model with neat diagrams, advantages and disadvantages.",
+    "page": 10
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Prototyping and Spiral Models",
+    "q": "Explain the evolutionary process models: prototyping and the spiral model, with neat diagrams.",
+    "page": 11
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Understanding Requirements and Requirements Modeling",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Requirements Engineering Tasks",
+    "q": "What is requirements engineering? Explain its seven tasks.",
+    "page": 14
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Eliciting Requirements",
+    "q": "Explain the elicitation of requirements: collaborative gathering, quality function deployment, usage scenarios and work products.",
+    "page": 15
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Developing Use Cases",
+    "q": "How are use cases developed? Draw a use case diagram and write a use case in the template form.",
+    "page": 16
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Elements, Negotiation and Validation of Requirements",
+    "q": "Explain the elements of the requirements model. How are requirements negotiated and validated?",
+    "page": 17
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Activity and Swimlane Diagrams",
+    "q": "Explain the UML models that supplement the use case: activity diagram and swimlane diagram.",
+    "page": 18
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Class-Based Modeling and CRC",
+    "q": "Explain class-based modeling: identifying analysis classes, attributes and operations, and CRC modeling.",
+    "page": 20
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Data Modeling Concepts",
+    "q": "Explain data objects, attributes, relationships, cardinality and modality with an entity–relationship diagram.",
+    "page": 23
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Behavioral Modeling",
+    "q": "Explain behavioral modeling with a state diagram and a sequence diagram.",
+    "page": 24
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Agile Development and Principles that Guide Practice",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Agility and the Agility Principles",
+    "q": "What is agility? Explain the agile manifesto and the twelve agility principles.",
+    "page": 26
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Cost of Change and the Agile Process",
+    "q": "Explain agility and the cost of change. What is an agile process, and which human factors does it need?",
+    "page": 27
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Extreme Programming",
+    "q": "Explain the XP values and the Extreme Programming process with a neat diagram.",
+    "page": 28
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Scrum",
+    "q": "Explain the Scrum process model with a neat diagram.",
+    "page": 30
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Other Agile Process Models",
+    "q": "Explain adaptive software development, DSDM, Crystal, feature driven development and agile modeling.",
+    "page": 31
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Core Principles",
+    "q": "Explain the core principles that guide the process and the core principles that guide practice.",
+    "page": 32
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Communication, Planning and Modeling Principles",
+    "q": "Explain the communication principles, the planning principles and the modeling principles.",
+    "page": 33
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Construction and Deployment Principles",
+    "q": "Explain the principles that guide construction (coding and testing) and deployment.",
+    "page": 34
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Introduction to Project Management and Project Evaluation",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Project and the Importance of Project Management",
+    "q": "Define a project and its characteristics. Why is software project management important?",
+    "page": 36
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Software Projects versus Other Projects",
+    "q": "How do software projects differ from other projects? Explain contract management and technical project management.",
+    "page": 37
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Activities Covered by Software Project Management",
+    "q": "Explain the activities covered by software project management with a neat diagram.",
+    "page": 38
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Categorizing Software Projects",
+    "q": "Explain plans, methods and methodologies, and the ways of categorizing software projects.",
+    "page": 38
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Stakeholders and Setting Objectives",
+    "q": "Who are the stakeholders of a project? Explain the setting of objectives and the SMART criteria.",
+    "page": 40
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Management Control and the Project Life Cycle",
+    "q": "Explain management control with the project control cycle. Explain the project management life cycle with a neat diagram.",
+    "page": 41
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Cost–Benefit Evaluation Techniques",
+    "q": "Explain the cost–benefit evaluation techniques: net profit, payback period, ROI, NPV and IRR, with an example.",
+    "page": 43
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Risk Evaluation",
+    "q": "Explain risk evaluation: risk matrix, risk and NPV, expected value and decision trees.",
+    "page": 46
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Software Quality and Project Estimation",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Software Quality in Project Planning",
+    "q": "Explain the place of software quality in project planning and the importance of software quality.",
+    "page": 48
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Defining Software Quality",
+    "q": "How is software quality defined and measured? Explain the measures of reliability with an example.",
+    "page": 49
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Garvin, McCall and Boehm Models",
+    "q": "Explain the software quality models of Garvin, McCall, Boehm and Dromey.",
+    "page": 50
+   },
+   {
+    "id": "m5-q4",
+    "topic": "ISO 9126 Quality Model",
+    "q": "Explain the ISO 9126 quality characteristics and the steps to evaluate software with them.",
+    "page": 51
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Product versus Process Quality Management",
+    "q": "Compare product and process quality management. Explain product and process metrics.",
+    "page": 52
+   },
+   {
+    "id": "m5-q6",
+    "topic": "LOC-Based and FP-Based Estimation",
+    "q": "Explain software sizing. Explain LOC-based and FP-based estimation with examples.",
+    "page": 53
+   },
+   {
+    "id": "m5-q7",
+    "topic": "COCOMO II and the Software Equation",
+    "q": "Explain the structure of estimation models, the COCOMO II model and the software equation.",
+    "page": 55
+   }
+  ]
+ }
+]
