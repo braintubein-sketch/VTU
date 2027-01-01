@@ -1,0 +1,351 @@
+[
+ {
+  "title": "Module 1: Overview of C++, Classes and Objects",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Object-Oriented Programming",
+    "q": "What is object-oriented programming? Explain encapsulation, polymorphism and inheritance. Compare procedure-oriented and object-oriented programming.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Class and Object: Stack Program",
+    "q": "What is a class? What is an object? Write the general form of a class, and a C++ program that implements a stack with a class.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "General Form of a C++ Program, Struct and Union",
+    "q": "Write the general form of a C++ program. Explain the access specifiers. How are structures and unions related to classes?",
+    "page": 7
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Programs with Classes: Student and Bank",
+    "q": "Write a C++ program with a class to display the name, the roll number, the marks of two subjects and the total. Write a C++ program for a bank account with deposit and withdraw.",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Friend Functions and Friend Classes",
+    "q": "What is a friend function? Write a program in which one function is a friend of two classes. What is a friend class?",
+    "page": 10
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Inline Functions",
+    "q": "What is an inline function? Explain with a program. Write its advantages and restrictions.",
+    "page": 12
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Constructors and Destructors",
+    "q": "What are constructors and destructors? Explain parameterized constructors with a program. Compare constructors and destructors.",
+    "page": 13
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Static Class Members",
+    "q": "Explain static data members and static member functions, with a program that counts the objects.",
+    "page": 14
+   },
+   {
+    "id": "m1-q9",
+    "topic": "When Constructors and Destructors are Executed",
+    "q": "When are the constructors and destructors of local and global objects executed? Explain with a program.",
+    "page": 15
+   },
+   {
+    "id": "m1-q10",
+    "topic": "Scope Resolution Operator",
+    "q": "Explain the two uses of the scope resolution operator, with an example.",
+    "page": 16
+   },
+   {
+    "id": "m1-q11",
+    "topic": "Passing, Returning and Assigning Objects",
+    "q": "How are objects passed to functions and returned from functions? Explain object assignment, with a program.",
+    "page": 17
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Arrays, Pointers, References and Function Overloading",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Arrays of Objects",
+    "q": "Explain arrays of objects and their initialization, with a program.",
+    "page": 20
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Pointers to Objects",
+    "q": "Explain pointers to objects, the arrow operator and pointer arithmetic, with a program.",
+    "page": 21
+   },
+   {
+    "id": "m2-q3",
+    "topic": "The this Pointer",
+    "q": "What is the this pointer? When is it needed? Explain with a program.",
+    "page": 22
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Pointers to Derived Types",
+    "q": "Explain pointers to derived types and their restrictions, with a program.",
+    "page": 23
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Pointers to Class Members",
+    "q": "Explain pointers to class members and the operators <code>.*</code> and <code>-&gt;*</code>, with a program.",
+    "page": 24
+   },
+   {
+    "id": "m2-q6",
+    "topic": "References",
+    "q": "What is a reference? Explain reference parameters, returning references and the restrictions. Compare a pointer and a reference.",
+    "page": 24
+   },
+   {
+    "id": "m2-q7",
+    "topic": "The Operators new and delete",
+    "q": "Explain the dynamic allocation operators new and delete, with a program. What are their advantages over malloc( ) and free( )?",
+    "page": 26
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Function Overloading",
+    "q": "What is function overloading? Write a C++ program to overload the function add. How is the address of an overloaded function found?",
+    "page": 27
+   },
+   {
+    "id": "m2-q9",
+    "topic": "Overloading Constructor Functions",
+    "q": "Why are constructors overloaded? Explain with a program.",
+    "page": 28
+   },
+   {
+    "id": "m2-q10",
+    "topic": "Copy Constructors",
+    "q": "What is a copy constructor? When is it called? Explain with a program for a safe array.",
+    "page": 29
+   },
+   {
+    "id": "m2-q11",
+    "topic": "Default Function Arguments",
+    "q": "Explain default function arguments: rules, uses and a program.",
+    "page": 30
+   },
+   {
+    "id": "m2-q12",
+    "topic": "Ambiguity in Function Overloading",
+    "q": "What is ambiguity in function overloading? Explain its causes with examples.",
+    "page": 32
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Operator Overloading and Inheritance",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Member Operator Functions",
+    "q": "What is operator overloading? Write a C++ program to overload +, −, = and ++ with member functions.",
+    "page": 33
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Overloading the Unary Minus, Restrictions",
+    "q": "Write a C++ program to overload the unary minus operator. Write the restrictions of operator overloading.",
+    "page": 35
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Operator Overloading with a Friend Function",
+    "q": "Explain operator overloading using a friend function, with a program. Compare member and friend operator functions.",
+    "page": 36
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Overloading new and delete",
+    "q": "How are new and delete overloaded? Explain with a program.",
+    "page": 37
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Inheritance and its Types",
+    "q": "What is inheritance? Explain the types of inheritance, with diagrams.",
+    "page": 38
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Base-Class Access Control and Protected Members",
+    "q": "Explain public, private and protected inheritance, with a table. Explain protected members, with a program.",
+    "page": 39
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Multiple Inheritance",
+    "q": "What is multiple inheritance? Write a C++ program that performs arithmetic operations of two numbers with multiple inheritance.",
+    "page": 41
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Constructors and Destructors in Inheritance",
+    "q": "In which order are constructors and destructors executed in inheritance? How are parameters passed to base-class constructors? Explain with programs.",
+    "page": 42
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Granting Access",
+    "q": "What is granting access? Explain with an example.",
+    "page": 44
+   },
+   {
+    "id": "m3-q10",
+    "topic": "Virtual Base Classes",
+    "q": "What is a virtual base class? Explain the problem and the solution, with a program.",
+    "page": 45
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Virtual Functions, Polymorphism and Templates",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Virtual Functions",
+    "q": "What is a virtual function? Explain run-time polymorphism with a program. Write the rules for virtual functions. Compare overloading and overriding.",
+    "page": 47
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Inherited and Hierarchical Virtual Functions",
+    "q": "Explain with a program: the virtual attribute is inherited, and virtual functions are hierarchical.",
+    "page": 49
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Pure Virtual Functions and Abstract Classes",
+    "q": "What is a pure virtual function? What is an abstract class? Write a program with an abstract class Shape.",
+    "page": 50
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Using Virtual Functions",
+    "q": "How are virtual functions used to get one interface with multiple methods? Explain with a program.",
+    "page": 51
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Early and Late Binding",
+    "q": "Compare early binding and late binding.",
+    "page": 53
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Generic Functions",
+    "q": "What is a generic function? Write a template function to swap two values. Compare overloaded functions and generic functions.",
+    "page": 53
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Applying Generic Functions",
+    "q": "Write a generic function to sort an array and a generic function to compact an array.",
+    "page": 55
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Generic Classes",
+    "q": "What is a generic class? Write a C++ program for a generic stack.",
+    "page": 56
+   },
+   {
+    "id": "m4-q9",
+    "topic": "Generic Classes with Non-Type and Default Arguments",
+    "q": "Explain generic classes with two types, with non-type arguments and with default arguments. Write a program.",
+    "page": 58
+   },
+   {
+    "id": "m4-q10",
+    "topic": "typename, export and the Power of Templates",
+    "q": "Explain the keywords typename and export. What is the power of templates?",
+    "page": 59
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Exception Handling, C++ I/O and File I/O",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Exception Handling",
+    "q": "What is an exception? Explain try, throw and catch, with a program for division by zero.",
+    "page": 60
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Catching Class Types and Derived-Class Exceptions",
+    "q": "How are exceptions of class types caught? How are derived-class exceptions handled? Explain with programs.",
+    "page": 62
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Exception Handling Options",
+    "q": "Explain the exception handling options: catching all exceptions, restricting exceptions and rethrowing an exception. What do terminate( ) and unexpected( ) do?",
+    "page": 63
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Array Out of Bounds",
+    "q": "How is exception handling applied? Write a C++ program that handles the array out of bounds exception.",
+    "page": 65
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Streams and the Stream Classes",
+    "q": "What is a stream? Explain the predefined streams. Draw and explain the hierarchy of the C++ stream classes.",
+    "page": 66
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Formatted I/O with the ios Members",
+    "q": "Explain the format flags and the functions setf( ), unsetf( ), width( ), precision( ) and fill( ), with a program.",
+    "page": 67
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Manipulators",
+    "q": "What are manipulators? Explain with a table and a program.",
+    "page": 69
+   },
+   {
+    "id": "m5-q8",
+    "topic": "File Classes, Opening and Closing a File",
+    "q": "Explain the file classes and the modes of opening a file. How is a file opened and closed?",
+    "page": 70
+   },
+   {
+    "id": "m5-q9",
+    "topic": "Reading and Writing Text Files",
+    "q": "How are text files read and written? Write a C++ program to create a text file, write into it and read it.",
+    "page": 70
+   },
+   {
+    "id": "m5-q10",
+    "topic": "Detecting EOF",
+    "q": "How is the end of a file detected? Write a program that counts the characters, words and lines of a file.",
+    "page": 71
+   },
+   {
+    "id": "m5-q11",
+    "topic": "Binary Files",
+    "q": "How is data written to and read from a binary file? Write a C++ program to write and read time in a binary file.",
+    "page": 73
+   }
+  ]
+ }
+]
