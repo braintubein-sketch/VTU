@@ -23,7 +23,7 @@ Q = ParagraphStyle('mq', parent=mn.S['q'], fontSize=9.2, leading=13, leftIndent=
                    bulletFontName='Sans-Bold', bulletFontSize=9.2, bulletColor=mn.NAVY)
 O = ParagraphStyle('mo', parent=mn.S['small'], fontSize=8.8, leading=12, leftIndent=16, bulletIndent=0, bulletFontName='Sans-Bold', bulletFontSize=8.4)
 A = ParagraphStyle('ma', parent=mn.S['small'], fontSize=8.3, leading=11.6)
-ASKED = {'A': 'VTU exam Dec 2024/Jan 2025', 'B': 'VTU exam June/July 2025', 'M': 'VTU model paper', 'N': 'VTU model paper'}   # two letters or more: repeated
+ASKED = {}   # letter -> paper, from the front matter: "papers: A=VTU exam June/July 2024; B=..." (two letters or more on a question: repeated)
 T = ParagraphStyle('mt', parent=mn.S['small'], fontSize=7.6, leading=10.5, leftIndent=24, spaceAfter=2, textColor=mn.H('#9a6700'))
 GREEN, GREEN_BG = mn.H('#1d7a46'), mn.H('#ecf6ef')
 
@@ -38,6 +38,7 @@ def load(code):
     text = open(os.path.join(HERE, 'content', code, 'mcq.md'), encoding='utf-8').read()
     head, body = re.match(r'^---\n(.*?)\n---\n(.*)$', text, re.S).groups()
     meta = {k.strip(): v.strip() for k, v in (l.split(':', 1) for l in head.splitlines())}
+    ASKED.clear(); ASKED.update(p.strip().split('=', 1) for p in meta.get('papers', '').split(';') if '=' in p)
     rnd, mods, last = random.Random(code), [], []
     for l in body.splitlines():
         if l.startswith('# '):
@@ -79,7 +80,7 @@ def revision(mods):
     """The points that came in the papers, each with its answer in one line: repeated ones first."""
     asked = [it for m in mods for it in m['items'] if it.get('asked')]
     lists = [('Repeated in more than one paper', [it for it in asked if len(it['asked']) > 1]),
-             ('Asked in a VTU exam', [it for it in asked if len(it['asked']) == 1 and it['asked'] in 'AB'])]
+             ('Asked in a VTU exam', [it for it in asked if len(it['asked']) == 1 and 'exam' in ASKED[it['asked']]])]
     out = [PageBreak(), Paragraph('Quick revision: points asked before', mn.S['h1'])]; out[1].part = 'Quick revision'
     for title, its in lists:
         if its:

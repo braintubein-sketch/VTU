@@ -5,9 +5,10 @@ scheme: VTU 2022 Scheme
 module: 0
 kind: simp
 book: MCQ Questions
+papers: A=VTU exam Dec 2024/Jan 2025; B=VTU exam June/July 2025; D=VTU exam Dec 2025/Jan 2026; M=VTU model paper; N=VTU model paper
 band: MULTIPLE CHOICE QUESTIONS
 title: Objective questions with answers for all five modules
-syllabus: The VTU exam of this subject has only multiple choice questions, so this book has only multiple choice questions. They follow the official syllabus topic by topic, with the answer and a short reason under every question. A gold tag shows a point that was asked before: in the VTU exam of Dec 2024/Jan 2025, in the VTU exam of June/July 2025, or in the model papers of VTU. "Repeated" means that it came in more than one of these papers. The questions are written in our own words, and the answers are worked out by VTU Star because VTU does not give an answer key.
+syllabus: The VTU exam of this subject has only multiple choice questions, so this book has only multiple choice questions. They follow the official syllabus topic by topic, with the answer and a short reason under every question. A gold tag shows a point that was asked before: in the VTU exam of Dec 2024/Jan 2025, in the VTU exam of June/July 2025, in the VTU exam of Dec 2025/Jan 2026, or in the model papers of VTU. "Repeated" means that it came in more than one of these papers. The questions are written in our own words, and the answers are worked out by VTU Star because VTU does not give an answer key.
 ---
 
 # Module 1: Ecosystem and Sustainability
@@ -19,9 +20,9 @@ All the water of the earth, in oceans, rivers, lakes, ice and underground, forms
 The part of the earth in which life exists is called the :: Biosphere | Troposphere | Mantle | Ionosphere :: It is where land, water and air meet and support life.
 Which gas has the largest share in the air? :: Nitrogen | Oxygen | Carbon dioxide | Argon :: Dry air has about 78% nitrogen and 21% oxygen.
 Clouds, rain and storms are formed in the :: Troposphere | Stratosphere | Mesosphere | Thermosphere :: The troposphere is the lowest layer and holds nearly all the water vapour.
-World Environment Day is celebrated every year on :: 5 June | 22 March | 22 April | 16 September :: 22 March is World Water Day, 22 April is Earth Day and 16 September is Ozone Day. :: BM
-Which of these is an abiotic component of the environment? :: Sunlight | Fungi | Grass | Bacteria :: Abiotic means non-living.
-Which part of the environment can store the least matter? :: Atmosphere | Lithosphere | Hydrosphere | Biosphere :: Air is thin and light, so it holds much less matter than rock and water. :: A
+World Environment Day is celebrated every year on :: 5 June | 22 March | 22 April | 16 September :: 22 March is World Water Day, 22 April is Earth Day and 16 September is Ozone Day. :: BMD
+Which of these is an abiotic component of the environment? :: Sunlight | Fungi | Grass | Bacteria :: Abiotic means non-living. :: D
+Which part of the environment can store the least matter? :: Atmosphere | Lithosphere | Hydrosphere | Biosphere :: Air is thin and light, so it holds much less matter than rock and water. :: AD
 High-frequency radio waves are sent back to the earth by the :: Ionosphere | Troposphere | Hydrosphere | Biosphere :: This layer has charged particles that turn the waves back. :: M
 
 ## Structure of an ecosystem
@@ -36,9 +37,9 @@ Each step of a food chain is called a :: Trophic level | Food web | Niche | Biom
 Many food chains joined together form a :: Food web | Food pyramid | Biosphere | Habitat :: A food web makes the ecosystem more stable. :: BM
 By the 10% law, the energy passed on to the next trophic level is about :: 10% | 1% | 50% | 90% :: Lindeman gave this law; the rest is mostly lost as heat.
 If plants store 10,000 kJ of energy, about how much reaches the secondary consumers? :: 100 kJ | 10 kJ | 1,000 kJ | 5,000 kJ :: 10% reaches the herbivores (1,000 kJ) and 10% of that the secondary consumers.
-The flow of energy in an ecosystem is :: In one direction only | In a cycle | In both directions | From animals to plants :: Nutrients move in cycles, energy does not. :: M
+The flow of energy in an ecosystem is :: In one direction only | In a cycle | In both directions | From animals to plants :: Nutrients move in cycles, energy does not. :: MD
 The main source of energy for almost all ecosystems is :: The sun | Soil | Coal | Wind :: Plants catch the sunlight and pass the energy on.
-Which ecological pyramid is always upright? :: Pyramid of energy | Pyramid of numbers | Pyramid of biomass | Pyramid of parasites :: Some energy is lost at every step, so it can never be inverted. :: A
+Which ecological pyramid is always upright? :: Pyramid of energy | Pyramid of numbers | Pyramid of biomass | Pyramid of parasites :: Some energy is lost at every step, so it can never be inverted. :: AD
 In the open ocean the pyramid of biomass is often :: Inverted | Upright | Square | Absent :: The small mass of phytoplankton multiplies fast enough to feed a larger mass of zooplankton.
 A food chain that starts from dead organic matter is a :: Detritus food chain | Grazing food chain | Parasitic food chain | Predator food chain :: A grazing food chain starts from green plants.
 The correct food chain is :: Grass, grasshopper, frog, snake | Grasshopper, grass, snake, frog | Frog, snake, grass, grasshopper | Snake, frog, grasshopper, grass :: It starts with a producer.
@@ -46,11 +47,15 @@ The place where an organism lives is its :: Habitat | Niche | Trophic level | Co
 The zone between two different ecosystems is called an :: Ecotone | Ecotype | Estuary | Epilimnion :: The number of species is often higher here (the edge effect).
 The slow and orderly change of the community of an area with time is :: Ecological succession | Eutrophication | Biomagnification | Transpiration :: It ends in a stable climax community.
 The first plants to grow on a bare area are called the :: Pioneer community | Climax community | Keystone species | Consumers :: Lichens on bare rock are an example.
-The cycling of materials in an ecosystem is kept going by the :: Decomposers | Producers | Consumers | Predators :: They break down dead matter and give the nutrients back to the soil. :: BM
+The cycling of materials in an ecosystem is kept going by the :: Decomposers | Producers | Consumers | Predators :: They break down dead matter and give the nutrients back to the soil. :: BMD
 The ratio of the energy at one point of a food chain to the energy at the point before it is the :: Ecological efficiency | Ecological capacity | Ecological potential | Ecological niche :: On an average it is about 10%. :: A
 An animal that hunts and eats another animal is a :: Predator | Prey | Producer | Primary consumer :: The animal that is eaten is the prey. :: A
 Food energy passing in a line from one group of organisms to the next is a :: Food chain | Food web | Energy cycle | Balanced ecosystem :: Many such chains joined together make a food web. :: M
 Which statement about an ecosystem is wrong? :: Its energy is used again and again | Its nutrients are used again and again | Respiration sets energy free | Its energy comes from the sun :: Energy flows one way and is lost as heat; only nutrients are recycled. :: M
+Which of these chemicals is not good for a healthy habitat? :: Sulphur dioxide | Oxygen | Carbon dioxide | Plant nutrients :: Sulphur dioxide is a pollutant; plants need the other three in the right amount. :: D
+In a complex ecosystem the number of different species is usually :: High | Low | Zero | Exactly one :: Many species and many food links make the ecosystem more stable. :: D
+The order in which one living being eats another and is then eaten itself is a :: Food chain | Carbon cycle | Water cycle | Habitat :: Energy moves along this chain from one level to the next. :: D
+Animals that feed directly on the producers are called :: Herbivores | Carnivores | Decomposers | Parasites :: Cows, deer and rabbits eat green plants. :: D
 
 ## Forest and desert ecosystems
 Forests are called the lungs of the earth because they :: Take in carbon dioxide and give out oxygen | Take in oxygen and give out nitrogen | Store the rain water of the lakes | Give timber and firewood to man :: They also store a large amount of carbon.
@@ -138,13 +143,15 @@ The acceptable limit of total dissolved solids in drinking water (IS 10500) is :
 Hardness of water is mainly due to the salts of :: Calcium and magnesium | Sodium and potassium | Iron and zinc | Copper and lead :: Hard water does not lather well with soap.
 Cloudiness of water caused by fine particles is its :: Turbidity | Hardness | Alkalinity | Salinity :: It is measured in NTU.
 Which bacteria in water show that sewage has entered it? :: E. coli | Lactobacillus | Rhizobium | Yeast :: E. coli lives in the intestine of man and animals.
-Too much nitrate in drinking water causes :: Blue baby syndrome | Goitre | Night blindness | Dental caries :: Its medical name is methaemoglobinaemia: the blood of infants carries less oxygen (limit 45 mg/L). :: ABM
+Too much nitrate in drinking water causes :: Blue baby syndrome | Goitre | Night blindness | Dental caries :: Its medical name is methaemoglobinaemia: the blood of infants carries less oxygen (limit 45 mg/L). :: ABMD
 The most common chemical used to kill germs in public water supply is :: Chlorine | Alum | Salt | Lime :: Alum only settles the fine particles.
 World Water Day is observed on :: 22 March | 5 June | 26 January | 22 September :: 5 June is World Environment Day. :: A
 Ground water levels keep falling mainly because :: Tube wells pump out too much water for irrigation | Rain has stopped falling in most places | Rivers now flow in a new direction | Fewer dams are built than before :: More water is taken out than the rain puts back. :: B
 The upper surface of the zone in which all the pores are full of ground water is the :: Water table | Aquifer | Aquiclude | Aquifuge :: An aquifer is the layer that stores the water and lets it flow. :: M
 Water entering the soil from the surface and moving down is :: Infiltration | Evaporation | Deposition | Condensation :: It slowly refills the ground water. :: M
 Topsoil carried away by running water or wind is called :: Soil erosion | Soil formation | Soil pollution | Soil testing :: Plants and trees hold the soil and slow this down. :: M
+Brackish water is found mostly in :: Estuaries and salt lakes | Rain clouds | Polar ice caps | Mountain springs :: Brackish water has more salt than fresh water but less than the sea. :: D
+Public water supply is disinfected in order to kill :: Bacteria and other germs | Fluoride | Colour | Hardness :: Chlorine, ozone and ultraviolet light are used. :: D
 
 ## Water-borne and water-induced diseases
 Which of these is a water-borne disease? :: Cholera | Scurvy | Diabetes | Asthma :: It spreads through water polluted with the waste of a patient. :: N
@@ -162,7 +169,7 @@ Skin and eye infections caused by too little water for washing are called :: Wat
 ## Fluoride problem in drinking water
 Small amounts of fluoride in drinking water are useful because they :: Prevent tooth decay | Kill germs | Remove hardness | Improve eyesight :: The benefit is seen up to about 1 mg/L.
 The highest fluoride level allowed in drinking water when no other source is available (IS 10500) is :: 1.5 mg/L | 0.1 mg/L | 5 mg/L | 15 mg/L :: The acceptable limit is 1.0 mg/L. :: BN
-Too much fluoride in drinking water causes :: Fluorosis | Cholera | Goitre | Anaemia only :: It damages teeth and bones. :: N
+Too much fluoride in drinking water causes :: Fluorosis | Cholera | Goitre | Anaemia only :: It damages teeth and bones. :: ND
 Yellow or brown stains on the teeth are a sign of :: Dental fluorosis | Dental caries | Scurvy | Rickets :: It appears mostly in children while the teeth are forming. :: N
 Stiff joints and bent bones after many years of high fluoride show :: Skeletal fluorosis | Minamata disease | Typhoid | Silicosis :: It is seen where fluoride is several times the limit.
 Fluoride enters ground water mainly from :: Rocks that contain fluoride minerals | Rain water | Sea salt | Dead leaves :: Fluorspar and fluorapatite are such minerals.
@@ -172,17 +179,18 @@ Another material used in filters to remove fluoride is :: Activated alumina | Co
 Very low fluoride (below about 0.5 mg/L) in water may lead to :: Dental caries | Dental fluorosis | Skeletal fluorosis | Kidney stones :: The teeth become weak against decay.
 Drinking water with 8 to 20 mg/L of fluoride for many years leads to :: Crippling fluorosis | Blue baby syndrome | Goitre | Typhoid :: The bones and joints become stiff, and walking is hard. :: B
 Taking extra fluoride out of water is called :: Defluoridation | Fluoridation | Chlorination | Sedimentation :: Fluoridation means adding fluoride. :: A
+In the areas with fluorosis, most of the fluoride comes from :: Ground water | River water | Rain water | Vegetables :: Ground water stays in touch with fluoride rocks for a long time. :: D
 
 ## Conventional sources of energy
 The SI unit of energy is the :: Joule | Watt | Newton | Volt :: The watt is the unit of power.
 One kilowatt-hour is equal to :: 3.6 MJ | 1 MJ | 36 MJ | 1,000 J :: 1,000 W × 3,600 s = 3.6 × 10^{6} J.
 Coal, petroleum and natural gas are called :: Fossil fuels | Renewable fuels | Nuclear fuels | Biofuels :: They formed from dead plants and animals over millions of years.
-Which source of energy is non-renewable? :: Coal | Wind | Solar | Tidal :: It cannot be formed again in a human lifetime. :: B
+Which source of energy is non-renewable? :: Coal | Wind | Solar | Tidal :: It cannot be formed again in a human lifetime. :: BD
 The type of coal with the most carbon is :: Anthracite | Peat | Lignite | Bituminous :: The order from low to high is peat, lignite, bituminous, anthracite.
-The main gas in natural gas and CNG is :: Methane | Butane | Hydrogen | Carbon monoxide :: LPG is mainly propane and butane.
+The main gas in natural gas and CNG is :: Methane | Butane | Hydrogen | Carbon monoxide :: LPG is mainly propane and butane. :: D
 In a thermal power plant, coal is burnt to :: Make steam that turns a turbine | Make hydrogen | Heat the generator | Produce light directly :: The turbine turns the generator.
 A hydroelectric plant uses the energy of :: Water stored at a height | Hot water of the earth | Waves only | Steam from coal :: Potential energy becomes kinetic energy and then electricity.
-The fuel used in most nuclear power plants is :: Uranium-235 | Carbon-14 | Cobalt-60 | Helium :: Its nucleus splits (fission) and gives heat.
+The fuel used in most nuclear power plants is :: Uranium-235 | Carbon-14 | Cobalt-60 | Helium :: Its nucleus splits (fission) and gives heat. :: D
 The biggest problem of nuclear energy is :: Safe disposal of radioactive waste | High smoke | Low energy output | Noise of fuel :: The waste stays dangerous for thousands of years.
 The nuclear power station in Karnataka is at :: Kaiga | Tarapur | Kalpakkam | Kudankulam :: Tarapur is in Maharashtra; the other two are in Tamil Nadu. :: B
 Burning fossil fuels adds mainly which greenhouse gas to the air? :: Carbon dioxide | Oxygen | Argon | Helium :: It is the main cause of global warming. :: N
@@ -190,10 +198,11 @@ The energy stored in fossil fuels is :: Chemical energy | Nuclear energy | Elect
 Fossil fuels are turned into useful energy by :: Burning | Cooling | Melting | Sublimation :: Burning gives heat, which makes steam or moves an engine. :: B
 Fuel taken out of a nuclear reactor at the end of its useful life is called :: Spent fuel | Burnt fuel | Fresh fuel | Fossil fuel :: It is still very hot and radioactive, so it is kept under water first. :: A
 Hydropower is a type of :: Renewable energy | Non-renewable energy | Geothermal energy | Nuclear energy :: The sun and the rain fill the rivers again. :: N
+Which of these is counted as a promising alternative fuel for vehicles? :: CNG | Coal | Kerosene | Petrol :: CNG burns cleaner and gives less smoke. :: D
 
 ## Solar energy
 The energy of the sun is produced by :: Nuclear fusion | Nuclear fission | Burning of coal | Chemical reaction :: Hydrogen nuclei join to form helium.
-A solar cell converts :: Light directly into electricity | Heat into light | Electricity into heat | Wind into electricity :: This is the photovoltaic effect.
+A solar cell converts :: Light directly into electricity | Heat into light | Electricity into heat | Wind into electricity :: This is the photovoltaic effect. :: D
 Most solar cells are made of :: Silicon | Copper | Iron | Carbon steel :: Silicon is a semiconductor.
 The output of a solar panel is :: Direct current | Alternating current | High pressure steam | Sound energy :: An inverter changes it into alternating current.
 The inside of a solar cooker is painted black because black :: Absorbs the most heat | Reflects the heat | Is cheap | Keeps insects away :: The glass cover keeps the heat inside.
@@ -241,16 +250,19 @@ Which tidal turbine can be fixed both vertically and horizontally? :: Gorlov tur
 In the field of energy, MHD stands for :: Magneto hydro dynamic | Micro hybrid drive | Metal hydrogen device | Main head difference :: An MHD generator makes electricity from a hot gas that moves in a magnetic field. :: A
 The "miracle material" that can help to turn carbon dioxide into liquid fuel is :: Graphene | Propane | Potassium | Glass :: It is a sheet of carbon only one atom thick. :: A
 Molasses from sugar factories is used to make :: Bioethanol | Biodiesel | Hydrogen | Petrol :: Yeast changes the sugar into ethanol, which is mixed with petrol. :: B
+Plant biomass is made mainly of :: Cellulose, hemicellulose and lignin | Iron, zinc and copper | Salt, sand and water | Nylon, rubber and wax :: These three make up the walls of plant cells. :: D
 
 # Module 3: Environmental Pollution
 
 ## Basic ideas
 A substance that harms the environment when present in excess is a :: Pollutant | Nutrient | Catalyst | Solvent :: The harm it does is called pollution.
 A pollutant given out directly from a source is a :: Primary pollutant | Secondary pollutant | Natural resource | Tertiary pollutant :: Carbon monoxide from a car is an example.
-Which of these is a secondary pollutant? :: Ground-level ozone | Carbon monoxide | Sulphur dioxide | Dust :: It is formed in the air from nitrogen oxides and hydrocarbons in sunlight.
+Which of these is a secondary pollutant? :: Ground-level ozone | Carbon monoxide | Sulphur dioxide | Dust :: It is formed in the air from nitrogen oxides and hydrocarbons in sunlight. :: D
 Which waste is biodegradable? :: Vegetable peels | Glass | Plastic | Aluminium foil :: Microbes can break it down.
 A factory pipe that opens into a river is a :: Point source | Non-point source | Natural source | Mobile source :: Water running off farms is a non-point source. :: B
 The main law for the protection of the whole environment in India is of the year :: 1986 | 1974 | 1981 | 2000 :: The Environment (Protection) Act was passed after the Bhopal disaster. :: B
+The word pollution comes from a Latin word which means :: To make dirty | To burn | To grow | To measure :: The Latin word is "polluere". :: D
+Which of these do not break down in nature for a very long time? :: Plastics and hard detergents | Domestic sewage | Dead leaves | Food scraps :: Such things are called non-biodegradable. :: D
 
 ## Water pollution
 BOD stands for :: Biochemical oxygen demand | Biological oxide density | Basic oxygen demand | Biochemical organic dose :: It is the oxygen used by microbes to break down organic matter. :: B
@@ -258,9 +270,9 @@ A high BOD value shows that the water is :: Highly polluted | Very pure | Very c
 The BOD test is normally done for 5 days at :: 20 °C | 0 °C | 50 °C | 100 °C :: In India the test of 3 days at 27 °C is also used.
 For the same sample, the COD value is usually :: Higher than the BOD | Lower than the BOD | Zero | Equal to the pH :: COD also counts matter that microbes cannot break down.
 When sewage enters a river, the dissolved oxygen :: Falls | Rises | Stays the same | Becomes nitrogen :: Fish may die when it falls too low.
-Too many nutrients in a lake cause heavy growth of algae. This is :: Eutrophication | Biomagnification | Sedimentation | Chlorination :: Nitrates and phosphates from fertilisers and detergents cause it. :: N
+Too many nutrients in a lake cause heavy growth of algae. This is :: Eutrophication | Biomagnification | Sedimentation | Chlorination :: Nitrates and phosphates from fertilisers and detergents cause it. :: ND
 The increase in the amount of a poison such as DDT at each step of a food chain is :: Biomagnification | Eutrophication | Succession | Bleaching :: The top consumer gets the highest dose.
-Minamata disease in Japan was caused by :: Mercury | Cadmium | Arsenic | Lead :: People ate fish that contained methyl mercury. :: AB
+Minamata disease in Japan was caused by :: Mercury | Cadmium | Arsenic | Lead :: People ate fish that contained methyl mercury. :: ABD
 Itai-itai disease is caused by :: Cadmium | Mercury | Fluoride | Nitrate :: It makes the bones weak and painful.
 Black spots on the skin after drinking polluted ground water point to :: Arsenic | Chlorine | Calcium | Iron :: The problem is common in West Bengal and Bangladesh.
 Hot water let out from power plants into a river causes :: Thermal pollution | Noise pollution | Radioactive pollution | Soil pollution :: Warm water holds less oxygen.
@@ -277,6 +289,10 @@ Fish and other water animals need dissolved oxygen of at least about :: 4 mg/L |
 A major source of water pollution in villages is :: Run-off from farms | Solar panels | Wind turbines | Geothermal plants :: It carries fertilisers and pesticides. :: N
 The pollutants most often linked with factory waste water are :: Heavy metals | Carbon dioxide and oxygen | Methane bubbles | Leaves and twigs :: Lead, mercury, chromium and cadmium are examples. :: N
 Contact with pesticides can cause :: Irritation of the eyes, skin and lungs | Fluorosis of the teeth only | Better eyesight | Hearing loss only :: Farm workers should use gloves and masks. :: B
+The polluted liquid that flows out of a factory is called :: Effluent | Sludge | Pathogen | Aquifer :: It must be treated before it is let into a river. :: D
+When the dissolved oxygen is used up (anaerobic condition), water turns :: Brownish or blackish with a bad smell | Clear and sweet | Bright red | Milky white :: Anaerobic bacteria give out gases such as hydrogen sulphide. :: D
+Which nutrient of fertilisers causes the least water pollution? :: Potassium | Nitrogen | Phosphorus | Nitrate :: Nitrogen and phosphorus cause the heavy growth of algae. :: D
+The activated sludge process for cleaning sewage is :: An aerobic method | An anaerobic method | A landfill method | A chemical burning method :: Air is blown in so that bacteria with oxygen eat the organic matter. :: D
 
 ## Air pollution
 Carbon monoxide is dangerous because it :: Joins with haemoglobin and cuts the oxygen supply | Has a strong smell that hurts the nose | Dissolves in rain and forms a strong acid | Breaks the ozone layer above the city :: It has no colour or smell and comes from incomplete burning.
@@ -299,12 +315,13 @@ A disease caused by breathing silica dust is :: Silicosis | Fluorosis | Cholera 
 Which is an indoor air pollutant of village homes? :: Smoke from firewood | Ozone layer | Acid rain | Sea salt :: LPG or biogas stoves with a chimney reduce it.
 Trees planted around factories and along roads are called a :: Green belt | Buffer stock | Food web | Climax forest :: They catch dust and also reduce noise.
 Fine drops of liquid floating in the air are called :: Mist | Dust | Smoke | Fly ash :: Dust, smoke and fly ash are solid particles. :: A
-The five main primary air pollutants are carbon monoxide, nitrogen oxides, sulphur oxides, hydrocarbons and :: Particulate matter | Ozone | PAN | Water vapour :: Ozone and PAN are secondary pollutants. :: M
+The five main primary air pollutants are carbon monoxide, nitrogen oxides, sulphur oxides, hydrocarbons and :: Particulate matter | Ozone | PAN | Water vapour :: Ozone and PAN are secondary pollutants. :: MD
 The main source of air pollution in cities is :: Smoke from vehicles | Solar power plants | Trees and gardens | Rivers and lakes :: Vehicles give out carbon monoxide, nitrogen oxides and fine particles. :: N
 The health problem most often caused by polluted air is :: Breathing disease | Weak bones | Tooth decay | Poor hearing :: Asthma and bronchitis are examples. :: N
 Air pollution can be reduced by using more :: Renewable energy | Coal and diesel | Single-use plastic | Firewood :: Solar and wind power give no smoke. :: N
 On the pH scale, the most acidic value is :: 0 | 7 | 10 | 14 :: 7 is neutral and 14 is the most basic. :: M
 The best and the worst plume for spreading out smoke from a chimney are :: Lofting and fumigation | Fumigation and lofting | Trapping and fanning | Fanning and lofting :: A lofting plume goes up and away; a fumigating plume comes down to the ground. :: A
+More attacks of asthma are linked to a high level of :: Particles carried in the air | Nitrogen | Oxygen | Argon :: Fine particles irritate the air passages. :: D
 
 ## Air pollution episodes
 The gas that leaked at Bhopal in December 1984 was :: Methyl isocyanate | Carbon monoxide | Chlorine | Ammonia :: It leaked from the Union Carbide pesticide plant. :: A
@@ -359,8 +376,9 @@ Straw, husk and cattle dung are :: Agricultural waste | E-waste | Industrial haz
 The liquid that drains out of a waste heap or landfill is :: Leachate | Sludge | Slurry | Condensate :: It can pollute ground water. :: A
 Fly ash is a waste of :: Coal-based thermal power plants | Hospitals | Farms | Paper shops :: It is used in cement and bricks.
 A major source of solid waste in cities is :: Households | Forests | Farms | Oceans :: Kitchen waste, paper and plastic come from homes every day. :: N
-The term municipal solid waste is mainly used for solid waste that is :: Non-hazardous | Radioactive | Explosive | Highly toxic :: Hazardous waste is collected and treated separately. :: M
+The term municipal solid waste is mainly used for solid waste that is :: Non-hazardous | Radioactive | Explosive | Highly toxic :: Hazardous waste is collected and treated separately. :: MD
 On an average, municipal solid waste in Indian textbooks is given as :: 41% organic, 40% inert, 19% recyclable | 20% organic, 60% inert, 20% recyclable | 30% organic, 20% inert, 50% recyclable | 19% organic, 41% inert, 40% recyclable :: The organic part is the largest, so composting is useful. :: B
+All the solid waste of a city taken together is called :: Refuse | Silt | Effluent | Slag :: Garbage is the food waste in it and rubbish is the dry part. :: D
 
 ## Functional elements of solid waste management
 The first functional element of solid waste management is :: Waste generation | Collection | Disposal | Transfer :: The order is generation, handling and storage, collection, transfer and transport, processing, disposal.
@@ -415,7 +433,7 @@ The Biomedical Waste Management Rules, 2016 replaced the rules of :: 1998 | 1974
 Under the 2016 rules, biomedical waste is divided by colour into :: Four categories | Two categories | Seven categories | Ten categories :: They are yellow, red, white and blue.
 Human tissues, organs and soiled dressings go into the :: Yellow bag | Red bag | Blue box | White container :: This waste is mostly burnt in an incinerator. :: M
 Used plastic items such as tubes, catheters and IV sets go into the :: Red bag | Yellow bag | White container | Green bin :: They are disinfected, shredded and recycled.
-Needles and other metal sharps go into a :: White, puncture-proof container | Red bag | Yellow bag | Blue box :: It must be leak-proof and tamper-proof also.
+Needles and other metal sharps go into a :: White, puncture-proof container | Red bag | Yellow bag | Blue box :: It must be leak-proof and tamper-proof also. :: D
 Broken glass, medicine vials and metal implants go into the :: Blue box | Red bag | Yellow bag | Black bag :: They are disinfected and sent for recycling.
 Expired medicines go into the :: Yellow bag | Blue box | Red bag | White container :: They are returned to the maker or burnt at high temperature.
 Untreated biomedical waste should not be stored for more than :: 48 hours | 7 days | 15 days | 30 days :: Germs multiply quickly in it. :: N
@@ -427,15 +445,17 @@ A hospital gets the authorisation for its biomedical waste from the :: State Pol
 Expired medicines and cytotoxic drugs are destroyed by :: Incineration | Open dumping | Washing | Composting :: Very high heat breaks them down. :: B
 Which waste should **not** be put in an incinerator? :: Reactive chemical waste | Body parts | Discarded drugs | Soiled cotton :: It can explode or give out poisonous gas. :: B
 Among a black, red, blue and white bag, laboratory cultures of microbes go into the :: Red bag | Black bag | Blue bag | White bag :: This follows the older 1998 rules (yellow or red). The 2016 rules use the yellow bag after disinfection, so choose yellow when it is an option. :: AB
+Biomedical waste is finally treated by :: Burning in an incinerator, or an autoclave and then a landfill | Throwing it in a river | Mixing it with kitchen waste | Giving it to cattle :: The method depends on the colour group of the waste. :: D
+A used blood bag goes into the :: Yellow bag | White container | Green bin | Blue box :: The yellow bag takes the waste that can spread infection and is burnt. :: D
 
 # Module 5: E-Waste Management
 
 ## E-waste: composition and generation
-E-waste means :: Discarded electrical and electronic equipment | Emails and files that are deleted | Energy lost as heat in machines | Waste oil that comes out of an engine :: It includes the parts, components and spares also.
+E-waste means :: Discarded electrical and electronic equipment | Emails and files that are deleted | Energy lost as heat in machines | Waste oil that comes out of an engine :: It includes the parts, components and spares also. :: D
 WEEE stands for :: Waste electrical and electronic equipment | World energy and environment exchange | Waste from every electric engine | Water, energy and ecology estimate :: The term is used mostly in Europe.
 Which of these is **not** e-waste? :: A wooden chair | An old mobile phone | A broken printer | A discarded television :: E-waste must work on electricity or a battery.
 By weight, the largest part of e-waste is :: Iron and steel | Gold | Glass | Rubber :: It is about half of the total; plastics come next with about 21%.
-The precious metals in a mobile phone or computer are found mostly in the :: Printed circuit board | Plastic cover | Screen glass | Charger wire :: It has gold, silver, palladium and much copper. :: N
+The precious metals in a mobile phone or computer are found mostly in the :: Printed circuit board | Plastic cover | Screen glass | Charger wire :: It has gold, silver, palladium and much copper. :: ND
 Taking metals out of e-waste instead of ore is called :: Urban mining | Open-cast mining | Deep mining | Data mining :: One tonne of circuit boards has far more gold than one tonne of ore.
 E-waste grows fast mainly because :: New models come quickly and old ones are thrown away | Gadgets are now built to last for ever | Electricity is cheaper than before | Metals in the gadgets are very heavy :: Short life and low repair add to it.
 A white good among these is the :: Refrigerator | Mobile phone | Television | Computer :: White goods are large household appliances; brown goods are TVs and cameras.
@@ -444,7 +464,7 @@ The main sources of e-waste in the world are :: Home appliances, computers and p
 
 ## Global context
 According to the Global E-waste Monitor 2024, the world generated in 2022 about :: 62 million tonnes of e-waste | 6 million tonnes of e-waste | 620 million tonnes of e-waste | 2 million tonnes of e-waste :: This is about 7.8 kg for each person.
-The part of this e-waste that was properly collected and recycled was about :: 22% | 5% | 50% | 90% :: The exact figure in the report is 22.3%.
+The part of this e-waste that was properly collected and recycled was about :: 22% | 5% | 50% | 90% :: The exact figure in the report is 22.3%. :: D
 The continent that generates the most e-waste in total is :: Asia | Europe | Africa | Australia :: Europe generates the most per person.
 The convention that controls the movement of hazardous waste between countries is the :: Basel Convention | Ramsar Convention | Montreal Protocol | Kyoto Protocol :: It was adopted in 1989. :: A
 Rich countries send old electronics to poor countries mainly because :: Handling is cheaper and the rules are weaker there | Poor countries make more phones | It is a gift | Ships are empty :: Old goods are often labelled as "second hand" or "donation".
@@ -452,6 +472,7 @@ A well-known e-waste dumping place in Ghana is :: Agbogbloshie | Guiyu | Seelamp
 RoHS is a rule about the :: Restriction of hazardous substances in electronics | Reuse of household stoves | Removal of harmful smoke | Recycling of hospital sheets :: It began in the European Union.
 International E-Waste Day is observed on :: 14 October | 5 June | 2 February | 16 September :: It asks people to give their old gadgets for recycling.
 In the amount of e-waste generated, India's place in the world is :: 3rd | 13th | 23rd | 33rd :: Only China and the USA generate more. :: A
+The country that produces the most e-waste in a year is :: China | India | USA | France :: China is first, the USA second and India third. :: D
 
 ## Pollutants and hazardous properties
 The metal in the glass of old picture tubes (CRT) and in solder is :: Lead | Gold | Iron | Aluminium :: It protects against the X-rays inside the tube.
@@ -466,7 +487,10 @@ PCB as a pollutant in old transformers and capacitors means :: Polychlorinated b
 Selenium was used in old :: Photocopier drums | Keyboards | Cables | Loudspeaker cones :: High amounts cause selenosis, with loss of hair and nails.
 Beryllium dust from electronic parts mainly harms the :: Lungs | Teeth | Hair | Eyes only :: The disease is called berylliosis.
 Which poison is common in e-waste? :: Mercury | Methane | Carbon monoxide | Sulphur dioxide :: It is in lamps, switches and some batteries. :: N
-Which of these is **not** a toxic substance of e-waste? :: Neon | Lead | Mercury | Cadmium :: Neon is a harmless noble gas. :: B
+Which of these is **not** a toxic substance of e-waste? :: Neon | Lead | Mercury | Cadmium :: Neon is a harmless noble gas. :: BD
+The harmful element linked with LEDs (light emitting diodes) is :: Arsenic | Barium | Cobalt | Carbon :: Gallium arsenide is used in many semiconductors and LEDs. :: D
+Nickel in e-waste comes mainly from :: Alloys, batteries and relays | Glass screens | Paper labels | Wood cabinets :: Nickel can cause allergy of the skin and harm the lungs. :: D
+Barium in e-waste comes mainly from :: Electron tubes | Paper | Copper wire | Keyboard keys :: It was used in the picture tubes of old monitors. :: D
 
 ## Effects on health and environment
 Lead from e-waste mainly damages the :: Brain and nervous system | Hair | Nails | Muscles only :: Children are affected the most. :: N
@@ -476,7 +500,7 @@ When e-waste is dumped on land, heavy metals :: Leach into the soil and ground w
 Informal workers burn cables in the open to get :: Copper | Mercury | Glass | Plastic :: The smoke harms them and the people living near.
 The acid bath used by informal workers on circuit boards is meant to get :: Gold and other precious metals | Plastic | Glass fibre | Oil :: The used acid is often thrown into drains.
 The group most in danger from unsafe recycling is :: Workers and children at the recycling places | Software engineers | Farmers in other countries | Pilots :: They breathe the fumes and touch the metals every day.
-Unsafe handling of e-waste can cause :: Lung cancer, DNA damage and brain damage | Only a common cold | Only tooth decay | No harm to the body :: When the paper gives these as separate options, choose "all of these". :: AB
+Unsafe handling of e-waste can cause :: Lung cancer, DNA damage and brain damage | Only a common cold | Only tooth decay | No harm to the body :: When the paper gives these as separate options, choose "all of these". :: ABD
 
 ## Domestic e-waste disposal
 An old mobile phone at home should be :: Given to an authorised collection centre | Thrown in the wet waste bin | Burnt | Buried in the garden :: The producer's take-back scheme can also be used.
@@ -499,6 +523,7 @@ Taking apart a product by hand to separate its parts is :: Dismantling | Smeltin
 Getting metals by dissolving them in chemicals is :: Hydrometallurgy | Pyrometallurgy | Magnetic separation | Composting :: Pyrometallurgy uses high heat.
 Using microbes to take metals out of e-waste is called :: Bioleaching | Smelting | Shredding | Eutrophication :: It uses less energy but is slow.
 Keeping control of the quantity of raw material to cut waste in a factory is :: Inventory management | Volume reduction | Landfilling | Data wiping :: Other methods are process change, volume reduction, and recovery and reuse.
+The first step in the recycling of e-waste is :: Sorting | Melting | Crushing | Shredding :: Items are sorted and the dangerous parts are taken out before shredding. :: D
 
 ## E-waste (Management and Handling) Rules, 2011
 The first separate rules for e-waste in India came in :: 2011 | 1986 | 1998 | 2022 :: Before that e-waste came under the hazardous waste rules.
@@ -507,6 +532,7 @@ The most important idea brought in by the 2011 rules was :: Extended producer re
 Under RoHS in the Indian rules, the limit for lead, mercury and hexavalent chromium is :: 0.1% by weight | 1% by weight | 5% by weight | 10% by weight :: For cadmium the limit is 0.01%.
 E-waste may normally be stored for not more than :: 180 days | 7 days | 30 days | 2 years :: The same time limit is kept in the later rules.
 The rules of 2011 were replaced by the :: E-Waste (Management) Rules, 2016 | Plastic Waste Rules, 2016 | Noise Rules, 2000 | Water Act, 1974 :: The 2016 rules came into force on 1 October 2016.
+Under the e-waste rules of 2016, getting the used items back from the users is the duty of the :: Companies that make and sell the products | Informal scrap dealers | Schools | Neighbours of the user :: This duty is the extended producer responsibility (EPR). :: D
 
 ## E-Waste (Management) Rules, 2022 and amendments
 The E-Waste (Management) Rules, 2022 came into force on :: 1 April 2023 | 1 May 2012 | 1 October 2016 | 1 January 2030 :: They were notified in November 2022.
