@@ -376,7 +376,7 @@ text 181.1 44.8 "A" right bold size=7.5
 dot 212.3 51.8
 text 207.3 53.2 "B" right bold size=7.5
 dot 253.0 106.1
-text 262 99.5 "C" left bold size=7.5
+text 254 119 "C" center bold size=7.5
 text 231.1 8.4 "TDC" center size=7
 text 180.1 20.6 "spark" center size=7
 text 277.4 108.2 "knocking (pressure waves)" left size=7
