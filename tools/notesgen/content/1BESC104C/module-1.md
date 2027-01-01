@@ -58,8 +58,8 @@ pline 20.0 12.0 22.5 14.8 25.0 17.5 27.5 19.8 30.0 21.5 32.5 22.6 35.0 23.0 37.5
 text 2 84 "AC in" size=6.2
 text 2 50 "Half-wave" size=6.2
 text 2 14 "Full-wave" size=6.2
-text 143 49 "one pulse per cycle" size=5.6
-text 143 13 "two pulses per cycle" size=5.6
+text 65 51 "one pulse per cycle" center size=5.6
+text 80 5 "two pulses per cycle" center size=5.6
 :::
 
 **(a) Bi-phase (centre-tapped) rectifier:** a transformer with a **centre-tapped secondary** feeds two diodes. The centre tap is the common (0 V) point; the two halves of the secondary give equal voltages in **anti-phase**. On one half-cycle D1 conducts, on the other D2 conducts; both drive current through the load in the **same direction**. Each diode must withstand a **PIV of 2V_{m}**, and the transformer secondary must be twice as large (each half is used for only half the time).

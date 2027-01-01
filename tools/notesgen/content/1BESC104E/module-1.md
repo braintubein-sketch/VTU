@@ -247,9 +247,9 @@ The CPU executes a program by repeating the **machine cycle**, controlled by two
 :::fig The machine cycle
 type: steps
 cols: 3
-1. Fetch | read the instruction at the address in the PC into the IR; increment the PC by 2 (instruction length) | blue
-2. Decode | the control unit splits the IR into op-code and operands and decides what to do | cream
-3. Execute | activate the circuitry (ALU, memory, I/O); a JUMP changes the PC | green
+Fetch | read the instruction at the address in the PC into the IR; increment the PC by 2 (instruction length) | blue
+Decode | the control unit splits the IR into op-code and operands and decides what to do | cream
+Execute | activate the circuitry (ALU, memory, I/O); a JUMP changes the PC | green
 :::
 
 A **clock** (oscillator) generates pulses that coordinate the cycle; its speed is measured in **hertz** (modern CPUs run at several GHz). Performance is also measured in **MIPS** (millions of instructions per second) and **FLOPS** (floating-point operations per second). A **JUMP** instruction works simply by placing a new address in the PC, so the next fetch comes from there. **Programs versus data:** both are bit patterns in memory; the machine treats a pattern as an instruction only if the PC points to it.

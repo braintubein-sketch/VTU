@@ -161,14 +161,14 @@ Building a good website needs planning before coding. The usual process:
 :::fig Steps in designing a website
 type: steps
 cols: 4
-1. Purpose and audience | why the site exists; who will use it (students, customers) | blue
-2. Content planning | what information, images and features are needed | cream
-3. Site map | list of pages and how they are organised | green
-4. Storyboard and wireframes | sketch of each page's layout and the navigation between pages | pink
-5. Visual design | colours, fonts, logos, consistent style | lav
-6. Development | write HTML, CSS and scripts; add content | grey
-7. Testing | different browsers, screen sizes, links, speed, accessibility | blue
-8. Publishing and maintenance | domain name, web hosting; regular updates | green
+Purpose and audience | why the site exists; who will use it (students, customers) | blue
+Content planning | what information, images and features are needed | cream
+Site map | list of pages and how they are organised | green
+Storyboard and wireframes | sketch of each page's layout and the navigation between pages | pink
+Visual design | colours, fonts, logos, consistent style | lav
+Development | write HTML, CSS and scripts; add content | grey
+Testing | different browsers, screen sizes, links, speed, accessibility | blue
+Publishing and maintenance | domain name, web hosting; regular updates | green
 :::
 
 **Storyboarding** is borrowed from film-making: a **storyboard** is a series of **sketches (panels) showing each page of the website and how the user moves from one page to another**. Each panel shows the page title, the layout of content areas (header, navigation, main content, sidebar, footer), images and the links to other pages. A **wireframe** is a simple, black-and-white layout plan of a page, without design details.

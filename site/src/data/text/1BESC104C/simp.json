@@ -1,0 +1,315 @@
+[
+ {
+  "title": "Module 1: Power Supplies and Amplifiers",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Block Diagram of a DC Power Supply",
+    "q": "Explain the parts of a DC power supply, with a block diagram.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Half-Wave Rectifier",
+    "q": "Explain the half-wave rectifier, with its waveform.",
+    "page": 4
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Full-Wave Rectifiers",
+    "q": "Explain the centre-tapped full-wave rectifier and the bridge rectifier. Compare the rectifiers. Solve an example.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Reservoir Capacitor and Ripple Filters",
+    "q": "Explain the action of a reservoir capacitor. What is ripple? Explain improved ripple filters. Solve examples.",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Voltage Regulators",
+    "q": "Explain the Zener diode voltage regulator and the choice of the series resistor. Explain IC voltage regulators.",
+    "page": 8
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Output Resistance and Voltage Regulation",
+    "q": "Define the output resistance and the voltage regulation of a power supply. Solve an example.",
+    "page": 9
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Voltage Doubler",
+    "q": "Explain the working of a voltage doubler.",
+    "page": 9
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Switched-Mode Power Supply",
+    "q": "Explain a switched-mode power supply, with a block diagram. Compare it with a linear supply.",
+    "page": 10
+   },
+   {
+    "id": "m1-q9",
+    "topic": "Amplifiers: Types, Gain and Resistances",
+    "q": "Classify amplifiers. Define the gain, the input resistance and the output resistance. Solve examples.",
+    "page": 10
+   },
+   {
+    "id": "m1-q10",
+    "topic": "Frequency Response",
+    "q": "Explain the frequency response, the bandwidth and the phase shift of an amplifier.",
+    "page": 11
+   },
+   {
+    "id": "m1-q11",
+    "topic": "Negative Feedback",
+    "q": "What is negative feedback? Derive the gain with feedback. State the advantages. Solve an example.",
+    "page": 12
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Oscillators and Operational Amplifiers",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Positive Feedback and Oscillation",
+    "q": "What is an oscillator? Explain positive feedback and the condition for oscillation.",
+    "page": 14
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Ladder Network Oscillator",
+    "q": "Explain the ladder network (RC phase-shift) oscillator. Solve an example.",
+    "page": 15
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Wien Bridge Oscillator",
+    "q": "Explain the Wien bridge oscillator. Solve an example.",
+    "page": 15
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Single-Stage Astable Oscillator",
+    "q": "Explain the single-stage astable oscillator, with waveforms. What are multivibrators?",
+    "page": 16
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Crystal-Controlled Oscillator",
+    "q": "Explain the crystal-controlled oscillator. Why is it very stable? Compare the oscillators.",
+    "page": 17
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Operational Amplifier and its Parameters",
+    "q": "What is an operational amplifier? Explain its parameters. Compare the ideal and the practical op-amp.",
+    "page": 18
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Characteristics of an Op-Amp",
+    "q": "Explain the characteristics of an op-amp: frequency response, gain-bandwidth product, slew rate and CMRR.",
+    "page": 18
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Inverting and Non-Inverting Amplifier",
+    "q": "Derive the gain of the inverting and the non-inverting amplifier. Solve an example.",
+    "page": 19
+   },
+   {
+    "id": "m2-q9",
+    "topic": "Op-Amp Circuits",
+    "q": "Explain the voltage follower, the summing amplifier, the integrator, the differentiator and the comparator.",
+    "page": 21
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Analog and Digital Communication Schemes",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Communication System",
+    "q": "Explain the elements of a modern communication system, with a block diagram. What is noise?",
+    "page": 22
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Need for Modulation",
+    "q": "What is modulation? Explain the need for modulation. Solve an example.",
+    "page": 23
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Radio Wave Propagation",
+    "q": "Explain ground wave, sky wave and space wave propagation.",
+    "page": 24
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Types of Communication Systems",
+    "q": "Classify communication systems, with examples.",
+    "page": 25
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Amplitude Modulation",
+    "q": "Explain amplitude modulation, with waveforms. Derive the modulation index, the bandwidth and the power. Solve examples.",
+    "page": 25
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Frequency and Phase Modulation",
+    "q": "Explain frequency modulation and phase modulation. Compare AM and FM. Solve an example.",
+    "page": 27
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Digital versus Analog Communication",
+    "q": "State the advantages of digital communication over analog communication.",
+    "page": 28
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Multiplexing",
+    "q": "What is multiplexing? Explain FDM and TDM. Solve examples.",
+    "page": 28
+   },
+   {
+    "id": "m3-q9",
+    "topic": "ASK, FSK and PSK",
+    "q": "Explain ASK, FSK and PSK, with waveforms. Compare them.",
+    "page": 29
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Embedded Systems",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Embedded System",
+    "q": "Define an embedded system. Explain its elements and characteristics. Compare it with a general computing system.",
+    "page": 31
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Classification of Embedded Systems",
+    "q": "Explain the classification of embedded systems.",
+    "page": 32
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Application Areas and Purposes",
+    "q": "Explain the application areas and the purposes of embedded systems, with examples.",
+    "page": 33
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Core of an Embedded System, GPP and ASIP",
+    "q": "Explain the core of an embedded system. What is a microprocessor? Compare GPP and ASIP.",
+    "page": 34
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Microcontroller",
+    "q": "What is a microcontroller? Compare a microprocessor and a microcontroller.",
+    "page": 35
+   },
+   {
+    "id": "m4-q6",
+    "topic": "DSP, RISC and CISC",
+    "q": "What is a digital signal processor? Compare RISC and CISC processors.",
+    "page": 35
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Types of ROM",
+    "q": "Explain the types of ROM used in embedded systems.",
+    "page": 36
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Sensors and Actuators",
+    "q": "What are sensors and actuators? Explain with examples.",
+    "page": 37
+   },
+   {
+    "id": "m4-q9",
+    "topic": "LED and 7-Segment Display",
+    "q": "Explain how an LED is connected. Explain the 7-segment display with common anode and common cathode. Solve examples.",
+    "page": 37
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Boolean Algebra, Logic Circuits and Combinational Logic",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Number Systems and Conversions",
+    "q": "Explain the number systems. Convert numbers from any base to decimal, and from decimal to any base.",
+    "page": 40
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Binary, Octal and Hexadecimal",
+    "q": "Convert numbers between binary, octal and hexadecimal.",
+    "page": 41
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Complements",
+    "q": "Explain 1's and 2's complements. Subtract with the 2's complement.",
+    "page": 41
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Postulates of Boolean Algebra",
+    "q": "State the postulates of Boolean algebra and the principle of duality.",
+    "page": 42
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Theorems of Boolean Algebra",
+    "q": "State and prove the theorems of Boolean algebra, with DeMorgan's theorems.",
+    "page": 43
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Boolean Functions",
+    "q": "What is a Boolean function? Simplify functions and find their complements.",
+    "page": 43
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Canonical and Standard Forms",
+    "q": "Explain minterms and maxterms. Write functions in canonical and in standard SOP and POS form.",
+    "page": 44
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Logic Gates",
+    "q": "Explain the logic gates, with expressions and truth tables. Why are NAND and NOR universal gates?",
+    "page": 45
+   },
+   {
+    "id": "m5-q9",
+    "topic": "Combinational Circuit and Half Adder",
+    "q": "What is a combinational circuit? Explain the design procedure. Design a half adder.",
+    "page": 46
+   },
+   {
+    "id": "m5-q10",
+    "topic": "Full Adder",
+    "q": "Design a full adder, with the truth table and the logic diagram. Build it with two half adders.",
+    "page": 47
+   }
+  ]
+ }
+]

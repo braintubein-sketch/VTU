@@ -1,0 +1,321 @@
+[
+ {
+  "title": "Module 1: Introduction to Building Science",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Fields of Civil Engineering (Part 1)",
+    "q": "Explain the role of civil engineering in national development. Explain the scope of surveying, structural engineering and geotechnical engineering.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Fields of Civil Engineering (Part 2)",
+    "q": "Explain the scope of water resources, transportation and environmental engineering. Explain construction planning and project management.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Bricks",
+    "q": "What are the constituents of good brick earth? Classify bricks and give their uses. List the tests on bricks. Find the number of bricks for a wall.",
+    "page": 7
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Stones and Timber",
+    "q": "Classify rocks with examples. What are the qualities and uses of a good building stone? Compare hardwood and softwood. What is seasoning of timber?",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Cement",
+    "q": "Give the composition of ordinary Portland cement and the function of each ingredient. Explain the types of cement and their uses.",
+    "page": 9
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Structural Steel",
+    "q": "Explain structural steel, its properties, its rolled sections and its uses.",
+    "page": 10
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Concrete",
+    "q": "What is concrete? Explain PCC, RCC and PSC. Find the materials for 1 m³ of M20 concrete.",
+    "page": 11
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Foundation, Plinth, Lintel, Chejja and Masonry Wall",
+    "q": "Explain the functions of the foundation, the plinth, the lintel, the chejja and the masonry wall, with a sketch.",
+    "page": 12
+   },
+   {
+    "id": "m1-q9",
+    "topic": "Column, Beam and Slab",
+    "q": "Explain the functions of columns, beams and slabs. Compare one-way and two-way slabs.",
+    "page": 14
+   },
+   {
+    "id": "m1-q10",
+    "topic": "Flooring",
+    "q": "What are the requirements of a good floor? Explain the types of flooring.",
+    "page": 15
+   },
+   {
+    "id": "m1-q11",
+    "topic": "Staircase",
+    "q": "Define tread, riser, flight, landing, nosing and headroom. Explain the types of staircases. Plan a dog-legged stair.",
+    "page": 16
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Sustainable Built Environment",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Sustainable Built Environment",
+    "q": "What is a sustainable built environment? Explain the three pillars of sustainability, and embodied and operational energy.",
+    "page": 18
+   },
+   {
+    "id": "m2-q2",
+    "topic": "AAC Blocks",
+    "q": "Explain the manufacture, properties, advantages and uses of AAC blocks. Compare them with burnt clay bricks.",
+    "page": 18
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Bamboo and Recycled Plastics",
+    "q": "Explain bamboo and recycled plastics as building materials: properties, uses and limitations.",
+    "page": 20
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Material Selection and Durability",
+    "q": "Explain the criteria for selecting construction materials. What is durability? Explain the causes of deterioration and the measures against it.",
+    "page": 22
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Sustainability in Construction",
+    "q": "Explain the principles of sustainable construction. Find the rainwater harvesting potential of a roof.",
+    "page": 23
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Smart City Concept",
+    "q": "Explain the smart city concept and its core infrastructure elements.",
+    "page": 23
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Green Buildings",
+    "q": "What is a green building? Explain its features, its benefits and its materials.",
+    "page": 24
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Rating Systems and IGBC",
+    "q": "What is a green building rating system? Explain the IGBC rating system for new buildings.",
+    "page": 25
+   },
+   {
+    "id": "m2-q9",
+    "topic": "LEED and GRIHA",
+    "q": "Explain the LEED and the GRIHA rating systems. Compare IGBC, LEED and GRIHA.",
+    "page": 26
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Force Systems",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Concept of Idealisation",
+    "q": "Explain the idealisations in mechanics: particle, rigid body, continuum and point load.",
+    "page": 29
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Force and Systems of Forces",
+    "q": "Define force and state its characteristics. Classify the systems of forces, with examples.",
+    "page": 29
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Principle of Transmissibility",
+    "q": "State and explain the principle of transmissibility of a force. What are its limitations?",
+    "page": 30
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Resolution of a Force",
+    "q": "Explain the resolution of a force into rectangular components and into two oblique components, with examples.",
+    "page": 30
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Parallelogram Law of Forces",
+    "q": "State and prove the parallelogram law of forces. Derive the magnitude and the direction of the resultant. Solve examples.",
+    "page": 32
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Resultant of Concurrent Forces",
+    "q": "How is the resultant of coplanar concurrent forces found by the method of resolution? Solve examples.",
+    "page": 34
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Moment and Couple",
+    "q": "Define the moment of a force and a couple. State the characteristics of a couple.",
+    "page": 35
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Force and Couple System",
+    "q": "Show that a force can be replaced by an equal force at another point and a couple. Solve an example.",
+    "page": 36
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Varignon's Theorem",
+    "q": "State and prove Varignon's theorem. Solve an example.",
+    "page": 36
+   },
+   {
+    "id": "m3-q10",
+    "topic": "Resultant of Non-Concurrent Forces",
+    "q": "How is the resultant of coplanar non-concurrent forces found? Solve examples with parallel loads and with forces along the sides of a square.",
+    "page": 37
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Equilibrium and Support Reactions",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Conditions of Equilibrium",
+    "q": "What is equilibrium? State the conditions of equilibrium for concurrent and non-concurrent forces. Define the equilibrant.",
+    "page": 39
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Free Body Diagram",
+    "q": "What is a free body diagram? Explain how to draw it, with an example.",
+    "page": 39
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Lami's Theorem",
+    "q": "State and prove Lami's theorem. Solve examples: a weight hung by two strings, a sphere on an inclined plane.",
+    "page": 40
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Cylinders in a Channel",
+    "q": "Explain the equilibrium of coplanar concurrent forces. Find the reactions of two cylinders in a channel.",
+    "page": 42
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Ladder and Beam Problems",
+    "q": "Explain the equilibrium of coplanar non-concurrent forces. Solve examples: a ladder against a wall, a beam held by a cable.",
+    "page": 42
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Types of Loads",
+    "q": "Explain the types of loads on beams, with sketches.",
+    "page": 43
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Supports and Beams",
+    "q": "Explain the types of supports with their reactions, and the types of beams, with sketches.",
+    "page": 44
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Determinate and Indeterminate Structures",
+    "q": "Define statically determinate and indeterminate structures, with examples.",
+    "page": 45
+   },
+   {
+    "id": "m4-q9",
+    "topic": "Support Reactions (Part 1)",
+    "q": "How are the support reactions of a beam found? Solve examples: point load, UDL, overhanging beam and inclined load.",
+    "page": 45
+   },
+   {
+    "id": "m4-q10",
+    "topic": "Support Reactions (Part 2)",
+    "q": "Find the support reactions of a cantilever, and of beams with a uniformly varying load, a couple and combined loads.",
+    "page": 46
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Centroid of Plane Areas",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Centre of Gravity and Centroid",
+    "q": "Define centre of gravity, centre of mass and centroid. What are the axis of reference and the axis of symmetry?",
+    "page": 48
+   },
+   {
+    "id": "m5-q2",
+    "topic": "First Moment of Area, Rectangle",
+    "q": "What is the first moment of an area? Derive the equations of the centroid. Locate the centroid of a rectangle.",
+    "page": 49
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Centroid of a Triangle",
+    "q": "Locate the centroid of a triangle by integration.",
+    "page": 49
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Centroid of a Semicircle",
+    "q": "Derive the position of the centroid of a semicircle.",
+    "page": 50
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Centroid of a Quadrant",
+    "q": "Derive the position of the centroid of a quadrant of a circle. Write the table of the standard results.",
+    "page": 50
+   },
+   {
+    "id": "m5-q6",
+    "topic": "T-Section and L-Section",
+    "q": "Explain the procedure for the centroid of a composite area. Find the centroid of a T-section and of an L-section.",
+    "page": 51
+   },
+   {
+    "id": "m5-q7",
+    "topic": "I-Section and Channel Section",
+    "q": "Find the centroid of an unsymmetrical I-section and of a channel section.",
+    "page": 53
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Plates with Holes and Cut-outs",
+    "q": "Find the centroid of plates with a circular hole, a semicircular cut-out and a quadrant removed.",
+    "page": 53
+   },
+   {
+    "id": "m5-q9",
+    "topic": "Composite Lamina",
+    "q": "Find the centroid of a lamina made of a rectangle, a triangle and a semicircle. Find the centroid of a trapezium.",
+    "page": 54
+   }
+  ]
+ }
+]

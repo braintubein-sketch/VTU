@@ -1,0 +1,309 @@
+[
+ {
+  "title": "Module 1: Mechanical Engineering and its Applications",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Streams of Mechanical Engineering",
+    "q": "What is mechanical engineering? Explain its streams and their relevance.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Role of Mechanical Engineers",
+    "q": "Explain the role of mechanical engineers in solving real problems. What careers are possible?",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Pelton Turbine",
+    "q": "Explain the construction and the working of a Pelton turbine, with a sketch. Solve an example.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Centrifugal Pump",
+    "q": "Explain the working of a centrifugal pump, with a sketch. Why is priming necessary? Solve an example.",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Steering and Power Steering",
+    "q": "Explain the steering system of a vehicle. Explain the working principle of power steering.",
+    "page": 8
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Brakes and Gearbox",
+    "q": "Explain drum brakes, disc brakes and the hydraulic brake system. Why is a gearbox needed?",
+    "page": 9
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Drones",
+    "q": "Classify flying machines. Explain the parts of a drone and the working principle of a quadcopter.",
+    "page": 9
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Vapour Compression Refrigeration",
+    "q": "What is refrigeration? Explain the vapour compression cycle, with a diagram. Define TR and COP.",
+    "page": 11
+   },
+   {
+    "id": "m1-q9",
+    "topic": "Air Conditioning",
+    "q": "What is air conditioning? Explain the comfort conditions, and window and split air conditioners. Solve an example.",
+    "page": 12
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Engines, Future Mobility and Power Transmission",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "IC Engines: Parts and Terms",
+    "q": "Classify IC engines. Explain the main parts and the terms TDC, BDC, bore, stroke, swept volume and compression ratio.",
+    "page": 13
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Four-Stroke Petrol Engine",
+    "q": "Explain the working of a four-stroke petrol engine, with a sketch.",
+    "page": 14
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Four-Stroke Diesel Engine",
+    "q": "Explain the working of a four-stroke diesel engine, with a sketch.",
+    "page": 15
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Petrol and Diesel Engines, Power and Efficiency",
+    "q": "Compare petrol and diesel engines. Give their applications. Explain the power and the efficiency of an engine.",
+    "page": 15
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Electric Vehicles",
+    "q": "Explain the components of an electric vehicle, with a block diagram. State the advantages and disadvantages.",
+    "page": 16
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Hybrid Electric Vehicles",
+    "q": "Explain the types of hybrid vehicles and their components. State the advantages and disadvantages.",
+    "page": 18
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Classification of Gears",
+    "q": "What is a power transmission system? Classify gears and give their applications.",
+    "page": 18
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Gear Trains",
+    "q": "Explain simple and compound gear trains, with sketches. Derive the speed ratios. Solve examples.",
+    "page": 19
+   },
+   {
+    "id": "m2-q9",
+    "topic": "Automatic Transmission",
+    "q": "Explain automatic transmission with the torque converter and planetary gears.",
+    "page": 21
+   },
+   {
+    "id": "m2-q10",
+    "topic": "Continuously Variable Transmission",
+    "q": "Explain the working of a continuously variable transmission (CVT).",
+    "page": 22
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Engineering Materials, Composites and Smart Materials",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Engineering Materials and Properties",
+    "q": "Classify engineering materials, with examples. Define the important properties.",
+    "page": 23
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Ferrous Metals and Cast Iron",
+    "q": "What are ferrous metals? Explain the types of cast iron, with properties and applications.",
+    "page": 24
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Steels",
+    "q": "Classify steels. Give the composition, the properties and the applications of each.",
+    "page": 25
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Non-Ferrous Metals",
+    "q": "Explain aluminium, copper, brass, bronze and titanium, with properties and applications. Compare ferrous and non-ferrous metals.",
+    "page": 26
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Composite Materials",
+    "q": "Define a composite material. Explain its constituents and their functions.",
+    "page": 27
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Classification of Composites",
+    "q": "Classify composites by the matrix and by the reinforcement.",
+    "page": 28
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Matrix and Reinforcement Materials",
+    "q": "Explain the matrix and the reinforcement materials of composites. Solve an example with the rule of mixtures.",
+    "page": 28
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Advantages and Applications of Composites",
+    "q": "State the advantages, the disadvantages and the applications of composites.",
+    "page": 29
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Smart Materials and Piezoelectric Materials",
+    "q": "What are smart materials? Explain piezoelectric materials, with advantages, disadvantages and applications.",
+    "page": 30
+   },
+   {
+    "id": "m3-q10",
+    "topic": "MR Fluids",
+    "q": "Explain magnetorheological fluids: working principle, advantages, disadvantages and applications.",
+    "page": 30
+   },
+   {
+    "id": "m3-q11",
+    "topic": "Shape Memory Alloys",
+    "q": "Explain shape memory alloys: working principle, advantages, disadvantages and applications.",
+    "page": 31
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Manufacturing Processes, Machine Tools, CNC and 3D Printing",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Classification of Manufacturing Processes",
+    "q": "What is manufacturing? Classify the manufacturing processes. Explain casting and forming in brief.",
+    "page": 32
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Process Selection Criteria",
+    "q": "Explain the criteria for selecting a manufacturing process.",
+    "page": 33
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Welding",
+    "q": "Define welding. Explain arc welding and gas welding.",
+    "page": 33
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Soldering and Brazing",
+    "q": "Explain soldering and brazing. Compare welding, brazing and soldering.",
+    "page": 34
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Lathe",
+    "q": "What is a machine tool? Explain the parts of a lathe and the operations turning, facing, knurling and taper turning. Solve examples.",
+    "page": 35
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Drilling Machine",
+    "q": "Explain the drilling machine and the operations drilling, reaming and tapping. Solve an example.",
+    "page": 37
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Milling Machine",
+    "q": "Explain the milling machine and the operations end milling and face milling. Solve an example.",
+    "page": 37
+   },
+   {
+    "id": "m4-q8",
+    "topic": "CNC",
+    "q": "What is CNC? Explain its components, with a block diagram. State its advantages and applications.",
+    "page": 38
+   },
+   {
+    "id": "m4-q9",
+    "topic": "3D Printing",
+    "q": "Explain the principle and the steps of 3D printing. Explain the main methods, the advantages and the applications.",
+    "page": 40
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Advances in Mechanical Engineering",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Automation and its Types",
+    "q": "Define automation. State its advantages and disadvantages. Explain the types of automation.",
+    "page": 42
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Elements of an Automated System",
+    "q": "Explain the basic elements of an automated system, with a block diagram. Compare open-loop and closed-loop control.",
+    "page": 43
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Mechatronic Systems",
+    "q": "Define mechatronics. Explain the elements of a mechatronic system, with a block diagram and examples.",
+    "page": 43
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Potentiometer",
+    "q": "Explain the working principle and the applications of a potentiometer. Solve an example.",
+    "page": 45
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Capacitive Sensor",
+    "q": "Explain the working principle and the applications of a capacitive sensor. Solve an example.",
+    "page": 46
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Optical Encoders",
+    "q": "Explain incremental and absolute optical encoders, with sketches and applications. Solve an example.",
+    "page": 46
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Integration of Technologies",
+    "q": "Explain the need for the integration of technologies in modern systems.",
+    "page": 48
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Advanced Driver Assistance Systems",
+    "q": "What is ADAS? Explain its sensors and features. State its advantages and limitations.",
+    "page": 48
+   }
+  ]
+ }
+]

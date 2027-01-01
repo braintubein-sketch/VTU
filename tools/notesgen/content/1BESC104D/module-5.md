@@ -72,7 +72,7 @@ Feedback sensor | measures the output and sends it back | pink
 
 ## 5.3.1 Definition of mechatronics
 
-**Mechatronics** is the **synergistic integration of mechanical engineering, electronics, control engineering and computer (software) engineering** in the design of products and processes. The term was coined in 1969 by Tetsuro Mori of the Japanese company Yaskawa Electric, combining *mecha*nics and elec*tronics*.
+**Mechatronics** is the **synergistic integration of mechanical engineering, electronics, control engineering and computer (software) engineering** in the design of products and processes. The term was coined in 1969 by Tetsuro Mori of the Japanese company Yaskawa Electric, combining the words "mechanics" and "electronics".
 
 A mechatronic product is designed as a **whole system** from the start, rather than adding electronics to a finished mechanical design. The result is **smarter, more flexible, more precise and often cheaper** products: many mechanical functions (cams, linkages, governors) are replaced by sensors, microcontrollers and software.
 

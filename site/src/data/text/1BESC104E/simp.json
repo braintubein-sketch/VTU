@@ -1,0 +1,315 @@
+[
+ {
+  "title": "Module 1: Data Storage and Data Manipulation",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Bits, Gates and Flip-Flops",
+    "q": "Explain bits, Boolean operations, gates and flip-flops. Why is the hexadecimal notation used?",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Main Memory",
+    "q": "Explain the organisation of the main memory. What are RAM, DRAM and the units of memory capacity?",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Mass Storage",
+    "q": "Explain magnetic disks, optical discs and flash memory. Solve an example on the access time.",
+    "page": 5
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Representing Text, Numbers, Images and Sound",
+    "q": "How are text, numeric values, images and sound represented as bit patterns? Solve examples.",
+    "page": 6
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Binary System and Two's Complement",
+    "q": "Explain the binary system. Explain the two's complement notation and overflow, and the excess notation.",
+    "page": 7
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Floating-Point Notation",
+    "q": "Explain the floating-point notation and truncation errors, with examples.",
+    "page": 8
+   },
+   {
+    "id": "m1-q7",
+    "topic": "CPU and the Stored-Program Concept",
+    "q": "Explain the parts of the CPU, the bus and the stored-program concept.",
+    "page": 9
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Machine Language",
+    "q": "What is a machine language? Explain the groups and the format of machine instructions, with an example program.",
+    "page": 9
+   },
+   {
+    "id": "m1-q9",
+    "topic": "Machine Cycle",
+    "q": "Explain the machine cycle, and the roles of the program counter and the instruction register.",
+    "page": 10
+   },
+   {
+    "id": "m1-q10",
+    "topic": "Logic, Shift and Arithmetic Operations",
+    "q": "Explain logic operations with masking, rotation and shift operations, and arithmetic operations.",
+    "page": 11
+   },
+   {
+    "id": "m1-q11",
+    "topic": "Communicating with Other Devices",
+    "q": "How does a computer communicate with other devices? Explain controllers, DMA, handshaking, parallel and serial communication.",
+    "page": 11
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Operating Systems and Algorithms",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "History and Types of Operating Systems",
+    "q": "Explain the history and the types of operating systems.",
+    "page": 13
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Software and Components of an Operating System",
+    "q": "Classify software. Explain the components of an operating system: shell, kernel, file manager, memory manager, scheduler.",
+    "page": 14
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Booting",
+    "q": "What is booting? Explain the role of the bootstrap.",
+    "page": 15
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Process and Process Administration",
+    "q": "Compare a program and a process. Explain process administration with time slices and interrupts.",
+    "page": 15
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Semaphores and Mutual Exclusion",
+    "q": "Explain semaphores, critical regions and mutual exclusion.",
+    "page": 16
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Deadlock",
+    "q": "What is a deadlock? State its conditions and the methods to handle it.",
+    "page": 16
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Security in an Operating System",
+    "q": "How does an operating system protect the computer against attacks from outside and from within?",
+    "page": 17
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Concept of an Algorithm",
+    "q": "Define an algorithm and explain each part of the definition. Explain Euclid's algorithm, with an example.",
+    "page": 17
+   },
+   {
+    "id": "m2-q9",
+    "topic": "Representation of an Algorithm",
+    "q": "Explain the representation of algorithms with primitives, pseudocode and flowcharts, with examples.",
+    "page": 18
+   },
+   {
+    "id": "m2-q10",
+    "topic": "Discovery of an Algorithm",
+    "q": "Explain the phases of problem solving and the ways to discover an algorithm.",
+    "page": 20
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Networking, the Internet, Cybersecurity and IT Ethics",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Network Classifications and Protocols",
+    "q": "Classify networks. What is a protocol? Explain CSMA/CD and CSMA/CA.",
+    "page": 21
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Combining Networks, Client-Server and Peer-to-Peer",
+    "q": "Explain repeaters, bridges, switches and routers. Compare the client-server and the peer-to-peer model.",
+    "page": 22
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Internet Architecture and Addressing",
+    "q": "Explain the architecture of the Internet, IP addresses, domain names and DNS.",
+    "page": 23
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Internet Applications and the World Wide Web",
+    "q": "Explain the applications of the Internet and the World Wide Web.",
+    "page": 24
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Layered Approach and TCP/IP",
+    "q": "Explain the layered approach of the Internet software. Compare TCP and UDP.",
+    "page": 25
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Attacks and Protection",
+    "q": "Explain the forms of attack on computers and networks, and the methods of protection.",
+    "page": 26
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Cybersecurity and the CIA Triad",
+    "q": "What is cybersecurity? Give a brief history. Explain the CIA triad.",
+    "page": 27
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Cyber Hygiene and Teams",
+    "q": "What is cyber hygiene? List good practices. Explain the teams in cybersecurity.",
+    "page": 28
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Ethical Issues in IT",
+    "q": "Explain the ethical issues in information technology: ownership rules and online content.",
+    "page": 29
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Software Engineering and Database Systems",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Software Engineering",
+    "q": "What is software engineering? How does it differ from other engineering fields?",
+    "page": 31
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Software Life Cycle",
+    "q": "Explain the software life cycle and the steps of the traditional development phase.",
+    "page": 31
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Software Engineering Methodologies",
+    "q": "Explain the waterfall, incremental, iterative and prototyping models. Compare the waterfall model and agile methods.",
+    "page": 33
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Modularity",
+    "q": "Explain modularity, coupling, cohesion, information hiding and components.",
+    "page": 33
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Tools of the Trade",
+    "q": "Explain the tools of software engineering: DFD, ERD, data dictionary and UML diagrams.",
+    "page": 34
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Significance of Database Systems",
+    "q": "What is a database? Explain the significance of database systems. Compare file-oriented and database systems.",
+    "page": 35
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Database Management Systems",
+    "q": "Explain the layered approach to database implementation. What are schemas and subschemas?",
+    "page": 36
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Relational Model",
+    "q": "Explain the relational model, with an example. What are the issues of relational design?",
+    "page": 36
+   },
+   {
+    "id": "m4-q9",
+    "topic": "Relational Operations and SQL",
+    "q": "Explain SELECT, PROJECT and JOIN. Write SQL statements to create, insert, read and update data.",
+    "page": 38
+   }
+  ]
+ },
+ {
+  "title": "Module 5: HTML, Website Development and Computer Graphics",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "HTML and the Structure of a Document",
+    "q": "What is HTML? Explain tags, elements and attributes. Explain the structure of an HTML document.",
+    "page": 40
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Common HTML Tags",
+    "q": "Explain the common HTML tags. Write a page with a heading, a paragraph, a link, an image, a list and a table.",
+    "page": 41
+   },
+   {
+    "id": "m5-q3",
+    "topic": "CSS and the Box Model",
+    "q": "What is CSS? Explain the three ways of applying CSS, the selectors and the box model.",
+    "page": 42
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Website Design and Storyboarding",
+    "q": "Explain the steps in website design. What is storyboarding?",
+    "page": 43
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Structure of a Website",
+    "q": "Explain the structures of a website, with diagrams.",
+    "page": 44
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Scope of Computer Graphics",
+    "q": "Explain the scope of computer graphics. Solve an example on colour codes.",
+    "page": 45
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Overview of 3D Graphics",
+    "q": "Explain the three steps in producing a 3D image. Compare perspective and parallel projection.",
+    "page": 46
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Modelling",
+    "q": "Explain the modelling of individual objects and of the whole scene.",
+    "page": 46
+   },
+   {
+    "id": "m5-q9",
+    "topic": "Rendering",
+    "q": "Explain rendering: the light on a surface, clipping, scan conversion, hidden-surface removal and shading.",
+    "page": 47
+   }
+  ]
+ }
+]

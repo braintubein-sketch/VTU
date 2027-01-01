@@ -1,0 +1,297 @@
+[
+ {
+  "title": "Module 1: Power Generation and DC Circuits",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Conventional Energy Sources",
+    "q": "Explain thermal, hydro and nuclear power stations, with their merits and demerits.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Non-Conventional Energy Sources",
+    "q": "Explain the non-conventional energy sources. Solve an example on rooftop solar power.",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Power Supply System",
+    "q": "Draw the single-line diagram of a power supply system and explain it. Why is power transmitted at a high voltage?",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Power Grid",
+    "q": "What is a power grid? State its advantages.",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Ohm's Law",
+    "q": "State and explain Ohm's law and its limitations. Define the basic electrical quantities.",
+    "page": 7
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Series and Parallel Circuits",
+    "q": "Derive the equivalent resistance of resistors in series and in parallel. Compare series and parallel circuits.",
+    "page": 8
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Series-Parallel Circuits",
+    "q": "Explain series-parallel circuits. Solve examples.",
+    "page": 9
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Kirchhoff's Laws",
+    "q": "State and explain Kirchhoff's current law and voltage law, with the sign rules. Solve networks with two sources.",
+    "page": 9
+   },
+   {
+    "id": "m1-q9",
+    "topic": "Electrical Power and Energy",
+    "q": "Define electrical power and energy. What is a unit (kWh)? Explain the internal resistance of a source. Solve examples.",
+    "page": 11
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Single-Phase and Three-Phase AC Circuits",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Generation of an Alternating EMF",
+    "q": "Explain the generation of a single-phase alternating EMF and derive its equation. Define cycle, period, frequency, amplitude and phase.",
+    "page": 12
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Average Value, RMS Value, Form Factor and Peak Factor",
+    "q": "Define the average value, the RMS value, the form factor and the peak factor. Derive their values for a sine wave. Solve examples.",
+    "page": 13
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Pure R, L and C Circuits",
+    "q": "Explain the relation between voltage and current in a pure resistance, inductance and capacitance, with waveforms. Show that the average power is zero in L and C.",
+    "page": 13
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Power in AC Circuits",
+    "q": "Define active, reactive and apparent power and the power factor. Draw the power triangle. Why is a low power factor bad?",
+    "page": 14
+   },
+   {
+    "id": "m2-q5",
+    "topic": "R-L and R-C Series Circuits",
+    "q": "Explain the R-L and the R-C series circuit, with phasor diagrams. Solve examples.",
+    "page": 15
+   },
+   {
+    "id": "m2-q6",
+    "topic": "R-L-C Series Circuit",
+    "q": "Explain the R-L-C series circuit. What is series resonance? Solve an example.",
+    "page": 17
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Parallel AC Circuits",
+    "q": "Explain the method of solving parallel AC circuits. Solve examples.",
+    "page": 17
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Three-Phase EMFs",
+    "q": "Explain the generation of three-phase EMFs. State the advantages of a three-phase system. Define balanced and unbalanced systems.",
+    "page": 18
+   },
+   {
+    "id": "m2-q9",
+    "topic": "Star and Delta Connections",
+    "q": "Derive the relations between the line values and the phase values in star and delta connections.",
+    "page": 19
+   },
+   {
+    "id": "m2-q10",
+    "topic": "Power in Three-Phase Circuits",
+    "q": "Derive the expression for three-phase power. Solve examples with balanced star and delta loads.",
+    "page": 19
+   }
+  ]
+ },
+ {
+  "title": "Module 3: DC Generators and DC Motors",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Principle of a DC Generator",
+    "q": "Explain the principle of operation of a DC generator. What is the function of the commutator?",
+    "page": 21
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Construction of a DC Machine",
+    "q": "Explain the constructional details of a DC machine, with the material and the function of each part.",
+    "page": 22
+   },
+   {
+    "id": "m3-q3",
+    "topic": "EMF Equation of a DC Generator",
+    "q": "Derive the EMF equation of a DC generator. Solve examples.",
+    "page": 22
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Types of DC Generators",
+    "q": "Classify DC generators. Give the relation between the induced EMF and the terminal voltage for each type. Solve examples.",
+    "page": 23
+   },
+   {
+    "id": "m3-q5",
+    "topic": "DC Motor and Back EMF",
+    "q": "Explain the principle of operation of a DC motor. What is back EMF? Explain its significance.",
+    "page": 24
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Torque Equation",
+    "q": "Derive the torque equation of a DC motor. Solve examples. Explain the power stages of a DC motor.",
+    "page": 25
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Types and Applications of DC Motors",
+    "q": "Explain the types of DC motors, with their equations and applications. Solve examples.",
+    "page": 26
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Characteristics of a DC Shunt Motor",
+    "q": "Explain the characteristics of a DC shunt motor, with sketches.",
+    "page": 27
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Speed Control of a DC Shunt Motor",
+    "q": "Explain the methods of speed control of a DC shunt motor. Solve examples.",
+    "page": 28
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Transformers and Three-Phase Induction Motors",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Necessity and Principle of a Transformer",
+    "q": "What is a transformer? Explain its necessity and its principle of operation. Why does it not work on DC?",
+    "page": 30
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Construction of a Transformer",
+    "q": "Explain the construction of a single-phase transformer. Compare the core type and the shell type.",
+    "page": 31
+   },
+   {
+    "id": "m4-q3",
+    "topic": "EMF Equation of a Transformer",
+    "q": "Derive the EMF equation of a transformer. Define the transformation ratio. Solve examples.",
+    "page": 32
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Transformer on No Load and on Load",
+    "q": "Explain the transformer on no load and on load.",
+    "page": 32
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Losses in a Transformer",
+    "q": "Explain the losses in a transformer. How do they vary with the load?",
+    "page": 33
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Efficiency of a Transformer",
+    "q": "Define the efficiency of a transformer. Derive the condition for the maximum efficiency. Solve examples. What is the all-day efficiency?",
+    "page": 34
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Principle of an Induction Motor",
+    "q": "What is a rotating magnetic field? Explain the principle of operation of a three-phase induction motor.",
+    "page": 35
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Construction of an Induction Motor",
+    "q": "Explain the construction of squirrel-cage and slip-ring induction motors. Compare them.",
+    "page": 36
+   },
+   {
+    "id": "m4-q9",
+    "topic": "Slip and Applications",
+    "q": "Define slip and explain its significance. Solve examples. Give the applications of induction motors.",
+    "page": 36
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Domestic Wiring, Electricity Bill and Electrical Safety",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Domestic Wiring and Two-Way Control",
+    "q": "Explain domestic wiring. Explain the two-way control of a lamp, with a diagram and a table.",
+    "page": 39
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Three-Way Control of a Lamp",
+    "q": "Explain the three-way control of a lamp, with a diagram and a table.",
+    "page": 40
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Unit of Energy and Power Ratings",
+    "q": "Define the unit of electrical energy. List the power ratings of household appliances.",
+    "page": 41
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Two-Part Tariff and Electricity Bill",
+    "q": "Explain the two-part tariff, with its merits and demerits. Calculate the electricity bill of a house.",
+    "page": 42
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Fuse",
+    "q": "Explain the working principle of a fuse. Define the fusing current and the fusing factor. Write the merits and demerits.",
+    "page": 43
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Miniature Circuit Breaker",
+    "q": "Explain the construction and the working of an MCB. Compare a fuse and an MCB.",
+    "page": 44
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Electric Shock",
+    "q": "What is an electric shock? Explain the factors, the precautions and the first aid. Solve an example.",
+    "page": 45
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Earthing",
+    "q": "What is earthing? Why is it necessary? Explain plate earthing and pipe earthing, with sketches.",
+    "page": 46
+   }
+  ]
+ }
+]
