@@ -1,0 +1,423 @@
+[
+ {
+  "title": "Module 1: Distributed System Models and Enabling Technologies",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "HPC, HTC and the Evolution of Computing",
+    "q": "Explain the evolution of computing platforms. Compare high-performance computing and high-throughput computing.",
+    "page": 5
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Degrees of Parallelism and the Hype Cycle",
+    "q": "Explain the degrees of parallelism, utility computing and the hype cycle of new technologies, with a diagram.",
+    "page": 6
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Multicore CPUs and Multithreading",
+    "q": "Explain multicore CPUs and the five multithreading designs, with a diagram.",
+    "page": 7
+   },
+   {
+    "id": "m1-q4",
+    "topic": "GPU Computing",
+    "q": "Explain how a GPU works together with the CPU. Compare CPU and GPU.",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Virtual Machines and VM Operations",
+    "q": "Explain the three VM architectures and the four primitive operations of a VM, with diagrams.",
+    "page": 9
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Cluster Architecture",
+    "q": "Explain the architecture of a cluster of cooperative computers, the single-system image and the critical design issues.",
+    "page": 11
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Grid and Peer-to-Peer Networks",
+    "q": "Explain computing grids. Explain peer-to-peer systems and overlay networks, with a diagram.",
+    "page": 12
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Cloud over the Internet and the Service Models",
+    "q": "Explain the three cloud service models. Write the reasons for using the cloud.",
+    "page": 13
+   },
+   {
+    "id": "m1-q9",
+    "topic": "Service-Oriented Architecture",
+    "q": "Explain the layered architecture of SOA for web services and grids, with a diagram.",
+    "page": 14
+   },
+   {
+    "id": "m1-q10",
+    "topic": "Performance Metrics, Amdahl and Gustafson",
+    "q": "Explain the performance metrics and the dimensions of scalability. State Amdahl's law and Gustafson's law, with an example.",
+    "page": 15
+   },
+   {
+    "id": "m1-q11",
+    "topic": "Fault Tolerance and Availability",
+    "q": "Explain system availability, with the formula and an example.",
+    "page": 16
+   },
+   {
+    "id": "m1-q12",
+    "topic": "Energy Efficiency and DVFS",
+    "q": "Explain the energy efficiency of distributed systems at the four layers. What is DVFS?",
+    "page": 17
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Virtual Machines and Virtualization of Clusters and Data Centers",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Implementation Levels of Virtualization",
+    "q": "What is virtualization? Explain its five implementation levels, with a diagram.",
+    "page": 18
+   },
+   {
+    "id": "m2-q2",
+    "topic": "VMM Design Requirements",
+    "q": "Explain the design requirements of a virtual machine monitor and compare the providers.",
+    "page": 19
+   },
+   {
+    "id": "m2-q3",
+    "topic": "OS-Level Virtualization",
+    "q": "Explain virtualization at the operating system level, with its advantages and disadvantages.",
+    "page": 20
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Xen Architecture",
+    "q": "Explain the hypervisor and the Xen architecture, with a diagram. What is the role of Domain 0?",
+    "page": 21
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Full Virtualization and Binary Translation",
+    "q": "Explain full virtualization with binary translation, and host-based virtualization, with a diagram.",
+    "page": 21
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Para-Virtualization",
+    "q": "Explain para-virtualization with compiler support. Compare it with full virtualization.",
+    "page": 23
+   },
+   {
+    "id": "m2-q7",
+    "topic": "CPU Virtualization",
+    "q": "Explain CPU virtualization and hardware-assisted virtualization, with a diagram.",
+    "page": 24
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Memory Virtualization",
+    "q": "Explain memory virtualization with two-stage mapping, shadow page tables and nested page tables.",
+    "page": 25
+   },
+   {
+    "id": "m2-q9",
+    "topic": "I/O Virtualization",
+    "q": "Explain the three ways of I/O virtualization, with a diagram.",
+    "page": 26
+   },
+   {
+    "id": "m2-q10",
+    "topic": "Physical and Virtual Clusters",
+    "q": "Explain virtual clusters, their properties and their fast deployment. How do they differ from physical clusters?",
+    "page": 26
+   },
+   {
+    "id": "m2-q11",
+    "topic": "Live Migration of a VM",
+    "q": "Explain the steps of the live migration of a virtual machine, with a diagram and its effect on the performance.",
+    "page": 28
+   },
+   {
+    "id": "m2-q12",
+    "topic": "Server Consolidation",
+    "q": "What is server consolidation? Explain its benefits in a data center.",
+    "page": 29
+   },
+   {
+    "id": "m2-q13",
+    "topic": "Cloud Operating Systems and VM-Based Intrusion Detection",
+    "q": "Explain Eucalyptus and vSphere. Explain VM-based intrusion detection, with a diagram.",
+    "page": 30
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Cloud Platform Architecture over Virtualized Data Centers",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Public, Private and Hybrid Clouds",
+    "q": "Explain public, private and hybrid clouds, with a diagram.",
+    "page": 32
+   },
+   {
+    "id": "m3-q2",
+    "topic": "IaaS, PaaS and SaaS",
+    "q": "Explain the three service models of cloud computing, with examples. Who manages which part?",
+    "page": 33
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Warehouse-Scale Data Center and Fat Tree",
+    "q": "Explain the design of a warehouse-scale data center, its cooling system and the fat-tree network.",
+    "page": 34
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Modular Data Center and Management Issues",
+    "q": "Explain the modular data center in a container. Write the management issues of a data center.",
+    "page": 35
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Generic Cloud Architecture",
+    "q": "Explain the generic architecture of a cloud, with a diagram.",
+    "page": 36
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Layered and Market-Oriented Cloud Architecture",
+    "q": "Explain the layered development of a cloud and the market-oriented cloud architecture, with diagrams.",
+    "page": 37
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Six Architectural Design Challenges",
+    "q": "Explain the six design challenges of a cloud architecture, with their solutions.",
+    "page": 38
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Google App Engine",
+    "q": "Explain the architecture of Google App Engine and its functional modules, with a diagram.",
+    "page": 39
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Amazon Web Services",
+    "q": "Explain the architecture and the services of AWS, with a diagram.",
+    "page": 40
+   },
+   {
+    "id": "m3-q10",
+    "topic": "Microsoft Windows Azure",
+    "q": "Explain the Windows Azure platform, with a diagram.",
+    "page": 41
+   },
+   {
+    "id": "m3-q11",
+    "topic": "Resource Provisioning Methods",
+    "q": "Explain the three methods of resource provisioning. Explain overprovisioning and underprovisioning, with curves.",
+    "page": 41
+   },
+   {
+    "id": "m3-q12",
+    "topic": "Global Exchange of Cloud Resources",
+    "q": "Explain the InterCloud architecture for the exchange of cloud resources, with a diagram.",
+    "page": 43
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Cloud Security and Trust Management",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Cloud Security Risks and Top Threats",
+    "q": "Explain the cloud security risks, the top threats and the attacks between the user, the service and the cloud, with a diagram.",
+    "page": 44
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Security: the Top Concern of Users",
+    "q": "Why is security the top concern of cloud users? What should the users do?",
+    "page": 45
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Privacy Impact Assessment",
+    "q": "Explain privacy in the cloud, the fair information practices and the privacy impact assessment tool, with a diagram.",
+    "page": 46
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Cloud Data Encryption",
+    "q": "Explain homomorphic, order-preserving and searchable encryption, with an example.",
+    "page": 47
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Security of Database Services",
+    "q": "Explain the threats to the security of cloud database services.",
+    "page": 48
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Operating System Security",
+    "q": "Explain operating system security. What is a trusted path?",
+    "page": 48
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Virtual Machine Security",
+    "q": "Explain virtual machine security, with a diagram. Why does a VMM protect better than an operating system?",
+    "page": 50
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Shared Images and the Management OS",
+    "q": "Explain the security risks posed by shared images and by a management OS.",
+    "page": 51
+   },
+   {
+    "id": "m4-q9",
+    "topic": "Xoar",
+    "q": "Explain Xoar: design goals, components and gain, with a diagram.",
+    "page": 52
+   },
+   {
+    "id": "m4-q10",
+    "topic": "Terra, a Trusted Hypervisor",
+    "q": "Explain the trusted hypervisor Terra, with a diagram.",
+    "page": 53
+   },
+   {
+    "id": "m4-q11",
+    "topic": "Mobile Devices and Cloud Security",
+    "q": "Why are mobile devices a risk for the cloud? How are they protected?",
+    "page": 54
+   },
+   {
+    "id": "m4-q12",
+    "topic": "Cloud Defense Strategies",
+    "q": "Explain the basic cloud security enforcements and the cloud defense methods.",
+    "page": 54
+   },
+   {
+    "id": "m4-q13",
+    "topic": "DDoS Defense and Data Coloring",
+    "q": "Explain the distributed defense against DDoS attacks. Explain data coloring and the data lock-in problem, with diagrams.",
+    "page": 56
+   },
+   {
+    "id": "m4-q14",
+    "topic": "Reputation Systems for Data Centers",
+    "q": "Explain trust and reputation, the classes of reputation systems and the trust overlay network, with a diagram.",
+    "page": 57
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Cloud Programming and Software Environments",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Cloud Capabilities and Platform Features",
+    "q": "Explain the capabilities and the platform features of a cloud.",
+    "page": 59
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Issues of Parallel and Distributed Programming",
+    "q": "Explain the issues of running a parallel program. Why do we need programming paradigms?",
+    "page": 60
+   },
+   {
+    "id": "m5-q3",
+    "topic": "MapReduce with Word Count",
+    "q": "Explain MapReduce and its logical data flow, with a diagram and a word count example.",
+    "page": 60
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Data and Control Flow of MapReduce",
+    "q": "Explain the steps of the data and control flow of MapReduce, with a diagram. What is the use of the combiner?",
+    "page": 62
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Twister and Iterative MapReduce",
+    "q": "Explain iterative MapReduce with Twister, with a diagram.",
+    "page": 63
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Hadoop and HDFS",
+    "q": "Explain the architecture, the features and the operations of HDFS. Explain the steps of running a job in Hadoop, with diagrams.",
+    "page": 64
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Dryad and DryadLINQ",
+    "q": "Explain Dryad and DryadLINQ, with a diagram.",
+    "page": 66
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Sawzall and Pig Latin",
+    "q": "Explain Sawzall and Pig Latin, with an example. Compare them with DryadLINQ.",
+    "page": 66
+   },
+   {
+    "id": "m5-q9",
+    "topic": "Programming Google App Engine",
+    "q": "Explain the programming environment of Google App Engine, with a diagram.",
+    "page": 67
+   },
+   {
+    "id": "m5-q10",
+    "topic": "Google File System",
+    "q": "Explain the architecture of GFS and the steps of a write, with a diagram.",
+    "page": 69
+   },
+   {
+    "id": "m5-q11",
+    "topic": "BigTable and Chubby",
+    "q": "Explain the data model and the structure of BigTable, with a diagram. Write a note on Chubby.",
+    "page": 70
+   },
+   {
+    "id": "m5-q12",
+    "topic": "Amazon EC2, S3, EBS and SimpleDB",
+    "q": "Explain EC2 with the steps to run an instance. Explain S3, EBS and SimpleDB.",
+    "page": 71
+   },
+   {
+    "id": "m5-q13",
+    "topic": "Microsoft Azure Programming",
+    "q": "Explain the roles and the storage services of Azure, with a diagram and an example.",
+    "page": 73
+   },
+   {
+    "id": "m5-q14",
+    "topic": "Eucalyptus, Nimbus and OpenStack",
+    "q": "Explain the open-source clouds Eucalyptus, Nimbus, OpenNebula, Sector/Sphere and OpenStack, with diagrams.",
+    "page": 74
+   },
+   {
+    "id": "m5-q15",
+    "topic": "Aneka",
+    "q": "Explain the capabilities, the architecture and the programming models of the Aneka cloud platform, with a diagram.",
+    "page": 76
+   }
+  ]
+ }
+]
