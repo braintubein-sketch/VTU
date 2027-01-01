@@ -1,0 +1,267 @@
+[
+ {
+  "title": "Module 1: Introduction to Databases and ER Modelling",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Characteristics of the Database Approach",
+    "q": "Define database and DBMS. Explain the main characteristics of the database approach and how it differs from file processing.",
+    "page": 4
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Advantages of Using the DBMS Approach",
+    "q": "Explain the advantages of using the DBMS approach. When should a DBMS not be used?",
+    "page": 5
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Actors on the Scene and Workers behind the Scene",
+    "q": "Explain the actors on the scene and the workers behind the scene.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Three-Schema Architecture and Data Independence",
+    "q": "Explain the three-schema architecture with a neat diagram. What is data independence? Explain its types.",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Component Modules of a DBMS",
+    "q": "Explain the component modules of a DBMS and their interaction with a neat diagram.",
+    "page": 8
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Entities, Attributes and Weak Entity Types",
+    "q": "Explain the types of attributes with examples. What is a weak entity type?",
+    "page": 9
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Structural Constraints and the ER Diagram of a College",
+    "q": "Explain the cardinality ratio and the participation constraint. Draw the ER diagram of a college database and state the assumptions.",
+    "page": 10
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Specialization and Generalization",
+    "q": "Explain specialization and generalization with neat diagrams, and the constraints on them.",
+    "page": 11
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Relational Model and Relational Algebra",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Relational Model Concepts",
+    "q": "Define relation, tuple, attribute, domain, degree and cardinality. Explain the characteristics of relations.",
+    "page": 14
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Relational Model Constraints",
+    "q": "Explain the domain, key, entity integrity and referential integrity constraints with examples.",
+    "page": 15
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Update Operations and Constraint Violations",
+    "q": "Explain the update operations on relations and how the DBMS deals with constraint violations.",
+    "page": 16
+   },
+   {
+    "id": "m2-q4",
+    "topic": "SELECT, PROJECT and the Set Operations",
+    "q": "Explain the unary operations SELECT, PROJECT and RENAME, and the set operations of relational algebra, with examples.",
+    "page": 17
+   },
+   {
+    "id": "m2-q5",
+    "topic": "JOIN and DIVISION",
+    "q": "Explain the types of join and the division operation of relational algebra with examples.",
+    "page": 19
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Additional Relational Operations",
+    "q": "Explain the aggregate functions, grouping, recursive closure and outer joins of relational algebra.",
+    "page": 19
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Queries in Relational Algebra",
+    "q": "The college database has STUDENT(USN, SName, Sem, City, DeptNo), TEACHER(TId, TName, Salary, DeptNo, SeniorId), DEPARTMENT(DeptNo, DName, Building, HodId), COURSE(CCode, Title, Credits, DeptNo) and ENROL(USN, CCode, Marks). Write six queries on it in relational algebra, as given in the answer.",
+    "page": 21
+   },
+   {
+    "id": "m2-q8",
+    "topic": "ER-to-Relational Mapping",
+    "q": "Explain the steps of the ER-to-relational mapping algorithm with an example.",
+    "page": 21
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Normalization and SQL",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Informal Design Guidelines and Update Anomalies",
+    "q": "Explain the four informal design guidelines for relation schemas. What are insertion, deletion and modification anomalies?",
+    "page": 23
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Functional Dependencies and Closure",
+    "q": "Define functional dependency. Explain the inference rules, and find the closure and the candidate keys with an example.",
+    "page": 24
+   },
+   {
+    "id": "m3-q3",
+    "topic": "First, Second and Third Normal Forms",
+    "q": "What is normalization? Explain 1NF, 2NF and 3NF with examples.",
+    "page": 25
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Normalizing a Relation up to 3NF",
+    "q": "Give the general definitions of 2NF and 3NF. R(A, B, C, D, E, F) has the FDs AB → C, B → D, D → E, A → F: find its normal form and decompose it. Normalize a student result form.",
+    "page": 27
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Boyce–Codd Normal Form",
+    "q": "Explain BCNF with an example. How does it differ from 3NF?",
+    "page": 28
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Fourth and Fifth Normal Forms",
+    "q": "Explain multivalued dependency and 4NF, and join dependency and 5NF, with examples.",
+    "page": 29
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Data Definition and Constraints in SQL",
+    "q": "Explain the data types and the CREATE TABLE command of SQL. How are constraints specified? Explain the schema change statements.",
+    "page": 30
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Retrieval Queries, INSERT, DELETE and UPDATE",
+    "q": "Explain the basic retrieval queries of SQL with examples. Explain the INSERT, DELETE and UPDATE statements.",
+    "page": 31
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Advanced SQL and Transaction Processing",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Nested Queries, Correlated Queries and EXISTS",
+    "q": "Explain nested queries, correlated nested queries and the EXISTS and NOT EXISTS functions of SQL with examples.",
+    "page": 34
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Joins, Aggregate Functions, GROUP BY and HAVING",
+    "q": "Explain the joined tables, the aggregate functions, and the GROUP BY and HAVING clauses with examples.",
+    "page": 35
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Assertions and Triggers",
+    "q": "What are assertions and triggers in SQL? Explain with examples.",
+    "page": 36
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Views in SQL",
+    "q": "What is a view? Explain how it is created, implemented and updated.",
+    "page": 38
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Need for Concurrency Control and Recovery",
+    "q": "Why are concurrency control and recovery needed? Explain the problems with examples.",
+    "page": 39
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Transaction States and ACID Properties",
+    "q": "Explain the states of a transaction with a neat diagram, the system log, and the ACID properties.",
+    "page": 40
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Recoverable, Cascadeless and Strict Schedules",
+    "q": "What is a schedule? Explain schedules based on recoverability with examples.",
+    "page": 41
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Serializability and the Precedence Graph",
+    "q": "Explain conflict serializability and its test with a precedence graph. Explain view serializability.",
+    "page": 41
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Concurrency Control and NOSQL Databases",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Locks and the Two-Phase Locking Protocol",
+    "q": "Explain binary and shared/exclusive locks. Explain the two-phase locking protocol and its types.",
+    "page": 44
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Deadlock and Starvation",
+    "q": "What is deadlock? Explain wait-die, wound-wait, deadlock detection and starvation.",
+    "page": 46
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Timestamp Ordering",
+    "q": "Explain the basic timestamp ordering algorithm, strict timestamp ordering and Thomas's write rule with an example.",
+    "page": 47
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Multiversion and Validation Techniques",
+    "q": "Explain the multiversion concurrency control techniques and the validation (optimistic) technique.",
+    "page": 48
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Multiple Granularity Locking",
+    "q": "What is the granularity of data items? Explain multiple granularity locking with the intention locks and the compatibility table.",
+    "page": 49
+   },
+   {
+    "id": "m5-q6",
+    "topic": "NOSQL Systems and the CAP Theorem",
+    "q": "What are NOSQL systems? Explain their characteristics and categories. Explain the CAP theorem.",
+    "page": 51
+   },
+   {
+    "id": "m5-q7",
+    "topic": "MongoDB",
+    "q": "Explain the data model, the CRUD operations and the distributed characteristics of MongoDB.",
+    "page": 52
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Graph Databases and Neo4j",
+    "q": "Explain graph databases, the data model of Neo4j and the Cypher query language with examples.",
+    "page": 53
+   }
+  ]
+ }
+]
