@@ -20,14 +20,33 @@ concurrency:
 jobs:
   save:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
+    env:
+      API: https://braintube-api.onrender.com
     steps:
+      # The free server sleeps when nobody visits and needs about a minute to wake up. Render can also switch it
+      # off for the rest of a month (750 free hours). Then there is nothing to save, and that is not a failure:
+      # the saved numbers stay, and a later run tries again.
+      - name: Wake the server
+        id: server
+        run: |
+          end=$((SECONDS + 180))
+          until curl -fsS --max-time 60 -o /dev/null "$API/api/health"; do
+            if [ "$SECONDS" -ge "$end" ]; then
+              echo "::warning::The server did not answer for 3 minutes, so nothing was saved. Is it suspended on Render?"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "up=yes" >> "$GITHUB_OUTPUT"
+
       - name: Save the total if it went up
+        if: steps.server.outputs.up == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
           FILE: repos/${{ github.repository }}/contents/students.json
         run: |
-          now=$(curl -fsS --retry 5 --retry-all-errors --max-time 90 https://braintube-api.onrender.com/api/students | jq -er '.students | select(type == "number" and . >= 0 and . == floor)')
+          now=$(curl -fsS --retry 5 --retry-all-errors --max-time 90 "$API/api/students" | jq -er '.students | select(type == "number" and . >= 0 and . == floor)')
           old=$(gh api "$FILE?ref=counter")
           saved=$(jq -r .content <<< "$old" | base64 -d | jq -er .students)
           echo "server: $now, saved: $saved"
@@ -37,12 +56,13 @@ jobs:
           fi
 
       - name: Save the downloads that went up
+        if: steps.server.outputs.up == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
           FILE: repos/${{ github.repository }}/contents/downloads.json
         run: |
           only='with_entries(select((.key | test("^[0-9A-Z]{5,12}/(module-[0-9]{1,2}|lab-manual|simp-questions|mcq-questions)$")) and (.value | type == "number" and . > 0 and . == floor)))'
-          curl -fsS --retry 5 --retry-all-errors --max-time 90 https://braintube-api.onrender.com/api/downloads | jq -eS ".files | $only" > now.json
+          curl -fsS --retry 5 --retry-all-errors --max-time 90 "$API/api/downloads" | jq -eS ".files | $only" > now.json
           gh api "$FILE?ref=counter" > old.json
           jq -r .content old.json | base64 -d | jq -S . > saved.json
           jq -sS '.[0] as $a | .[1] as $b | ($a + $b) | with_entries(.value = ([$a[.key], $b[.key]] | max))' saved.json now.json > new.json
