@@ -60,6 +60,16 @@ const what = /mcq/i.test(fileName) ? 'MCQ questions' : /simp/i.test(fileName) ? 
         slot.dataset.w = String(base.width);
         fit(slot);
         slot.replaceChildren(canvas, words);
+        // the links of the page (website and channels), on top of their place in the picture
+        for (const a of await page.getAnnotations()) {
+          if (a.subtype !== 'Link' || !a.url) continue;
+          const [x1, y1, x2, y2] = a.rect;   // a PDF counts from the bottom
+          const link = document.createElement('a');
+          Object.assign(link, { href: a.url, target: '_blank', rel: 'noopener' });
+          link.setAttribute('aria-label', `Open ${new URL(a.url).hostname.replace('www.', '')}`);
+          link.style.cssText = `position:absolute;z-index:3;left:${(x1 / base.width) * 100}%;top:${(1 - y2 / base.height) * 100}%;width:${((x2 - x1) / base.width) * 100}%;height:${((y2 - y1) / base.height) * 100}%`;
+          slot.append(link);
+        }
         await new pdfjs.TextLayer({ textContentSource: page.streamTextContent(), container: words, viewport: base }).render();
       };
       const fit = (slot: HTMLElement) => slot.style.setProperty('--total-scale-factor', String(slot.clientWidth / Number(slot.dataset.w)));
