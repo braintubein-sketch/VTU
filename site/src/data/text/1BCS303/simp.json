@@ -1,0 +1,555 @@
+[
+ {
+  "title": "Module 1: Boolean Algebra, Logic Gates and Minimization",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Binary logic",
+    "q": "Explain binary logic with the AND, OR and NOT operations, their truth tables, symbols and timing diagram.",
+    "page": 5
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Postulates and theorems",
+    "q": "State the postulates and theorems of Boolean algebra. What is the duality principle?",
+    "page": 6
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Proofs: DeMorgan and absorption",
+    "q": "Prove the absorption theorem, DeMorgan's theorems and the other theorems of Boolean algebra.",
+    "page": 7
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Boolean functions and complement",
+    "q": "What is a Boolean function? Simplify Boolean functions with the theorems. How is the complement of a function found?",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Minterms, maxterms and canonical forms",
+    "q": "Explain minterms, maxterms and the canonical forms. Convert a function into both forms.",
+    "page": 9
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Digital logic gates",
+    "q": "Draw the symbols and write the truth tables of the eight standard gates.",
+    "page": 10
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Multiple inputs, positive and negative logic",
+    "q": "How are gates extended to multiple inputs? Why are NAND and NOR not associative? Explain positive and negative logic.",
+    "page": 11
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Integrated circuits",
+    "q": "What is an integrated circuit? Explain the levels of integration and the digital logic families.",
+    "page": 11
+   },
+   {
+    "id": "m1-q9",
+    "topic": "Characteristics of logic families",
+    "q": "Define fan-out, fan-in, power dissipation, propagation delay and noise margin.",
+    "page": 12
+   },
+   {
+    "id": "m1-q10",
+    "topic": "Map method: two and three variables",
+    "q": "Explain the map method for two and three variables, and simplify functions with it.",
+    "page": 14
+   },
+   {
+    "id": "m1-q11",
+    "topic": "Four-variable map",
+    "q": "Explain the four-variable map and simplify functions with it.",
+    "page": 15
+   },
+   {
+    "id": "m1-q12",
+    "topic": "Prime implicants",
+    "q": "Define prime implicant and essential prime implicant. Simplify a function with their help.",
+    "page": 16
+   },
+   {
+    "id": "m1-q13",
+    "topic": "Product-of-sums simplification",
+    "q": "Explain product-of-sums simplification. Simplify a function in both the SOP and the POS form, and draw the circuits.",
+    "page": 17
+   },
+   {
+    "id": "m1-q14",
+    "topic": "Don't-care conditions",
+    "q": "What are don't-care conditions? Simplify functions that have don't-cares.",
+    "page": 18
+   },
+   {
+    "id": "m1-q15",
+    "topic": "Universal gates",
+    "q": "Show that NAND and NOR are universal gates.",
+    "page": 19
+   },
+   {
+    "id": "m1-q16",
+    "topic": "NAND implementation",
+    "q": "Explain the two-level and the multilevel implementation with NAND gates, with an example.",
+    "page": 20
+   },
+   {
+    "id": "m1-q17",
+    "topic": "NOR implementation",
+    "q": "Explain the implementation of a function with NOR gates only, with an example.",
+    "page": 21
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Combinational and Sequential Logic",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Analysis of combinational circuits",
+    "q": "Explain the analysis procedure of a combinational circuit. Find the functions and the truth table of the given circuit.",
+    "page": 22
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Analysis: a circuit of NAND gates",
+    "q": "A circuit has nine NAND gates. Find its outputs and say what it does.",
+    "page": 23
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Design procedure: BCD to excess-3",
+    "q": "Explain the design procedure. Design a BCD to excess-3 code converter.",
+    "page": 24
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Half adder and full adder",
+    "q": "Design a half adder and a full adder. Make a full adder from two half adders.",
+    "page": 25
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Ripple-carry adder",
+    "q": "Explain the 4-bit ripple-carry adder with an example.",
+    "page": 26
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Carry lookahead",
+    "q": "Explain carry propagation and the carry lookahead generator.",
+    "page": 27
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Adder-subtractor and overflow",
+    "q": "Explain the 4-bit adder-subtractor with a neat diagram. How is overflow detected?",
+    "page": 28
+   },
+   {
+    "id": "m2-q8",
+    "topic": "BCD adder",
+    "q": "Explain the BCD adder with a block diagram.",
+    "page": 29
+   },
+   {
+    "id": "m2-q9",
+    "topic": "Decoders",
+    "q": "What is a decoder? Explain the 3-to-8-line decoder and the decoder with an enable input.",
+    "page": 29
+   },
+   {
+    "id": "m2-q10",
+    "topic": "Full adder with a decoder",
+    "q": "How is a Boolean function implemented with a decoder? Implement a full adder.",
+    "page": 31
+   },
+   {
+    "id": "m2-q11",
+    "topic": "Encoders and priority encoder",
+    "q": "Explain the octal-to-binary encoder. Design a 4-input priority encoder.",
+    "page": 32
+   },
+   {
+    "id": "m2-q12",
+    "topic": "Multiplexers",
+    "q": "What is a multiplexer? Explain the 2-to-1 and the 4-to-1 multiplexer with logic diagrams.",
+    "page": 33
+   },
+   {
+    "id": "m2-q13",
+    "topic": "Boolean functions with a multiplexer",
+    "q": "Explain how a Boolean function is implemented with a multiplexer, with a 4-to-1 and an 8-to-1 example.",
+    "page": 34
+   },
+   {
+    "id": "m2-q14",
+    "topic": "Sequential circuits",
+    "q": "What is a sequential circuit? Differentiate between combinational and sequential circuits.",
+    "page": 35
+   },
+   {
+    "id": "m2-q15",
+    "topic": "SR latch",
+    "q": "Explain the SR latch with NOR gates and with NAND gates, and the SR latch with a control input.",
+    "page": 36
+   },
+   {
+    "id": "m2-q16",
+    "topic": "D latch",
+    "q": "Explain the D latch. Why is it called a transparent latch?",
+    "page": 38
+   },
+   {
+    "id": "m2-q17",
+    "topic": "D flip-flop: master-slave and edge-triggered",
+    "q": "Explain the master-slave D flip-flop and the edge-triggered D flip-flop. How do they differ from a latch?",
+    "page": 38
+   },
+   {
+    "id": "m2-q18",
+    "topic": "JK and T flip-flops",
+    "q": "Explain the JK and T flip-flops. Write the characteristic tables and equations of all the flip-flops.",
+    "page": 40
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Structure of Computers and Machine Instructions",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Functional units",
+    "q": "Explain the functional units of a computer with a neat diagram.",
+    "page": 43
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Basic operational concepts",
+    "q": "Explain the connections between the processor and the memory. Give the steps that execute an instruction.",
+    "page": 44
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Bus structures",
+    "q": "Explain the single-bus structure. Why are buffer registers used?",
+    "page": 46
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Processor clock and performance equation",
+    "q": "Explain the processor clock and derive the basic performance equation. Solve a problem with it.",
+    "page": 47
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Clock rate, pipelining and compiler",
+    "q": "How can the performance of a processor be improved? Explain the clock rate, pipelining, superscalar operation and the compiler.",
+    "page": 48
+   },
+   {
+    "id": "m3-q6",
+    "topic": "CISC and RISC",
+    "q": "Differentiate between CISC and RISC instruction sets.",
+    "page": 49
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Performance measurement",
+    "q": "Explain performance measurement and the SPEC rating, with a problem.",
+    "page": 49
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Byte addressability and byte order",
+    "q": "Explain byte addressability, the big-endian and little-endian assignments and word alignment.",
+    "page": 50
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Memory operations and notations",
+    "q": "Explain the memory operations, the register transfer notation and the assembly language notation.",
+    "page": 52
+   },
+   {
+    "id": "m3-q10",
+    "topic": "Basic instruction types",
+    "q": "Explain three-address, two-address, one-address and zero-address instructions with examples.",
+    "page": 52
+   },
+   {
+    "id": "m3-q11",
+    "topic": "Straight-line sequencing and branching",
+    "q": "Explain instruction execution, straight-line sequencing and branching with a program that adds n numbers.",
+    "page": 53
+   },
+   {
+    "id": "m3-q12",
+    "topic": "Condition codes",
+    "q": "What are condition codes? Explain the flags N, Z, V and C with an example.",
+    "page": 55
+   },
+   {
+    "id": "m3-q13",
+    "topic": "Addressing modes",
+    "q": "What is an addressing mode? List the addressing modes, and explain the register, absolute, immediate and indirect modes.",
+    "page": 55
+   },
+   {
+    "id": "m3-q14",
+    "topic": "Index, relative and auto modes",
+    "q": "Explain the index, relative, autoincrement and autodecrement addressing modes with examples.",
+    "page": 57
+   },
+   {
+    "id": "m3-q15",
+    "topic": "Effective address: solved problem",
+    "q": "Find the effective address of the operand in each of the given instructions.",
+    "page": 58
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Input/Output and the Memory System",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Accessing I/O devices",
+    "q": "Explain the I/O interface for an input device. Differentiate between memory-mapped I/O and I/O-mapped I/O.",
+    "page": 59
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Program-controlled I/O",
+    "q": "Explain program-controlled I/O with a program that reads a line and displays it.",
+    "page": 60
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Interrupts",
+    "q": "What is an interrupt? Explain the transfer of control and the interrupt hardware.",
+    "page": 61
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Enabling and disabling interrupts",
+    "q": "Explain the methods of enabling and disabling interrupts, and the sequence of events.",
+    "page": 63
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Handling multiple devices",
+    "q": "Explain polling, vectored interrupts, interrupt nesting and the daisy chain.",
+    "page": 64
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Direct memory access",
+    "q": "What is DMA? Explain the registers and the use of DMA controllers. What is cycle stealing?",
+    "page": 66
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Bus arbitration",
+    "q": "What is bus arbitration? Explain centralized and distributed arbitration.",
+    "page": 68
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Synchronous bus",
+    "q": "Explain the synchronous bus with the timing diagram of an input transfer. How are transfers over several clock cycles done?",
+    "page": 70
+   },
+   {
+    "id": "m4-q9",
+    "topic": "Asynchronous bus",
+    "q": "Explain the handshake on an asynchronous bus. Compare it with the synchronous bus.",
+    "page": 73
+   },
+   {
+    "id": "m4-q10",
+    "topic": "Basic concepts of the memory system",
+    "q": "Explain the connection of the memory to the processor. Define memory access time and memory cycle time.",
+    "page": 74
+   },
+   {
+    "id": "m4-q11",
+    "topic": "Internal organization of memory chips",
+    "q": "Explain the internal organization of a memory chip with 16 words of 8 bits and of a 1K × 1 chip.",
+    "page": 76
+   },
+   {
+    "id": "m4-q12",
+    "topic": "Static RAM",
+    "q": "Explain the static RAM cell and the CMOS memory cell. How are they read and written?",
+    "page": 77
+   },
+   {
+    "id": "m4-q13",
+    "topic": "Dynamic RAM",
+    "q": "Explain the dynamic RAM cell and the internal organization of a 2M × 8 dynamic memory chip. What is fast page mode?",
+    "page": 78
+   },
+   {
+    "id": "m4-q14",
+    "topic": "Synchronous DRAM",
+    "q": "Explain synchronous DRAM, latency, bandwidth and DDR SDRAM.",
+    "page": 80
+   },
+   {
+    "id": "m4-q15",
+    "topic": "Larger memories and memory controller",
+    "q": "How are larger memories built from chips? Explain the memory controller. Compare SRAM and DRAM.",
+    "page": 81
+   },
+   {
+    "id": "m4-q16",
+    "topic": "Read-only memories",
+    "q": "Explain the ROM cell and the types of read-only memories.",
+    "page": 83
+   },
+   {
+    "id": "m4-q17",
+    "topic": "Memory hierarchy",
+    "q": "Explain the memory hierarchy in terms of speed, size and cost.",
+    "page": 84
+   },
+   {
+    "id": "m4-q18",
+    "topic": "Cache memory",
+    "q": "Explain locality of reference, and the read and write operations of a cache.",
+    "page": 84
+   },
+   {
+    "id": "m4-q19",
+    "topic": "Cache mapping functions",
+    "q": "Explain direct, associative and set-associative mapping with diagrams.",
+    "page": 85
+   },
+   {
+    "id": "m4-q20",
+    "topic": "Cache mapping: solved problems",
+    "q": "Solve the given problems on the address fields and the mapping of a cache.",
+    "page": 88
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Basic Processing Unit and Pipelining",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Single-bus organization",
+    "q": "Explain the single-bus organization of the datapath inside a processor with a neat diagram.",
+    "page": 90
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Register transfers",
+    "q": "Explain register transfers with input and output gating. Draw the gating for one bit of a register.",
+    "page": 92
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Arithmetic or logic operation",
+    "q": "Explain how an arithmetic operation is performed. Write the control sequence for R3 ← [R1] + [R2].",
+    "page": 93
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Fetching a word from memory",
+    "q": "Explain fetching a word from memory with the timing diagram of Move (R1), R2.",
+    "page": 94
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Storing a word in memory",
+    "q": "Explain how a word is stored in memory, with the control steps.",
+    "page": 95
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Execution of a complete instruction",
+    "q": "Write and explain the control sequence for Add (R3), R1.",
+    "page": 96
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Control sequences of other instructions",
+    "q": "Write the control steps for Add R1, R2, for Move (R3), R2 and for Move R1, (R3).",
+    "page": 97
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Branch instructions",
+    "q": "Write and explain the control sequences of an unconditional and a conditional branch.",
+    "page": 97
+   },
+   {
+    "id": "m5-q9",
+    "topic": "Multiple-bus organization",
+    "q": "Explain the three-bus organization of the datapath. Write the control sequence for Add R4, R5, R6.",
+    "page": 99
+   },
+   {
+    "id": "m5-q10",
+    "topic": "Hardwired control",
+    "q": "Explain hardwired control with block diagrams. How are the signals Zin and End generated?",
+    "page": 100
+   },
+   {
+    "id": "m5-q11",
+    "topic": "Logic for control signals",
+    "q": "Write the logic functions for PCin, Yin, MARin and Zout.",
+    "page": 103
+   },
+   {
+    "id": "m5-q12",
+    "topic": "A complete processor",
+    "q": "Draw the block diagram of a complete processor and explain it.",
+    "page": 103
+   },
+   {
+    "id": "m5-q13",
+    "topic": "Pipelining: basic concepts",
+    "q": "What is pipelining? Explain the two-stage pipeline with the hardware organization.",
+    "page": 104
+   },
+   {
+    "id": "m5-q14",
+    "topic": "Four-stage pipeline",
+    "q": "Explain the four-stage instruction pipeline. What do the buffers hold?",
+    "page": 105
+   },
+   {
+    "id": "m5-q15",
+    "topic": "Role of cache memory",
+    "q": "Explain the role of cache memory in pipelining.",
+    "page": 106
+   },
+   {
+    "id": "m5-q16",
+    "topic": "Data hazard",
+    "q": "What is a hazard? Explain the data hazard with a diagram.",
+    "page": 106
+   },
+   {
+    "id": "m5-q17",
+    "topic": "Instruction and structural hazards",
+    "q": "Explain instruction hazards and structural hazards with diagrams.",
+    "page": 107
+   },
+   {
+    "id": "m5-q18",
+    "topic": "Pipeline performance: solved problems",
+    "q": "Explain the points to remember about pipeline performance, and solve problems with stalls.",
+    "page": 109
+   }
+  ]
+ }
+]

@@ -84,6 +84,7 @@ class Notes:
         out = []
         body = self.block(i)[1:-1][skip:]
         body = body[:take] if take else body
+        body = ['$$ ' + b if re.match(r'^\|.*[^|]$', b.strip()) else b for b in body]   # |A| = ... is a formula, not a table
         code = False
         for k, l in enumerate(body):       # every line of a worked example is a step of its own
             code ^= l.startswith('```')
