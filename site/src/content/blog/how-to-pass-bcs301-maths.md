@@ -74,6 +74,6 @@ The newest paper we read allowed the formula handbook. Practise with it, and ask
 
 ## Free material
 
-All these types are solved step by step in our [BCS301 notes](/subjects/bcs301/) and in the [important questions with answers](/subjects/bcs301/simp-questions/). If you have to clear the paper again, read [how to clear a maths backlog](/blog/vtu-maths-backlog-tips/) too.
+All these types are solved step by step in our [BCS301 notes](/subjects/bcs301/) and in the [important questions with answers](/subjects/bcs301/simp-questions/). If you have to clear the paper again, read [how to clear a maths backlog](/blog/vtu-maths-backlog-tips/) too. Our [6-minute video on BCS301](https://youtu.be/yr_CgLpRkz8) shows the same types, with one Latin square solved step by step.
 
 Nobody can promise the exact questions of the next paper, so look at all five modules. But if your time is short, begin with the types that have come every time.
