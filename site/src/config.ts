@@ -9,7 +9,7 @@ export const SITE = {
   whatsapp: 'https://whatsapp.com/channel/0029VbBLfm7K5cDDwzRUOc00',
   telegram: 'https://t.me/braintubevtu',
   youtube: 'https://www.youtube.com/@vtustarhandle',
-  instagram: 'https://www.instagram.com/braintube_vtu/',
+  instagram: 'https://www.instagram.com/vtustar_edu/',
   // WhatsApp community and its year-wise groups (invite links). To change a link, edit it here only.
   community: 'https://chat.whatsapp.com/LcOSglohf5THPFHFccjcRq',
   groups: [
