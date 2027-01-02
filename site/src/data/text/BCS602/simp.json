@@ -1,0 +1,495 @@
+[
+ {
+  "title": "Module 1: Introduction and Understanding Data",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Machine learning and its need",
+    "q": "Define machine learning. Explain the need for machine learning and the knowledge pyramid.",
+    "page": 5
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Learning of a machine",
+    "q": "Explain machine learning as a task T with experience E and performance P. Compare it with conventional programming.",
+    "page": 6
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Relation to other fields",
+    "q": "Define machine learning. Explain its relation to other fields with a diagram.",
+    "page": 7
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Types of machine learning",
+    "q": "Explain the types of machine learning with a diagram.",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Supervised learning",
+    "q": "Explain supervised learning with a diagram. Compare classification and regression.",
+    "page": 9
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Supervised and unsupervised learning compared",
+    "q": "Differentiate between supervised and unsupervised learning.",
+    "page": 10
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Challenges of machine learning",
+    "q": "Explain the challenges of machine learning. What are bias and variance?",
+    "page": 10
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Machine learning process",
+    "q": "Explain the machine learning process (CRISP-DM) with a diagram.",
+    "page": 11
+   },
+   {
+    "id": "m1-q9",
+    "topic": "Applications",
+    "q": "List and explain applications of machine learning.",
+    "page": 12
+   },
+   {
+    "id": "m1-q10",
+    "topic": "Data and the 6 Vs",
+    "q": "Define data. Explain the 6 Vs of big data.",
+    "page": 12
+   },
+   {
+    "id": "m1-q11",
+    "topic": "Types and storage of data",
+    "q": "Explain the types of data and the ways of storing them.",
+    "page": 13
+   },
+   {
+    "id": "m1-q12",
+    "topic": "Big data analysis framework",
+    "q": "Explain the types of analytics and the layers of the big data analysis framework.",
+    "page": 14
+   },
+   {
+    "id": "m1-q13",
+    "topic": "Data preprocessing",
+    "q": "Explain data preprocessing with an example.",
+    "page": 14
+   },
+   {
+    "id": "m1-q14",
+    "topic": "Types of attributes",
+    "q": "Explain the types of attributes and the measurement scales.",
+    "page": 16
+   },
+   {
+    "id": "m1-q15",
+    "topic": "Central tendency and dispersion",
+    "q": "Explain the measures of central tendency and dispersion with examples.",
+    "page": 16
+   },
+   {
+    "id": "m1-q16",
+    "topic": "Shape of a distribution and pictures",
+    "q": "Explain skewness and kurtosis. Which pictures are used for one variable?",
+    "page": 18
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Understanding Data and Basic Learning Theory",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Bivariate data",
+    "q": "Explain covariance and correlation. Find them for X = {1, 2, 3, 4, 5} and Y = {1, 4, 9, 16, 25}.",
+    "page": 20
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Multivariate data",
+    "q": "What is multivariate data? Explain the mean vector, the covariance matrix, the heatmap and the pair plot.",
+    "page": 21
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Gaussian elimination and decomposition",
+    "q": "Explain Gaussian elimination, eigen decomposition and LU decomposition with examples.",
+    "page": 22
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Continuous and discrete distributions",
+    "q": "Explain the continuous and discrete probability distributions.",
+    "page": 23
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Density estimation",
+    "q": "Explain density estimation: maximum likelihood, Gaussian mixture with EM, Parzen window and KNN.",
+    "page": 24
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Feature engineering and selection",
+    "q": "What is feature engineering? Explain stepwise forward selection and backward elimination.",
+    "page": 25
+   },
+   {
+    "id": "m2-q7",
+    "topic": "PCA",
+    "q": "Explain the PCA algorithm. Apply PCA to the points (2, 6) and (1, 7) and prove that PCA works.",
+    "page": 26
+   },
+   {
+    "id": "m2-q8",
+    "topic": "LDA and SVD",
+    "q": "Explain linear discriminant analysis and singular value decomposition. Compare PCA and LDA.",
+    "page": 27
+   },
+   {
+    "id": "m2-q9",
+    "topic": "Design of a learning system",
+    "q": "Explain the steps in the design of a learning system for chess.",
+    "page": 28
+   },
+   {
+    "id": "m2-q10",
+    "topic": "Concept learning",
+    "q": "What is concept learning? Explain the representation of a hypothesis and the hypothesis space.",
+    "page": 29
+   },
+   {
+    "id": "m2-q11",
+    "topic": "Find-S algorithm",
+    "q": "Explain the Find-S algorithm with the Enjoy Sport data. What are its limits?",
+    "page": 30
+   },
+   {
+    "id": "m2-q12",
+    "topic": "Candidate elimination",
+    "q": "Define version space. Apply the candidate elimination algorithm to the Enjoy Sport data.",
+    "page": 31
+   },
+   {
+    "id": "m2-q13",
+    "topic": "Resampling methods",
+    "q": "Explain the resampling methods: holdout, k-fold, stratified k-fold and leave-one-out.",
+    "page": 32
+   },
+   {
+    "id": "m2-q14",
+    "topic": "Measures for a classifier",
+    "q": "Explain the confusion matrix, precision, recall, F1 score, ROC curve and AUC with an example.",
+    "page": 33
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Similarity-based Learning, Regression and Decision Trees",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Instance-based and model-based learning",
+    "q": "Compare instance-based and model-based learning.",
+    "page": 35
+   },
+   {
+    "id": "m3-q2",
+    "topic": "k-NN algorithm",
+    "q": "Explain the k-NN algorithm. Classify the student (6.1, 40, 5) with k = 3.",
+    "page": 35
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Weighted k-NN",
+    "q": "Explain the weighted k-NN algorithm. Classify the student (7.6, 60, 8) with k = 3.",
+    "page": 37
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Nearest centroid classifier",
+    "q": "Explain the nearest centroid classifier with an example.",
+    "page": 38
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Locally weighted regression",
+    "q": "Explain locally weighted regression. Differentiate between linear regression and locally weighted regression.",
+    "page": 39
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Introduction to regression",
+    "q": "What is regression? Explain the types of regression and the limits of regression.",
+    "page": 40
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Linear regression",
+    "q": "Derive the formulas of the least squares line. Find the line for (1, 3), (2, 5), (3, 6), (4, 9), (5, 12).",
+    "page": 40
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Errors of a regression model",
+    "q": "Explain MAE, MSE, RMSE and R² with an example.",
+    "page": 42
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Multiple linear regression",
+    "q": "Explain multiple linear regression with an example.",
+    "page": 42
+   },
+   {
+    "id": "m3-q10",
+    "topic": "Polynomial regression",
+    "q": "Explain polynomial regression with an example.",
+    "page": 43
+   },
+   {
+    "id": "m3-q11",
+    "topic": "Logistic regression",
+    "q": "Explain logistic regression. Differentiate between multiple linear regression and logistic regression.",
+    "page": 43
+   },
+   {
+    "id": "m3-q12",
+    "topic": "Structure of a decision tree",
+    "q": "Explain the structure of a decision tree, its advantages and its disadvantages.",
+    "page": 45
+   },
+   {
+    "id": "m3-q13",
+    "topic": "ID3 algorithm",
+    "q": "Define entropy and information gain. Find the root node and the tree with ID3 for the given data.",
+    "page": 46
+   },
+   {
+    "id": "m3-q14",
+    "topic": "C4.5 algorithm",
+    "q": "Explain C4.5 with the gain ratio. How does it handle continuous attributes?",
+    "page": 47
+   },
+   {
+    "id": "m3-q15",
+    "topic": "CART algorithm",
+    "q": "Explain CART with the Gini index for the given data.",
+    "page": 49
+   },
+   {
+    "id": "m3-q16",
+    "topic": "ID3, C4.5 and CART compared; pruning",
+    "q": "Compare ID3, C4.5 and CART. What is pruning?",
+    "page": 50
+   },
+   {
+    "id": "m3-q17",
+    "topic": "Regression trees",
+    "q": "Explain regression trees with an example.",
+    "page": 50
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Bayesian Learning and Artificial Neural Networks",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Bayes theorem, MAP and ML",
+    "q": "Define prior, likelihood and posterior probability. State Bayes theorem. Explain h<sub>MAP</sub> and h<sub>ML</sub> with an example.",
+    "page": 51
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Naïve Bayes algorithm",
+    "q": "Explain the naïve Bayes algorithm. Predict the job offer for CGPA ≥ 9, Interactive = Yes, Practical knowledge = Average, Communication = Good.",
+    "page": 52
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Zero probability problem",
+    "q": "What is the zero probability problem? Explain the Laplace correction.",
+    "page": 53
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Brute force Bayes, Bayes optimal and Gibbs",
+    "q": "Explain the brute force Bayes algorithm, the Bayes optimal classifier and the Gibbs algorithm.",
+    "page": 53
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Naïve Bayes for continuous attributes",
+    "q": "Explain naïve Bayes for continuous attributes. Predict the job offer for CGPA = 8.5 and Interactive = Yes.",
+    "page": 54
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Biological and artificial neuron",
+    "q": "Explain the structure of a biological neuron and compare it with an artificial neuron.",
+    "page": 55
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Model of an artificial neuron",
+    "q": "Explain the model of an artificial neuron with a diagram.",
+    "page": 56
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Activation functions",
+    "q": "Define activation function. Explain the types of activation functions.",
+    "page": 57
+   },
+   {
+    "id": "m4-q9",
+    "topic": "Perceptron learning",
+    "q": "Explain the perceptron learning algorithm and train a perceptron for the AND function.",
+    "page": 58
+   },
+   {
+    "id": "m4-q10",
+    "topic": "XOR problem",
+    "q": "Why can a single perceptron not learn XOR? How is the problem solved?",
+    "page": 59
+   },
+   {
+    "id": "m4-q11",
+    "topic": "Delta rule and gradient descent",
+    "q": "Explain the delta rule and gradient descent. Compare it with the perceptron rule.",
+    "page": 59
+   },
+   {
+    "id": "m4-q12",
+    "topic": "Types of neural networks",
+    "q": "Explain the types of artificial neural networks with a diagram.",
+    "page": 60
+   },
+   {
+    "id": "m4-q13",
+    "topic": "Backpropagation",
+    "q": "Explain learning in a multi-layer perceptron with backpropagation.",
+    "page": 61
+   },
+   {
+    "id": "m4-q14",
+    "topic": "Applications and challenges of ANN",
+    "q": "List the applications, advantages, disadvantages and challenges of neural networks.",
+    "page": 62
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Clustering Algorithms and Reinforcement Learning",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Cluster analysis",
+    "q": "What is cluster analysis? Explain its applications, challenges and approaches.",
+    "page": 63
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Proximity measures",
+    "q": "Explain the proximity measures for the different types of attributes.",
+    "page": 64
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Hierarchical clustering",
+    "q": "Explain agglomerative clustering. Apply single linkage to the given matrix and draw the dendrogram.",
+    "page": 65
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Complete and average linkage",
+    "q": "Apply complete and average linkage to the given distance matrix.",
+    "page": 67
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Mean-shift clustering",
+    "q": "Explain mean-shift clustering.",
+    "page": 68
+   },
+   {
+    "id": "m5-q6",
+    "topic": "k-means algorithm",
+    "q": "Explain the k-means algorithm. Apply it to the given data with objects 2 and 5 as the initial seeds.",
+    "page": 68
+   },
+   {
+    "id": "m5-q7",
+    "topic": "DBSCAN",
+    "q": "Explain DBSCAN: core, border and noise points. Apply it to the given data.",
+    "page": 69
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Grid-based approach and CLIQUE",
+    "q": "Explain the grid-based approach. Write the steps of CLIQUE.",
+    "page": 71
+   },
+   {
+    "id": "m5-q9",
+    "topic": "Reinforcement learning",
+    "q": "What is reinforcement learning? Explain its characteristics, applications and challenges.",
+    "page": 72
+   },
+   {
+    "id": "m5-q10",
+    "topic": "Three types of learning compared",
+    "q": "Compare supervised, unsupervised and reinforcement learning.",
+    "page": 72
+   },
+   {
+    "id": "m5-q11",
+    "topic": "Components of reinforcement learning",
+    "q": "Explain the components of reinforcement learning with a diagram.",
+    "page": 73
+   },
+   {
+    "id": "m5-q12",
+    "topic": "Markov decision process",
+    "q": "Explain the Markov decision process and the Markov property with an example.",
+    "page": 74
+   },
+   {
+    "id": "m5-q13",
+    "topic": "Multi-arm bandit problem",
+    "q": "Explain the multi-arm bandit problem with exploration and exploitation.",
+    "page": 74
+   },
+   {
+    "id": "m5-q14",
+    "topic": "Model-based learning",
+    "q": "Explain the Bellman equation, value iteration and policy iteration.",
+    "page": 75
+   },
+   {
+    "id": "m5-q15",
+    "topic": "Monte Carlo and TD methods",
+    "q": "Explain the model-free methods. Compare Monte Carlo and temporal difference learning.",
+    "page": 76
+   },
+   {
+    "id": "m5-q16",
+    "topic": "Q-learning",
+    "q": "Explain the Q-learning algorithm with an example.",
+    "page": 76
+   },
+   {
+    "id": "m5-q17",
+    "topic": "SARSA",
+    "q": "Explain SARSA learning. Compare Q-learning and SARSA.",
+    "page": 77
+   }
+  ]
+ }
+]
