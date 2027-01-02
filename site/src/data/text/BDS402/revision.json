@@ -1,0 +1,86 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "PAN, LAN, MAN, WAN, Internet; bus, ring, star, mesh.",
+   "Layers, peers, protocols, interfaces; each layer adds a header.",
+   "OSI: physical, data link, network, transport, session, presentation, application. TCP/IP: link, internet, transport, application.",
+   "X.25: virtual circuits with error control at each hop. Frame relay: no error or flow control.",
+   "Nyquist: 2B log<sub>2</sub>V. Shannon: B log<sub>2</sub>(1 + S/N).",
+   "Media: twisted pair, coax, power line, fibre. Wireless: radio, microwave, infrared, light, satellites.",
+   "HTTP: stateless, TCP port 80; non-persistent 2 RTT per object; persistent keeps the connection open.",
+   "Cookies: Set-cookie, Cookie, file, database. Cache = proxy. Conditional GET gives 304.",
+   "FTP: control port 21, data port 20. USER, PASS, LIST, RETR, STOR.",
+   "SMTP: port 25, push; HELO, MAIL FROM, RCPT TO, DATA, QUIT."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "Services: unacknowledged connectionless, acknowledged connectionless, acknowledged connection-oriented.",
+   "Framing: byte count, byte stuffing, bit stuffing, coding violations.",
+   "Distance d + 1 detects d errors, 2d + 1 corrects d errors. Hamming: m + r + 1 ≤ 2<sup>r</sup>.",
+   "CRC: append r zeros, divide modulo 2, the remainder is the checksum.",
+   "Stop-and-wait: one frame, timer, 1-bit number (ARQ).",
+   "Utilization ≤ w/(1 + 2BD). Go-back-n: 2<sup>n</sup> − 1. Selective repeat: 2<sup>n−1</sup>.",
+   "Static FDM: the delay is N times worse.",
+   "Pure ALOHA S = G e<sup>−2G</sup>; slotted S = G e<sup>−G</sup>.",
+   "CSMA: 1-persistent, nonpersistent, p-persistent. CSMA/CD: 2τ, binary exponential backoff.",
+   "Collision-free: bit map, token, binary countdown. Limited contention: adaptive tree walk.",
+   "Wireless: hidden and exposed terminals, MACA with RTS and CTS."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Datagram: full address, independent routing. Virtual circuit: setup, short label, same route.",
+   "Dijkstra: make the smallest label permanent. Distance vector: X<sub>i</sub> + m, take the minimum.",
+   "Link state: neighbours, costs, packet, flooding, Dijkstra.",
+   "Flooding: hop counter and sequence numbers. Reverse path forwarding, spanning tree.",
+   "Mobile host: home agent, care-of address, tunnel.",
+   "Congestion: provisioning, traffic-aware routing, admission control, throttling, load shedding.",
+   "Choke packet, ECN, backpressure, RED.",
+   "Leaky bucket: constant rate. Token bucket: S = B/(M − R).",
+   "WFQ: F = max(A, previous F) + L/W. RSVP for flows, DiffServ for classes.",
+   "IPv4: 32 bits, 20-byte header. IPv6: 128 bits, 40-byte header, no checksum.",
+   "CIDR: longest matching prefix. NAT: private address + port to public address + port.",
+   "ICMP errors, ARP Ethernet address, DHCP IP address. OSPF inside, BGP between ASes."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "Primitives: LISTEN, CONNECT, SEND, RECEIVE, DISCONNECT. Sockets: SOCKET, BIND, LISTEN, ACCEPT, CONNECT, SEND, RECEIVE, CLOSE.",
+   "Elements: addressing, establishment, release, error and flow control, multiplexing, crash recovery.",
+   "Two-army problem: no perfect release, so timers are used.",
+   "Simple protocol: seven states; credits for flow control.",
+   "UDP: 8-byte header, ports, length, checksum (one's complement).",
+   "rdt 1.0, 2.0 (ACK, NAK), 2.1 (sequence number), 2.2 (no NAK), 3.0 (timer).",
+   "TCP: byte numbers, cumulative ACK, MSS, SYN, FIN.",
+   "Timeout = EstimatedRTT + 4 DevRTT. Fast retransmit after 3 duplicate ACKs.",
+   "Flow control: rwnd. Congestion control: cwnd.",
+   "Slow start doubles, congestion avoidance adds 1, AIMD, fast recovery.",
+   "Average throughput 0.75 W/RTT."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "CIA: confidentiality, integrity, availability. X.800: attacks, services, mechanisms.",
+   "Passive: contents, traffic analysis (prevent). Active: masquerade, replay, modification, denial of service (detect).",
+   "Services: authentication, access control, confidentiality, integrity, nonrepudiation.",
+   "Substitution: Caesar, monoalphabetic, Playfair, Hill, Vigenère, one-time pad. Transposition: rail fence, columns.",
+   "Fermat: a<sup>p−1</sup> ≡ 1. Euler: a<sup>φ(n)</sup> ≡ 1. φ(pq) = (p − 1)(q − 1).",
+   "RSA: C = M<sup>e</sup> mod n, M = C<sup>d</sup> mod n, ed ≡ 1 mod φ(n).",
+   "Public keys: announcement, directory, authority, certificates.",
+   "Secret keys: simple (man in the middle), with confidentiality and authentication, hybrid.",
+   "Diffie-Hellman: discrete logarithm. ECC: Q = kP, small keys.",
+   "Authentication: encryption, MAC = C(K, M), hash; HMAC."
+  ],
+  "mistakes": []
+ }
+]

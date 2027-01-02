@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import { SITE } from '../../../config';
 import Icon from '../../../components/Icon.astro';
 import Crumbs from '../../../components/Crumbs.astro';
 import SubjectRow from '../../../components/SubjectRow.astro';
@@ -25,7 +26,7 @@ const ready = list.filter((s) => notes.has(s.code));
 const names = (l: typeof list) => l.map((s) => s.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
 const label = `${branch.short} · Sem ${sem} · ${scheme}`;
 ---
-<Base title={`VTU ${branch.short} ${nth} Sem Notes, Subjects & Syllabus (${info.label})`} description={`VTU ${nth} sem ${branch.name} notes, important questions and syllabus for the ${info.label}: ${list.slice(0, 5).map((s) => `${s.code} ${s.name}`).join(', ')} and more.`} noindex={list.length < 6} ads={ready.length > 0}>
+<Base title={`VTU ${branch.short} ${nth} Sem Notes, Subjects & Syllabus (${info.label})`} description={`VTU ${nth} sem ${branch.name} notes, important questions and syllabus for the ${info.label}: ${list.slice(0, 5).map((s) => `${s.code} ${s.name}`).join(', ')} and more.`} noindex={list.length < 6} ads={SITE.adsOnListPages && ready.length > 0}>
   <section class="page-hero">
     <div class="container">
       <Crumbs items={[{ label: info.label, href: `/${scheme}/` }, { label: branch.short, href: `/${scheme}/${branch.id}/` }, { label: `Semester ${sem}` }]} />

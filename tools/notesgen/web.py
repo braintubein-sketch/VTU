@@ -1,10 +1,11 @@
 """Text pages for the website: the same Markdown that makes the PDFs, as HTML.
 
-  content/<CODE>/simp.md -> site/src/data/text/<CODE>/simp.json (the questions, with their page in the PDF)
+  content/<CODE>/simp.md     -> site/src/data/text/<CODE>/simp.json (the questions, with their page in the PDF)
+  content/<CODE>/module-N.md -> site/src/data/text/<CODE>/revision.json (quick revision points and common mistakes, for the subject page)
 
 The website shows the notes only as PDF, so the HTML itself is written only with --html, to the folder wip/html.
 Only files whose PDF is already in site/public/assets/notes/<CODE>/ are used. Figures are drawn by the
-same code as in the PDF, on a small canvas that writes SVG.   Usage: python web.py [--html] [CODE ...]
+same code as in the PDF, on a small canvas that writes SVG.   Usage: python web.py [--html | --revision] [CODE ...]
 """
 import glob
 import html
@@ -285,8 +286,46 @@ def pages(pdf, secs):
             raise SystemExit('%s: %s "%s" not found' % (os.path.basename(pdf), q['id'], q['topic']))
 
 
-def main(codes, as_html=False):
+def points(block):
+    """The list items of a block as HTML; text lines that follow an item belong to it, tables and code are left out."""
+    out, skip = [], False
+    for l in block.splitlines():
+        t = l.strip()
+        if t.startswith('```'):
+            skip = not skip
+        elif skip or not t or t[0] in '|:#' or t.startswith('$$'):
+            continue
+        elif re.match(r'^(- |\d+\.\s)', t):
+            out.append(re.sub(r'^(- |\d+\.\s+)', '', t))
+        elif out and l.startswith('  '):
+            out[-1] += ' ' + t
+        else:
+            out.append(t)
+    return [inline(t) for t in out]
+
+
+def revision(code):
+    """The "Quick Revision" section and the "Common mistakes" box of every module that is on the website."""
+    mods = []
+    for p in sorted(glob.glob(os.path.join(HERE, 'content', code, 'module-*.md'))):
+        n = int(re.search(r'module-(\d+)', p).group(1))
+        if not os.path.exists(os.path.join(SITE, 'public', 'assets', 'notes', code, '%s_Module_%d_Notes.pdf' % (code, n))):
+            continue
+        t = open(p, encoding='utf-8').read()
+        a = re.search(r'(?ms)^# *(?:\d+\.\d+ )?Quick Revision[^\n]*\n(.*?)(?=^# |\Z)', t)
+        b = re.search(r'(?ms)^:::\w+ Common [Mm]istakes[^\n]*\n(.*?)^:::\s*$', t)
+        if a:
+            mods.append({'num': n, 'points': points(a.group(1)), 'mistakes': points(b.group(1)) if b else []})
+    if mods:
+        write(os.path.join(OUT, code, 'revision.json'), json.dumps(mods, ensure_ascii=False, indent=1) + '\n')
+        print(code, 'revision', [(len(m['points']), len(m['mistakes'])) for m in mods])
+
+
+def main(codes, as_html=False, only_revision=False):
     for code in codes or sorted(os.listdir(os.path.join(HERE, 'content'))):
+        revision(code)
+        if only_revision:
+            continue
         for p in sorted(glob.glob(os.path.join(SITE, 'public', 'assets', 'notes', code, '*.pdf'))):
             m = re.search(r'Module_(\d+)', os.path.basename(p))
             src = os.path.join(HERE, 'content', code, 'module-%s.md' % m.group(1) if m else 'simp.md')
@@ -303,4 +342,4 @@ def main(codes, as_html=False):
 
 
 if __name__ == '__main__':
-    main([a for a in sys.argv[1:] if a != '--html'], '--html' in sys.argv)
+    main([a for a in sys.argv[1:] if not a.startswith('--')], '--html' in sys.argv, '--revision' in sys.argv)

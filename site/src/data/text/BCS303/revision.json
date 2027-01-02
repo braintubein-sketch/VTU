@@ -1,0 +1,84 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "OS = intermediary between user and hardware; kernel = the program that always runs.",
+   "Bootstrap program in firmware loads the kernel. Events are signalled by interrupts.",
+   "Storage hierarchy: registers, cache, main memory, solid-state disk, magnetic disk, optical disk, tapes.",
+   "Multiprocessor: throughput, economy of scale, reliability. SMP: all are peers.",
+   "Multiprogramming keeps the CPU busy; time sharing gives interaction.",
+   "Mode bit: kernel 0, user 1. Privileged instructions only in kernel mode. Timer protects the CPU.",
+   "System calls: process control, files, devices, information, communications, protection.",
+   "Parameters: registers, block in memory, stack.",
+   "Mechanism = how; policy = what.",
+   "Structures: simple, layered, microkernel, modules.",
+   "Virtual machine: guest systems on one host. JVM runs bytecode.",
+   "Boot: ROM bootstrap, boot block, kernel, first process."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "Process = program in execution: text, data, heap, stack, program counter.",
+   "States: new, ready, running, waiting, terminated. PCB keeps all the information of a process.",
+   "Long-term scheduler controls the degree of multiprogramming; short-term gives the CPU.",
+   "<code>fork()</code> copies, <code>exec()</code> loads a new program, <code>wait()</code> waits, <code>exit()</code> ends.",
+   "IPC: shared memory (fast) and message passing (direct or indirect, blocking or not, buffering).",
+   "Thread: own ID, PC, registers, stack. Models: many-to-one, one-to-one, many-to-many.",
+   "TAT = completion − arrival; WT = TAT − burst.",
+   "FCFS: convoy effect. SJF: optimal. SRTF: preemptive SJF. Priority: starvation, aging. RR: time quantum.",
+   "Next burst: τ<sub>n+1</sub> = α t<sub>n</sub> + (1 − α) τ<sub>n</sub>.",
+   "Multiprocessors: SMP, processor affinity, push and pull migration."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Race condition: the result depends on the order of the accesses.",
+   "Critical section: mutual exclusion, progress, bounded waiting.",
+   "Peterson: flag[2] and turn, two processes. Hardware: TestAndSet, Swap.",
+   "Semaphore: wait() decreases, signal() increases. Binary for mutual exclusion, counting for resources.",
+   "Bounded buffer: mutex = 1, empty = n, full = 0.",
+   "Readers-writers: wrt, mutex, readcount. Dining philosophers: chopstick[5].",
+   "Deadlock conditions: mutual exclusion, hold and wait, no preemption, circular wait.",
+   "Prevention: deny one condition. Avoidance: safe state, claim edges, banker's algorithm.",
+   "Need = Max − Allocation. Unsafe does not always mean deadlock.",
+   "Detection: wait-for graph or Request matrix. Recovery: terminate or preempt."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "Base and limit registers protect memory. The MMU maps logical to physical addresses.",
+   "Binding: compile time, load time, execution time.",
+   "First, best, worst fit. External fragmentation: compaction. Internal: inside a block.",
+   "Paging: page number + offset; frame × page size + offset.",
+   "TLB: EAT = h (t + m) + (1 − h)(t + 2m).",
+   "Page tables: hierarchical, hashed, inverted. Segmentation: base and limit for each segment.",
+   "Demand paging: EAT = (1 − p) ma + p × page-fault time. Copy-on-write shares pages until a write.",
+   "Replacement: FIFO (Belady), OPT (best), LRU, second chance, LFU, MFU.",
+   "Allocation: equal, proportional; global, local.",
+   "Thrashing: more paging than executing. Cure: working set, page-fault frequency."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "File: attributes, operations, types. Access: sequential, direct, indexed.",
+   "Directories: single-level, two-level, tree, acyclic graph, general graph.",
+   "Mounting attaches a file system at a mount point. Consistency: UNIX, session, immutable.",
+   "Layers: logical file system, file-organization module, basic file system, I/O control, devices.",
+   "On disk: boot control block, volume control block, directory, FCB. VFS uses vnodes.",
+   "Allocation: contiguous (start, length), linked (FAT), indexed (inode).",
+   "Free space: bit vector, linked list, grouping, counting.",
+   "Access time = seek time + rotational latency + transfer time.",
+   "Scheduling: FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK.",
+   "Protection: least privilege, need to know, domains, access matrix (copy, owner, control, switch)."
+  ],
+  "mistakes": []
+ }
+]

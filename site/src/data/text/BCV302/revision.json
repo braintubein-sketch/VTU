@@ -1,0 +1,67 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "<b>Principles:</b> whole to part; two reference points.",
+   "<b>Types:</b> control, topographical, construction, cadastral, hydrographic, underground.",
+   "<b>Chain:</b> triangles, lengths only. <b>Compass:</b> traverse, bearings, local attraction. <b>Plane table:</b> parallelism, plotting in the field.",
+   "<b>WCB</b> 0 to 360°, <b>QB</b> 0 to 90°; BB = FB ± 180°.",
+   "<b>Tape:</b> wrong length L′/L; temperature, pull (+/−); sag, slope (−).",
+   "<b>EDM:</b> D = (nλ + Δλ)/2. <b>GPS:</b> four satellites, open sky."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "<b>Datum:</b> MSL, chart datum, ellipsoid, assumed. <b>BM:</b> GTS, permanent, arbitrary, temporary.",
+   "<b>HI = RL + BS; RL = HI − IS or FS.</b> ΣBS − ΣFS = last − first RL.",
+   "<b>C = 0.0673D<sup>2</sup></b>. Equal BS and FS distances cancel errors.",
+   "<b>Theodolite:</b> centre, level, parallax; repetition (one angle), reiteration (many angles); face left and right.",
+   "<b>Total station:</b> theodolite + EDM + computer. HD = SD sin Z, VD = SD cos Z.",
+   "<b>REM:</b> height without prism. <b>RDM:</b> missing line.",
+   "<b>Area:</b> ½|Σ(E<sub>i</sub>N<sub>i+1</sub> − E<sub>i+1</sub>N<sub>i</sub>)|. <b>Volume:</b> triangular prisms."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "<b>Contour:</b> line of equal RL. <b>CI</b> vertical, <b>HE</b> horizontal. Slope = CI/HE.",
+   "<b>Hill:</b> higher inside; <b>pond:</b> lower inside. <b>Ridge:</b> U to the lower side; <b>valley:</b> V to the higher side.",
+   "<b>Direct:</b> points on the contour; staff reading = HI − RL. <b>Indirect:</b> squares, cross sections, tacheometry + interpolation.",
+   "<b>Tacheometry:</b> D = Ks cos<sup>2</sup>θ, V = Ks (sin 2θ)/2.",
+   "<b>L-section:</b> centre line, vertical scale × 10. <b>C-section:</b> right angles, equal scales.",
+   "<b>Coordinate survey:</b> job → station → back sight → check → record → transfer → refine → CAD.",
+   "<b>E = E<sub>0</sub> + HD sin β, N = N<sub>0</sub> + HD cos β.</b>"
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "<b>Simple curve:</b> T = R tan(Δ/2), L = πRΔ/180°. <b>T<sub>2</sub></b> = T<sub>1</sub> + L.",
+   "<b>Rankine:</b> δ = 1718.9c/R minutes; last total angle = Δ/2.",
+   "<b>Compound:</b> same side; <b>reverse:</b> opposite sides, R = L<sup>2</sup>/(4v).",
+   "<b>Transition:</b> r l = constant, L<sub>s</sub> = v<sup>3</sup>/(αR), s = L<sub>s</sub><sup>2</sup>/(24R).",
+   "<b>Vertical:</b> summit and valley, parabola, L = (g<sub>1</sub> − g<sub>2</sub>)/r.",
+   "<b>Areas:</b> trapezoidal; Simpson (even divisions). <b>Volumes:</b> trapezoidal; prismoidal (odd sections).",
+   "<b>Spot levels:</b> V = (A/4)(Σh<sub>1</sub> + 2Σh<sub>2</sub> + 3Σh<sub>3</sub> + 4Σh<sub>4</sub>).",
+   "<b>Setting out:</b> stake out by coordinates; centre line method with profile boards and equal diagonals."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "<b>GPS:</b> space (24 satellites, 6 planes, 20 200 km), control, user. ρ = c Δt, four satellites.",
+   "<b>WGS 84</b>, UTM 60 zones of 6°. H = h − N.",
+   "<b>Absolute:</b> one receiver, metres. <b>DGPS:</b> base + rover, centimetres. <b>RTK</b> in real time.",
+   "<b>GAGAN:</b> Indian SBAS, reference stations → master → uplink → GEO satellite → user.",
+   "<b>Drone:</b> GSD = pH/f, overlap 80/70, GCP by DGPS, orthomosaic, DSM, DTM.",
+   "<b>Drones:</b> multi-rotor, fixed wing, hybrid, single rotor. <b>Sensors:</b> RGB, multispectral, thermal, LiDAR.",
+   "<b>Remote sensing:</b> passive, active; four resolutions. <b>GIS:</b> layers, vector, raster, overlay, buffer."
+  ],
+  "mistakes": []
+ }
+]

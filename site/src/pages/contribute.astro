@@ -5,7 +5,7 @@ import Crumbs from '../components/Crumbs.astro';
 import { SITE } from '../config';
 import { branches } from '../lib/catalog';
 ---
-<Base title="Share Your Notes" description="Share your VTU notes with other students. Upload a PDF or Word file and get credited on the subject page.">
+<Base title="Share Your Notes" description="Share your VTU notes with other students. Upload a PDF or Word file and get credited on the subject page." ads={SITE.adsOnListPages}>
   <section class="page-hero">
     <div class="container">
       <Crumbs items={[{ label: 'Share your notes' }]} />

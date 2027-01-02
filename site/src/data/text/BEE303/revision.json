@@ -1,0 +1,82 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "<b>Clipper:</b> cuts at V + 0.7 V; series or shunt; two levels: +(V<sub>1</sub> + 0.7), −(V<sub>2</sub> + 0.7).",
+   "<b>Clamper:</b> C + diode + R; v<sub>o</sub> = v<sub>i</sub> ± (V<sub>m</sub> − 0.7); RC ≫ T.",
+   "<b>Load line:</b> V<sub>CE</sub> = V<sub>CC</sub> − I<sub>C</sub>R<sub>C</sub>, from V<sub>CC</sub>/R<sub>C</sub> to V<sub>CC</sub>; Q in the middle.",
+   "<b>Fixed bias:</b> I<sub>B</sub> = (V<sub>CC</sub> − V<sub>BE</sub>)/R<sub>B</sub>; S = 1 + β, poor.",
+   "<b>Emitter bias:</b> I<sub>B</sub> = (V<sub>CC</sub> − V<sub>BE</sub>)/[R<sub>B</sub> + (β + 1)R<sub>E</sub>].",
+   "<b>Collector-to-base bias:</b> I<sub>B</sub> = (V<sub>CC</sub> − V<sub>BE</sub>)/[R<sub>B</sub> + β(R<sub>C</sub> + R<sub>E</sub>)].",
+   "<b>Voltage divider bias:</b> V<sub>B</sub> = V<sub>CC</sub>R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>), I<sub>E</sub> = (V<sub>B</sub> − V<sub>BE</sub>)/R<sub>E</sub>; exact with V<sub>TH</sub>, R<sub>TH</sub>.",
+   "<b>Stability:</b> S = ΔI<sub>C</sub>/ΔI<sub>CO</sub> = (1 + β)/[1 − β ΔI<sub>B</sub>/ΔI<sub>C</sub>]; fixed 1 + β, divider near 1.",
+   "<b>Compensation:</b> diode (V<sub>BE</sub>, I<sub>CO</sub>), thermistor for R<sub>2</sub>, sensistor for R<sub>1</sub>; V<sub>CE</sub> &lt; V<sub>CC</sub>/2 avoids thermal runaway.",
+   "<b>Switch:</b> cutoff = open, saturation = closed; I<sub>B</sub> &gt; I<sub>C(sat)</sub>/β; t<sub>on</sub> = t<sub>d</sub> + t<sub>r</sub>, t<sub>off</sub> = t<sub>s</sub> + t<sub>f</sub>."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "<b>h-model:</b> V<sub>1</sub> = h<sub>i</sub>I<sub>1</sub> + h<sub>r</sub>V<sub>2</sub>, I<sub>2</sub> = h<sub>f</sub>I<sub>1</sub> + h<sub>o</sub>V<sub>2</sub>.",
+   "<b>Exact analysis:</b> A<sub>I</sub> = −h<sub>f</sub>/(1 + h<sub>o</sub>R<sub>L</sub>), Z<sub>i</sub> = h<sub>i</sub> + h<sub>r</sub>A<sub>I</sub>R<sub>L</sub>, A<sub>V</sub> = A<sub>I</sub>R<sub>L</sub>/Z<sub>i</sub>, Y<sub>o</sub> = h<sub>o</sub> − h<sub>f</sub>h<sub>r</sub>/(h<sub>i</sub> + R<sub>s</sub>).",
+   "<b>Simplified model:</b> only h<sub>ie</sub>, h<sub>fe</sub>; CE: −h<sub>fe</sub>R<sub>L</sub>/h<sub>ie</sub>; CC: ≈ 1; CB: +h<sub>fe</sub>R<sub>L</sub>/h<sub>ie</sub>.",
+   "<b>CE stage:</b> A<sub>V</sub> = −h<sub>fe</sub>R<sub>C</sub>/h<sub>ie</sub>; with R<sub>E</sub>: ≈ −R<sub>C</sub>/R<sub>E</sub>, Z<sub>b</sub> = h<sub>ie</sub> + (1 + h<sub>fe</sub>)R<sub>E</sub>.",
+   "<b>Emitter follower:</b> A<sub>V</sub> ≈ 1, Z<sub>b</sub> = h<sub>ie</sub> + (1 + h<sub>fe</sub>)R<sub>E</sub>, Z<sub>o</sub> small; a buffer.",
+   "<b>Miller:</b> Z<sub>1</sub> = Z/(1 − K), Z<sub>2</sub> = ZK/(K − 1); dual: Z<sub>1</sub> = Z(1 − A<sub>I</sub>), Z<sub>2</sub> = Z(A<sub>I</sub> − 1)/A<sub>I</sub>.",
+   "<b>Low frequency:</b> f = 1/(2πRC) for C<sub>S</sub>, C<sub>C</sub>, C<sub>E</sub>; the highest is f<sub>L</sub>; slope 20 dB per decade.",
+   "<b>Miller capacitance:</b> C<sub>Mi</sub> = (1 − A<sub>V</sub>)C<sub>bc</sub>; f<sub>H</sub> = the lower of f<sub>Hi</sub> and f<sub>Ho</sub>.",
+   "<b>Hybrid-π:</b> g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub>, r<sub>b′e</sub> = h<sub>fe</sub>/g<sub>m</sub>, f<sub>T</sub> = h<sub>fe</sub>f<sub>β</sub> = g<sub>m</sub>/[2π(C<sub>e</sub> + C<sub>c</sub>)].",
+   "<b>n stages:</b> f<sub>L</sub>/√(2<sup>1/n</sup> − 1) and f<sub>H</sub>√(2<sup>1/n</sup> − 1)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "<b>Cascade:</b> A<sub>V</sub> = A<sub>V1</sub>A<sub>V2</sub>; the first stage is loaded with Z<sub>i2</sub>; start with the last stage.",
+   "<b>Cascode:</b> CE + CB; A<sub>V1</sub> ≈ −1; A<sub>V</sub> ≈ −h<sub>fe</sub>R<sub>C</sub>/h<sub>ie</sub>; large bandwidth.",
+   "<b>Darlington:</b> A<sub>I</sub> = (1 + h<sub>fe</sub>)²/[1 + h<sub>oe</sub>(1 + h<sub>fe</sub>)R<sub>E</sub>]; β<sub>D</sub> = β<sub>1</sub>β<sub>2</sub>.",
+   "<b>Amplifier classes:</b> voltage, current, transconductance, transresistance.",
+   "<b>Feedback:</b> A<sub>f</sub> = A/(1 + Aβ) ≈ 1/β; D = 1 + Aβ.",
+   "<b>Negative feedback:</b> gain, distortion, noise ÷ (1 + Aβ); bandwidth × (1 + Aβ).",
+   "<b>Resistances:</b> series mixing R<sub>i</sub> × D, shunt R<sub>i</sub> ÷ D; voltage sampling R<sub>o</sub> ÷ D, current sampling R<sub>o</sub> × D.",
+   "<b>Circuits:</b> emitter follower = voltage series; R<sub>E</sub> = current series; R<sub>f</sub> collector–base = voltage shunt; emitter Q<sub>2</sub> to base Q<sub>1</sub> = current shunt.",
+   "<b>Voltage series pair:</b> A<sub>vf</sub> ≈ (R<sub>1</sub> + R<sub>2</sub>)/R<sub>1</sub>; design: βA<sub>v</sub> = A<sub>v</sub>/A<sub>vf</sub> − 1."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "<b>Classes:</b> A 360°, AB a little over 180°, B 180°, C below 180°; efficiency 25 %, 78.5 % (B), near 100 % (C).",
+   "<b>Class A:</b> series-fed 25 %, transformer-coupled 50 %; R<sub>L</sub>′ = (N<sub>1</sub>/N<sub>2</sub>)²R<sub>L</sub>.",
+   "<b>Class B:</b> two transistors in push-pull, each for 180°; no current without signal.",
+   "<b>Push-pull EF:</b> MPP = V<sub>CC</sub>; p<sub>out(max)</sub> = V<sub>CC</sub><sup>2</sup>/8R<sub>L</sub>; η = 78.5 %; diode bias against crossover distortion and thermal runaway.",
+   "<b>Class C:</b> pulses into a tank; f<sub>r</sub> = 1/(2π√(LC)), BW = f<sub>r</sub>/Q, MPP = 2V<sub>CC</sub>, p<sub>out(max)</sub> = V<sub>CC</sub><sup>2</sup>/2r<sub>c</sub>.",
+   "<b>Distortion:</b> D<sub>2</sub> = |B<sub>2</sub>/B<sub>1</sub>|, B<sub>2</sub> = (I<sub>max</sub> + I<sub>min</sub> − 2I<sub>CQ</sub>)/4; P = (1 + D²)P<sub>1</sub>.",
+   "<b>Push-pull:</b> i<sub>L</sub> = k(i<sub>1</sub> − i<sub>2</sub>): even harmonics and dc cancel; third harmonic remains.",
+   "<b>Oscillator:</b> positive feedback, AB = 1, phase 0° or 360°; start with AB &gt; 1 from noise.",
+   "<b>RC phase shift:</b> f = 1/[2πRC√(6 + 4K)], h<sub>fe</sub> ≥ 4K + 23 + 29/K, K = R<sub>C</sub>/R.",
+   "<b>Wien bridge:</b> f<sub>r</sub> = 1/(2πRC), B = 1/3, A = 3 (feedback 2R′ and R′, lamp).",
+   "<b>Tuned oscillator:</b> tank in the collector, tickler coil to the base; f = 1/(2π√(LC)).",
+   "<b>Hartley:</b> L = L<sub>1</sub> + L<sub>2</sub>; B = L<sub>2</sub>/L<sub>1</sub>; A &gt; L<sub>1</sub>/L<sub>2</sub>.",
+   "<b>Colpitts:</b> f<sub>r</sub> = 1/(2π√(LC)), C = C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub> + C<sub>2</sub>), B = C<sub>1</sub>/C<sub>2</sub>, A &gt; C<sub>2</sub>/C<sub>1</sub>.",
+   "<b>Crystal:</b> f = K/t; f<sub>s</sub> = 1/(2π√(L<sub>s</sub>C<sub>s</sub>)), f<sub>p</sub> a little higher; Q ≥ 10 000."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "<b>JFET:</b> voltage-controlled, unipolar; I<sub>DSS</sub> at V<sub>GS</sub> = 0; closed at V<sub>GS</sub> = V<sub>P</sub>.",
+   "<b>Shockley:</b> I<sub>D</sub> = I<sub>DSS</sub>(1 − V<sub>GS</sub>/V<sub>P</sub>)²; g<sub>m</sub> = g<sub>m0</sub>(1 − V<sub>GS</sub>/V<sub>P</sub>), g<sub>m0</sub> = 2I<sub>DSS</sub>/|V<sub>P</sub>|.",
+   "<b>MOSFET:</b> depletion: I<sub>D</sub> = I<sub>DSS</sub>(1 − V<sub>GS</sub>/V<sub>P</sub>)², both signs of V<sub>GS</sub>; enhancement: I<sub>D</sub> = k(V<sub>GS</sub> − V<sub>T</sub>)².",
+   "<b>FET bias:</b> fixed V<sub>GS</sub> = −V<sub>GG</sub>; self V<sub>GS</sub> = −I<sub>D</sub>R<sub>S</sub>; divider V<sub>GS</sub> = V<sub>G</sub> − I<sub>D</sub>R<sub>S</sub>.",
+   "<b>E-MOSFET bias:</b> drain feedback V<sub>GS</sub> = V<sub>DS</sub> = V<sub>DD</sub> − I<sub>D</sub>R<sub>D</sub>; or voltage divider.",
+   "<b>CS amplifier:</b> Z<sub>i</sub> = R<sub>G</sub>, Z<sub>o</sub> = R<sub>D</sub>∥r<sub>d</sub>, A<sub>v</sub> = −g<sub>m</sub>(R<sub>D</sub>∥r<sub>d</sub>).",
+   "<b>MOSFET amplifier:</b> g<sub>m</sub> = 2k(V<sub>GS</sub> − V<sub>T</sub>); drain feedback: Z<sub>i</sub> = R<sub>F</sub>/(1 + g<sub>m</sub>R<sub>D</sub>), A<sub>v</sub> ≈ −g<sub>m</sub>R<sub>D</sub>."
+  ],
+  "mistakes": []
+ }
+]

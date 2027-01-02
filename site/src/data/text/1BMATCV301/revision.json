@@ -1,0 +1,114 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Data: primary or secondary, qualitative or quantitative, discrete or continuous.",
+   "Scales: nominal, ordinal, interval, ratio.",
+   "Bar diagram: gaps, height counts. Histogram: no gaps, area counts. The ogives cross at the median.",
+   "Mean = A + hΣfd/N. Median = l + (N/2 − c)h/f. Mode = l + (f<sub>1</sub> − f<sub>0</sub>)h/(2f<sub>1</sub> − f<sub>0</sub> − f<sub>2</sub>).",
+   "Mode = 3 Median − 2 Mean.",
+   "σ = h√[Σfd<sup>2</sup>/N − (Σfd/N)<sup>2</sup>]. CV = 100σ/<span class=\"ov\">x</span>: the smaller, the more consistent.",
+   "Box plot: Q<sub>1</sub>, median, Q<sub>3</sub>, fences at 1.5 IQR, points outside are outliers.",
+   "Skewness: (Mean − Mode)/σ or 3(Mean − Median)/σ or μ<sub>3</sub>/σ<sup>3</sup>.",
+   "Kurtosis: β<sub>2</sub> = μ<sub>4</sub>/μ<sub>2</sub><sup>2</sup>. More than 3 leptokurtic, 3 mesokurtic, less than 3 platykurtic."
+  ],
+  "mistakes": [
+   "Using the class limits of inclusive classes. First change them to boundaries.",
+   "Using the cf of the median class in the formula. The c is the cf of the class before it.",
+   "Forgetting to multiply by h in the step-deviation method (once in σ, twice in σ<sup>2</sup>).",
+   "Comparing two sets by σ when their means are different. Use the CV.",
+   "Drawing gaps in a histogram, or heights proportional to f when the class widths are different."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "P(A′) = 1 − P(A). P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+   "P(A | B) = P(A ∩ B)/P(B). Independent: P(A ∩ B) = P(A)P(B).",
+   "Total probability: P(A) = ΣP(B<sub>i</sub>)P(A | B<sub>i</sub>). Bayes: P(B<sub>i</sub> | A) = P(B<sub>i</sub>)P(A | B<sub>i</sub>)/P(A).",
+   "pmf: p ≥ 0, Σp = 1. pdf: f ≥ 0, ∫f dx = 1. P(a ≤ X ≤ b) = area.",
+   "F(x) = P(X ≤ x), f = F′.",
+   "μ = E(X), σ<sup>2</sup> = E(X<sup>2</sup>) − μ<sup>2</sup>. E(aX + b) = aE(X) + b, V(aX + b) = a<sup>2</sup>V(X).",
+   "Joint: marginals are the row and column totals. Independent: every J<sub>ij</sub> = f(x<sub>i</sub>)g(y<sub>j</sub>).",
+   "Cov = E(XY) − E(X)E(Y). ρ = Cov/(σ<sub>X</sub>σ<sub>Y</sub>).",
+   "Flood risk in n years: 1 − (1 − 1/T)<sup>n</sup>."
+  ],
+  "mistakes": [
+   "Adding P(A) and P(B) without taking away P(A ∩ B).",
+   "Mixing up P(A | B) and P(B | A). Bayes' theorem connects them.",
+   "Saying \"mutually exclusive\" for \"independent\".",
+   "Forgetting to check Σp = 1 or ∫f dx = 1 before using a distribution.",
+   "Writing V(aX + b) = aV(X) + b. The right result is a<sup>2</sup>V(X).",
+   "Checking only one cell for independence and saying \"independent\". All cells must agree."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Binomial: <sup>n</sup>C<sub>x</sub>p<sup>x</sup>q<sup>n−x</sup>, mean np, variance npq.",
+   "Geometric: q<sup>x−1</sup>p, mean 1/p, variance q/p<sup>2</sup>, P(X &gt; n) = q<sup>n</sup>. Return period T = 1/p.",
+   "Poisson: e<sup>−m</sup>m<sup>x</sup>/x!, mean = variance = m. Limit of the binomial with np = m.",
+   "Uniform: 1/(b − a), mean (a + b)/2, variance (b − a)<sup>2</sup>/12.",
+   "Exponential: λe<sup>−λx</sup>, P(X &gt; x) = e<sup>−λx</sup>, mean = SD = 1/λ, no memory.",
+   "Normal: z = (x − μ)/σ, areas 0.3413 (z = 1), 0.4772 (z = 2), 0.4987 (z = 3).",
+   "95% of the area lies within ±1.96, 99% within ±2.58.",
+   "Characteristic strength: f<sub>ck</sub> = μ − 1.65σ."
+  ],
+  "mistakes": [
+   "Using P(X ≥ 1) = 1 − P(1). The right form is 1 − P(0).",
+   "Not changing m when the time changes. For t units use m = λt.",
+   "Taking λ = mean in the exponential distribution. The mean is 1/λ.",
+   "Using σ<sup>2</sup> in place of σ in z = (x − μ)/σ.",
+   "Forgetting the sign of z when the value is below the mean.",
+   "Reading a table that gives the area from −∞ as if it gave the area from 0."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "Parameter: population. Statistic: sample. SE = SD of the sampling distribution.",
+   "SE of the mean: σ/√n. SE of the proportion: √(PQ/n).",
+   "Central limit theorem: for n ≥ 30, <span class=\"ov\">x</span> is nearly normal for any population.",
+   "s<sup>2</sup> with n − 1 is an unbiased estimate of σ<sup>2</sup>.",
+   "95%: ±1.96 SE. 99%: ±2.58 SE. One-tailed 5%: 1.645.",
+   "Type I: reject a true H<sub>0</sub> (α). Type II: accept a false H<sub>0</sub> (β).",
+   "Small sample: t = (<span class=\"ov\">x</span> − μ)/(s/√n), ν = n − 1.",
+   "χ<sup>2</sup> = Σ(O − E)<sup>2</sup>/E, ν = classes − 1 − estimated parameters, E ≥ 5."
+  ],
+  "mistakes": [
+   "Using σ in place of σ/√n in the test for a mean.",
+   "Using z for a small sample when σ is not known. Use t.",
+   "Taking ν = n for the t-test. The right value is n − 1.",
+   "Using 1.96 for a one-tailed test at 5%. The right value is 1.645.",
+   "Using percentages in the χ<sup>2</sup> formula. Only frequencies (counts) are allowed.",
+   "Not joining the classes with E less than 5.",
+   "Not writing the conclusion in words."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Least squares: the sum S = Σ(y − f(x))<sup>2</sup> is made least.",
+   "Line: Σy = na + bΣx, Σxy = aΣx + bΣx<sup>2</sup>. Parabola: three equations with Σx<sup>3</sup>, Σx<sup>4</sup>, Σx<sup>2</sup>y.",
+   "y = ax<sup>b</sup>: Y = A + bX with Y = log y, X = log x, a = antilog A.",
+   "y = ae<sup>bx</sup>: Y = A + bx with Y = ln y, a = e<sup>A</sup>.",
+   "r = ΣXY/√(ΣX<sup>2</sup>ΣY<sup>2</sup>), −1 ≤ r ≤ 1.",
+   "r = (σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup> − σ<sub>x−y</sub><sup>2</sup>)/(2σ<sub>x</sub>σ<sub>y</sub>).",
+   "y on x: y − ȳ = r(σ<sub>y</sub>/σ<sub>x</sub>)(x − <span class=\"ov\">x</span>). x on y: x − <span class=\"ov\">x</span> = r(σ<sub>x</sub>/σ<sub>y</sub>)(y − ȳ).",
+   "r = ±√(b<sub>yx</sub>b<sub>xy</sub>), with the sign of the coefficients.",
+   "Both lines pass through (<span class=\"ov\">x</span>, ȳ).",
+   "tan θ = [(1 − r<sup>2</sup>)/r] × σ<sub>x</sub>σ<sub>y</sub>/(σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup>).",
+   "Rank correlation: ρ = 1 − 6Σd<sup>2</sup>/[n(n<sup>2</sup> − 1)]. For ties add (m<sup>3</sup> − m)/12 to Σd<sup>2</sup>.",
+   "Multiple regression: y = a + b<sub>1</sub>x<sub>1</sub> + b<sub>2</sub>x<sub>2</sub>, three normal equations. R<sup>2</sup> = 1 − Σ(y − y<sub>e</sub>)<sup>2</sup>/Σ(y − ȳ)<sup>2</sup>."
+  ],
+  "mistakes": [
+   "Using log x in place of x for the curve y = ae<sup>bx</sup>.",
+   "Using two different bases of logarithms in the same problem.",
+   "Forgetting to change A back into a.",
+   "Using the line of y on x to estimate x. For x use the line of x on y.",
+   "Taking r = +√(b<sub>yx</sub>b<sub>xy</sub>) when both coefficients are negative. Then r is negative.",
+   "Choosing the lines so that b<sub>yx</sub>b<sub>xy</sub> is more than 1. Then exchange the choice.",
+   "Leaving out the correction for equal ranks."
+  ]
+ }
+]

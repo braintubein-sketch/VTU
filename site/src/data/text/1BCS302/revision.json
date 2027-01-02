@@ -1,0 +1,132 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Java source → javac → bytecode (.class) → JVM of each machine. JDK = JRE + tools; JRE = JVM + libraries.",
+   "OOP: encapsulation (class, private), inheritance (extends), polymorphism (one interface, many methods), abstraction.",
+   "Lexical issues: whitespace, identifiers, literals, comments (3 types), separators, keywords.",
+   "Eight primitive types: byte 8, short 16, int 32, long 64, float 32, double 64, char 16, boolean.",
+   "Widening is automatic; narrowing needs a cast. byte, short and char become int in expressions.",
+   "Array: declare, new, index from 0, length. Two-dimensional = array of arrays; rows can differ.",
+   "var: type of a local variable from its first value (JDK 10).",
+   "&amp;&amp; and || are short-circuit operators; &amp; and | always evaluate both sides.",
+   "? : is a short if-else. &gt;&gt; keeps the sign; &gt;&gt;&gt; fills with zeros.",
+   "Selection: if, switch. Iteration: while, do-while, for, for-each. Jump: break, continue, return."
+  ],
+  "mistakes": [
+   "Writing <code>if (x = 5)</code> in place of <code>if (x == 5)</code>. In Java this is a compile error for an int.",
+   "Storing the result of byte or short arithmetic in a byte without a cast.",
+   "Forgetting L or F: <code>long x = 9876543210;</code> and <code>float f = 3.5;</code> are errors.",
+   "Expecting 5 / 2 to be 2.5. Integer division gives 2.",
+   "Leaving out break in a switch: the next case is also executed.",
+   "Using an index equal to the length of the array. The last index is length − 1.",
+   "Using a local variable before it has a value. Only fields get default values."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Class = template; object = instance. new gets the memory and calls the constructor.",
+   "Reference assignment copies the address, not the object.",
+   "Constructor: name of the class, no return type, called by new; default, no-argument, parameterized; can be overloaded.",
+   "this = current object; this.x = field; this(…) = another constructor.",
+   "Garbage collection frees objects without references. finalize( ) is deprecated.",
+   "Overloading: same name, different parameter lists; chosen by the compiler.",
+   "Java is always call-by-value; for an object the reference is copied.",
+   "Recursion needs a base case.",
+   "private &lt; default &lt; protected &lt; public.",
+   "static: one copy for the class; no this; static block runs once. final: constant.",
+   "Inner class uses all the members of the outer class; a static nested class does not.",
+   "Array of objects: first new for the array, then new for every object."
+  ],
+  "mistakes": [
+   "Giving a constructor a return type. <code>void Box()</code> is a normal method, not a constructor.",
+   "Using <code>new Box()</code> after writing only a parameterized constructor. The default constructor does not exist any more.",
+   "Thinking that b2 = b1 makes a copy of the object. Only the reference is copied.",
+   "Overloading two methods only by the return type.",
+   "Using an instance variable or this in a static method.",
+   "Writing width = width in a constructor in place of this.width = width.",
+   "Leaving out the base case of a recursive method.",
+   "Using an element of an array of objects before the object was made with new: NullPointerException."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "extends: one superclass only; private members are not accessible in the subclass.",
+   "super( ) = constructor of the superclass, first statement; super.x = hidden member.",
+   "Constructors run from superclass to subclass.",
+   "Overriding: same signature; decided at run time by the object (dynamic method dispatch).",
+   "Abstract method: no body. Abstract class: no objects; subclass implements all abstract methods.",
+   "final method: no overriding. final class: no subclass.",
+   "Object is the root of all classes: toString, equals, hashCode, getClass …",
+   "Interface: public abstract methods, public static final variables; a class can implement many.",
+   "default (body, can be overridden), static (called by the interface name), private (helper, JDK 9).",
+   "Same default method in two interfaces: the class must override it; Alpha.super.reset( ).",
+   "package name; is the first statement; folder name = package name; CLASSPATH or -cp helps to find it.",
+   "Access: private (class) &lt; default (package) &lt; protected (package + subclasses) &lt; public.",
+   "import pkg.Class; or import pkg.*; java.lang is automatic."
+  ],
+  "mistakes": [
+   "Using a private field of the superclass in the subclass. Use a method of the superclass or protected.",
+   "Writing super( ) after another statement in a constructor.",
+   "Forgetting public for a method of an interface in the class: \"attempting to assign weaker access privileges\".",
+   "Changing the parameter list and thinking that the method is overridden. It is only overloaded. @Override shows this error.",
+   "Making an object of an abstract class or of an interface.",
+   "Calling a static interface method with an object. It is called with the name of the interface.",
+   "Thinking that the type of the variable decides which overridden method runs. The object decides.",
+   "Writing the import statement before the package statement. package is always the first.",
+   "Keeping the class of a package in a folder with another name."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "Exception = object that describes an error. Throwable → Exception (RuntimeException) and Error.",
+   "try, catch, throw, throws, finally.",
+   "Catch clauses: first match only; subclass before superclass; multi-catch with |.",
+   "Nested try: inner first, then outer, then the default handler.",
+   "Checked: caught or declared. Unchecked: RuntimeException and Error.",
+   "Own exception: extends Exception, constructor with super(message).",
+   "Chained: initCause( ), getCause( ).",
+   "Thread = path of execution; lightweight; shares the memory of the process.",
+   "Create: implements Runnable (preferred) or extends Thread; code in run( ), started with start( ).",
+   "isAlive( ) = running? join( ) = wait for the end. Priorities 1 to 10, normal 5.",
+   "States: NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED."
+  ],
+  "mistakes": [
+   "Writing catch (Exception e) before a catch of a subclass: compile error.",
+   "Mixing throw and throws. throw needs an object, throws needs class names.",
+   "Leaving a catch block empty. The error is then hidden.",
+   "Calling a method with a checked exception without try or throws.",
+   "Expecting that the program continues inside the try block after the catch.",
+   "Calling run( ) in place of start( ). No new thread is made.",
+   "Calling start( ) two times for the same thread.",
+   "Depending on thread priorities for a correct result."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "enum: constants are public static final; values( ), valueOf( ), ordinal( ); can have constructors, fields and methods.",
+   "Wrappers: Integer, Double, Character …; boxing and unboxing are automatic from JDK 5.",
+   "Number is the superclass of the numeric wrappers; parseInt( ) gives an int, valueOf( ) an object.",
+   "Autoboxing happens in assignments, arguments, return values and expressions.",
+   "Generics = parameterized types: class Holder&lt;T&gt;; T is the type parameter, Integer the type argument.",
+   "Only reference types as type arguments; use the wrappers for primitive values.",
+   "Advantages: type safety at compile time, no casts, one class for many types.",
+   "Two parameters: class Pair&lt;K, V&gt;. Diamond operator: new Pair&lt;&gt;( … ).",
+   "Erasure: one class file; the compiler adds the casts."
+  ],
+  "mistakes": [
+   "Writing <code>case Apple.RED:</code> in a traditional switch. Only RED is written.",
+   "Comparing two Integer objects with ==. Use equals( ), because == compares the references.",
+   "Giving valueOf( ) a name in small letters. The name must be exactly the same.",
+   "Writing <code>new Department()</code> for an enumeration. Its constructor is called only by Java.",
+   "Unboxing a null reference.",
+   "Using a primitive type as a type argument: <code>Holder&lt;int&gt;</code>.",
+   "Writing <code>new T()</code> or <code>new T[10]</code> in a generic class.",
+   "Assigning a Holder&lt;String&gt; to a variable of the type Holder&lt;Integer&gt;."
+  ]
+ }
+]

@@ -1,0 +1,124 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Gradient of f: R<sup>n</sup> → R: the row vector of the partial derivatives; direction of the steepest increase.",
+   "Directional derivative: ∇f · u with a unit vector u.",
+   "Chain rule: dh/dx = (dg/df)(df/dx), a product of Jacobians.",
+   "Jacobian: m × n, entry ∂f<sub>i</sub>/∂x<sub>j</sub>. For f = Ax it is A.",
+   "Derivative of a matrix by a matrix: a tensor with the entries ∂A<sub>ij</sub>/∂B<sub>kl</sub>; flatten it to a matrix.",
+   "∂(x<sup>T</sup>Bx)/∂x = x<sup>T</sup>(B + B<sup>T</sup>); ∂(a<sup>T</sup>x)/∂x = a<sup>T</sup>; ∂(a<sup>T</sup>Xb)/∂X = a b<sup>T</sup>.",
+   "Least squares: dL/dθ = −2(y − Φθ)<sup>T</sup>Φ.",
+   "Hessian: symmetric matrix of the second partial derivatives.",
+   "Linearization: f(x<sub>0</sub>) + ∇f(x<sub>0</sub>)(x − x<sub>0</sub>).",
+   "Taylor: f(x<sub>0</sub>) + ∇f δ + (1/2)δ<sup>T</sup>Hδ + …"
+  ],
+  "mistakes": [
+   "Differentiating all variables at the same time in a partial derivative. The others are constants.",
+   "Using a vector that is not a unit vector for the directional derivative. Divide by its length first.",
+   "Changing the order of the factors in the chain rule. Matrix products cannot be exchanged.",
+   "Writing the Jacobian with the variables in the rows. The rows are the components, the columns the variables.",
+   "Writing 2x<sup>T</sup>B for a matrix B that is not symmetric. The general form is x<sup>T</sup>(B + B<sup>T</sup>).",
+   "Forgetting the factor 1/2! in the second-order term, or the factor 2 in front of f<sub>xy</sub>.",
+   "Using a linearization far away from x<sub>0</sub>."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Deep network: f<sub>i</sub> = σ(A<sub>i−1</sub>f<sub>i−1</sub> + b<sub>i−1</sub>); many functions inside each other.",
+   "∂L/∂θ<sub>i</sub> = (∂L/∂f<sub>K</sub>) … (∂f<sub>i+1</sub>/∂θ<sub>i</sub>); use the products again from the back.",
+   "δ<sup>(l)</sup> = (W<sup>(l+1)</sup>)<sup>T</sup>δ<sup>(l+1)</sup> ∘ σ′(z<sup>(l)</sup>); ∂L/∂W<sup>(l)</sup> = δ<sup>(l)</sup>(a<sup>(l−1)</sup>)<sup>T</sup>.",
+   "Autodiff: elementary steps + chain rule. Reverse mode: many inputs, one output.",
+   "Graph rule: ∂f/∂x<sub>i</sub> = sum over the children of (∂f/∂x<sub>j</sub>)(∂x<sub>j</sub>/∂x<sub>i</sub>).",
+   "Quadratic cost (1/2)x<sup>T</sup>Ax − b<sup>T</sup>x + c: gradient Ax − b, Hessian A, minimum Ax = b.",
+   "Gradient descent: x ← x − α∇J; for quadratic costs 0 &lt; α &lt; 2/λ<sub>max</sub>.",
+   "MSE gradient: (2/n)X<sup>T</sup>(Xw − y). Normal equations: X<sup>T</sup>Xw = X<sup>T</sup>y."
+  ],
+  "mistakes": [
+   "Calculating the gradients from the first layer to the last one. Backpropagation starts at the output.",
+   "Forgetting the factor σ′(z) in the error signal.",
+   "Forgetting to add the terms of all children of a node in the computation graph.",
+   "Saying that automatic differentiation is the same as finite differences. It is exact up to rounding.",
+   "Writing ∇(x<sup>T</sup>Ax) = Ax. It is 2Ax for a symmetric A; the factor 1/2 in the cost removes the 2.",
+   "Going in the direction +∇J. For a minimum the step is −α∇J.",
+   "Forgetting the factor 2/n in the gradient of the MSE, or writing X(Xw − y) instead of X<sup>T</sup>(Xw − y).",
+   "Choosing a learning rate above 2/λ<sub>max</sub>."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Local minimum: smallest value near the point; global minimum: smallest value of all.",
+   "Necessary condition: ∇f = 0. The Hessian decides: positive definite minimum, negative definite maximum, indefinite saddle.",
+   "Two variables: D = f<sub>xx</sub>f<sub>yy</sub> − f<sub>xy</sub>².",
+   "Convex set: the segment between any two points stays in the set.",
+   "Convex function: f(θx + (1 − θ)y) ≤ θf(x) + (1 − θ)f(y); tangent below; H positive semidefinite.",
+   "Convex function: each local minimum is global.",
+   "Separating hyperplane: a<sup>T</sup>x ≤ b on C, a<sup>T</sup>x ≥ b on D for disjoint convex sets.",
+   "Gradient descent: x<sub>k+1</sub> = x<sub>k</sub> − γ∇f(x<sub>k</sub>).",
+   "Three-point search: quarters; the interval is halved with two new values in each step.",
+   "Fibonacci search: x<sub>1</sub> = a + (F<sub>n−2</sub>/F<sub>n</sub>)L, x<sub>2</sub> = a + (F<sub>n−1</sub>/F<sub>n</sub>)L; last length L/F<sub>n</sub>."
+  ],
+  "mistakes": [
+   "Saying that ∇f = 0 always gives a minimum. It can be a maximum or a saddle point.",
+   "Forgetting the end points of the interval when the global optimum is asked.",
+   "Saying that the union of convex sets is convex. Only the intersection always is.",
+   "Testing D &gt; 0 and forgetting the sign of f<sub>xx</sub>.",
+   "Using a sequential search for a function that is not unimodal.",
+   "Keeping the wrong part of the interval. For a minimum keep the part around the smaller value.",
+   "Mixing up the numbering F<sub>0</sub> = F<sub>1</sub> = 1. With n = 5 the first points use 3/8 and 5/8.",
+   "Calculating both points again in each Fibonacci step. One old point is used again."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "General step: x<sub>k+1</sub> = x<sub>k</sub> + γ<sub>k</sub>d<sub>k</sub>.",
+   "Steepest descent: d = −g, γ by line search; quadratic: γ = g<sup>T</sup>g/(g<sup>T</sup>Ag).",
+   "Following directions are perpendicular: zigzag. Slow for a large condition number.",
+   "Steepest ascent: x<sub>k+1</sub> = x<sub>k</sub> + γg for a maximum.",
+   "Newton–Raphson: x<sub>k+1</sub> = x<sub>k</sub> − H<sup>−1</sup>∇f; quadratic convergence; one step for quadratic functions.",
+   "Batch: all N examples for one step. SGD: one random example. Mini-batch: m examples.",
+   "Updates in one epoch: 1, N, N/m.",
+   "SGD works because the expected value of ∇J<sub>i</sub> is ∇J.",
+   "Robbins–Monro: Σα<sub>k</sub> = ∞, Σα<sub>k</sub>² &lt; ∞.",
+   "Scale the features; watch the learning curve."
+  ],
+  "mistakes": [
+   "Using a fixed step size and calling it steepest descent. Steepest descent finds the best γ in each step.",
+   "Going in the direction +g for a minimum. For a minimum subtract, for a maximum add.",
+   "Calculating the gradient for all points once. It must be calculated again at each new point.",
+   "Forgetting to invert H correctly: for 2 × 2 exchange the diagonal, change the signs of the others, divide by the determinant.",
+   "Saying that Newton's method always finds a minimum. It finds a stationary point.",
+   "Mixing up iteration and epoch. An epoch is one pass through all the data.",
+   "Forgetting to divide by the batch size m.",
+   "Not shuffling the data before each epoch."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Momentum: v = βv − αg, w ← w + v, β = 0.9. Effective step α/(1 − β).",
+   "Nesterov: gradient at w + βv.",
+   "Adagrad: G = G + g², step αg/(√G + ε). Good for sparse data; steps become too small.",
+   "RMSprop: S = ρS + (1 − ρ)g², step αg/(√S + ε).",
+   "Adam: m and v, bias correction with 1 − β<sup>t</sup>, step αm′/(√v′ + ε).",
+   "Standard values of Adam: 0.001, 0.9, 0.999, 10<sup>−8</sup>.",
+   "Non-convex: GD guarantees min |∇f|² ≤ 2L(f(x<sub>0</sub>) − f*)/N.",
+   "Saddle point: ∇f = 0 and eigenvalues of both signs; most critical points in high dimensions.",
+   "Escape: noise, perturbed gradient descent, momentum, negative curvature, saddle-free Newton.",
+   "Min–max problems: GDA can diverge for f = xy; the extragradient method converges."
+  ],
+  "mistakes": [
+   "Writing v = βv + αg together with w ← w + v. The signs must fit: v = βv − αg, w ← w + v.",
+   "Using the sum of the gradients in Adagrad instead of the sum of their <b>squares</b>.",
+   "Saying that RMSprop uses a sum. It uses a moving average, so it can forget.",
+   "Forgetting the bias correction in the first steps of Adam, or using the wrong power t.",
+   "Exchanging m and v in the update of Adam. The step is m′ divided by √v′.",
+   "Saying that gradient descent finds the global minimum of a non-convex function. It finds a critical point.",
+   "Saying that ∇f = 0 means a minimum. Test the Hessian.",
+   "Saying that Newton's method escapes from saddle points. Plain Newton goes to them."
+  ]
+ }
+]

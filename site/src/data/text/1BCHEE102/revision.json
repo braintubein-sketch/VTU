@@ -1,0 +1,89 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "<b>Semiconductors:</b> n-type Si + P (donor level), p-type Si + B (acceptor level); organic: conjugated, HOMO and LUMO, p: P3HT, n: PCBM.",
+   "<b>Organic against inorganic:</b> hopping, exciton, flexible, cheap against band transport, high mobility, stable.",
+   "<b>OPV:</b> ITO/PEDOT:PSS/P3HT:PCBM/Al; absorption, diffusion, separation, transport, collection.",
+   "<b>Batteries:</b> primary, secondary, reserve. Capacity C = It = wnF/3600M, power density W/kg, shelf life, cycle life (to 80 %).",
+   "<b>Li-ion:</b> graphite anode, LiCoO<sub>2</sub> cathode, LiPF<sub>6</sub>; Li<sub>x</sub>C<sub>6</sub> + Li<sub>1−x</sub>CoO<sub>2</sub> → 6C + LiCoO<sub>2</sub>; 3.7 V.",
+   "<b>EV:</b> energy and power density, regenerative braking, long life, fast charging.",
+   "<b>Supercapacitor:</b> MnO<sub>2</sub> (+) and carbon (−) fingers, gel electrolyte; E = ½CV<sup>2</sup>; charge in seconds; IoT, wearables.",
+   "<b>PV cell:</b> p-n junction, metal grid, anti-reflection layer, Al back contact; light → pair → field separates → 0.6 V.",
+   "<b>MEMS harvester:</b> proof mass on a beam; piezoelectric, electrostatic, electromagnetic; f = (1/2π)√(k/m)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "<b>Nanomaterials:</b> 1 to 100 nm; 0-D, 1-D, 2-D; top-down and bottom-up.",
+   "<b>Size effects:</b> A/V = 3/r, more surface atoms.",
+   "Nano catalyst: many active sites (Au 2 to 5 nm, Pt).",
+   "Colour depends on size: plasmon (gold red), blue shift in semiconductors.",
+   "Conductivity: smaller in thin metals (surface scattering), very high in graphene and CNT.",
+   "<b>Sol-gel TiO<sub>2</sub>:</b> Ti alkoxide → hydrolysis → condensation (sol) → gel → dry → calcine 400 to 500 °C.",
+   "<b>TiO<sub>2</sub> sensor:</b> adsorbed O<sub>2</sub><sup>−</sup> takes electrons; a reducing gas lowers the resistance.",
+   "<b>Quantum dots:</b> 2 to 10 nm, confinement, smaller = bluer; core, core-shell, alloyed; narrow emission.",
+   "<b>Si dots:</b> HSi(OEt)<sub>3</sub> sol-gel → HSiO<sub>1.5</sub> → 1100 °C → HF; non-toxic, red to blue light.",
+   "<b>CdSe dots:</b> CdO + oleic acid, 250 to 300 °C, fast injection of TOP-Se, growth, cooling; green to red.",
+   "<b>QLED:</b> electrons and holes meet in the dots; backlight film: blue light → green and red.",
+   "<b>Chitosan-CQD gel:</b> CQDs at 180 °C + chitosan in acetic acid + cross-linker; soft, glowing, ion-conducting; skin sensors.",
+   "<b>GQDs:</b> citric acid 200 °C → orange melt → NaOH → pH 7; band gap, blue light."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "<b>Stretchable electronics:</b> PDMS carrier, wave-shaped copper, islands.",
+   "<b>Lithography:</b> seed layer, resist, UV through mask, development, Cu deposition, removal. R = k<sub>1</sub>λ/NA.",
+   "<b>PDMS:</b> (CH<sub>3</sub>)<sub>2</sub>SiCl<sub>2</sub> + water, condensation, curing 10 : 1; elastic, clear, biocompatible; e-skin, RFID.",
+   "<b>Polymers:</b> addition (C=C, no by-product), condensation (by-product).",
+   "<b>Polyaniline:</b> aniline + (NH<sub>4</sub>)<sub>2</sub>S<sub>2</sub>O<sub>8</sub> in HCl at 0 to 5 °C; acid doping → polarons; sensors, EMI shield.",
+   "<b>Molecular weight:</b> M<sub>n</sub> = Σn<sub>i</sub>M<sub>i</sub>/Σn<sub>i</sub>; M<sub>w</sub> = Σn<sub>i</sub>M<sub>i</sub><sup>2</sup>/Σn<sub>i</sub>M<sub>i</sub>; PDI = M<sub>w</sub>/M<sub>n</sub> ≥ 1.",
+   "<b>PVDF:</b> n CH<sub>2</sub>=CF<sub>2</sub>; β-form piezoelectric; film with carbon swells in vapour: E-nose.",
+   "<b>Composite:</b> matrix + filler or fibre.",
+   "<b>Epoxy-Fe<sub>3</sub>O<sub>4</sub>:</b> precipitation, ultrasonication 20 to 40 kHz (cavitation), hardener, curing; magnetic sensors, EMI shield.",
+   "<b>KFRP:</b> fabric + epoxy, lay-up, curing; light, shock-proof, insulating; phone covers, antennas.",
+   "<b>Kevlar:</b> p-phenylenediamine + terephthaloyl chloride (− HCl); hydrogen bonds; 5 times stronger than steel by mass."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "<b>Electrodes:</b> metal-ion, metal-insoluble salt, gas, redox, ion selective, amalgam; reference and indicator.",
+   "<b>Nernst:</b> E = E° + (0.0591/n) log[M<sup>n+</sup>] at 298 K; E<sub>cell</sub> = E°<sub>cell</sub> − (0.0591/n) log Q.",
+   "<b>Calomel:</b> Hg/Hg<sub>2</sub>Cl<sub>2</sub>/Cl<sup>−</sup>; Hg<sub>2</sub>Cl<sub>2</sub> + 2e<sup>−</sup> → 2Hg + 2Cl<sup>−</sup>; 0.242 V (saturated KCl).",
+   "<b>Glass electrode:</b> Ag/AgCl/0.1 M HCl/glass; E<sub>G</sub> = E°<sub>G</sub> − 0.0591 pH; with calomel: pH = (E°<sub>G</sub> − E<sub>cell</sub> − 0.242)/0.0591.",
+   "<b>Concentration cell:</b> E = (0.0591/n) log(C<sub>2</sub>/C<sub>1</sub>); dilute side = anode.",
+   "<b>Sensors:</b> receptor + transducer; colorimetric, potentiometric, conductometric, amperometric.",
+   "<b>Colorimetry:</b> A = εcl; lamp, filter, cell, photocell; Cu<sup>2+</sup> + 4NH<sub>3</sub> → [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>, 620 nm, calibration line.",
+   "<b>Potentiometry:</b> Pt + calomel, Fe<sup>2+</sup> with K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>; E = E° + 0.0591 log([Fe<sup>3+</sup>]/[Fe<sup>2+</sup>]); peak of ΔE/ΔV.",
+   "<b>Conductometry:</b> falls (HCl, to V<sub>1</sub>), rises slowly (CH<sub>3</sub>COOH, to V<sub>2</sub>), rises steeply (OH<sup>−</sup>)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "<b>Corrosion theory:</b> anode Fe → Fe<sup>2+</sup> + 2e<sup>−</sup>; cathode O<sub>2</sub> + 2H<sub>2</sub>O + 4e<sup>−</sup> → 4OH<sup>−</sup> or 2H<sup>+</sup> + 2e<sup>−</sup> → H<sub>2</sub>; rust Fe<sub>2</sub>O<sub>3</sub>·xH<sub>2</sub>O.",
+   "<b>Circuits:</b> Cu below porous Au corrodes; flux and moisture; nickel barrier, conformal coating.",
+   "<b>Differential metal:</b> two metals + contact + electrolyte; lower E° = anode (Fe with Cu: Fe corrodes).",
+   "<b>Differential aeration:</b> less O<sub>2</sub> = anode. Waterline: below the water surface; pitting: under dirt, small anode, deep hole.",
+   "<b>Galvanising:</b> cleaning, pickling, flux (ZnCl<sub>2</sub> + NH<sub>4</sub>Cl), molten zinc 450 °C; barrier and sacrificial protection.",
+   "<b>Anodising:</b> Al is the anode in dilute H<sub>2</sub>SO<sub>4</sub>; 2Al + 3H<sub>2</sub>O → Al<sub>2</sub>O<sub>3</sub> + 6H<sup>+</sup> + 6e<sup>−</sup>; pores are dyed and sealed.",
+   "<b>Cathodic protection:</b> steel = cathode. Sacrificial: Zn, Mg, Al. Impressed current: negative pole to steel, inert graphite anode.",
+   "<b>CPR</b> = KW/(ρAt); K = 87.6 (mm/y), 534 (mpy).",
+   "<b>Metal finishing:</b> corrosion and wear resistance, look, conductivity, soldering, PCBs.",
+   "<b>Electroplating:</b> current, uneven; <b>electroless:</b> reducing agent, no current, even, also on plastics.",
+   "<b>Chromium plating:</b> CrO<sub>3</sub> : H<sub>2</sub>SO<sub>4</sub> = 100 : 1, Pb-Sb anode, 45 to 55 °C; decorative on Ni, thin; hard on steel, thick.",
+   "<b>Electroless Cu:</b> Sn/Pd activation, CuSO<sub>4</sub> + HCHO + EDTA, pH 11: Cu<sup>2+</sup> + 2HCHO + 4OH<sup>−</sup> → Cu + 2HCOO<sup>−</sup> + 2H<sub>2</sub>O + H<sub>2</sub>.",
+   "<b>E-waste:</b> old devices; Pb, Hg, Cd, Cr(VI), BFR damage nerves, brain, kidneys, lungs; open burning gives dioxins.",
+   "<b>Management:</b> reduce, reuse, refurbish, recycle, safe disposal; E-Waste Rules 2022, EPR; pyro-, hydro- and biometallurgy.",
+   "<b>Bioleaching:</b> Fe<sup>3+</sup> from bacteria removes Cu; cyanide from bacteria: 4Au + 8CN<sup>−</sup> + O<sub>2</sub> + 2H<sub>2</sub>O → 4[Au(CN)<sub>2</sub>]<sup>−</sup> + 4OH<sup>−</sup>; gold recovered with carbon or Zn."
+  ],
+  "mistakes": []
+ }
+]

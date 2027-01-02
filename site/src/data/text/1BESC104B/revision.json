@@ -1,0 +1,81 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Units: I = Q/t (A), V (J/C), R = ρL/A (Ω), P (W), energy in kWh (1 kWh = 3.6 MJ).",
+   "Conventional sources: thermal (coal, 30 to 40% efficient, polluting), hydro (renewable, site-specific), nuclear (fission, waste), diesel/gas. Non-conventional: solar, wind, biomass, geothermal, tidal, small hydro, fuel cells.",
+   "Supply system: generation 11 kV → step-up → transmission 220/400/765 kV → 66/33 kV → substation 11 kV → distribution transformer 11 kV/415 V → consumers 400 V (3-phase) / 230 V (1-phase).",
+   "High-voltage transmission reduces current and I<sup>2</sup>R loss (loss ∝ 1/V<sup>2</sup> for a given power).",
+   "Power grid: interconnected network of stations, lines and substations at one frequency; reliability, sharing, economy, renewables.",
+   "Ohm's law V = IR (constant temperature; not for non-linear devices).",
+   "Series: same I, R = ΣR, V<sub>k</sub> = VR<sub>k</sub>/R. Parallel: same V, 1/R = Σ1/R, two resistors R<sub>1</sub>R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>), I<sub>1</sub> = IR<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>).",
+   "KCL: ΣI = 0 at a node (charge conservation). KVL: ΣE = ΣIR round a loop (energy conservation). A negative answer means the opposite direction.",
+   "Terminal voltage V = E − Ir. Power P = VI = I<sup>2</sup>R = V<sup>2</sup>/R; energy W = Pt."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "e = E<sub>m</sub> sin ωt; E<sub>m</sub> = NBAω; ω = 2πf; f = 1/T (50 Hz, T = 20 ms in India).",
+   "Sine wave: V<sub>av</sub> = 0.637V<sub>m</sub>, V<sub>rms</sub> = 0.707V<sub>m</sub>; form factor 1.11; peak factor 1.414. Meters and ratings give RMS values.",
+   "Pure R: in phase, P = VI. Pure L: X<sub>L</sub> = 2πfL, I lags 90°, P = 0. Pure C: X<sub>C</sub> = 1/(2πfC), I leads 90°, P = 0.",
+   "P = VI cos φ (W), Q = VI sin φ (VAR), S = VI (VA), S<sup>2</sup> = P<sup>2</sup> + Q<sup>2</sup>; pf = cos φ = P/S = R/Z. Low pf means more current; correct with capacitors.",
+   "R-L: Z = √(R<sup>2</sup> + X<sub>L</sub><sup>2</sup>), lagging. R-C: Z = √(R<sup>2</sup> + X<sub>C</sub><sup>2</sup>), leading. R-L-C: Z = √(R<sup>2</sup> + (X<sub>L</sub> − X<sub>C</sub>)<sup>2</sup>); resonance f<sub>0</sub> = 1/(2π√(LC)), Z = R, pf = 1.",
+   "Parallel: add active (I cos φ) and reactive (I sin φ) components of branch currents.",
+   "Three-phase: three EMFs 120° apart, sequence RYB, sum zero; less copper, constant power, rotating field.",
+   "Star: V<sub>L</sub> = √3V<sub>ph</sub>, I<sub>L</sub> = I<sub>ph</sub>, neutral available. Delta: V<sub>L</sub> = V<sub>ph</sub>, I<sub>L</sub> = √3I<sub>ph</sub>.",
+   "P = √3V<sub>L</sub>I<sub>L</sub> cos φ; Q = √3V<sub>L</sub>I<sub>L</sub> sin φ; S = √3V<sub>L</sub>I<sub>L</sub>. Balanced load: equal impedances, zero neutral current."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Generator: Faraday's law, e = Blv; Fleming's right-hand rule; commutator converts the coil AC to DC at the brushes.",
+   "Parts: yoke, poles (core and shoe), field winding, laminated silicon-steel armature core, armature winding (lap A = P, wave A = 2), commutator (copper and mica), carbon brushes, bearings.",
+   "E<sub>g</sub> = PφZN/(60A); E ∝ φN.",
+   "Types: separately excited; self-excited shunt, series, compound (short/long shunt).",
+   "Shunt gen: I<sub>a</sub> = I<sub>L</sub> + I<sub>sh</sub>, E<sub>g</sub> = V + I<sub>a</sub>R<sub>a</sub>. Series: E<sub>g</sub> = V + I<sub>a</sub>(R<sub>a</sub> + R<sub>se</sub>). Long shunt: E<sub>g</sub> = V + I<sub>a</sub>(R<sub>a</sub> + R<sub>se</sub>), I<sub>a</sub> = I<sub>L</sub> + I<sub>sh</sub>.",
+   "Motor: F = BIl; Fleming's left-hand rule. Back EMF E<sub>b</sub> = PφZN/(60A); V = E<sub>b</sub> + I<sub>a</sub>R<sub>a</sub>; E<sub>b</sub>I<sub>a</sub> = mechanical power; starter needed because E<sub>b</sub> = 0 at start.",
+   "Torque T<sub>a</sub> = PφZI<sub>a</sub>/(2πA) = 0.159PφZI<sub>a</sub>/A; T ∝ φI<sub>a</sub>; N ∝ (V − I<sub>a</sub>R<sub>a</sub>)/φ.",
+   "Shunt motor: T-I<sub>a</sub> straight line; N-I<sub>a</sub> slightly drooping (constant speed). Series motor: high starting torque; never run on no load.",
+   "Speed control of shunt motor: field control (above rated), armature resistance control (below rated), voltage control (wide range).",
+   "Applications: shunt motor (lathes, fans, pumps), series motor (traction, cranes), compound motor (presses, shears, rolling mills)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "Transformer: static, transfers power by mutual induction at the same frequency; works only on AC.",
+   "Necessity: high-voltage transmission, low-voltage use, isolation, measurement.",
+   "Construction: laminated silicon-steel (CRGO) core, LV winding near core, oil for cooling and insulation, conservator, breather, bushings; core type vs shell type.",
+   "E = 4.44 f N φ<sub>m</sub> = 4.44 f N B<sub>m</sub> A; K = N<sub>2</sub>/N<sub>1</sub> = E<sub>2</sub>/E<sub>1</sub> = I<sub>1</sub>/I<sub>2</sub>.",
+   "Losses: core (hysteresis + eddy, constant) and copper (I<sup>2</sup>R, ∝ load<sup>2</sup>: x<sup>2</sup>P<sub>cu(FL)</sub>).",
+   "η = xS cos φ/(xS cos φ + P<sub>i</sub> + x<sup>2</sup>P<sub>cu(FL)</sub>); maximum when copper loss = core loss, x = √(P<sub>i</sub>/P<sub>cu(FL)</sub>).",
+   "RMF: 3-phase winding + 3-phase supply give a constant field rotating at N<sub>s</sub> = 120f/P; swap two leads to reverse.",
+   "Principle: RMF cuts rotor conductors → EMF → current → torque; rotor runs below N<sub>s</sub>.",
+   "Squirrel cage: bars + end rings, skewed, simple, robust. Slip ring: 3-phase rotor winding, slip rings, external resistance for high starting torque.",
+   "Slip s = (N<sub>s</sub> − N)/N<sub>s</sub>; N = N<sub>s</sub>(1 − s); f<sub>r</sub> = sf; s = 1 at standstill, 2 to 6% at full load; slip is needed for torque."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "House supply: service line → energy meter → main switch/MCB/RCCB → distribution board → lighting and power circuits; loads in parallel; switches and fuses in the phase wire; earth all metal bodies.",
+   "Two-way control: two SPDT switches + two travellers; lamp ON when both switches are on the same traveller; staircase lighting.",
+   "Three-way control: two 2-way switches + one intermediate (straight/crossed) switch; corridor lighting; any switch toggles the lamp.",
+   "1 unit = 1 kWh = 3.6 × 10<sup>6</sup> J; units = Σ kW × hours.",
+   "Two-part tariff: fixed (demand) charge per kW + energy charge per kWh (often in slabs) + taxes.",
+   "Fuse: series element melts by I<sup>2</sup>Rt heating; fusing factor = fusing current/rated current &gt; 1; cheap but must be replaced.",
+   "MCB: bimetal (thermal) trip for overload, solenoid (magnetic) trip for short circuit, arc chute; resettable, accurate, acts as a switch; costlier.",
+   "Shock depends on current, path, duration; about 10 to 20 mA cannot let go, 50 to 100 mA fatal; wet skin about 1 kΩ.",
+   "Precautions: switch off and lock out, dry hands, insulated tools, earthing, 30 mA RCCB, rated ISI materials, no overloading.",
+   "Earthing: connect metal parts to earth through low resistance; keeps bodies at zero potential and operates protection.",
+   "Plate earthing: Cu/GI plate 60 × 60 cm, 1.5 to 3 m deep, charcoal and salt, watering pipe. Pipe earthing: perforated GI pipe 38 mm, 2 m or more, charcoal and salt, funnel; common for houses."
+  ],
+  "mistakes": []
+ }
+]

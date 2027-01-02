@@ -1,0 +1,87 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "<b>Electrode potential:</b> measured against the hydrogen electrode; E<sub>cell</sub> = E<sub>cathode</sub> − E<sub>anode</sub>.",
+   "<b>Nernst:</b> E = E° + (0.0591/n) log[M<sup>n+</sup>] at 298 K; E<sub>cell</sub> = E°<sub>cell</sub> − (0.0591/n) log Q.",
+   "<b>Concentration cell:</b> E = (0.0591/n) log(C<sub>2</sub>/C<sub>1</sub>); dilute side = anode.",
+   "<b>Batteries:</b> primary, secondary, reserve. Capacity C = It = wnF/3600M, power density W/kg, shelf life, cycle life (to 80 %).",
+   "<b>Cell balancing:</b> same state of charge in all cells; passive (resistor), active (charge is moved).",
+   "<b>Li-ion:</b> graphite anode, LiCoO<sub>2</sub> cathode, LiPF<sub>6</sub>; Li<sub>x</sub>C<sub>6</sub> + Li<sub>1−x</sub>CoO<sub>2</sub> → 6C + LiCoO<sub>2</sub>; 3.7 V.",
+   "<b>Fuel cell:</b> reactants from outside; <b>battery:</b> reactants inside.",
+   "<b>SOFC:</b> Ni-YSZ | YSZ | LSM, 600 to 1000 °C; O<sub>2</sub> + 4e<sup>−</sup> → 2O<sup>2−</sup>; 2H<sub>2</sub> + 2O<sup>2−</sup> → 2H<sub>2</sub>O + 4e<sup>−</sup>.",
+   "<b>PV cell:</b> p-n junction, metal grid, anti-reflection layer, Al back contact; light → pair → field separates → 0.6 V.",
+   "<b>Green H<sub>2</sub>:</b> TiO<sub>2</sub> + UV light: holes 2H<sub>2</sub>O + 4h<sup>+</sup> → O<sub>2</sub> + 4H<sup>+</sup>; electrons 4H<sup>+</sup> + 4e<sup>−</sup> → 2H<sub>2</sub>."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "<b>Polymerisation:</b> addition (C=C, no by-product), condensation (H<sub>2</sub>O or HCl leaves), copolymerisation.",
+   "<b>CPVC:</b> PVC + Cl<sub>2</sub> (UV); 63 to 69 % Cl; hot-water pipes, flame retardant.",
+   "<b>PMMA:</b> n CH<sub>2</sub>=C(CH<sub>3</sub>)COOCH<sub>3</sub>, peroxide; 92 % light passes; lenses, panels.",
+   "<b>Kevlar:</b> p-phenylenediamine + terephthaloyl chloride (− HCl); hydrogen bonds; 5 times stronger than steel by mass.",
+   "<b>Molecular weight:</b> M<sub>n</sub> = Σn<sub>i</sub>M<sub>i</sub>/Σn<sub>i</sub>; M<sub>w</sub> = Σn<sub>i</sub>M<sub>i</sub><sup>2</sup>/Σn<sub>i</sub>M<sub>i</sub>; PDI = M<sub>w</sub>/M<sub>n</sub> ≥ 1.",
+   "<b>Graphene and CNT fillers:</b> 0.05 to 5 %; strong, stiff, conducting, bridge cracks; blades, concrete, paints.",
+   "<b>Nanomaterials:</b> 1 to 100 nm; 0-D, 1-D, 2-D; top-down and bottom-up.",
+   "<b>Size effects:</b> A/V = 3/r, more surface atoms.",
+   "Nano catalyst: many active sites (Au 2 to 5 nm, Pt).",
+   "Thermal: lower melting point, phonon scattering; graphene and CNT conduct heat very well.",
+   "Antimicrobial: ions, holes in the cell wall, OH· radicals (Ag, ZnO, TiO<sub>2</sub>).",
+   "<b>Nano-concrete:</b> cement, aggregate, water + nano-SiO<sub>2</sub>, TiO<sub>2</sub>, CNT; fills pores, more C-S-H, self-cleaning.",
+   "<b>Sol-gel TiO<sub>2</sub>:</b> Ti alkoxide → hydrolysis → condensation (sol) → gel → dry → calcine 400 to 500 °C.",
+   "<b>TiO<sub>2</sub> sensor:</b> adsorbed O<sub>2</sub><sup>−</sup> takes electrons; a reducing gas lowers the resistance."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "<b>Cement:</b> CaO 60 to 67 %, SiO<sub>2</sub> 17 to 25 %; C<sub>3</sub>S (early strength), C<sub>2</sub>S (late), C<sub>3</sub>A (quick, heat), C<sub>4</sub>AF.",
+   "<b>Wet process:</b> slurry → rotary kiln (dry, calcine 700 to 1000 °C, clinker 1400 to 1500 °C) → cool → grind with 2 to 5 % gypsum.",
+   "<b>Hydration:</b> C<sub>3</sub>A + gypsum → ettringite; C<sub>3</sub>S and C<sub>2</sub>S → C-S-H gel + Ca(OH)<sub>2</sub>.",
+   "<b>Special cements:</b> rapid (C<sub>3</sub>S), low-heat (C<sub>2</sub>S), sulphate-resisting (C<sub>3</sub>A &lt; 5 %), high-alumina, white, PPC, slag.",
+   "<b>Geopolymer:</b> fly ash + NaOH + Na<sub>2</sub>SiO<sub>3</sub>; dissolution → orientation → polycondensation → network; cure 60 to 80 °C; 40 to 80 % less CO<sub>2</sub>.",
+   "<b>PLA:</b> sugar → lactic acid → lactide → PLA (tin octoate); T<sub>g</sub> 60 °C, biodegradable.",
+   "PLA in construction: models, formwork, fibres, panels, geotextiles.",
+   "<b>Spiropyran:</b> colourless, closed ⇌ (UV / visible, heat) merocyanine: open, flat, purple; smart windows.",
+   "<b>Piezoelectric cement:</b> PZT, BaTiO<sub>3</sub>, PVDF in cement; 0-3, 1-3, 2-2; poling; health monitoring, traffic, energy."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "<b>Metals:</b> ferrous (iron, steel), non-ferrous (Al, Cu, Zn).",
+   "<b>Iron alloys:</b> pig 3.5 to 4.5 % C, cast 2 to 4 % (brittle), wrought &lt; 0.1 % (tough), steel 0.05 to 2 %.",
+   "<b>Duralumin:</b> Al + 4 % Cu, Mg, Mn; strong. <b>Magnalumin:</b> Al + 5 to 30 % Mg; very light, resists sea water.",
+   "<b>Steel in concrete:</b> passive at pH 12.5 to 13.5; film broken by carbonation or Cl<sup>−</sup>; Fe → Fe<sup>2+</sup>, O<sub>2</sub> → OH<sup>−</sup>; rust expands 2 to 6 times.",
+   "<b>Differential metal:</b> two metals + contact + electrolyte; lower E° = anode (Fe with Cu: Fe corrodes).",
+   "<b>Differential aeration:</b> less O<sub>2</sub> = anode. Waterline: below the water surface; pitting: under dirt, small anode, deep hole.",
+   "<b>Stress corrosion:</b> tensile stress + medium; tip of the crack = anode; brass in NH<sub>3</sub>, boiler steel in NaOH.",
+   "<b>Galvanising:</b> cleaning, pickling, flux (ZnCl<sub>2</sub> + NH<sub>4</sub>Cl), molten zinc 450 °C; barrier and sacrificial protection.",
+   "<b>Anodising:</b> Al is the anode in dilute H<sub>2</sub>SO<sub>4</sub>; 2Al + 3H<sub>2</sub>O → Al<sub>2</sub>O<sub>3</sub> + 6H<sup>+</sup> + 6e<sup>−</sup>; pores are dyed and sealed.",
+   "<b>CPR</b> = KW/(ρAt); K = 87.6 (mm/y), 534 (mpy).",
+   "<b>Metal finishing:</b> corrosion and wear resistance, look, conductivity, soldering, PCBs.",
+   "<b>Chromium plating:</b> CrO<sub>3</sub> : H<sub>2</sub>SO<sub>4</sub> = 100 : 1, Pb-Sb anode, 45 to 55 °C; decorative on Ni, thin; hard on steel, thick."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "<b>Water quality:</b> pH 6.5 to 8.5, turbidity 1 NTU, Cl<sup>−</sup> 250 mg/L (concrete 500), DO &gt; 5 mg/L, alkalinity 200 mg/L.",
+   "<b>Hard water:</b> Ca<sup>2+</sup>, Mg<sup>2+</sup>; temporary (bicarbonates, boiling), permanent (chlorides, sulphates).",
+   "<b>EDTA method:</b> pH 10 buffer, EBT, wine red to blue; hardness = V × M × 100 000/V<sub>sample</sub>.",
+   "<b>Effluent:</b> waste water of factories; COD, pH, metals are tested.",
+   "<b>Winkler:</b> MnSO<sub>4</sub> + alkaline KI → brown MnO(OH)<sub>2</sub>; acid → I<sub>2</sub>; thiosulphate, starch; DO = VN × 8000/V<sub>sample</sub>.",
+   "<b>COD</b> = (a − b)N × 8000/V mg/L; K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>, Ag<sub>2</sub>SO<sub>4</sub>, HgSO<sub>4</sub>, reflux 2 h, FAS, ferroin.",
+   "<b>Sensors:</b> receptor + transducer; colorimetric, potentiometric, conductometric, amperometric.",
+   "<b>Potentiometry:</b> Pt + calomel, Fe<sup>2+</sup> with K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>; E = E° + 0.0591 log([Fe<sup>3+</sup>]/[Fe<sup>2+</sup>]); peak of ΔE/ΔV.",
+   "<b>Conductometry:</b> falls (HCl, to V<sub>1</sub>), rises slowly (CH<sub>3</sub>COOH, to V<sub>2</sub>), rises steeply (OH<sup>−</sup>).",
+   "<b>Colorimetry:</b> A = εcl; lamp, filter, cell, photocell; Cu<sup>2+</sup> + 4NH<sub>3</sub> → [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>, 620 nm, calibration line."
+  ],
+  "mistakes": []
+ }
+]

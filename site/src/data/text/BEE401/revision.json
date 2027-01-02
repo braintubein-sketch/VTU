@@ -1,0 +1,95 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "E<sub>b</sub> = φZNP/(60A); V = E<sub>b</sub> + I<sub>a</sub>R<sub>a</sub>; N ∝ E<sub>b</sub>/φ.",
+   "T<sub>a</sub> = 0.159φZI<sub>a</sub>(P/A); shunt T ∝ I<sub>a</sub>; series T ∝ I<sub>a</sub>² before saturation.",
+   "Shunt: almost constant speed. Series: high starting torque, never start without load.",
+   "Field control gives speeds above normal; armature resistance control gives speeds below normal.",
+   "Maximum efficiency when I<sub>a</sub>²R<sub>a</sub> = constant losses.",
+   "Brake test: direct. Swinburne: no-load, shunt machines only. Field: two similar series machines."
+  ],
+  "mistakes": [
+   "Using the line current in place of the armature current of a shunt motor. I<sub>a</sub> = I<sub>L</sub> − I<sub>sh</sub>.",
+   "Taking A = P for a wave winding. A wave winding always has two parallel paths.",
+   "Forgetting that the flux changes with the current in a series motor.",
+   "Leaving out the field loss from the constant losses of a shunt motor.",
+   "Mixing E<sub>b</sub> = V − I<sub>a</sub>R<sub>a</sub> (motor) with E = V + I<sub>a</sub>R<sub>a</sub> (generator)."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Three-phase currents in a three-phase winding give a field of constant value 1.5φ<sub>m</sub> that turns at N<sub>s</sub> = 120f/P.",
+   "Slip s = (N<sub>s</sub> − N)/N<sub>s</sub>; N = N<sub>s</sub>(1 − s); f<sub>r</sub> = sf.",
+   "Rotor running values: sE<sub>2</sub>, sX<sub>2</sub>; R<sub>2</sub> does not change.",
+   "T ∝ sE<sub>2</sub>²R<sub>2</sub>/(R<sub>2</sub>² + s²X<sub>2</sub>²); maximum when s = R<sub>2</sub>/X<sub>2</sub>.",
+   "T<sub>m</sub> ∝ E<sub>2</sub>²/(2X<sub>2</sub>), not dependent on R<sub>2</sub>.",
+   "Regions: motoring 0 &lt; s &lt; 1, generating s &lt; 0, braking s &gt; 1.",
+   "Squirrel cage: simple and cheap. Slip ring: high starting torque with external resistance."
+  ],
+  "mistakes": [
+   "Using the rotor speed in place of the synchronous speed in s = (N<sub>s</sub> − N)/N<sub>s</sub>. The denominator is N<sub>s</sub>.",
+   "Taking R<sub>2</sub> multiplied by s. Only the EMF, the frequency and the reactance change with slip.",
+   "Using the slip ring voltage as the phase voltage. For a star rotor divide it by √3.",
+   "Saying that more rotor resistance gives more maximum torque. It only moves the slip at which it occurs.",
+   "Writing the slip in per cent in a formula. 4% must be written as 0.04."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Rotor equation: sE<sub>2</sub> = I<sub>2</sub>(R<sub>2</sub> + jsX<sub>2</sub>); load resistance R<sub>2</sub>(1 − s)/s.",
+   "P<sub>2</sub> : P<sub>cu</sub> : P<sub>m</sub> = 1 : s : (1 − s).",
+   "Torque = P<sub>2</sub>/ω<sub>s</sub> = P<sub>m</sub>/ω.",
+   "No-load test: R<sub>0</sub>, X<sub>0</sub>. Blocked rotor test: R<sub>01</sub>, X<sub>01</sub>.",
+   "Cogging: magnetic locking at starting. Crawling: running near N<sub>s</sub>/7.",
+   "Double cage: outer cage for starting, inner cage for running.",
+   "Induction generator: runs above N<sub>s</sub>; takes reactive power from the grid or from capacitors."
+  ],
+  "mistakes": [
+   "Using line voltage in the equivalent circuit of a star-connected motor. Use V<sub>L</sub>/√3.",
+   "Taking the rotor copper loss as s times the mechanical power. It is s times the rotor input P<sub>2</sub>.",
+   "Forgetting that the resistance from the blocked rotor test is R<sub>1</sub> + R<sub>2</sub>′.",
+   "Adding the no-load current and I<sub>2</sub>′ by numbers. They must be added as phasors.",
+   "Mixing cogging (the motor does not start) with crawling (it runs at about one-seventh of the speed)."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "Starting current is 5 to 7 times the full-load value, because the rotor EMF is greatest at standstill (s = 1).",
+   "DOL: full current and torque. Star–delta: one-third of both. Autotransformer: x² times both.",
+   "Rotor resistance starter: less current and more torque; slip-ring motors only.",
+   "V/f constant keeps the flux constant. Above the rated frequency the voltage stays constant and the torque falls.",
+   "Double revolving field: two fields of φ<sub>m</sub>/2 in opposite directions, slips s and 2 − s.",
+   "Capacitor-start: highest starting torque. Shaded pole: cheapest, lowest torque."
+  ],
+  "mistakes": [
+   "Using √3 in place of 3 for star–delta starting. Both the line current and the torque become one-third of the DOL values.",
+   "Taking the supply current of an autotransformer starter as xI<sub>sc</sub>. The motor current is xI<sub>sc</sub>; the supply current is x²I<sub>sc</sub>.",
+   "Reducing the frequency without reducing the voltage. The core then saturates.",
+   "Saying that a single-phase motor has no torque at any speed. It has no torque only at standstill.",
+   "Leaving the starting capacitor in the circuit. It is made for a few seconds only and is cut out by the centrifugal switch."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "A synchronous motor runs only at N<sub>s</sub>. It is not self-starting; damper bars or a small motor are used to start it.",
+   "P = (3VE/X<sub>s</sub>) sin δ; greatest at δ = 90°.",
+   "Load up: δ and I<sub>a</sub> rise, speed is constant. Excitation up: power factor goes from lagging through unity to leading.",
+   "V curve: I<sub>a</sub> against field current; lowest point at unity power factor.",
+   "Hunting is the swinging of the rotor; it is reduced by damper windings.",
+   "Synchronous condenser: over-excited motor on no load; Q<sub>c</sub> = P(tan φ<sub>1</sub> − tan φ<sub>2</sub>).",
+   "SRM: T = ½i² dL/dθ. BLDC: electronic commutation with Hall sensors. LIM: v<sub>s</sub> = 2τf."
+  ],
+  "mistakes": [
+   "Saying that the speed of a synchronous motor falls with load. Only the torque angle changes; the speed stays at N<sub>s</sub>.",
+   "Taking an over-excited motor as lagging. An over-excited motor takes a leading current.",
+   "Using line voltage with a phase EMF in P = 3VE sin δ/X<sub>s</sub>. Both must be phase values.",
+   "Mixing the BLDC motor with the PMSM. The back EMF of the BLDC is trapezoidal, and that of the PMSM is a sine wave.",
+   "Reversing a universal motor by reversing the supply. Interchange the ends of the field or of the armature, not both."
+  ]
+ }
+]

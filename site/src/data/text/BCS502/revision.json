@@ -1,0 +1,119 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Characteristics: delivery, accuracy, timeliness, jitter. Components: message, sender, receiver, medium, protocol.",
+   "Simplex, half-duplex, full-duplex. Mesh n(n − 1)/2 links; star, bus, ring.",
+   "LAN: private, small; WAN: leased, large. Circuit switching reserves; packet switching stores and forwards.",
+   "Layering: modularity; two opposite tasks in each layer; identical objects under each layer.",
+   "TCP/IP: physical, data link, network, transport, application. Units: bit, frame, datagram, segment, message.",
+   "Addresses: name, port number, IP address, link-layer address.",
+   "OSI: physical, data link, network, transport, session, presentation, application.",
+   "Guided: twisted pair (RJ45), coaxial (BNC), fibre (SC, ST, MT-RJ). Unguided: radio, microwave, infrared.",
+   "Datagram: connectionless, global address. Virtual circuit: setup, data transfer, teardown; VCI is local."
+  ],
+  "mistakes": [
+   "Mixing throughput and delay. Throughput says how much data pass per second; delay says how long a message needs.",
+   "Writing n(n − 1) for the cables of a full-duplex mesh. That is the number of ports; the cables are n(n − 1)/2.",
+   "Saying that a router uses all five layers. It uses three: physical, data link and network.",
+   "Confusing port numbers, IP addresses and link-layer addresses.",
+   "Saying that the VCI stays the same along the whole path. It changes at every switch; the address of a datagram does not change.",
+   "Writing that OSI is a protocol. It is a model."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Detection of s errors: d<sub>min</sub> = s + 1; correction of t errors: d<sub>min</sub> = 2t + 1.",
+   "CRC: append r zeros, divide modulo 2, append the remainder; syndrome 0 = accepted.",
+   "Internet checksum: one's complement sum of 16-bit words, then the complement.",
+   "Framing: byte stuffing (flag, ESC) and bit stuffing (0 after five 1s).",
+   "Stop-and-wait: one frame, timer, copy, sequence number 0 and 1; ACK number = next frame expected.",
+   "HDLC: bit-oriented; NRM and ABM; I-, S- and U-frames; RR, RNR, REJ, SREJ.",
+   "PPP: byte-oriented; dead, establish, authenticate, network, open, terminate; LCP, PAP, CHAP, NCP.",
+   "Pure ALOHA S = G e<sup>−2G</sup> (18.4%); slotted S = G e<sup>−G</sup> (36.8%).",
+   "CSMA/CD: T<sub>fr</sub> = 2T<sub>p</sub>, jamming signal. CSMA/CA: IFS, contention window, ACK, RTS, CTS, NAV.",
+   "Controlled access: reservation, polling (select, poll), token passing."
+  ],
+  "mistakes": [
+   "Writing 2t for the correction condition. It is d<sub>min</sub> = 2t + 1, and for detection s + 1.",
+   "Appending n zeros in CRC. The number of zeros is the degree of the generator: bits of the divisor − 1.",
+   "Using normal subtraction in the CRC division. It is XOR, without a borrow.",
+   "Forgetting the complement at the end of a checksum, or the carry that must be added to the right end.",
+   "Stuffing a bit after six 1s. A 0 is stuffed after five 1s, also if the next bit is a 0.",
+   "Saying that PPP does flow control, or that PPP is bit-oriented. PPP is byte-oriented.",
+   "Mixing CSMA/CD (wired, detects collisions) and CSMA/CA (wireless, avoids collisions)."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Network layer: packetizing, routing, forwarding. Datagram: destination address; virtual circuit: label.",
+   "IPv4 address: 32 bits, prefix and suffix. N = 2<sup>32−n</sup>; first: suffix all 0; last: suffix all 1.",
+   "Classes: A 0 to 127, B 128 to 191, C 192 to 223, D multicast, E reserved.",
+   "IPv4 header 20 to 60 bytes; fragmentation: identification, flags, offset in units of 8 bytes.",
+   "IPv6: 128 bits, 40-byte base header, extension headers, no checksum, only the source fragments.",
+   "DV: D<sub>xy</sub> = min(c<sub>xa</sub> + D<sub>ay</sub>); neighbours; count to infinity; split horizon, poisoned reverse.",
+   "LS: LSDB, flooding of LSPs, Dijkstra. PV: policy, complete paths, no loops.",
+   "RIP: hops, 16 = infinity, UDP 520, 30 s. OSPF: areas, five messages, IP 89. BGP: eBGP, iBGP, TCP 179.",
+   "MOSPF: source-based tree; Dijkstra with the source as the root, then pruning."
+  ],
+  "mistakes": [
+   "Mixing routing (making the table) and forwarding (using the table).",
+   "Giving the network address to a host. The first address is the network and the last one is the broadcast address.",
+   "Writing the fragmentation offset in bytes. It is in units of 8 bytes.",
+   "Saying that routers reassemble fragments. Only the destination host does it.",
+   "Starting subnetting with the smallest subnet. Start with the largest.",
+   "Forgetting to add one hop to the received costs in RIP, or keeping an old lower cost although the same next router now reports a higher one.",
+   "Saying that RIP uses TCP. RIP uses UDP (520), OSPF uses IP (89), BGP uses TCP (179).",
+   "In MOSPF, making the tree with the router as the root. The root is the source of the packet."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "Transport layer: process-to-process; port numbers (16 bits): well-known, registered, dynamic.",
+   "Socket address = IP address + port. Multiplexing: many to one; demultiplexing: one to many.",
+   "Stop-and-Wait: window 1. GBN: send window 2<sup>m</sup> − 1, receive window 1. SR: both 2<sup>m−1</sup>.",
+   "UDP: connectionless, 8-byte header, checksum with a pseudoheader, no flow or error control.",
+   "TCP: stream, full duplex, connection-oriented, reliable; 20 to 60 bytes header; numbers count bytes.",
+   "Connection: SYN, SYN + ACK, ACK; termination: FIN, FIN + ACK, ACK; half-close.",
+   "Flow control: rwnd; silly window syndrome: Nagle, Clark, delayed ACK.",
+   "Error control: checksum, ACK, RTO; three duplicate ACKs = fast retransmission.",
+   "Congestion control: slow start, congestion avoidance, fast recovery; window = min(rwnd, cwnd); AIMD."
+  ],
+  "mistakes": [
+   "Saying that port numbers identify hosts. IP addresses identify hosts; ports identify processes.",
+   "Writing the window of GBN as 2<sup>m</sup>. It is at most 2<sup>m</sup> − 1, and for SR at most 2<sup>m−1</sup>.",
+   "Mixing the meanings of ackNo: in GBN and TCP the next one expected; in SR the packet received.",
+   "Forgetting that the length field of UDP includes the 8 bytes of the header.",
+   "Numbering TCP segments 1, 2, 3. TCP numbers bytes.",
+   "Forgetting that SYN and FIN consume one sequence number.",
+   "Mixing flow control (rwnd, protects the receiver) and congestion control (cwnd, protects the network).",
+   "Setting cwnd = 1 after three duplicate ACKs in Reno. This is Tahoe; Reno halves the window."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Paradigms: client-server (server always runs), peer-to-peer (shared, scalable), mixed.",
+   "Socket = IP address + port; API: socket interface, TLI, STREAM. UDP server: one socket; TCP: listen socket and data sockets.",
+   "HTTP: TCP 80, stateless; request and response; persistent and nonpersistent; cookies; proxy.",
+   "URL = protocol://host:port/path. Documents: static, dynamic, active.",
+   "FTP: control 21 (whole session), data 20 (each file); commands USER, PASS, LIST, RETR, STOR, QUIT.",
+   "E-mail: UA, MTA (SMTP, push), MAA (POP3, IMAP4, pull), MIME for non-ASCII data.",
+   "TELNET: remote login, NVT, plaintext, port 23. SSH: transport, authentication, connection; port 22; port forwarding.",
+   "DNS: inverted tree, FQDN and PQDN, zones, root, primary and secondary servers; recursive and iterative; caching; port 53."
+  ],
+  "mistakes": [
+   "Saying that FTP uses one connection. It uses two: control (21) and data (20).",
+   "Writing that SMTP is used to read e-mail. SMTP pushes; POP3 and IMAP4 pull.",
+   "Mixing static, dynamic and active documents: dynamic documents are created at the server, active ones run at the client.",
+   "Forgetting that a TCP server uses a second socket for each connection.",
+   "Saying that HTTP keeps the state of the user. HTTP is stateless; cookies keep the state.",
+   "Mixing recursive and iterative resolution: in the iterative one the same server asks all the others.",
+   "Reading a domain name from the root. It is read from the node up to the root.",
+   "Saying that TELNET encrypts the password. It sends plaintext; SSH encrypts."
+  ]
+ }
+]

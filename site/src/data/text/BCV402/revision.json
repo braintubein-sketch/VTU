@@ -1,0 +1,67 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "<b>Properties:</b> γ = ρg, v = 1/ρ, S = ρ/ρ<sub>w</sub>; τ = μ du/dy; ν = μ/ρ; K = −dp/(dV/V).",
+   "<b>Surface tension:</b> drop p = 4σ/d, bubble p = 8σ/d, jet p = 2σ/d. Capillary rise h = 4σ cos θ/(ρgd).",
+   "<b>Pascal's law:</b> the same pressure in all directions. <b>Hydrostatic law:</b> ∂p/∂Z = ρg, p = ρgZ.",
+   "<b>Pressure:</b> absolute = atmosphere + gauge; vacuum = atmosphere − absolute.",
+   "<b>Simple manometer:</b> h = S<sub>2</sub>h<sub>2</sub> − S<sub>1</sub>h<sub>1</sub>. <b>Differential:</b> h (S<sub>g</sub>/S<sub>1</sub> − 1); inverted: h (1 − S<sub>l</sub>/S<sub>1</sub>).",
+   "<b>Total pressure:</b> F = ρgA h<sub>c</sub>. <b>Centre of pressure:</b> h* = I<sub>G</sub> sin<sup>2</sup> θ/(A h<sub>c</sub>) + h<sub>c</sub>.",
+   "<b>I<sub>G</sub>:</b> rectangle bd<sup>3</sup>/12, triangle bh<sup>3</sup>/36, circle πd<sup>4</sup>/64."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "<b>Types of flow:</b> steady (time), uniform (distance), laminar (Re below 2000), rotational, compressible, one- to three-dimensional.",
+   "<b>Continuity:</b> A<sub>1</sub>V<sub>1</sub> = A<sub>2</sub>V<sub>2</sub>; ∂u/∂x + ∂v/∂y + ∂w/∂z = 0.",
+   "<b>Velocity potential:</b> u = −∂φ/∂x, v = −∂φ/∂y; exists only for irrotational flow.",
+   "<b>Stream function:</b> ∂ψ/∂x = v, ∂ψ/∂y = −u; constant on a streamline.",
+   "<b>Flow net:</b> streamlines and equipotential lines at right angles, meshes nearly square.",
+   "<b>Euler:</b> dp/ρ + g dz + V dV = 0. <b>Bernoulli:</b> p/(ρg) + V<sup>2</sup>/(2g) + z = constant.",
+   "<b>Venturimeter and orifice meter:</b> Q = C<sub>d</sub> a<sub>1</sub>a<sub>2</sub>√(2gh)/√(a<sub>1</sub><sup>2</sup> − a<sub>2</sub><sup>2</sup>), h = x(S<sub>h</sub>/S<sub>o</sub> − 1). C<sub>d</sub>: 0.98 and 0.62.",
+   "<b>Pitot tube:</b> V = C<sub>v</sub>√(2gh)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "<b>Orifice:</b> V = C<sub>v</sub>√(2gH), Q = C<sub>d</sub>a√(2gH), C<sub>d</sub> = C<sub>c</sub>C<sub>v</sub>, C<sub>v</sub> = x/√(4yH).",
+   "<b>Mouthpiece C<sub>d</sub>:</b> external 0.855, Borda free 0.5, Borda full 0.707, convergent-divergent about 1.",
+   "<b>Rectangular notch:</b> (2/3)C<sub>d</sub>L√(2g)H<sup>3/2</sup>. <b>Triangular:</b> (8/15)C<sub>d</sub>tan(θ/2)√(2g)H<sup>5/2</sup>. <b>Cipolletti:</b> slopes 1 to 4.",
+   "<b>Friction:</b> h<sub>f</sub> = 4fLV<sup>2</sup>/(2gd). <b>Enlargement:</b> (V<sub>1</sub> − V<sub>2</sub>)<sup>2</sup>/(2g). <b>Entrance</b> 0.5V<sup>2</sup>/(2g), <b>exit</b> V<sup>2</sup>/(2g).",
+   "<b>Series:</b> Q the same, losses added. <b>Parallel:</b> losses the same, Q added. <b>Equivalent pipe:</b> L/d<sup>5</sup> = ΣL<sub>i</sub>/d<sub>i</sub><sup>5</sup>.",
+   "<b>Water hammer:</b> gradual p = ρLV/T, sudden p = ρVC; critical time 2L/C. <b>Surge tank</b> protects the long pipe."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "<b>Uniform flow:</b> V = C√(mi); Manning: V = m<sup>2/3</sup>i<sup>1/2</sup>/N; m = A/P.",
+   "<b>Best sections:</b> rectangle b = 2y, m = y/2; trapezium half top width = sloping side, m = y/2, best angle 60°; triangle 45°, m = y/(2√2); circle y = 0.81D (velocity), 0.95D (discharge).",
+   "<b>Specific energy:</b> E = y + q<sup>2</sup>/(2gy<sup>2</sup>); y<sub>c</sub> = (q<sup>2</sup>/g)<sup>1/3</sup>; E<sub>min</sub> = 1.5y<sub>c</sub>; V<sub>c</sub> = √(gy<sub>c</sub>).",
+   "<b>Froude number:</b> F = V/√(gy); below 1 sub-critical, above 1 super-critical.",
+   "<b>Hydraulic jump:</b> y<sub>2</sub> = (y<sub>1</sub>/2)(√(1 + 8F<sub>1</sub><sup>2</sup>) − 1), h<sub>L</sub> = (y<sub>2</sub> − y<sub>1</sub>)<sup>3</sup>/(4y<sub>1</sub>y<sub>2</sub>).",
+   "<b>GVF:</b> dy/dx = (S<sub>o</sub> − S<sub>e</sub>)/(1 − F<sup>2</sup>); L = (E<sub>2</sub> − E<sub>1</sub>)/(S<sub>o</sub> − S<sub>e</sub>).",
+   "<b>Profiles:</b> M1, M2, M3, S1, S2, S3, C1, C3, H2, H3, A2, A3."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "<b>Momentum:</b> F<sub>x</sub> = ρQ(V<sub>1x</sub> − V<sub>2x</sub>).",
+   "<b>Fixed plates:</b> flat ρaV<sup>2</sup>, inclined ρaV<sup>2</sup> sin θ, curved ρaV<sup>2</sup>(1 + cos θ). <b>Moving:</b> put (V − u). <b>Series:</b> ρaV(V − u), best efficiency 50%.",
+   "<b>Moving curved vane:</b> work per unit weight = (V<sub>w1</sub> ± V<sub>w2</sub>)u/g; η = 2(V<sub>w1</sub> ± V<sub>w2</sub>)u/V<sub>1</sub><sup>2</sup>.",
+   "<b>Pelton:</b> V<sub>1</sub> = C<sub>v</sub>√(2gH), u = K<sub>u</sub>√(2gH), best at u = V<sub>1</sub>/2, η<sub>max</sub> = (1 + cos φ)/2, Z = 15 + D/(2d).",
+   "<b>Francis:</b> work = ρQV<sub>w1</sub>u<sub>1</sub>, η<sub>h</sub> = V<sub>w1</sub>u<sub>1</sub>/(gH), K<sub>f</sub> = 0.15 to 0.30, K<sub>u</sub> = 0.6 to 0.9.",
+   "<b>Pump:</b> work per unit weight = V<sub>w2</sub>u<sub>2</sub>/g, η<sub>man</sub> = gH<sub>m</sub>/(V<sub>w2</sub>u<sub>2</sub>), η<sub>o</sub> = ρgQH<sub>m</sub>/SP.",
+   "<b>Multi-stage:</b> series adds the head, parallel adds the discharge. <b>N<sub>s</sub></b> = N√P/H<sup>5/4</sup>."
+  ],
+  "mistakes": []
+ }
+]

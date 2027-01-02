@@ -13,7 +13,7 @@ const items = (await getNotesNewestFirst())
   .filter((x) => x.s);
 const isNew = (iso: string) => Date.now() - Date.parse(iso) < 7 * 864e5;
 ---
-<Base title="VTU Notes PDF – 2022 & 2025 Scheme, Free Download" description="Free VTU notes for the 2022 and 2025 schemes, module by module, for CSE, ISE, AI & ML, Data Science, ECE, EEE, Mechanical and Civil. View or download the PDF.">
+<Base title="VTU Notes PDF – 2022 & 2025 Scheme, Free Download" description="Free VTU notes for the 2022 and 2025 schemes, module by module, for CSE, ISE, AI & ML, Data Science, ECE, EEE, Mechanical and Civil. View or download the PDF." ads={SITE.adsOnListPages}>
   <section class="page-hero">
     <div class="container">
       <Crumbs items={[{ label: 'Notes' }]} />

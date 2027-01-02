@@ -1,0 +1,118 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "<b>Algorithm:</b> finite, clear steps. <b>Flowchart:</b> the same steps as a drawing.",
+   "<b>Symbols:</b> oval for start and stop, slanted box for input and output, rectangle for a process, diamond for a decision.",
+   "<b>C</b> was developed by Dennis Ritchie at Bell Laboratories in 1972.",
+   "<b>Sections of a program:</b> documentation, link, definition, global declaration, main(), subprogram.",
+   "<b>Execution:</b> edit, compile, link, run.",
+   "<b>Tokens:</b> keywords, identifiers, constants, strings, operators, special symbols.",
+   "<b>Sizes:</b> char 1, int 4, float 4, double 8 bytes.",
+   "<code>#define</code> makes a symbolic constant; <code>const</code> makes a variable that cannot be changed; <code>volatile</code> marks a variable that may change from outside.",
+   "<code>scanf</code> needs the address <code>&amp;</code>; <code>printf</code> does not."
+  ],
+  "mistakes": [
+   "Writing a semicolon at the end of a <code>#include</code> or <code>#define</code> line.",
+   "Leaving out the <code>&amp;</code> in <code>scanf(\"%d\", &amp;n)</code>.",
+   "Using <code>%d</code> for a float, or <code>%f</code> in <code>scanf</code> for a double. A double needs <code>%lf</code>.",
+   "Using a variable before giving it a value.",
+   "Writing a character in double quotes. <code>'A'</code> is a character, but <code>\"A\"</code> is a string of two characters, <code>'A'</code> and <code>'\\0'</code>.",
+   "Writing <code>9 / 5</code> where a fraction is wanted. The value is 1, not 1.8.",
+   "Writing one comment inside another comment.",
+   "Drawing a decision box with only one exit."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "<b>Integer division</b> drops the fraction; <code>%</code> gives the remainder.",
+   "<b>Order:</b> brackets; <code>++ -- !</code>; <code>* / %</code>; <code>+ -</code>; relational; <code>== !=</code>; <code>&amp;&amp;</code>; <code>||</code>; <code>?:</code>; assignment.",
+   "<b>Prefix</b> changes first and then uses; <b>postfix</b> uses first and then changes.",
+   "An <code>else</code> belongs to the nearest <code>if</code> that has no else.",
+   "<b>switch</b> works with integers and characters, and needs <code>break</code>.",
+   "<b>while</b> and <b>for</b> test first; <b>do-while</b> runs at least once.",
+   "<b>break</b> leaves the loop; <b>continue</b> goes to the next repetition; <b>goto</b> jumps to a label.",
+   "<b>Quadratic:</b> d = b² − 4ac decides real and different, real and equal, or complex roots.",
+   "<b>Prime test:</b> divide by 2, 3, … up to √n."
+  ],
+  "mistakes": [
+   "Writing <code>=</code> in place of <code>==</code> in a condition. <code>if (a = 5)</code> stores 5 in a and is always true.",
+   "Writing a semicolon after <code>if (...)</code>, <code>for (...)</code> or <code>while (...)</code>.",
+   "Leaving out <code>break</code> in a switch, so that the next case is also executed.",
+   "Writing <code>10 &lt;= x &lt;= 20</code>. It must be <code>x &gt;= 10 &amp;&amp; x &lt;= 20</code>.",
+   "Forgetting to change the control variable in a while loop. The loop never ends.",
+   "Leaving out the braces when the body has more than one statement."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "<b>Array:</b> items of the same type, one name, continuous memory, index from 0.",
+   "<b>Address</b> of a[i] = base address + i × size of one element.",
+   "<b>Linear search:</b> any array, up to n comparisons. <b>Binary search:</b> sorted array only.",
+   "<b>Bubble sort:</b> n − 1 passes and n(n − 1)/2 comparisons.",
+   "<b>Transpose:</b> <code>t[j][i] = a[i][j]</code>.",
+   "<b>Product:</b> <code>c[i][j] += a[i][k] * b[k][j]</code>, possible only if the columns of A are equal to the rows of B.",
+   "<b>String:</b> characters ending with <code>'\\0'</code>.",
+   "<b>Functions:</b> <code>strlen</code> length, <code>strcpy</code> copy, <code>strcat</code> join, <code>strcmp</code> compare (0 if equal)."
+  ],
+  "mistakes": [
+   "Using <code>a[n]</code> in an array of size n. The last element is <code>a[n - 1]</code>.",
+   "Forgetting to make the sum zero before adding. In a matrix program, <code>c[i][j]</code> must be made zero for every element.",
+   "Giving a size that is not enough for the null character.",
+   "Copying a string with <code>=</code> or comparing strings with <code>==</code>.",
+   "Writing <code>&amp;name</code> with <code>%s</code> in scanf. Only <code>name</code> is needed.",
+   "Using <code>%s</code> to read a name that has blank spaces.",
+   "Using binary search on an array that is not sorted.",
+   "Multiplying matrices without checking that the columns of A are equal to the rows of B."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "<b>Function:</b> a block of code with a name that does one task.",
+   "<b>Elements:</b> declaration (with a semicolon), call, definition (no semicolon after the header).",
+   "<b>Actual parameters</b> are in the call; <b>formal parameters</b> are in the definition.",
+   "<b>Call by value:</b> copies are passed, so the originals do not change.",
+   "<b>return</b> sends back one value and ends the function.",
+   "<b>Categories:</b> no arguments and no value; arguments but no value; arguments and a value; no arguments but a value.",
+   "<b>Nesting:</b> a function calls another function. A function cannot be defined inside another function.",
+   "<b>GCD × LCM</b> = product of the two numbers."
+  ],
+  "mistakes": [
+   "Writing a semicolon after the header in the function definition.",
+   "Leaving out the semicolon at the end of the declaration.",
+   "Leaving out the type of a parameter: <code>int mul(int m, n)</code> is wrong.",
+   "Passing the parameters in the wrong order, or passing too few.",
+   "Expecting a called function to change the variables of <code>main()</code>. Only copies are passed.",
+   "Declaring a formal parameter again as a local variable.",
+   "Using the value of a void function.",
+   "Forgetting to return a value in a function that is not void."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "<b>Structure:</b> different types under one name. Define, declare, and use the dot operator.",
+   "<b>Initialization:</b> values in braces, in the order of the members.",
+   "<b>Copy</b> with <code>=</code>; <b>compare</b> member by member, with <code>strcmp</code> for strings.",
+   "<b>Array of structures:</b> <code>b[i].title</code>. <b>Array in a structure:</b> <code>s1.sub[j]</code>.",
+   "<b>Slack bytes</b> make a structure larger than the sum of its members.",
+   "<b>Pointer:</b> a variable that stores an address. <code>&amp;</code> gives the address, <code>*</code> gives the value at it.",
+   "<b>Declare</b> <code>int *p;</code>, <b>initialize</b> <code>p = &amp;x;</code>, <b>use</b> <code>*p</code>.",
+   "<b>Call by reference:</b> addresses are passed, so the original variables change."
+  ],
+  "mistakes": [
+   "Leaving out the semicolon after the closing brace of a structure definition.",
+   "Giving a value to a member inside the definition.",
+   "Writing <code>student.roll</code> with the tag name. The dot needs a variable: <code>s1.roll</code>.",
+   "Comparing two structure variables with <code>==</code>.",
+   "Writing <code>&amp;s1.name</code> with <code>%s</code> in scanf. Only <code>s1.name</code> is needed for a string.",
+   "Using a pointer that has not been given an address.",
+   "Giving the address of a float to an int pointer.",
+   "Writing <code>p = 200;</code> in place of <code>*p = 200;</code>.",
+   "Calling <code>exchange(a, b)</code> where addresses are needed: <code>exchange(&amp;a, &amp;b)</code>."
+  ]
+ }
+]

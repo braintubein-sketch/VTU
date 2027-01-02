@@ -1,0 +1,93 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Plane structure: three equations of equilibrium. Space structure: six.",
+   "Frame or beam: SI = 3m + r − 3j; KI = 3j − r. Truss: SI = m + r − 2j; KI = 2j − r",
+   "Perfect truss: m = 2j − 3; deficient: m &lt; 2j − 3; redundant: m &gt; 2j − 3",
+   "Linear analysis: Hooke's law, small deflections, superposition is valid.",
+   "Method of joints: two equations at each joint. Method of sections: three equations, not more than three cut members.",
+   "Positive force = tension; negative force = compression."
+  ],
+  "mistakes": [
+   "Using the frame formula 3m + r − 3j for a truss. A truss needs m + r − 2j.",
+   "Counting only the free joints. In these formulas j includes the supports.",
+   "Forgetting the horizontal reaction at the hinge when there is a horizontal load.",
+   "Starting at a joint with three unknown forces.",
+   "Changing the assumed direction in the middle of a problem. Keep all unknown forces as tension."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Mohr 1: change of slope = area of the M/EI diagram between the two points.",
+   "Mohr 2: deviation from the tangent = moment of the area of the M/EI diagram about the point where the deviation is measured.",
+   "Strain energy: axial P²L/(2AE); bending ∫M²dx/(2EI); shear ∫kV²dx/(2GA); torsion T²L/(2GJ)",
+   "Linear material: strain energy = complementary energy.",
+   "Castigliano 1: δ = ∂U/∂P and θ = ∂U/∂M. Castigliano 2: ∂U/∂R = 0",
+   "Beam: δ = ∫(M/EI)(∂M/∂P)dx. Truss: δ = ΣP(∂P/∂W)L/(AE)"
+  ],
+  "mistakes": [
+   "Taking moments of the area about the wrong point. Take them about the point where the deviation is needed.",
+   "Taking the deviation from the tangent as the deflection. They are equal only when the reference tangent is horizontal.",
+   "Forgetting to divide by 2I where the section is 2I.",
+   "Leaving out the dummy load when there is no load at the point.",
+   "Integrating before differentiating. Differentiate M first; the integration is then short."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Three-hinged arch: H = M⁰<sub>C</sub>/h and M = M⁰ − Hy",
+   "y = 4hx(L − x)/L² and tan θ = 4h(L − 2x)/L²",
+   "N = V sin θ + H cos θ; S = V cos θ − H sin θ",
+   "Full UDL on a parabolic arch: H = wL²/(8h), M = 0 and S = 0 at every section.",
+   "Supports at different levels: l<sub>1</sub>/l<sub>2</sub> = √(h<sub>1</sub>/h<sub>2</sub>)",
+   "Cable: H = wL²/(8h); T<sub>max</sub> = √(V² + H²); S = L + 8h²/(3L)",
+   "Three-hinged stiffening girder: H = M⁰<sub>C</sub>/h and w<sub>e</sub> = 8Hh/L²"
+  ],
+  "mistakes": [
+   "Taking the crown at the middle of the span when the supports are at different levels.",
+   "Using the beam shear V as the radial shear. The radial shear is V cos θ − H sin θ.",
+   "Using one value of V for a section under a point load. There are two values, just left and just right.",
+   "Measuring y of a cable from the wrong line. In y = 4hx(L − x)/L² it is measured down from the line joining the supports.",
+   "Taking the greatest tension at the lowest point. The tension is least there and greatest at the higher support."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "M<sub>AB</sub> = M<sub>FAB</sub> + (2EI/L)(2θ<sub>A</sub> + θ<sub>B</sub> − 3Δ/L)",
+   "M<sub>BA</sub> = M<sub>FBA</sub> + (2EI/L)(2θ<sub>B</sub> + θ<sub>A</sub> − 3Δ/L)",
+   "Fixed end moments: UDL wL²/12; central load WL/8; load at a from A: Wab²/L² and Wa²b/L²",
+   "Settlement moment: 6EIΔ/L²",
+   "Simply supported end: M<sub>BA</sub> = M<sub>FBA</sub> − M<sub>FAB</sub>/2 + (3EI/L)(θ<sub>B</sub> − Δ/L)",
+   "Joint equation: ΣM = 0. Sway: one shear equation."
+  ],
+  "mistakes": [
+   "Giving both fixed end moments the same sign. For a downward load the left one is negative and the right one is positive.",
+   "Writing the settlement with the wrong sign. Look whether the chord turns clockwise or anticlockwise.",
+   "Forgetting the moment of an overhang in the joint equation.",
+   "Using I for every member. Put 1.5I or 2I in the equation where it is given.",
+   "Leaving out the shear equation when the frame sways."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "k = 4EI/L (far end fixed); 3EI/L (far end hinged). Carry-over factor = 1/2",
+   "DF = k/Σk; the factors at a joint add up to 1.",
+   "DF = 0 at a fixed support and 1 at a simply supported end.",
+   "Steps: fixed end moments, balance, carry over, repeat, stop after a balance, add up.",
+   "Sinking support: add 6EIΔ/L² to the fixed end moments first.",
+   "Sway: final moment = non-sway moment + c × sway moment, with c = R/S"
+  ],
+  "mistakes": [
+   "Using the stiffness I/L for a simply supported end without the factor 3/4.",
+   "Carrying over a moment to a simply supported end that has already been released.",
+   "Balancing with the wrong sign. The balancing moment is opposite to the unbalanced moment.",
+   "Stopping after a carry-over. Always stop after a balance, so that every joint is in equilibrium.",
+   "Forgetting the sway part when the frame or the load is not symmetrical."
+  ]
+ }
+]

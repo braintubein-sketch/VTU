@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { SITE } from '../../config';
 import Icon from '../../components/Icon.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import { SCHEMES, branches, semestersFor, subjectIndex, subjectUrl, type SchemeId } from '../../lib/catalog';
@@ -16,7 +17,7 @@ const ready = [...(await getAllNotes())]
   .sort((a, b) => a.s!.offered.find((o) => o.scheme === scheme)!.sem - b.s!.offered.find((o) => o.scheme === scheme)!.sem || a.s!.code.localeCompare(b.s!.code));
 const other = SCHEMES.find((s) => s.id !== scheme)!;
 ---
-<Base title={`VTU ${info.label} Notes, Syllabus & Subjects for All Branches`} description={`Free VTU ${info.label} notes, important questions, syllabus and subject codes for CSE, ISE, AI & ML, Data Science, ECE, EEE, Mechanical and Civil.`}>
+<Base title={`VTU ${info.label} Notes, Syllabus & Subjects for All Branches`} description={`Free VTU ${info.label} notes, important questions, syllabus and subject codes for CSE, ISE, AI & ML, Data Science, ECE, EEE, Mechanical and Civil.`} ads={SITE.adsOnListPages}>
   <section class="page-hero">
     <div class="container">
       <Crumbs items={[{ label: info.label }]} />

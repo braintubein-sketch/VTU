@@ -1,0 +1,134 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Axioms: 0 ≤ P(A) ≤ 1, P(S) = 1, and P(A ∪ B) = P(A) + P(B) for mutually exclusive events.",
+   "Conditional probability: P(B|A) = P(A ∩ B)/P(A). Bayes' rule: P(B|A) = P(A|B)P(B)/P(A).",
+   "Total probability: P(B) = Σ P(B|A<sub>i</sub>)P(A<sub>i</sub>). Independent events: P(A ∩ B) = P(A)P(B).",
+   "CDF: F<sub>X</sub>(x) = P(X ≤ x). PDF: f<sub>X</sub>(x) = dF<sub>X</sub>(x)/dx, with total area 1.",
+   "Mean: E[X] = ∫x f<sub>X</sub>(x) dx. Variance: σ² = E[X²] − μ². For Y = aX + b: μ<sub>Y</sub> = aμ<sub>X</sub> + b and σ<sub>Y</sub>² = a²σ<sub>X</sub>².",
+   "Uniform in (a, b): mean (a + b)/2, variance (b − a)²/12.",
+   "Covariance: E[XY] − μ<sub>X</sub>μ<sub>Y</sub>. Correlation coefficient: ρ = cov[XY]/(σ<sub>X</sub>σ<sub>Y</sub>).",
+   "Wide-sense stationary: constant mean, and R<sub>X</sub> depends only on τ.",
+   "R<sub>X</sub>(0) is the average power; R<sub>X</sub>(τ) = R<sub>X</sub>(−τ); |R<sub>X</sub>(τ)| ≤ R<sub>X</sub>(0).",
+   "Cosine with random phase: R<sub>X</sub>(τ) = (A²/2) cos 2πf<sub>c</sub>τ. Random binary wave: a triangle of height A² and base 2T.",
+   "Cross-correlation: R<sub>XY</sub>(τ) = R<sub>YX</sub>(−τ). Orthogonal processes: R<sub>XY</sub>(τ) = 0.",
+   "Gaussian: P(Y &gt; y) = Q[(y − μ)/σ], with Q(1) = 0.1587, Q(2) = 0.0228 and Q(3) = 0.0013."
+  ],
+  "mistakes": [
+   "Adding P(A) and P(B) for events that can occur together. Subtract P(A ∩ B) once.",
+   "Mixing up P(A|B) and P(B|A). The event after the bar is the one that is already known.",
+   "Taking the value of the PDF as a probability. Only the <b>area</b> under the PDF is a probability, and the PDF itself can be more than 1.",
+   "Writing σ² = E[X²] and forgetting to subtract the square of the mean.",
+   "Writing var[3X − 4] = 3σ² − 4. It is 3²σ²: the constant has no effect and the factor is squared.",
+   "Saying that uncorrelated variables are always independent. This is true only for Gaussian variables.",
+   "Putting the variance in place of the standard deviation in Q[(y − μ)/σ]."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "AM: v = V<sub>c</sub>(1 + m sin 2πf<sub>m</sub>t) sin 2πf<sub>c</sub>t, with m = V<sub>m</sub>/V<sub>c</sub> = (V<sub>max</sub> − V<sub>min</sub>)/(V<sub>max</sub> + V<sub>min</sub>).",
+   "Trapezoidal pattern: m = (A − B)/(A + B). For m &gt; 1 there is overmodulation and distortion.",
+   "Sidebands: f<sub>c</sub> ± f<sub>m</sub>, each of amplitude mV<sub>c</sub>/2. Bandwidth = 2f<sub>m</sub>.",
+   "Power: P<sub>T</sub> = P<sub>c</sub>(1 + m²/2), each sideband P<sub>c</sub>m²/4. Current: I<sub>T</sub> = I<sub>c</sub>√(1 + m²/2).",
+   "Efficiency: m²/(2 + m²), at most 33.3%. Several tones: m<sub>T</sub> = √(m<sub>1</sub>² + m<sub>2</sub>² + …).",
+   "SSB: bandwidth f<sub>m</sub>, power P<sub>c</sub>m²/4; saves 83.3% at m = 1. PEP = V<sub>rms</sub>²/R.",
+   "Square-law modulator: i = av + bv² gives m = 2bV<sub>m</sub>/a. The tuned circuit keeps f<sub>c</sub> and the sidebands.",
+   "Diode and transistor modulators: low level. Collector modulator: high level, class C, modulating power = m²P<sub>i</sub>/2.",
+   "Diode detector: 1/f<sub>c</sub> ≪ RC ≤ √(1 − m²)/(2πf<sub>m</sub>m).",
+   "Lattice modulator: four diodes switched by the carrier; the output has only the two sidebands.",
+   "FDM: channels share the band at different subcarrier frequencies; band-pass filters separate them."
+  ],
+  "mistakes": [
+   "Using peak-to-peak values for V<sub>c</sub> and V<sub>m</sub>. Take half of them first. (The formula for m works with either.)",
+   "Writing the sideband amplitude as V<sub>m</sub>. Each sideband is V<sub>m</sub>/2 = mV<sub>c</sub>/2.",
+   "Using P<sub>T</sub> = P<sub>c</sub>(1 + m²/2) with m in percent. Use 0.7, not 70.",
+   "Adding the indices of several tones directly. Use the square root of the sum of the squares.",
+   "Saying that the carrier carries information. All the information is in the sidebands.",
+   "Drawing the SSB wave of a single tone with a changing envelope. Its amplitude is constant.",
+   "Making the detector time constant too large. This gives diagonal distortion.",
+   "Leaving out the guard bands between FDM channels. For n channels there are n − 1 guard bands."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "FM: the frequency follows the message amplitude. f<sub>d</sub> = kV<sub>m</sub>; m<sub>f</sub> = f<sub>d</sub>/f<sub>m</sub>; carrier swing = 2f<sub>d</sub>.",
+   "PM: the phase follows the message. FM can be made from PM by passing the message through a 1/f network first.",
+   "Spectrum: pairs at f<sub>c</sub> ± nf<sub>m</sub> with amplitudes J<sub>n</sub>(m<sub>f</sub>). The total power is constant.",
+   "Bandwidth: Bessel 2f<sub>m</sub>N; Carson 2(f<sub>d</sub> + f<sub>m</sub>).",
+   "Noise: limiters remove amplitude noise; φ = sin⁻¹(N/S), δ = φf<sub>m</sub>, output S/N = f<sub>d</sub>/δ.",
+   "Pre-emphasis and de-emphasis: 75 μs, 2122 Hz. Capture effect: the stronger station wins.",
+   "Varactor VCO: f = 1/[2π√(L(C<sub>1</sub> + C<sub>V</sub>))]. IC VCO: f = 2(V<sub>CC</sub> − V<sub>C</sub>)/(R<sub>1</sub>C<sub>1</sub>V<sub>CC</sub>).",
+   "Slope detector: FM → AM on the slope of a tuned circuit, then a diode detector.",
+   "PLL: phase detector + low-pass filter + VCO. The error voltage is the message. Lock range &gt; capture range.",
+   "Superheterodyne: f<sub>IF</sub> = f<sub>o</sub> − f<sub>s</sub>; image f<sub>i</sub> = f<sub>s</sub> + 2f<sub>IF</sub>, rejected by the RF stage.",
+   "Mixer: gives f<sub>o</sub> + f<sub>s</sub> and f<sub>o</sub> − f<sub>s</sub>. JFET mixer: g<sub>c</sub> = I<sub>DSS</sub>V<sub>o</sub>/V<sub>P</sub>²."
+  ],
+  "mistakes": [
+   "Saying that the deviation of FM depends on the message frequency. It depends only on the <b>amplitude</b>. The frequency decides how often the carrier swings.",
+   "Mixing up deviation and carrier swing. The swing is 2f<sub>d</sub>.",
+   "Adding the carrier power and the sideband power of FM as in AM. The total FM power is constant and equal to the unmodulated carrier power.",
+   "Counting single sidebands instead of pairs in BW = 2f<sub>m</sub>N.",
+   "Using degrees in δ = φf<sub>m</sub>. The angle must be in radians.",
+   "Saying that the varactor capacitance rises with reverse bias. It falls, and the frequency rises.",
+   "Writing the image frequency as f<sub>s</sub> + f<sub>IF</sub>. That is the local oscillator; the image is f<sub>s</sub> + 2f<sub>IF</sub>.",
+   "Trying to remove the image in the IF stages. Once it has passed the mixer it has the same frequency as the wanted signal."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "Three steps: sampling (time), quantization (amplitude), encoding (bits).",
+   "Sampling theorem: f<sub>s</sub> ≥ 2W. Nyquist rate 2W, Nyquist interval 1/(2W).",
+   "Spectrum: G<sub>δ</sub>(f) = f<sub>s</sub> Σ G(f − mf<sub>s</sub>). Recovery: g(t) = Σ g(n/2W) sinc(2Wt − n).",
+   "Aliasing: a tone f above f<sub>s</sub>/2 appears as f<sub>s</sub> − f. Use an anti-aliasing filter before sampling.",
+   "Flat-top PAM: S(f) = f<sub>s</sub> Σ M(f − kf<sub>s</sub>)H(f). Aperture effect: factor sinc(fT); equalizer 1/[T sinc(fT)].",
+   "TDM: samples are interleaved in time; synchronisation is needed; minimum bandwidth = half the pulse rate.",
+   "PPM: sample and hold + sawtooth → comparator (PDM) → monostable (PPM). Detection: PPM → PDM → PAM → filter.",
+   "Quantization: Δ = 2m<sub>max</sub>/L, L = 2<sup>R</sup>, noise Δ²/12. Sine wave: SNR = 1.8 + 6R dB.",
+   "PCM: bit rate Rf<sub>s</sub>, minimum bandwidth Rf<sub>s</sub>/2. One voice channel: 64 kb/s. T1: 1.544 Mb/s.",
+   "Regenerative repeater: equalization, timing, decision making.",
+   "Line codes: unipolar NRZ, polar NRZ, unipolar RZ, bipolar RZ, Manchester.",
+   "Differential encoding: 0 = change, 1 = no change; not affected by inversion."
+  ],
+  "mistakes": [
+   "Taking the Nyquist rate as W. It is 2W, where W is the highest frequency.",
+   "Reading 1200π as the frequency. Divide by 2π: it is 600 Hz.",
+   "Putting the anti-aliasing filter after the sampler. It must come before it.",
+   "Forgetting the synchronising pulse when the time slots of a TDM frame are counted.",
+   "Saying that the width of a PPM pulse changes. Width and amplitude are constant; only the position changes.",
+   "Writing L = 2R. The correct relation is L = 2<sup>R</sup>.",
+   "Using the peak value and not the full range 2m<sub>max</sub> in Δ = 2m<sub>max</sub>/L.",
+   "Saying that regeneration removes quantization noise. It removes only the channel noise and distortion.",
+   "Drawing bipolar RZ with every 1 positive. The 1s must alternate between +A and −A."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "ISI: y(t<sub>i</sub>) = μa<sub>i</sub> + μ Σ<sub>k≠i</sub> a<sub>k</sub> p[(i − k)T<sub>b</sub>] + n(t<sub>i</sub>).",
+   "Nyquist criterion: p(iT<sub>b</sub> − kT<sub>b</sub>) = 1 for i = k and 0 for i ≠ k, or Σ P(f − nR<sub>b</sub>) = T<sub>b</sub>.",
+   "Ideal Nyquist channel: W = R<sub>b</sub>/2, p(t) = sinc(2Wt).",
+   "Raised cosine: B<sub>T</sub> = W(1 + α). α = 0 is the least bandwidth, α = 1 has the smallest tails.",
+   "Eye pattern: width = time for sampling, height = noise margin, slope = sensitivity to timing error.",
+   "M-ary PAM: T = T<sub>b</sub> log<sub>2</sub>M, M − 1 thresholds, bandwidth divided by log<sub>2</sub>M, power about M²/log<sub>2</sub>M times.",
+   "S/N: 10 log<sub>10</sub>(P<sub>s</sub>/P<sub>n</sub>) or 20 log<sub>10</sub>(V<sub>s</sub>/V<sub>n</sub>).",
+   "External noise: industrial, atmospheric, extraterrestrial. Internal noise: thermal, shot, transit-time, flicker.",
+   "Thermal noise: V<sub>n</sub> = √(4kTBR), P<sub>n</sub> = kTB. Shot noise: I<sub>n</sub> = √(2qIB).",
+   "Noise factor F = (S/N)<sub>in</sub>/(S/N)<sub>out</sub>; NF = 10 log<sub>10</sub>F; T<sub>N</sub> = 290(F − 1).",
+   "Friis: F = F<sub>1</sub> + (F<sub>2</sub> − 1)/A<sub>1</sub> + (F<sub>3</sub> − 1)/(A<sub>1</sub>A<sub>2</sub>) + … The first stage matters most."
+  ],
+  "mistakes": [
+   "Saying that ISI is caused by noise. It is caused by the limited bandwidth of the channel and is present even without noise.",
+   "Taking the Nyquist bandwidth as R<sub>b</sub>. It is W = R<sub>b</sub>/2.",
+   "Writing B<sub>T</sub> = W(1 − α). It is W(1 + α).",
+   "Counting M eyes for an M-level signal. There are M − 1.",
+   "Mixing up bauds and bits per second. One baud carries log<sub>2</sub>M bits per second.",
+   "Using °C in V<sub>n</sub> = √(4kTBR). Add 273 to get kelvin.",
+   "Adding noise voltages directly. Add their squares, then take the square root.",
+   "Using decibel values in Friis' formula. Change gains and noise figures into ratios first."
+  ]
+ }
+]

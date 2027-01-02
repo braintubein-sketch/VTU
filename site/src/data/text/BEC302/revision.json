@@ -1,0 +1,69 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "<b>Combinational logic:</b> outputs depend only on the present inputs, no memory.",
+   "<b>Minterm:</b> 1 in one row, variable primed when it is 0. <b>Maxterm:</b> 0 in one row, variable primed when it is 1. M<sub>i</sub> = m<sub>i</sub>′.",
+   "<b>Canonical forms:</b> F = Σm(rows with 1) = ΠM(rows with 0).",
+   "<b>K-map:</b> Gray code order, groups of 1, 2, 4, 8, 16, as large and as few as possible, edges are neighbours. A group of 2<sup>k</sup> squares removes k variables.",
+   "<b>POS:</b> group the 0s, then take the complement.",
+   "<b>Don't care:</b> use X as 1 only when it makes a group larger.",
+   "<b>Quine-McCluskey:</b> group by number of 1s, combine terms with one different bit, terms not combined = prime implicants, chart, essential prime implicants, cover the rest."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "<b>Half adder:</b> S = x ⊕ y, C = xy. <b>Full adder:</b> S = x ⊕ y ⊕ z, C = xy + yz + xz.",
+   "<b>Half subtractor:</b> D = x ⊕ y, B = x′y. <b>Full subtractor:</b> D = x ⊕ y ⊕ z, B = x′y + x′z + yz.",
+   "<b>Carry lookahead:</b> G = AB, P = A ⊕ B, C<sub>i+1</sub> = G<sub>i</sub> + P<sub>i</sub>C<sub>i</sub>.",
+   "<b>BCD adder:</b> add 6 when C = K + Z<sub>8</sub>Z<sub>4</sub> + Z<sub>8</sub>Z<sub>2</sub> is 1.",
+   "<b>Comparator:</b> G = AB′, L = A′B, E = (A ⊕ B)′ for one bit; the highest different bit decides.",
+   "<b>Decoder:</b> n to 2<sup>n</sup>, gives minterms. <b>Encoder:</b> 2<sup>n</sup> to n. <b>Priority encoder:</b> highest input wins, V = valid.",
+   "<b>Multiplexer:</b> 2<sup>n</sup> inputs, n selection lines, one output.",
+   "<b>PROM:</b> fixed AND, programmable OR. <b>PLA:</b> both programmable. <b>PAL:</b> programmable AND, fixed OR."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "<b>Master-slave:</b> master open for C = 1, slave open for C = 0; output changes at the end of the pulse.",
+   "<b>JK:</b> S = JQ′, R = KQ, toggles for J = K = 1; no race-around, but 0s and 1s catching.",
+   "<b>Characteristic equations:</b> SR: S + R′Q; JK: JQ′ + K′Q; D: D; T: T ⊕ Q.",
+   "<b>Registers:</b> SISO, SIPO, PISO, PIPO, universal (hold, right, left, load).",
+   "<b>Ripple counter:</b> Q is the clock of the next; delay n t<sub>pd</sub>. <b>Synchronous:</b> common clock; T<sub>i</sub> = product of all lower Q.",
+   "<b>Ring:</b> n states. <b>Johnson:</b> 2n states.",
+   "<b>Mod-n design:</b> state table → excitation table → K-maps with unused states as X → circuit → check of the unused states.",
+   "<b>Mod-6 with JK:</b> J<sub>A</sub> = BC, K<sub>A</sub> = C, J<sub>B</sub> = A′C, K<sub>B</sub> = C, J<sub>C</sub> = K<sub>C</sub> = 1."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "<b>HDL:</b> text that describes hardware; statements are concurrent; used for simulation and synthesis.",
+   "<b>Module:</b> <code>module name (ports); ... endmodule</code>. Ports: input, output, inout.",
+   "<b>Values:</b> 0, 1, x, z. <b>Numbers:</b> size'base value.",
+   "<b>Data types:</b> wire (driven), reg (stores), vector, array, integer, real, parameter.",
+   "<b>Operators:</b> bitwise, logical, reduction, arithmetic, relational, equality, shift, concatenation, replication, conditional.",
+   "<b>Styles:</b> data flow, behavioral, structural, switch level, mixed.",
+   "<b>Data flow:</b> <code>assign target = expression;</code> runs when a signal on the right side changes; order is not important; <code>#</code> gives the delay."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "<b>Behavioral:</b> <code>always @(list)</code> with sequential statements; left side is <code>reg</code>; <code>initial</code> runs once.",
+   "<b>Blocking =</b> one after the other (combinational). <b>Non-blocking &lt;=</b> all together (sequential).",
+   "<b>if:</b> priority. <b>case:</b> compares one expression. <b>casez:</b> z is don't care, <b>casex:</b> x and z.",
+   "<b>Loops:</b> for, while, repeat, forever.",
+   "<b>Missing else or default</b> in a combinational block makes an unwanted latch.",
+   "<b>Structural:</b> gates and modules with connections; output first; by position or by name.",
+   "<b>Ripple-carry adder:</b> 2 half adders + OR = full adder; 4 full adders in a chain = 4-bit adder."
+  ],
+  "mistakes": []
+ }
+]

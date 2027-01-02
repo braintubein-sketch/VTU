@@ -1,0 +1,83 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Mechanical engineering: design, manufacture and maintenance of machines and energy systems; streams: thermal, design, manufacturing, fluids, automobile, aerospace, RAC, materials, industrial, mechatronics.",
+   "Pelton turbine: impulse turbine for high heads; nozzle and spear, double-cup buckets with splitter; V = C<sub>v</sub>√(2gH); bucket speed ≈ 0.46V; P = ηρgQH.",
+   "Centrifugal pump: impeller + volute casing; priming needed; low pressure at the eye; kinetic energy converted to pressure; P = ρgQH/η.",
+   "Steering: wheel → column → rack and pinion → tie rods → stub axles; ratio 12 to 20:1; Ackermann principle.",
+   "Power steering: hydraulic (pump, rotary valve, power cylinder) or electric (torque sensor, ECU, motor).",
+   "Brakes: drum (shoes) and disc (caliper and pads); hydraulic (master cylinder, Pascal's law); ABS, regenerative braking.",
+   "Gearbox: different ratios for torque and speed; clutch; sliding mesh, constant mesh, synchromesh.",
+   "Drones (UAVs): multirotor, fixed wing, single rotor, hybrid; nano to large classes; parts: frame, BLDC motors, propellers, ESCs, flight controller (IMU), LiPo battery, GPS, radio. Quadcopter: CW/CCW pairs; throttle, yaw, pitch, roll by motor-speed changes.",
+   "Refrigeration: 1 TR ≈ 3.5 kW; COP = heat removed/work; vapour compression: compressor → condenser → expansion valve → evaporator.",
+   "Air conditioning: control of temperature, humidity, air movement and purity; comfort 22 to 26 °C, 40 to 60% RH; window, split, inverter, central AC."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "IC engine: fuel burns inside the cylinder; SI (petrol, Otto cycle, spark plug, CR 8 to 12) and CI (diesel, Diesel cycle, injector, CR 16 to 22).",
+   "Terms: TDC, BDC, bore, stroke, V<sub>s</sub> = (π/4)d<sup>2</sup>L, r = (V<sub>s</sub> + V<sub>c</sub>)/V<sub>c</sub>, displacement.",
+   "Four strokes: suction, compression, power, exhaust; one power stroke per two revolutions; flywheel carries the engine through the idle strokes.",
+   "Diesel: air only in suction; fuel injected near TDC; self-ignition; more efficient, heavier, more torque.",
+   "IP = p<sub>m</sub>LAnk/60 (n = N/2 for four-stroke); mechanical efficiency = BP/IP; brake thermal efficiency = BP/fuel energy.",
+   "EV: battery, BMS, motor, inverter, charger, DC-DC converter, single-speed gear, regenerative braking; zero tail-pipe emissions, efficient, cheap to run; but cost, range, charging time.",
+   "Hybrid: engine + motor + battery; series, parallel, series-parallel (power split), mild, plug-in; better economy, no range anxiety, but complex and costlier.",
+   "Gears: positive drive; N<sub>1</sub>/N<sub>2</sub> = T<sub>2</sub>/T<sub>1</sub>. Parallel shafts: spur, helical, herringbone, rack and pinion. Intersecting: bevel, mitre. Non-intersecting: worm and wheel, spiral, hypoid.",
+   "Simple train: speed ratio = T<sub>last</sub>/T<sub>first</sub>; idlers change direction only. Compound train: ratio = product of driven teeth/product of driver teeth.",
+   "Automatic: torque converter (impeller, turbine, stator) + planetary gear sets + clutches/bands + TCU; AMT, DCT.",
+   "CVT: variable-diameter pulleys and belt; infinite ratios; smooth, efficient; limited torque."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Materials: metals (ferrous, non-ferrous), polymers, ceramics, composites, advanced (smart, semiconductors, biomaterials, nano).",
+   "Properties: strength, stiffness, ductility, malleability, hardness, toughness, brittleness, fatigue, creep, corrosion resistance.",
+   "Ferrous: pig iron (3.5 to 4.5% C), cast iron (2 to 4% C: grey, white, malleable, ductile/SG), wrought iron, steel (below 2% C).",
+   "Steels: mild (up to 0.3% C: structures), medium (0.3 to 0.6%: shafts, gears), high (0.6 to 1.5%: tools, springs); alloy steels: stainless (≥ 10.5% Cr), HSS, manganese, Ni-Cr, silicon steel.",
+   "Non-ferrous: Al (light), Cu (conductor), brass (Cu-Zn), bronze (Cu-Sn), Zn (galvanising), Pb, Sn (solder), Ni, Ti (strong, light, biocompatible), Mg (lightest).",
+   "Composite: two or more distinct constituents; matrix (binds, transfers load, protects) + reinforcement (carries load) + interface.",
+   "Classification: PMC, MMC, CMC, carbon-carbon; fibre, particle, structural (laminate, sandwich).",
+   "Reinforcements: glass, carbon, aramid (Kevlar), boron, natural fibres, SiC/alumina particles. Rule of mixtures E<sub>c</sub> = V<sub>f</sub>E<sub>f</sub> + V<sub>m</sub>E<sub>m</sub>.",
+   "Composites: high specific strength and stiffness, corrosion resistant, tailorable; but costly, anisotropic, delamination, hard to recycle; aerospace, automotive, sports, marine, wind blades.",
+   "Smart materials respond reversibly to stimuli. Piezoelectric (stress ↔ voltage: PZT, quartz), MR fluid (magnetic field → viscosity: adaptive dampers), SMA (heat → shape recovery: Nitinol stents)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "Manufacturing: converting raw materials into products of higher value using processes, machines, tools, energy and labour.",
+   "Classification: casting, forming, machining, joining, additive manufacturing, powder metallurgy, surface finishing, heat treatment.",
+   "Process selection: material, shape, size, quantity, accuracy, surface finish, properties, cost, rate, equipment and environment.",
+   "Welding: fusion of base metals (with or without filler or pressure); arc (5000 to 6000 °C, flux-coated electrode, TIG, MIG), gas (oxy-acetylene, 3200 °C; neutral, carburising, oxidising flames), resistance welding.",
+   "Soldering: filler below 450 °C, base not melted; Sn-Pb or lead-free; PCBs. Brazing: filler above 450 °C, below base melting; brass/silver; carbide tips, AC tubes.",
+   "Lathe: rotating work, single-point tool; bed, headstock, tailstock, carriage, lead screw. Turning (diameter), facing (end), knurling (grip pattern by pressing). V = πDN/1000; T = L/fN.",
+   "Drilling machine: rotating drill fed axially; drilling, reaming (finish and size), tapping (internal threads); bench, pillar, radial drills.",
+   "Milling machine: rotating multi-tooth cutter, work fed; face milling (large flat faces), end milling (slots, pockets, steps); horizontal, vertical, universal; table feed = f<sub>z</sub> × z × N.",
+   "CNC: program (G/M codes) → MCU → servo drives → machine tool, with feedback; accurate, repeatable, flexible, complex shapes; costly.",
+   "3D printing: CAD → STL → slicing → layer-by-layer printing → post-processing; FDM, SLA, SLS, metal; complex custom parts, no tooling; slow for mass production."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "Automation: process accomplished without human assistance by a program of instructions + control system + power.",
+   "Types: fixed (mass production, inflexible: transfer lines), programmable (batches, reprogrammable: CNC, robots), flexible (variety with no changeover loss: FMS).",
+   "Elements: power, program (work cycle), control system (closed loop with feedback sensor and actuator; or open loop).",
+   "Mechatronics: synergistic integration of mechanical, electronics, control and computer engineering (Mori, Yaskawa, 1969). Elements: mechanical system, sensors, signal conditioning, controller, actuators, interface, software.",
+   "Examples: washing machine, ABS, robots, CNC machines, cameras, drones, engine management.",
+   "Potentiometer: voltage divider with wiper; V<sub>out</sub> = V<sub>s</sub>x/L or V<sub>s</sub>θ/θ<sub>max</sub>; cheap, absolute; wears.",
+   "Capacitive sensor: C = ε<sub>0</sub>ε<sub>r</sub>A/d; changes in d, A or ε<sub>r</sub>; non-contact, sensitive; touch screens, proximity, level.",
+   "Optical encoder: LED + slotted disc + photodetector; incremental (pulses, A/B quadrature for direction, index Z; resolution 360/(4 × PPR)) and absolute (Gray-code tracks, 360/2<sup>n</sup>).",
+   "Integration of technologies: performance, efficiency, safety, comfort, flexibility, compactness, connectivity, diagnostics.",
+   "ADAS: sensors (camera, radar, LiDAR, ultrasonic) → fusion and decision (ECU) → actuators and warnings; ACC, AEB, lane keeping, blind spot, parking, sign recognition, drowsiness alert; SAE levels 0 to 5."
+  ],
+  "mistakes": []
+ }
+]

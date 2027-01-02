@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import { SITE } from '../../../config';
 import Icon from '../../../components/Icon.astro';
 import Crumbs from '../../../components/Crumbs.astro';
 import { SCHEMES, branches, semestersFor, subjectsFor, semLabel, semUrl, subjectUrl, type SchemeId } from '../../../lib/catalog';
@@ -18,7 +19,7 @@ const sems = Array.from({ length: 8 }, (_, i) => i + 1).map((n) => {
 });
 const published = semestersFor(scheme, branch.id);
 ---
-<Base title={`VTU ${branch.short} Notes & Syllabus (${info.label}), All Semesters`} description={`Free VTU notes, important questions and syllabus for ${branch.name} (${branch.short}), ${info.label}, semester by semester, with every subject code and its credits.`}>
+<Base title={`VTU ${branch.short} Notes & Syllabus (${info.label}), All Semesters`} description={`Free VTU notes, important questions and syllabus for ${branch.name} (${branch.short}), ${info.label}, semester by semester, with every subject code and its credits.`} ads={SITE.adsOnListPages}>
   <section class="page-hero">
     <div class="container">
       <Crumbs items={[{ label: info.label, href: `/${scheme}/` }, { label: branch.short }]} />

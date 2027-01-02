@@ -1,0 +1,70 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "<b>Pattern = casting + allowances + core prints.</b> Allowances: shrinkage, machining, draft, distortion (+), rapping (−).",
+   "<b>Moulding sand:</b> silica sand + clay + water + additives.",
+   "<b>Properties:</b> refractoriness, permeability, strength, flowability, collapsibility.",
+   "<b>Machines:</b> jolt (dense at the pattern), squeeze (dense at the head), sand slinger (even).",
+   "<b>CO<sub>2</sub>:</b> sodium silicate + CO<sub>2</sub>. <b>Shell:</b> resin + hot metal pattern. <b>Investment:</b> wax pattern, ceramic shell.",
+   "<b>Cores:</b> horizontal, vertical, balanced, hanging, drop, ram-up, kiss.",
+   "<b>Gates:</b> top, bottom, parting line, horn. <b>Risers:</b> open, blind.",
+   "<b>Chvorinov:</b> t = k(V/A)<sup>2</sup>."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "<b>Pit furnace:</b> gas flame round a crucible. <b>Resistance:</b> I<sup>2</sup>Rt. <b>Induction:</b> eddy currents, stirring. <b>Arc:</b> 3500 °C, steel.",
+   "<b>Cupola zones:</b> well, combustion, reducing, melting, preheating, stack.",
+   "<b>Gravity die:</b> own weight. <b>Pressure die:</b> hot chamber (Zn, Sn, Pb), cold chamber (Al, Mg, Cu).",
+   "<b>Centrifugal:</b> true, semi, centrifuging; ω<sup>2</sup>R = Gg.",
+   "<b>Squeeze:</b> casting + forging. <b>Slush:</b> hollow, no core. <b>Thixo:</b> semi-solid. <b>Continuous:</b> ladle, tundish, copper mould, pinch rolls.",
+   "<b>Defects:</b> blow hole (gas), shrinkage (feeding), misrun and cold shut (temperature), hot tear (collapsibility), shift (pins)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "<b>True values:</b> σ = S(1 + e), ε = ln(1 + e); σ = Kε<sup>n</sup>; neck at ε = n.",
+   "<b>Tresca:</b> σ<sub>1</sub> − σ<sub>3</sub> = Y. <b>Mises:</b> sum of squares = 2Y<sup>2</sup>; plane strain 1.155Y.",
+   "<b>Annealing:</b> recovery, recrystallization, grain growth.",
+   "<b>Forging:</b> p = Y′e<sup>2μ(a − x)/h</sup>; disc p<sub>av</sub> = Y(1 + 2μR/3h).",
+   "<b>Rolling:</b> L = √(RΔh), Δh<sub>max</sub> = μ<sup>2</sup>R, F = LwY′(1 + μL/2h<sub>av</sub>).",
+   "<b>Extrusion:</b> p = Y ln R, with friction Y[(1 + B)/B](R<sup>B</sup> − 1).",
+   "<b>Drawing:</b> σ<sub>d</sub> = Y[(1 + B)/B][1 − (D<sub>f</sub>/D<sub>0</sub>)<sup>2B</sup>], 63 % at most.",
+   "<b>Cutting:</b> F = Ltτ; blanking: die = size; piercing: punch = size.",
+   "<b>HERF:</b> explosive, electrohydraulic, electromagnetic."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "<b>Flames:</b> neutral 1 : 1, carburizing (feather), oxidizing (hissing).",
+   "<b>Leftward:</b> thin plates; <b>rightward:</b> thick plates.",
+   "<b>Arc:</b> two thirds of the heat at the anode. DCEN deep, DCEP cleans.",
+   "<b>Constant current:</b> MMAW, GTAW. <b>Constant voltage:</b> GMAW, SAW.",
+   "<b>H = ηVI/v</b>, D<sub>1</sub>I<sub>1</sub><sup>2</sup> = D<sub>2</sub>I<sub>2</sub><sup>2</sup>.",
+   "<b>MMAW:</b> coated stick, slag. <b>GTAW:</b> tungsten + argon. <b>GMAW:</b> continuous wire + gas. <b>SAW:</b> wire under flux.",
+   "<b>Transfer:</b> short circuit, globular, spray, pulsed."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "<b>CE = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15</b>; above 0.4: preheat.",
+   "<b>Zones:</b> fusion zone, HAZ, base metal.",
+   "<b>Distortion:</b> transverse, longitudinal, angular, bowing, buckling. Control: presetting, clamps, back-step, balanced welding.",
+   "<b>Residual stress:</b> weld tension, plate compression.",
+   "<b>Defects:</b> crack, porosity, slag, lack of fusion and penetration, undercut, overlap, spatter.",
+   "<b>Solder</b> &lt; 450 °C &lt; <b>braze</b>; capillary action.",
+   "<b>Resistance welding:</b> Q = I<sup>2</sup>Rt; spot, seam, projection, butt, flash.",
+   "<b>FSW:</b> solid state, shoulder + pin, stir zone."
+  ],
+  "mistakes": []
+ }
+]

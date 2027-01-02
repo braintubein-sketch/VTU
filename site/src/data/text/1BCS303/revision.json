@@ -1,0 +1,135 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Binary logic: AND, OR, NOT. Truth table with 2<sup>n</sup> rows.",
+   "Duality: interchange + and ·, and 0 and 1.",
+   "DeMorgan: (x + y)′ = x′y′ and (xy)′ = x′ + y′. Absorption: x + xy = x. x + x′y = x + y.",
+   "Complement of a function = dual with each literal complemented.",
+   "Minterm: all variables, 1 for one row. Maxterm: M<sub>j</sub> = m<sub>j</sub>′.",
+   "NAND and NOR are universal, commutative, but not associative. XOR is an odd function.",
+   "K-map: order 00, 01, 11, 10. Groups of 1, 2, 4, 8, 16. Edges and corners are neighbours.",
+   "Essential prime implicant: the only one that covers some minterm.",
+   "Don't-care X: take as 1 only if it makes a larger group.",
+   "SOP gives NAND-NAND; POS gives NOR-NOR.",
+   "Levels of integration: SSI, MSI, LSI, VLSI. Families: TTL, ECL, MOS, CMOS.",
+   "Fan-out, fan-in, power dissipation, propagation delay, noise margin.",
+   "POS: group the 0s, write F′, then complement with DeMorgan."
+  ],
+  "mistakes": [
+   "A K-map is numbered 00, 01, <b>11, 10</b>. Writing 00, 01, 10, 11 puts the minterms into wrong squares.",
+   "In the product-of-sums method, grouping the 0s gives <b>F′</b>. Do not forget to take the complement at the end.",
+   "A group must have 1, 2, 4, 8 or 16 squares. A group of 3 or 6 is never allowed.",
+   "Use a don't-care only if it makes a group larger. It must not be covered for its own sake.",
+   "NAND and NOR are not associative: (x ↓ y) ↓ z is not the three-input NOR.",
+   "Fan-out is about the output of a gate, and fan-in is the number of its inputs. Check the high state and the low state, and take the smaller value."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Combinational: output from present inputs only. Sequential: also from the stored state.",
+   "Half adder: S = x ⊕ y, C = xy. Full adder: S = x ⊕ y ⊕ z, C = xy + xz + yz; two half adders and an OR gate.",
+   "Carry lookahead: G = AB, P = A ⊕ B, C<sub>i+1</sub> = G<sub>i</sub> + P<sub>i</sub>C<sub>i</sub>.",
+   "Adder-subtractor: XOR gates with M; C<sub>0</sub> = M. Overflow V = C<sub>4</sub> ⊕ C<sub>3</sub>.",
+   "BCD adder: add 0110 when C = K + Z<sub>8</sub>Z<sub>4</sub> + Z<sub>8</sub>Z<sub>2</sub> is 1.",
+   "Decoder: n lines to 2<sup>n</sup> lines, gives minterms. With enable it is a demultiplexer.",
+   "Priority encoder: x = D<sub>2</sub> + D<sub>3</sub>, y = D<sub>3</sub> + D<sub>1</sub>D<sub>2</sub>′, V = OR of all inputs.",
+   "MUX: 2<sup>n</sup> inputs, n selection lines. A function of n variables needs n − 1 selection lines.",
+   "Latch: level sensitive. Flip-flop: edge sensitive. D latch is transparent.",
+   "Q(t + 1): D; JQ′ + K′Q; T ⊕ Q; S + R′Q with SR = 0.",
+   "Analysis: label the gates from the inputs to the outputs, substitute, and make the truth table."
+  ],
+  "mistakes": [
+   "In an analysis, label the gates from the inputs to the outputs. A gate can be labelled only when all its inputs are known.",
+   "A decoder with n inputs has 2<sup>n</sup> outputs; an n-to-2<sup>n</sup> decoder alone gives minterms, and OR gates are still needed.",
+   "In the priority encoder the highest-numbered input wins, even if lower inputs are also 1.",
+   "The selection lines of a multiplexer are in order: the first variable goes to the highest selection line.",
+   "For a subtraction with the adder-subtractor, M must be 1 for the XOR gates <b>and</b> for the input carry C<sub>0</sub>.",
+   "A latch follows its input during the whole enable pulse; a flip-flop looks only at the clock edge."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Five units: input, memory, ALU, output, control. Processor = ALU + control.",
+   "PC = next instruction, IR = present instruction, MAR = address, MDR = data.",
+   "Bus: data, address and control lines. Buffer registers smooth out differences of speed.",
+   "T = N × S/R. R = 1/P. Pipelining makes effective S near 1; superscalar below 1.",
+   "SPEC rating = reference time / test time; overall = geometric mean.",
+   "Byte-addressable: words at 0, 4, 8. Big-endian: most significant byte at the lowest address.",
+   "Load copies from memory; Store overwrites memory.",
+   "Instruction types: three-, two-, one-, zero-address.",
+   "Two phases: fetch and execute. Branch loads the PC. Flags N, Z, V, C.",
+   "EA: LOC; [Ri]; [Ri] + X; [Ri] + [Rj]; [Ri] + [Rj] + X; [PC] + X.",
+   "Autoincrement: use, then increase. Autodecrement: decrease, then use.",
+   "RISC: simple instructions of fixed length, Load/Store, easy pipelining. CISC: complex instructions, memory operands, smaller N."
+  ],
+  "mistakes": [
+   "Use the same units in T = N × S/R: R in cycles per second, not in GHz.",
+   "A SPEC rating is the time on the <b>reference computer</b> divided by the time on the test computer. A larger number is better.",
+   "The overall SPEC rating is a geometric mean, not an average.",
+   "Big-endian puts the <b>most significant</b> byte at the lowest address.",
+   "Autoincrement uses the address first and then increases it. Autodecrement decreases first and then uses it.",
+   "In <code>Move #200, R0</code> the number 200 is loaded. In <code>Move 200, R0</code> the contents of the location 200 are loaded."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "Memory-mapped I/O: devices share the address space; any memory instruction works.",
+   "Interface: address decoder, data register, status register, control circuits.",
+   "Three methods: program-controlled I/O (polling), interrupts, DMA.",
+   "INTR is the OR of all requests; open-drain gates with a pull-up resistor.",
+   "An ISR ends with return-from-interrupt. PC and PS are saved.",
+   "Three ways to stop a second interruption: ignore during the first instruction, clear the enable bit, edge-triggered line.",
+   "Multiple devices: polling, vectored interrupts, nesting with priority, daisy chain, priority groups.",
+   "DMA: starting address, word count, status and control (R/W, Done, IE, IRQ). Cycle stealing or burst mode.",
+   "Bus arbitration: centralized (BR, BG, BBSY) or distributed (IDs on ARB lines, highest wins).",
+   "Hierarchy: registers, L1, L2, main memory, disk.",
+   "Direct: j mod blocks. Associative: anywhere. Set-associative: j mod sets.",
+   "Write-through updates both; write-back uses a dirty bit.",
+   "Synchronous bus: common clock. Asynchronous bus: full handshake with Master-ready and Slave-ready.",
+   "SRAM: latch, six transistors, fast, used for the cache. DRAM: a capacitor, needs refresh, used for the main memory.",
+   "RAS latches the row address, CAS the column address. Fast page mode: new CAS only. SDRAM: clock and bursts. DDR: both clock edges.",
+   "Latency: time to the first word. Bandwidth: bytes in one second.",
+   "ROM, PROM (fuses), EPROM (UV light), EEPROM (electrical), flash (blocks)."
+  ],
+  "mistakes": [
+   "The address saved by an interrupt is that of the <b>next</b> instruction, not of the one in execution.",
+   "In a synchronous bus the clock fixes the time of the transfer. In an asynchronous bus the handshake does, and there is no clock.",
+   "Access time and cycle time are different: the cycle time is the time between the starts of two operations.",
+   "Reading a DRAM row refreshes it, but the normal reads are not enough: every row must be refreshed in time.",
+   "When counting chips, first find the chips for one word, then the number of rows, and multiply.",
+   "In set-associative mapping use j mod the <b>number of sets</b>, not the number of blocks."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Fetch: IR ← [[PC]]; PC ← [PC] + 4. Then execute.",
+   "Single bus: one register drives the bus (R<sub>out</sub>), any may load from it (R<sub>in</sub>).",
+   "Y holds the first operand, Z holds the ALU result, MUX selects Y or 4.",
+   "Register bit: multiplexer at the input, tri-state gate at the output.",
+   "Memory read: MAR<sub>in</sub>, Read; MDR<sub>inE</sub>, WMFC; MDR<sub>out</sub>.",
+   "Memory write: MAR<sub>in</sub>; MDR<sub>in</sub>, Write; MDR<sub>outE</sub>, WMFC.",
+   "<code>Add (R3), R1</code> has 7 steps: 3 for the fetch, 4 for the execution.",
+   "Branch target = updated PC + offset X.",
+   "Pipeline stages: F, D, E, W with buffers B1, B2, B3.",
+   "Cycles = k + n − 1. The speed-up comes close to k.",
+   "The clock period follows the slowest stage; a cache makes the fetch short.",
+   "Hazards: data, instruction (control), structural. Each causes stalls (bubbles).",
+   "Three buses: A and B bring the operands, C takes the result. R = A and R = B pass an operand.",
+   "Hardwired control: step counter, step decoder, instruction decoder, encoder.",
+   "Z<sub>in</sub> = T<sub>1</sub> + T<sub>6</sub> · Add + T<sub>4</sub> · Branch + …. End resets the counter; Run = 0 stops it."
+  ],
+  "mistakes": [
+   "Only one register can drive the single bus in one step, so never write two \"out\" signals in the same step.",
+   "Write WMFC in the step in which the processor has to wait, and use MDR<sub>out</sub> only in the next step.",
+   "In the three-bus datapath the signals say which bus is used: R4<sub>outA</sub>, R5<sub>outB</sub>. Y and Z do not exist there.",
+   "In the logic for a control signal, a step that is the same for all instructions, such as T<sub>1</sub>, needs no instruction name.",
+   "A pipeline does not make one instruction faster. It increases the number of instructions finished in a second.",
+   "The clock period of a pipeline must fit the <b>slowest</b> stage."
+  ]
+ }
+]

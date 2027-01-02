@@ -1,0 +1,81 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Civil engineering fields: surveying, structural, geotechnical, water resources, transportation, environmental, construction planning and project management; all are needed in a single large project.",
+   "Surveying: relative positions by horizontal and vertical distances and angles; plane and geodetic; total station, GNSS, drones.",
+   "Structural engineering: analysis and design for safety, economy, serviceability (IS 456, IS 800, IS 875, IS 1893, NBC). Geotechnical: soil investigation, bearing capacity, foundations, slopes, retaining walls.",
+   "Bricks: silica 50 to 60%, alumina 20 to 30%; modular 190 × 90 × 90 mm; first class absorbs at most 20%; 500 modular bricks per m³ of brickwork.",
+   "Stones: igneous (granite, basalt), sedimentary (sandstone, limestone, laterite), metamorphic (marble, slate, quartzite).",
+   "OPC: lime 60 to 67%, silica 17 to 25%; gypsum controls setting; initial set at least 30 min, final at most 600 min; grades 33, 43, 53 (28-day strength, N/mm²).",
+   "Steel: mild steel 0.1 to 0.25% C; E = 2 × 10<sup>5</sup> N/mm²; ductile; ISMB, ISMC, ISA sections; TMT bars Fe 415, Fe 500, Fe 500D.",
+   "Timber: hardwood (teak, sal) and softwood (deodar, pine); seasoning to 10 to 12% moisture; plywood, MDF.",
+   "Concrete: strong in compression, weak in tension; strength depends on w/c ratio; M20 = 20 N/mm² at 28 days (minimum for RCC); PCC, RCC, PSC.",
+   "Load path: slab → beam → column → foundation → soil. Substructure below plinth; superstructure above.",
+   "Plinth (GL to floor, at least 450 mm) with DPC; lintel over openings (bearing at least 150 mm); chejja is a cantilever sunshade from the lintel.",
+   "Slab: one-way if l<sub>y</sub>/l<sub>x</sub> &gt; 2, two-way if ≤ 2. Stair: riser 150 to 190 mm, tread 250 to 300 mm, 2R + T = 550 to 700 mm."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "Sustainable development: meets present needs without compromising future generations (Brundtland, 1987); three pillars: environmental, social, economic.",
+   "Embodied energy: energy to produce and transport materials; operational energy: energy in use; LCA covers cradle to grave.",
+   "AAC blocks: fly ash/sand, cement, lime, gypsum, aluminium powder (hydrogen bubbles), autoclaved at about 180 to 200 °C and 10 to 12 bar; density 550 to 750 kg/m³; light, insulating, fire resistant; infill walls of framed buildings.",
+   "Bamboo: fast-growing grass (mature in 3 to 5 years), strong in tension, light, earthquake-friendly; treat with boric acid-borax; scaffolding, housing, engineered bamboo boards.",
+   "Recycled plastics: plastic roads (6 to 8% shredded plastic by weight of bitumen), plastic lumber, pavers, PET fibres, geosynthetics; watch fire and UV.",
+   "Material selection: strength, durability, cost, availability, workability, sustainability, thermal, fire, appearance, maintenance, weight, codes.",
+   "Durability: resist deterioration for the design life; corrosion of steel, sulphate attack, dampness; low w/c, curing, cover, drainage, maintenance.",
+   "Smart Cities Mission: 25 June 2015, 100 cities (7 in Karnataka); area-based development and pan-city solutions; ICCC, smart meters, intelligent traffic.",
+   "Green building: less energy, water, waste; healthy indoors. Rating system: criteria with points, third-party certification.",
+   "Differential weightage: energy carries the most points (IGBC 28/100, LEED 33/110, GRIHA 18/100).",
+   "IGBC (CII, 2001): Certified 50, Silver 60, Gold 70, Platinum 80. LEED (USGBC): Certified 40, Silver 50, Gold 60, Platinum 80 of 110. GRIHA (TERI and MNRE, 2007): 1 to 5 stars from 25, 41, 56, 71, 86 points."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Statics: bodies at rest under forces. Idealisations: particle, rigid body, continuum, point load, ideal supports.",
+   "Force: magnitude, direction, sense, point of application. Systems: coplanar or not; collinear, concurrent, parallel, general.",
+   "Transmissibility: a force may be moved along its line of action on a rigid body without changing its external effect (internal effect changes).",
+   "Resolution: F<sub>x</sub> = F cos θ, F<sub>y</sub> = F sin θ. Oblique: F<sub>α</sub> = F sin β/sin(α + β).",
+   "Parallelogram law: R = √(P<sup>2</sup> + Q<sup>2</sup> + 2PQ cos θ), tan α = Q sin θ/(P + Q cos θ); equal forces R = 2P cos(θ/2).",
+   "Concurrent system: R = √((ΣF<sub>x</sub>)<sup>2</sup> + (ΣF<sub>y</sub>)<sup>2</sup>); θ from tan<sup>−1</sup>(|ΣF<sub>y</sub>|/|ΣF<sub>x</sub>|), quadrant from signs.",
+   "Moment M = F × d (anticlockwise +). Couple: equal, opposite, parallel forces; moment F × a, same about every point; balanced only by a couple.",
+   "A force at A = the same force at B + a couple F × d.",
+   "Varignon: ΣM<sub>O</sub> = R × d; M<sub>O</sub> = x F<sub>y</sub> − y F<sub>x</sub>.",
+   "Non-concurrent resultant: R from ΣF<sub>x</sub>, ΣF<sub>y</sub>; position d = |ΣM<sub>O</sub>|/R; x-intercept = ΣM<sub>O</sub>/ΣF<sub>y</sub>. R = 0 with ΣM ≠ 0 gives a couple."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "Equilibrium: ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0, ΣM = 0 (three equations, three unknowns). Concurrent: two equations.",
+   "Equilibrant = equal, opposite and collinear to the resultant. Two forces in equilibrium: equal, opposite, collinear. Three non-parallel forces in equilibrium: concurrent.",
+   "FBD: isolate the body; show weight, loads and all reactions (smooth surface: normal; string: tension along it; roller: normal; hinge: H and V; fixed: H, V, M).",
+   "Lami: P/sin α = Q/sin β = R/sin γ, for exactly three coplanar concurrent forces in equilibrium (angle opposite each force between the other two).",
+   "Loads: point; UDL w kN/m (resultant wL at the middle); UVL triangular (½wL at L/3 from the larger end); couple; inclined (resolve).",
+   "Supports: roller 1, hinge 2, fixed 3 reactions. Beams: simply supported, cantilever, overhanging (determinate); propped cantilever, fixed, continuous (indeterminate).",
+   "Degree of indeterminacy = unknown reactions − 3 (propped cantilever 1, fixed beam 3, continuous on 3 supports 1).",
+   "Reactions: moments about one support give the other reaction; ΣF<sub>y</sub> gives the second; check with moments about the other support."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "Centre of gravity: point through which the whole weight acts; centroid: geometric centre of an area (coincides with the CG of a uniform lamina).",
+   "The centroid lies on every axis of symmetry; two axes of symmetry fix it at their intersection.",
+   "<span class=\"ov\">x</span> = ∫x dA/A, ȳ = ∫y dA/A (from Varignon's principle); for composites <span class=\"ov\">x</span> = ΣAx/ΣA, ȳ = ΣAy/ΣA; holes are negative areas.",
+   "Rectangle: (b/2, d/2). Triangle: h/3 from the base (strip length b(h − y)/h; ∫y dA = bh<sup>2</sup>/6). Circle: centre.",
+   "Semicircle: 4r/3π = 0.4244r from the diameter (sector element dA = ½r<sup>2</sup>dθ, centroid at (2r/3) sin θ). Quadrant: 4r/3π from both straight edges.",
+   "Areas: rectangle bd; triangle bh/2; circle πr<sup>2</sup>; semicircle πr<sup>2</sup>/2; quadrant πr<sup>2</sup>/4.",
+   "Procedure: choose axes, divide into parts, tabulate A, x, y, Ax, Ay; check that the centroid lies towards the larger part.",
+   "Results: T (100 × 20 + 20 × 100): 80 mm from the bottom; L 100 × 80 × 10: (21.47, 31.47) mm; channel 100 × 200 × 10: 28.68 mm from the web back."
+  ],
+  "mistakes": []
+ }
+]

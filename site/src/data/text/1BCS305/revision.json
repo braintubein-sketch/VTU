@@ -1,0 +1,122 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Data structure: organization of data + relations + operations. ADT: what the operations do, not how.",
+   "Primitive: int, float, char, pointer. Non-primitive: linear (array, list, stack, queue) and non-linear (tree, graph).",
+   "<code>&amp;</code> gives the address, <code>*</code> gives the object. NULL points to nothing.",
+   "malloc: bytes, not initialized. calloc: n objects, set to 0. realloc: new size. free: give back.",
+   "Address of list[i] = base + i × size of one element.",
+   "Two-dimensional array at run time: an array of row pointers and one array for each row.",
+   "Structure: own memory for every member. Union: shared memory, one active member.",
+   "Self-referential structure: has a pointer to its own type.",
+   "Polynomial: coefficients in an array, or &lt;coef, expon&gt; terms in a global array with start and finish. padd is O(m + n).",
+   "Sparse matrix: triples &lt;row, col, value&gt; ordered by rows; a[0] = rows, columns, number of elements.",
+   "Fast transpose: rowTerms, startingPos[i] = startingPos[i − 1] + rowTerms[i − 1]; O(columns + elements)."
+  ],
+  "mistakes": [
+   "<code>*p</code> must not be used before p has a valid address. Always set or allocate the pointer first.",
+   "The result of <code>malloc</code>, <code>calloc</code> and <code>realloc</code> must be tested for NULL.",
+   "Write <code>malloc(n * sizeof(int))</code>, not <code>malloc(n)</code>. The argument is the number of bytes.",
+   "A two-dimensional array made with <code>malloc</code> is freed in the opposite order: first the rows, then the array of pointers.",
+   "Structures cannot be compared with <code>==</code>. Compare them member by member.",
+   "In the triple form a[0] does not hold an element. It holds the numbers of rows, columns and nonzero elements.",
+   "Exchanging row and col in every triple is not the transpose yet: the triples must also be in the order of rows."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Stack: LIFO. push and pop at the top. Empty: top = −1. Full: top = MAX_STACK_SIZE − 1.",
+   "Dynamic stack: double the capacity with realloc; O(1) for each push on the average.",
+   "System stack: a frame with return address, parameters and local variables for every call.",
+   "Infix: a + b. Prefix (Polish): + a b. Postfix (reverse Polish): a b +.",
+   "Infix to postfix: operands to the output, operators to the stack, pop while isp[top] &gt;= icp[new].",
+   "Left bracket: icp = 20, isp = 0. Right bracket: pop down to the left bracket.",
+   "Postfix evaluation: push operands; at an operator pop op2, then op1, push op1 operator op2.",
+   "Queue: FIFO. Insert at the rear, delete at the front. Empty: front = rear.",
+   "Drawback of the simple queue: free places at the beginning are not used. Solution: circular queue."
+  ],
+  "mistakes": [
+   "In <code>pop</code> the first operand taken from the stack is the <b>right</b> operand. For − and / the order matters.",
+   "An operator with an <b>equal</b> precedence in the stack is also popped (for left-associative operators). a − b − c becomes a b − c −, not a b c − −.",
+   "Brackets are never written in the postfix expression.",
+   "Test for underflow before <code>pop</code> and for overflow before <code>push</code>.",
+   "In the queue of this module front is one <b>less</b> than the index of the first element.",
+   "A stack has one variable top; a queue needs two variables, front and rear."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Circular queue: rear = (rear + 1) % size, front = (front + 1) % size. Empty: front == rear. Full: (rear + 1) % size == front.",
+   "Dynamic circular queue: new array of double size, copy the two segments, front = 2 × capacity − 1, rear = capacity − 2.",
+   "n stacks in one array: boundary[i], top[i]; empty if they are equal, full if top[i] == boundary[i + 1].",
+   "Chain: nodes with data and link; the last link is NULL; the list is known by first.",
+   "Insertion after x: temp-&gt;link = x-&gt;link; x-&gt;link = temp. Deletion: trail-&gt;link = x-&gt;link; free(x).",
+   "Linked stack: push and pop at the first node. Linked queue: add at rear, delete at front. All O(1).",
+   "Invert: trail = middle, middle = lead, lead = lead-&gt;link, middle-&gt;link = trail.",
+   "Circular list: last-&gt;link is the first node. Keep the pointer last.",
+   "Sparse matrix with lists: header nodes and entry nodes (row, col, value, down, right).",
+   "Doubly linked list: llink, data, rlink; ptr = ptr-&gt;llink-&gt;rlink = ptr-&gt;rlink-&gt;llink."
+  ],
+  "mistakes": [
+   "In the circular queue rear and front are moved with <code>% MAX_QUEUE_SIZE</code>. Forgetting the modulus leads outside the array.",
+   "front == rear means <b>empty</b>. Full is (rear + 1) % MAX_QUEUE_SIZE == front.",
+   "A circular queue of size n holds only n − 1 elements in this representation.",
+   "When a node is inserted, first set the link of the <b>new</b> node, and then the link of the node before it.",
+   "Save the pointer to the next node before <code>free</code>. A freed node must not be read.",
+   "A function that may change <code>first</code> needs the address of first (<code>listPointer *first</code>).",
+   "In a circular list there is no NULL at the end. A loop <code>while (p)</code> never stops."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "Tree: root + disjoint subtrees. Degree, leaf, parent, sibling, level (root = 1), height.",
+   "Binary tree: may be empty, at most two children, left and right are different.",
+   "Level i: at most 2<sup>i−1</sup> nodes. Depth k: at most 2<sup>k</sup> − 1 nodes. n<sub>0</sub> = n<sub>2</sub> + 1.",
+   "Array: parent ⌊i/2⌋, left child 2i, right child 2i + 1. Good for complete trees.",
+   "Linked: leftChild, data, rightChild; n + 1 NULL links.",
+   "Inorder L V R, preorder V L R, postorder L R V, level order with a queue.",
+   "Inorder + preorder (or postorder) gives a unique tree.",
+   "Threads: left NULL link → inorder predecessor; right NULL link → inorder successor; a header node.",
+   "BST: left smaller, right larger. Search, insertion and deletion are O(h).",
+   "Deletion: leaf, one child, two children (largest on the left or smallest on the right).",
+   "b<sub>n</sub> = Σ b<sub>i</sub>b<sub>n−i−1</sub> = (1/(n + 1)) · (2n)!/(n! n!): 1, 1, 2, 5, 14, 42."
+  ],
+  "mistakes": [
+   "In this book the root has <b>level 1</b>. Some books begin with level 0, and then the height differs by one.",
+   "A full binary tree of depth k has 2<sup>k</sup> − 1 nodes, not 2<sup>k</sup>.",
+   "In the array representation position 0 is not used. With the root at position 1, the children of i are 2i and 2i + 1.",
+   "Preorder and postorder together do not define a unique binary tree. The inorder sequence is needed.",
+   "In a threaded tree test the field leftThread or rightThread, not NULL: there are no NULL links any more.",
+   "When a node with two children is deleted from a BST, the node that gives its key must also be deleted.",
+   "In the BST the condition holds for <b>all</b> the keys of a subtree, not only for the children."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Graph G = (V, E). Undirected (u, v); directed &lt;u, v&gt;. Complete: n(n − 1)/2 edges. e = Σ degrees / 2.",
+   "Adjacency matrix: n<sup>2</sup> places. Adjacency lists: n + 2e. Multilists: one node for every edge.",
+   "DFS: recursion or stack, like preorder. BFS: queue, like level order. O(n + e) with lists, O(n<sup>2</sup>) with a matrix.",
+   "Spanning tree: all vertices, n − 1 edges. Articulation point: root with two or more children, or low(w) ≥ dfn(u).",
+   "Hash table: b buckets, s slots, α = n/(sb). Synonyms: same h(k). Collision: home bucket not empty. Overflow: home bucket full.",
+   "Hash functions: division, mid-square, folding (shift, boundary), digit analysis.",
+   "Open addressing: linear, quadratic, rehashing, random. Chaining: a list for every bucket.",
+   "Dynamic hashing with a directory: double the directory, split one bucket. Directoryless: q and r, split bucket q.",
+   "Priority queue: min or max element first. Double-ended: both.",
+   "Leftist tree: shortest(left) ≥ shortest(right). Insert and delete min use meld: O(log n)."
+  ],
+  "mistakes": [
+   "In the adjacency lists of an undirected graph every edge is stored <b>twice</b>, so there are 2e nodes.",
+   "Mark a vertex as visited <b>when it is added to the queue</b>, not when it is removed. Otherwise it may be added twice.",
+   "The DFS and BFS sequences depend on the order of the neighbours. State the order that you use.",
+   "A spanning tree of a graph with n vertices has n − 1 edges, not n.",
+   "A collision is not always an overflow: with s &gt; 1 slots the home bucket may still have a free slot.",
+   "In linear probing do not simply empty a bucket when a key is deleted. A later search would stop there too early.",
+   "In a leftist tree compare the values of <b>shortest</b>, not the heights or the keys, before you exchange the subtrees."
+  ]
+ }
+]

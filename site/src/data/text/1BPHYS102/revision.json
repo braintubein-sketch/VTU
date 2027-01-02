@@ -1,0 +1,79 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "de Broglie: λ = h/p = h/mv = h/√(2mE); electron through V volts: λ = 1.226/√V nm; thermal particle λ = h/√(3mkT).",
+   "Uncertainty: Δx Δp ≥ ħ/2, ΔE Δt ≥ ħ/2. Natural line width Δν ≥ 1/(4πΔt): finite lifetime broadens spectral lines. Electrons cannot exist in the nucleus.",
+   "Complementarity: wave and particle aspects are both needed but never seen in the same experiment.",
+   "Wave function ψ: complex; |ψ|<sup>2</sup> = probability density (Born); normalised ∫|ψ|<sup>2</sup>dx = 1; must be single-valued, finite, continuous (with continuous derivative), square-integrable.",
+   "Schrödinger (time-independent): d<sup>2</sup>ψ/dx<sup>2</sup> + (2m/ħ<sup>2</sup>)(E − V)ψ = 0, from ψ = A e<sup>i(kx − ωt)</sup>, k = p/ħ, p<sup>2</sup> = 2m(E − V).",
+   "Operators: p → −iħ d/dx; Hψ = Eψ. Eigenfunction: operator gives a constant times ψ. Expectation value ⟨A⟩ = ∫ψ*Aψ dx = average of many measurements.",
+   "Infinite well: E<sub>n</sub> = n<sup>2</sup>h<sup>2</sup>/8ma<sup>2</sup>, ψ<sub>n</sub> = √(2/a) sin(nπx/a); zero-point energy; (n − 1) nodes inside; ground-state peak at a/2.",
+   "3D box: E = (h<sup>2</sup>/8ma<sup>2</sup>)(n<sub>x</sub><sup>2</sup> + n<sub>y</sub><sup>2</sup> + n<sub>z</sub><sup>2</sup>); degeneracy; quantum wells, wires, dots.",
+   "Finite well: wave penetrates walls (decay constant α = √(2m(V<sub>0</sub> − E))/ħ); finite number of levels. Tunnelling T ≈ e<sup>−2αL</sup>: STM, tunnel diode, alpha decay, flash memory."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "Classical free electron theory: σ = ne<sup>2</sup>τ/m; fails for specific heat (predicts (3/2)R), ρ ∝ √T (observed ∝ T), σ vs valency, mean free path, susceptibility, Hall coefficient sign.",
+   "Scattering: phonons (ρ<sub>ph</sub> ∝ T) and impurities/defects (ρ<sub>i</sub> constant). Matthiessen's rule ρ = ρ<sub>ph</sub>(T) + ρ<sub>i</sub>; residual resistivity as T → 0.",
+   "Quantum free electron theory: quantised levels, Pauli principle, Fermi-Dirac statistics, constant potential.",
+   "Density of states g(E) = (8√2πm<sup>3/2</sup>/h<sup>3</sup>) E<sup>1/2</sup>. Fermi factor f(E) = 1/(e<sup>(E − E<sub>F</sub>)/kT</sup> + 1): step at 0 K; f(E<sub>F</sub>) = 1/2 at any T; smeared over a few kT.",
+   "n = (16√2πm<sup>3/2</sup>/3h<sup>3</sup>) E<sub>F</sub><sup>3/2</sup>; E<sub>F</sub> = (h<sup>2</sup>/8m)(3n/π)<sup>2/3</sup>; T<sub>F</sub> = E<sub>F</sub>/k. Copper: E<sub>F</sub> ≈ 7 eV.",
+   "Conductivity σ = ne<sup>2</sup>τ/m*. Success: small electronic specific heat, ρ ∝ T, large mean free path.",
+   "Intrinsic: n = N<sub>c</sub> e<sup>−(E<sub>c</sub> − E<sub>F</sub>)/kT</sup>, N<sub>c</sub> = 2(2πm<sub>e</sub>*kT/h<sup>2</sup>)<sup>3/2</sup>; E<sub>F</sub> = (E<sub>c</sub> + E<sub>v</sub>)/2 + (3/4)kT ln(m<sub>h</sub>*/m<sub>e</sub>*) ≈ mid-gap; n<sub>i</sub> = √(N<sub>c</sub>N<sub>v</sub>) e<sup>−E<sub>g</sub>/2kT</sup>.",
+   "Extrinsic: n-type n ≈ N<sub>D</sub>, E<sub>F</sub> near E<sub>c</sub>; p-type p ≈ N<sub>A</sub>, E<sub>F</sub> near E<sub>v</sub>; np = n<sub>i</sub><sup>2</sup>.",
+   "Hall effect: E<sub>H</sub> = vB; R<sub>H</sub> = 1/(nq) (negative for electrons); V<sub>H</sub> = IB/(nqt); gives carrier type, n = 1/(R<sub>H</sub>e), μ = σR<sub>H</sub>."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Superconductivity: zero resistance below T<sub>c</sub> (Onnes, Hg, 4.2 K). Persistent currents flow for years in a ring.",
+   "Meissner effect: flux expulsion below T<sub>c</sub>; B = 0, χ = −1 (perfect diamagnet); more than perfect conductivity.",
+   "Critical field H<sub>c</sub>(T) = H<sub>c</sub>(0)[1 − (T/T<sub>c</sub>)<sup>2</sup>]. Silsbee: I<sub>c</sub> = 2πrH<sub>c</sub> from Ampere's law.",
+   "Cooper pair: phonon-mediated attraction; (k↑, −k↓); boson; coherence length ξ; isotope effect T<sub>c</sub> ∝ M<sup>−1/2</sup>.",
+   "Two-fluid model: n<sub>s</sub>/n = 1 − (T/T<sub>c</sub>)<sup>4</sup>; superelectrons short-circuit normal electrons.",
+   "BCS: phase-coherent condensate of pairs; gap 2Δ(0) ≈ 3.52kT<sub>c</sub>. Limitations: cuprates, unconventional pairing, strong coupling.",
+   "Weak electron-phonon coupling (Cu, Ag, Au): good conductors, not superconductors. Strong coupling (Pb, Hg, Nb): superconductors.",
+   "Type I: one H<sub>c</sub>, complete Meissner, pure metals. Type II: H<sub>c1</sub>, H<sub>c2</sub>, vortex (mixed) state; vortices carry Φ<sub>0</sub> with normal cores; B<sub>c2</sub> = Φ<sub>0</sub>/(2πξ<sup>2</sup>).",
+   "Andreev reflection: electron in → Cooper pair into S, hole reflected; 2e transferred.",
+   "Josephson: DC I = I<sub>c</sub> sin δ at V = 0; AC f = 2eV/h (483.6 MHz/μV). Flux quantum Φ<sub>0</sub> = h/2e = 2.07 × 10<sup>−15</sup> Wb.",
+   "DC SQUID: two junctions in a loop, current oscillates with period Φ<sub>0</sub>. RF SQUID: one junction + tank circuit. Detect about 10<sup>−15</sup> T."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "Three processes: absorption B<sub>12</sub>ρN<sub>1</sub>, spontaneous emission A<sub>21</sub>N<sub>2</sub>, stimulated emission B<sub>21</sub>ρN<sub>2</sub> (identical photon).",
+   "Equilibrium + Boltzmann + Planck ⇒ B<sub>12</sub> = B<sub>21</sub>, A<sub>21</sub>/B<sub>21</sub> = 8πhν<sup>3</sup>/c<sup>3</sup>; ρ = (A<sub>21</sub>/B<sub>21</sub>)/(e<sup>hν/kT</sup> − 1).",
+   "Lasing needs population inversion, pumping, metastable state, optical resonator, gain greater than loss.",
+   "Laser types: solid (ruby, Nd:YAG), gas (He-Ne, CO<sub>2</sub>), dye, semiconductor, fibre.",
+   "Diode laser: heavily doped p-n junction, forward bias, recombination, cleaved facets as mirrors, threshold current; λ = hc/E<sub>g</sub> (GaAs ≈ 868 nm).",
+   "Weak coherent pulses: attenuate a laser to μ ≪ 1 photon per pulse; Poisson P(n) = e<sup>−μ</sup>μ<sup>n</sup>/n!.",
+   "Pockels: Δn ∝ E (LiNbO<sub>3</sub>, KDP). Kerr: Δn ∝ E<sup>2</sup> (liquids, glasses). Used in modulators, Q-switches.",
+   "SPAD: Geiger-mode avalanche, quenching, dead time, dark counts. SNSPD: superconducting nanowire hotspot, above 90% efficiency, low jitter, cryogenic.",
+   "Fibre: NA = √(n<sub>1</sub><sup>2</sup> − n<sub>2</sub><sup>2</sup>) = sin θ<sub>0</sub> ≈ n<sub>1</sub>√(2Δ); V = (2πa/λ)NA; single-mode if V &lt; 2.405; modes ≈ V<sup>2</sup>/2 (step), V<sup>2</sup>/4 (graded). Loss α = (10/L) log(P<sub>in</sub>/P<sub>out</sub>); absorption, scattering (∝ 1/λ<sup>4</sup>), bending, connectors.",
+   "MZI: two beam splitters + mirrors; I<sub>1</sub> = I<sub>0</sub>cos<sup>2</sup>(Δφ/2); modulators, sensors, single-photon interference."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "Moore's law: transistor count doubles about every 2 years; VLSI limits: atomic size, tunnelling leakage, heat, lithography, cost.",
+   "Bit: 0 or 1. Qubit: α|0⟩ + β|1⟩, |α|<sup>2</sup> + |β|<sup>2</sup> = 1; measurement gives 0 or 1 with probabilities |α|<sup>2</sup>, |β|<sup>2</sup> and collapses the state. No-cloning; decoherence.",
+   "Dirac notation: ket = column, bra = conjugate row, ⟨φ|ψ⟩ = overlap; |0⟩ = (1, 0)<sup>T</sup>, |1⟩ = (0, 1)<sup>T</sup>; |00⟩ ... |11⟩ are 4-vectors.",
+   "Bloch sphere: |ψ⟩ = cos(θ/2)|0⟩ + e<sup>iφ</sup>sin(θ/2)|1⟩; |0⟩ north, |1⟩ south, |±⟩ on ±x; gates are rotations.",
+   "Qubit types: superconducting, trapped ion, photonic, spin, NV centre, neutral atom, topological.",
+   "LC oscillator: equal spacing ħω, cannot isolate 2 levels; Josephson junction gives anharmonicity. Charge qubit: Cooper-pair box, E<sub>C</sub> ≫ E<sub>J</sub>, gate voltage; transmon E<sub>J</sub>/E<sub>C</sub> ≫ 1.",
+   "Gates are unitary: X = [0 1; 1 0], Y = [0 −i; i 0], Z = [1 0; 0 −1], S = diag(1, i), T = diag(1, e<sup>iπ/4</sup>), H = (1/√2)[1 1; 1 −1]. T<sup>2</sup> = S, S<sup>2</sup> = Z, HZH = X, HXH = Z.",
+   "CNOT flips target when control is |1⟩. Entangled if not a product (ad ≠ bc). Bell states (|00⟩ ± |11⟩)/√2, (|01⟩ ± |10⟩)/√2; made by H then CNOT."
+  ],
+  "mistakes": []
+ }
+]

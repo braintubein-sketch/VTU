@@ -1,0 +1,72 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Partial derivative ∂z/∂x: differentiate with respect to x keeping y constant (slope of the surface in the x-direction). Mixed partials are equal when continuous: f<sub>xy</sub> = f<sub>yx</sub>.",
+   "Laplace's equation u<sub>xx</sub> + u<sub>yy</sub> = 0: satisfied by log(x<sup>2</sup> + y<sup>2</sup>), e<sup>x</sup>(x cos y − y sin y); in 3D by (x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>)<sup>−1/2</sup>.",
+   "Total differential du = u<sub>x</sub> dx + u<sub>y</sub> dy (used for errors). Total derivative du/dt = u<sub>x</sub> (dx/dt) + u<sub>y</sub> (dy/dt).",
+   "Implicit function f(x, y) = c: dy/dx = −f<sub>x</sub>/f<sub>y</sub>.",
+   "Composite function: ∂u/∂r = u<sub>x</sub> x<sub>r</sub> + u<sub>y</sub> y<sub>r</sub>; follow every path in the dependency diagram. u = f(x − y, y − z, z − x) ⇒ u<sub>x</sub> + u<sub>y</sub> + u<sub>z</sub> = 0.",
+   "Jacobian ∂(u, v)/∂(x, y) = u<sub>x</sub>v<sub>y</sub> − u<sub>y</sub>v<sub>x</sub>. Polar: r. Spherical: r<sup>2</sup> sin θ. JJ' = 1; chain rule; J = 0 ⇔ functional dependence.",
+   "Taylor: f(a + h, b + k) = f + (hf<sub>x</sub> + kf<sub>y</sub>) + (1/2!)(h<sup>2</sup>f<sub>xx</sub> + 2hkf<sub>xy</sub> + k<sup>2</sup>f<sub>yy</sub>) + ...; Maclaurin: about (0, 0).",
+   "Maxima/minima: solve f<sub>x</sub> = f<sub>y</sub> = 0; r = f<sub>xx</sub>, s = f<sub>xy</sub>, t = f<sub>yy</sub>. rt − s<sup>2</sup> &gt; 0: max if r &lt; 0, min if r &gt; 0. rt − s<sup>2</sup> &lt; 0: saddle. rt − s<sup>2</sup> = 0: doubtful."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "∇ = i ∂/∂x + j ∂/∂y + k ∂/∂z. grad φ = ∇φ (vector); div F = ∇ · F (scalar); curl F = ∇ × F (vector).",
+   "∇φ points in the direction of fastest increase; |∇φ| = maximum directional derivative; ∇φ is normal to φ = c; unit normal n = ∇φ/|∇φ|.",
+   "Directional derivative D<sub>a</sub>φ = ∇φ · a/|a|. Angle between surfaces: cos θ = ∇φ<sub>1</sub> · ∇φ<sub>2</sub> / (|∇φ<sub>1</sub>| |∇φ<sub>2</sub>|).",
+   "div F = net outflow per unit volume (source/sink); div F = 0 ⇒ solenoidal (incompressible).",
+   "curl F = rotation; curl v = 2ω for rigid rotation; curl F = 0 ⇒ irrotational ⇒ F = ∇φ (scalar potential). curl grad φ = 0; div curl F = 0.",
+   "Polar: x = r cos θ, y = r sin θ; r = √(x<sup>2</sup> + y<sup>2</sup>), θ = tan<sup>−1</sup>(y/x). Curves: circle, cardioid, lemniscate, rose, spiral. tan ψ = r dθ/dr; cardioid r = a(1 − cos θ) gives ψ = θ/2.",
+   "Curvilinear: h<sub>i</sub> = |∂r/∂u<sub>i</sub>|, e<sub>i</sub> = (1/h<sub>i</sub>) ∂r/∂u<sub>i</sub>, orthogonal if e<sub>i</sub> · e<sub>j</sub> = 0; dV = h<sub>1</sub>h<sub>2</sub>h<sub>3</sub> du<sub>1</sub>du<sub>2</sub>du<sub>3</sub>.",
+   "Cylindrical (ρ, φ, z): h = 1, ρ, 1; dV = ρ dρ dφ dz. Spherical (r, θ, φ): h = 1, r, r sin θ; dV = r<sup>2</sup> sin θ dr dθ dφ. Both orthogonal."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Elementary row operations: R<sub>i</sub> ↔ R<sub>j</sub>, R<sub>i</sub> → kR<sub>i</sub> (k ≠ 0), R<sub>i</sub> → R<sub>i</sub> + kR<sub>j</sub>; they preserve rank and solutions.",
+   "Echelon form: zero rows at the bottom, each leading entry to the right of the one above, zeros below pivots. Rank = number of non-zero rows in echelon form.",
+   "AX = B: ρ(A) ≠ ρ([A : B]) ⇒ no solution; ρ(A) = ρ([A : B]) = n ⇒ unique; = r &lt; n ⇒ infinitely many (n − r free parameters). AX = 0: non-trivial solutions iff ρ(A) &lt; n.",
+   "Gauss elimination: reduce to upper triangular, back substitute. Gauss-Jordan: reduce to identity, read the answer; also gives A<sup>−1</sup>.",
+   "Traffic flow: inflow = outflow at every intersection; free parameters describe possible flows; flows must be ≥ 0.",
+   "Eigen: AX = λX, X ≠ 0; |A − λI| = 0. 3 × 3: λ<sup>3</sup> − (trace)λ<sup>2</sup> + (sum of principal minors)λ − |A| = 0.",
+   "Properties: Σλ = trace, Πλ = |A|; triangular ⇒ diagonal entries; A<sup>−1</sup> ⇒ 1/λ; A<sup>k</sup> ⇒ λ<sup>k</sup>; symmetric ⇒ real λ, orthogonal eigenvectors.",
+   "Diagonalization: P (modal matrix, eigenvector columns), P<sup>−1</sup>AP = D; A<sup>k</sup> = PD<sup>k</sup>P<sup>−1</sup>; symmetric: N<sup>T</sup>AN = D with orthonormal N."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "Vector space: closed under addition and scalar multiplication + 8 axioms (A1-A4, M1-M4). Examples: R<sup>n</sup>, P<sub>n</sub>(t), M<sub>m,n</sub>, F(X), C[a, b].",
+   "Subspace test: 0 ∈ W, closed under + and scalar multiplication (au + bv ∈ W). Null space of A is a subspace; solutions of AX = B (B ≠ 0) are not.",
+   "Linear combination: v = Σ a<sub>i</sub>u<sub>i</sub>; decide by solving a linear system. Span(S) = all combinations; always a subspace.",
+   "Dependent if Σ a<sub>i</sub>v<sub>i</sub> = 0 with some a<sub>i</sub> ≠ 0. n vectors in R<sup>n</sup> independent iff det ≠ 0; more than n vectors in R<sup>n</sup> are dependent.",
+   "Basis = independent + spanning. dim R<sup>n</sup> = n, dim P<sub>n</sub> = n + 1, dim M<sub>m,n</sub> = mn.",
+   "Row space basis: non-zero rows of echelon form. Column space basis: pivot columns of A. dim row space = dim column space = rank; rank + nullity = n.",
+   "Coordinates [v]<sub>S</sub>: unique coefficients relative to an ordered basis.",
+   "Inner product: linear, symmetric, positive. ‖v‖ = √⟨v, v⟩; cos θ = ⟨u, v⟩/(‖u‖‖v‖). Orthogonal: ⟨u, v⟩ = 0. Orthogonal basis coefficients ⟨v, u<sub>i</sub>⟩/⟨u<sub>i</sub>, u<sub>i</sub>⟩. Gram-Schmidt orthogonalises a basis."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "F : V → U is linear if F(av + bw) = aF(v) + bF(w). Then F(0) = 0; if F(0) ≠ 0, F is not linear.",
+   "Examples: matrix maps AX, projections, rotations, derivative, integral. Non-examples: translations, squares, products of variables.",
+   "A linear map is fixed by the images of a basis: write v in the basis and apply linearity.",
+   "Ker F = {v : F(v) = 0} ⊂ V and Im F ⊂ U are subspaces. For AX: image = column space, kernel = null space.",
+   "Algebra: F + G, kF, G ∘ F are linear; Hom(V, U) is a vector space of dimension mn; composition is not commutative; [G ∘ F] = [G][F].",
+   "Matrix of T relative to S: columns are [T(u<sub>j</sub>)]<sub>S</sub>; [T][v] = [T(v)]. Standard basis: columns T(e<sub>j</sub>). Change of basis: [T]<sub>S</sub> = P<sup>−1</sup>AP (same trace and determinant).",
+   "Non-singular: Ker F = {0} ⇔ one-to-one. If dim V = dim U: non-singular ⇔ onto ⇔ invertible (det ≠ 0 for matrices).",
+   "Rank F = dim Im F, nullity F = dim Ker F. Rank-Nullity: dim V = rank + nullity."
+  ],
+  "mistakes": []
+ }
+]

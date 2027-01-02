@@ -1,0 +1,97 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "<b>A</b>·<b>B</b> = AB cos θ is a scalar; <b>A</b> × <b>B</b> = AB sin θ <b>a</b><sub>N</sub> is a vector.",
+   "Volume elements: dx dy dz; ρ dρ dφ dz; r² sin θ dr dθ dφ.",
+   "Gradient: greatest rate of increase. Divergence: outward flux per unit volume. Curl: circulation per unit area.",
+   "Coulomb's law: <b>F</b> = Q<sub>1</sub>Q<sub>2</sub><b>a</b><sub>12</sub>/(4πε<sub>0</sub>R²), with 1/(4πε<sub>0</sub>) = 9 × 10⁹.",
+   "<b>E</b> = <b>F</b>/Q. Point 1/r², line 1/ρ, sheet constant.",
+   "Line: E = ρ<sub>L</sub>/(2πε<sub>0</sub>ρ). Sheet: E = ρ<sub>s</sub>/(2ε<sub>0</sub>). Between ±ρ<sub>s</sub> sheets: E = ρ<sub>s</sub>/ε<sub>0</sub>.",
+   "<b>D</b> = ε<b>E</b>. The flux from a charge Q is Q coulomb in any medium."
+  ],
+  "mistakes": [
+   "Using R in place of the unit vector. The direction is <b>R</b>/R, so with <b>R</b> in the numerator the denominator has R³.",
+   "Taking the vector from the field point to the charge. <b>R</b> always goes from the source to the field point.",
+   "Using the full distance r for a line charge. The distance ρ is measured normal to the line.",
+   "Forgetting the factor ρ or r² sin θ in the volume element when the total charge is found.",
+   "Adding the magnitudes of the fields. Fields add as vectors, component by component."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Gauss's law: ψ = ∮<b>D</b>·d<b>S</b> = Q enclosed.",
+   "Coaxial cable: D = aρ<sub>s</sub>/ρ between the conductors, zero outside.",
+   "Uniform sphere: D = ρ<sub>v</sub>r/3 inside, ρ<sub>v</sub>a³/(3r²) outside.",
+   "Point form: ∇·<b>D</b> = ρ<sub>v</sub>, Maxwell's first equation.",
+   "Divergence theorem: ∮<b>D</b>·d<b>S</b> = ∫∇·<b>D</b> dv.",
+   "Work: W = −Q∫<b>E</b>·d<b>L</b> from the start to the end; zero for a closed path.",
+   "Continuity: ∇·<b>J</b> = −∂ρ<sub>v</sub>/∂t; for steady current ∇·<b>J</b> = 0."
+  ],
+  "mistakes": [
+   "Counting a charge outside the closed surface. Only the charge inside gives a net flux.",
+   "Using the whole charge of a sphere for a point inside it. Only the charge within the radius r counts.",
+   "Forgetting the factor ρ or r² inside the derivative in cylindrical and spherical divergence.",
+   "Leaving out the minus sign in W = −Q∫<b>E</b>·d<b>L</b>.",
+   "Missing a face of the box when the divergence theorem is checked. The outward normal of the face x = 0 is −<b>a</b><sub>x</sub>."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Poisson: ∇²V = −ρ<sub>v</sub>/ε. Laplace: ∇²V = 0 in a charge-free region.",
+   "Parallel plates: V linear, C = εS/d. Coaxial: C = 2πεL/ln(b/a). Spheres: C = 4πε/(1/a − 1/b).",
+   "Biot–Savart: d<b>H</b> = I d<b>L</b> × <b>a</b><sub>R</sub>/(4πR²).",
+   "Long wire I/(2πρ); loop centre I/(2a); solenoid NI/d; toroid NI/(2πρ); sheet K/2.",
+   "Ampere: ∮<b>H</b>·d<b>L</b> = I enclosed; point form ∇×<b>H</b> = <b>J</b>.",
+   "Stokes: ∮<b>H</b>·d<b>L</b> = ∫(∇×<b>H</b>)·d<b>S</b>.",
+   "<b>B</b> = μ<b>H</b>, Φ = ∫<b>B</b>·d<b>S</b>, ∇·<b>B</b> = 0."
+  ],
+  "mistakes": [
+   "Leaving out the ρ or r² inside the derivative in Laplace's equation for cylinders and spheres.",
+   "Forgetting the minus sign in <b>E</b> = −∇V.",
+   "Using the total current for a path inside a conductor. Only the current inside the path counts.",
+   "Using H = I/(2πρ) for a short wire. It is only for a very long one; use the sines of the end angles for a finite length.",
+   "Going round the path in the wrong direction. The thumb of the right hand shows the current and the fingers show the path."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "Lorentz force: <b>F</b> = Q(<b>E</b> + <b>v</b> × <b>B</b>). The magnetic force does no work.",
+   "Path of a charge in B: r = mv/(QB), f = QB/(2πm).",
+   "Conductor: <b>F</b> = I<b>L</b> × <b>B</b>. Loop: <b>T</b> = <b>m</b> × <b>B</b>, m = NIS.",
+   "Parallel conductors: F/L = μ<sub>0</sub>I<sub>1</sub>I<sub>2</sub>/(2πd); same direction attracts.",
+   "<b>B</b> = μ<sub>0</sub>(<b>H</b> + <b>M</b>), <b>M</b> = χ<sub>m</sub><b>H</b>, μ<sub>r</sub> = 1 + χ<sub>m</sub>.",
+   "Boundary: B<sub>N</sub> is continuous; H<sub>t</sub> is continuous when K = 0; tan θ<sub>1</sub>/tan θ<sub>2</sub> = μ<sub>1</sub>/μ<sub>2</sub>.",
+   "Magnetic circuit: NI = Φℛ, ℛ = l/(μS)."
+  ],
+  "mistakes": [
+   "Changing the order in <b>v</b> × <b>B</b>. <b>B</b> × <b>v</b> gives the opposite direction.",
+   "Forgetting the sign of the charge. An electron moves the other way from a positive charge.",
+   "Multiplying the tangential B by the wrong ratio. B<sub>t2</sub> = (μ<sub>2</sub>/μ<sub>1</sub>)B<sub>t1</sub>, but H<sub>t</sub> stays the same.",
+   "Taking 1 cm² as 10<sup>−2</sup> m². It is 10<sup>−4</sup> m².",
+   "Using the total length for the iron when there is an air gap. The gap has its own reluctance."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Faraday: emf = −N dΦ/dt; point form ∇×<b>E</b> = −∂<b>B</b>/∂t; motional emf = Blv.",
+   "Displacement current density: <b>J</b><sub>d</sub> = ∂<b>D</b>/∂t; the ratio J<sub>c</sub>/J<sub>d</sub> = σ/(ωε).",
+   "Four Maxwell equations: ∇·<b>D</b> = ρ<sub>v</sub>, ∇·<b>B</b> = 0, ∇×<b>E</b> = −∂<b>B</b>/∂t, ∇×<b>H</b> = <b>J</b> + ∂<b>D</b>/∂t.",
+   "Free space: v = 1/√(μ<sub>0</sub>ε<sub>0</sub>) = 3 × 10⁸ m/s, η<sub>0</sub> = 377 Ω, β = ω/c.",
+   "<b>E</b>, <b>H</b> and the direction of travel are at right angles to each other.",
+   "Poynting vector: <b>P</b> = <b>E</b> × <b>H</b>; P<sub>av</sub> = E<sub>0</sub>²/(2η).",
+   "Skin depth: δ = 1/√(πfμσ)."
+  ],
+  "mistakes": [
+   "Leaving out the minus sign in Faraday's law. It is Lenz's law.",
+   "Forgetting the number of turns N in the emf of a coil.",
+   "Taking peak values as average power. P<sub>av</sub> = E<sub>0</sub>²/(2η) already has the factor ½ for a peak value.",
+   "Using 377 Ω in a dielectric. There η = 377√(μ<sub>r</sub>/ε<sub>r</sub>).",
+   "Using δ = 1/√(πfμσ) for a poor conductor. First check that σ/(ωε) is much more than 1."
+  ]
+ }
+]

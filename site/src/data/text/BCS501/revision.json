@@ -1,0 +1,139 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Software = instructions + data structures + documents. It is engineered, does not wear out, and is mostly custom built.",
+   "WebApps: network intensive, concurrent, unpredictable load, performance, availability, data driven, content sensitive, evolving, immediacy, security, aesthetics.",
+   "Layers from the bottom: quality focus, process, methods, tools.",
+   "Framework activities: communication, planning, modeling, construction, deployment.",
+   "Umbrella activities: tracking, risk, quality assurance, reviews, measurement, configuration, reuse, work products.",
+   "Polya: understand, plan, carry out, examine. Hooker: seven principles.",
+   "Myths: management, customer, practitioner. Adding people to a late project makes it later.",
+   "Process flows: linear, iterative, evolutionary, parallel.",
+   "Waterfall: sequential. V-model: tests matched with early work. Incremental: core product first.",
+   "Prototyping: unclear requirements. Spiral: risk driven. Concurrent: activities in states.",
+   "Specialized: component-based, formal methods, aspect-oriented.",
+   "Unified Process: inception, elaboration, construction, transition, production.",
+   "PSP for one engineer, TSP for a self-directed team."
+  ],
+  "mistakes": [
+   "Saying that software wears out. It does not wear out; it deteriorates because of changes.",
+   "Writing only \"program\" as the definition of software. Data structures and documents are also parts.",
+   "Mixing up framework activities (five) and umbrella activities (they run through the whole project).",
+   "Drawing the software layers in the wrong order. Quality focus is at the bottom and tools are at the top.",
+   "Saying that a prototype is the final product. Its purpose is to find the requirements.",
+   "Describing the spiral model without the word risk. Risk analysis in every circle is its main feature.",
+   "Saying that the incremental model delivers the software only at the end. Every increment is a working product."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Seven tasks: inception, elicitation, elaboration, negotiation, specification, validation, management.",
+   "Groundwork: stakeholders, viewpoints, collaboration, first (context-free) questions.",
+   "QFD: normal, expected, exciting requirements.",
+   "Use case: a story of how an actor uses the system. Primary and secondary actors.",
+   "Four elements of the model: scenario-based, class-based, behavioral, flow-oriented.",
+   "Negotiation aims at win–win. Validation looks for inconsistency, omission and ambiguity.",
+   "Analysis model: what and not how; a bridge between the system description and the design.",
+   "Activity diagram: flow with decisions and parallel bars. Swimlane: the same with responsibility.",
+   "Data model: data objects, attributes, relationships, cardinality, modality.",
+   "Classes: grammatical parse, six selection characteristics, attributes, operations, CRC cards.",
+   "Entity, boundary and controller classes. Association and dependency. Packages.",
+   "DFD: level 0, level 1, balancing. CSPEC and PSPEC.",
+   "Behavior: events, state diagram (one class), sequence diagram (many objects in time)."
+  ],
+  "mistakes": [
+   "Writing only elicitation as requirements engineering. There are seven tasks, and management continues during the whole life.",
+   "Mixing up normal, expected and exciting requirements. Expected requirements are the ones that the customer does not state.",
+   "Treating an actor as a person. An actor is a role, and it can be a device or another system.",
+   "Giving operations to a data object. A data object has only attributes; a class has both.",
+   "Drawing a level 1 DFD whose outside arrows differ from level 0. The levels must be balanced.",
+   "Joining two data stores, or a data store and an external entity, directly. Data must pass through a process.",
+   "Mixing up activity and swimlane diagrams. Only the swimlane diagram shows who does each activity.",
+   "Writing requirements that cannot be tested, such as \"user friendly\" or \"fast\"."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Agility: quick and effective response to change. Manifesto: people, working software, customer, change.",
+   "Twelve principles: early delivery, welcome change, daily work together, simplicity, self-organizing teams …",
+   "The agile cost-of-change curve is flatter than the conventional one.",
+   "Three assumptions: requirements are hard to predict, design and construction are interleaved, steps are not predictable.",
+   "XP values: communication, simplicity, feedback, courage, respect.",
+   "XP activities: planning (stories, velocity), design (CRC, spike, refactoring), coding (pairs, tests first), testing.",
+   "Industrial XP: six new practices.",
+   "Scrum: backlog, sprint, daily meeting, demo. ASD: speculation, collaboration, learning.",
+   "DSDM: 80 percent rule. Crystal: a family. FDD: features of two weeks or less. LSD: remove waste. AM: travel light. AUP: serial in the large, iterative in the small.",
+   "Core principles: eight for the process and eight for practice.",
+   "Communication 10, planning 10, modeling, construction (coding and testing) and deployment 5 principles.",
+   "Testing: traceable, planned early, Pareto, small to large, exhaustive testing impossible."
+  ],
+  "mistakes": [
+   "Saying that agile means \"no documents and no plan\". Agile teams plan and document, but only as much as is useful.",
+   "Writing that changes are accepted during a sprint. In Scrum the work of a running sprint is not changed.",
+   "Mixing up unit tests and acceptance tests. Developers write unit tests; the customer specifies acceptance tests.",
+   "Describing refactoring as adding new features. Refactoring improves the internal structure and keeps the behaviour.",
+   "Mixing up the XP values (five) and the XP framework activities (four).",
+   "Drawing the agile cost curve as zero. The cost still rises, but slowly.",
+   "Saying that testing proves the software has no errors. It can only show errors that exist."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "SPM: planning, monitoring and control. A project is non-routine, planned, with objectives, time and limited resources.",
+   "Software projects differ: invisibility, complexity, conformity, flexibility.",
+   "Three processes: feasibility study, planning, execution.",
+   "Method = way of working; plan = method with dates, people, resources.",
+   "Categories: compulsory or voluntary users, information or embedded, product or service, outsourced, objective- or product-driven.",
+   "Stakeholders: in the team, in the organization, outside. Theory W: all win.",
+   "Objectives: SMART, project authority, sub-objectives, measures of effectiveness.",
+   "Business case: benefits must be higher than costs. Project objectives and business objectives.",
+   "Management: planning, organizing, staffing, directing, monitoring, controlling, innovating, representing.",
+   "Control cycle: data, information, comparison, decision, action.",
+   "Life cycle: initiation (W5HH, bidding), planning, execution, closure.",
+   "ROI = average annual profit/investment × 100. PV = value/(1 + r)<sup>t</sup>. NPV = sum of PVs. IRR: NPV = 0.",
+   "Risk: matrix, risk premium, expected value, risk profile, decision tree."
+  ],
+  "mistakes": [
+   "Writing only time and cost as project success. The business objectives (benefits higher than costs) also matter.",
+   "Mixing up a method and a plan. A plan has dates, people and resources.",
+   "Taking year 0 as year 1 in the NPV. The initial investment is at year 0 and its factor is 1.",
+   "Forgetting to subtract the initial investment in the NPV.",
+   "Using the total profit instead of the average annual profit in the ROI.",
+   "Saying that the payback method considers the whole life. It ignores everything after the payback point.",
+   "Choosing a project by IRR alone. The size of the return is not seen in a percentage.",
+   "Giving probabilities in a decision tree that do not add up to 1."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Quality in planning: Step Wise steps 1, 2, 3, 4 and 8.",
+   "Importance: criticality, intangibility, accumulating errors.",
+   "Requirements: functional (what), resource (how much), quality (how well).",
+   "Specification: scale, test, minimally acceptable, target range, now.",
+   "Reliability: availability, MTBF, failure on demand, support activity.",
+   "Garvin: 8 dimensions. McCall: 11 factors in operation, revision, transition. Boehm: as-is utility, maintainability, portability. Dromey: 4 properties.",
+   "ISO 9126: functionality, reliability, usability, efficiency, maintainability, portability.",
+   "Process steps: entry, implementation and exit requirements. ISO 9001, CMMI, ISO 15504.",
+   "Estimation factors: complexity, size, structural uncertainty, history.",
+   "S = (opt + 4 likely + pess)/6. FP = count × [0.65 + 0.01 ΣF<sub>i</sub>].",
+   "Process-based, use-case-based; reconcile the results.",
+   "E = A + B(e<sub>v</sub>)<sup>C</sup>. COCOMO II: three models, object points, NOP/PROD.",
+   "Software equation: E = [LOC × B<sup>0.333</sup>/P]<sup>3</sup>/t<sup>4</sup>."
+  ],
+  "mistakes": [
+   "Writing quality requirements that cannot be measured, such as \"the system shall be reliable\".",
+   "Mixing up availability and MTBF. Availability is a percentage; MTBF is a time.",
+   "Leaving a factor in the wrong group of McCall's model. Testability belongs to revision and not to operation.",
+   "Writing four or eight characteristics for ISO 9126. It has six.",
+   "Using the average (o + m + p)/3 instead of (o + 4m + p)/6.",
+   "Forgetting the factor 0.01 in the FP formula, or using a sum of F larger than 14 × 5 = 70.",
+   "Reducing the object points by the reuse twice, or multiplying by the reuse instead of (100 − reuse).",
+   "Using t in months in E = 180 B t<sup>3</sup>. Here t is in years."
+  ]
+ }
+]

@@ -1,0 +1,65 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "<b>SHM:</b> F = −kx, d<sup>2</sup>x/dt<sup>2</sup> + ω<sup>2</sup>x = 0, x = a sin(ωt + φ), T = 2π√(m/k), E = ½ka<sup>2</sup>.",
+   "<b>Springs:</b> k = F/x. Series 1/k<sub>s</sub> = 1/k<sub>1</sub> + 1/k<sub>2</sub>; parallel k<sub>p</sub> = k<sub>1</sub> + k<sub>2</sub>.",
+   "<b>Damped:</b> d<sup>2</sup>x/dt<sup>2</sup> + 2b dx/dt + ω<sup>2</sup>x = 0; under b &lt; ω, critical b = ω, over b &gt; ω.",
+   "<b>Forced:</b> a = (F/m)/√[(ω<sup>2</sup> − p<sup>2</sup>)<sup>2</sup> + 4b<sup>2</sup>p<sup>2</sup>], tan α = 2bp/(ω<sup>2</sup> − p<sup>2</sup>).",
+   "<b>Resonance:</b> p = ω, a<sub>max</sub> = F/(2bmω), Q = ω/2b. Small damping: sharp.",
+   "<b>LCR:</b> f<sub>0</sub> = 1/(2π√(LC)); series: largest current; parallel: smallest current."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "<b>Rod:</b> v = √(Y/ρ). <b>Beam, slab:</b> bending waves, v grows with √ω (dispersion).",
+   "<b>Boundary:</b> R = (Z<sub>1</sub> − Z<sub>2</sub>)/(Z<sub>1</sub> + Z<sub>2</sub>); free end +1, fixed end −1.",
+   "<b>Damping:</b> ζ = δ/2π; viscous, friction, metallic, tuned mass dampers, base isolation.",
+   "<b>Seismic waves:</b> P (fast), S (solids only), Love (horizontal), Rayleigh (ellipse).",
+   "<b>Site:</b> T<sub>s</sub> = 4H/v<sub>S</sub>; amplification, liquefaction. <b>Building:</b> T ≈ 0.1 s per storey.",
+   "<b>Richter:</b> M = log(A/A<sub>0</sub>); log E = 4.8 + 1.5M. <b>Tsunami:</b> v = √(gh).",
+   "<b>Seismograph:</b> heavy mass, soft spring. <b>Accelerometer:</b> small mass, stiff spring."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "<b>Level:</b> L = 10 log(I/I<sub>0</sub>). <b>Reverberation time:</b> fall by 60 dB (10<sup>−6</sup>).",
+   "<b>Sabine:</b> T = 0.161 V/A, A = Σ aS. Steps: Ev/4 on the wall, decay e<sup>−vAt/(4V)</sup>.",
+   "<b>Measurement:</b> a from T<sub>1</sub> and T<sub>2</sub> in a chamber.",
+   "<b>Faults:</b> reverberation, loudness, focusing, echo, echelon, resonance, noise.",
+   "<b>Insulation:</b> TL = 10 log(1/τ); mass law +6 dB. <b>Noise:</b> dB(A), two equal sources +3 dB.",
+   "<b>Radiometry:</b> W, W/sr, W/m<sup>2</sup>. <b>Photometry:</b> lm, cd, lx, cd/m<sup>2</sup>; Φ<sub>v</sub> = 683 V Φ<sub>e</sub>.",
+   "<b>Laws:</b> E = (I/r<sup>2</sup>) cos θ. ρ + α + τ = 1."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "<b>NDT:</b> test without damage; incoming, in-process, final, in-service.",
+   "<b>Penetrant:</b> clean, apply, wait, remove, develop, inspect. <b>P = 2T cos θ/r</b>.",
+   "<b>Eddy current:</b> δ = 1/√(πfμσ); surface, encircling, internal probes; impedance plane.",
+   "<b>Ultrasonic:</b> d = vt/2; piezoelectric crystal f = (1/2t)√(Y/ρ); A, B, C-scan; couplant.",
+   "<b>Radiography:</b> X-ray, Ir-192, Co-60; I = I<sub>0</sub>e<sup>−μx</sup>; HVL = 0.693/μ.",
+   "<b>Concrete:</b> UPV (direct, semi-direct, indirect), rebound hammer, cover meter.",
+   "<b>Shadow:</b> U<sub>g</sub> = Fd/D; small source, film close. <b>Markers:</b> lead letters; IQI."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "<b>Piezo:</b> q = dF, S = dE. <b>Magnetostrictive:</b> λ = ΔL/L, Terfenol-D. <b>Electrostrictive:</b> S = ME<sup>2</sup>.",
+   "<b>ER, MR:</b> chains in a field, τ = τ<sub>y</sub> + ηγ′; MR dampers in bridges.",
+   "<b>SMA:</b> austenite (hot), martensite (cold); M<sub>f</sub> &lt; M<sub>s</sub> &lt; A<sub>s</sub> &lt; A<sub>f</sub>; memory and superelasticity.",
+   "<b>Sensors:</b> active, passive; analog, digital; contact, non-contact.",
+   "<b>Temperature:</b> thermocouple, RTD, thermistor. <b>Vibration:</b> accelerometer, geophone.",
+   "<b>Strain gauge:</b> G = (ΔR/R)/ε ≈ 2, V<sub>o</sub> = V<sub>s</sub>Gε/4. <b>Health monitoring:</b> measure, collect, process, compare, decide."
+  ],
+  "mistakes": []
+ }
+]

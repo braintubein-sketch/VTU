@@ -1,0 +1,76 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Algorithm: sequence of unambiguous instructions giving the required output for any legitimate input in finite time.",
+   "Design process: understand → decide (device, exact/approximate, technique) → design → prove correctness → analyse → code.",
+   "T(n) ≈ c<sub>op</sub> C(n); the basic operation is in the innermost loop; order of growth matters, constants do not.",
+   "O: t ≤ c g; Ω: t ≥ c g; Θ: c<sub>2</sub> g ≤ t ≤ c<sub>1</sub> g, for all n ≥ n<sub>0</sub>. Sum rule: O(max{g<sub>1</sub>, g<sub>2</sub>}).",
+   "Limit of t/g: 0 → slower; constant → same order; ∞ → faster.",
+   "1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2<sup>n</sup> &lt; n!.",
+   "MaxElement n − 1; UniqueElements n(n − 1)/2; matrix multiplication n³; Binary ⌊log<sub>2</sub> n⌋ + 1.",
+   "Factorial M(n) = M(n − 1) + 1 = n; Hanoi M(n) = 2M(n − 1) + 1 = 2<sup>n</sup> − 1; BinRec log<sub>2</sub> n.",
+   "Selection and bubble sort: n(n − 1)/2 comparisons; selection sort makes only n − 1 swaps.",
+   "Sequential search: worst n, best 1, average p(n + 1)/2 + n(1 − p). String matching: worst m(n − m + 1)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "Exhaustive search: TSP ½(n − 1)! tours; knapsack 2<sup>n</sup> subsets.",
+   "Decrease-and-conquer: by a constant, by a constant factor, variable size.",
+   "Insertion sort: worst n(n − 1)/2, best n − 1, average n²/4; stable, in-place.",
+   "Topological sorting (dag only): reverse of the DFS popping order, or repeatedly remove a source.",
+   "Master theorem for T(n) = aT(n/b) + Θ(n<sup>d</sup>): compare a with b<sup>d</sup>.",
+   "Merge sort: n log<sub>2</sub> n − n + 1 comparisons in the worst case; extra array needed.",
+   "Quicksort: best n log<sub>2</sub> n; average 1.39 n log<sub>2</sub> n; worst Θ(n²) on sorted input; use median-of-three or a random pivot.",
+   "Traversals: preorder (root first), inorder (root in the middle), postorder (root last). External nodes x = n + 1.",
+   "Large integers: 3 multiplications of half size, n<sup>1.585</sup>. Strassen: 7 multiplications, n<sup>2.807</sup>."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Transform-and-conquer: instance simplification, representation change, problem reduction.",
+   "AVL tree: balance factor 0, ±1. Rotations: R (left of left), L (right of right), LR (right of left), RL (left of right); rotate at the unbalanced node closest to the new leaf. h &lt; 1.4405 log<sub>2</sub>(n + 2) − 1.3277.",
+   "2-3 tree: 2-nodes and 3-nodes, all leaves on one level; overflow: split and promote the middle key; log<sub>3</sub>(n + 1) − 1 ≤ h ≤ log<sub>2</sub>(n + 1) − 1.",
+   "Heap: essentially complete tree with parental dominance; children of i at 2i, 2i + 1; parent at ⌊i/2⌋.",
+   "Bottom-up construction Θ(n), fewer than 2n comparisons; top-down O(n log n); delete maximum O(log n).",
+   "Heapsort: construct a heap, then n − 1 root deletions; Θ(n log n) always; in-place, not stable.",
+   "Input enhancement (counting sorts, Horspool) and prestructuring (hashing, B-trees).",
+   "Comparison counting: n(n − 1)/2 comparisons, minimum key moves. Distribution counting: Θ(n) for a fixed range.",
+   "Horspool: compare right to left; shift by t(c) for the text character under the last pattern character; t(c) = m or m − 1 − (rightmost position among the first m − 1)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "DP: overlapping subproblems, recurrence, table, principle of optimality, trace back.",
+   "Coin row: F(n) = max{c<sub>n</sub> + F(n − 2), F(n − 1)}. Change making: F(n) = min{F(n − d<sub>j</sub>)} + 1. Coin collecting: F(i, j) = max{F(i − 1, j), F(i, j − 1)} + c<sub>ij</sub>.",
+   "Knapsack: F(i, j) = max{F(i − 1, j), v<sub>i</sub> + F(i − 1, j − w<sub>i</sub>)}: Θ(nW). Memory functions: top-down with a table; only needed entries.",
+   "Warshall: r<sub>ij</sub> or (r<sub>ik</sub> and r<sub>kj</sub>). Floyd: min{d<sub>ij</sub>, d<sub>ik</sub> + d<sub>kj</sub>}. Both Θ(n³).",
+   "Greedy: feasible, locally optimal, irrevocable.",
+   "Prim: add the nearest vertex. Kruskal: add the shortest edge that makes no cycle (union-find).",
+   "Dijkstra: smallest d next; update if d<sub>u*</sub> + w &lt; d<sub>u</sub>; non-negative weights only.",
+   "Huffman: merge the two smallest weights; left 0, right 1; optimal prefix code."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "Decision tree: internal node = comparison, leaf = outcome, worst case = height ≥ ⌈log<sub>2</sub> l⌉.",
+   "Sorting: at least ⌈log<sub>2</sub> n!⌉ ≈ n log<sub>2</sub> n comparisons. Searching a sorted array: at least ⌈log<sub>2</sub>(n + 1)⌉: binary search is optimal.",
+   "P: solvable in polynomial time. NP: verifiable in polynomial time (guess + verify). P ⊆ NP; P = NP? is open.",
+   "NP-complete: in NP, and every NP problem reduces to it; first: CNF-satisfiability (Cook, 1971). Halting problem: undecidable.",
+   "Backtracking: depth-first state-space tree; promising and non-promising nodes. 4-queens: (2, 4, 1, 3), (3, 1, 4, 2).",
+   "Subset sum: prune if s + a<sub>i+1</sub> &gt; d or s + (sum of the rest) &lt; d.",
+   "Branch-and-bound: bound + best solution so far. Knapsack: ub = v + (W − w)(v<sub>i+1</sub>/w<sub>i+1</sub>).",
+   "Approximation: accuracy ratio, performance ratio R<sub>A</sub>. Discrete greedy knapsack R<sub>A</sub> = ∞; enhanced greedy 2; continuous greedy optimal; Sahni's scheme 1 + 1/k."
+  ],
+  "mistakes": []
+ }
+]

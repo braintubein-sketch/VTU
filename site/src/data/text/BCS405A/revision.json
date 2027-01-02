@@ -1,0 +1,126 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "¬, ∧, ∨, ⊻, →, ↔; truth table with 2<sup>n</sup> rows.",
+   "p → q ⇔ ¬p ∨ q ⇔ ¬q → ¬p; ¬(p → q) ⇔ p ∧ ¬q.",
+   "p ↔ q ⇔ (p → q) ∧ (q → p).",
+   "Laws: De Morgan, commutative, associative, distributive, idempotent, identity, inverse, domination, absorption.",
+   "Dual: exchange ∧ and ∨, T<sub>0</sub> and F<sub>0</sub>.",
+   "Valid argument: (p<sub>1</sub> ∧ … ∧ p<sub>n</sub>) → q is a tautology.",
+   "Rules: modus ponens, modus tollens, syllogism, disjunctive syllogism, simplification, amplification, cases, dilemmas.",
+   "¬∀x p(x) ⇔ ∃x ¬p(x); ¬∃x p(x) ⇔ ∀x ¬p(x).",
+   "Universal specification: from all to one. Universal generalization: from an arbitrary one to all.",
+   "Proofs: direct, contrapositive, contradiction; one counterexample disproves."
+  ],
+  "mistakes": [
+   "Writing that p → q is false when p is false. It is false only for p = 1 and q = 0.",
+   "Negating p → q as ¬p → ¬q. The negation is p ∧ ¬q.",
+   "Taking the converse as equivalent to the statement. Only the contrapositive is equivalent.",
+   "Forgetting to change ∧ to ∨ in De Morgan's laws.",
+   "Using → with \"some\" and ∧ with \"all\". \"All p are q\" is ∀x [p(x) → q(x)]; \"some p are q\" is ∃x [p(x) ∧ q(x)].",
+   "Writing the steps of an argument without the reasons.",
+   "Exchanging ∀ and ∃ when both are present. The order matters.",
+   "Proving a statement for all n with a few examples."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Well-ordering: every nonempty set of positive integers has a smallest element.",
+   "Induction: basis + S(k) ⇒ S(k + 1). Strong form: all earlier statements are assumed.",
+   "Fibonacci: 0, 1, 1, 2, 3, 5, 8, …; Lucas: 2, 1, 3, 4, 7, 11, …; L<sub>n</sub> = F<sub>n−1</sub> + F<sub>n+1</sub>.",
+   "Rule of sum: separate cases. Rule of product: stages.",
+   "P(n, r) = n!/(n − r)!; alike objects: n!/(n<sub>1</sub>! n<sub>2</sub>! …); circle: (n − 1)!.",
+   "C(n, r) = n!/(r!(n − r)!).",
+   "(x + y)<sup>n</sup> = Σ C(n, k) x<sup>k</sup> y<sup>n−k</sup>; the sum of the coefficients is 2<sup>n</sup>.",
+   "Multinomial coefficient: n!/(n<sub>1</sub>! … n<sub>t</sub>!).",
+   "Repetition: C(n + r − 1, r) = number of solutions of x<sub>1</sub> + … + x<sub>n</sub> = r, x<sub>i</sub> ≥ 0.",
+   "If x<sub>i</sub> ≥ c, take c away first."
+  ],
+  "mistakes": [
+   "Leaving out the basis step, or checking n = 1 when the statement starts at another number.",
+   "Assuming S(k + 1) in the proof of S(k + 1). Start from S(k).",
+   "Using permutations when the order does not matter.",
+   "Adding when the stages follow one another (\"and\"). Then multiply.",
+   "Forgetting that equal letters do not give new arrangements: divide by the factorials.",
+   "Using C(n, r) for identical objects with repetition. The formula is C(n + r − 1, r).",
+   "Forgetting the numbers inside the bracket, such as 2 and −3, in the coefficient of a binomial.",
+   "Counting circular arrangements with n! instead of (n − 1)!."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Size: |A × B| = |A| |B|; relations from A to B: 2<sup>mn</sup>; functions: n<sup>m</sup>; one-to-one: P(n, m).",
+   "Onto: n<sup>m</sup> − C(n, 1)(n − 1)<sup>m</sup> + C(n, 2)(n − 2)<sup>m</sup> − …",
+   "S(m + 1, n) = S(m, n − 1) + n S(m, n).",
+   "Pigeonhole: at least ⌊(m − 1)/n⌋ + 1 in one hole.",
+   "(g ∘ f)(x) = g(f(x)); (g ∘ f)<sup>−1</sup> = f<sup>−1</sup> ∘ g<sup>−1</sup>.",
+   "Invertible ⇔ one-to-one and onto.",
+   "Matrix: reflexive: diagonal 1; symmetric: M = M<sup>T</sup>; transitive: M² ≤ M.",
+   "Partial order: reflexive, antisymmetric, transitive. Hasse diagram: no loops, no transitive edges, upward.",
+   "Lattice: every pair has lub and glb. For \"divides\": LCM and GCD.",
+   "Equivalence relation: reflexive, symmetric, transitive; its classes form a partition."
+  ],
+  "mistakes": [
+   "Writing A × B with sets {a, b} instead of ordered pairs (a, b).",
+   "Calling a relation a function when one element has two images or no image.",
+   "Exchanging one-to-one and onto. One-to-one: at most one preimage. Onto: at least one preimage.",
+   "Reading g ∘ f from the left. For functions, f acts first.",
+   "Saying that antisymmetric means not symmetric.",
+   "Testing transitivity with one pair only. Every chain (x, y), (y, z) must be checked.",
+   "Drawing loops and transitive edges in a Hasse diagram.",
+   "Mixing up maximal and greatest. A poset may have several maximal elements and no greatest element."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "<span class=\"ov\">N</span> = S<sub>0</sub> − S<sub>1</sub> + S<sub>2</sub> − S<sub>3</sub> + …",
+   "E<sub>m</sub> = S<sub>m</sub> − C(m + 1, 1)S<sub>m+1</sub> + C(m + 2, 2)S<sub>m+2</sub> − …",
+   "L<sub>m</sub> = S<sub>m</sub> − C(m, m − 1)S<sub>m+1</sub> + C(m + 1, m − 1)S<sub>m+2</sub> − …",
+   "d<sub>n</sub> = n![1 − 1/1! + 1/2! − … + (−1)<sup>n</sup>/n!] ≈ n!/e; 0, 1, 2, 9, 44, 265, 1854.",
+   "φ(n) = n Π(1 − 1/p).",
+   "r(C, x) = r(C<sub>1</sub>, x) r(C<sub>2</sub>, x) for disjoint parts; r(C, x) = x r(C<sub>s</sub>, x) + r(C<sub>e</sub>, x).",
+   "Forbidden positions: n! − r<sub>1</sub>(n − 1)! + r<sub>2</sub>(n − 2)! − …",
+   "a<sub>n</sub> = d a<sub>n−1</sub>: a<sub>n</sub> = a<sub>0</sub> d<sup>n</sup>.",
+   "Second order: different roots A r<sub>1</sub><sup>n</sup> + B r<sub>2</sub><sup>n</sup>; equal roots (A + Bn)r<sup>n</sup>; complex roots r<sup>n</sup>(A cos nθ + B sin nθ)."
+  ],
+  "mistakes": [
+   "Using the wrong sign in the inclusion–exclusion sum. The signs alternate, beginning with + for N.",
+   "Forgetting that S<sub>k</sub> is a sum of C(t, k) terms.",
+   "Mixing up \"exactly m\" (E<sub>m</sub>) and \"at least m\" (L<sub>m</sub>).",
+   "Taking x<sub>i</sub> ≥ 7 as the condition when x<sub>i</sub> ≤ 7 is allowed. The condition is x<sub>i</sub> ≥ 8.",
+   "Shading the allowed squares instead of the forbidden squares in a rook problem.",
+   "Multiplying rook polynomials of parts that share a row or a column.",
+   "Writing A r<sup>n</sup> + B r<sup>n</sup> for equal roots. It must be (A + Bn) r<sup>n</sup>.",
+   "Finding the constants before the general solution is complete."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Group: closure, associative, identity, inverse. Abelian: ab = ba.",
+   "Klein 4-group: a² = b² = c² = e, ab = c; abelian, not cyclic.",
+   "(Z<sub>n</sub>, +): order n; Z<sub>p</sub>*: order p − 1; S<sub>n</sub>: order n!.",
+   "Identity and inverse are unique; cancellation laws; (ab)<sup>−1</sup> = b<sup>−1</sup>a<sup>−1</sup>.",
+   "Subgroup test: ab ∈ H and a<sup>−1</sup> ∈ H; or ab<sup>−1</sup> ∈ H.",
+   "Cyclic: G = ⟨a⟩; always abelian; subgroups are cyclic; φ(n) generators.",
+   "o(a<sup>k</sup>) = n/gcd(n, k).",
+   "Cosets have |H| elements and form a partition of G.",
+   "Lagrange: |H| divides |G|; index = |G|/|H|.",
+   "Prime order ⇒ cyclic; a<sup>|G|</sup> = e."
+  ],
+  "mistakes": [
+   "Forgetting to check closure. It is the first condition of a group.",
+   "Writing (ab)<sup>−1</sup> = a<sup>−1</sup>b<sup>−1</sup> for a group that is not abelian. The order changes: b<sup>−1</sup>a<sup>−1</sup>.",
+   "Using a + b for inverse questions in a multiplicative group, or the identity 0 there. It is 1.",
+   "Taking all nonzero elements of Z<sub>n</sub> as a group when n is not a prime.",
+   "Composing permutations in a different order in the same answer. State the rule first.",
+   "Saying that every abelian group is cyclic. The Klein 4-group is abelian but not cyclic.",
+   "Calling every coset a subgroup. Only H itself contains e.",
+   "Using the converse of Lagrange's theorem. It is false in general."
+  ]
+ }
+]

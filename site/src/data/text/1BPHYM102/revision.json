@@ -1,0 +1,63 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "<b>SHM:</b> F = −kx, d<sup>2</sup>x/dt<sup>2</sup> + ω<sup>2</sup>x = 0, x = a sin(ωt + φ), T = 2π√(m/k), E = ½ka<sup>2</sup>.",
+   "<b>Springs:</b> k = F/x. Series 1/k<sub>s</sub> = 1/k<sub>1</sub> + 1/k<sub>2</sub>; parallel k<sub>p</sub> = k<sub>1</sub> + k<sub>2</sub>.",
+   "<b>Damped:</b> d<sup>2</sup>x/dt<sup>2</sup> + 2b dx/dt + ω<sup>2</sup>x = 0; under b &lt; ω, critical b = ω, over b &gt; ω.",
+   "<b>Forced:</b> a = (F/m)/√[(ω<sup>2</sup> − p<sup>2</sup>)<sup>2</sup> + 4b<sup>2</sup>p<sup>2</sup>], tan α = 2bp/(ω<sup>2</sup> − p<sup>2</sup>).",
+   "<b>Resonance:</b> p = ω, a<sub>max</sub> = F/(2bmω), Q = ω/2b. Small damping: sharp.",
+   "<b>LCR:</b> f<sub>0</sub> = 1/(2π√(LC)); series: largest current; parallel: smallest current."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "<b>Curve:</b> proportional limit, elastic limit, yield points, hardening, ultimate strength, neck, fracture.",
+   "<b>Relations:</b> Y = 2n(1 + σ), Y = 3K(1 − 2σ), Y = 9Kn/(3K + n); −1 &lt; σ &lt; 0.5.",
+   "<b>Bending:</b> strain z/R, M = Y I<sub>g</sub>/R; I<sub>g</sub> = bd<sup>3</sup>/12 or πr<sup>4</sup>/4. <b>Cantilever:</b> y<sub>0</sub> = WL<sup>3</sup>/(3Y I<sub>g</sub>).",
+   "<b>Torsion:</b> C = πna<sup>4</sup>/(2L), T = 2π√(I/C). Hollow shafts are stronger.",
+   "<b>Fracture:</b> ductile = neck, cup and cone; brittle = sudden, flat. K<sub>t</sub> = 1 + 2√(a/ρ).",
+   "<b>Fatigue:</b> repeated load; begin, grow, sudden break; S-N curve; endurance limit for steel."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "<b>Seebeck:</b> temperature difference → emf, E = S(T<sub>2</sub> − T<sub>1</sub>). <b>Peltier:</b> current → heating or cooling, Q = ΠIt, Π = ST.",
+   "<b>Thermo emf:</b> E = a(T<sub>2</sub> − T<sub>1</sub>) + (b/2)(T<sub>2</sub><sup>2</sup> − T<sub>1</sub><sup>2</sup>); t<sub>n</sub> = −a/b, t<sub>i</sub> = 2t<sub>n</sub> − t<sub>1</sub>.",
+   "<b>Laws:</b> homogeneous circuit, intermediate metals, intermediate temperatures.",
+   "<b>Figure of merit:</b> Z = S<sup>2</sup>σ/κ. <b>Thermopile:</b> many couples in series.",
+   "<b>TEG:</b> legs in series electrically, in parallel thermally; P<sub>max</sub> = V<sub>oc</sub><sup>2</sup>/4R. <b>TEC:</b> Q<sub>c</sub> = SIT<sub>c</sub> − ½I<sup>2</sup>R − KΔT.",
+   "<b>Materials:</b> low Bi<sub>2</sub>Te<sub>3</sub>, mid PbTe and skutterudites, high SiGe.",
+   "<b>Uses:</b> car exhaust, refrigerator, RTG with Pu-238."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "<b>Carnot:</b> η = 1 − T<sub>2</sub>/T<sub>1</sub>; no engine is better than a reversible one; COP = T<sub>2</sub>/(T<sub>1</sub> − T<sub>2</sub>).",
+   "<b>Joule-Thomson:</b> H constant; δT = [(P<sub>1</sub> − P<sub>2</sub>)/C<sub>p</sub>](2a/(RT) − b); T<sub>i</sub> = 2a/(Rb).",
+   "<b>μ</b> = (1/C<sub>p</sub>)[T(∂V/∂T)<sub>P</sub> − V]: &gt; 0 cooling, 0 at T<sub>i</sub>, &lt; 0 heating.",
+   "<b>Cascade:</b> CH<sub>3</sub>Cl → C<sub>2</sub>H<sub>4</sub> → O<sub>2</sub>. <b>Linde:</b> Joule-Thomson + regenerative cooling.",
+   "<b>Helium:</b> 4.2 K, λ point 2.17 K, superfluid: no viscosity, film creep, fountain effect.",
+   "<b>PRT:</b> R<sub>t</sub> = R<sub>0</sub>(1 + αt + βt<sup>2</sup>). <b>Dewar:</b> vacuum, silvered walls."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "<b>Waves:</b> λ = h/p = 1.226/√V nm. <b>Schrödinger:</b> d<sup>2</sup>ψ/dx<sup>2</sup> + (8π<sup>2</sup>m/h<sup>2</sup>)(E − V)ψ = 0.",
+   "<b>Well:</b> E<sub>n</sub> = n<sup>2</sup>h<sup>2</sup>/(8mL<sup>2</sup>), ψ<sub>n</sub> = √(2/L) sin(nπx/L).",
+   "<b>Density of states:</b> 3D √E, 2D steps, 1D 1/√E, 0D lines.",
+   "<b>Blue shift:</b> smaller dot, larger gap (1/R<sup>2</sup>). <b>Tunnelling:</b> T = e<sup>−2κa</sup>.",
+   "<b>XRD:</b> 2d sin θ = nλ, D = 0.9λ/(β cos θ). <b>AFM:</b> F = kz, laser and photodiode.",
+   "<b>XPS:</b> E<sub>B</sub> = hν − E<sub>K</sub> − φ. <b>SEM:</b> scanned electron beam, secondary electrons."
+  ],
+  "mistakes": []
+ }
+]

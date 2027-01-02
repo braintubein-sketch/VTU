@@ -1,0 +1,77 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Python: high-level, interpreted; immediate mode (<code>&gt;&gt;&gt;</code>) and script mode (<code>.py</code>).",
+   "Program: input, output, math, conditional execution, repetition.",
+   "Errors: syntax (before running), runtime (while running), semantic (wrong meaning, no message).",
+   "Types: int, float, str, bool; <code>type()</code>, <code>int()</code>, <code>float()</code>, <code>str()</code>; <code>input()</code> returns a string.",
+   "Precedence: ( ), <code>**</code>, then <code>*</code> <code>/</code> <code>//</code> <code>%</code>, then <code>+</code> <code>-</code>; <code>**</code> goes right to left.",
+   "<code>/</code> gives a float, <code>//</code> rounds down, <code>%</code> gives the remainder; <code>+</code> joins and <code>*</code> repeats strings.",
+   "<code>for</code>: definite iteration; <code>while</code>: indefinite. break leaves the loop; continue skips to the next iteration.",
+   "Collatz: even n becomes n/2, odd n becomes 3n + 1, until 1.",
+   "Function: def, parameters, arguments, return; without return it gives None."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "Index from 0; -1 is the last; <code>s[n:m]</code> excludes m; <code>s[::-1]</code> reverses.",
+   "Strings and tuples are immutable; lists are mutable.",
+   "<code>find</code> returns -1 if absent; <code>split</code> gives a list; <code>join</code> makes a string; <code>format</code> fills placeholders.",
+   "Optional parameters have default values in the function header.",
+   "Tuple assignment swaps variables; a function can return a tuple of results.",
+   "<code>is</code>: same object; <code>==</code>: equal value. <code>b = a</code> is an alias; <code>b = a[:]</code> is a clone.",
+   "append, insert, extend, remove, pop, sort, reverse and clear change the list itself.",
+   "Pure function: no side effects; modifier: changes its argument.",
+   "Matrix: a list of row lists, <code>mx[row][col]</code>."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Dictionary: unique immutable keys mapped to values; <code>d[k]</code> raises KeyError if absent, <code>d.get(k, default)</code> does not.",
+   "keys, values, items, get, update, pop, copy; <code>in</code> tests the keys.",
+   "<code>b = d</code> is an alias; <code>d.copy()</code> is a separate dictionary.",
+   "ndarray: one dtype, fixed size, vectorised; <code>shape</code>, <code>ndim</code>, <code>size</code>, <code>reshape</code>, <code>T</code>.",
+   "<code>a[rows, columns]</code>; a NumPy slice is a view; mask with a Boolean array.",
+   "Broadcasting: compare shapes from the right; dimensions must be equal or 1.",
+   "open, read or write, close; <code>with</code> closes automatically; \"w\" erases, \"a\" appends.",
+   "read: one string; readline: one line; readlines: a list; binary mode \"b\" uses bytes.",
+   "os: getcwd, listdir, path.join, path.isdir; urllib.request fetches from the Web."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "Module: a .py file of definitions; <code>import</code>, <code>import as</code>, <code>from ... import</code>, <code>from ... import *</code>.",
+   "random: random, randrange, randint, choice, shuffle, sample; same seed, same sequence.",
+   "time.perf_counter() measures intervals; math works in radians.",
+   "<code>if __name__ == \"__main__\":</code> runs only when the file is run directly.",
+   "Namespace: a collection of names; scope: where a name can be used; LEGB lookup.",
+   "Immutable: int, float, str, tuple; mutable: list, dict, instances. Aliasing matters only for mutable objects.",
+   "Class: blueprint; object: instance. <code>__init__</code> sets attributes; <code>self</code> is the object.",
+   "Method: <code>obj.m()</code>; <code>__str__</code> returns the text used by print.",
+   "Instances can be arguments (aliases) and return values."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "Objects are mutable: attributes can be changed directly or by methods.",
+   "<code>is</code>: the same object (shallow equality); equal contents: deep equality, defined through <code>__eq__</code>.",
+   "copy.copy shares inner objects; copy.deepcopy copies everything.",
+   "Pure function: returns a new object, no side effects; modifier: changes its object.",
+   "Generalization: time as a number in base 60; convert, calculate, convert back.",
+   "Operator overloading: <code>__add__</code>, <code>__sub__</code>, <code>__mul__</code>, <code>__rmul__</code>, <code>__eq__</code>, <code>__lt__</code>, <code>__str__</code>.",
+   "Inheritance: <code>class Child(Parent)</code>, <code>super()</code>, overriding, \"is a\" relationship.",
+   "Polymorphism: one function or call works with many types.",
+   "try, except, else, finally; raise; assert; own exceptions inherit from Exception."
+  ],
+  "mistakes": []
+ }
+]

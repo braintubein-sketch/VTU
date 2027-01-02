@@ -1,0 +1,144 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Need for ML: much data, cheap storage, good algorithms. Pyramid: data, information, knowledge, intelligence, wisdom.",
+   "Mitchell: a program learns from E for T with measure P if P improves with E.",
+   "Model forms: equation, tree or graph, rules, clusters.",
+   "AI ⊃ ML ⊃ deep learning. Data mining finds patterns; statistics tests hypotheses.",
+   "Types: supervised (classification, regression), unsupervised (clustering, reduction), semi-supervised, reinforcement.",
+   "Challenges: ill-posed problems, data, computation power, complexity, bias and variance.",
+   "CRISP-DM: business, data, preparation, modelling, evaluation, deployment.",
+   "6 Vs: volume, velocity, variety, veracity, validity, value.",
+   "Analytics: descriptive, diagnostic, predictive, prescriptive. Layers: connection, management, analytics, presentation.",
+   "Preprocessing: missing values, binning, min-max, z-score, integration, reduction.",
+   "Scales: nominal, ordinal, interval, ratio.",
+   "Outlier: below Q₁ − 1.5·IQR or above Q₃ + 1.5·IQR. CV = σ/μ × 100%."
+  ],
+  "mistakes": [
+   "Saying that AI and machine learning are the same. ML is one part of AI.",
+   "Calling every grouping \"classification\". Without labels it is clustering.",
+   "Giving regression as an example of unsupervised learning. Regression needs labels (numbers).",
+   "Mixing up overfitting and underfitting. Overfitting: good on training data, bad on new data.",
+   "Forgetting to sort the values before binning, the median and the quartiles.",
+   "Dividing by N when the question asks for the sample variance. Then N − 1 is right.",
+   "Using a bar chart for continuous data. A histogram is right.",
+   "Calling a PIN code a number of ratio type. It is only a name (nominal)."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Covariance: direction of the relation. Correlation r = cov/(σ<sub>x</sub>σ<sub>y</sub>), from −1 to +1.",
+   "Mean vector and covariance matrix describe multivariate data; heatmap and pair plot show them.",
+   "Decompositions: A = QΛQ<sup>−1</sup>, A = LU, A = USV<sup>T</sup>.",
+   "Distributions: normal, uniform, exponential (continuous); Bernoulli, binomial, Poisson (discrete).",
+   "MLE: parameter with the largest likelihood. EM: E-step and M-step for hidden variables.",
+   "p(x) = k/(N·V): Parzen window fixes V, KNN fixes k.",
+   "Forward selection adds features, backward elimination removes them.",
+   "PCA: mean, centre, covariance, eigenvectors, y = A(x − m), x = A<sup>T</sup>y + m.",
+   "LDA: w = S<sub>W</sub><sup>−1</sup>(m₁ − m₂), uses labels.",
+   "Design of a learning system: experience, target function, representation, algorithm (LMS).",
+   "Find-S: most specific hypothesis, positive examples only.",
+   "Candidate elimination: positive example generalises S, negative example specialises G.",
+   "Validation: holdout, k-fold, stratified, leave-one-out. Measures: accuracy, precision, recall, F1, ROC, AUC."
+  ],
+  "mistakes": [
+   "Saying that correlation 0 means \"no relation\". It means no linear relation.",
+   "Forgetting to subtract the mean before PCA.",
+   "Taking eigenvectors that are not of length 1.",
+   "Sorting the eigenvalues in the wrong order. The largest one is the first component.",
+   "Mixing up PCA and LDA. LDA needs class labels.",
+   "Changing h in Find-S for a negative example. Find-S ignores it.",
+   "Specialising G with a value that also fits the negative example.",
+   "Keeping members in G that are not more general than S.",
+   "Testing the model with the training data.",
+   "Using only the accuracy for very unequal classes. A model that always says \"healthy\" can have 99%."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Lazy learning stores the data; eager learning builds a model.",
+   "k-NN: k smallest distances, majority class. Weighted: w = 1/d, normalise, add for each class.",
+   "Nearest centroid: distance to the class means.",
+   "LWR: weights exp(−(x<sub>i</sub> − x)²/(2τ²)), new line for each query.",
+   "OLS: a₁ = (mean(xy) − mean(x)·mean(y))/(mean(x²) − mean(x)²), a₀ = mean(y) − a₁·mean(x).",
+   "Matrix form: a = (X<sup>T</sup>X)<sup>−1</sup>X<sup>T</sup>y for linear, multiple and polynomial regression.",
+   "R² = 1 − SSE/SST. RMSE = √MSE.",
+   "Logistic: p = 1/(1 + e<sup>−z</sup>), logit = ln(p/(1 − p)).",
+   "Decision tree: root, decision nodes, branches, leaves; path = rule.",
+   "Entropy = −Σp log₂ p. Gain = entropy before − entropy after.",
+   "ID3: gain. C4.5: gain ratio, continuous attributes. CART: Gini, binary splits.",
+   "Regression tree: standard deviation reduction. Pruning against overfitting."
+  ],
+  "mistakes": [
+   "Forgetting the square root or a feature in the Euclidean distance.",
+   "Taking the largest distances instead of the smallest ones in k-NN.",
+   "Not normalising the weights in weighted k-NN although the question asks for it.",
+   "Calling logistic regression a method for predicting numbers. It is a classifier.",
+   "Mixing up a₀ and a₁. First the slope a₁, then the intercept a₀.",
+   "Using log to the base 10 for the entropy. The base is 2: log₂ x = log₁₀ x / 0.3010.",
+   "Forgetting the factors |T<sub>i</sub>|/|T| in the entropy after the split.",
+   "Choosing the largest Gini index. The smallest value (largest reduction) is best.",
+   "Making more than two branches in CART."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "Bayes: P(h | E) = P(E | h)P(h)/P(E). Posterior = likelihood · prior/evidence.",
+   "h<sub>MAP</sub>: largest P(E | h)P(h). h<sub>ML</sub>: largest P(E | h), same if the priors are equal.",
+   "Naïve Bayes: P(c)·ΠP(x<sub>i</sub> | c), attributes independent inside a class.",
+   "Laplace: (count + 1)/(class count + number of values).",
+   "Bayes optimal: all hypotheses vote with their posteriors. Gibbs: one random hypothesis.",
+   "Gaussian naïve Bayes: mean and standard deviation of each class, normal density.",
+   "Neuron: net = Σw<sub>i</sub>x<sub>i</sub> + b, y = f(net). Dendrite = input, synapse = weight, axon = output.",
+   "Activation: step, sigmoid, tanh, ReLU, leaky ReLU, softmax.",
+   "Perceptron rule: w ← w + α(t − y)x; converges for linearly separable data; not for XOR.",
+   "Delta rule: gradient descent on the squared error.",
+   "Types: feed-forward, fully connected, multi-layer perceptron, feedback.",
+   "Backpropagation: δ = o(1 − o)(t − o) at the output, backward to the hidden layer."
+  ],
+  "mistakes": [
+   "Mixing up P(h | E) and P(E | h). The first is the posterior, the second the likelihood.",
+   "Forgetting the prior P(c) in naïve Bayes.",
+   "Leaving a zero probability in the product instead of using the Laplace correction.",
+   "Using the value of the normal density without the factor 1/(σ√(2π)).",
+   "Saying that a density must be smaller than 1. Only probabilities must be.",
+   "Changing the weights when the error is 0.",
+   "Saying that a single perceptron can learn XOR.",
+   "Forgetting the minus sign: gradient descent goes against the gradient.",
+   "Calling the input layer a hidden layer."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Clustering: similar inside, different outside, no labels.",
+   "Distances: Euclidean, city block, Chebyshev, Minkowski. Binary: SMC, Jaccard, Hamming. Text: cosine.",
+   "Agglomerative: join the nearest clusters. Single = MIN, complete = MAX, average = mean. Picture: dendrogram.",
+   "k-means: assign, new centroids, repeat. SSE falls. Elbow method for k.",
+   "DBSCAN: ε, MinPts; core, border, noise; any shape.",
+   "Grid: cells; CLIQUE: dense units in subspaces, Apriori property.",
+   "RL: agent, environment, state, action, reward, policy, value, model.",
+   "Return G = r₁ + γr₂ + γ²r₃ + …",
+   "MDP = (S, A, P, R, γ). Markov property: only the present state counts.",
+   "Bandit: exploration against exploitation, ε-greedy.",
+   "Bellman: V(s) = max[R + γΣPV(s')]. Value iteration, policy iteration.",
+   "Monte Carlo: whole episodes. TD: after every step.",
+   "Q-learning: max, off-policy. SARSA: action really taken, on-policy."
+  ],
+  "mistakes": [
+   "Forgetting to calculate the new centroids after the objects have been assigned.",
+   "Stopping k-means after one iteration without checking that nothing changes.",
+   "Using the maximum in single linkage. Single = minimum, complete = maximum.",
+   "Counting (0, 0) pairs in the Jaccard coefficient.",
+   "Calling every point that is not a core point noise. It may be a border point.",
+   "Mixing up reward and value. The reward is immediate, the value looks at the long run.",
+   "Using the maximum in SARSA. The maximum belongs to Q-learning.",
+   "Adding γ · max Q for the end state. There the future value is 0.",
+   "Saying that the Markov property means that the past never mattered. All that matters is already in the present state."
+  ]
+ }
+]

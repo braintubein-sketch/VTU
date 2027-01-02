@@ -1,0 +1,122 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "a ≡ b (mod n) means n | (a − b). Congruences can be added, multiplied and raised to powers.",
+   "ac ≡ bc (mod n) gives a ≡ b (mod n/d), d = gcd(c, n).",
+   "ax ≡ b (mod n): no solution if d does not divide b; otherwise d solutions, n/d apart.",
+   "Remainder theorem: x = Σ a<sub>i</sub>N<sub>i</sub>y<sub>i</sub> (mod N), with N<sub>i</sub> = N/n<sub>i</sub> and N<sub>i</sub>y<sub>i</sub> ≡ 1 (mod n<sub>i</sub>).",
+   "Polynomial congruence: solve for each prime power, then join the roots.",
+   "ax + by = c: solvable if d | c. x = x<sub>0</sub> + (b/d)t, y = y<sub>0</sub> − (a/d)t.",
+   "Two congruences in x and y: unique solution if gcd(Δ, n) = 1.",
+   "Fermat: a<sup>p−1</sup> ≡ 1 (mod p). Euler: a<sup>φ(n)</sup> ≡ 1 (mod n). Wilson: (p − 1)! ≡ −1 (mod p).",
+   "φ(n) = n Π(1 − 1/p). φ(pq) = (p − 1)(q − 1).",
+   "RSA: n = pq, ed ≡ 1 (mod φ(n)), C = M<sup>e</sup> mod n, M = C<sup>d</sup> mod n."
+  ],
+  "mistakes": [
+   "Cancelling a common factor without changing the modulus. 14x ≡ 12 (mod 18) becomes 7x ≡ 6 (mod 9).",
+   "Giving only one solution of ax ≡ b (mod n). There are d = gcd(a, n) solutions.",
+   "Using a negative remainder as the final answer. Add n to it.",
+   "Using the remainder theorem when the moduli are not coprime in pairs.",
+   "Using Fermat's theorem when the modulus is not a prime. Use Euler's theorem then.",
+   "Forgetting the condition gcd(a, n) = 1 in Euler's theorem.",
+   "Writing (p − 1)! ≡ 1 in Wilson's theorem. It is −1, that is p − 1.",
+   "Finding d modulo n in RSA. It is the inverse of e modulo φ(n).",
+   "In the general solution of ax + by = c, adding both terms. One has + and the other −."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Least squares: the sum S = Σ(y − f(x))<sup>2</sup> is made least.",
+   "Line: Σy = na + bΣx, Σxy = aΣx + bΣx<sup>2</sup>. Parabola: three equations with Σx<sup>3</sup>, Σx<sup>4</sup>, Σx<sup>2</sup>y.",
+   "y = ax<sup>b</sup>: Y = A + bX with Y = log y, X = log x, a = antilog A.",
+   "r = ΣXY/√(ΣX<sup>2</sup>ΣY<sup>2</sup>), −1 ≤ r ≤ 1.",
+   "r = (σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup> − σ<sub>x−y</sub><sup>2</sup>)/(2σ<sub>x</sub>σ<sub>y</sub>).",
+   "y on x: y − ȳ = r(σ<sub>y</sub>/σ<sub>x</sub>)(x − <span class=\"ov\">x</span>). x on y: x − <span class=\"ov\">x</span> = r(σ<sub>x</sub>/σ<sub>y</sub>)(y − ȳ).",
+   "r = ±√(b<sub>yx</sub>b<sub>xy</sub>), with the sign of the coefficients.",
+   "Both lines pass through (<span class=\"ov\">x</span>, ȳ).",
+   "tan θ = [(1 − r<sup>2</sup>)/r] × σ<sub>x</sub>σ<sub>y</sub>/(σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup>).",
+   "Rank correlation: ρ = 1 − 6Σd<sup>2</sup>/[n(n<sup>2</sup> − 1)]. For ties add (m<sup>3</sup> − m)/12 to Σd<sup>2</sup>."
+  ],
+  "mistakes": [
+   "Using two different bases of logarithms in the same problem.",
+   "Forgetting to change A back into a: a = 10<sup>A</sup> for common logarithms, a = e<sup>A</sup> for natural logarithms.",
+   "Using the line of y on x to estimate x. For x use the line of x on y.",
+   "Taking r = +√(b<sub>yx</sub>b<sub>xy</sub>) when both coefficients are negative. Then r is negative.",
+   "Choosing the lines so that b<sub>yx</sub>b<sub>xy</sub> is more than 1. Then the choice must be exchanged.",
+   "Leaving out the correction for equal ranks."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "P(A) = favourable/total; P(A ∪ B) = P(A) + P(B) − P(A ∩ B); P(A|B) = P(A ∩ B)/P(B); Bayes' theorem.",
+   "Random variable: a function on the sample space; discrete (pmf: p ≥ 0, Σp = 1) or continuous (pdf: f ≥ 0, ∫f = 1, P(a ≤ X ≤ b) = ∫<sub>a</sub><sup>b</sup> f).",
+   "E(X) = Σxp or ∫xf; V(X) = E(X<sup>2</sup>) − [E(X)]<sup>2</sup>; E(aX + b) = aE(X) + b; V(aX + b) = a<sup>2</sup>V(X).",
+   "Binomial: P(x) = <sup>n</sup>C<sub>x</sub>p<sup>x</sup>q<sup>n−x</sup>; mean np, variance npq (derive with x <sup>n</sup>C<sub>x</sub> = n <sup>n−1</sup>C<sub>x−1</sub>).",
+   "Poisson: P(x) = e<sup>−m</sup>m<sup>x</sup>/x!; mean = variance = m; limit of binomial with large n, small p, np = m; recurrence P(x + 1) = mP(x)/(x + 1).",
+   "Normal: bell-shaped, symmetric; mean = median = mode; z = (x − μ)/σ; areas 0.3413 (z = 1), 0.4772 (z = 2), 0.4987 (z = 3); 68.27%, 95.45%, 99.73% within 1, 2, 3 σ."
+  ],
+  "mistakes": [
+   "Using the binomial distribution when the trials are not independent, or p changes.",
+   "Forgetting the term P(0) in \"at least one\": P(X ≥ 1) = 1 − P(0).",
+   "Taking the SD in place of the variance. The variance of the binomial distribution is npq, the SD is √(npq).",
+   "Using the Poisson distribution with m = p. It is m = np.",
+   "Adding areas on both sides of the mean when z<sub>1</sub> and z<sub>2</sub> have the same sign. Then the areas are subtracted.",
+   "Keeping the value k = −1 in a pmf. Probabilities cannot be negative.",
+   "Forgetting to multiply the probability by N when a number of students or items is asked."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "Joint pmf J<sub>ij</sub> ≥ 0, ΣΣ J<sub>ij</sub> = 1; marginals f(x<sub>i</sub>) = row sums, g(y<sub>j</sub>) = column sums.",
+   "Independent ⇔ J<sub>ij</sub> = f(x<sub>i</sub>)g(y<sub>j</sub>) for every cell.",
+   "E(XY) = ΣΣ x<sub>i</sub>y<sub>j</sub>J<sub>ij</sub>; Cov = E(XY) − E(X)E(Y); ρ = Cov/(σ<sub>X</sub>σ<sub>Y</sub>), −1 ≤ ρ ≤ 1; independent ⇒ Cov = 0 (not conversely); V(X ± Y) = V(X) + V(Y) ± 2Cov.",
+   "Stochastic process: family of random variables indexed by time; state space.",
+   "Probability vector: entries ≥ 0, sum 1. Stochastic matrix: each row a probability vector; products and powers are stochastic.",
+   "Regular: some power has all entries positive ⇒ unique fixed vector t (tP = t), P<sup>n</sup> → rows equal to t.",
+   "Markov property: next state depends only on the present state. Transition matrix P; n-step matrix P<sup>n</sup>; p<sup>(n)</sup> = p<sup>(0)</sup>P<sup>n</sup>.",
+   "Stationary distribution: solve tP = t with Σt = 1; long-run fraction of time in each state.",
+   "Absorbing state: p<sub>ii</sub> = 1; absorbing chain; N = (I − Q)<sup>−1</sup>, expected steps N·1, absorption probabilities NR."
+  ],
+  "mistakes": [
+   "Saying that X and Y are independent because Cov(X, Y) = 0. The converse is not true.",
+   "Testing the independence in one cell only. Every cell must satisfy J<sub>ij</sub> = f(x<sub>i</sub>)g(y<sub>j</sub>).",
+   "Solving Pt = t in place of tP = t. The vector t is a row and stands on the left.",
+   "Forgetting the condition x + y + z = 1. The equations tP = t alone have infinitely many solutions.",
+   "Writing the transition matrix with columns that add up to 1. Here the rows add up to 1.",
+   "Starting with the wrong power: \"on the third day\" is two steps after the first day."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Population, sample, parameter (μ, σ, P), statistic (<span class=\"ov\">x</span>, s, p); large sample n &gt; 30.",
+   "Sampling distribution; standard error = SD of a statistic: σ/√n, √(npq), √(PQ/n), √(σ<sub>1</sub><sup>2</sup>/n<sub>1</sub> + σ<sub>2</sub><sup>2</sup>/n<sub>2</sub>), √(PQ(1/n<sub>1</sub> + 1/n<sub>2</sub>)).",
+   "H<sub>0</sub> (no difference) vs H<sub>1</sub> (one- or two-sided). Type I error α (reject true H<sub>0</sub>); Type II error β (accept false H<sub>0</sub>); power 1 − β.",
+   "Critical values: two-tailed 1.96 (5%), 2.58 (1%); one-tailed 1.645 (5%), 2.33 (1%).",
+   "Procedure: H<sub>0</sub>, H<sub>1</sub>, α, z = (statistic − parameter)/SE, compare |z| with the critical value, conclude.",
+   "Confidence limits: statistic ± 1.96 SE (95%), ± 2.58 SE (99%), ± 3 SE (99.73%).",
+   "Attributes: z = (x − np)/√(npq) or (p − P)/√(PQ/n). Mean: z = (<span class=\"ov\">x</span> − μ)/(σ/√n). Two means: z = (<span class=\"ov\">x</span><sub>1</sub> − <span class=\"ov\">x</span><sub>2</sub>)/√(σ<sub>1</sub><sup>2</sup>/n<sub>1</sub> + σ<sub>2</sub><sup>2</sup>/n<sub>2</sub>). Two proportions: pooled P.",
+   "Sample size for a proportion: n ≥ 1.96<sup>2</sup>PQ/E<sup>2</sup>.",
+   "Sampling variables; unbiased s<sup>2</sup> = Σ(x − <span class=\"ov\">x</span>)<sup>2</sup>/(n − 1); degrees of freedom ν = observations − constraints.",
+   "CLT: <span class=\"ov\">x</span> from any population is approximately N(μ, σ<sup>2</sup>/n) for large n.",
+   "t = (<span class=\"ov\">x</span> − μ)/(s/√n), ν = n − 1: symmetric, heavier tails than normal, → normal as ν grows; t<sub>0.05</sub>(9) = 2.26.",
+   "Confidence limits for an unknown mean: <span class=\"ov\">x</span> ± t<sub>0.05</sub>(n − 1) s/√n.",
+   "Two small samples: t = (<span class=\"ov\">x</span><sub>1</sub> − <span class=\"ov\">x</span><sub>2</sub>)/(s<sub>p</sub>√(1/n<sub>1</sub> + 1/n<sub>2</sub>)), s<sub>p</sub><sup>2</sup> = (SS<sub>1</sub> + SS<sub>2</sub>)/(n<sub>1</sub> + n<sub>2</sub> − 2), ν = n<sub>1</sub> + n<sub>2</sub> − 2. Paired: t = <span class=\"ov\">d</span>/(s<sub>d</sub>/√n).",
+   "χ<sup>2</sup> = Σ(O − E)<sup>2</sup>/E; ν = classes − 1 − parameters; merge classes with E &lt; 5; mean ν, variance 2ν; χ<sup>2</sup><sub>0.05</sub>: 3.84 (1), 5.99 (2), 7.82 (3), 9.49 (4), 11.07 (5)."
+  ],
+  "mistakes": [
+   "Using z instead of t for small samples.",
+   "Forgetting that ν = n − 1, or n<sub>1</sub> + n<sub>2</sub> − 2 for two samples.",
+   "Comparing with 1.96 in a one-tailed test. The 5% value is then 1.645.",
+   "Using p in place of P in the standard error of a test for a proportion.",
+   "Not merging the classes with expected frequencies below 5.",
+   "Forgetting to subtract the estimated parameters from ν in a goodness-of-fit test.",
+   "Using an unpaired test for paired data.",
+   "Saying that H<sub>0</sub> is proved. It is only not rejected."
+  ]
+ }
+]

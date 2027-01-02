@@ -1,0 +1,74 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Engineering drawing = graphical language; BIS SP 46 conventions; CAD tools (AutoCAD, Solid Edge, FreeCAD).",
+   "Lines: continuous thick (visible), continuous thin (dimension, projection, hatching), dashed (hidden), chain thin (centre), chain thin thick-ended (cutting plane), zigzag (break).",
+   "Sheets: A0 841 × 1189 ... A4 210 × 297 mm; title block at bottom right.",
+   "RF = drawing length/actual length; full size 1:1, reducing (1:n), enlarging (n:1).",
+   "CAD coordinates: absolute x,y; relative @dx,dy; polar @d&lt;angle. Planes: HP (top), VP (front), LPP/RPP (side) = XY, XZ, YZ planes.",
+   "Commands: LINE, PLINE, RECTANG, POLYGON, SPLINE, CIRCLE, ARC, ELLIPSE, TEXT, MOVE, COPY, OFFSET, MIRROR, ROTATE, TRIM, EXTEND, BREAK, CHAMFER, FILLET.",
+   "Orthographic: projectors parallel and perpendicular to the plane. First-angle (BIS): FV above XY, TV below XY.",
+   "Point: distance from HP in FV, from VP in TV, on one projector. 1st quadrant: a' above, a below XY; 3rd quadrant: a' below, a above XY.",
+   "Line inclined at θ to HP and parallel to VP: FV is TL at θ. Inclined to both: use plan length (from TL at θ) and elevation length (from TL at φ) and the loci of b and b'.",
+   "Planes: change of position method: stage I true shape in TV, stage II tilt FV, stage III turn TV."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "Solids: polyhedra (prisms, pyramids) and solids of revolution (cylinder, cone). Right regular solid: regular base, axis perpendicular to base.",
+   "Terms: axis, base edges, lateral/slant edges, generators, apex, slant height, frustum (cut parallel to base), truncated (cut inclined to base).",
+   "Axis perpendicular to HP: TV = true shape of base (draw first); FV = rectangle (prism, cylinder) or triangle (pyramid, cone) of height = axis.",
+   "Axis perpendicular to VP: FV first. Axis parallel to both: side view first.",
+   "Inclined to both planes: stage I (axis ⊥ HP; resting edge ⊥ XY, or corner on a line parallel to XY); stage II (tilt FV to θ, project TV); stage III (turn TV to given angle with VP, project FV with heights from stage II).",
+   "Tilted circles appear as ellipses: major axis = diameter, minor axis = diameter × cos(angle of the end with HP).",
+   "Visibility: outline always visible; edges nearer the observer visible, others dashed.",
+   "CAD: 2D construction with ROTATE for stages, layers for hidden and centre lines; or 3D model and automatic views."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Section: imagine the solid cut by a plane; remove the part towards the observer; hatch the cut surface (thin lines at 45°).",
+   "Traces: VT (in FV) and HT (in TV); cutting-plane line = chain thin, thick at ends.",
+   "Apparent section: projection of the cut surface on HP/VP (foreshortened if the plane is inclined). True shape: auxiliary view parallel to the section plane.",
+   "Prism: section parallel to base = base shape; inclined = polygon. Cylinder: inclined = ellipse.",
+   "Cone: circle (⊥ axis), ellipse (cuts all generators), parabola (parallel to a generator), hyperbola (parallel to axis), triangle (through apex).",
+   "Development: parallel-line method (prisms, cylinders: rectangle, length = perimeter or πD) and radial-line method (pyramids, cones: radius = true slant length).",
+   "Cone sector angle θ = 360 r/L, L = √(r<sup>2</sup> + h<sup>2</sup>). Frustum: two arcs of radii L and l.",
+   "Truncated solids: mark true lengths of edges/generators on the complete development.",
+   "Funnels: frustum sector + cylinder rectangle. Trays: (l + 2h) × (b + 2h) blank with corner squares removed."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "Isometric projection: three principal axes equally inclined to the plane; axes 120° apart (one vertical, two at 30° to horizontal).",
+   "Isometric lines (parallel to axes) can be measured; non-isometric lines cannot.",
+   "Isometric scale: isometric length = 0.816 × true length; construction with 45° (true) and 30° (isometric) lines.",
+   "Isometric projection uses reduced lengths; isometric view (drawing) uses true lengths (22.5% larger). Hidden lines usually omitted.",
+   "Methods: box method, offset (coordinate) method, four-centre method for ellipses.",
+   "Cube: three rhombuses. Cylinder: two ellipses + two vertical tangents. Cone: base ellipse + tangents from apex. Sphere: circle of true radius, centre at isometric height.",
+   "Combination of solids: lower solid first; locate the centre of its top face.",
+   "Conversion to orthographic (first angle): FV (length × height) above XY, TV (length × width) below, LSV (width × height) to the right; hidden lines dashed, centre lines chain."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "Network drawings: physical (locations, cables, ports) and logical (IP, VLANs, data flow); standard symbols, layers, labels, legend, title block.",
+   "Devices: router, switch, access point, firewall, servers and end devices; wired (Cat6, fibre) shown solid, wireless shown dashed or with arcs.",
+   "Topologies: bus (one backbone), star (central switch), ring (closed loop), mesh (n(n − 1)/2 links), tree (hierarchy), hybrid. Wireless: infrastructure, ad hoc, mesh.",
+   "3D modelling: sketch → extrude/revolve → cut, fillet, shell, pattern → assembly → drawings or STL.",
+   "Boards: Raspberry Pi 4 about 85 × 56 mm, M2.5 holes on 58 × 49 mm; Arduino Uno about 68.6 × 53.4 mm; GPIO pitch 2.54 mm.",
+   "STL: triangle mesh (normal + 3 vertices per facet), no units or colour, ASCII or binary; model → export STL → check mesh → slice → G-code → print.",
+   "Industrial drawings: detail, assembly, exploded, layout, schematic; title block, BOM, dimensions with tolerances, fits (clearance, interference, transition), surface finish, notes, revisions."
+  ],
+  "mistakes": []
+ }
+]

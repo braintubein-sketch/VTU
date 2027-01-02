@@ -1,0 +1,128 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Graph: vertices and edges. Simple: no self-loop, no parallel edges.",
+   "Σ d(v) = 2e; the number of odd vertices is even.",
+   "Simple graph: e ≤ n(n − 1)/2. Regular graph: e = nr/2.",
+   "Isolated: degree 0. Pendant: degree 1. Null graph: no edges.",
+   "K<sub>n</sub>: n(n − 1)/2 edges; K<sub>m,n</sub>: mn edges; Q<sub>n</sub>: n 2<sup>n−1</sup> edges.",
+   "Bipartite ⇔ no odd circuit.",
+   "Isomorphic: same incidence; write the correspondence or find a different property.",
+   "Walk: no edge repeated. Path: no vertex repeated. Circuit: closed path.",
+   "Connected: a path between each pair of vertices.",
+   "k components: e ≤ (n − k)(n − k + 1)/2; more than (n − 1)(n − 2)/2 edges ⇒ connected."
+  ],
+  "mistakes": [
+   "Counting a self-loop only once in the degree. It adds 2.",
+   "Taking a crossing of two lines in the drawing as a vertex.",
+   "Writing \"the same degree sequence, so isomorphic\". It is only a necessary condition.",
+   "Saying that every walk is a path. A walk may repeat vertices, a path may not.",
+   "Forgetting that the sum of the degrees is 2e and not e.",
+   "Calling C<sub>n</sub> bipartite for odd n.",
+   "Confusing K<sub>n</sub> (n vertices) with K<sub>m,n</sub> (m + n vertices).",
+   "Using the formula for the largest number of edges for graphs with parallel edges. It is only for simple graphs."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Euler graph ⇔ connected and all degrees even. Unicursal ⇔ exactly two odd vertices.",
+   "2k odd vertices: k strokes. Euler graph = union of edge-disjoint circuits.",
+   "Union, intersection, ring sum (edges in exactly one), deletion, fusion, complement.",
+   "Hamiltonian circuit: all n vertices once, n edges.",
+   "Dirac: each degree ≥ n/2. Ore: d(u) + d(v) ≥ n for non-adjacent u, v.",
+   "K<sub>n</sub>, n odd: (n − 1)/2 edge-disjoint Hamiltonian circuits; all circuits: (n − 1)!/2.",
+   "Travelling salesman: Hamiltonian circuit of smallest weight; nearest neighbour is approximate.",
+   "Digraph: Σ d<sup>+</sup> = Σ d<sup>−</sup> = e. Balanced: d<sup>+</sup> = d<sup>−</sup>.",
+   "Strongly connected: directed paths both ways between all vertices.",
+   "Euler digraph ⇔ connected and balanced.",
+   "Relation ⇔ digraph: reflexive = self-loops, symmetric = pairs of edges."
+  ],
+  "mistakes": [
+   "Mixing up Euler (every edge once) and Hamilton (every vertex once).",
+   "Testing only the degrees for an Euler line. The graph must also be connected.",
+   "Concluding \"not Hamiltonian\" because Dirac's condition fails. It is only a sufficient condition.",
+   "Removing the end vertices when an edge is deleted. Only the edge goes.",
+   "Keeping common edges in the ring sum. They are left out.",
+   "Believing that the nearest neighbour method always gives the shortest route.",
+   "Forgetting the way back to the first city in the travelling salesman problem.",
+   "Calling a weakly connected digraph strongly connected."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Tree: connected, no circuit; n − 1 edges; one path between each pair; at least two pendant vertices.",
+   "Centre: smallest eccentricity; one or two centres (adjacent). Delete pendant vertices to find it.",
+   "Binary tree: n odd, p = (n + 1)/2, height from ⌈log<sub>2</sub>(n + 1) − 1⌉ to (n − 1)/2.",
+   "Labelled trees: n<sup>n−2</sup>. Prüfer sequence has n − 2 numbers.",
+   "Spanning tree: n − 1 branches, e − n + 1 chords. Rank n − k, nullity e − n + k.",
+   "Chord + tree = one fundamental circuit. Branch → one fundamental cut-set.",
+   "Kruskal: smallest edge that makes no circuit. Prim: grow one tree.",
+   "Cut-set: minimal set of edges that disconnects. Common edges with a circuit: even.",
+   "κ ≤ λ ≤ δ ≤ 2e/n. Cut-vertex: κ = 1, separable graph."
+  ],
+  "mistakes": [
+   "Writing that a tree with n vertices has n edges. It has n − 1.",
+   "Thinking that every graph with n − 1 edges is a tree. It must also be connected or have no circuit.",
+   "Finding the centre from the degrees. Use the eccentricity or delete the pendant vertices.",
+   "Using a cut-set that is not minimal.",
+   "Mixing up branch and chord, or rank and nullity.",
+   "Adding two chords at the same time for a fundamental circuit. Each has exactly one chord.",
+   "Saying that κ and λ are always equal. In general κ ≤ λ ≤ δ.",
+   "Counting unlabelled trees with n<sup>n−2</sup>. Cayley's formula is for labelled trees."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "Planar: can be drawn without crossings. K<sub>5</sub> and K<sub>3,3</sub> are not planar.",
+   "Kuratowski: planar ⇔ no subgraph homeomorphic to K<sub>5</sub> or K<sub>3,3</sub>.",
+   "Euler: n − e + f = 2 (connected); with k components n − e + f = k + 1.",
+   "Simple planar: e ≤ 3n − 6; without triangles e ≤ 2n − 4; some degree ≤ 5.",
+   "Planarity test: remove loops and parallel edges, merge series edges.",
+   "Dual: a vertex in each region, an edge across each edge. n* = f, e* = e, f* = n.",
+   "Self-dual: e = 2n − 2. A graph has a dual ⇔ it is planar.",
+   "Incidence matrix: n × e, two 1s in each column, rank n − 1.",
+   "Adjacency matrix: n × n, symmetric; X<sup>r</sup> counts edge sequences of r edges.",
+   "Circuit matrix: rank e − n + 1; A B<sup>T</sup> = 0 (mod 2).",
+   "Path matrix P(x, y): the rows are the paths between x and y."
+  ],
+  "mistakes": [
+   "Calling a graph nonplanar because one drawing has crossings.",
+   "Forgetting the infinite region when the regions are counted.",
+   "Using e ≤ 3n − 6 to prove that a graph is planar. It can only prove that it is not planar.",
+   "Using e ≤ 2n − 4 for a graph with triangles.",
+   "Forgetting the self-loop in the dual for a pendant edge or a bridge.",
+   "Drawing only one dual edge when two regions have several common edges.",
+   "Mixing up the incidence matrix (vertices × edges) and the adjacency matrix (vertices × vertices).",
+   "Forgetting that the sums are modulo 2 in the theorems on A, B and P."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Proper colouring: adjacent vertices have different colours. χ = smallest number.",
+   "Trees and bipartite graphs: 2. Odd circuits: 3. K<sub>n</sub>: n. χ ≤ 1 + d<sub>max</sub>.",
+   "Greedy: smallest free colour; the result depends on the order.",
+   "P(λ): number of proper colourings with at most λ colours.",
+   "Tree: λ(λ − 1)<sup>n−1</sup>; K<sub>n</sub>: λ(λ − 1) … (λ − n + 1); C<sub>n</sub>: (λ − 1)<sup>n</sup> + (−1)<sup>n</sup>(λ − 1).",
+   "P(G) = P(G + ab) + P(a and b fused), a and b not adjacent.",
+   "Matching: no two edges have a common vertex. Hall: every r vertices have ≥ r neighbours.",
+   "Maximum matching ⇔ no augmenting path.",
+   "Edge covering: every vertex is covered; at least ⌈n/2⌉ edges. Matching + covering = n.",
+   "Every planar graph: 5 colours (proof by exchanging two colours), 4 colours (Appel and Haken, 1976)."
+  ],
+  "mistakes": [
+   "Giving the same colour to two adjacent vertices, or colouring edges instead of vertices.",
+   "Saying that the greedy method always gives the chromatic number.",
+   "Writing χ(C<sub>n</sub>) = 2 for odd n. It is 3.",
+   "Forgetting that P(λ) counts the colourings with <b>at most</b> λ colours.",
+   "Adding the fused graph and the graph with the new edge with a wrong sign. For a missing edge it is a sum, for an existing edge a difference.",
+   "Mixing up maximal and maximum matching.",
+   "Testing Hall's condition only for single vertices. It must hold for every subset.",
+   "Saying that the four colour theorem is for all graphs. It is only for planar graphs."
+  ]
+ }
+]

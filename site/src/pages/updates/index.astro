@@ -8,7 +8,7 @@ import { updates, results, CATS, fmtDate, badgeClass, sourceUrl, waShareUrl } fr
 
 const cats = CATS.filter((c) => updates.some((u) => u.cat === c));
 ---
-<Base title="VTU Updates: Circulars, Time Tables, Exam Notices and Results" description="Latest VTU circulars, exam time tables, notifications and results, checked every few minutes from the official VTU website.">
+<Base title="VTU Updates: Circulars, Time Tables, Exam Notices and Results" description="Latest VTU circulars, exam time tables, notifications and results, checked every few minutes from the official VTU website." ads={SITE.adsOnListPages}>
   <section class="page-hero">
     <div class="container">
       <Crumbs items={[{ label: 'VTU updates' }]} />

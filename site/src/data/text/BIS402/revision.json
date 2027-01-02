@@ -1,0 +1,85 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Framework: interfaces, classes, algorithms, iterators, maps. All are generic.",
+   "List: positions and duplicates. Set: unique. Queue: from the head. Deque: both ends.",
+   "ArrayList: dynamic array, fast get. LinkedList: fast at the ends.",
+   "HashSet: hashing, no order. LinkedHashSet: insertion order. TreeSet: sorted tree.",
+   "Iterator: hasNext, next, remove. ListIterator: also backwards, add, set. Spliterator: tryAdvance, trySplit.",
+   "Own classes: toString, equals, hashCode, Comparable or a Comparator.",
+   "Map: unique keys. HashMap, LinkedHashMap, TreeMap. Views: entrySet, keySet, values.",
+   "Comparator: compare(a, b) negative, zero, positive; reversed, thenComparing.",
+   "Collections: sort, binarySearch, max, reverse, synchronizedList, unmodifiableList. Arrays: asList, sort, copyOf, fill.",
+   "Legacy: Enumeration, Vector, Stack, Dictionary, Hashtable, Properties (synchronized)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "String: object, immutable, final, in java.lang. Equal literals share one object in the pool.",
+   "Constructors: empty, char array, part of an array, copy, bytes, code points, buffer, builder.",
+   "length() is a method; index from 0 to length() - 1.",
+   "+ joins from left to right; objects are converted with toString().",
+   "Extraction: charAt, getChars, getBytes, toCharArray.",
+   "Comparison: equals, equalsIgnoreCase, regionMatches, startsWith, endsWith, compareTo. == compares references.",
+   "Search: indexOf, lastIndexOf; -1 if not found.",
+   "Modify: substring, concat, replace, trim, strip. All return new strings.",
+   "valueOf: other types to text; parseInt: text to number. join: text with a delimiter.",
+   "StringBuffer: capacity 16 more than the text; append, insert, delete, replace, reverse, setCharAt.",
+   "StringBuilder: the same methods, faster, not thread-safe."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "AWT: peers, heavyweight. Swing (1997, JFC): lightweight, pluggable look and feel, built on the AWT.",
+   "MVC: model = state, view = look, controller = reaction. Swing: model + UI delegate.",
+   "JComponent is the base of the components. Top-level: JFrame, JDialog, JWindow, JApplet.",
+   "Panes: root, glass, layered, content.",
+   "JFrame: setSize, setDefaultCloseOperation, add, setVisible. Start with invokeLater (EDT).",
+   "Events: source, event object, listener; addXListener.",
+   "Painting: paintComponent with super call; repaint(); getInsets().",
+   "JLabel: text and icon. ImageIcon: picture from a file. JTextField: one line, ActionEvent with Enter.",
+   "AbstractButton: JButton, JToggleButton, JCheckBox, JRadioButton (ButtonGroup).",
+   "ActionEvent: actionPerformed. ItemEvent: itemStateChanged."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "Servlet: Java program on the server; one object, one thread for each request. CGI: one process for each request.",
+   "Life cycle: init() once, service() for each request, destroy() once.",
+   "Tomcat: webapps/app/WEB-INF/classes, web.xml or @WebServlet, port 8080.",
+   "jakarta.servlet: Servlet, ServletConfig, ServletContext, ServletRequest, ServletResponse, GenericServlet.",
+   "jakarta.servlet.http: HttpServlet, HttpServletRequest, HttpServletResponse, HttpSession, Cookie.",
+   "GET: data in the URL. POST: data in the body. doGet(), doPost().",
+   "Cookie: addCookie(), getCookies(), setMaxAge(). It is stored in the browser.",
+   "Session: getSession(), setAttribute(), getAttribute(), invalidate(). It is stored on the server.",
+   "JSP is translated into a servlet: jspInit(), _jspService(), jspDestroy().",
+   "Tags: comment <code>&lt;%-- --%&gt;</code>, declaration <code>&lt;%! %&gt;</code>, directive <code>&lt;%@ %&gt;</code>, expression <code>&lt;%= %&gt;</code>, scriptlet <code>&lt;% %&gt;</code>.",
+   "Implicit objects: request, response, out, session, application, config, pageContext, page, exception."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "JDBC: one Java interface for all relational databases; the driver translates.",
+   "Types: 1 bridge (slow, removed in Java 8), 2 native API, 3 middleware, 4 pure Java and direct (fastest).",
+   "Packages: java.sql (core), javax.sql (DataSource, pools).",
+   "Process: load the driver, connect, create a statement, execute, read the result, close.",
+   "URL: jdbc:subprotocol:subname. getConnection() has three forms.",
+   "Statement: executeQuery (SELECT), executeUpdate (changes), execute (any).",
+   "PreparedStatement: ? and setX(), compiled once, safe. CallableStatement: stored procedures, IN, OUT, INOUT.",
+   "ResultSet: next(), getX(); scrollable: first, last, previous, absolute, relative; updatable: updateRow, deleteRow, insertRow.",
+   "Transaction: setAutoCommit(false), commit(), rollback(), savepoint. Batch: addBatch(), executeBatch().",
+   "Metadata: DatabaseMetaData, ResultSetMetaData.",
+   "Exceptions: SQLException, SQLWarning, DataTruncation."
+  ],
+  "mistakes": []
+ }
+]

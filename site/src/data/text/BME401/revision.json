@@ -1,0 +1,120 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "<b>Carnot:</b> η = 1 − T<sub>2</sub>/T<sub>1</sub>; highest efficiency but very small mean effective pressure.",
+   "<b>Otto:</b> η = 1 − 1/r<sup>γ−1</sup>; depends only on r.",
+   "<b>Diesel:</b> η = 1 − (1/r<sup>γ−1</sup>)(ρ<sup>γ</sup> − 1)/[γ(ρ − 1)]; falls when the cut-off ratio rises.",
+   "<b>Dual:</b> η = 1 − (1/r<sup>γ−1</sup>)(αρ<sup>γ</sup> − 1)/[(α − 1) + γα(ρ − 1)]",
+   "<b>Same r and heat rejected:</b> Otto &gt; dual &gt; Diesel. <b>Same maximum pressure and temperature:</b> Diesel &gt; dual &gt; Otto.",
+   "<b>Mean effective pressure</b> = work per cycle/swept volume.",
+   "<b>SI combustion:</b> ignition lag, flame propagation, after-burning.",
+   "<b>CI combustion:</b> delay period, uncontrolled combustion, controlled combustion, after-burning.",
+   "<b>Detonation:</b> the end gas ignites by itself. Octane number for petrol, cetane number for diesel.",
+   "<b>IP</b> = p<sub>m</sub>LAnK/60, <b>BP</b> = 2πNT/60 000, <b>FP</b> = IP − BP, η<sub>m</sub> = BP/IP.",
+   "<b>Morse test:</b> IP = 4B − (B<sub>1</sub> + B<sub>2</sub> + B<sub>3</sub> + B<sub>4</sub>) for four cylinders at constant speed."
+  ],
+  "mistakes": [
+   "Using temperatures in °C in the cycle relations. Always change them to kelvin.",
+   "Using c<sub>p</sub> for the constant volume heating of the Otto cycle. Use c<sub>v</sub> for constant volume and c<sub>p</sub> for constant pressure.",
+   "Mixing up the cut-off ratio ρ = V<sub>3</sub>/V<sub>2</sub> with the expansion ratio V<sub>4</sub>/V<sub>3</sub> in the Diesel cycle.",
+   "Using N instead of N/2 working strokes per minute for a four-stroke engine.",
+   "Saying that the Otto cycle is always better. It is better only for the same compression ratio. For the same maximum pressure the Diesel cycle is better.",
+   "Forgetting to add the fuel to the air when finding the mass of exhaust gas.",
+   "Writing that a high compression ratio reduces knocking in an SI engine. It increases it. It reduces knocking only in a CI engine."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "<b>Brayton cycle:</b> two isentropic and two constant pressure processes; η = 1 − 1/r<sub>p</sub><sup>(γ−1)/γ</sup>.",
+   "<b>Work ratio</b> = 1 − (T<sub>1</sub>/T<sub>3</sub>)r<sub>p</sub><sup>(γ−1)/γ</sup>",
+   "<b>Optimum pressure ratio</b> = (T<sub>3</sub>/T<sub>1</sub>)<sup>γ/[2(γ−1)]</sup>; then T<sub>2</sub> = T<sub>4</sub> = √(T<sub>1</sub>T<sub>3</sub>) and w<sub>max</sub> = c<sub>p</sub>(√T<sub>3</sub> − √T<sub>1</sub>)².",
+   "<b>Regeneration:</b> same work, less fuel; ideal η = 1 − (T<sub>1</sub>/T<sub>3</sub>)r<sub>p</sub><sup>(γ−1)/γ</sup>.",
+   "<b>Intercooling</b> reduces the compressor work; <b>reheating</b> raises the turbine work; best when the stage ratios are equal.",
+   "<b>Thrust</b> F = m(V<sub>j</sub> − V<sub>a</sub>); <b>propulsive efficiency</b> = 2V<sub>a</sub>/(V<sub>j</sub> + V<sub>a</sub>).",
+   "<b>Turboprop:</b> best below 800 km/h. <b>Turbofan:</b> passenger aircraft. <b>Turbojet:</b> high speed.",
+   "<b>Ram jet:</b> no moving parts, cannot start from rest. <b>Pulse jet:</b> flap valves, starts at rest.",
+   "<b>Rocket:</b> F = m<sub>p</sub>V<sub>j</sub> + (p<sub>e</sub> − p<sub>a</sub>)A<sub>e</sub>; carries its own oxidiser and works in space."
+  ],
+  "mistakes": [
+   "Using the exponent (γ − 1) instead of (γ − 1)/γ with the pressure ratio.",
+   "Dividing by the turbine efficiency. The actual turbine work is the isentropic work <b>multiplied</b> by η<sub>t</sub>; the actual compressor work is the isentropic work <b>divided</b> by η<sub>c</sub>.",
+   "Saying that intercooling or reheating alone raises the efficiency of the ideal cycle. They raise the net work. The efficiency rises only with a regenerator.",
+   "Saying that regeneration changes the net work. It only saves fuel.",
+   "Using the same formula for the efficiency of the simple and the regenerative cycle. The first rises with the pressure ratio and the second falls.",
+   "Writing that a ram jet can start from rest. It cannot.",
+   "Adding air drag or air flow to the thrust of a rocket. A rocket takes no air from outside."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "<b>Rankine cycle:</b> η = [(h<sub>1</sub> − h<sub>2</sub>) − (h<sub>4</sub> − h<sub>3</sub>)]/(h<sub>1</sub> − h<sub>4</sub>); pump work = v<sub>f</sub>(p<sub>1</sub> − p<sub>2</sub>).",
+   "<b>SSC</b> = 3600/net work, in kg/kWh.",
+   "<b>Carnot vapour cycle drawbacks:</b> partial condensation, wet compression, no superheat, wet exhaust, low work ratio.",
+   "<b>Mean temperature:</b> η = 1 − T<sub>2</sub>/T<sub>m</sub>. Raise T<sub>m</sub> or lower T<sub>2</sub>.",
+   "<b>Superheat:</b> efficiency up, steam drier. <b>Higher boiler pressure:</b> efficiency up, steam wetter. <b>Lower condenser pressure:</b> efficiency up, steam wetter.",
+   "<b>Turbine efficiency</b> = (h<sub>1</sub> − h<sub>2</sub>)/(h<sub>1</sub> − h<sub>2s</sub>); <b>pump efficiency</b> = (h<sub>4s</sub> − h<sub>3</sub>)/(h<sub>4</sub> − h<sub>3</sub>).",
+   "<b>Open heater:</b> m = (h<sub>6</sub> − h<sub>5</sub>)/(h<sub>2</sub> − h<sub>5</sub>). <b>Closed heater:</b> m = (h<sub>7</sub> − h<sub>5</sub>)/(h<sub>2</sub> − h<sub>6</sub>).",
+   "<b>Reheat:</b> keeps the exit steam dry (x above 0.88) and raises the work per kg."
+  ],
+  "mistakes": [
+   "Reading h<sub>g</sub> for superheated steam. Check first whether the steam temperature is above the saturation temperature.",
+   "Using the pump work v<sub>f</sub>(p<sub>1</sub> − p<sub>2</sub>) with the pressure in bar. Use kN/m²: 1 bar = 100 kN/m².",
+   "Taking h<sub>3</sub> = h<sub>fg</sub>. It is h<sub>f</sub> at the condenser pressure.",
+   "Writing that the exit steam becomes drier when the boiler pressure rises. It becomes wetter.",
+   "Using (1 − m) for the steam before the bleeding point. Only the steam after the bleeding point is (1 − m).",
+   "Forgetting the heat added in the reheater when finding q<sub>s</sub> of the reheat cycle.",
+   "Saying that regeneration increases the work per kg. It lowers the work and raises the efficiency."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "<b>1 TR</b> = 211 kJ/min = 3.517 kW.",
+   "<b>Vapour compression:</b> COP = (h<sub>1</sub> − h<sub>4</sub>)/(h<sub>2</sub> − h<sub>1</sub>), h<sub>3</sub> = h<sub>4</sub>; mass flow = capacity/(h<sub>1</sub> − h<sub>4</sub>).",
+   "<b>Sub-cooling</b> raises the COP. <b>Superheating</b> protects the compressor.",
+   "<b>Absorption system:</b> absorber, pump and generator in place of the compressor; runs on heat; COP 0.3 to 0.8.",
+   "<b>Good refrigerant:</b> low boiling point, high latent heat, not toxic, zero ODP, low GWP.",
+   "<b>Specific humidity</b> ω = 0.622p<sub>v</sub>/(p − p<sub>v</sub>); <b>relative humidity</b> φ = p<sub>v</sub>/p<sub>s</sub>.",
+   "<b>Enthalpy</b> h = 1.005t + ω(2500 + 1.88t) kJ/kg of dry air.",
+   "<b>Sensible heating:</b> ω constant. <b>Evaporative cooling:</b> h and WBT constant.",
+   "<b>Cooling and dehumidification:</b> the coil must be below the dew point; BF = (t<sub>2</sub> − t<sub>s</sub>)/(t<sub>1</sub> − t<sub>s</sub>).",
+   "<b>Mixing:</b> m<sub>1</sub>/m<sub>2</sub> = (ω<sub>3</sub> − ω<sub>2</sub>)/(ω<sub>1</sub> − ω<sub>3</sub>).",
+   "<b>Summer:</b> cool and dehumidify, reheat. <b>Winter:</b> preheat, humidify, reheat."
+  ],
+  "mistakes": [
+   "Using the heat rejected in the condenser to find the COP of a refrigerator. Use the heat taken in the evaporator.",
+   "Writing 1 TR = 3.5 kW of power. It is the cooling rate, not the power of the motor.",
+   "Taking the expansion in the valve as isentropic. It is a throttling process, so the enthalpy is constant.",
+   "Using (p<sub>v</sub>/p) for the relative humidity. It is p<sub>v</sub>/p<sub>s</sub> at the same temperature.",
+   "Using the mass of moist air in place of dry air. All values on the chart are for 1 kg of dry air.",
+   "Calling evaporative cooling a sensible cooling process. The specific humidity rises in it.",
+   "Finding the temperature of mixed air without checking the larger mass. Point 3 must be nearer to the larger stream."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "<b>Work (polytropic)</b> W = [n/(n − 1)] p<sub>1</sub>V<sub>1</sub>[(p<sub>2</sub>/p<sub>1</sub>)<sup>(n−1)/n</sup> − 1]; <b>isothermal</b> W = p<sub>1</sub>V<sub>1</sub> ln(p<sub>2</sub>/p<sub>1</sub>).",
+   "<b>Steady flow:</b> w = ∫v dp; adiabatic w = c<sub>p</sub>(T<sub>2</sub> − T<sub>1</sub>).",
+   "<b>Isothermal compression</b> needs the least work.",
+   "<b>Volumetric efficiency</b> η<sub>v</sub> = 1 + k − k(p<sub>2</sub>/p<sub>1</sub>)<sup>1/n</sup>",
+   "<b>Two-stage, minimum work:</b> p<sub>2</sub> = √(p<sub>1</sub>p<sub>3</sub>), equal work in each stage, T<sub>3</sub> = T<sub>1</sub>.",
+   "<b>Advantages of multi-staging:</b> less work, lower temperature, better volumetric efficiency, less leakage.",
+   "<b>Nozzle velocity</b> V = 44.72√(h<sub>1</sub> − h<sub>2</sub>) m/s, with h in kJ/kg.",
+   "<b>Critical pressure ratio</b> = [2/(n + 1)]<sup>n/(n−1)</sup>: 0.577 dry saturated, 0.546 superheated.",
+   "<b>Friction:</b> less velocity, drier steam, smaller flow. <b>Supersaturation:</b> larger flow, slightly smaller velocity."
+  ],
+  "mistakes": [
+   "Using T in °C in the formula T<sub>2</sub> = T<sub>1</sub>(p<sub>2</sub>/p<sub>1</sub>)<sup>(n−1)/n</sup>.",
+   "Using the exponent 1/n in the work formula, or (n − 1)/n in the volumetric efficiency. The work uses (n − 1)/n and the volumetric efficiency uses 1/n.",
+   "Saying that clearance increases the work per kg of air. It reduces the volume of air drawn in, but the work per kg stays the same.",
+   "Dividing by the mechanical efficiency to get the indicated power. Shaft power = indicated power/mechanical efficiency.",
+   "Taking the intermediate pressure as the average of p<sub>1</sub> and p<sub>3</sub>. It is √(p<sub>1</sub>p<sub>3</sub>).",
+   "Using 44.72√(heat drop) with the heat drop in J/kg. It must be in kJ/kg.",
+   "Using 0.577 for superheated steam. Use 0.546 for superheated and 0.577 for dry saturated steam."
+  ]
+ }
+]

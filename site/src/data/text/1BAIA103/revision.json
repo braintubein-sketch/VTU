@@ -1,0 +1,72 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "AI: machines doing tasks needing human intelligence; most modern AI learns patterns from data (data → training → model → prediction → feedback).",
+   "History: 1943 neuron model, 1950 Turing test, 1956 Dartmouth (term AI), AI winters, 1997 Deep Blue, 2012 deep learning, 2016 AlphaGo, 2017 Transformer, 2022 ChatGPT.",
+   "Types by capability: weak/narrow (all current AI), strong/general, super AI. By functionality: reactive machines, limited memory, theory of mind, self-awareness.",
+   "Augmented intelligence assists humans; cognitive computing simulates human thought; DL ⊂ ML ⊂ AI.",
+   "Intelligence components: reasoning, learning, problem solving, perception, linguistic intelligence. Inductive reasoning: examples to rule (probable); deductive: rule to conclusion (certain). Humans: creative, adaptable, emotional; machines: fast, exact, need data.",
+   "Agent: perceives via sensors, acts via actuators; PEAS; reflex, model-based, goal-based, utility-based, learning agents; environment properties.",
+   "Search problem: initial state, actions, transition model, goal test, path cost. Uninformed: BFS (complete, optimal for equal costs), DFS (low memory, not complete/optimal), UCS, DLS, IDDFS, bidirectional.",
+   "Informed: heuristic h(n); pure heuristic search with OPEN/CLOSED lists; greedy best-first f(n) = h(n): fast but not optimal or complete; A*: f = g + h.",
+   "KR: knowledge base + inference engine; TELL/ASK; knowledge types: declarative, procedural, meta, heuristic, structural."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "Prompt = input to a generative AI model; prompt engineering = designing and refining prompts for accurate, useful output. LLMs predict the next token from the prompt context.",
+   "Evolution: rule-based keywords → search queries → pre-trained Transformers → GPT-3 in-context learning (2020) → ChatGPT (2022) → multimodal, agentic AI.",
+   "Types: instruction, question, completion, role, example-based, contextual, step-by-step, creative, format, system prompts.",
+   "Effective prompt elements: role, task, context, format, constraints/tone, examples; iterate; verify (hallucinations).",
+   "Advantages: accuracy, time saving, customisation, no retraining, consistency, safety, wide use. Future: multimodal, agents, personalisation, automatic prompt optimisation, regulation.",
+   "Instructions prompt: explicit instructions, delimiters for input text.",
+   "Zero-shot (no examples), one-shot (one), few-shot (several) prompting.",
+   "Self-consistency: several reasoning paths, majority answer.",
+   "Creative prompts: brainstorming, perspectives, what-if, constraints, SCAMPER, analogies, role-play, remixing.",
+   "Writing prompts: topic, outline, draft, tone, revise, edit, summarise, formal emails; use responsibly."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "AI techniques: ML, deep learning, NLP, computer vision, expert systems, search/planning, robotics, fuzzy logic. Mitchell: learns from experience E on task T measured by P.",
+   "ML types: supervised (labelled), unsupervised (unlabelled), reinforcement (rewards), semi-supervised.",
+   "Workflow: problem → data → preparation → features → split → train → evaluate → deploy. Avoid overfitting/underfitting.",
+   "Linear regression: ŷ = b<sub>0</sub> + b<sub>1</sub>x; b<sub>1</sub> = Σ(x − x<sub>m</sub>)(y − y<sub>m</sub>)/Σ(x − x<sub>m</sub>)<sup>2</sup>; b<sub>0</sub> = y<sub>m</sub> − b<sub>1</sub>x<sub>m</sub>; MSE, R<sup>2</sup>.",
+   "Classification: logistic regression, decision tree, random forest, k-NN, naive Bayes, SVM, neural networks. Accuracy, precision TP/(TP + FP), recall TP/(TP + FN), F1.",
+   "Clustering: k-means (assign to nearest centroid, update means, repeat), hierarchical, DBSCAN.",
+   "Naive Bayes: P(C | X) ∝ P(C) Π P(x<sub>i</sub> | C), independent features; good for text.",
+   "Neural networks: weighted sum + bias + activation (sigmoid, ReLU); input, hidden, output layers; backpropagation + gradient descent; CNN, RNN, Transformer. Single neuron: AND/OR, not XOR.",
+   "SVM: maximum-margin hyperplane w · x + b = 0; margin 2/‖w‖; support vectors; soft margin; kernel trick."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "AI ethics concerns: bias, lack of transparency, privacy, accountability, safety, deepfakes, job loss, IP, energy use, autonomous weapons.",
+   "Responsible AI: fairness, transparency, privacy, accountability, safety, human oversight, inclusiveness, sustainability; EU AI Act (risk-based), India's DPDP Act 2023.",
+   "AIaaS: cloud AI on pay-per-use (AWS, Google Cloud, Azure, IBM, LLM APIs); types: bots, APIs, ML platforms/AutoML, data labelling, managed solutions. Pros: low cost, speed, scale; cons: recurring cost, privacy, lock-in, less control.",
+   "Trends: generative AI, multimodal, agents, edge AI/TinyML, XAI, federated learning, AI in cybersecurity and science, regulation.",
+   "Expert system: knowledge base + inference engine + user interface + explanation facility + knowledge acquisition; MYCIN, DENDRAL, XCON. Forward chaining (data → conclusion), backward chaining (goal → facts).",
+   "IoT: connected sensors/actuators; layers: perception, network, processing, application.",
+   "AIoT: IoT data + AI decisions (cloud or edge); predictive maintenance, smart homes, cities, healthcare, agriculture."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "Robot: senses, processes and acts; components: sensors, controller, actuators, manipulator/end effector, power, locomotion. Types: industrial, cobots, mobile, humanoid, medical, service, exploration, aerial.",
+   "AI in robotics: computer vision, path planning, SLAM, ML/RL, NLP, decision making; sense-perceive-plan-act-learn loop.",
+   "Drones (UAVs): multirotor, fixed-wing, hybrid; flight controller, IMU, GPS, ESCs, camera payloads. AI: autonomous navigation, obstacle avoidance, object tracking, image analysis, swarms. India: Drone Rules 2021.",
+   "No-code AI: build models with GUIs, no coding (Teachable Machine, AI Builder, AutoML). Low-code AI: visual tools + some code (Azure ML designer, KNIME, RapidMiner, PyCaret). Faster, cheaper, wider access; less control.",
+   "Healthcare: imaging, drug discovery, personalised care. Finance: fraud, credit, trading. Retail: recommendations, forecasting. Agriculture: monitoring, disease detection, precision farming. Education: adaptive learning, tutoring. Transport: autonomous vehicles, traffic. Research: data analysis, simulation, self-driving labs."
+  ],
+  "mistakes": []
+ }
+]

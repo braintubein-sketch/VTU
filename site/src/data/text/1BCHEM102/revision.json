@@ -1,0 +1,87 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "<b>Corrosion theory:</b> anode Fe → Fe<sup>2+</sup> + 2e<sup>−</sup>; cathode O<sub>2</sub> + 2H<sub>2</sub>O + 4e<sup>−</sup> → 4OH<sup>−</sup> or 2H<sup>+</sup> + 2e<sup>−</sup> → H<sub>2</sub>; rust Fe<sub>2</sub>O<sub>3</sub>·xH<sub>2</sub>O.",
+   "<b>Differential metal:</b> two metals + contact + electrolyte; lower E° = anode (Fe with Cu: Fe corrodes).",
+   "<b>Differential aeration:</b> less O<sub>2</sub> = anode. Waterline: below the water surface; pitting: under dirt, small anode, deep hole.",
+   "<b>Galvanising:</b> cleaning, pickling, flux (ZnCl<sub>2</sub> + NH<sub>4</sub>Cl), molten zinc 450 °C; barrier and sacrificial protection.",
+   "<b>Anodising:</b> Al is the anode in dilute H<sub>2</sub>SO<sub>4</sub>; 2Al + 3H<sub>2</sub>O → Al<sub>2</sub>O<sub>3</sub> + 6H<sup>+</sup> + 6e<sup>−</sup>; pores are dyed and sealed.",
+   "<b>Sacrificial anode:</b> steel joined to Zn, Mg or Al; the active metal dissolves.",
+   "<b>CPR</b> = KW/(ρAt); K = 87.6 (mm/y), 534 (mpy).",
+   "<b>Metal finishing:</b> corrosion and wear resistance, look, conductivity, soldering, PCBs.",
+   "<b>Chromium plating:</b> CrO<sub>3</sub> : H<sub>2</sub>SO<sub>4</sub> = 100 : 1, Pb-Sb anode, 45 to 55 °C; decorative on Ni, thin; hard on steel, thick.",
+   "<b>Electroless Ni:</b> NiCl<sub>2</sub> + NaH<sub>2</sub>PO<sub>2</sub>, pH 4.5, 93 °C: Ni<sup>2+</sup> + H<sub>2</sub>PO<sub>2</sub><sup>−</sup> + H<sub>2</sub>O → Ni + H<sub>2</sub>PO<sub>3</sub><sup>−</sup> + 2H<sup>+</sup>.",
+   "<b>Electroplating:</b> current, uneven; <b>electroless:</b> reducing agent, no current, even, also on plastics."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "<b>Calorific value:</b> heat per kg. GCV: steam condensed; NCV = GCV − 0.09 × %H × 2454 kJ/kg.",
+   "<b>Bomb calorimeter:</b> fuel burns in O<sub>2</sub> (25 to 30 bar); GCV = (W + w)ΔtS/m; S = 4.187 kJ/kg °C.",
+   "<b>Knocking:</b> end gas explodes before the flame arrives; peroxides → chain reaction; η = 1 − 1/CR<sup>0.4</sup>.",
+   "<b>MTBE</b> = isobutene + methanol, <b>ETBE</b> = isobutene + ethanol; octane number about 117; oxygen → clean burning.",
+   "<b>Octane:</b> isooctane 100, n-heptane 0 (petrol). <b>Cetane:</b> hexadecane 100, α-methylnaphthalene 0 (diesel).",
+   "<b>Power alcohol:</b> petrol + ethanol (E20); octane number 109, 35 % O, lower CV, takes up water.",
+   "<b>Biodiesel:</b> oil + 3CH<sub>3</sub>OH → 3RCOOCH<sub>3</sub> + glycerol (NaOH, 60 to 65 °C); renewable, sulphur-free.",
+   "<b>Green H<sub>2</sub>:</b> TiO<sub>2</sub> + UV light: holes 2H<sub>2</sub>O + 4h<sup>+</sup> → O<sub>2</sub> + 4H<sup>+</sup>; electrons 4H<sup>+</sup> + 4e<sup>−</sup> → 2H<sub>2</sub>.",
+   "<b>H<sub>2</sub> storage:</b> M + (x/2)H<sub>2</sub> ⇌ MH<sub>x</sub> + heat (safe, heavy); 2NH<sub>3</sub> → N<sub>2</sub> + 3H<sub>2</sub> (17.6 % H, toxic)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "<b>Nanomaterials:</b> 1 to 100 nm; 0-D, 1-D, 2-D; top-down and bottom-up.",
+   "<b>Sol-gel TiO<sub>2</sub>:</b> Ti alkoxide → hydrolysis → condensation (sol) → gel → dry → calcine 400 to 500 °C.",
+   "<b>Catalytic converter:</b> TiO<sub>2</sub> support with Pt, Pd, Rh: CO → CO<sub>2</sub>, NO → N<sub>2</sub>.",
+   "<b>Size effects:</b> A/V = 3/r, more surface atoms.",
+   "Nano catalyst: many active sites (Au 2 to 5 nm, Pt).",
+   "Conductivity: smaller in thin metals (surface scattering), very high in graphene and CNT.",
+   "Thermal: lower melting point, phonon scattering; graphene and CNT conduct heat very well.",
+   "<b>Graphene CVD:</b> Cu foil, 1000 °C, CH<sub>4</sub> → C + 2H<sub>2</sub>; PMMA transfer; 1000 GPa, 2630 m<sup>2</sup>/g, 5000 W/m K.",
+   "<b>CNT:</b> rolled graphene; conducting network in Li-ion electrodes, Pt carrier in fuel cells, supercapacitors.",
+   "<b>Batteries:</b> primary, secondary, reserve. Capacity C = It = wnF/3600M, power density W/kg, shelf life, cycle life (to 80 %).",
+   "<b>Li-ion:</b> graphite anode, LiCoO<sub>2</sub> cathode, LiPF<sub>6</sub>; Li<sub>x</sub>C<sub>6</sub> + Li<sub>1−x</sub>CoO<sub>2</sub> → 6C + LiCoO<sub>2</sub>; 3.7 V.",
+   "<b>Fuel cell:</b> reactants from outside; <b>battery:</b> reactants inside.",
+   "<b>SOFC:</b> Ni-YSZ | YSZ | LSM, 600 to 1000 °C; O<sub>2</sub> + 4e<sup>−</sup> → 2O<sup>2−</sup>; 2H<sub>2</sub> + 2O<sup>2−</sup> → 2H<sub>2</sub>O + 4e<sup>−</sup>.",
+   "<b>APU:</b> electricity while the main engine is off: trucks, aircraft, ships.",
+   "<b>PV cell:</b> p-n junction, metal grid, anti-reflection layer, Al back contact; light → pair → field separates → 0.6 V."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "<b>Polymers:</b> addition (C=C, no by-product), condensation (by-product).",
+   "<b>Molecular weight:</b> M<sub>n</sub> = Σn<sub>i</sub>M<sub>i</sub>/Σn<sub>i</sub>; M<sub>w</sub> = Σn<sub>i</sub>M<sub>i</sub><sup>2</sup>/Σn<sub>i</sub>M<sub>i</sub>; PDI = M<sub>w</sub>/M<sub>n</sub> ≥ 1.",
+   "<b>CPVC:</b> PVC + Cl<sub>2</sub> (UV); 63 to 69 % Cl; hot-water pipes, flame retardant.",
+   "<b>PMMA:</b> n CH<sub>2</sub>=C(CH<sub>3</sub>)COOCH<sub>3</sub>, peroxide; 92 % light passes; lenses, panels.",
+   "<b>Structure and properties:</b> regular chains → crystalline; H-bonds, rings → strong; coiled, slightly cross-linked → elastic; C-F bonds → resistant.",
+   "<b>T<sub>g</sub>:</b> glassy → rubbery; raised by rings, side groups, H-bonds, cross-links; lowered by plasticisers and flexible chains.",
+   "<b>FRP:</b> fibres carry the load, matrix holds them; E = V<sub>f</sub>E<sub>f</sub> + V<sub>m</sub>E<sub>m</sub>.",
+   "<b>Kevlar:</b> p-phenylenediamine + terephthaloyl chloride (− HCl); hydrogen bonds; 5 times stronger than steel by mass.",
+   "<b>Carbon fibre:</b> PAN → stabilise 200 to 300 °C (air) → carbonise 1000 to 1500 °C (N<sub>2</sub>) → graphitise 2000 to 3000 °C → sizing.",
+   "<b>PLA:</b> sugar → lactic acid → lactide → PLA (tin octoate); T<sub>g</sub> 60 °C, biodegradable.",
+   "<b>3D printing:</b> FDM, 190 to 220 °C, little shrinking."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "<b>Lubricants:</b> liquid, semi-solid, solid; high VI and flash point, low pour point; graphite and MoS<sub>2</sub>: layers slide.",
+   "<b>Ostwald:</b> η<sub>1</sub>/η<sub>2</sub> = d<sub>1</sub>t<sub>1</sub>/(d<sub>2</sub>t<sub>2</sub>); same volume, constant temperature.",
+   "<b>Coolants:</b> Q = mcΔT; water-based: cools well (glycol, emulsion); oil-based: lubricates well, insulates.",
+   "<b>Effluent:</b> waste water of factories; COD, pH, metals are tested.",
+   "<b>COD</b> = (a − b)N × 8000/V mg/L; K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>, Ag<sub>2</sub>SO<sub>4</sub>, HgSO<sub>4</sub>, reflux 2 h, FAS, ferroin.",
+   "<b>Sensors:</b> receptor + transducer; colorimetric, potentiometric, conductometric, amperometric.",
+   "<b>Potentiometry:</b> Pt + calomel, Fe<sup>2+</sup> with K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>; E = E° + 0.0591 log([Fe<sup>3+</sup>]/[Fe<sup>2+</sup>]); peak of ΔE/ΔV.",
+   "<b>Conductometry:</b> falls (HCl, to V<sub>1</sub>), rises slowly (CH<sub>3</sub>COOH, to V<sub>2</sub>), rises steeply (OH<sup>−</sup>).",
+   "<b>pH sensor:</b> glass electrode; pH = pK<sub>a</sub> + log([salt]/[acid]); at V<sub>e</sub>/2: pH = pK<sub>a</sub>."
+  ],
+  "mistakes": []
+ }
+]

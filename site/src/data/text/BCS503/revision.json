@@ -1,0 +1,139 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Alphabet, string, ε, length, Σ<sup>k</sup>, Σ<sup>*</sup>, Σ<sup>+</sup>, concatenation, language, problem = membership in a language.",
+   "DFA = (Q, Σ, δ, q<sub>0</sub>, F), δ: Q × Σ → Q. L(A) = {w | δ<sup>*</sup>(q<sub>0</sub>, w) ∈ F}.",
+   "δ<sup>*</sup>(q, ε) = q, δ<sup>*</sup>(q, xa) = δ(δ<sup>*</sup>(q, x), a).",
+   "Design: decide what to remember; one state for each possibility.",
+   "NFA: δ gives a set. Accept if δ<sup>*</sup>(q<sub>0</sub>, w) ∩ F ≠ ∅.",
+   "Subset construction: DFA state = set of NFA states; union of the transitions; final if it contains a final state.",
+   "Worst case: NFA with n + 1 states, DFA with 2<sup>n</sup> states (n-th symbol from the end).",
+   "Text search: start state with a loop on all symbols, one chain for each keyword.",
+   "ε-NFA: moves without input. ECLOSE(q): all states reached by ε-arcs.",
+   "Conversion: start = ECLOSE(q<sub>0</sub>); after every symbol take the closure.",
+   "DFA, NFA and ε-NFA accept the same languages: the regular languages."
+  ],
+  "mistakes": [
+   "Forgetting a transition in a DFA. Every state needs exactly one arc for every symbol; use a dead state.",
+   "Writing ∅ and {ε} as the same language.",
+   "Saying that an NFA accepts only if all paths end in a final state. One path is enough.",
+   "Making a set final only if all its states are final. One final state in the set is enough.",
+   "Forgetting that ∅ is also a state in the subset construction, a dead state.",
+   "Taking the closure before reading the symbol but not after it. The closure is needed after every step.",
+   "Using {q<sub>0</sub>} instead of ECLOSE(q<sub>0</sub>) as start state.",
+   "Forgetting to test ε: it is accepted only if the start state is final."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "RE: constants ε, ∅, a; operators +, concatenation, star. Order: star, concatenation, +.",
+   "State elimination: new label R + QS<sup>*</sup>P.",
+   "Two states left: (R + SU<sup>*</sup>T)<sup>*</sup>SU<sup>*</sup>. One state left: R<sup>*</sup>. Several accepting states: sum.",
+   "RE to ε-NFA: one accepting state, no arc into the start, none out of the accepting state; join with ε-arcs.",
+   "Uses: lexical analysers (longest match, first rule), text search, UNIX notation.",
+   "Pumping lemma: w = xyz, y ≠ ε, |xy| ≤ n, xy<sup>k</sup>z ∈ L for all k ≥ 0.",
+   "Proof of the lemma: n states, n + 1 positions, pigeonhole principle, loop.",
+   "Closed under union, concatenation, star, complement, intersection, difference, reversal, homomorphism, inverse homomorphism.",
+   "Complement: exchange accepting and non-accepting states of a DFA. Intersection: product construction.",
+   "Equivalent states: the same answer for every string. Table filling marks distinguishable pairs.",
+   "Minimize: remove unreachable states, fill the table, join blocks. The result is the unique smallest DFA.",
+   "Equivalence of two DFA's: check whether the start states are equivalent."
+  ],
+  "mistakes": [
+   "Reading 01<sup>*</sup> as (01)<sup>*</sup>. The star belongs only to the symbol before it.",
+   "Writing ∅ when ε is meant. L + ∅ = L, but L∅ = ∅.",
+   "Forgetting the old label R in R + QS<sup>*</sup>P, or forgetting a pair of predecessor and successor.",
+   "Adding the expressions of several accepting states in the wrong way: first do the elimination for each one, then take the union.",
+   "Choosing a fixed string such as 000111 in a pumping lemma proof. The string must depend on n.",
+   "Choosing the split xyz ourselves. The proof must work for every split with y ≠ ε and |xy| ≤ n.",
+   "Using the pumping lemma to prove that a language is regular. That is not possible.",
+   "Exchanging accepting and non-accepting states in an NFA to get the complement. First make a DFA.",
+   "Minimizing without removing the unreachable states first."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "CFG G = (V, T, P, S); production: variable → string of variables and terminals.",
+   "⇒ one step, ⇒<sup>*</sup> zero or more steps; leftmost and rightmost derivations.",
+   "L(G) = all terminal strings with S ⇒<sup>*</sup> w. Sentential form = everything derived from S.",
+   "Parse tree: interior nodes are variables, children form a body; yield = leaves from left to right.",
+   "Inference, derivation, leftmost, rightmost derivation and parse tree are equivalent.",
+   "Ambiguous grammar: one string with two parse trees = two leftmost derivations.",
+   "Expression grammar without ambiguity: E → T | E + T, T → F | T*F, F → I | (E).",
+   "Inherently ambiguous language: every grammar is ambiguous, e.g. a<sup>n</sup>b<sup>n</sup>c<sup>m</sup>d<sup>m</sup> ∪ a<sup>n</sup>b<sup>m</sup>c<sup>m</sup>d<sup>n</sup>.",
+   "PDA = (Q, Σ, Γ, δ, q<sub>0</sub>, Z<sub>0</sub>, F); δ(q, a, X) is a set of pairs (p, γ).",
+   "ID (q, w, γ): state, remaining input, stack with the top at the left.",
+   "Acceptance by final state L(P) and by empty stack N(P) have the same power; use X<sub>0</sub> as a bottom marker.",
+   "CFG to PDA: one state; replace variables with ε-moves, match terminals.",
+   "DPDA: never a choice. Regular languages ⊂ DPDA languages ⊂ CFL's. wcw<sup>R</sup> has a DPDA, ww<sup>R</sup> has none."
+  ],
+  "mistakes": [
+   "Writing more than one symbol on the left side of a production. In a CFG the head is one variable.",
+   "Showing ambiguity with two derivations that have the same parse tree. Use two leftmost derivations or two trees.",
+   "Saying \"the language is ambiguous\" when only the grammar is ambiguous. Inherent ambiguity means that all grammars are ambiguous.",
+   "Forgetting the children's order in a parse tree: the yield is read from left to right.",
+   "Writing the top of the stack on the wrong side. The leftmost symbol of γ is the top.",
+   "Forgetting that a PDA cannot move when its stack is empty.",
+   "Mixing acceptance by final state with acceptance by empty stack in one PDA.",
+   "Forgetting rule type 2 (match and pop terminals) in the PDA made from a grammar.",
+   "Calling a PDA deterministic although δ(q, ε, X) and δ(q, a, X) are both possible."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "Safe order: ε-productions, unit productions, useless symbols (non-generating, then unreachable).",
+   "Generating: X ⇒<sup>*</sup> w. Reachable: S ⇒<sup>*</sup> αXβ. Nullable: A ⇒<sup>*</sup> ε.",
+   "ε-step: write all versions with nullable variables present or absent, never A → ε.",
+   "Unit step: for each unit pair (A, B) copy the non-unit bodies of B to A.",
+   "CNF: A → BC or A → a. Replace terminals in long bodies, then break long bodies.",
+   "GNF: A → aα.",
+   "CNF tree with longest path n: yield ≤ 2<sup>n–1</sup>.",
+   "Pumping lemma: z = uvwxy, |vwx| ≤ n, vx ≠ ε, uv<sup>i</sup>wx<sup>i</sup>y in L for all i ≥ 0.",
+   "Proof: n = 2<sup>m</sup>, a long path, a repeated variable, exchange of subtrees.",
+   "Not context-free: a<sup>n</sup>b<sup>n</sup>c<sup>n</sup>, 0<sup>i</sup>1<sup>j</sup>2<sup>i</sup>3<sup>j</sup>, ww, a<sup>i</sup>b<sup>j</sup>c<sup>k</sup> with i &lt; j &lt; k.",
+   "Closed: union, concatenation, star, homomorphism, inverse homomorphism, substitution, reversal, intersection with a regular language.",
+   "Not closed: intersection, complement, difference."
+  ],
+  "mistakes": [
+   "Removing unreachable symbols before non-generating ones. The order must be: generating first, then reachable.",
+   "Removing unit productions before ε-productions. New unit productions can appear.",
+   "Writing only the version with all nullable variables absent. All combinations are needed.",
+   "Leaving A → ε in the grammar because all variables of a body were nullable.",
+   "Writing A → aB or A → ABC in CNF. Only A → BC and A → a are allowed.",
+   "Choosing one special split uvwxy in a pumping lemma proof. All splits must be covered.",
+   "Forgetting that vwx may lie anywhere in z. Unlike in the regular case it need not be near the beginning.",
+   "Using closure under intersection for two CFL's. It holds only if one of them is regular."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Hello-world tester: H, H<sub>1</sub> (hello in place of no), H<sub>2</sub> (program = input), contradiction for H<sub>2</sub> with itself.",
+   "Reduction: known undecidable problem → new problem, same answers.",
+   "TM = (Q, Σ, Γ, δ, q<sub>0</sub>, B, F); δ(q, X) = (p, Y, D). ID: αqβ, the head is right of q.",
+   "L(M): accepting state reached. RE: some TM accepts. Recursive: a TM that always halts.",
+   "0<sup>n</sup>1<sup>n</sup>: X and Y marks. a<sup>n</sup>b<sup>n</sup>c<sup>n</sup>: X, Y, Z. Palindromes: compare and erase both ends.",
+   "Functions: unary numbers 0<sup>m</sup>10<sup>n</sup>. Addition: 1 → 0, erase one 0. Subtraction: erase pairs.",
+   "Techniques: storage in the state, multiple tracks, subroutines.",
+   "k tapes → one tape with 2k tracks, time O(n<sup>2</sup>). NTM → deterministic TM with a queue of ID's.",
+   "Code of a rule: 0<sup>i</sup>10<sup>j</sup>10<sup>k</sup>10<sup>l</sup>10<sup>m</sup>; rules are separated by 11, M and w by 111.",
+   "L<sub>d</sub> = {w<sub>i</sub> | M<sub>i</sub> does not accept w<sub>i</sub>} is not RE (diagonal argument).",
+   "L recursive ⇒ complement recursive. L and complement RE ⇒ L recursive.",
+   "L<sub>u</sub> = {(M, w) | M accepts w}: RE (universal TM), not recursive. The same holds for the halting problem."
+  ],
+  "mistakes": [
+   "Reducing the new problem to the known undecidable one. The direction must be: known problem → new problem.",
+   "Forgetting that a TM writes, moves and changes its state in the same move.",
+   "Writing the state on the wrong side in an ID. The scanned symbol is directly to the right of the state.",
+   "Saying \"RE = decidable\". Decidable means recursive: the TM must halt for every input.",
+   "Forgetting to check at the end that no symbol is left over, for example the extra 1 in 00111.",
+   "Believing that several tapes or nondeterminism make a TM stronger. They only change the running time.",
+   "Treating \"M does not accept w\" as \"M halts and rejects w\". M may also run for ever.",
+   "Saying that the complement of an RE language is always RE. That holds only if the language is recursive."
+  ]
+ }
+]

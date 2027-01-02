@@ -1,0 +1,82 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Four approaches: acting humanly, thinking humanly, thinking rationally, acting rationally.",
+   "Turing test: language, knowledge, reasoning, learning; total test adds vision and robotics.",
+   "State of the art: robotic vehicles, speech, planning, games, spam filters, logistics, robotics, translation.",
+   "Today: narrow AI for one task; general AI does not exist yet.",
+   "Agent: sensors and actuators; agent = architecture + program.",
+   "Rationality depends on the performance measure, prior knowledge, actions, percept sequence.",
+   "PEAS describes the task environment; seven properties of environments.",
+   "Agents: simple reflex, model-based, goal-based, utility-based, learning.",
+   "Representations: atomic, factored, structured."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "Formulate the goal, formulate the problem, search, execute.",
+   "Problem: initial state, actions, transition model, goal test, path cost.",
+   "Toy problems: vacuum world, 8-puzzle, 8-queens, water jug. Real: routes, TSP, VLSI, robots.",
+   "Tree search forgets; graph search keeps the explored set.",
+   "Node: state, parent, action, path cost. Frontier: a queue.",
+   "Measures: completeness, optimality, time, space; b, d, m.",
+   "BFS: FIFO, O(b<sup>d</sup>) time and space. UCS: lowest g(n), optimal.",
+   "DFS: stack, O(bm) space, not optimal. DLS: limit l.",
+   "IDS: limits 0, 1, 2, ...: memory of DFS, solution of BFS.",
+   "Bidirectional: O(b<sup>d/2</sup>)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Best-first search: lowest f(n) first. Greedy: f = h. A*: f = g + h.",
+   "Admissible: h ≤ true cost. Consistent: h(n) ≤ c + h(n').",
+   "A* is complete, optimal and optimally efficient, but uses much memory.",
+   "8-puzzle: h1 = misplaced tiles, h2 = Manhattan distance; h2 dominates h1.",
+   "New heuristics: relaxed problems, maximum of several, pattern databases, learning.",
+   "KB agent: TELL and ASK. Wumpus world: stench, breeze, glitter, bump, scream.",
+   "Entailment: M(α) ⊆ M(β). Sound: only entailed. Complete: all entailed.",
+   "CNF: remove ⇔, remove ⇒, move ¬ inwards, distribute ∨ over ∧.",
+   "Resolution: KB ∧ ¬α gives the empty clause.",
+   "Forward chaining: from facts. Backward chaining: from the goal."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "FOL: objects, relations, functions; more expressive than propositional logic.",
+   "Term: constant, variable or function. Atomic sentence: predicate with terms.",
+   "∀ with ⇒, ∃ with ∧; the order of different quantifiers matters.",
+   "TELL, ASK, ASKVARS; axioms, definitions, theorems.",
+   "Knowledge engineering: task, knowledge, vocabulary, axioms, instance, queries, debugging.",
+   "Circuits: Gate, Type, In, Out, Connected, Signal.",
+   "UI: any ground term, many times. EI: a new constant, once.",
+   "GMP: one step with a substitution θ. Unification finds θ; use the MGU, standardize apart, occur check.",
+   "Forward chaining: facts to goal, sound and complete for definite clauses."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "Backward chaining: goal to facts, depth-first, AND/OR search; used in Prolog.",
+   "CNF steps: implications, ¬ inwards, standardize, Skolemize, drop ∀, distribute.",
+   "Resolution: refutation-complete; strategies: unit preference, set of support, input, subsumption.",
+   "Classical planning: fully observable, deterministic, static, discrete, single agent.",
+   "PDDL: state = ground fluents, closed world; action schema = PRECOND + EFFECT.",
+   "RESULT(s, a) = (s − DEL(a)) ∪ ADD(a). Regression: g' = (g − ADD(a)) ∪ PRECOND(a).",
+   "Forward search: applicable actions. Backward search: relevant actions.",
+   "Heuristics: ignore preconditions, ignore delete lists, state abstraction, decomposition.",
+   "Planning graph: S<sub>0</sub>, A<sub>0</sub>, S<sub>1</sub>, ...; persistence actions; mutex links; polynomial size.",
+   "Mutex of actions: inconsistent effects, interference, competing needs. Of literals: negation, inconsistent support.",
+   "Max-level and set-level are admissible, level-sum is not.",
+   "GRAPHPLAN: expand the graph, extract a solution, stop when graph and no-goods level off."
+  ],
+  "mistakes": []
+ }
+]

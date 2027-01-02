@@ -27,7 +27,7 @@ const ld = {
   mainEntity: { '@type': 'ItemList', itemListElement: books.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: `${b.s.code} ${b.s.name} important questions`, url: new URL(noteUrl(b.f), SITE.url).href })) }
 };
 ---
-<Base title="VTU SIMP Questions with Answers – 2022 & 2025 Scheme" description="VTU SIMP (super important) questions with full answers, module by module, for CSE, ISE, AI & ML, Data Science, ECE, EEE, Mechanical and Civil. View or download the free PDF." jsonLd={ld}>
+<Base title="VTU SIMP Questions with Answers – 2022 & 2025 Scheme" description="VTU SIMP (super important) questions with full answers, module by module, for CSE, ISE, AI & ML, Data Science, ECE, EEE, Mechanical and Civil. View or download the free PDF." jsonLd={ld} ads={SITE.adsOnListPages}>
   <section class="page-hero">
     <div class="container">
       <Crumbs items={[{ label: 'SIMP questions' }]} />

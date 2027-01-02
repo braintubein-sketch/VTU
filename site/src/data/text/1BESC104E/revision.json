@@ -1,0 +1,86 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Bit = 0/1; Boolean AND, OR, XOR, NOT; gates; flip-flop stores one bit; hex = 4 bits per digit.",
+   "Main memory: byte cells with addresses; RAM (DRAM, SRAM), volatile; 1 KB = 1024 bytes.",
+   "Mass storage: magnetic disk (tracks, sectors, seek time, latency, transfer rate), optical discs, flash/SSD, tape.",
+   "Text: ASCII (7 bits), Unicode/UTF-8. Images: bit map (pixels, RGB 24 bits) or vector. Sound: sampling (CD: 44 100 samples/s, 16 bits, stereo), MIDI.",
+   "Binary: powers of 2; fractions with radix point.",
+   "Two's complement: sign bit; negate by copying to the first 1 and complementing the rest; 8 bits: −128 to +127; overflow when same-sign inputs give opposite-sign result. Excess-8 for 4 bits.",
+   "Floating point (8-bit teaching format): sign | 3-bit excess-4 exponent | 4-bit mantissa; normalised form; truncation (round-off) errors; 0.1 not exact.",
+   "CPU: ALU, control unit, registers; bus; stored-program concept (von Neumann).",
+   "Machine language: op-code + operands; RISC vs CISC; data transfer, arithmetic/logic, control.",
+   "Machine cycle: fetch (PC → IR, PC + 2), decode, execute; clock in GHz.",
+   "Masking: AND clears, OR sets, XOR inverts; rotate vs shift.",
+   "I/O: controllers and ports (USB), memory-mapped I/O, DMA, handshaking, parallel vs serial, bps."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "OS: controls the overall operation of the computer; file storage and retrieval, user interface, environment for running programs.",
+   "History: no OS → batch processing (job queue, JCL) → interactive and real-time → time-sharing and multiprogramming → multiprocessor (load balancing, scaling) → embedded and mobile OSs.",
+   "Software: application vs system (OS + utility software).",
+   "OS components: shell (text or GUI, window manager) and kernel: file manager (directories, paths), device drivers, memory manager (paging, virtual memory), scheduler, dispatcher.",
+   "Booting: bootstrap in ROM/firmware loads the OS into memory.",
+   "Process: the activity of executing a program; process table; ready/waiting; time slices; interrupt; context switch.",
+   "Competition: semaphores, test-and-set, critical region, mutual exclusion. Deadlock: non-shareable resources + partial requests + no forcible retrieval; detection or avoidance (request all at once, spooling).",
+   "Security: accounts, passwords, administrator, auditing; privileged mode, privileged instructions, memory limits.",
+   "Algorithm: ordered set of unambiguous, executable steps defining a terminating process; abstract (program = representation).",
+   "Representation: primitives (syntax, semantics), pseudocode (assignment, if-else, while, procedures), flowcharts.",
+   "Discovery: Polya's four phases; work backwards, simpler problem, stepwise refinement (top-down), bottom-up, related problems."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Networks: PAN, LAN, MAN, WAN; open vs proprietary; bus, star (most common), ring, mesh. Protocols: CSMA/CD (Ethernet), CSMA/CA (Wi-Fi).",
+   "Combining networks: repeater, bridge, switch, router (connects networks into an internet). Client/server vs P2P; cluster, grid, cloud computing.",
+   "Internet: ARPANET origins; tier-1, tier-2 and access ISPs; IPv4 (32 bits, dotted decimal) and IPv6 (128 bits); domain names, TLDs, DNS name servers.",
+   "Applications: email (SMTP, POP3, IMAP), VoIP, streaming (CDNs), FTP, SSH.",
+   "WWW (Berners-Lee, CERN): hypertext, browsers, web servers, HTTP/HTTPS, URL (protocol + server + path), HTML; client-side vs server-side.",
+   "Internet layers: application, transport (TCP reliable/connection-oriented, UDP fast/connectionless), network (IP routing, hop count), link. Packets, ports.",
+   "Attacks: virus, worm, Trojan horse, spyware, ransomware, phishing, DoS/DDoS, spam. Defences: firewall, antivirus, encryption (HTTPS, public/private keys, certificates, digital signatures), laws.",
+   "Cybersecurity: protecting systems and data; history (Morris worm, ILOVEYOU, Stuxnet, WannaCry, SolarWinds); CERT-In.",
+   "CIA triad: confidentiality, integrity, availability (+ authentication, non-repudiation).",
+   "Cyber hygiene: strong unique passwords, MFA, updates, backups, phishing awareness, secure Wi-Fi, least privilege.",
+   "Teams: red (attack), blue (defend, SOC), purple (combine), white (referee), incident response.",
+   "Ethics: right and wrong in IT; IP: copyright, patents, trademarks, trade secrets; licences (proprietary, open source, freeware, shareware, public domain, Creative Commons); fair use; piracy; privacy, misinformation, deepfakes, cyberbullying, digital footprint."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "Software engineering: principles for developing large, complex software; software is intangible, does not wear out but is constantly modified; quality hard to measure; CASE tools, IDEs, codes of ethics.",
+   "Life cycle: development → use → modification. Development: requirements analysis (SRS), design, implementation, testing.",
+   "Testing: glass-box (Pareto principle, basis path) and black-box (boundary value analysis, beta testing).",
+   "Methodologies: waterfall (sequential), incremental, iterative (RUP), prototyping (evolutionary, throwaway), agile (XP, Scrum, pair programming), open source.",
+   "Modularity: procedures or objects; minimise coupling (control, data; avoid global data), maximise cohesion (functional best); information hiding (encapsulation); reusable components.",
+   "Tools: DFD (processes, data flows, sources/sinks, stores), ERD (entities, relationships, 1:1, 1:N, M:N), data dictionary, UML (use case, class, sequence diagrams), design patterns.",
+   "Databases: integrated vs file-oriented (redundancy, inconsistency); schema (whole) vs subschema (user's part); layers: application → DBMS → data; data independence.",
+   "Relational model: relation = table, tuple = row, attribute = column; primary and foreign keys; avoid redundancy by lossless decomposition (normalisation).",
+   "Operations: SELECT (rows), PROJECT (columns), JOIN (combine). SQL: SELECT ... FROM ... WHERE; INSERT, UPDATE, DELETE; COUNT, AVG."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "HTML: markup language for the structure and content of web pages; tags, elements, attributes, nesting; HTML5.",
+   "Document structure: &lt;!DOCTYPE html&gt;, &lt;html&gt;, &lt;head&gt; (title, meta, links), &lt;body&gt; (visible content).",
+   "Common tags: h1 to h6, p, br, a href, img src alt, ul/ol/li, table/tr/th/td, form/input, div/span, header/nav/main/footer.",
+   "CSS: separates presentation from content; selector { property: value; }; inline, internal, external (preferred); cascading by specificity and order; element, class and id selectors; box model (content, padding, border, margin); media queries for responsive design.",
+   "Website design: purpose and audience → content → site map → storyboard and wireframes → visual design → development → testing → publishing and maintenance. Principles: consistency, readability, speed, mobile-friendly, accessibility.",
+   "Website structures: linear, hierarchical (most common), network (web), hybrid; home page, navigation, footer; folders; absolute vs relative links.",
+   "Computer graphics: producing and manipulating images; 2D and 3D; image processing; animation (frames).",
+   "3D graphics: build the scene → capture the image (perspective or parallel projection onto a projection plane) → display (frame buffer).",
+   "Modelling: polygonal meshes (vertices, triangles, normals), Bezier surfaces, procedural models (fractals, particle systems, grammars), surface properties (colour, texture mapping); scene with lights and camera.",
+   "Rendering: specular, diffuse, ambient, refracted light; pipeline: clipping → scan conversion → hidden-surface removal (z-buffer) → shading (flat, Gouraud, Phong; bump and texture mapping); GPU; ray tracing and radiosity for global lighting."
+  ],
+  "mistakes": []
+ }
+]

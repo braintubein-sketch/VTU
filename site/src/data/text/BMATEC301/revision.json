@@ -1,0 +1,118 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Periodic: f(x + T) = f(x). Period of sin nx and cos nx = 2π/n.",
+   "Dirichlet: bounded and single-valued, finite number of discontinuities, finite number of maxima and minima.",
+   "At a jump the series gives the average of the left and right limits.",
+   "Period 2π: a<sub>0</sub> = (1/π) ∫ f dx, a<sub>n</sub> = (1/π) ∫ f cos nx dx, b<sub>n</sub> = (1/π) ∫ f sin nx dx.",
+   "Period 2l: replace π by l outside, and nx by nπx/l.",
+   "Even: b<sub>n</sub> = 0. Odd: a<sub>0</sub> = a<sub>n</sub> = 0. Use twice the integral over half the interval.",
+   "Square wave: (4k/π)[sin x + (sin 3x)/3 + ...], odd harmonics only.",
+   "Half-wave rectifier: I/π + (I/2) sin x − (2I/π)[(cos 2x)/3 + (cos 4x)/15 + ...].",
+   "Saw tooth Vt/T: V/2 − (V/π)[sin ωt + (sin 2ωt)/2 + ...].",
+   "Half-range in (0, l): multiply by 2/l and integrate from 0 to l. Cosine series = even extension, sine series = odd extension.",
+   "Harmonic analysis: a<sub>0</sub> = (2/N) Σy, a<sub>n</sub> = (2/N) Σ y cos nθ, b<sub>n</sub> = (2/N) Σ y sin nθ. Amplitude √(a<sub>n</sub><sup>2</sup> + b<sub>n</sub><sup>2</sup>).",
+   "Σ 1/n<sup>2</sup> = π<sup>2</sup>/6, alternating π<sup>2</sup>/12, odd terms only π<sup>2</sup>/8."
+  ],
+  "mistakes": [
+   "Forgetting that the constant term is a<sub>0</sub>/2 and not a<sub>0</sub>.",
+   "Using a formula with (n − 1) in the denominator for n = 1. Find a<sub>1</sub> and b<sub>1</sub> separately.",
+   "Taking b<sub>n</sub> = 0 for a function that is even about x = 0 but is given in (0, 2π) in another form. Test f(2π − x) first.",
+   "Using l = 3 when the interval is (0, 3). The full interval is 2l, so l = 3/2. Only in a half-range problem is l = 3.",
+   "Counting the repeated last value of a table in harmonic analysis."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "F(u) = ∫ f(x) e<sup>iux</sup> dx from −∞ to ∞. Inverse: f(x) = (1/2π) ∫ F(u) e<sup>−iux</sup> du.",
+   "F<sub>c</sub>(u) = ∫ f cos ux dx, F<sub>s</sub>(u) = ∫ f sin ux dx from 0 to ∞. Inverse: the factor 2/π.",
+   "Pulse of half-width a: 2(sin au)/u. Hence ∫ (sin x)/x dx from 0 to ∞ = π/2.",
+   "e<sup>−a|x|</sup>: 2a/(a<sup>2</sup> + u<sup>2</sup>). e<sup>−ax</sup>: F<sub>c</sub> = a/(a<sup>2</sup> + u<sup>2</sup>), F<sub>s</sub> = u/(a<sup>2</sup> + u<sup>2</sup>).",
+   "e<sup>−x²/2</sup> is self-reciprocal.",
+   "Shifting: e<sup>iua</sup>F(u). Scale: (1/a)F(u/a). Modulation: ½[F(u + a) + F(u − a)].",
+   "Integral equation: recognise F<sub>c</sub> or F<sub>s</sub>, then use the inverse formula.",
+   "DFT: X(k) = Σ x(n) W<sup>kn</sup>, W = e<sup>−2πi/N</sup>. Inverse: conjugate powers and 1/N.",
+   "N = 4: rows 1 1 1 1; 1 −i −1 i; 1 −1 1 −1; 1 i −1 −i.",
+   "FFT: X(k) = G(k) + W<sup>k</sup>H(k), X(k + N/2) = G(k) − W<sup>k</sup>H(k). (N/2) log<sub>2</sub> N multiplications in place of N<sup>2</sup>.",
+   "Decimation in time: input in bit-reversed order, output in natural order."
+  ],
+  "mistakes": [
+   "Mixing two definitions: if the transform has e<sup>iux</sup> and no constant, the inverse has e<sup>−iux</sup> and 1/2π.",
+   "Forgetting the factor 2/π in the inverse cosine and sine transforms.",
+   "Writing the DFT matrix with i and −i exchanged. For the DFT, W<sub>4</sub> = −i. For the inverse DFT it is +i.",
+   "Forgetting to divide by N in the inverse DFT.",
+   "Giving the FFT the samples in natural order. They must be in bit-reversed order for decimation in time."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "U(z) = Σ u<sub>n</sub> z<sup>−n</sup>, n = 0 to ∞. The factor 1/z means a delay of one step.",
+   "Z(1) = z/(z − 1), Z(a<sup>n</sup>) = z/(z − a), Z(n) = z/(z − 1)<sup>2</sup>, Z(n<sup>2</sup>) = z(z + 1)/(z − 1)<sup>3</sup>.",
+   "Z(n<sup>p</sup>) = −z d/dz Z(n<sup>p−1</sup>).",
+   "cos nθ: z(z − cos θ)/(z<sup>2</sup> − 2z cos θ + 1). sin nθ: z sin θ/(z<sup>2</sup> − 2z cos θ + 1).",
+   "Damping: Z(a<sup>n</sup>u<sub>n</sub>) = U(z/a). Multiplication by n: −z dU/dz.",
+   "Right shift: z<sup>−k</sup>U(z). Left shift: Z(u<sub>n+1</sub>) = z(U − u<sub>0</sub>), Z(u<sub>n+2</sub>) = z<sup>2</sup>(U − u<sub>0</sub> − u<sub>1</sub>/z).",
+   "Initial value: u<sub>0</sub> = lim U(z) as z → ∞. Final value: lim (z − 1)U(z) as z → 1.",
+   "Inverse: partial fractions of U(z)/z, then multiply by z.",
+   "z/(z − a)<sup>2</sup> gives n a<sup>n−1</sup>.",
+   "Difference equation: transform, put in y<sub>0</sub> and y<sub>1</sub>, solve for Y, partial fractions, inverse, check."
+  ],
+  "mistakes": [
+   "Resolving U(z) instead of U(z)/z into partial fractions. Then the factor z is missing in the terms.",
+   "Writing Z(y<sub>n+2</sub>) = z<sup>2</sup>Y and forgetting the initial values.",
+   "Taking the inverse of z/(z − a)<sup>2</sup> as n a<sup>n</sup>. It is n a<sup>n−1</sup>, because Z(n a<sup>n</sup>) = az/(z − a)<sup>2</sup>.",
+   "Using the final value theorem when the sequence has no limit, for example for 2<sup>n</sup>.",
+   "In the damping rule, replacing z by az instead of z/a for a<sup>n</sup>u<sub>n</sub>."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "f(D)y = X. Complete solution = CF + PI.",
+   "Roots: different: c<sub>1</sub>e<sup>m₁x</sup> + c<sub>2</sub>e<sup>m₂x</sup>. Equal: (c<sub>1</sub> + c<sub>2</sub>x)e<sup>mx</sup>. Complex: e<sup>αx</sup>(c<sub>1</sub> cos βx + c<sub>2</sub> sin βx).",
+   "e<sup>ax</sup>: put D = a. sin ax, cos ax: put D<sup>2</sup> = −a<sup>2</sup>. Failure: multiply by x and divide by f′(D).",
+   "Polynomial: expand [f(D)]<sup>−1</sup> in powers of D.",
+   "e<sup>ax</sup>V: take e<sup>ax</sup> outside and replace D by D + a.",
+   "xV: x [1/f(D)]V − [f′(D)/{f(D)}<sup>2</sup>]V.",
+   "Cauchy: t = log x, xy' = Dy, x<sup>2</sup>y'' = D(D − 1)y, x<sup>3</sup>y''' = D(D − 1)(D − 2)y.",
+   "Legendre: t = log(ax + b), (ax + b)y' = aDy, (ax + b)<sup>2</sup>y'' = a<sup>2</sup>D(D − 1)y.",
+   "L-C-R circuit: L q'' + R q' + q/C = E, i = dq/dt.",
+   "Natural angular frequency 1/√(LC). Critical damping: R<sup>2</sup> = 4L/C. Resonance: ω = 1/√(LC) in an L-C circuit."
+  ],
+  "mistakes": [
+   "Writing c<sub>1</sub>e<sup>mx</sup> + c<sub>2</sub>e<sup>mx</sup> for equal roots. It must be (c<sub>1</sub> + c<sub>2</sub>x)e<sup>mx</sup>.",
+   "Putting D = a for sin ax. For sine and cosine put D<sup>2</sup> = −a<sup>2</sup>, and never replace a single D.",
+   "Writing x<sup>2</sup>y'' = D<sup>2</sup>y in Cauchy's equation. It is D(D − 1)y.",
+   "Forgetting the factors a and a<sup>2</sup> in Legendre's equation.",
+   "Forgetting to change the right side into t, and to change the answer back into x.",
+   "Applying the initial conditions to the complementary function only. They hold for the complete solution."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Least squares: the sum S = Σ(y − f(x))<sup>2</sup> is made least.",
+   "Line: Σy = na + bΣx, Σxy = aΣx + bΣx<sup>2</sup>. Parabola: three equations with Σx<sup>3</sup>, Σx<sup>4</sup>, Σx<sup>2</sup>y.",
+   "y = ax<sup>b</sup>: Y = A + bX with Y = log y, X = log x, a = antilog A.",
+   "r = ΣXY/√(ΣX<sup>2</sup>ΣY<sup>2</sup>), −1 ≤ r ≤ 1.",
+   "r = (σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup> − σ<sub>x−y</sub><sup>2</sup>)/(2σ<sub>x</sub>σ<sub>y</sub>).",
+   "y on x: y − ȳ = r(σ<sub>y</sub>/σ<sub>x</sub>)(x − <span class=\"ov\">x</span>). x on y: x − <span class=\"ov\">x</span> = r(σ<sub>x</sub>/σ<sub>y</sub>)(y − ȳ).",
+   "r = ±√(b<sub>yx</sub>b<sub>xy</sub>), with the sign of the coefficients.",
+   "Both lines pass through (<span class=\"ov\">x</span>, ȳ).",
+   "tan θ = [(1 − r<sup>2</sup>)/r] × σ<sub>x</sub>σ<sub>y</sub>/(σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup>).",
+   "Standard error: S<sub>y</sub> = σ<sub>y</sub>√(1 − r<sup>2</sup>).",
+   "Rank correlation: ρ = 1 − 6Σd<sup>2</sup>/[n(n<sup>2</sup> − 1)]. For ties add (m<sup>3</sup> − m)/12 to Σd<sup>2</sup>."
+  ],
+  "mistakes": [
+   "Using two different bases of logarithms in the same problem.",
+   "Forgetting to change A back into a: a = 10<sup>A</sup> for common logarithms, a = e<sup>A</sup> for natural logarithms.",
+   "Using the line of y on x to estimate x. For x use the line of x on y.",
+   "Taking r = +√(b<sub>yx</sub>b<sub>xy</sub>) when both coefficients are negative. Then r is negative.",
+   "Choosing the lines so that b<sub>yx</sub>b<sub>xy</sub> is more than 1. Then the choice must be exchanged.",
+   "Leaving out the correction for equal ranks."
+  ]
+ }
+]

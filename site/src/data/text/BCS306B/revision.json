@@ -1,0 +1,125 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "OOP: encapsulation (class), polymorphism (one interface, multiple methods), inheritance (classification).",
+   "cout and cin with the operators &lt;&lt; and &gt;&gt;; <code>using namespace std;</code>.",
+   "Class: data members and member functions; private by default. struct: public by default.",
+   "Friend function: not a member, no this pointer, can use private members; friend class.",
+   "Inline: expanded at the call; faster but larger; only a request.",
+   "Constructor: same name, no return type, initializes. Destructor: ~name, no arguments.",
+   "Static data: one shared copy, defined outside. Static function: only static members, no this.",
+   "Local objects: destroyed in reverse order. Global objects: constructed before main( ).",
+   "Passing by value: copy constructor and destructor are called. Assignment: member by member."
+  ],
+  "mistakes": [
+   "Forgetting the semicolon after the closing brace of a class.",
+   "Forgetting <code>class-name::</code> when a member function is defined outside the class.",
+   "Writing a return type for a constructor or a destructor.",
+   "Calling a friend function with an object and a dot. It is not a member.",
+   "Declaring a static data member, but not defining it outside the class.",
+   "Writing <code>Book b();</code> to create an object. This declares a function; write <code>Book b;</code>.",
+   "Saying that the constructor is called when an object is passed by value. The copy constructor is called, and the destructor."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Arrays of objects: initialization list; uninitialized arrays need a default constructor.",
+   "Pointer to object: <code>-&gt;</code>; arithmetic in units of the object.",
+   "this: pointer to the calling object; <code>return *this;</code>.",
+   "A base pointer can point to derived objects, but it sees only the inherited members.",
+   "Pointer to member: an offset; <code>.*</code> and <code>-&gt;*</code>.",
+   "Reference: another name; no copy for reference parameters. new and delete call constructor and destructor.",
+   "Overloading: same name, different parameters; not only a different return type.",
+   "Copy constructor: <code>cl(const cl &amp;o)</code>; for initialization, parameters and return values, not for assignment.",
+   "Default arguments: on the right side, only once.",
+   "Ambiguity: type conversion, default arguments, value and reference."
+  ],
+  "mistakes": [
+   "Using the dot with a pointer. Write <code>p-&gt;show()</code> or <code>(*p).show()</code>.",
+   "Declaring an array of objects without a default constructor.",
+   "Assigning the address of a base object to a derived pointer. Only the other direction is allowed.",
+   "Using <code>delete p;</code> for an array. It must be <code>delete [] p;</code>.",
+   "Overloading two functions that differ only in the return type.",
+   "Saying that <code>y = x;</code> calls the copy constructor. This is an assignment; <code>Array y = x;</code> calls it.",
+   "Passing the parameter of a copy constructor by value. It must be a reference.",
+   "Writing a default argument to the left of a parameter without a default value."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Operator function: <code>type cl::operator#(args)</code>. Member: binary 1, unary 0 parameters. Friend: 2 and 1.",
+   "Not overloadable: <code>.</code> <code>::</code> <code>.*</code> <code>?:</code>. Only members: <code>=</code> <code>( )</code> <code>[ ]</code> <code>-&gt;</code>.",
+   "Postfix ++ has a dummy int. + returns a new object; = returns <code>*this</code>.",
+   "new and delete: global or for one class; <code>void *operator new(size_t)</code>, <code>void operator delete(void *)</code>.",
+   "Inheritance: public, protected, private; private members of the base are never accessible.",
+   "protected: private for the program, usable by derived classes.",
+   "Constructors: base first; destructors: derived first. Arguments for the base: after a colon.",
+   "Granting access: <code>using base::member;</code>.",
+   "Virtual base class: only one copy of a base that is inherited twice."
+  ],
+  "mistakes": [
+   "Giving a binary member operator two parameters. The left operand is this.",
+   "Trying to overload <code>.</code>, <code>::</code>, <code>.*</code> or <code>?:</code>.",
+   "Overloading = with a friend function. It must be a member.",
+   "Writing a friend operator++ with a value parameter. It needs a reference.",
+   "Writing <code>class C : public A, B</code>. B is then private; each base needs its own specifier.",
+   "Saying that a derived class can use private members of the base. Only public and protected ones.",
+   "Saying that destructors run in the order of derivation. They run in the reverse order.",
+   "Writing the word virtual only in the last derived class. It must be where the base is inherited by derived1 and derived2."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "Virtual function: same prototype in base and derived; chosen at run time by the type of the object.",
+   "Needs a base pointer or a base reference. Constructor: never virtual. Destructor: can be.",
+   "The virtual attribute is inherited; the nearest version above is used if it is not overridden.",
+   "Pure virtual: <code>virtual void f() = 0;</code>. Class with it: abstract, no objects, only pointers.",
+   "Early binding: compile time, fast. Late binding: run time, flexible.",
+   "Template function: <code>template &lt;class X&gt; void f(X a)</code>. The compiler makes the versions.",
+   "Overloading: different actions; template: the same action for all types.",
+   "Generic class: <code>template &lt;class T&gt; class stack</code>, object <code>stack&lt;int&gt; s;</code>.",
+   "Non-type and default arguments; explicit specialization with <code>template&lt;&gt;</code>.",
+   "typename = class in a template; export: removed in C++11."
+  ],
+  "mistakes": [
+   "Overriding a virtual function with other parameters. This is only overloading.",
+   "Calling a virtual function with an object and expecting run-time polymorphism. A base pointer or reference is needed.",
+   "Creating an object of an abstract class.",
+   "Forgetting to override a pure virtual function. The derived class is then also abstract.",
+   "Declaring a constructor as virtual.",
+   "Forgetting <code>&lt;type&gt;</code> when an object of a generic class is created.",
+   "Forgetting the template line before each member function that is defined outside a generic class.",
+   "Using a variable as a non-type argument. It must be a constant."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "try (monitor), throw (raise), catch (handle). The types must match exactly.",
+   "No matching catch: terminate( ), then abort( ).",
+   "Derived class before base class; <code>catch (...)</code> last; <code>throw;</code> throws again.",
+   "<code>throw(list)</code> restricts the types; today only noexcept.",
+   "Streams: cin, cout, cerr (unbuffered), clog (buffered).",
+   "Classes: streambuf (low level), ios, then istream, ostream, iostream, and the file classes.",
+   "Format: setf, unsetf, width, precision, fill; manipulators setw, setprecision, setfill.",
+   "Files: <code>&lt;fstream&gt;</code>; ifstream, ofstream, fstream; open( ), close( ), test with <code>if (!in)</code>.",
+   "Modes: in, out, app, ate, binary, trunc.",
+   "Text: <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, getline, get, put. EOF: eof( ) after reading. Binary: read, write."
+  ],
+  "mistakes": [
+   "Writing the catch for the base class before the catch for the derived class.",
+   "Expecting a conversion: an int exception is not caught by catch (double).",
+   "Thinking that the program returns into the try block after the catch.",
+   "Writing <code>throw e;</code> instead of <code>throw;</code> to rethrow. This makes a copy of the base type.",
+   "Forgetting to check whether the file was opened.",
+   "Using eof( ) before reading. It becomes true only after a read has failed.",
+   "Expecting width( ) to stay. It is valid only for the next output.",
+   "Forgetting <code>&lt;iomanip&gt;</code> for setw and setprecision.",
+   "Opening an existing file with ofstream to add data. Use ios::app; otherwise the old data are lost."
+  ]
+ }
+]

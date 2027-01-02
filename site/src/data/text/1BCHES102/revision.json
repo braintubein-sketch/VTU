@@ -1,0 +1,80 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Memory: two distinguishable states (charge, resistance, magnetisation); volatile vs non-volatile.",
+   "Organic semiconductors: π-conjugated; HOMO/LUMO; hopping transport; low-temperature, flexible processing. Small molecules (pentacene, C<sub>60</sub>) and polymers (P3HT).",
+   "Pentacene C<sub>22</sub>H<sub>14</sub>: five linearly fused rings; p-type; hole mobility about 1 cm<sup>2</sup>/(V s); air-sensitive. Perfluoropentacene C<sub>22</sub>F<sub>14</sub>: F lowers LUMO; n-type; used with pentacene for complementary circuits.",
+   "Organic vs inorganic memory: low-cost, flexible, low mobility and stability vs fast, dense, stable, expensive.",
+   "Pentacene OFET memory: gate / dielectric / charge-storage layer / pentacene / Au source-drain; trapped charge shifts threshold voltage; read current high (1) or low (0); non-volatile.",
+   "ReRAM: MIM (Pt/TiO<sub>2</sub>/Pt); SET forms oxygen-vacancy filament (LRS = 1), RESET breaks it (HRS = 0); fast, low power, scalable, memristor.",
+   "Sol-gel TiO<sub>2</sub>: TTIP in alcohol → hydrolysis → condensation (sol) → gel → dry (xerogel) → calcine 400-500 °C (anatase).",
+   "Liquid crystals: mesophase; thermotropic (nematic, smectic, cholesteric) and lyotropic; birefringence, dielectric anisotropy, temperature sensitivity; LCDs, thermometers.",
+   "LED: forward-biased p-n junction, λ = 1240/E<sub>g</sub> nm; white = blue LED + yellow phosphor. OLED: ITO / HIL / HTL / EML / ETL / cathode; excitons emit light; self-emissive, flexible.",
+   "AMOLED: TFT + capacitor per pixel, steady current; PMOLED scans rows. QLED: quantum dots, narrow pure colours (QD film on blue backlight, or QD emissive layer)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "Quantum dots: 2-10 nm semiconductor nanocrystals; quantum confinement when size is below the exciton Bohr radius; discrete levels; band gap increases as size decreases (smaller = bluer).",
+   "Surface-to-volume ratio = 3/r: large in QDs; high reactivity; surface defects passivated by shells (CdSe/ZnS) and ligands.",
+   "CdSe hot-injection: CdO + oleic acid in octadecene (250-300 °C) + fast injection of TOP-Se → nucleation → growth (colour green to red) → quench → purify.",
+   "QDSSC: FTO / mesoporous TiO<sub>2</sub> + QDs / polysulfide electrolyte / Cu<sub>2</sub>S counter electrode; QD absorbs light, electron to TiO<sub>2</sub>, external circuit, polysulfide regenerates the QD.",
+   "M<sub>n</sub> = Σn<sub>i</sub>M<sub>i</sub>/Σn<sub>i</sub>; M<sub>w</sub> = Σn<sub>i</sub>M<sub>i</sub><sup>2</sup>/Σn<sub>i</sub>M<sub>i</sub>; PDI = M<sub>w</sub>/M<sub>n</sub> ≥ 1.",
+   "Crystallinity (linear, regular, H-bonds), strength (high MW, forces, cross-links), elasticity (flexible chains, light cross-links), chemical resistance (crystallinity, inert groups).",
+   "Nylon-6,6: hexamethylenediamine + adipic acid, condensation; strong, tough, H-bonded; 3D printing of functional parts (SLS, FDM).",
+   "CPVC: chlorination of PVC under UV; heat- and flame-resistant; hot-water pipes, conduits. PMMA: free-radical polymerisation of MMA; transparent; light guides, lenses, optical fibres, resists.",
+   "Conducting polymers: conjugated + doping. Polyaniline: aniline + (NH<sub>4</sub>)<sub>2</sub>S<sub>2</sub>O<sub>8</sub> in 1 M HCl at 0-5 °C → green emeraldine salt; protonic acid doping → polarons; sensors, anti-static, corrosion protection, batteries, supercapacitors."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Nernst: E = E° + (0.0591/n) log[M<sup>n+</sup>] at 298 K; E<sub>cell</sub> = E°<sub>cell</sub> − (0.0591/n) log Q.",
+   "Concentration cell: same electrodes, same electrolyte, different concentrations; E = (0.0591/n) log(C<sub>2</sub>/C<sub>1</sub>); dilute side is the anode; stops when C<sub>1</sub> = C<sub>2</sub>.",
+   "Batteries: primary (non-rechargeable), secondary (rechargeable), reserve (activated before use).",
+   "Li-ion: graphite anode, LiCoO<sub>2</sub> cathode, LiPF<sub>6</sub> in carbonates, PE/PP separator; Li<sub>x</sub>C<sub>6</sub> + Li<sub>1−x</sub>CoO<sub>2</sub> → 6C + LiCoO<sub>2</sub>; 3.7 V; phones, EVs.",
+   "Na-ion: hard carbon anode, layered oxide/Prussian white cathode, NaPF<sub>6</sub>, Al collectors on both sides; 3.0-3.2 V; cheap, safe, good in cold; small EVs, storage.",
+   "Asymmetric micro-supercapacitor: MnO<sub>2</sub> (pseudocapacitive) + carbon (EDLC) interdigitated electrodes, gel electrolyte; wide voltage, E = (1/2)CV<sup>2</sup>; IoT and wearables.",
+   "Fuel cell vs battery: fuel supplied continuously vs stored inside. SOFC: YSZ O<sup>2−</sup> conductor, LSM cathode, Ni-YSZ anode, 600-1000 °C; CHP, data centres; slow start, cracking, cost.",
+   "PV cell: Si p-n junction, AR coating, Ag grid, Al back; photons &gt; 1.12 eV make e-h pairs separated by junction field; about 0.6 V per cell.",
+   "Green H<sub>2</sub>: TiO<sub>2</sub> + UV → e<sup>−</sup>/h<sup>+</sup>; holes oxidise water to O<sub>2</sub>, electrons (on Pt) reduce H<sup>+</sup> to H<sub>2</sub>; clean, stable, cheap; low visible absorption."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "Sensor detects a quantity and gives a signal; transducer converts energy forms; actuator turns a signal into action. Chemical sensor = receptor + transducer.",
+   "Conductometric acid mixture: conductance falls (H<sup>+</sup> replaced by Na<sup>+</sup>, HCl), rises slowly (CH<sub>3</sub>COOH → CH<sub>3</sub>COONa), rises steeply (excess OH<sup>−</sup>); V<sub>1</sub> for HCl, V<sub>2</sub> − V<sub>1</sub> for CH<sub>3</sub>COOH.",
+   "Colorimetry: A = εcl (Beer-Lambert); lamp, filter, cuvette, photodetector, meter; copper as [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup> at about 620 nm with a calibration curve.",
+   "Gas sensor: membrane, working, reference, counter electrodes, electrolyte, potentiostat; SO<sub>2</sub> oxidised to SO<sub>4</sub><sup>2−</sup>, NO<sub>2</sub> reduced to NO; current ∝ ppm.",
+   "Glucose biosensor: glucose oxidase; glucose + O<sub>2</sub> → gluconic acid + H<sub>2</sub>O<sub>2</sub>; H<sub>2</sub>O<sub>2</sub> oxidised at electrode; current ∝ glucose; test strips, CGMs.",
+   "Corrosion: anode Fe → Fe<sup>2+</sup> + 2e<sup>−</sup>; cathode 2H<sup>+</sup> + 2e<sup>−</sup> → H<sub>2</sub> (acid) or O<sub>2</sub> + 2H<sub>2</sub>O + 4e<sup>−</sup> → 4OH<sup>−</sup>; rust Fe<sub>2</sub>O<sub>3</sub>·xH<sub>2</sub>O.",
+   "Differential metal: more active metal corrodes. Differential aeration: less-aerated region is anode; waterline (just below water), pitting (small anode, deep pits).",
+   "Galvanising: hot-dip Zn at about 450 °C; sacrificial protection. Anodising: Al anode in H<sub>2</sub>SO<sub>4</sub>, porous Al<sub>2</sub>O<sub>3</sub>, dyed and sealed.",
+   "VCIs: volatile inhibitors (amine nitrites, benzotriazole) adsorb as thin films; protect PCBs in packages and enclosures.",
+   "CPR = KW/(ρAt); K = 87.6 (mm/y; mg, g/cm<sup>3</sup>, cm<sup>2</sup>, h), K = 534 (mpy; in<sup>2</sup>)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "Green chemistry: prevent hazards at source; 12 principles (prevention, atom economy, safer solvents, energy efficiency, renewable feedstocks, catalysis, design for degradation ...). Atom economy = mass of product/mass of reactants × 100.",
+   "Green coolants for servers: dielectric, high heat capacity, high flash point, non-toxic, biodegradable, renewable; immersion cooling, transformer fluids.",
+   "Glycerol trioleate: glycerol + 3 oleic acid (acid or lipase catalyst, remove water); oily, dielectric, high flash point, biodegradable; immersion coolant, transformer fluid, bio-lubricant.",
+   "Green ZnO: plant extract + Zn(NO<sub>3</sub>)<sub>2</sub>/Zn(OAc)<sub>2</sub> → Zn(OH)<sub>2</sub> → calcine → ZnO (3.37 eV, piezoelectric); RFID sensing tags, nanogenerators for IoNT.",
+   "PLA: lactic acid (fermentation) → lactide → ring-opening polymerisation (Sn(Oct)<sub>2</sub>); biodegradable, transparent, piezoelectric PLLA; touch-sensor films.",
+   "PEG: ring-opening polymerisation of ethylene oxide; water-soluble, biocompatible; anti-smudge coatings, ionic touch hydrogels, polymer electrolytes.",
+   "Alginate hydrogel: sodium alginate + CaCl<sub>2</sub>, egg-box cross-linking; soft, conductive, biocompatible; neural interfaces and EEG electrodes in BCIs.",
+   "E-waste: fastest-growing waste; metals (about 60%), plastics, glass, hazardous Pb, Hg, Cd, Cr(VI), BFRs; health and environmental damage from informal recycling.",
+   "AI: vision-based sorting, robotic disassembly, forecasting, route optimisation, value estimation.",
+   "Bioleaching gold: grind PCBs → remove Cu with Fe<sup>3+</sup> (Acidithiobacillus) → cyanogenic bacteria form [Au(CN)<sub>2</sub>]<sup>−</sup> → recover with carbon/electrowinning/Zn."
+  ],
+  "mistakes": []
+ }
+]

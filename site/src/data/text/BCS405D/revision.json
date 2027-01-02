@@ -1,0 +1,125 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Vector space: closed under addition and scalar multiplication, 8 axioms.",
+   "Subspace test: 0 in W; u + v in W; ku in W.",
+   "Intersection of subspaces is a subspace, the union is not.",
+   "Span: all linear combinations; the smallest subspace that contains the set.",
+   "Row space: non-zero rows of the echelon form. Column space: pivot columns of A.",
+   "rank(A) + dim null(A) = number of columns.",
+   "Independent: the sum is 0 only with all coefficients 0. Square case: determinant ≠ 0.",
+   "Basis: independent and spanning. Dimension: number of basis vectors.",
+   "dim(U + W) = dim U + dim W − dim(U ∩ W).",
+   "Coordinates: [v] = P<sup>−1</sup>v, P with the basis vectors as columns."
+  ],
+  "mistakes": [
+   "Forgetting to test that the zero vector is in W.",
+   "Saying that the union of two subspaces is a subspace.",
+   "Taking the pivot columns of the echelon form for the column space. Take the columns of the matrix A.",
+   "Saying that vectors are independent because the sum with all coefficients 0 is 0. This is always true; it must be the only way.",
+   "Saying that the dimension of P<sub>n</sub>(t) is n. It is n + 1.",
+   "Showing only independence when the number of vectors is not equal to the dimension.",
+   "Exchanging the order of the coordinates. The order of the basis vectors counts."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Linear: T(au + bv) = aT(u) + bT(v); then T(0) = 0.",
+   "The columns of the matrix are the images of the basis vectors.",
+   "Rotation: rows (cos θ, −sin θ), (sin θ, cos θ).",
+   "Composition: first A, then B gives BA.",
+   "Ker T: vectors that go to 0. Im T: all values. Both are subspaces.",
+   "Rank–nullity: dim V = dim Ker T + dim Im T.",
+   "One-to-one ⇔ Ker T = {0}; onto ⇔ rank = dim U.",
+   "Change of basis: [T]<sub>S</sub> = P<sup>−1</sup>AP (similar matrices).",
+   "Singular: some v ≠ 0 with T(v) = 0. Non-singular: Ker T = {0}.",
+   "Equal dimensions: non-singular ⇔ invertible ⇔ det A ≠ 0."
+  ],
+  "mistakes": [
+   "Saying that T(x, y) = (x + 1, y) is linear because it looks simple. Test T(0) = 0 first.",
+   "Writing the images of the basis vectors as rows of the matrix. They are the columns.",
+   "Multiplying in the wrong order for a composition. First A, then B gives BA.",
+   "Exchanging the signs of sin θ in the rotation matrix.",
+   "Finding the image basis from the equations of the kernel. Use the images of the basis vectors.",
+   "Using dim U instead of dim V in the rank–nullity theorem.",
+   "Writing T(v<sub>j</sub>) itself as a column when the basis of U is not the standard basis. Find its coordinates first."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Av = λv with v ≠ 0; det(A − λI) = 0.",
+   "Sum of the eigenvalues = trace, product = determinant.",
+   "f(A) = a<sub>n</sub>A<sup>n</sup> + … + a<sub>0</sub>I; f(A)v = f(λ)v.",
+   "Cayley–Hamilton: Δ(A) = 0. Gives A<sup>−1</sup>, high powers, and f(A) = r(A).",
+   "Eigenspace: Ker(T − λI). Geometric ≤ algebraic multiplicity.",
+   "Diagonalizable ⇔ equal multiplicities ⇔ m(t) has no multiple roots.",
+   "m(t) divides Δ(t); same roots.",
+   "Block triangular: Δ is the product. Block diagonal: m is the lcm.",
+   "Jordan form: sizes add up to the algebraic multiplicity; largest block = exponent in m(t); number of blocks = dim E<sub>λ</sub>.",
+   "Chain: (A − λI)v<sub>2</sub> = v<sub>1</sub>."
+  ],
+  "mistakes": [
+   "Accepting v = 0 as an eigenvector. It is never one.",
+   "Writing f(A) with the number a<sub>0</sub> instead of a<sub>0</sub>I.",
+   "Putting A into det(tI − A) directly \"to prove\" the Cayley–Hamilton theorem. This is not a proof.",
+   "Forgetting to test m(t) from the lowest degree.",
+   "Using the lcm rule for a block triangular matrix. It holds only for block diagonal matrices.",
+   "Saying that a matrix with a double eigenvalue is never diagonalizable. Compare the multiplicities.",
+   "Writing the 1s of a Jordan block at different places. They stand directly above the diagonal inside one block.",
+   "Writing the chain in the wrong order in P. First the eigenvector v<sub>1</sub>, then v<sub>2</sub>."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "Inner product: linear, symmetric, positive definite.",
+   "‖u‖ = √⟨u, u⟩; cos θ = ⟨u, v⟩/(‖u‖ ‖v‖).",
+   "Cauchy–Schwarz: |⟨u, v⟩| ≤ ‖u‖ ‖v‖.",
+   "(rowsp A)<sup>⟂</sup> = null(A); dim W + dim W<sup>⟂</sup> = dim V.",
+   "Orthogonal vectors (not 0) are independent; c<sub>i</sub> = ⟨v, u<sub>i</sub>⟩/⟨u<sub>i</sub>, u<sub>i</sub>⟩.",
+   "Orthogonal matrix: Q<sup>T</sup>Q = I.",
+   "Projection: (⟨v, u⟩/⟨u, u⟩)u; it is the nearest point of W.",
+   "Gram–Schmidt: take away the projections on the vectors already found.",
+   "A = QR, R = Q<sup>T</sup>A upper triangular.",
+   "Least squares: A<sup>T</sup>Ax<sub>0</sub> = A<sup>T</sup>b or Rx<sub>0</sub> = Q<sup>T</sup>b; error ‖b − Ax<sub>0</sub>‖."
+  ],
+  "mistakes": [
+   "Testing only linearity and symmetry for an inner product. Positive definite is needed too.",
+   "Using the projection formula on W with a basis that is not orthogonal. First use Gram–Schmidt.",
+   "Dividing by ‖u‖ instead of ‖u‖² in the projection formula.",
+   "Subtracting the projections on v<sub>1</sub>, v<sub>2</sub> instead of on w<sub>1</sub>, w<sub>2</sub> in the Gram–Schmidt process.",
+   "Calling a matrix orthogonal when its columns are orthogonal but do not have the length 1.",
+   "Solving A<sup>T</sup>Ax = b instead of A<sup>T</sup>Ax = A<sup>T</sup>b.",
+   "Giving ‖b − Ax<sub>0</sub>‖² as the least square error. Say clearly which one you give; the error is the length."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Diagonalizable ⇔ n independent eigenvectors; A = PDP<sup>−1</sup>, A<sup>k</sup> = PD<sup>k</sup>P<sup>−1</sup>.",
+   "Symmetric: real eigenvalues, orthogonal eigenvectors, A = PDP<sup>T</sup>.",
+   "Q = x<sup>T</sup>Ax; x = Py gives Q = λ<sub>1</sub>y<sub>1</sub>² + … + λ<sub>n</sub>y<sub>n</sub>².",
+   "Positive definite: all eigenvalues &gt; 0 or all leading minors &gt; 0. Negative definite: signs −, +, −, …",
+   "Hessian: symmetric matrix of the second derivatives. Positive definite: minimum; indefinite: saddle point.",
+   "Steepest descent: x<sub>k+1</sub> = x<sub>k</sub> − α<sub>k</sub>g<sub>k</sub>, α = g<sup>T</sup>g/(g<sup>T</sup>Ag). Zigzag path.",
+   "SVD: A = UΣV<sup>T</sup>; σ<sub>i</sub> = √λ<sub>i</sub>(A<sup>T</sup>A); u<sub>i</sub> = Av<sub>i</sub>/σ<sub>i</sub>.",
+   "Best rank k approximation: the first k terms σ<sub>i</sub>u<sub>i</sub>v<sub>i</sub><sup>T</sup>.",
+   "PCA: centre, covariance, eigenvectors, project on the first k.",
+   "Kept variance: (λ<sub>1</sub> + … + λ<sub>k</sub>)/(sum of all λ)."
+  ],
+  "mistakes": [
+   "Writing the eigenvectors in P in another order than the eigenvalues in D.",
+   "Writing P<sup>T</sup> instead of P<sup>−1</sup> for a matrix that is not symmetric.",
+   "Forgetting to normalize the eigenvectors for the orthogonal diagonalization.",
+   "Forgetting Gram–Schmidt when an eigenspace of a symmetric matrix has the dimension 2.",
+   "Writing the whole coefficient of xy in the matrix of a quadratic form. Write half of it at two places.",
+   "Saying \"negative definite\" when all leading minors are negative. The signs must alternate: −, +, −, …",
+   "Using the eigenvalues of A<sup>T</sup>A as singular values. Take the square roots.",
+   "Finding u<sub>i</sub> for the SVD separately from AA<sup>T</sup>. The signs can then be wrong; use u<sub>i</sub> = Av<sub>i</sub>/σ<sub>i</sub>.",
+   "Forgetting to subtract the mean in PCA."
+  ]
+ }
+]

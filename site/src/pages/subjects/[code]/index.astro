@@ -10,7 +10,7 @@ import VideoCard from '../../../components/VideoCard.astro';
 import { videosFor } from '../../../data/videos';
 import { subjectIndex, syllabus, getBranch, getScheme, subjectsFor, semUrl, typeLabel, type SchemeId } from '../../../lib/catalog';
 import { getAllNotes, getNotes, noteKey, noteLabel, noteUrl } from '../../../lib/notes';
-import { simpQuestions } from '../../../lib/text';
+import { revisionPoints, simpQuestions } from '../../../lib/text';
 
 export function getStaticPaths() {
   return [...subjectIndex.keys()].map((code) => ({ params: { code: code.toLowerCase() } }));
@@ -40,6 +40,7 @@ for (const o of subject.offered) {
 const indexable = files.length > 0 || !!syl;
 const totalPages = notes.reduce((n, f) => n + f.pages, 0);
 const questions = simpQuestions(files[0]?.code ?? subject.code);
+const revision = revisionPoints(subject.code);   // only under its own code, so that no text stands on two pages
 const branchList = [...new Set(subject.offered.filter((o) => o.scheme === primary.scheme && o.sem === primary.sem).map((o) => getBranch(o.branch)!.short))].join(', ');
 const name = `${subject.code} ${subject.name}`;
 const title = manual ? `${subject.code} ${subject.name.replace(/ Lab(oratory)?$/i, '')} Lab Manual PDF & Viva Questions (${primary.scheme} Scheme)`
@@ -122,6 +123,23 @@ const ld = {
                   <Icon name="chevron-down" class="chev" />
                 </summary>
                 <ol class="qlist">{m.questions.map((q) => <li><a href={`${noteUrl(simp[0])}#page=${q.page}`}><b set:html={q.topic} /> <span set:html={q.q} /></a></li>)}</ol>
+              </details>
+            ))}
+          </div>
+        )}
+
+        {revision.length > 0 && (
+          <div class="panel" id="revision">
+            <div class="panel-head"><h2><Icon name="book" /> {subject.code} quick revision</h2></div>
+            {revision.map((m, i) => (
+              <details class="syllabus-item" open={i === 0}>
+                <summary>
+                  <span class="module-num">{m.num}</span>
+                  <span class="module-title">{notes.find((f) => f.module === m.num)?.title ?? `Module ${m.num}`}</span>
+                  <Icon name="chevron-down" class="chev" />
+                </summary>
+                <ul class="qlist rev">{m.points.map((t) => <li set:html={t} />)}</ul>
+                {m.mistakes.length > 0 && <Fragment><h3 class="rev-h">Common mistakes</h3><ul class="qlist rev">{m.mistakes.map((t) => <li set:html={t} />)}</ul></Fragment>}
               </details>
             ))}
           </div>

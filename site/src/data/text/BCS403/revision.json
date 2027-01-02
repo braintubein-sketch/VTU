@@ -1,0 +1,129 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Database: related data with a purpose. DBMS: software to define, construct, manipulate and share.",
+   "Characteristics: self-describing, program–data insulation, multiple views, sharing with transactions.",
+   "Actors: DBA, designers, end users (casual, naive, sophisticated, standalone), analysts and programmers.",
+   "Advantages: less redundancy, security, query processing, backup, integrity constraints and more.",
+   "Data models: conceptual, representational, physical. Schema = intension; state = extension.",
+   "Three schemas: external, conceptual, internal; logical and physical data independence.",
+   "Languages: DDL, SDL, VDL, DML. DML is high-level or low-level.",
+   "Attributes: simple or composite, single or multivalued, stored or derived; NULL.",
+   "Relationship: degree, role, recursive; cardinality ratio and participation; (min, max).",
+   "Weak entity: owner, identifying relationship, partial key, total participation.",
+   "Specialization is top-down, generalization is bottom-up; d or o, total or partial."
+  ],
+  "mistakes": [
+   "Saying that a database and a DBMS are the same. The database is the data; the DBMS is the software.",
+   "Mixing up schema and state. The schema changes rarely; the state changes with every update.",
+   "Exchanging logical and physical data independence. A new index is a physical change; a new column is a logical change.",
+   "Writing the cardinality on the wrong side. In WORKS_IN the N is on the side of TEACHER.",
+   "Drawing a weak entity without the double rectangle, the double diamond and the partial key.",
+   "Putting Marks in STUDENT. It is an attribute of the relationship ENROLS.",
+   "Forgetting the double line for total participation.",
+   "Confusing disjointness (d or o) with completeness (total or partial)."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Relation = set of tuples; degree = columns; cardinality = rows.",
+   "Superkey, candidate key, primary key. Entity integrity: no NULL in a primary key.",
+   "Referential integrity: a foreign key is NULL or exists in the referenced relation.",
+   "Insert can violate four constraints, delete only referential integrity. Options: restrict, cascade, set null.",
+   "σ rows, π columns (no duplicates), ρ rename.",
+   "∪, ∩, − need type compatibility. × gives n + m attributes and p × q tuples.",
+   "Theta, equi and natural join. Division for \"all\".",
+   "Complete set: σ, π, ∪, ρ, −, ×.",
+   "ℑ for aggregate functions; outer joins keep tuples without a partner.",
+   "Mapping: strong, weak, 1:1, 1:N (key to the N-side), M:N (new relation), multivalued (new relation), n-ary."
+  ],
+  "mistakes": [
+   "Calling every superkey a key. A key must be minimal.",
+   "Saying that a foreign key cannot be NULL. It can, if it is not part of the primary key and not declared NOT NULL.",
+   "Exchanging the referencing and the referenced relation.",
+   "Exchanging SELECT and PROJECT. SELECT (σ) chooses rows; PROJECT (π) chooses columns. The SELECT of SQL is a projection.",
+   "Keeping duplicate tuples after a projection.",
+   "Using union with relations that are not type compatible.",
+   "Putting the foreign key on the 1-side in a 1:N relationship. It belongs on the N-side.",
+   "Using a join for a query with \"all\". It needs the division."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Four guidelines: clear meaning, no anomalies, few NULLs, no spurious tuples.",
+   "Anomalies: insertion, deletion, modification.",
+   "FD X → Y: equal X gives equal Y. X⁺ = closure; a superkey determines everything.",
+   "1NF: atomic values. 2NF: no partial dependency. 3NF: no transitive dependency.",
+   "General 3NF: X is a superkey or A is prime. BCNF: X is a superkey.",
+   "4NF: for every nontrivial MVD, X is a superkey. 5NF: join dependencies.",
+   "Lossless join is compulsory; dependency preservation is wished for.",
+   "DDL: CREATE, ALTER, DROP. DML: SELECT, INSERT, UPDATE, DELETE.",
+   "Constraints: NOT NULL, DEFAULT, CHECK, PRIMARY KEY, UNIQUE, FOREIGN KEY with actions.",
+   "SELECT … FROM … WHERE … ORDER BY; DISTINCT, LIKE, BETWEEN, alias, UNION."
+  ],
+  "mistakes": [
+   "Reading an FD from one state. A state can only show that an FD does not hold.",
+   "Testing 2NF when the key has one attribute. Such a relation in 1NF is always in 2NF.",
+   "Calling a dependency partial when it is transitive. Partial: on a part of the key. Transitive: through a nonkey attribute.",
+   "Forgetting candidate keys other than the primary key. Use the general definitions.",
+   "Saying that a relation in 3NF is always in BCNF. The determinant must be a superkey.",
+   "Decomposing without checking the lossless join.",
+   "Writing = NULL in SQL. Use IS NULL.",
+   "Forgetting the join condition: two tables without it give the cross product."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "NULL gives UNKNOWN; only TRUE rows are selected; IS NULL.",
+   "Nested queries: IN, ANY, ALL; correlated = once for each outer row; EXISTS and NOT EXISTS.",
+   "Joins in FROM: inner, left, right, full outer.",
+   "WHERE chooses rows, HAVING chooses groups.",
+   "Assertion = condition; trigger = event, condition, action.",
+   "View = virtual table; query modification or materialization; join and aggregate views cannot be updated.",
+   "Problems: lost update, dirty read, incorrect summary, unrepeatable read.",
+   "States: active, partially committed, committed, failed, terminated.",
+   "ACID: atomicity, consistency, isolation, durability.",
+   "Strict, cascadeless, recoverable. Precedence graph without a cycle = conflict serializable.",
+   "Isolation levels: read uncommitted, read committed, repeatable read, serializable."
+  ],
+  "mistakes": [
+   "Writing WHERE SeniorId = NULL. The result is always UNKNOWN; use IS NULL.",
+   "Using an aggregate function in WHERE. Conditions on groups belong in HAVING.",
+   "Putting a column in SELECT that is not in GROUP BY.",
+   "Using EXISTS for \"all\". Use NOT EXISTS twice, or a set difference.",
+   "Saying that a view stores data. A normal view is virtual.",
+   "Giving an edge for two reads. Two reads never conflict.",
+   "Drawing the edge in the wrong direction. It goes from the transaction whose operation is first.",
+   "Mixing up recoverability and serializability. They are two different properties of a schedule."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Binary lock; shared and exclusive locks; upgrade and downgrade.",
+   "2PL: growing, then shrinking. Basic, conservative, strict, rigorous.",
+   "Deadlock: wait-die, wound-wait, no waiting, cautious waiting, wait-for graph, timeout. Starvation.",
+   "Basic TO: compare TS(T) with read_TS and write_TS. Thomas's write rule ignores old writes.",
+   "Multiversion: reads get an old version. Certify locks.",
+   "Optimistic: read, validation, write phase. Snapshot isolation.",
+   "Granularity: IS, IX, S, SIX, X; root to leaf.",
+   "NOSQL: document, key-value, column, graph. Sharding and replication.",
+   "CAP: only two of consistency, availability, partition tolerance.",
+   "MongoDB: collection, document, _id, CRUD, replica set. HBase: column families. Neo4j: Cypher."
+  ],
+  "mistakes": [
+   "Saying that 2PL prevents deadlock. Only the conservative type does.",
+   "Mixing up strict and rigorous 2PL. Strict keeps the exclusive locks to the end, rigorous keeps all locks.",
+   "Aborting the older transaction in wait-die or wound-wait. It is always the younger one.",
+   "Giving a restarted transaction a new timestamp in wait-die. It keeps its old one. (In basic timestamp ordering it gets a new one.)",
+   "Forgetting to check read_TS in a write operation.",
+   "Taking locks from the leaf to the root in multiple granularity locking. It is the other way round.",
+   "Saying that NOSQL means \"no SQL\". It means \"not only SQL\".",
+   "Mixing up the C of ACID and the C of CAP."
+  ]
+ }
+]

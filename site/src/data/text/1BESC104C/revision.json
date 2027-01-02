@@ -1,0 +1,85 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "DC supply: transformer → rectifier → reservoir/smoothing → regulator → load.",
+   "Half-wave: V<sub>dc</sub> = 0.318V<sub>m</sub>, ripple f, PIV V<sub>m</sub>. Full-wave: V<sub>dc</sub> = 0.637V<sub>m</sub>, ripple 2f; bi-phase PIV 2V<sub>m</sub> (centre-tap), bridge PIV V<sub>m</sub> (four diodes, 1.4 V drop).",
+   "Reservoir capacitor: ripple V<sub>r</sub> = I/(fC) half-wave, I/(2fC) full-wave; improve with C-R-C or C-L-C filters.",
+   "Zener regulator: R = (V<sub>in</sub> − V<sub>Z</sub>)/(I<sub>L</sub> + I<sub>Z</sub>); IC regulators 78xx, 79xx, LM317.",
+   "Output resistance R<sub>out</sub> = ΔV/ΔI; regulation = (V<sub>NL</sub> − V<sub>FL</sub>)/V<sub>FL</sub> × 100%.",
+   "Voltage doubler: output ≈ 2V<sub>m</sub>, small currents only.",
+   "SMPS: rectify mains, switch at high frequency, small HF transformer, PWM feedback; 80 to 95% efficient, small and light, but noisier.",
+   "Amplifiers: voltage, current, power; DC, AF, RF, wideband, tuned; classes A, B, AB, C.",
+   "Gain A<sub>v</sub> = V<sub>out</sub>/V<sub>in</sub>; dB: 20 log A<sub>v</sub>, 10 log A<sub>p</sub>. High R<sub>in</sub>, low R<sub>out</sub> preferred.",
+   "Bandwidth = f<sub>2</sub> − f<sub>1</sub> between −3 dB (half-power) points; CE stage gives 180° phase shift.",
+   "Negative feedback: A<sub>f</sub> = A/(1 + Aβ) ≈ 1/β; stable gain, wider bandwidth, less distortion, but lower gain."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "Oscillator = amplifier + positive feedback; no input needed.",
+   "Barkhausen: loop gain Aβ = 1 and loop phase shift 0°/360°; slightly more than 1 to start, limited by non-linearity.",
+   "RC ladder: inverting amplifier (180°) + three RC sections (180°); f = 1/(2π√6RC); gain ≥ 29.",
+   "Wien bridge: non-inverting, gain 3 (R<sub>f</sub> = 2R<sub>1</sub>); f = 1/(2πRC); amplitude stabilisation; low distortion, easily tuned.",
+   "Single-stage astable: op-amp comparator with positive feedback and RC timing; square-wave output, exponential capacitor wave; f ≈ 1/(2.2RC) for β = 0.5.",
+   "Crystal: piezoelectric quartz, very high Q (10<sup>4</sup> to 10<sup>6</sup>); series and parallel resonance; ppm stability; 32.768 kHz watches, MHz clocks.",
+   "Op-amp: differential input, V<sub>out</sub> = A<sub>vol</sub>(V<sub>+</sub> − V<sub>−</sub>); ideal: infinite gain and R<sub>in</sub>, zero R<sub>out</sub>, infinite bandwidth and slew rate.",
+   "741: A<sub>vol</sub> 200 000, R<sub>in</sub> 2 MΩ, R<sub>out</sub> 75 Ω, GBW 1 MHz, slew rate 0.5 V/μs, CMRR 90 dB.",
+   "Inverting: −R<sub>f</sub>/R<sub>in</sub> (virtual earth). Non-inverting: 1 + R<sub>f</sub>/R<sub>1</sub>. Differential: (R<sub>f</sub>/R<sub>1</sub>)(V<sub>2</sub> − V<sub>1</sub>). Follower: 1.",
+   "Summing: −R<sub>f</sub>ΣV/R. Integrator: −(1/RC)∫V dt. Differentiator: −RC dV/dt. Comparator: open loop, ±V<sub>sat</sub>."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Communication system: source → input transducer → transmitter → channel (noise) → receiver → output transducer → destination.",
+   "Noise: external (atmospheric, extra-terrestrial, man-made) and internal (thermal, shot); SNR measures quality.",
+   "Modulation: varying amplitude, frequency or phase of a high-frequency carrier with the message. Needed for practical antennas (λ/4), multiplexing, range, noise reduction.",
+   "Propagation: ground wave below 2 MHz (MW AM); sky wave 2 to 30 MHz (ionosphere, skip distance, MUF); space wave above 30 MHz (line of sight, d ≈ 4.12(√h<sub>t</sub> + √h<sub>r</sub>) km).",
+   "Types: analog/digital; simplex, half duplex, full duplex; wired/wireless; baseband/carrier; broadcast/point-to-point.",
+   "AM: v = V<sub>c</sub>(1 + m sin ω<sub>m</sub>t) sin ω<sub>c</sub>t; m = V<sub>m</sub>/V<sub>c</sub> = (V<sub>max</sub> − V<sub>min</sub>)/(V<sub>max</sub> + V<sub>min</sub>); sidebands f<sub>c</sub> ± f<sub>m</sub>; BW = 2f<sub>m</sub>; P<sub>t</sub> = P<sub>c</sub>(1 + m<sup>2</sup>/2).",
+   "FM: frequency varied, amplitude constant; m<sub>f</sub> = Δf/f<sub>m</sub>; BW ≈ 2(Δf + f<sub>m</sub>); better noise immunity and fidelity, wider bandwidth. PM: phase varied.",
+   "Digital advantages: noise immunity, regeneration, error control, encryption, easy TDM, integration, cheap ICs.",
+   "Multiplexing: FDM (different frequencies, guard bands), TDM (time slots, frames), WDM in fibres.",
+   "ASK: carrier on/off; FSK: two frequencies; PSK: 0°/180° phase; noise immunity PSK &gt; FSK &gt; ASK."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "Embedded system: electronic/electro-mechanical system for a specific function; hardware + firmware; reactive, real-time, small, low power, reliable.",
+   "vs general computing: dedicated firmware, often RTOS or no OS, response time and power critical, deterministic.",
+   "Classification: generations (1st 8-bit to 4th SoC/multicore); small, medium, large scale; hard vs soft real-time; event- vs time-triggered.",
+   "Purposes: data collection/storage/representation, communication, signal processing, monitoring, control, application-specific user interface.",
+   "Core: microprocessor (CPU only, needs external memory and I/O), microcontroller (CPU + memory + I/O + timers + ADC on one chip), DSP (MAC, Harvard, real-time signal processing), ASIC, FPGA, COTS.",
+   "GPP: general instruction set (x86). ASIP: domain-optimised (microcontroller, DSP, network processor).",
+   "RISC: few simple one-cycle instructions, load/store, many registers, pipelining (ARM, AVR, PIC, RISC-V). CISC: many complex multi-cycle instructions (x86, 8051).",
+   "ROM types: masked ROM, PROM (OTP), EPROM (UV erase), EEPROM (byte erase), Flash (block erase, most common), NVRAM.",
+   "Sensors convert physical quantities to electrical signals; actuators convert electrical signals to action (motors, relays, valves).",
+   "LED: forward-biased p-n junction emits light; R = (V<sub>CC</sub> − V<sub>F</sub>)/I<sub>F</sub>; source or sink drive.",
+   "7-segment: a to g + dp; common cathode (high lights) or common anode (low lights); codes 0 = 3F, 8 = 7F (CC); multiplexing."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "Positional notation: digit × base<sup>position</sup>. Binary (2), octal (8), decimal (10), hexadecimal (16, A to F).",
+   "To decimal: sum of digit × weight. From decimal: divide for integers (remainders bottom-up), multiply for fractions (integer parts top-down).",
+   "Binary ↔ octal: groups of 3 bits; binary ↔ hex: groups of 4 bits, from the binary point outwards.",
+   "1's complement: invert all bits. 2's complement: 1's complement + 1. M − N: M + 2's complement of N; discard end carry (positive), no carry means negative.",
+   "Boolean algebra: AND, OR, NOT on 0/1; Huntington postulates; duality (swap + with ·, 0 with 1).",
+   "Theorems: x + x = x, x + 1 = 1, (x′)′ = x, DeMorgan (x + y)′ = x′y′ and (xy)′ = x′ + y′, absorption x + xy = x; x + x′y = x + y; consensus.",
+   "Minterm m<sub>j</sub> (=1 for one row), maxterm M<sub>j</sub> = m<sub>j</sub>′; F = Σm of 1-rows = ΠM of 0-rows.",
+   "SOP (AND-OR), POS (OR-AND) standard forms.",
+   "Gates: AND, OR, NOT, buffer, NAND, NOR, XOR (inputs differ), XNOR (inputs equal); NAND and NOR are universal.",
+   "Combinational: output depends only on present inputs. Design: spec → I/O → truth table → simplify → logic diagram → verify.",
+   "Half adder: S = x ⊕ y, C = xy. Full adder: S = x ⊕ y ⊕ z, C = xy + xz + yz = xy + z(x ⊕ y); two half adders + OR."
+  ],
+  "mistakes": []
+ }
+]

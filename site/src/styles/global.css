@@ -363,8 +363,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .qlist a { color: var(--ink-2); }
 .qlist a:hover { color: var(--brand); }
 .qlist b { color: var(--ink); }
+.qlist.rev li { margin: 0.4em 0; color: var(--ink-2); overflow-wrap: anywhere; }
+.rev-h { margin: 0; padding: 0 22px 2px; font-size: 0.95rem; }
 @media (max-width: 720px) {
   .qlist { padding: 0 16px 14px 36px; }
+  .rev-h { padding: 0 16px 2px; }
 }
 
 /* ---------- prose (blog / legal) ---------- */

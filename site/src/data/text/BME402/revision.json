@@ -1,0 +1,77 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Orthogonal: edge at 90° to the velocity, two forces. Oblique: edge inclined, three forces.",
+   "ASA signature: back rake, side rake, end relief, side relief, end cutting edge, side cutting edge, nose radius.",
+   "r = t<sub>1</sub>/t<sub>2</sub> &lt; 1 and tan φ = r cos α/(1 − r sin α).",
+   "Large φ: short shear plane, thin chip, small force. γ = cot φ + tan(φ − α).",
+   "F = F<sub>c</sub> sin α + F<sub>t</sub> cos α, N = F<sub>c</sub> cos α − F<sub>t</sub> sin α, μ = F/N.",
+   "F<sub>s</sub> = F<sub>c</sub> cos φ − F<sub>t</sub> sin φ, F<sub>n</sub> = F<sub>c</sub> sin φ + F<sub>t</sub> cos φ. Merchant: φ = 45° + α/2 − β/2.",
+   "Taper: tan α = (D − d)/(2l), set-over S = L(D − d)/(2l).",
+   "Thread gears: driver/driven = lead of the work/pitch of the lead screw.",
+   "Capstan: turret on a ram, light work. Turret lathe: turret on the saddle, heavy work."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "Up milling: chip from zero to maximum, lifts the work. Down milling: maximum to zero, presses it down.",
+   "Table feed = f<sub>t</sub> Z N. Time = (L + A + O)/table feed.",
+   "Crank turns = 40/N. One crank turn = 9° of the work.",
+   "Compound: 40/N = n<sub>1</sub>/N<sub>1</sub> ± n<sub>2</sub>/N<sub>2</sub> on the same plate.",
+   "Differential: crank 40/A, gears (A − N) × 40/A; + one idler, − two idlers.",
+   "Shaper: tool moves. Planer: work moves. Slotter: vertical ram, internal work.",
+   "Shaping time = L W (1 + m)/(1000 V f).",
+   "Drill: 118° point angle, 30° helix; point length 0.3 D.",
+   "Grinding: cylindrical, surface, centreless (regulating wheel, F = π D N sin α)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Heat: shear zone 65 to 80%, chip and tool 15 to 30%, flank 5 to 10%. About 80% leaves with the chip.",
+   "Higher speed: higher temperature, and a larger share of heat in the chip.",
+   "Tool and work thermocouple gives the average contact temperature.",
+   "Flank wear: rubbing, abrasion, VB. Crater wear: chip, diffusion, KT.",
+   "Wear curve: break-in, steady state, rapid wear.",
+   "Taylor: V T<sup>n</sup> = C. C = speed for 1 min life. n: HSS small, ceramics large.",
+   "HSS 18-4-1: 600 °C. Carbide 1000 °C. Ceramics 1200 °C. CBN 1400 °C, for hard steel. Diamond: not for steel.",
+   "Machinability index = V of the material/V of the standard steel × 100.",
+   "Coolant: cooling at high speed, lubrication at low speed."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "Metrology: science of measurement. Measurement: comparison with a standard.",
+   "Metre 1960: 1650763.73 wavelengths of Kr-86. Metre 1983: light in 1/299792458 s.",
+   "Primary, secondary, tertiary, working standards. NPL keeps the Indian standards.",
+   "Line standard: between lines. End standard: between end faces.",
+   "Slip gauges stick by wringing: molecular attraction and a thin film. Start from the last decimal.",
+   "Tolerance = high limit − low limit. Unilateral: one side. Bilateral: both sides.",
+   "Interchangeability: any part fits. Selective assembly: sorted groups.",
+   "Fits: clearance, interference, transition. Hole basis (H) is preferred.",
+   "i = 0.45 D<sup>1/3</sup> + 0.001 D. IT6 = 10i, IT7 = 16i, IT8 = 25i."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "Gauge: no scale; accepts or rejects. GO = maximum material, NO GO = minimum material.",
+   "Taylor: GO has full form and checks many dimensions. NO GO checks one dimension.",
+   "Gauge tolerance 10% of the work tolerance. Wear allowance 5 to 10%, only on GO.",
+   "Plug: holes. Ring and snap: shafts.",
+   "Comparator: shows the magnified difference from a standard.",
+   "Sigma: magnification = (L/x)(R/r). Reed type: no friction, no backlash.",
+   "Zeiss: double reflection. Solex: back pressure of air, no contact. LVDT: e<sub>o</sub> = e<sub>1</sub> − e<sub>2</sub>.",
+   "Ultrasonic: T = V t/2, from one side.",
+   "Sine bar: sin θ = h/L; not above 45°. Angle gauges: add and subtract."
+  ],
+  "mistakes": []
+ }
+]

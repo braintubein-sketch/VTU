@@ -1,0 +1,142 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Five generations of platforms: mainframe, minicomputer, PC, portable, HPC/HTC systems.",
+   "HPC = raw speed (flops). HTC = number of tasks finished per unit of time.",
+   "Parallelism: bit, instruction, data, task and job level.",
+   "Hype cycle: trigger, peak, trough, slope, plateau.",
+   "VM architectures: physical, native (bare metal), hosted, dual mode. VM operations: multiplex, suspend, provision, migrate.",
+   "Four system models: cluster, P2P network, grid, cloud.",
+   "SSI: a cluster looks like one computer. Design issues: availability, fault tolerance, communication, job management, load balancing, scalability.",
+   "Overlay: unstructured (flooding) and structured (DHT).",
+   "IaaS = hardware, PaaS = platform, SaaS = software.",
+   "SOA: WSDL, SOAP, UDDI for web services; REST is simpler. Programming: MPI, MapReduce, Hadoop, OGSA, Globus.",
+   "Amdahl: S = 1/[α + (1 − α)/n], limit 1/α. Gustafson: S' = α + (1 − α)n.",
+   "Availability = MTTF/(MTTF + MTTR). Avoid a single point of failure.",
+   "Energy layers: application, middleware, resource, network. DVFS: energy is proportional to v<sup>2</sup>."
+  ],
+  "mistakes": [
+   "Writing that HPC and HTC are the same. HPC aims at the speed of one large job; HTC aims at the number of jobs finished.",
+   "Treating a grid and a cluster as one thing. A cluster has similar nodes at one place; a grid joins different systems of different owners over a WAN.",
+   "Forgetting that in P2P every node is a client and a server at the same time.",
+   "Using Amdahl's law for a problem that grows with the machine. Then Gustafson's law is the right one.",
+   "Writing α for the parallel part. In both laws α is the sequential part.",
+   "Saying that the host OS is needed in every type of VM. A native (bare-metal) hypervisor has no host OS.",
+   "Leaving out the units in availability problems. MTTF and MTTR must be in the same unit.",
+   "Thinking that an idle server uses no power. It takes more than half of its full power."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "Virtualization: many VMs on the same hardware through a hypervisor (VMM).",
+   "Five levels: ISA, hardware, OS, library, user application.",
+   "VMM requirements: same environment, small loss of speed, full control of resources.",
+   "OS level: containers that share one kernel. Fast start, but the same kind of OS for all.",
+   "Micro-kernel hypervisor: Xen, Hyper-V. Monolithic: VMware ESX. Xen: Dom0 is privileged, DomU is the user domain.",
+   "Full virtualization: binary translation + direct execution, guest OS unmodified.",
+   "Para-virtualization: guest kernel modified, hypercalls.",
+   "Hardware assistance: Intel VT-x, Ring −1; EPT for memory; VT-d for I/O.",
+   "Critical instructions: privileged, control-sensitive, behavior-sensitive.",
+   "Memory: two stages of mapping; shadow page table or EPT.",
+   "I/O: full emulation, split driver (frontend, backend), direct I/O.",
+   "Live migration: start, precopy rounds, stop and copy, commit, activate.",
+   "Data center: server consolidation, Parallax storage, cloud OS (Nimbus, Eucalyptus, OpenNebula, vSphere), VM-based IDS."
+  ],
+  "mistakes": [
+   "Saying that para-virtualization runs an unmodified guest OS. The guest OS kernel must be modified; full virtualization runs it unmodified.",
+   "Mixing up Domain 0 and Domain U in Xen. Domain 0 is the privileged one and holds the device drivers.",
+   "Writing that the hypervisor runs over a host OS always. Only in host-based virtualization there is a host OS below.",
+   "Forgetting the second stage of mapping in memory virtualization. The guest maps virtual to physical, and the VMM maps physical to machine memory.",
+   "Writing that precopy stops the VM during the whole transfer. The VM runs during the rounds and is stopped only for the last part.",
+   "Saying that containers have their own kernels. All of them share the kernel of the host.",
+   "Leaving out the frontend and the backend driver in the para-virtualized I/O model.",
+   "Exchanging HIDS and NIDS. HIDS is on the host, NIDS watches the network."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "Public: pay and use. Private: intranet of one owner. Hybrid: private with extra public capacity.",
+   "IaaS: virtual machines, storage, network. PaaS: platform with runtime and tools. SaaS: software in the browser.",
+   "Ecosystem levels: users, cloud management, VI management, VM management.",
+   "Data center: warehouse scale or container; about 40 servers in a rack; cold and hot aisles.",
+   "Network needs: low latency, high bandwidth, low cost, MPI support, fault tolerance.",
+   "Fat tree: k pods, (k/2)<sup>2</sup> core switches, k<sup>3</sup>/4 servers. BCube is server-centric.",
+   "Platform goals: scalability, virtualization, efficiency, reliability.",
+   "Layers: infrastructure, platform, application.",
+   "Market-oriented cloud: admission control, pricing, accounting, VM monitor, dispatcher, request monitor.",
+   "Six challenges: availability and lock-in, privacy, performance, storage and bugs, scalability, licensing.",
+   "GAE: GFS, MapReduce, BigTable, Chubby. AWS: EC2, S3, EBS, SQS, SimpleDB. Azure: fabric controller, SQL Azure, .NET, Live.",
+   "Provisioning: demand-driven, event-driven, popularity-driven.",
+   "InterCloud: exchange, coordinators, brokers."
+  ],
+  "mistakes": [
+   "Mixing up NaaS, LaaS and HaaS with the three main models. The main service models are IaaS, PaaS and SaaS.",
+   "Saying that a hybrid cloud is a shared public cloud. It is a private cloud with added capacity from a public cloud.",
+   "Calling Google App Engine an IaaS. It is a PaaS; Amazon EC2 is the IaaS.",
+   "Giving BigTable as a file system. GFS is the file system; BigTable stores structured data.",
+   "Exchanging overprovisioning and underprovisioning. Overprovisioning wastes resources; underprovisioning breaks the SLA.",
+   "Using k<sup>3</sup>/2 for the servers in a fat tree. The correct value is k<sup>3</sup>/4.",
+   "Writing only the names of the six design challenges. Give the problem and the solution of each.",
+   "Leaving the fabric controller out of the Azure diagram."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "Risks: traditional threats, availability, third-party data control.",
+   "CSA top threats: abuse, insecure APIs, insiders, shared technology, hijacking, data loss, unknown risk.",
+   "Three actors: user, service, cloud infrastructure. Six directions of attack.",
+   "User concerns: unauthorized access, life cycle of the data, standards, audit, multitenancy, law.",
+   "Privacy: lack of control, secondary use, proliferation, provisioning. PIA is done before building.",
+   "Encryption for processing: homomorphic, order-preserving, searchable.",
+   "OS policy: access control, authentication usage, cryptographic usage; trusted path.",
+   "The VMM is smaller than an OS: about 60,000 lines and 28 hypercalls in Xen.",
+   "Shared images: old software, SSH keys, connections, malware, deleted files.",
+   "Xoar: permanent, boot, request-restarted and timer-restarted components.",
+   "Terra: open-box and closed-box VMs, trusted path, attestation.",
+   "Mobile devices: policy, MDM, authentication, encryption, separation.",
+   "Defense: facility, network and platform security. DDoS: change aggregation tree. Data coloring. Reputation systems."
+  ],
+  "mistakes": [
+   "Saying that encryption solves all cloud security problems. The data must normally be decrypted for processing, and the keys need protection too.",
+   "Mixing up trust and reputation. Trust is a personal opinion; reputation is a public opinion of many.",
+   "Exchanging open-box and closed-box VMs of Terra. The closed box hides its contents even from the owner of the platform.",
+   "Saying that only the hypervisor belongs to the trusted computing base. The management OS (Dom0) also belongs to it.",
+   "Writing that Xoar adds more functions to Dom0. It divides Dom0 into small service VMs.",
+   "Saying that a deleted file in a shared image is gone. It can be recovered if the disk space is not overwritten.",
+   "Writing that the provider is responsible for everything in IaaS. There the user protects the OS, the applications and the data.",
+   "Mixing up signature matching and anomaly detection. A signature finds only known attacks."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "Platform features: blobs, DPFS, tables, queues, roles, MapReduce, scalable synchronization.",
+   "Issues of parallel programs: partitioning, mapping, synchronization, communication, scheduling.",
+   "Map: (k1, v1) to list (k2, v2). Reduce: (k2, list v2) to list (v2).",
+   "Eleven steps: partition data, partition computation, master, read, map, combine, partition, synchronize, communicate, sort, reduce.",
+   "Region of a key = Hash(key) mod R.",
+   "Twister: long-running tasks, static data in memory, small variable data.",
+   "HDFS: NameNode + DataNodes, 64 MB blocks, 3 replicas, heartbeat and block report.",
+   "Hadoop job: submit, assign, execute, check. JobTracker + TaskTrackers.",
+   "Dryad: DAG of vertices and channels. Sawzall (Google), Pig Latin (Yahoo!), DryadLINQ (Microsoft).",
+   "GFS: one master, chunk servers, 64 MB chunks, lease and primary. BigTable: (row, column, time). Chubby: five servers, Paxos.",
+   "EC2: AMI, key pair, security group, launch. S3: bucket, key, object; PUT, GET, DELETE. EBS: volumes. SimpleDB: domains, items.",
+   "Azure: web role, worker role, blobs, tables, queues.",
+   "Emerging: Eucalyptus (Walrus), Nimbus (Cumulus), OpenNebula, Sector/Sphere, OpenStack (Nova, Swift), Aneka."
+  ],
+  "mistakes": [
+   "Saying that the Combiner is the same as the Reducer. The combiner works only on the local output of one map worker and is optional.",
+   "Sending the data to the program. In MapReduce the program is sent to the node that holds the data block.",
+   "Mixing up NameNode and JobTracker. The NameNode manages the files of HDFS; the JobTracker manages the jobs.",
+   "Saying that in GFS the data flows through the master. Only the metadata does.",
+   "Writing that S3 is a disk of an instance. S3 stores objects; EBS is the block storage.",
+   "Calling a tablet a column of BigTable. A tablet is a range of rows.",
+   "Writing that Dryad has only two stages. It supports any directed acyclic graph.",
+   "Mixing up web roles and worker roles. The web role answers the users; the worker role takes the work from the queue."
+  ]
+ }
+]

@@ -1,0 +1,68 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "<b>Active:</b> supplies energy. <b>Passive:</b> R, L, C.",
+   "<b>Ideal voltage source:</b> R<sub>s</sub> = 0. <b>Ideal current source:</b> R<sub>s</sub> = ∞.",
+   "<b>Source transformation:</b> V<sub>s</sub> = I<sub>s</sub>R<sub>s</sub>, same R<sub>s</sub>.",
+   "<b>Delta to star:</b> product of the two sides ÷ sum. <b>Star to delta:</b> sum of the products ÷ opposite star resistance.",
+   "<b>Mesh:</b> KVL, clockwise currents, B − N + 1 equations. <b>Super-mesh:</b> current source common to two meshes.",
+   "<b>Node:</b> KCL, N − 1 equations. <b>Super-node:</b> voltage source between two nodes.",
+   "<b>Dependent sources:</b> write the controlling quantity with the unknowns.",
+   "<b>Duality:</b> v ↔ i, R ↔ G, L ↔ C, series ↔ parallel, mesh ↔ node."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "<b>Sources off:</b> voltage source → short circuit, current source → open circuit.",
+   "<b>Superposition:</b> add the currents of each source with sign; not for power.",
+   "<b>Thevenin:</b> V<sub>th</sub> = V<sub>oc</sub> in series with Z<sub>th</sub>; I<sub>L</sub> = V<sub>th</sub>/(Z<sub>th</sub> + Z<sub>L</sub>).",
+   "<b>Norton:</b> I<sub>N</sub> = I<sub>sc</sub> in parallel with Z<sub>N</sub> = Z<sub>th</sub>; I<sub>L</sub> = I<sub>N</sub>Z<sub>N</sub>/(Z<sub>N</sub> + Z<sub>L</sub>).",
+   "<b>Relation:</b> V<sub>th</sub> = I<sub>N</sub>Z<sub>th</sub>.",
+   "<b>Maximum power, DC:</b> R<sub>L</sub> = R<sub>th</sub>, P = V<sub>th</sub><sup>2</sup>/4R<sub>th</sub>, efficiency 50 %.",
+   "<b>Maximum power, AC:</b> Z<sub>L</sub> = Z<sub>th</sub>*; for a pure resistance R<sub>L</sub> = |Z<sub>th</sub>|."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "<b>Resonance:</b> voltage and current in phase; f<sub>0</sub> = 1/(2π√(LC)).",
+   "<b>Series:</b> Z minimum, Q = ω<sub>0</sub>L/R, BW = R/(2πL), f<sub>0</sub> = √(f<sub>1</sub>f<sub>2</sub>), Q = f<sub>0</sub>/BW.",
+   "<b>Parallel:</b> Z maximum, Q = R√(C/L), BW = 1/(2πRC). Tank circuit: Z<sub>0</sub> = L/(CR).",
+   "<b>Inductor:</b> i<sub>L</sub> cannot jump; open at 0<sup>+</sup>, short at ∞. <b>Capacitor:</b> v<sub>C</sub> cannot jump; short at 0<sup>+</sup>, open at ∞.",
+   "<b>RL:</b> i = (V/R)(1 − e<sup>−t/τ</sup>), τ = L/R. <b>RC:</b> v<sub>C</sub> = V(1 − e<sup>−t/τ</sup>), τ = RC.",
+   "<b>General:</b> x(t) = x(∞) + [x(0<sup>+</sup>) − x(∞)]e<sup>−t/τ</sup>."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "<b>Transforms:</b> δ → 1, u → 1/s, t → 1/s<sup>2</sup>, e<sup>−at</sup> → 1/(s + a), sin ωt → ω/(s<sup>2</sup> + ω<sup>2</sup>), cos ωt → s/(s<sup>2</sup> + ω<sup>2</sup>).",
+   "<b>Shift:</b> f(t − a)u(t − a) → e<sup>−as</sup>F(s); e<sup>−at</sup>f(t) → F(s + a).",
+   "<b>Derivative:</b> sF(s) − f(0). <b>Integral:</b> F(s)/s.",
+   "<b>Waveforms:</b> jump K at a: Ku(t − a); change of slope m at a: m r(t − a).",
+   "<b>Periodic:</b> F<sub>1</sub>(s)/(1 − e<sup>−Ts</sup>).",
+   "<b>Initial value:</b> s → ∞ of sF(s). <b>Final value:</b> s → 0 of sF(s).",
+   "<b>Elements:</b> L → sL with source Li(0); C → 1/sC with source v(0)/s."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "<b>Delta:</b> phase currents from the line voltages; I<sub>R</sub> = I<sub>RY</sub> − I<sub>BR</sub>.",
+   "<b>4-wire star:</b> each phase alone; I<sub>N</sub> = I<sub>R</sub> + I<sub>Y</sub> + I<sub>B</sub>.",
+   "<b>3-wire star:</b> V<sub>N′N</sub> = ΣVY/ΣY, or two mesh equations, or star-delta.",
+   "<b>Power:</b> P = ΣI<sup>2</sup>R, Q = ΣI<sup>2</sup>X.",
+   "<b>Two wattmeters:</b> P = W<sub>1</sub> + W<sub>2</sub>, Q = √3(W<sub>1</sub> − W<sub>2</sub>) (balanced).",
+   "<b>Z:</b> open one port. <b>Y:</b> short one port. <b>ABCD:</b> V<sub>1</sub> = AV<sub>2</sub> − BI<sub>2</sub>, I<sub>1</sub> = CV<sub>2</sub> − DI<sub>2</sub>.",
+   "<b>Reciprocal:</b> Z<sub>12</sub> = Z<sub>21</sub>, Y<sub>12</sub> = Y<sub>21</sub>, AD − BC = 1. <b>Symmetrical:</b> Z<sub>11</sub> = Z<sub>22</sub>, Y<sub>11</sub> = Y<sub>22</sub>, A = D.",
+   "<b>T:</b> Z<sub>12</sub> = shunt impedance. <b>π:</b> Y<sub>12</sub> = −series admittance."
+  ],
+  "mistakes": []
+ }
+]

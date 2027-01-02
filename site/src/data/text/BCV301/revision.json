@@ -1,0 +1,117 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "σ = P/A, ε = δ/L, σ = Eε, δ = PL/(AE), τ = Gφ, μ = lateral strain/longitudinal strain.",
+   "Mild steel: proportional limit, elastic limit, upper and lower yield, ultimate stress, fracture. A brittle material has no yield point.",
+   "Tapering round bar: δ = 4PL/(πE d<sub>1</sub>d<sub>2</sub>). Tapering flat bar: δ = PL log<sub>e</sub>(b<sub>1</sub>/b<sub>2</sub>)/[Et(b<sub>1</sub> − b<sub>2</sub>)]. Own weight: γL<sup>2</sup>/(2E).",
+   "Compound bar: P = σ<sub>1</sub>A<sub>1</sub> + σ<sub>2</sub>A<sub>2</sub> and σ<sub>1</sub>/E<sub>1</sub> = σ<sub>2</sub>/E<sub>2</sub>.",
+   "ε<sub>v</sub> = ε<sub>x</sub> + ε<sub>y</sub> + ε<sub>z</sub> = (σ<sub>x</sub> + σ<sub>y</sub> + σ<sub>z</sub>)(1 − 2μ)/E.",
+   "E = 2G(1 + μ) = 3K(1 − 2μ) = 9KG/(3K + G).",
+   "Thermal stress of a held bar: αTE, or (αTL − a)E/L if the supports yield by a.",
+   "Heated compound bar: σ<sub>1</sub>A<sub>1</sub> = σ<sub>2</sub>A<sub>2</sub> and σ<sub>1</sub>/E<sub>1</sub> + σ<sub>2</sub>/E<sub>2</sub> = (α<sub>2</sub> − α<sub>1</sub>)T."
+  ],
+  "mistakes": [
+   "Using the diameter in mm and the load in kN together. Change kN to N first.",
+   "Taking the external diameter for the area of a hollow bar.",
+   "Using PL/(AE) with the mean diameter for a tapering bar.",
+   "Forgetting the sign of the force in one part of a stepped bar. Draw the free body of each part.",
+   "Writing equal stresses for the two materials of a compound bar. The strains are equal, not the stresses.",
+   "Adding the free expansions of a heated compound bar. Only the difference (α<sub>c</sub> − α<sub>s</sub>)TL causes stress."
+  ]
+ },
+ {
+  "num": 2,
+  "points": [
+   "SF = sum of the vertical forces on one side. BM = sum of their moments. Sagging is positive.",
+   "dV/dx = −w and dM/dx = V. The moment is a maximum or a minimum where V = 0.",
+   "No load: V constant, M straight. UDL: V straight, M parabola. UVL: V parabola, M cubic.",
+   "Cantilever: WL, wL<sup>2</sup>/2, wL<sup>2</sup>/6, all at the fixed end.",
+   "Simply supported: WL/4, Wab/L, wL<sup>2</sup>/8. UVL: 0.0642wL<sup>2</sup> at 0.577L.",
+   "A point load gives a step in the SFD. A couple gives a step in the BMD.",
+   "Overhanging beam: negative moment at the support, point of contraflexure where M = 0."
+  ],
+  "mistakes": [
+   "Taking the moment of a UDL without its arm. The total load wl acts at the middle of the loaded length.",
+   "Placing the resultant of a triangular load at the middle. It acts at one third of the length from the larger end.",
+   "Drawing the bending moment as a straight line under a UDL. It is a parabola.",
+   "Forgetting the step of the bending moment at a couple.",
+   "Looking for the maximum moment only under the loads. Check the point of zero shear force too.",
+   "Writing the maximum hogging moment of an overhanging beam without its negative sign."
+  ]
+ },
+ {
+  "num": 3,
+  "points": [
+   "M/I = σ/y = E/R. The neutral axis passes through the centroid.",
+   "Z = I/y<sub>max</sub>: rectangle bd<sup>2</sup>/6, circle πD<sup>3</sup>/32, hollow circle π(D<sup>4</sup> − d<sup>4</sup>)/(32D). M = σZ.",
+   "Flexural rigidity = EI. Modulus of rupture = My/I at failure.",
+   "τ = VAȳ/(Ib): zero at the top and the bottom, usually greatest at the neutral axis.",
+   "Rectangle: τ<sub>max</sub> = 1.5τ<sub>av</sub>. Circle: τ<sub>max</sub> = (4/3)τ<sub>av</sub>.",
+   "I-section: the flanges carry the bending moment and the web carries the shear force.",
+   "T/J = τ/R = Gθ/L. J = πD<sup>4</sup>/32 (solid), π(D<sup>4</sup> − d<sup>4</sup>)/32 (hollow).",
+   "T = πτD<sup>3</sup>/16 (solid) and πτ(D<sup>4</sup> − d<sup>4</sup>)/(16D) (hollow). P = 2πNT/60.",
+   "Design for strength and for stiffness, and take the larger diameter.",
+   "Shafts in series: the same torque, add the angles. In parallel: the same angle, add the torques.",
+   "A hollow shaft is stronger and stiffer than a solid shaft of the same weight."
+  ],
+  "mistakes": [
+   "Using I about the base in the bending formula. It must be about the neutral axis.",
+   "Taking the neutral axis of a T-section at mid-depth. It passes through the centroid.",
+   "Using kN·m for M with mm<sup>4</sup> for I. Change M to N·mm (multiply by 10<sup>6</sup>).",
+   "Taking the width of the flange for b at a point in the web.",
+   "Measuring ȳ from the top. It is the distance of the centroid of the area from the neutral axis.",
+   "Using the angle of twist in degrees in T/J = Gθ/L. It must be in radians.",
+   "Using the mean torque for the strength when the maximum torque is given or asked.",
+   "Putting T in N·m with the stress in N/mm<sup>2</sup>. Change T to N·mm.",
+   "Using I = πD<sup>4</sup>/64 in place of J = πD<sup>4</sup>/32."
+  ]
+ },
+ {
+  "num": 4,
+  "points": [
+   "EI d<sup>2</sup>y/dx<sup>2</sup> = M, EI d<sup>3</sup>y/dx<sup>3</sup> = V, 1/R = M/(EI).",
+   "Integrate once for the slope and twice for the deflection. Find C<sub>1</sub> and C<sub>2</sub> from the supports.",
+   "Macaulay: one equation for the whole beam, brackets ⟨ ⟩ left out when negative and integrated as a whole.",
+   "Cantilever: WL<sup>3</sup>/(3EI) and wL<sup>4</sup>/(8EI). Simply supported: WL<sup>3</sup>/(48EI) and 5wL<sup>4</sup>/(384EI).",
+   "Euler: P = π<sup>2</sup>EI/L<sub>e</sub><sup>2</sup>, with the least I.",
+   "L<sub>e</sub> = L (hinged-hinged), 2L (fixed-free), L/2 (fixed-fixed), L/√2 (fixed-hinged).",
+   "λ = L<sub>e</sub>/k and k = √(I/A). Euler is valid only for λ ≥ π√(E/σ<sub>c</sub>), about 80 for mild steel.",
+   "Rankine: P = σ<sub>c</sub>A/(1 + aλ<sup>2</sup>). It holds for short, medium and long columns."
+  ],
+  "mistakes": [
+   "Mixing units. With kN and m use EI in kN·m<sup>2</sup>: 1 GPa × 10<sup>6</sup> mm<sup>4</sup> = 1 kN·m<sup>2</sup>.",
+   "Opening a Macaulay bracket before the integration.",
+   "Keeping a negative bracket when a boundary condition is used.",
+   "Taking the maximum deflection under the heaviest load. It is where the slope is zero.",
+   "Using the condition dy/dx = 0 at a hinged support. The slope is not zero there.",
+   "Using the larger I of a rectangular column. A column buckles about its weakest axis.",
+   "Using the actual length in place of the effective length.",
+   "Using Euler's formula for a short column. Check the slenderness ratio first.",
+   "Dividing the load by the factor of safety twice."
+  ]
+ },
+ {
+  "num": 5,
+  "points": [
+   "σ<sub>n</sub> = (σ<sub>x</sub> + σ<sub>y</sub>)/2 + [(σ<sub>x</sub> − σ<sub>y</sub>)/2] cos 2θ + τ sin 2θ and σ<sub>t</sub> = [(σ<sub>x</sub> − σ<sub>y</sub>)/2] sin 2θ − τ cos 2θ.",
+   "σ<sub>1,2</sub> = (σ<sub>x</sub> + σ<sub>y</sub>)/2 ± R, R = √{[(σ<sub>x</sub> − σ<sub>y</sub>)/2]<sup>2</sup> + τ<sup>2</sup>}, tan 2θ<sub>p</sub> = 2τ/(σ<sub>x</sub> − σ<sub>y</sub>).",
+   "τ<sub>max</sub> = R = (σ<sub>1</sub> − σ<sub>2</sub>)/2, on planes at 45° to the principal planes.",
+   "Mohr's circle: centre ((σ<sub>x</sub> + σ<sub>y</sub>)/2, 0) and radius R.",
+   "Thin cylinder: σ<sub>h</sub> = pd/(2t), σ<sub>l</sub> = pd/(4t), τ<sub>max</sub> = pd/(8t).",
+   "δd/d = [pd/(4tE)](2 − μ), δL/L = [pd/(4tE)](1 − 2μ), δV/V = [pd/(4tE)](5 − 4μ).",
+   "Thick cylinder (Lame): p = b/r<sup>2</sup> − a (radial, compressive) and σ<sub>h</sub> = b/r<sup>2</sup> + a (hoop, tensile).",
+   "Internal pressure only: σ<sub>h,max</sub> = p<sub>i</sub>(r<sub>o</sub><sup>2</sup> + r<sub>i</sub><sup>2</sup>)/(r<sub>o</sub><sup>2</sup> − r<sub>i</sub><sup>2</sup>) at the inner surface."
+  ],
+  "mistakes": [
+   "Entering a compressive stress without its negative sign.",
+   "Mixing θ and 2θ. An angle θ in the body is 2θ in Mohr's circle.",
+   "Giving only one principal plane. The second is at θ<sub>p</sub> + 90°.",
+   "Taking half the difference of σ<sub>x</sub> and σ<sub>y</sub> as the maximum shear stress when τ is not zero.",
+   "Using the radius in place of the diameter in pd/(2t).",
+   "Taking the longitudinal stress as the larger one. The hoop stress is twice as large.",
+   "Mixing the signs of Lame's equations: p = b/r<sup>2</sup> − a and σ<sub>h</sub> = b/r<sup>2</sup> + a.",
+   "Using diameters in Lame's equations. They need radii."
+  ]
+ }
+]

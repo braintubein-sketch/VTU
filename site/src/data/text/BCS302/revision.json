@@ -1,0 +1,89 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "Binary logic: AND, OR, NOT. Truth table with 2<sup>n</sup> rows.",
+   "Duality: interchange + and ·, and 0 and 1.",
+   "DeMorgan: (x + y)′ = x′y′ and (xy)′ = x′ + y′. Absorption: x + xy = x. x + x′y = x + y.",
+   "Complement of a function = dual with each literal complemented.",
+   "Minterm: all variables, 1 for one row. Maxterm: M<sub>j</sub> = m<sub>j</sub>′.",
+   "NAND and NOR are universal, commutative, but not associative. XOR is an odd function.",
+   "K-map: order 00, 01, 11, 10. Groups of 1, 2, 4, 8, 16. Edges and corners are neighbours.",
+   "Essential prime implicant: the only one that covers some minterm.",
+   "Don't-care X: take as 1 only if it makes a larger group.",
+   "SOP gives NAND-NAND; POS gives NOR-NOR.",
+   "Verilog: module, ports, wire, gates with the output first, <code>assign</code>, <code>#</code> delay, test bench with <code>reg</code> and <code>initial</code>."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "Combinational: output from present inputs only. Sequential: also from the stored state.",
+   "Half adder: S = x ⊕ y, C = xy. Full adder: S = x ⊕ y ⊕ z, C = xy + xz + yz; two half adders and an OR gate.",
+   "Carry lookahead: G = AB, P = A ⊕ B, C<sub>i+1</sub> = G<sub>i</sub> + P<sub>i</sub>C<sub>i</sub>.",
+   "Adder-subtractor: XOR gates with M; C<sub>0</sub> = M. Overflow V = C<sub>4</sub> ⊕ C<sub>3</sub>.",
+   "BCD adder: add 0110 when C = K + Z<sub>8</sub>Z<sub>4</sub> + Z<sub>8</sub>Z<sub>2</sub> is 1.",
+   "Decoder: n lines to 2<sup>n</sup> lines, gives minterms. With enable it is a demultiplexer.",
+   "Priority encoder: x = D<sub>2</sub> + D<sub>3</sub>, y = D<sub>3</sub> + D<sub>1</sub>D<sub>2</sub>′, V = OR of all inputs.",
+   "MUX: 2<sup>n</sup> inputs, n selection lines. A function of n variables needs n − 1 selection lines.",
+   "Verilog styles: gate-level, dataflow (<code>assign</code>), behavioural (<code>always</code>).",
+   "Latch: level sensitive. Flip-flop: edge sensitive. D latch is transparent.",
+   "Q(t + 1): D; JQ′ + K′Q; T ⊕ Q; S + R′Q with SR = 0."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Five units: input, memory, ALU, output, control. Processor = ALU + control.",
+   "PC = next instruction, IR = present instruction, MAR = address, MDR = data.",
+   "Bus: data, address and control lines. Buffer registers smooth out differences of speed.",
+   "T = N × S/R. R = 1/P. Pipelining makes effective S near 1; superscalar below 1.",
+   "SPEC rating = reference time / test time; overall = geometric mean.",
+   "Byte-addressable: words at 0, 4, 8. Big-endian: most significant byte at the lowest address.",
+   "Load copies from memory; Store overwrites memory.",
+   "Instruction types: three-, two-, one-, zero-address.",
+   "Two phases: fetch and execute. Branch loads the PC. Flags N, Z, V, C.",
+   "EA: LOC; [Ri]; [Ri] + X; [Ri] + [Rj]; [Ri] + [Rj] + X; [PC] + X.",
+   "Autoincrement: use, then increase. Autodecrement: decrease, then use."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "Memory-mapped I/O: devices share the address space; any memory instruction works.",
+   "Interface: address decoder, data register, status register, control circuits.",
+   "Three methods: program-controlled I/O (polling), interrupts, DMA.",
+   "INTR is the OR of all requests; open-drain gates with a pull-up resistor.",
+   "An ISR ends with return-from-interrupt. PC and PS are saved.",
+   "Three ways to stop a second interruption: ignore during the first instruction, clear the enable bit, edge-triggered line.",
+   "Multiple devices: polling, vectored interrupts, nesting with priority, daisy chain, priority groups.",
+   "DMA: starting address, word count, status and control (R/W, Done, IE, IRQ). Cycle stealing or burst mode.",
+   "Bus arbitration: centralized (BR, BG, BBSY) or distributed (IDs on ARB lines, highest wins).",
+   "Hierarchy: registers, L1, L2, main memory, disk.",
+   "Direct: j mod blocks. Associative: anywhere. Set-associative: j mod sets.",
+   "Write-through updates both; write-back uses a dirty bit."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "Fetch: IR ← [[PC]]; PC ← [PC] + 4. Then execute.",
+   "Single bus: one register drives the bus (R<sub>out</sub>), any may load from it (R<sub>in</sub>).",
+   "Y holds the first operand, Z holds the ALU result, MUX selects Y or 4.",
+   "Register bit: multiplexer at the input, tri-state gate at the output.",
+   "Memory read: MAR<sub>in</sub>, Read; MDR<sub>inE</sub>, WMFC; MDR<sub>out</sub>.",
+   "Memory write: MAR<sub>in</sub>; MDR<sub>in</sub>, Write; MDR<sub>outE</sub>, WMFC.",
+   "<code>Add (R3), R1</code> has 7 steps: 3 for the fetch, 4 for the execution.",
+   "Branch target = updated PC + offset X.",
+   "Pipeline stages: F, D, E, W with buffers B1, B2, B3.",
+   "Cycles = k + n − 1. The speed-up comes close to k.",
+   "The clock period follows the slowest stage; a cache makes the fetch short.",
+   "Hazards: data, instruction (control), structural. Each causes stalls (bubbles)."
+  ],
+  "mistakes": []
+ }
+]

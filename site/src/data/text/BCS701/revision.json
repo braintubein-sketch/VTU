@@ -1,0 +1,79 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "IoT: network of uniquely identified things that sense, act and exchange data over the Internet; data → information → insight → action.",
+   "Characteristics: dynamic and self-adapting, self-configuring, interoperable protocols, unique identity, integrated into the information network.",
+   "Physical design = things (devices with connectivity, processor, I/O, memory, storage, audio/video interfaces) + protocols.",
+   "Link layer: 802.3 Ethernet, 802.11 Wi-Fi, 802.16 WiMAX, 802.15.4 LR-WPAN (ZigBee, 40-250 kb/s), 2G/3G/4G.",
+   "Network layer: IPv4 (32-bit), IPv6 (128-bit), 6LoWPAN (IPv6 over 802.15.4 with header compression).",
+   "Transport: TCP (connection-oriented, reliable) vs UDP (connectionless, light). Application: HTTP, CoAP (UDP), WebSocket, MQTT (pub-sub broker), XMPP (XML, real time), DDS (data-centric, QoS), AMQP (exchanges and queues).",
+   "Logical design: functional blocks (device, communication, services, management, security, application), communication models (request-response, publish-subscribe, push-pull, exclusive pair), APIs (REST: client-server, stateless, cache-able, layered, uniform interface, code on demand; WebSocket: full-duplex, stateful).",
+   "Enabling technologies: WSN (end nodes, routers, coordinator), cloud (IaaS, PaaS, SaaS), big data analytics, communication protocols, embedded systems.",
+   "Levels: L1 all local (home automation); L2 cloud storage, local analysis (irrigation); L3 cloud storage + analysis (package tracking); L4 multiple nodes + observers (noise); L5 end nodes + coordinator (forest fire); L6 independent nodes + centralised controller (weather)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "M2M: networking of machines for remote monitoring, control and data exchange. Architecture: M2M area network (ZigBee, ModBus, M-Bus, PLC, 6LoWPAN), communication network (IP), M2M gateway (protocol translation), application domain.",
+   "IoT vs M2M: IP protocols above network layer vs proprietary/non-IP; heterogeneous things vs homogeneous machines; software vs hardware emphasis; cloud vs on-premises data; cloud apps vs on-premises apps.",
+   "Conventional networks: control + data plane in every device, complex, high management overhead, limited scalability.",
+   "SDN: separate control and data planes; centralised controller; northbound open APIs; southbound OpenFlow. Flow entry = match fields + counters + actions; table miss → controller.",
+   "NFV: virtualise network functions on standard servers. VNF, NFVI, NFV management and orchestration. Example: virtualised home gateway. Complementary to SDN.",
+   "Need for management: automating configuration, monitoring operational and statistical data, reliability, system-wide configuration, multiple configurations, retrieve and reuse.",
+   "SNMP: NMS, managed device with MIB, agent; limitations: stateless, UDP, few writable objects, config vs state unclear, hard to retrieve config, weak early security.",
+   "NETCONF: session-based, SSH, XML; layers transport / RPC / operations / content; datastores running, startup, candidate; operations get, get-config, edit-config, copy-config, delete-config, lock, unlock, close-session, kill-session; transactions.",
+   "YANG: data modelling language for NETCONF; leaf, leaf-list, container, list; config true/false; YIN = XML form.",
+   "NETCONF-YANG management: management system and API, transaction manager (ACID), rollback manager, data model manager, configuration validator, configuration database, configuration API, data provider API. Netopeer steps: YANG model → lnctool TransAPI → fill code → build .so → load with Netopeer-manager → manage with Netopeer-cli."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "Need for a methodology: IoT designs involve many interacting components; a generic, product- and language-independent method reduces design, testing and maintenance effort.",
+   "Ten steps: purpose and requirements → process specification → domain model → information model → service specifications → IoT level → functional view → operational view → device and component integration → application development.",
+   "Domain model entities: physical entity, virtual entity, device, resource (on-device / network), service. Information model: attributes and relations of virtual entities.",
+   "Smart lighting: auto/manual modes; mode, state and controller services; Level-1; Raspberry Pi + LDR + relay; Django REST, MySQL.",
+   "Weather monitoring case study: temperature, pressure, humidity, light; multiple nodes; controller service sends readings to the cloud by REST; Level-6; Raspberry Pi with DHT22, BMP180, LDR.",
+   "Python: interpreted, interactive, multi-paradigm, portable, extendable, large libraries.",
+   "Data types: numbers, strings (immutable), lists (mutable), tuples (immutable), dictionaries (key-value), type conversions.",
+   "Control flow: if/elif/else, for, while, range, break, continue, pass. Functions: def, default, keyword, *args, **kwargs, lambda.",
+   "Modules = .py files; packages = folders with __init__.py. Files: open modes r, w, a, b, +; with statement. Date/time: time, datetime, strftime, timedelta.",
+   "Classes: __init__, self, class vs instance variables, inheritance, overriding.",
+   "IoT packages: json (dumps/loads), XML (ElementTree/minidom), http.client and urllib (REST calls), smtplib (e-mail alerts)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "IoT device: thing with a unique identifier that can send/receive data; building blocks: sensing, actuation, communication, analysis and processing.",
+   "Raspberry Pi: low-cost credit-card-sized computer running Linux with GPIO pins; programmed in Python.",
+   "Board (Model B): 700 MHz ARM1176 (BCM2835), 512 MB SDRAM, 2 USB (100 mA), Ethernet, HDMI (video + audio), composite RCA, 3.5 mm audio, 26-pin GPIO (3.3 V, no ADC), DSI (display), CSI (camera), status LEDs ACT/PWR/FDX/LNK/100, SD card slot (boots OS), 5 V micro-USB power.",
+   "Linux on Pi: Raspbian, Arch, Pidora, RaspBMC, OpenELEC, RISC OS; raspi-config to set up SSH, SPI, I2C, serial.",
+   "Interfaces: serial (Rx, Tx); SPI (MISO, MOSI, SCK, CE0, CE1; master-slave, full duplex); I2C (SDA, SCL; addressed devices on two wires).",
+   "RPi.GPIO: setmode, setup, output, input, cleanup. Programs: blink LED, LED + switch toggle (debounce), LDR with RC timing (no ADC; darker = larger count).",
+   "Case studies: smart lighting (Level-1, mode/state/controller services), intrusion detection (PIR + door sensors, alerts, Level-2), smart parking (ultrasonic per slot, cloud app), smart irrigation (moisture threshold opens valve, cloud data), greenhouse control (climate sensors and actuators)."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "IoT data is big data (volume, velocity, variety), mostly time-series; needs distributed frameworks. Analysis types: batch, real-time (stream), interactive.",
+   "Hadoop: open-source distributed batch processing; ecosystem HDFS, MapReduce, YARN, HBase, ZooKeeper, Pig, Hive, Mahout, Chukwa, Cassandra, Avro, Oozie, Flume, Sqoop.",
+   "MapReduce: map → shuffle and sort → reduce over key-value pairs. Hadoop 1: NameNode (metadata), Secondary NameNode (checkpoints), JobTracker (assigns tasks), TaskTracker (runs tasks, heartbeats), DataNode (stores replicated blocks).",
+   "Job execution: submit → JobTracker asks NameNode → picks TaskTrackers near data → assigns → runs and monitors → reschedules failures → updates status → client polls.",
+   "YARN (Hadoop 2): ResourceManager (Scheduler + ApplicationsManager), ApplicationMaster per app, NodeManager per node, containers.",
+   "Batch analysis with Hadoop Streaming: Python mapper/reducer computing hourly statistics of sensor data.",
+   "Oozie: workflow scheduler; DAG of actions in XML (hPDL); control nodes start, end, kill, decision, fork, join; coordinator jobs for periodic runs.",
+   "Spark: in-memory cluster computing; RDDs (read-only, partitioned, lineage-based fault tolerance); lazy transformations vs actions; driver + cluster manager + executors; Spark SQL, Streaming (DStreams), MLlib, GraphX.",
+   "Storm: distributed, fault-tolerant real-time computation; tuples, streams, spouts (sources), bolts (processing), topology (DAG, runs forever); Nimbus, Supervisors, ZooKeeper; groupings shuffle, fields, all, global, direct, local-or-shuffle.",
+   "Real-time forest fire detection: model trained in batch; Storm spout reads live readings; bolts parse, predict, alert."
+  ],
+  "mistakes": []
+ }
+]

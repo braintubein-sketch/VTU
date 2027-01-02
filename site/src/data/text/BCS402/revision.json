@@ -1,0 +1,81 @@
+[
+ {
+  "num": 1,
+  "points": [
+   "RISC rules: simple one-cycle instructions, pipelines, large register set, load-store architecture.",
+   "ARM is not pure RISC: variable-cycle instructions, barrel shifter, Thumb, conditional execution, DSP instructions.",
+   "Hardware: ARM processor, controllers, peripherals, bus. AMBA: ASB, APB (slow), AHB (fast).",
+   "Boot code: hardware configuration, diagnostics, booting; memory remap puts RAM at address 0.",
+   "37 registers, 20 banked. r13 = sp, r14 = lr, r15 = pc. FIQ has the most banked registers (r8 to r14).",
+   "cpsr: N Z C V flags (31 to 28), I (7), F (6), T (5), mode (4 to 0). Seven modes; only user is non-privileged.",
+   "Pipelines: ARM7 3 stages, ARM9 5, ARM10 6. pc = address of the executing instruction + 8.",
+   "Vectors: Reset 00, Undef 04, SWI 08, PABT 0C, DABT 10, IRQ 18, FIQ 1C.",
+   "Core extensions: cache and TCM, memory management (none, MPU, MMU), coprocessors."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 2,
+  "points": [
+   "Data processing: MOV MVN; ADD ADC SUB SBC RSB RSC; AND ORR EOR BIC; CMP CMN TST TEQ; MUL MLA and long multiplies.",
+   "S suffix updates the flags; comparisons always update them and store no result.",
+   "Barrel shifter: LSL, LSR, ASR, ROR, RRX on the second operand, before the ALU.",
+   "B jumps; BL also saves the return address in lr; BX and BLX can change to Thumb state.",
+   "Index methods: [Rn, #x]! preindex with writeback, [Rn, #x] preindex, [Rn], #x postindex.",
+   "LDM/STM modes IA, IB, DA, DB. Full descending stack: STMFD to push, LDMFD to pop. SWP is atomic.",
+   "SWI: lr_svc, spsr_svc, pc = vectors + 8, SVC mode, I = 1. SWI number = instruction AND NOT 0xFF000000.",
+   "MRS reads a psr, MSR writes it; fields f, s, x, c. BIC #0x80 enables IRQ, ORR #0x80 disables it.",
+   "Coprocessor: CDP, MRC, MCR, LDC, STC. CP15 is system control.",
+   "LDR Rd, =constant uses MOV, MVN or a literal pool; ADR gives a relative address."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 3,
+  "points": [
+   "The compiler is conservative: it must allow for N = 0, unaligned pointers and aliasing.",
+   "ARM registers are 32-bit: use int for local variables, arguments and return values; char is unsigned on ARM.",
+   "Use unsigned for division; signed division by 2 needs an extra ADD.",
+   "Loops: count down to zero with i != 0; do-while when N ≥ 1; unroll important loops.",
+   "Unrolling 4 times: 8 cycles per word become 5 on ARM7TDMI (loop overhead 4 cycles).",
+   "ATPCS: r0 to r3 arguments, r4 to r11 preserved, r12 scratch, r13 sp, r14 lr. At most 12 variables in the inner loop.",
+   "Four-register rule: at most four arguments; otherwise pass a pointer to a structure.",
+   "Pointer aliasing: two pointers to one address. Copy repeated values into local variables.",
+   "Structures: smallest elements first to avoid padding; avoid __packed.",
+   "Portability: char sign, int size, alignment, endianness, prototypes, bit-fields, enums, inline assembly, volatile."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 4,
+  "points": [
+   "On an exception the core saves cpsr to spsr, pc to lr, sets the mode and loads the pc from the vector address.",
+   "Modes: SWI and Reset: SVC; aborts: ABT; undefined: UND; IRQ; FIQ. User and system are entered only by software.",
+   "Vectors: 00 Reset, 04 Undef, 08 SWI, 0C Prefetch, 10 Data abort, 18 IRQ, 1C FIQ.",
+   "Priority: Reset, Data abort, FIQ, IRQ, Prefetch abort, then SWI and Undefined.",
+   "Return: IRQ, FIQ and prefetch abort lr − 4; data abort lr − 8; SWI and undefined lr.",
+   "Interrupt latency: request to first ISR instruction. Reduced by nesting and prioritisation.",
+   "Enable IRQ: BIC 0x80; enable FIQ: BIC 0x40; disable: ORR.",
+   "Each mode has its own r13: set up the stacks before enabling interrupts.",
+   "Firmware: set up platform, abstract hardware, load image, relinquish control. AFS = µHAL + Angel. RedBoot = open source.",
+   "Sandstone: reset, initialise hardware, remap memory, serial port, copy payload and boot."
+  ],
+  "mistakes": []
+ },
+ {
+  "num": 5,
+  "points": [
+   "Cache: small, fast memory between core and main memory; works because of temporal and spatial locality.",
+   "Logical cache: between core and MMU, virtual addresses, faster. Physical cache: after the MMU.",
+   "Cache line = cache-tag + valid bit + dirty bit + data. Address = tag, set index, data index.",
+   "Cache size = line size × sets × ways. Hit = valid and tags equal; a miss causes a line fill.",
+   "Direct mapped: one place per block, thrashing. Set associative: one place in each way. CAM compares all tags at once.",
+   "Write buffer: small FIFO that hides slow memory writes.",
+   "Hit rate = hits/requests × 100. Average time = hit time + miss rate × miss penalty.",
+   "Writethrough: cache and memory together. Writeback: cache only, dirty bit, written on eviction.",
+   "Replacement: round-robin (predictable), pseudorandom; LRU. Allocation: read-allocate, read-write-allocate.",
+   "CP15: c7 clean, flush and drain; c9 lockdown; c1 enables the caches and write buffer."
+  ],
+  "mistakes": []
+ }
+]
