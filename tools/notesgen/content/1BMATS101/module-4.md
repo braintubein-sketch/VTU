@@ -36,9 +36,9 @@ The elements of V are called **vectors**, even when they are polynomials, matric
 :::fig Standard examples of vector spaces
 type: cards
 cols: 3
-Space R^n | n-tuples (a1, ..., an); componentwise operations | blue
-Polynomial space P_n(t) | polynomials of degree at most n | cream
-Matrix space M_m,n | all m × n real matrices | pink
+Space of n-tuples | (a1, ..., an); componentwise operations | blue
+Polynomial space | polynomials of degree at most n | cream
+Matrix space | all m × n real matrices | pink
 Function space F(X) | all real functions on a set X; (f + g)(x) = f(x) + g(x) | green
 Space C[a, b] | continuous functions on [a, b] | lav
 Zero space {0} | the vector space with only the zero vector | grey
@@ -98,7 +98,7 @@ Hence W is a subspace (a plane through the origin).
 :::note Example 4 (polynomial and matrix subspaces)
 (a) W = {p ∈ P_{2}(t) : p(1) = 0} is a subspace of P_{2}(t): the zero polynomial has p(1) = 0, and if p(1) = q(1) = 0 then (ap + bq)(1) = 0.
 Writing p = a + bt + ct^{2} with a + b + c = 0: p = b(t − 1) + c(t^{2} − 1), so W = span{t − 1, t^{2} − 1} and dim W = 2.
-(b) The 2 × 2 symmetric matrices [ a b ; b c ] form a subspace of M_{2,2} with basis [ 1 0 ; 0 0 ], [ 0 1 ; 1 0 ], [ 0 0 ; 0 1 ], so its dimension is 3.
+$$ (b) The 2 × 2 symmetric matrices ⟦a & b; b & c⟧ form a subspace of M_{2,2} with basis ⟦1 & 0; 0 & 0⟧, ⟦0 & 1; 1 & 0⟧, ⟦0 & 0; 0 & 1⟧, so its dimension is 3.
 :::
 
 **Theorem.** The intersection of two subspaces U and W of V is a subspace of V.
@@ -164,7 +164,7 @@ Otherwise (the only solution is a_{1} = ... = a_{m} = 0) they are **linearly ind
 
 :::note Example 8
 Determine whether u = (1, 1, 0), v = (1, 3, 2), w = (4, 9, 5) are linearly dependent. If so, find a relation.
-det [ 1 1 0 ; 1 3 2 ; 4 9 5 ] = 1(15 − 18) − 1(5 − 8) + 0 = −3 + 3 = 0 ⇒ **dependent**.
+$$ ⟦det 1 & 1 & 0; 1 & 3 & 2; 4 & 9 & 5⟧ = 1(15 − 18) − 1(5 − 8) + 0 = −3 + 3 = 0 ⇒ **dependent**.
 Solve au + bv + cw = 0: a + b + 4c = 0, a + 3b + 9c = 0, 2b + 5c = 0.
 b = −5c/2, a = −b − 4c = −3c/2. Taking c = −2: a = 3, b = 5.
 **Relation: 3u + 5v − 2w = 0.**   Check: (3 + 5 − 8, 3 + 15 − 18, 0 + 10 − 10) = (0, 0, 0).
@@ -172,7 +172,7 @@ b = −5c/2, a = −b − 4c = −3c/2. Taking c = −2: a = 3, b = 5.
 
 :::note Example 9
 Show that (1, 2, 1), (2, 1, 0), (1, −1, 2) are linearly independent.
-det [ 1 2 1 ; 2 1 0 ; 1 −1 2 ] = 1(2 − 0) − 2(4 − 0) + 1(−2 − 1) = 2 − 8 − 3 = −9 ≠ 0 ⇒ **independent**.
+$$ ⟦det 1 & 2 & 1; 2 & 1 & 0; 1 & −1 & 2⟧ = 1(2 − 0) − 2(4 − 0) + 1(−2 − 1) = 2 − 8 − 3 = −9 ≠ 0 ⇒ **independent**.
 :::
 
 # 4.6 Basis and Dimension
@@ -191,7 +191,7 @@ A set S = {u_{1}, ..., u_{n}} is a **basis** of V if (i) S is **linearly indepen
 
 :::note Example 10
 Show that {(1, 1, 1), (1, 2, 3), (2, −1, 1)} is a basis of R^{3}.
-det [ 1 1 1 ; 1 2 3 ; 2 −1 1 ] = 1(2 + 3) − 1(1 − 6) + 1(−1 − 4) = 5 + 5 − 5 = 5 ≠ 0
+$$ ⟦det 1 & 1 & 1; 1 & 2 & 3; 2 & −1 & 1⟧ = 1(2 + 3) − 1(1 − 6) + 1(−1 − 4) = 5 + 5 − 5 = 5 ≠ 0
 The three vectors are independent, and 3 independent vectors in the 3-dimensional space R^{3} form a **basis**.
 :::
 
@@ -217,7 +217,7 @@ p_{1} + p_{2} = 1 + 2t + t^{2} = p_{3}, so **p_{1} + p_{2} − p_{3} = 0**: they
 :::note Example 14 (extending to a basis)
 Extend {(1, 1, 1), (1, 2, 3)} to a basis of R^{3}.
 The two vectors are independent (not multiples). Try adding e_{1} = (1, 0, 0):
-det [ 1 1 1 ; 1 2 3 ; 1 0 0 ] = 1(0 − 0) − 1(0 − 3) + 1(0 − 2) = 3 − 2 = 1 ≠ 0
+$$ ⟦det 1 & 1 & 1; 1 & 2 & 3; 1 & 0 & 0⟧ = 1(0 − 0) − 1(0 − 3) + 1(0 − 2) = 3 − 2 = 1 ≠ 0
 So **{(1, 1, 1), (1, 2, 3), (1, 0, 0)} is a basis** of R^{3}.
 :::
 
@@ -234,7 +234,7 @@ For an m × n matrix A:
 **dim(row space) = dim(column space) = rank of A**,   **rank A + nullity A = n** (number of columns).
 
 :::note Example 15
-Find bases of the row space and column space of A = [ 1 2 0 −1 ; 2 6 −3 −3 ; 3 10 −6 −5 ], and the rank and nullity.
+$$ Find bases of the row space and column space of A = ⟦1 & 2 & 0 & −1; 2 & 6 & −3 & −3; 3 & 10 & −6 & −5⟧, and the rank and nullity.
 R_{2} → R_{2} − 2R_{1}: (0, 2, −3, −1);  R_{3} → R_{3} − 3R_{1}: (0, 4, −6, −2);  R_{3} → R_{3} − 2R_{2}: (0, 0, 0, 0)
 Echelon form has pivots in columns 1 and 2. Rank = 2, nullity = 4 − 2 = 2.
 **Row space basis:** (1, 2, 0, −1), (0, 2, −3, −1).
@@ -242,7 +242,7 @@ Echelon form has pivots in columns 1 and 2. Rank = 2, nullity = 4 − 2 = 2.
 :::
 
 :::note Example 16 (null space)
-Find a basis of the null space of A = [ 1 2 0 −1 ; 2 6 −3 −3 ; 3 10 −6 −5 ] (the matrix of Example 15).
+$$ Find a basis of the null space of A = ⟦1 & 2 & 0 & −1; 2 & 6 & −3 & −3; 3 & 10 & −6 & −5⟧ (the matrix of Example 15).
 Echelon form: x + 2y − w = 0 and 2y − 3z − w = 0 (unknowns x, y, z, w). Free variables z, w.
 y = (3z + w)/2, x = −2y + w = −3z.
 z = 2, w = 0: (−6, 3, 2, 0);  z = 0, w = 2: (0, 1, 0, 2)
@@ -385,7 +385,7 @@ Check: u_{1}·u_{2} = 1 − 1 + 0 = 0, u_{1}·u_{3} = −1 + 1 + 0 = 0, u_{2}·u
 6. Determine whether (1, 1, 0), (1, 3, 2), (4, 9, 5) are linearly dependent; if so, find the relation.
 7. Define basis and dimension. Show that {(1, 1, 1), (1, 2, 3), (2, −1, 1)} is a basis of R^{3}.
 8. Find a basis and the dimension of the subspace spanned by (1, 2, −1, 3), (2, 4, 1, −2), (3, 6, 3, −7).
-9. Find bases for the row space and column space of [ 1 2 0 −1 ; 2 6 −3 −3 ; 3 10 −6 −5 ].
+9. Find bases for the row space and column space of [rows (1, 2, 0, −1), (2, 6, −3, −3), (3, 10, −6, −5)].
 10. Find the coordinate vector of (4, −3, 2) relative to the basis {(1, 1, 1), (1, 1, 0), (1, 0, 0)}.
 11. Define an inner product and orthogonality. Show that {(1, 1, 1), (1, −2, 1), (1, 0, −1)} is an orthogonal basis and express (1, 3, 5) in terms of it.
 12. Apply the Gram-Schmidt process to (1, 1, 1) and (0, 1, 1).

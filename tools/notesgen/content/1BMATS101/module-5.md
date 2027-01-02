@@ -51,7 +51,7 @@ Both conditions hold, so **F is linear**.
 
 :::note Example 2
 Show that F(x, y, z) = (x + y + z, 2x − 3y + 4z) is linear by writing it as a matrix mapping.
-F(x, y, z) = [ 1 1 1 ; 2 −3 4 ] (x, y, z)^{T}, i.e. F(X) = AX with A = [ 1 1 1 ; 2 −3 4 ].
+$$ F(x, y, z) = ⟦1 & 1 & 1; 2 & −3 & 4⟧ (x, y, z)^{T}, i.e. F(X) = AX with A = ⟦1 & 1 & 1; 2 & −3 & 4⟧.
 Every matrix mapping is linear, so **F is linear**.
 :::
 
@@ -125,13 +125,13 @@ Im F = {(x, y, 0)} = **the xy-plane = span{(1, 0, 0), (0, 1, 0)}**, dimension 2.
 :::
 
 :::note Example 8 (matrix mapping)
-Find the kernel and image of F(X) = AX with A = [ 1 2 ; 2 4 ].
+$$ Find the kernel and image of F(X) = AX with A = ⟦1 & 2; 2 & 4⟧.
 Ker F: x + 2y = 0 (the second equation is twice the first) ⇒ **Ker F = span{(−2, 1)}**, nullity 1.
 Im F = column space = span{(1, 2), (2, 4)} = **span{(1, 2)}**, rank 1.
 :::
 
 :::note Example 9 (a 2 × 3 matrix mapping)
-Find bases of the kernel and image of F(X) = AX, A = [ 1 2 3 ; 2 4 6 ] (F : R^{3} → R^{2}).
+$$ Find bases of the kernel and image of F(X) = AX, A = ⟦1 & 2 & 3; 2 & 4 & 6⟧ (F : R^{3} → R^{2}).
 Row 2 = 2 × row 1, so rank A = 1. Image = column space = **span{(1, 2)}**, dimension 1.
 Kernel: x + 2y + 3z = 0 ⇒ x = −2y − 3z ⇒ (x, y, z) = y(−2, 1, 0) + z(−3, 0, 1).
 **Ker F = span{(−2, 1, 0), (−3, 0, 1)}**, nullity 2. Check: rank + nullity = 1 + 2 = 3.
@@ -165,8 +165,8 @@ F ∘ G is **not defined**: G produces vectors in R^{2}, but F needs inputs from
 Let F(x, y) = (x + y, y) and G(x, y) = (2x, x − y) on R^{2}. Find G ∘ F and F ∘ G, and their matrices.
 (G ∘ F)(x, y) = G(x + y, y) = (2x + 2y, (x + y) − y) = (2x + 2y, x)
 (F ∘ G)(x, y) = F(2x, x − y) = (2x + x − y, x − y) = (3x − y, x − y)
-G ∘ F ≠ F ∘ G. In matrix form, [F] = [ 1 1 ; 0 1 ], [G] = [ 2 0 ; 1 −1 ] and
-[G][F] = [ 2 2 ; 1 0 ] = [G ∘ F],   [F][G] = [ 3 −1 ; 1 −1 ] = [F ∘ G].
+$$ G ∘ F ≠ F ∘ G. In matrix form, [F] = ⟦1 & 1; 0 & 1⟧, [G] = ⟦2 & 0; 1 & −1⟧ and
+$$ [G][F] = ⟦2 & 2; 1 & 0⟧ = [G ∘ F],   [F][G] = ⟦3 & −1; 1 & −1⟧ = [F ∘ G].
 :::
 
 # 5.4 Matrix of a Linear Transformation
@@ -189,16 +189,16 @@ Result | the matrix of T relative to S | pink
 
 | Transformation of R^{2} | Matrix (standard basis) |
 |---|---|
-| Rotation by θ anticlockwise | [ cos θ  −sin θ ; sin θ  cos θ ] |
-| Reflection in the x-axis | [ 1 0 ; 0 −1 ] |
-| Reflection in the line y = x | [ 0 1 ; 1 0 ] |
-| Scaling by factors a, b | [ a 0 ; 0 b ] |
-| Projection onto the x-axis | [ 1 0 ; 0 0 ] |
+| Rotation by θ anticlockwise | rows (cos θ, −sin θ), (sin θ, cos θ) |
+| Reflection in the x-axis | rows (1, 0), (0, −1) |
+| Reflection in the line y = x | rows (0, 1), (1, 0) |
+| Scaling by factors a, b | rows (a, 0), (0, b) |
+| Projection onto the x-axis | rows (1, 0), (0, 0) |
 
 :::note Example 13 (standard basis)
 Find the matrix of T(x, y, z) = (x + 2y, 3y − z, x + z) relative to the standard basis of R^{3}.
 T(e_{1}) = T(1, 0, 0) = (1, 0, 1);  T(e_{2}) = (2, 3, 0);  T(e_{3}) = (0, −1, 1)
-These are the columns: **[T] = [ 1 2 0 ; 0 3 −1 ; 1 0 1 ]**.
+$$ These are the columns: **[T] = ⟦1 & 2 & 0; 0 & 3 & −1; 1 & 0 & 1⟧**.
 :::
 
 :::note Example 14 (another basis)
@@ -206,8 +206,8 @@ Let T(x, y) = (2x + 3y, 4x − 5y). Find the matrix of T relative to S = {u_{1} 
 Coordinates of a general vector: (a, b) = x(1, 2) + y(2, 5) ⇒ x + 2y = a, 2x + 5y = b ⇒ y = b − 2a, x = 5a − 2b.
 T(u_{1}) = (2 + 6, 4 − 10) = (8, −6) ⇒ coordinates (5·8 − 2·(−6), −6 − 2·8) = (52, −22)
 T(u_{2}) = (4 + 15, 8 − 25) = (19, −17) ⇒ coordinates (95 + 34, −17 − 38) = (129, −55)
-**[T]_{S} = [ 52 129 ; −22 −55 ]**
-Check with the standard matrix A = [ 2 3 ; 4 −5 ] and P = [ 1 2 ; 2 5 ] (columns u_{1}, u_{2}): P^{−1}AP = [ 5 −2 ; −2 1 ][ 8 19 ; −6 −17 ] = [ 52 129 ; −22 −55 ]. Both matrices have trace −3 and determinant −22, as similar matrices must.
+$$ **[T]_{S} = ⟦52 & 129; −22 & −55⟧**
+$$ Check with the standard matrix A = ⟦2 & 3; 4 & −5⟧ and P = ⟦1 & 2; 2 & 5⟧ (columns u_{1}, u_{2}): P^{−1}AP = ⟦5 & −2; −2 & 1⟧⟦8 & 19; −6 & −17⟧ = ⟦52 & 129; −22 & −55⟧. Both matrices have trace −3 and determinant −22, as similar matrices must.
 :::
 
 :::note Example 15 (another basis)
@@ -215,13 +215,13 @@ Find the matrix of T(x, y) = (4x − 2y, 2x + y) relative to S = {(1, 1), (−1,
 Coordinates: (a, b) = x(1, 1) + y(−1, 0) ⇒ x = b, y = b − a.
 T(1, 1) = (2, 3) ⇒ coordinates (3, 3 − 2) = (3, 1)
 T(−1, 0) = (−4, −2) ⇒ coordinates (−2, −2 + 4) = (−2, 2)
-**[T]_{S} = [ 3 −2 ; 1 2 ]**.  Standard matrix [ 4 −2 ; 2 1 ]: both have trace 5 and determinant 8.
+$$ **[T]_{S} = ⟦3 & −2; 1 & 2⟧**.  Standard matrix ⟦4 & −2; 2 & 1⟧: both have trace 5 and determinant 8.
 :::
 
 :::note Example 16 (derivative operator)
 Find the matrix of the derivative D : P_{2}(t) → P_{2}(t), D(p) = p', relative to the basis {1, t, t^{2}}.
 D(1) = 0 = 0·1 + 0·t + 0·t^{2};  D(t) = 1 = 1·1 + 0·t + 0·t^{2};  D(t^{2}) = 2t = 0·1 + 2·t + 0·t^{2}
-**[D] = [ 0 1 0 ; 0 0 2 ; 0 0 0 ]**.  Check: for p = 3 + 4t + 5t^{2}, [D](3, 4, 5)^{T} = (4, 10, 0)^{T}, i.e. p' = 4 + 10t.
+$$ **[D] = ⟦0 & 1 & 0; 0 & 0 & 2; 0 & 0 & 0⟧**.  Check: for p = 3 + 4t + 5t^{2}, [D](3, 4, 5)^{T} = (4, 10, 0)^{T}, i.e. p' = 4 + 10t.
 :::
 
 ## 5.4.2 Change of basis and similar matrices
@@ -237,15 +237,15 @@ type: flow
 [v] in S | S-coordinates | blue
 Multiply by P | standard coordinates of v | cream
 Multiply by A | standard coordinates of T(v) | green
-Multiply by P^-1 | S-coordinates of T(v) | pink
+Multiply by the inverse of P | S-coordinates of T(v) | pink
 :::
 
 :::note Example 17 (using P)
 For T(x, y) = (4x − 2y, 2x + y) and S = {(1, 1), (−1, 0)}, verify [T]_{S} = P^{−1}AP and [T]_{S}[v]_{S} = [T(v)]_{S} for v = (5, 3).
-P = [ 1 −1 ; 1 0 ], |P| = 1, P^{−1} = [ 0 1 ; −1 1 ];  A = [ 4 −2 ; 2 1 ]
-AP = [ 2 −4 ; 3 −2 ];  P^{−1}AP = [ 0 1 ; −1 1 ][ 2 −4 ; 3 −2 ] = [ 3 −2 ; 1 2 ] = [T]_{S} (as found in Example 15).
+$$ P = ⟦1 & −1; 1 & 0⟧, |P| = 1, P^{−1} = ⟦0 & 1; −1 & 1⟧;  A = ⟦4 & −2; 2 & 1⟧
+$$ AP = ⟦2 & −4; 3 & −2⟧;  P^{−1}AP = ⟦0 & 1; −1 & 1⟧⟦2 & −4; 3 & −2⟧ = ⟦3 & −2; 1 & 2⟧ = [T]_{S} (as found in Example 15).
 [v]_{S}: (5, 3) = x(1, 1) + y(−1, 0) ⇒ x = 3, y = −2, so [v]_{S} = (3, −2).
-[T]_{S}[v]_{S} = [ 3 −2 ; 1 2 ](3, −2)^{T} = (13, −1)^{T}.
+$$ [T]_{S}[v]_{S} = ⟦3 & −2; 1 & 2⟧(3, −2)^{T} = (13, −1)^{T}.
 Directly: T(5, 3) = (14, 13) = 13(1, 1) − 1(−1, 0), so [T(v)]_{S} = (13, −1). Both agree.
 :::
 
@@ -261,16 +261,16 @@ Shear | slides layers: (x, y) to (x + ky, y) | lav
 
 :::note Example 18 (rotation)
 Find the image of (3, 4) under a rotation of 90° anticlockwise, and the inverse of the rotation.
-θ = 90°: matrix [ cos 90°  −sin 90° ; sin 90°  cos 90° ] = [ 0 −1 ; 1 0 ]
-Image: [ 0 −1 ; 1 0 ](3, 4)^{T} = **(−4, 3)** (length 5 is unchanged).
-The inverse is the rotation by −90°: [ 0 1 ; −1 0 ], and [ 0 1 ; −1 0 ][ 0 −1 ; 1 0 ] = I.
+$$ θ = 90°: matrix ⟦cos 90° & −sin 90°; sin 90° & cos 90°⟧ = ⟦0 & −1; 1 & 0⟧
+$$ Image: ⟦0 & −1; 1 & 0⟧(3, 4)^{T} = **(−4, 3)** (length 5 is unchanged).
+$$ The inverse is the rotation by −90°: ⟦0 & 1; −1 & 0⟧, and ⟦0 & 1; −1 & 0⟧⟦0 & −1; 1 & 0⟧ = I.
 :::
 
 :::note Example 19 (composite transformations in graphics)
 In computer graphics a figure is rotated by 90° anticlockwise and then reflected in the x-axis. Find the single matrix that does both, and describe it.
-Rotation R = [ 0 −1 ; 1 0 ], reflection M = [ 1 0 ; 0 −1 ]. "First R, then M" is M ∘ R, with matrix
-MR = [ 1 0 ; 0 −1 ][ 0 −1 ; 1 0 ] = [ 0 −1 ; −1 0 ], so (x, y) ↦ (−y, −x): a **reflection in the line y = −x**.
-Doing them in the other order gives RM = [ 0 1 ; 1 0 ], the reflection in y = x: order matters.
+$$ Rotation R = ⟦0 & −1; 1 & 0⟧, reflection M = ⟦1 & 0; 0 & −1⟧. "First R, then M" is M ∘ R, with matrix
+$$ MR = ⟦1 & 0; 0 & −1⟧⟦0 & −1; 1 & 0⟧ = ⟦0 & −1; −1 & 0⟧, so (x, y) ↦ (−y, −x): a **reflection in the line y = −x**.
+$$ Doing them in the other order gives RM = ⟦0 & 1; 1 & 0⟧, the reflection in y = x: order matters.
 :::
 
 # 5.5 Singular, Non-singular and Invertible Linear Transformations
@@ -291,7 +291,7 @@ Let F(x, y) = (s, t): x − y = s, x − 2y = t ⇒ y = s − t, x = 2s − t.
 :::note Example 21 (singular)
 Show that G(x, y) = (2x − 4y, 3x − 6y) is singular.
 G(x, y) = 0 ⇒ 2x − 4y = 0 and 3x − 6y = 0 ⇒ x = 2y. For example G(2, 1) = (0, 0) with (2, 1) ≠ 0.
-So Ker G ≠ {0}: **G is singular** and has no inverse. (det [ 2 −4 ; 3 −6 ] = −12 + 12 = 0.)
+$$ So Ker G ≠ {0}: **G is singular** and has no inverse. (⟦det 2 & −4; 3 & −6⟧ = −12 + 12 = 0.)
 :::
 
 :::note Example 22 (singular operator on R^{3})
@@ -342,7 +342,7 @@ Verification: rank + nullity = 2 + 2 = 4 = dim R^{4}.
 
 :::note Example 26
 Find the rank and nullity of T : R^{3} → R^{3}, T(x, y, z) = (x + 2y − z, y + z, x + y − 2z).
-Matrix A = [ 1 2 −1 ; 0 1 1 ; 1 1 −2 ]. R_{3} − R_{1}: (0, −1, −1); R_{3} + R_{2}: (0, 0, 0). Rank = 2.
+$$ Matrix A = ⟦1 & 2 & −1; 0 & 1 & 1; 1 & 1 & −2⟧. R_{3} − R_{1}: (0, −1, −1); R_{3} + R_{2}: (0, 0, 0). Rank = 2.
 By the Rank-Nullity theorem, nullity = 3 − 2 = 1.
 Kernel: y + z = 0, x + 2y − z = 0 ⇒ y = −z, x = 3z ⇒ **Ker T = span{(3, −1, 1)}**.
 Check: T(3, −1, 1) = (3 − 2 − 1, −1 + 1, 3 − 1 − 2) = (0, 0, 0).
@@ -380,9 +380,9 @@ nullity + rank = 1 + 3 = 4 = dim P_{3}(t).
 ## 5.6.2 Practice problems (with answers)
 
 :::panel
-1. Is F(x, y) = (2x − y, x) linear? Answer: yes (it is the matrix mapping [ 2 −1 ; 1 0 ]).
+1. Is F(x, y) = (2x − y, x) linear? Answer: yes (its matrix has the rows (2, −1), (1, 0)).
 2. Is F(x, y, z) = (x, y, 1) linear? Answer: no, F(0, 0, 0) ≠ 0.
-3. Find the matrix of T(x, y) = (3x − y, x + 2y) relative to the standard basis. Answer: [ 3 −1 ; 1 2 ].
+3. Find the matrix of T(x, y) = (3x − y, x + 2y) relative to the standard basis. Answer: the matrix with the rows (3, −1), (1, 2).
 4. Find the linear map F : R^{2} → R^{2} with F(1, 0) = (1, 1) and F(1, 1) = (2, 0). Answer: F(a, b) = (a + b, a − b).
 5. Find the inverse of T(x, y) = (2x + y, 3x + 2y). Answer: T^{−1}(s, t) = (2s − t, −3s + 2t).
 6. A linear map F : R^{5} → R^{3} is onto. Find its nullity. Answer: rank 3, so nullity = 5 − 3 = 2.

@@ -164,8 +164,8 @@ type: hub
 lefttitle: Independent variables
 righttitle: Function
 left: r, s
-center: Intermediate variables | x = φ(r, s); y = ψ(r, s) | cream
-right: u = f(x, y)
+center: Intermediate variables | x depends on r and s; y depends on r and s | cream
+right: u depends on x and y
 :::
 
 To write the chain rule, follow **every path** from u down to the variable you are differentiating with respect to, multiply the derivatives along each path, and add the results.
@@ -210,15 +210,11 @@ u_{x} = 2u_{p} − 2u_{r},   u_{y} = −3u_{p} + 3u_{q},   u_{z} = −4u_{q} + 4
 
 If u and v are functions of two independent variables x and y, the **Jacobian** of u, v with respect to x, y is the determinant
 
-**J = ∂(u, v)/∂(x, y) = | u_{x}  u_{y} ; v_{x}  v_{y} | = u_{x} v_{y} − u_{y} v_{x}**
+$$ **J = ∂(u, v)/∂(x, y) = ⟦det u_{x} & u_{y}; v_{x} & v_{y}⟧ = u_{x}v_{y} − u_{y}v_{x}**
 
 For three functions u, v, w of x, y, z, the Jacobian ∂(u, v, w)/∂(x, y, z) is the 3 × 3 determinant whose rows are (u_{x}, u_{y}, u_{z}), (v_{x}, v_{y}, v_{z}) and (w_{x}, w_{y}, w_{z}).
 
-```
-                    | ∂u/∂x   ∂u/∂y   ∂u/∂z |
-∂(u,v,w)/∂(x,y,z) = | ∂v/∂x   ∂v/∂y   ∂v/∂z |
-                    | ∂w/∂x   ∂w/∂y   ∂w/∂z |
-```
+$$ ∂(u, v, w)/∂(x, y, z) = ⟦det u_{x} & u_{y} & u_{z}; v_{x} & v_{y} & v_{z}; w_{x} & w_{y} & w_{z}⟧
 
 The Jacobian measures how a transformation **stretches or shrinks areas (or volumes)** locally. It is used when changing variables in double and triple integrals, for example dx dy = |J| dr dθ in polar coordinates.
 

@@ -121,11 +121,7 @@ The **curl** of F is the vector
 
 which is easiest to compute as the determinant:
 
-```
-          |   i       j       k    |
-curl F =  | ∂/∂x    ∂/∂y    ∂/∂z  |
-          |  F1      F2      F3    |
-```
+$$ curl F = ⟦det i & j & k; ∂/∂x & ∂/∂y & ∂/∂z; F_{1} & F_{2} & F_{3}⟧
 
 **Physical interpretation:** curl F measures the **rotation** (circulation per unit area) of the field at a point. For a rigid body rotating with angular velocity ω, the velocity field v = ω × r has **curl v = 2ω**, so the curl is twice the angular velocity. If curl F = 0, the field has no rotation: it is **irrotational**.
 

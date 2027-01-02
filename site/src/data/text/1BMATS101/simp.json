@@ -1,0 +1,513 @@
+[
+ {
+  "title": "Module 1: Calculus (Partial Differentiation)",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Partial derivatives",
+    "q": "Define the partial derivatives of z = f(x, y) and give their geometrical meaning. If u = x<sup>3</sup> + y<sup>3</sup> − 3axy, find all first and second order partial derivatives and verify that u<sub>xy</sub> = u<sub>yx</sub>.",
+    "page": 6
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Laplace’s equation in two variables",
+    "q": "Show that u<sub>xx</sub> + u<sub>yy</sub> = 0 for (a) u = log(x<sup>2</sup> + y<sup>2</sup>), (b) u = e<sup>x</sup>(x cos y − y sin y).",
+    "page": 6
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Laplace’s equation in three variables, and z = x<sup>y</sup>",
+    "q": "(a) If u = (x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>)<sup>−1/2</sup>, show that u<sub>xx</sub> + u<sub>yy</sub> + u<sub>zz</sub> = 0. (b) If z = x<sup>y</sup>, show that ∂<sup>2</sup>z/∂x∂y = ∂<sup>2</sup>z/∂y∂x.",
+    "page": 7
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Total differential, errors",
+    "q": "Define the total differential. (a) The sides of a rectangle are 4 cm and 3 cm, each with a possible error of 0.01 cm. Find the error in the area. (b) T = 2π√(l/g): find the maximum percentage error in T for errors of 2% in l and 1% in g.",
+    "page": 7
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Total derivative",
+    "q": "Define the total derivative. If u = x<sup>2</sup> + y<sup>2</sup> with x = at<sup>2</sup> and y = 2at, find du/dt and verify the result.",
+    "page": 8
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Implicit functions",
+    "q": "Derive the formula for dy/dx of an implicit function. Find dy/dx for (a) x<sup>3</sup> + y<sup>3</sup> = 3axy, (b) x<sup>y</sup> + y<sup>x</sup> = c.",
+    "page": 8
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Composite functions",
+    "q": "State the chain rule. (a) If u = f(x − y, y − z, z − x), show that u<sub>x</sub> + u<sub>y</sub> + u<sub>z</sub> = 0. (b) If u = f(2x − 3y, 3y − 4z, 4z − 2x), show that (1/2)u<sub>x</sub> + (1/3)u<sub>y</sub> + (1/4)u<sub>z</sub> = 0.",
+    "page": 9
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Change to polar coordinates",
+    "q": "If z = f(x, y), x = r cos θ, y = r sin θ, show that (z<sub>x</sub>)<sup>2</sup> + (z<sub>y</sub>)<sup>2</sup> = (z<sub>r</sub>)<sup>2</sup> + (1/r<sup>2</sup>)(z<sub>θ</sub>)<sup>2</sup>.",
+    "page": 9
+   },
+   {
+    "id": "m1-q9",
+    "topic": "u = f(r)",
+    "q": "If u = f(r) with r<sup>2</sup> = x<sup>2</sup> + y<sup>2</sup>, show that u<sub>xx</sub> + u<sub>yy</sub> = f″(r) + (1/r) f′(r).",
+    "page": 10
+   },
+   {
+    "id": "m1-q10",
+    "topic": "Jacobian and its properties",
+    "q": "Define the Jacobian and write its properties. Find ∂(u, v)/∂(x, y) for u = x<sup>2</sup> − 2y<sup>2</sup>, v = xy.",
+    "page": 10
+   },
+   {
+    "id": "m1-q11",
+    "topic": "Jacobians of polar and spherical coordinates",
+    "q": "(a) For x = r cos θ, y = r sin θ find ∂(x, y)/∂(r, θ) and ∂(r, θ)/∂(x, y). (b) For x = r sin θ cos φ, y = r sin θ sin φ, z = r cos θ show that ∂(x, y, z)/∂(r, θ, φ) = r<sup>2</sup> sin θ.",
+    "page": 11
+   },
+   {
+    "id": "m1-q12",
+    "topic": "J J′ = 1 and functional dependence",
+    "q": "(a) If x = u(1 − v), y = uv, find J and J′ and verify that J J′ = 1. (b) Show that u = (x + y)/(1 − xy) and v = tan<sup>−1</sup>x + tan<sup>−1</sup>y are functionally dependent and find the relation.",
+    "page": 11
+   },
+   {
+    "id": "m1-q13",
+    "topic": "Taylor’s series",
+    "q": "State Taylor’s series for two variables. Expand x<sup>2</sup>y + 3y − 2 in powers of (x − 1) and (y + 2).",
+    "page": 12
+   },
+   {
+    "id": "m1-q14",
+    "topic": "Maclaurin’s series",
+    "q": "State Maclaurin’s series for two variables. Expand up to terms of the third degree: (a) e<sup>x</sup> log(1 + y), (b) e<sup>x</sup> sin y.",
+    "page": 12
+   },
+   {
+    "id": "m1-q15",
+    "topic": "Maxima and minima: conditions",
+    "q": "Write the necessary and sufficient conditions for the maxima and minima of f(x, y). Find the extreme values of x<sup>3</sup> + y<sup>3</sup> − 3xy.",
+    "page": 13
+   },
+   {
+    "id": "m1-q16",
+    "topic": "Maxima and minima: solved problems",
+    "q": "(a) Find the extreme values of x<sup>3</sup> + 3xy<sup>2</sup> − 15x<sup>2</sup> − 15y<sup>2</sup> + 72x. (b) Find the maximum value of xy(a − x − y), a &gt; 0.",
+    "page": 14
+   },
+   {
+    "id": "m1-q17",
+    "topic": "Box with the smallest surface",
+    "q": "A rectangular box, open at the top, has a volume of 32 cubic units. Find its dimensions so that the surface area is a minimum.",
+    "page": 14
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Vector Calculus",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Scalar and vector fields, gradient",
+    "q": "Define scalar and vector fields and the operator ∇. Define the gradient and give its physical meaning. Find the unit normal to x<sup>2</sup>y + 2xz = 4 at (2, −2, 3).",
+    "page": 15
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Directional derivative",
+    "q": "Define the directional derivative. Find it for (a) φ = x<sup>2</sup>yz + 4xz<sup>2</sup> at (1, −2, −1) in the direction of 2i − j − 2k, (b) φ = xy + yz + zx at (1, 2, 0) in the direction of i + 2j + 2k.",
+    "page": 16
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Greatest directional derivative and angle between surfaces",
+    "q": "(a) Find the greatest directional derivative of φ = x<sup>2</sup>yz<sup>3</sup> at (2, 1, −1). (b) Find the angle between the surfaces x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup> = 9 and z = x<sup>2</sup> + y<sup>2</sup> − 3 at (2, −1, 2).",
+    "page": 16
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Divergence and curl",
+    "q": "Define the divergence and the curl of a vector field and give their physical meaning. Show that curl v = 2ω for a rigid body that rotates about the z-axis.",
+    "page": 17
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Divergence and curl: solved problems",
+    "q": "Find div F and curl F for (a) F = xy<sup>2</sup> i + 2x<sup>2</sup>yz j − 3yz<sup>2</sup> k at (1, −1, 1), (b) F = x<sup>2</sup>y i + y<sup>2</sup>z j + z<sup>2</sup>x k.",
+    "page": 17
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Solenoidal and irrotational fields",
+    "q": "Define solenoidal and irrotational fields. (a) Find p if F = (x + 3y) i + (y − 2z) j + (x + pz) k is solenoidal. (b) Find a, b, c if F = (x + 2y + az) i + (bx − 3y − z) j + (4x + cy + 2z) k is irrotational.",
+    "page": 18
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Scalar potential",
+    "q": "Show that F = (2xy + z<sup>3</sup>) i + x<sup>2</sup> j + 3xz<sup>2</sup> k is irrotational and find its scalar potential.",
+    "page": 18
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Solenoidal and irrotational at the same time",
+    "q": "Show that F = (y<sup>2</sup> − z<sup>2</sup> + 3yz − 2x) i + (3xz + 2xy) j + (3xy − 2xz + 2z) k is both solenoidal and irrotational.",
+    "page": 18
+   },
+   {
+    "id": "m2-q9",
+    "topic": "Vector identities",
+    "q": "Define the Laplacian. Write the vector identities. Prove that curl(grad φ) = 0 and div(curl F) = 0.",
+    "page": 19
+   },
+   {
+    "id": "m2-q10",
+    "topic": "Results with r<sup>n</sup>",
+    "q": "If r = x i + y j + z k and r = √(x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>), show that (a) ∇(r<sup>n</sup>) = n r<sup>n−2</sup> r, (b) div(r<sup>n</sup> r) = (n + 3) r<sup>n</sup> and curl(r<sup>n</sup> r) = 0, (c) ∇<sup>2</sup>(r<sup>n</sup>) = n(n + 1) r<sup>n−2</sup>.",
+    "page": 19
+   },
+   {
+    "id": "m2-q11",
+    "topic": "Polar coordinates",
+    "q": "Explain polar coordinates and their relation to cartesian coordinates. Convert r = 2a cos θ and r<sup>2</sup> = a<sup>2</sup> cos 2θ to cartesian form.",
+    "page": 20
+   },
+   {
+    "id": "m2-q12",
+    "topic": "Angle between radius vector and tangent",
+    "q": "Prove with the usual notation that tan ψ = r dθ/dr. Write the equations of the important polar curves.",
+    "page": 20
+   },
+   {
+    "id": "m2-q13",
+    "topic": "Cardioids",
+    "q": "(a) Find ψ for the cardioid r = a(1 − cos θ). (b) Show that the cardioids r = a(1 + cos θ) and r = b(1 − cos θ) cut each other at right angles.",
+    "page": 21
+   },
+   {
+    "id": "m2-q14",
+    "topic": "Orthogonal curvilinear coordinates",
+    "q": "Explain curvilinear coordinates: scale factors, base vectors, orthogonality, arc length and volume element.",
+    "page": 21
+   },
+   {
+    "id": "m2-q15",
+    "topic": "Cylindrical polar coordinates",
+    "q": "Find the scale factors and the unit base vectors of cylindrical polar coordinates. Show that the system is orthogonal.",
+    "page": 22
+   },
+   {
+    "id": "m2-q16",
+    "topic": "Spherical polar coordinates",
+    "q": "Find the scale factors and the unit base vectors of spherical polar coordinates. Show that the system is orthogonal.",
+    "page": 22
+   },
+   {
+    "id": "m2-q17",
+    "topic": "Transformation between the systems",
+    "q": "Write the transformation formulas. (a) Express (1, 1, √2) in cylindrical and spherical coordinates. (b) Convert the cylindrical point (2, π/3, 1) and the spherical point (4, π/2, π) to cartesian coordinates. (c) Express F = y i − x j in cylindrical coordinates.",
+    "page": 23
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Linear Equations, Eigenvalues and Eigenvectors",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Echelon form and rank",
+    "q": "What are elementary row transformations? Define the echelon form and the rank of a matrix. Find the rank of the matrix with the rows (1, 2, 3, 2), (2, 3, 5, 1), (1, 3, 4, 5).",
+    "page": 24
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Rank: solved problems",
+    "q": "(a) Find the rank of the matrix with the rows (2, 3, −1, −1), (1, −1, −2, −4), (3, 1, 3, −2), (6, 3, 0, −7). (b) For which k has the matrix with the rows (1, 1, 1), (1, 2, 3), (2, 3, k) the rank 2?",
+    "page": 25
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Consistency of a system",
+    "q": "State the conditions for the consistency of AX = B. For which a and b has the system x + 2y + 3z = 6, x + 3y + 5z = 9, 2x + 5y + az = b (i) no solution, (ii) a unique solution, (iii) infinitely many solutions?",
+    "page": 25
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Homogeneous systems",
+    "q": "Solve (a) x + 2y + 3z = 0, 3x + 4y + 4z = 0, 7x + 10y + 12z = 0, (b) x + 2y − z = 0, 2x + y + z = 0, x − y + 2z = 0.",
+    "page": 26
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Test for consistency: solved problems",
+    "q": "Test for consistency and solve: (a) x + y + z = 6, x + 2y + 3z = 14, x + 4y + 7z = 30, (b) x + y + z = 1, x + 2y + 3z = 2, 2x + 3y + 4z = 4.",
+    "page": 26
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Gauss elimination method",
+    "q": "Explain the Gauss elimination method. Solve (a) 2x + y + 4z = 12, 4x + 11y − z = 33, 8x − 3y + 2z = 20, (b) x + y + z = 6, x − y + 2z = 5, 3x + y + z = 8.",
+    "page": 27
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Gauss–Jordan method",
+    "q": "Explain the Gauss–Jordan method and compare it with Gauss elimination. Solve x + y + z = 9, 2x + y − z = 0, 2x + 5y + 7z = 52.",
+    "page": 27
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Inverse by the Gauss–Jordan method",
+    "q": "Find the inverse of the matrix with the rows (1, 2, 0), (0, 1, 0), (2, 0, 1) by the Gauss–Jordan method.",
+    "page": 28
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Traffic flow",
+    "q": "Explain how a traffic network leads to linear equations. Four one-way streets form a loop A → B → C → D → A. Find the unknown flows.",
+    "page": 29
+   },
+   {
+    "id": "m3-q10",
+    "topic": "Traffic flow: a loop with three crossings",
+    "q": "Three one-way streets form a loop A → B → C → A with the flows x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub>. At A 300 vehicles per hour enter and 100 leave, at B 100 enter and 250 leave, at C 200 enter and 250 leave. Find the flows.",
+    "page": 29
+   },
+   {
+    "id": "m3-q11",
+    "topic": "Eigenvalues and eigenvectors",
+    "q": "Define eigenvalue, eigenvector and characteristic equation. Write the properties of eigenvalues.",
+    "page": 30
+   },
+   {
+    "id": "m3-q12",
+    "topic": "Eigenvalues of small matrices",
+    "q": "Find the eigenvalues and eigenvectors of the matrices with the rows (a) (2, 2), (1, 3), (b) (2, 0, 1), (0, 2, 0), (1, 0, 2).",
+    "page": 31
+   },
+   {
+    "id": "m3-q13",
+    "topic": "Eigenvalues of a 3 × 3 matrix",
+    "q": "Find the eigenvalues and eigenvectors of the matrix A with the rows (8, −6, 2), (−6, 7, −4), (2, −4, 3).",
+    "page": 31
+   },
+   {
+    "id": "m3-q14",
+    "topic": "Diagonalization",
+    "q": "Explain diagonalization, the modal matrix and the spectral matrix. Diagonalize the matrix A with the rows (2, 2), (1, 3) and find A<sup>n</sup>.",
+    "page": 32
+   },
+   {
+    "id": "m3-q15",
+    "topic": "Diagonalization by an orthogonal transformation",
+    "q": "Diagonalize the matrix A with the rows (8, −6, 2), (−6, 7, −4), (2, −4, 3) by an orthogonal transformation.",
+    "page": 32
+   },
+   {
+    "id": "m3-q16",
+    "topic": "Symmetric matrix: all steps",
+    "q": "Find the eigenvalues and eigenvectors of the matrix A with the rows (1, 1, 3), (1, 5, 1), (3, 1, 1) and diagonalize it by an orthogonal transformation.",
+    "page": 33
+   },
+   {
+    "id": "m3-q17",
+    "topic": "Is the matrix diagonalizable?",
+    "q": "Decide whether the matrices with these rows are diagonalizable: (a) (2, 1, 1), (1, 2, 1), (0, 0, 1), (b) (1, 1), (0, 1).",
+    "page": 33
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Vector Spaces",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Vector space",
+    "q": "Define a vector space and write its axioms. Give examples and non-examples.",
+    "page": 35
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Subspaces",
+    "q": "Define a subspace and write the test. Show that W = {(a, b, c) : a + b + c = 0} is a subspace of R<sup>3</sup>. Show that the intersection of two subspaces is a subspace.",
+    "page": 36
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Which sets are subspaces?",
+    "q": "Examine: (a) a + b + c = 1, a ≥ 0 and a<sup>2</sup> = b<sup>2</sup> in R<sup>3</sup>, (b) the solutions of AX = 0 and of AX = B, and the symmetric matrices, (c) the polynomials of P<sub>2</sub>(t) with p(1) = 0.",
+    "page": 37
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Linear combinations",
+    "q": "Define a linear combination. (a) Write (1, −2, 5) as a linear combination of (1, 1, 1), (1, 2, 3), (2, −1, 1). (b) Is (2, −5, 3) a linear combination of (1, −3, 2), (2, −4, −1), (1, −5, 7)?",
+    "page": 37
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Linear span",
+    "q": "Define the linear span. Show that (1, 1, 1), (1, 1, 0), (1, 0, 0) span R<sup>3</sup>.",
+    "page": 38
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Linear dependence and independence",
+    "q": "Define linearly dependent and independent vectors. Test (a) (1, 1, 0), (1, 3, 2), (4, 9, 5), (b) (1, 2, 1), (2, 1, 0), (1, −1, 2), (c) 1 + t, t + t<sup>2</sup>, 1 + 2t + t<sup>2</sup>.",
+    "page": 38
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Basis and dimension",
+    "q": "Define basis and dimension and write the main theorems. Show that (1, 1, 1), (1, 2, 3), (2, −1, 1) form a basis of R<sup>3</sup>.",
+    "page": 39
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Basis of a subspace",
+    "q": "Find a basis and the dimension of (a) W = {(a, b, c) : a + b + c = 0}, (b) the subspace of R<sup>4</sup> spanned by (1, 2, −1, 3), (2, 4, 1, −2), (3, 6, 3, −7). (c) Extend (1, 1, 1), (1, 2, 3) to a basis of R<sup>3</sup>.",
+    "page": 39
+   },
+   {
+    "id": "m4-q9",
+    "topic": "Row space, column space and null space",
+    "q": "Define the row space, the column space and the null space. Find bases of them for the matrix A with the rows (1, 2, 0, −1), (2, 6, −3, −3), (3, 10, −6, −5), and the rank and the nullity.",
+    "page": 40
+   },
+   {
+    "id": "m4-q10",
+    "topic": "Coordinate vector",
+    "q": "Define the coordinate vector. Find it for (a) (4, −3, 2) relative to (1, 1, 1), (1, 1, 0), (1, 0, 0), (b) 2t<sup>2</sup> − 5t + 6 relative to 1, t − 1, (t − 1)<sup>2</sup>.",
+    "page": 41
+   },
+   {
+    "id": "m4-q11",
+    "topic": "Inner product",
+    "q": "Define an inner product, norm, distance and angle. (a) Find the angle between (1, 1, 0) and (1, 0, 1). (b) In C[0, 1] find ⟨f, g⟩ and the norm of f for f = t, g = t<sup>2</sup>.",
+    "page": 41
+   },
+   {
+    "id": "m4-q12",
+    "topic": "Inner product: solved problems",
+    "q": "(a) Show that ⟨u, v⟩ = 2x<sub>1</sub>y<sub>1</sub> + 3x<sub>2</sub>y<sub>2</sub> is an inner product on R<sup>2</sup>. (b) For u = (1, 2, 2), v = (3, 0, 4) verify the Cauchy–Schwarz inequality and find the distance.",
+    "page": 42
+   },
+   {
+    "id": "m4-q13",
+    "topic": "Orthogonal sets and bases",
+    "q": "Define orthogonal and orthonormal sets and write their properties. Show that (1, 1, 1), (1, −2, 1), (1, 0, −1) is an orthogonal basis of R<sup>3</sup> and write (1, 3, 5) in it.",
+    "page": 42
+   },
+   {
+    "id": "m4-q14",
+    "topic": "Gram–Schmidt process",
+    "q": "Explain the Gram–Schmidt process. Find an orthonormal basis of R<sup>3</sup> from (1, 1, 0), (1, 0, 1), (0, 1, 1).",
+    "page": 43
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Linear Transformation",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Linear transformation",
+    "q": "Define a linear transformation and write its first results. Give examples of linear and non-linear mappings.",
+    "page": 44
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Is the mapping linear?",
+    "q": "Test: (a) F(x, y) = (x + y, x), (b) F(x, y, z) = (x + y + z, 2x − 3y + 4z), (c) F(x, y) = (x + 1, y + 2), (d) G(x, y) = (xy, x).",
+    "page": 44
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Linear map from the images of a basis",
+    "q": "Find the linear map (a) F: R<sup>2</sup> → R<sup>2</sup> with F(1, 2) = (2, 3), F(0, 1) = (1, 4), (b) F: R<sup>3</sup> → R<sup>2</sup> with F(1, 1, 1) = (1, 0), F(1, 1, 0) = (2, −1), F(1, 0, 0) = (4, 3).",
+    "page": 45
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Kernel and image",
+    "q": "Define the kernel and the image. Show that they are subspaces. Show that F is one-to-one if and only if Ker F = {0}.",
+    "page": 45
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Kernel and image: solved problems",
+    "q": "Find the kernel and the image of (a) F(x, y, z) = (x, y, 0), (b) F(X) = AX for A with the rows (1, 2), (2, 4), (c) F(X) = AX for A with the rows (1, 2, 3), (2, 4, 6).",
+    "page": 46
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Algebra of linear transformations",
+    "q": "Explain sum, multiple and composition of linear transformations. For F(x, y, z) = (2x, y + z) and G(x, y, z) = (x − z, y) find F + G and 3F − 2G.",
+    "page": 46
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Composition",
+    "q": "(a) For F(x, y, z) = (y, x + z) and G(s, t) = (2s, t − s) find G ∘ F. Is F ∘ G defined? (b) For F(x, y) = (x + y, y) and G(x, y) = (2x, x − y) find G ∘ F and F ∘ G and their matrices.",
+    "page": 47
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Matrix of a linear transformation",
+    "q": "Explain the matrix of a linear transformation relative to a basis. Find the matrix of T(x, y, z) = (x + 2y, 3y − z, x + z) relative to the standard basis.",
+    "page": 47
+   },
+   {
+    "id": "m5-q9",
+    "topic": "Matrix relative to another basis",
+    "q": "Find the matrix of (a) T(x, y) = (2x + 3y, 4x − 5y) relative to {(1, 2), (2, 5)}, (b) T(x, y) = (4x − 2y, 2x + y) relative to {(1, 1), (−1, 0)}, (c) D(p) = p′ on P<sub>2</sub>(t) relative to {1, t, t<sup>2</sup>}.",
+    "page": 48
+   },
+   {
+    "id": "m5-q10",
+    "topic": "Change of basis and similar matrices",
+    "q": "Explain the change of basis and similar matrices. For T(x, y) = (4x − 2y, 2x + y) and S = {(1, 1), (−1, 0)} verify [T]<sub>S</sub> = P<sup>−1</sup>AP and [T]<sub>S</sub>[v]<sub>S</sub> = [T(v)]<sub>S</sub> for v = (5, 3).",
+    "page": 49
+   },
+   {
+    "id": "m5-q11",
+    "topic": "Rotation and reflection in graphics",
+    "q": "(a) Find the image of (3, 4) under a rotation by 90° anticlockwise and the inverse rotation. (b) A figure is rotated by 90° anticlockwise and then reflected in the x-axis. Find the single matrix.",
+    "page": 49
+   },
+   {
+    "id": "m5-q12",
+    "topic": "Singular and non-singular transformations",
+    "q": "Define singular, non-singular and invertible transformations. (a) Show that F(x, y) = (x − y, x − 2y) is non-singular and find F<sup>−1</sup>. (b) Show that G(x, y) = (2x − 4y, 3x − 6y) is singular.",
+    "page": 50
+   },
+   {
+    "id": "m5-q13",
+    "topic": "Operators on R<sup>3</sup>",
+    "q": "(a) Show that T(x, y, z) = (x, x + y, x + y + z) is invertible and find T<sup>−1</sup>. (b) Show that T(x, y, z) = (x + y, y + z, x − z) is singular and find its kernel. (c) Show that T(a + bt + ct<sup>2</sup>) = (a, b, c) is an isomorphism.",
+    "page": 51
+   },
+   {
+    "id": "m5-q14",
+    "topic": "Rank–nullity theorem",
+    "q": "Define rank and nullity. State and prove the rank–nullity theorem.",
+    "page": 51
+   },
+   {
+    "id": "m5-q15",
+    "topic": "Rank and nullity: R<sup>4</sup> → R<sup>3</sup>",
+    "q": "For F(x, y, s, t) = (x − y + s + t, x + 2s − t, x + y + 3s − 3t) find bases and the dimensions of the image and the kernel. Verify the rank–nullity theorem.",
+    "page": 52
+   },
+   {
+    "id": "m5-q16",
+    "topic": "Rank and nullity: more problems",
+    "q": "(a) Find the rank and the nullity of T(x, y, z) = (x + 2y − z, y + z, x + y − 2z). (b) Verify the theorem for D(p) = p′ on P<sub>3</sub>(t). (c) Can a linear map R<sup>3</sup> → R<sup>2</sup> be one-to-one? Can a linear map R<sup>2</sup> → R<sup>3</sup> be onto?",
+    "page": 52
+   }
+  ]
+ }
+]

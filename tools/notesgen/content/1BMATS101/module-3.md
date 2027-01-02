@@ -38,20 +38,15 @@ The **rank** of a matrix A, written ρ(A) or r(A), is the **maximum number of li
 Properties: ρ(A) ≤ min(m, n) for an m × n matrix; ρ(A) = ρ(A^{T}); a square matrix of order n is non-singular if and only if ρ(A) = n; the rank of the null matrix is 0.
 
 :::note Example 1
-Find the rank of A = [ 1 2 3 2 ; 2 3 5 1 ; 1 3 4 5 ].
-R_{2} → R_{2} − 2R_{1}: [ 0 −1 −1 −3 ];   R_{3} → R_{3} − R_{1}: [ 0 1 1 3 ]
-R_{3} → R_{3} + R_{2}: [ 0 0 0 0 ]
+$$ Find the rank of A = ⟦1 & 2 & 3 & 2; 2 & 3 & 5 & 1; 1 & 3 & 4 & 5⟧.
+R_{2} → R_{2} − 2R_{1}: (0, −1, −1, −3);   R_{3} → R_{3} − R_{1}: (0, 1, 1, 3)
+R_{3} → R_{3} + R_{2}: (0, 0, 0, 0)
 Echelon form has 2 non-zero rows ⇒ **ρ(A) = 2**.
+$$ ⟦1 & 2 & 3 & 2; 2 & 3 & 5 & 1; 1 & 3 & 4 & 5⟧ ~ ⟦1 & 2 & 3 & 2; 0 & −1 & −1 & −3; 0 & 1 & 1 & 3⟧ ~ ⟦1 & 2 & 3 & 2; 0 & −1 & −1 & −3; 0 & 0 & 0 & 0⟧
 :::
 
-```
-  [ 1  2  3  2 ]      [ 1  2  3  2 ]      [ 1  2  3  2 ]
-  [ 2  3  5  1 ]  ~   [ 0 -1 -1 -3 ]  ~   [ 0 -1 -1 -3 ]
-  [ 1  3  4  5 ]      [ 0  1  1  3 ]      [ 0  0  0  0 ]
-```
-
 :::note Example 2
-Find the rank of A = [ 2 3 −1 −1 ; 1 −1 −2 −4 ; 3 1 3 −2 ; 6 3 0 −7 ].
+$$ Find the rank of A = ⟦2 & 3 & −1 & −1; 1 & −1 & −2 & −4; 3 & 1 & 3 & −2; 6 & 3 & 0 & −7⟧.
 R_{1} ↔ R_{2}: rows (1, −1, −2, −4), (2, 3, −1, −1), (3, 1, 3, −2), (6, 3, 0, −7)
 R_{2} → R_{2} − 2R_{1}: (0, 5, 3, 7);   R_{3} → R_{3} − 3R_{1}: (0, 4, 9, 10);   R_{4} → R_{4} − 6R_{1}: (0, 9, 12, 17)
 R_{4} → R_{4} − R_{2} − R_{3}: (0, 0, 0, 0)
@@ -60,7 +55,7 @@ Echelon form has 3 non-zero rows ⇒ **ρ(A) = 3**.
 :::
 
 :::note Example 3 (rank with a parameter)
-For what value of k is the rank of A = [ 1 1 1 ; 1 2 3 ; 2 3 k ] equal to 2?
+$$ For what value of k is the rank of A = ⟦1 & 1 & 1; 1 & 2 & 3; 2 & 3 & k⟧ equal to 2?
 R_{2} → R_{2} − R_{1}: (0, 1, 2);  R_{3} → R_{3} − 2R_{1}: (0, 1, k − 2);  R_{3} → R_{3} − R_{2}: (0, 0, k − 4)
 The third row is zero only when k = 4. So **ρ(A) = 2 if k = 4**, and ρ(A) = 3 otherwise.
 :::
@@ -90,7 +85,7 @@ Solve | back substitution | lav
 
 :::note Example 4 (values for which a system is consistent)
 Find a and b for which x + 2y + 3z = 6, x + 3y + 5z = 9, 2x + 5y + az = b has (i) no solution, (ii) a unique solution, (iii) infinitely many solutions.
-[A : B] = [ 1 2 3 | 6 ; 1 3 5 | 9 ; 2 5 a | b ]
+$$ [A : B] = ⟦1 & 2 & 3 && 6; 1 & 3 & 5 && 9; 2 & 5 & a && b⟧
 R_{2} → R_{2} − R_{1}: (0, 1, 2 | 3);   R_{3} → R_{3} − 2R_{1}: (0, 1, a − 6 | b − 12)
 R_{3} → R_{3} − R_{2}: (0, 0, a − 8 | b − 15)
 (i) No solution: a = 8 and b ≠ 15 (then ρ(A) = 2, ρ([A : B]) = 3).
@@ -127,7 +122,7 @@ In the **Gauss elimination method**, the augmented matrix [A : B] is reduced to 
 
 :::note Example 8
 Solve by Gauss elimination: 2x + y + 4z = 12, 4x + 11y − z = 33, 8x − 3y + 2z = 20.
-[A : B] = [ 2 1 4 | 12 ; 4 11 −1 | 33 ; 8 −3 2 | 20 ]
+$$ [A : B] = ⟦2 & 1 & 4 && 12; 4 & 11 & −1 && 33; 8 & −3 & 2 && 20⟧
 R_{2} → R_{2} − 2R_{1}: (0, 9, −9 | 9);   R_{3} → R_{3} − 4R_{1}: (0, −7, −14 | −28)
 R_{3} → R_{3} + (7/9)R_{2}: (0, 0, −21 | −21)
 Back substitution: −21z = −21 ⇒ z = 1;  9y − 9z = 9 ⇒ y = 2;  2x + y + 4z = 12 ⇒ 2x = 6 ⇒ x = 3
@@ -148,28 +143,23 @@ The **Gauss-Jordan method** continues the elimination until the coefficient matr
 
 :::note Example 10
 Solve by the Gauss-Jordan method: x + y + z = 9, 2x + y − z = 0, 2x + 5y + 7z = 52.
-[A : B] = [ 1 1 1 | 9 ; 2 1 −1 | 0 ; 2 5 7 | 52 ]
+$$ [A : B] = ⟦1 & 1 & 1 && 9; 2 & 1 & −1 && 0; 2 & 5 & 7 && 52⟧
 R_{2} → R_{2} − 2R_{1}: (0, −1, −3 | −18);   R_{3} → R_{3} − 2R_{1}: (0, 3, 5 | 34)
 R_{2} → −R_{2}: (0, 1, 3 | 18)
 R_{1} → R_{1} − R_{2}: (1, 0, −2 | −9);   R_{3} → R_{3} − 3R_{2}: (0, 0, −4 | −20)
 R_{3} → R_{3}/(−4): (0, 0, 1 | 5)
 R_{1} → R_{1} + 2R_{3}: (1, 0, 0 | 1);   R_{2} → R_{2} − 3R_{3}: (0, 1, 0 | 3)
 [I | X] ⇒ **x = 1, y = 3, z = 5.**
+$$ ⟦1 & 1 & 1 && 9; 2 & 1 & −1 && 0; 2 & 5 & 7 && 52⟧ ~ ⟦1 & 1 & 1 && 9; 0 & −1 & −3 && −18; 0 & 3 & 5 && 34⟧ ~ ⟦1 & 0 & −2 && −9; 0 & 1 & 3 && 18; 0 & 0 & −4 && −20⟧ ~ ⟦1 & 0 & 0 && 1; 0 & 1 & 0 && 3; 0 & 0 & 1 && 5⟧
 :::
 
-```
- [ 1 1  1 |  9 ]    [ 1  1  1 |   9 ]    [ 1 0 -2 |  -9 ]    [ 1 0 0 | 1 ]
- [ 2 1 -1 |  0 ] ~  [ 0 -1 -3 | -18 ] ~  [ 0 1  3 |  18 ] ~  [ 0 1 0 | 3 ]
- [ 2 5  7 | 52 ]    [ 0  3  5 |  34 ]    [ 0 0 -4 | -20 ]    [ 0 0 1 | 5 ]
-```
-
 :::note Example 11 (inverse by Gauss-Jordan)
-Find the inverse of A = [ 1 2 0 ; 0 1 0 ; 2 0 1 ] by the Gauss-Jordan method.
-Start with [A : I] = [ 1 2 0 : 1 0 0 ; 0 1 0 : 0 1 0 ; 2 0 1 : 0 0 1 ]
+$$ Find the inverse of A = ⟦1 & 2 & 0; 0 & 1 & 0; 2 & 0 & 1⟧ by the Gauss-Jordan method.
+$$ Start with [A : I] = ⟦1 & 2 & 0 && 1 & 0 & 0; 0 & 1 & 0 && 0 & 1 & 0; 2 & 0 & 1 && 0 & 0 & 1⟧
 R_{3} → R_{3} − 2R_{1}: (0, −4, 1 : −2, 0, 1)
 R_{3} → R_{3} + 4R_{2}: (0, 0, 1 : −2, 4, 1)
 R_{1} → R_{1} − 2R_{2}: (1, 0, 0 : 1, −2, 0)
-Now [I : A^{−1}], so **A^{−1} = [ 1 −2 0 ; 0 1 0 ; −2 4 1 ]**.
+$$ Now [I : A^{−1}], so **A^{−1} = ⟦1 & −2 & 0; 0 & 1 & 0; −2 & 4 & 1⟧**.
 Check: first row of A times the columns of A^{−1}: (1)(1) + (2)(0) + 0 = 1, (1)(−2) + (2)(1) + 0 = 0, 0 + 0 + 0 = 0.
 :::
 
@@ -259,25 +249,25 @@ Eigenvector | any non-zero solution X | pink
 **Example:** if the eigenvalues of A are 2, 3, 4, then trace A = 9, |A| = 24, the eigenvalues of A^{−1} are 1/2, 1/3, 1/4, those of A^{2} are 4, 9, 16 and those of 3A are 6, 9, 12.
 
 :::note Example 14
-Find the eigenvalues and eigenvectors of A = [ 2 2 ; 1 3 ].
+$$ Find the eigenvalues and eigenvectors of A = ⟦2 & 2; 1 & 3⟧.
 |A − λI| = (2 − λ)(3 − λ) − 2 = λ^{2} − 5λ + 4 = 0 ⇒ (λ − 1)(λ − 4) = 0 ⇒ **λ = 1, 4**
-λ = 1: (A − I)X = 0 ⇒ [ 1 2 ; 1 2 ]X = 0 ⇒ x + 2y = 0 ⇒ X_{1} = (2, −1)^{T}
-λ = 4: (A − 4I)X = 0 ⇒ [ −2 2 ; 1 −1 ]X = 0 ⇒ x = y ⇒ X_{2} = (1, 1)^{T}
+$$ λ = 1: (A − I)X = 0 ⇒ ⟦1 & 2; 1 & 2⟧X = 0 ⇒ x + 2y = 0 ⇒ X_{1} = (2, −1)^{T}
+$$ λ = 4: (A − 4I)X = 0 ⇒ ⟦−2 & 2; 1 & −1⟧X = 0 ⇒ x = y ⇒ X_{2} = (1, 1)^{T}
 Check: sum 1 + 4 = 5 = trace; product 1 × 4 = 4 = |A| = 6 − 2.
 :::
 
 :::note Example 15
-Find the eigenvalues and eigenvectors of A = [ 8 −6 2 ; −6 7 −4 ; 2 −4 3 ].
+$$ Find the eigenvalues and eigenvectors of A = ⟦8 & −6 & 2; −6 & 7 & −4; 2 & −4 & 3⟧.
 trace A = 18; principal minors: (7)(3) − 16 = 5, (8)(3) − 4 = 20, (8)(7) − 36 = 20, sum = 45; |A| = 0.
 Characteristic equation: λ^{3} − 18λ^{2} + 45λ − 0 = 0 ⇒ λ(λ − 3)(λ − 15) = 0 ⇒ **λ = 0, 3, 15**
 λ = 0: solve 8x − 6y + 2z = 0, −6x + 7y − 4z = 0 ⇒ by cross-multiplication x : y : z = (24 − 14) : (−12 + 32) : (56 − 36) = 10 : 20 : 20 ⇒ X_{1} = (1, 2, 2)^{T}
-λ = 3: A − 3I = [ 5 −6 2 ; −6 4 −4 ; 2 −4 0 ]; rows 1 and 3 give x : y : z = (0 + 8) : (4 − 0) : (−20 + 12) = 8 : 4 : −8 ⇒ X_{2} = (2, 1, −2)^{T}
-λ = 15: A − 15I = [ −7 −6 2 ; −6 −8 −4 ; 2 −4 −12 ]; rows 1 and 2 give x : y : z = (24 + 16) : (−12 − 28) : (56 − 36) = 40 : −40 : 20 ⇒ X_{3} = (2, −2, 1)^{T}
+$$ λ = 3: A − 3I = ⟦5 & −6 & 2; −6 & 4 & −4; 2 & −4 & 0⟧; rows 1 and 3 give x : y : z = (0 + 8) : (4 − 0) : (−20 + 12) = 8 : 4 : −8 ⇒ X_{2} = (2, 1, −2)^{T}
+$$ λ = 15: A − 15I = ⟦−7 & −6 & 2; −6 & −8 & −4; 2 & −4 & −12⟧; rows 1 and 2 give x : y : z = (24 + 16) : (−12 − 28) : (56 − 36) = 40 : −40 : 20 ⇒ X_{3} = (2, −2, 1)^{T}
 Check: A X_{2} = (16 − 6 − 4, −12 + 7 + 8, 4 − 4 − 6) = (6, 3, −6) = 3X_{2}.
 :::
 
 :::note Example 16
-Find the eigenvalues of A = [ 2 0 1 ; 0 2 0 ; 1 0 2 ].
+$$ Find the eigenvalues of A = ⟦2 & 0 & 1; 0 & 2 & 0; 1 & 0 & 2⟧.
 |A − λI| = (2 − λ)[(2 − λ)^{2} − 1] = (2 − λ)(1 − λ)(3 − λ) = 0 ⇒ **λ = 1, 2, 3**
 Eigenvectors: λ = 1: (1, 0, −1)^{T};  λ = 2: (0, 1, 0)^{T};  λ = 3: (1, 0, 1)^{T}.
 :::
@@ -294,57 +284,57 @@ A square matrix A of order n is **diagonalizable** if there is a non-singular ma
 - For a **symmetric** matrix, the normalised eigenvectors form an **orthogonal** matrix N, so N^{−1} = N^{T} and N^{T}AN = D (orthogonal transformation).
 
 :::note Example 17
-Diagonalize A = [ 2 2 ; 1 3 ] and find A^{n}.
+$$ Diagonalize A = ⟦2 & 2; 1 & 3⟧ and find A^{n}.
 From Example 14: λ = 1, 4 with X_{1} = (2, −1)^{T}, X_{2} = (1, 1)^{T}.
-Modal matrix P = [ 2 1 ; −1 1 ], |P| = 2 + 1 = 3, P^{−1} = (1/3)[ 1 −1 ; 1 2 ]
+$$ Modal matrix P = ⟦2 & 1; −1 & 1⟧, |P| = 2 + 1 = 3, P^{−1} = (1/3)⟦1 & −1; 1 & 2⟧
 P^{−1}AP = D = diag(1, 4)
-A^{n} = P D^{n} P^{−1} = [ 2 4^{n} ; −1 4^{n} ] · (1/3)[ 1 −1 ; 1 2 ]
-**A^{n} = (1/3) [ 2 + 4^{n}   −2 + 2·4^{n} ;  −1 + 4^{n}   1 + 2·4^{n} ]**
-Check n = 1: (1/3)[ 6 6 ; 3 9 ] = [ 2 2 ; 1 3 ] = A.
+$$ A^{n} = P D^{n} P^{−1} = ⟦2 & 4^{n}; −1 & 4^{n}⟧ · (1/3)⟦1 & −1; 1 & 2⟧
+$$ **A^{n} = (1/3) ⟦2 + 4^{n} & −2 + 2·4^{n}; −1 + 4^{n} & 1 + 2·4^{n}⟧**
+$$ Check n = 1: (1/3)⟦6 & 6; 3 & 9⟧ = ⟦2 & 2; 1 & 3⟧ = A.
 :::
 
 :::note Example 18 (symmetric matrix)
-Diagonalize A = [ 8 −6 2 ; −6 7 −4 ; 2 −4 3 ] by an orthogonal transformation.
+$$ Diagonalize A = ⟦8 & −6 & 2; −6 & 7 & −4; 2 & −4 & 3⟧ by an orthogonal transformation.
 From Example 15: λ = 0, 3, 15 with X_{1} = (1, 2, 2), X_{2} = (2, 1, −2), X_{3} = (2, −2, 1).
 These are mutually orthogonal: X_{1}·X_{2} = 2 + 2 − 4 = 0, X_{1}·X_{3} = 2 − 4 + 2 = 0, X_{2}·X_{3} = 4 − 2 − 2 = 0.
-Each has length 3, so the normalised modal matrix is N = (1/3)[ 1 2 2 ; 2 1 −2 ; 2 −2 1 ] (columns X_{1}/3, X_{2}/3, X_{3}/3).
+$$ Each has length 3, so the normalised modal matrix is N = (1/3)⟦1 & 2 & 2; 2 & 1 & −2; 2 & −2 & 1⟧ (columns X_{1}/3, X_{2}/3, X_{3}/3).
 N is orthogonal (N^{−1} = N^{T}), and **N^{T}AN = diag(0, 3, 15)**.
 :::
 
 :::note Example 19 (repeated eigenvalue, still diagonalizable)
-Find the eigenvalues and eigenvectors of A = [ 2 1 1 ; 1 2 1 ; 0 0 1 ] and decide whether A is diagonalizable.
+$$ Find the eigenvalues and eigenvectors of A = ⟦2 & 1 & 1; 1 & 2 & 1; 0 & 0 & 1⟧ and decide whether A is diagonalizable.
 |A − λI| = (1 − λ)[(2 − λ)^{2} − 1] = (1 − λ)(1 − λ)(3 − λ) ⇒ **λ = 1, 1, 3**
-λ = 1: A − I = [ 1 1 1 ; 1 1 1 ; 0 0 0 ] ⇒ x + y + z = 0: two independent eigenvectors (1, −1, 0) and (1, 0, −1).
-λ = 3: A − 3I = [ −1 1 1 ; 1 −1 1 ; 0 0 −2 ] ⇒ z = 0, x = y ⇒ (1, 1, 0).
-Three independent eigenvectors exist, so A **is diagonalizable**: P = [ 1 1 1 ; −1 0 1 ; 0 −1 0 ], P^{−1}AP = diag(1, 1, 3).
+$$ λ = 1: A − I = ⟦1 & 1 & 1; 1 & 1 & 1; 0 & 0 & 0⟧ ⇒ x + y + z = 0: two independent eigenvectors (1, −1, 0) and (1, 0, −1).
+$$ λ = 3: A − 3I = ⟦−1 & 1 & 1; 1 & −1 & 1; 0 & 0 & −2⟧ ⇒ z = 0, x = y ⇒ (1, 1, 0).
+$$ Three independent eigenvectors exist, so A **is diagonalizable**: P = ⟦1 & 1 & 1; −1 & 0 & 1; 0 & −1 & 0⟧, P^{−1}AP = diag(1, 1, 3).
 :::
 
 :::note Example 20 (not diagonalizable)
-Show that A = [ 1 1 ; 0 1 ] is not diagonalizable.
-A is triangular, so λ = 1, 1. A − I = [ 0 1 ; 0 0 ] ⇒ y = 0, so every eigenvector is a multiple of (1, 0).
+$$ Show that A = ⟦1 & 1; 0 & 1⟧ is not diagonalizable.
+$$ A is triangular, so λ = 1, 1. A − I = ⟦0 & 1; 0 & 0⟧ ⇒ y = 0, so every eigenvector is a multiple of (1, 0).
 Only **one** independent eigenvector exists for a 2 × 2 matrix, so A is **not diagonalizable**.
 :::
 
 :::note Example 21 (symmetric 3 × 3 matrix)
-Find the eigenvalues and eigenvectors of A = [ 1 1 3 ; 1 5 1 ; 3 1 1 ] and diagonalize it by an orthogonal transformation.
+$$ Find the eigenvalues and eigenvectors of A = ⟦1 & 1 & 3; 1 & 5 & 1; 3 & 1 & 1⟧ and diagonalize it by an orthogonal transformation.
 trace A = 7; principal minors: (5 − 1) + (1 − 9) + (5 − 1) = 4 − 8 + 4 = 0; |A| = 1(5 − 1) − 1(1 − 3) + 3(1 − 15) = −36
 Characteristic equation: λ^{3} − 7λ^{2} + 0λ + 36 = 0. λ = −2 satisfies it (−8 − 28 + 36 = 0); dividing, λ^{2} − 9λ + 18 = 0 ⇒ λ = 3, 6.
 **Eigenvalues: −2, 3, 6.**
-λ = −2: A + 2I = [ 3 1 3 ; 1 7 1 ; 3 1 3 ] ⇒ cross-multiplying rows 1 and 2: (1 − 21, 3 − 3, 21 − 1) ∝ (−1, 0, 1)
-λ = 3: A − 3I = [ −2 1 3 ; 1 2 1 ; 3 1 −2 ] ⇒ rows 1 and 2: (1 − 6, 3 + 2, −4 − 1) ∝ (1, −1, 1)
-λ = 6: A − 6I = [ −5 1 3 ; 1 −1 1 ; 3 1 −5 ] ⇒ rows 1 and 2: (1 + 3, 3 + 5, 5 − 1) ∝ (1, 2, 1)
+$$ λ = −2: A + 2I = ⟦3 & 1 & 3; 1 & 7 & 1; 3 & 1 & 3⟧ ⇒ cross-multiplying rows 1 and 2: (1 − 21, 3 − 3, 21 − 1) ∝ (−1, 0, 1)
+$$ λ = 3: A − 3I = ⟦−2 & 1 & 3; 1 & 2 & 1; 3 & 1 & −2⟧ ⇒ rows 1 and 2: (1 − 6, 3 + 2, −4 − 1) ∝ (1, −1, 1)
+$$ λ = 6: A − 6I = ⟦−5 & 1 & 3; 1 & −1 & 1; 3 & 1 & −5⟧ ⇒ rows 1 and 2: (1 + 3, 3 + 5, 5 − 1) ∝ (1, 2, 1)
 Check: A(1, 2, 1)^{T} = (6, 12, 6)^{T} = 6(1, 2, 1)^{T}. The eigenvectors are mutually orthogonal (A is symmetric).
-Normalising: N = [ −1/√2  1/√3  1/√6 ; 0  −1/√3  2/√6 ; 1/√2  1/√3  1/√6 ], and **N^{T}AN = diag(−2, 3, 6)**.
+$$ Normalising: N = ⟦−1/√2 & 1/√3 & 1/√6; 0 & −1/√3 & 2/√6; 1/√2 & 1/√3 & 1/√6⟧, and **N^{T}AN = diag(−2, 3, 6)**.
 :::
 
 ## 3.8.2 Practice problems (with answers)
 
 :::panel
-1. Find the rank of [ 1 2 3 ; 2 4 6 ; 3 6 9 ]. Answer: 1.
+1. Find the rank of the matrix with the rows (1, 2, 3), (2, 4, 6), (3, 6, 9). Answer: 1.
 2. Test for consistency and solve: x + y + z = 3, x + 2y + 3z = 4, x + 4y + 9z = 6. Answer: unique solution x = 2, y = 1, z = 0.
 3. Solve by Gauss elimination: x + y + z = 6, 2x + 3y − z = 5, 3x − y + 2z = 7. Answer: x = 1, y = 2, z = 3.
-4. Find the eigenvalues of [ 3 1 ; 1 3 ]. Answer: 2 and 4, with eigenvectors (1, −1) and (1, 1).
-5. If A = [ 1 2 ; 3 2 ], find the eigenvalues of A^{−1} and A^{2}. Answer: A has λ = −1, 4; A^{−1}: −1, 1/4; A^{2}: 1, 16.
+4. Find the eigenvalues of the matrix with the rows (3, 1), (1, 3). Answer: 2 and 4, with eigenvectors (1, −1) and (1, 1).
+5. Let A have the rows (1, 2), (3, 2). Find the eigenvalues of A^{−1} and A^{2}. Answer: A has λ = −1, 4; A^{−1}: −1, 1/4; A^{2}: 1, 16.
 6. Show that the eigenvalues of a triangular matrix are its diagonal elements.
 :::
 
@@ -364,15 +354,15 @@ Normalising: N = [ −1/√2  1/√3  1/√6 ; 0  −1/√3  2/√6 ; 1/√2  1/
 # 3.9 Important Exam Questions
 
 :::panel
-1. Define rank of a matrix. Find the rank of [ 2 3 −1 −1 ; 1 −1 −2 −4 ; 3 1 3 −2 ; 6 3 0 −7 ] by reducing it to echelon form.
+1. Define rank of a matrix. Find the rank of the matrix with the rows (2, 3, −1, −1), (1, −1, −2, −4), (3, 1, 3, −2), (6, 3, 0, −7) by reducing it to echelon form.
 2. State the conditions for consistency of AX = B. Find a, b for which x + 2y + 3z = 6, x + 3y + 5z = 9, 2x + 5y + az = b has no solution, a unique solution, infinitely many solutions.
 3. Solve by Gauss elimination: 2x + y + 4z = 12, 4x + 11y − z = 33, 8x − 3y + 2z = 20.
 4. Solve by the Gauss-Jordan method: x + y + z = 9, 2x + y − z = 0, 2x + 5y + 7z = 52.
 5. Compare the Gauss elimination and Gauss-Jordan methods.
 6. Set up and solve the equations for a traffic network using conservation of flow at each intersection.
 7. Define eigenvalues and eigenvectors. State their properties.
-8. Find the eigenvalues and eigenvectors of [ 8 −6 2 ; −6 7 −4 ; 2 −4 3 ].
-9. Diagonalize A = [ 2 2 ; 1 3 ] and hence find A^{n}.
-10. Reduce [ 8 −6 2 ; −6 7 −4 ; 2 −4 3 ] to diagonal form using an orthogonal transformation.
+8. Find the eigenvalues and eigenvectors of the matrix with the rows (8, −6, 2), (−6, 7, −4), (2, −4, 3).
+9. Diagonalize the matrix A with the rows (2, 2), (1, 3) and hence find A^{n}.
+10. Reduce the matrix with the rows (8, −6, 2), (−6, 7, −4), (2, −4, 3) to diagonal form using an orthogonal transformation.
 11. If the eigenvalues of A are 2, 3, 4, find the eigenvalues of A^{−1}, A^{2} and 3A, and the trace and determinant of A.
 :::
