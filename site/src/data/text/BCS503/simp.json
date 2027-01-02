@@ -1,0 +1,495 @@
+[
+ {
+  "title": "Module 1: Finite Automata",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Alphabets, strings and languages",
+    "q": "Define alphabet, string, length, power of an alphabet, concatenation, language and problem, with examples.",
+    "page": 5
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Finite automata and their uses",
+    "q": "What is a finite automaton? Explain it with simple examples. Where are finite automata used? What are structural representations?",
+    "page": 6
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Deterministic finite automaton",
+    "q": "Define a DFA. Explain the transition diagram, the transition table, the extended transition function and the language of a DFA.",
+    "page": 7
+   },
+   {
+    "id": "m1-q4",
+    "topic": "DFA: even number of 0s and even number of 1s",
+    "q": "Design a DFA for the strings over {0, 1} with an even number of 0s and an even number of 1s. Show its working on 110101.",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "DFA: contains 01, ends with abb",
+    "q": "Design DFAs for (a) strings over {0, 1} that contain 01, (b) strings over {a, b} that end with abb.",
+    "page": 8
+   },
+   {
+    "id": "m1-q6",
+    "topic": "DFA: binary numbers divisible by 3",
+    "q": "Design a DFA that accepts the binary numbers divisible by 3.",
+    "page": 9
+   },
+   {
+    "id": "m1-q7",
+    "topic": "DFA: two more designs",
+    "q": "Design DFAs for (a) strings over {0, 1} that do not contain 110, (b) strings over {a, b} that begin with a and end with b.",
+    "page": 10
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Nondeterministic finite automaton",
+    "q": "Define an NFA, its extended transition function and its language. Give an NFA for the strings that end with 01 and show how it reads 00101.",
+    "page": 11
+   },
+   {
+    "id": "m1-q9",
+    "topic": "Subset construction",
+    "q": "Explain the subset construction. Convert the NFA for the strings that end with 01 to a DFA.",
+    "page": 12
+   },
+   {
+    "id": "m1-q10",
+    "topic": "NFA to DFA: solved problem",
+    "q": "Convert the NFA given by the table to an equivalent DFA and describe its language.",
+    "page": 13
+   },
+   {
+    "id": "m1-q11",
+    "topic": "DFA and NFA accept the same languages",
+    "q": "Prove that a language is accepted by a DFA if and only if it is accepted by an NFA. What is the bad case for the subset construction?",
+    "page": 14
+   },
+   {
+    "id": "m1-q12",
+    "topic": "Text search with finite automata",
+    "q": "How are finite automata used to search for words in a text? Construct the automaton for the keywords ten and net.",
+    "page": 16
+   },
+   {
+    "id": "m1-q13",
+    "topic": "Epsilon-NFA and epsilon-closure",
+    "q": "Define an ε-NFA and the ε-closure of a state. Design an ε-NFA for decimal numbers and process 5.6 with it.",
+    "page": 17
+   },
+   {
+    "id": "m1-q14",
+    "topic": "Elimination of epsilon-transitions",
+    "q": "Explain how an ε-NFA is converted to a DFA. Convert the ε-NFA for a<sup>*</sup>b<sup>*</sup>c<sup>*</sup>.",
+    "page": 18
+   },
+   {
+    "id": "m1-q15",
+    "topic": "DFA, NFA and epsilon-NFA compared",
+    "q": "Compare DFA, NFA and ε-NFA.",
+    "page": 19
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Regular Expressions and Regular Languages",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Regular expressions",
+    "q": "Define regular expressions. Explain the operators on languages and their precedence, with examples.",
+    "page": 20
+   },
+   {
+    "id": "m2-q2",
+    "topic": "Writing regular expressions",
+    "q": "Write regular expressions for the following languages.",
+    "page": 21
+   },
+   {
+    "id": "m2-q3",
+    "topic": "From DFA to regular expression",
+    "q": "Explain the method of eliminating states. Use it for the DFA of the binary numbers divisible by 3.",
+    "page": 22
+   },
+   {
+    "id": "m2-q4",
+    "topic": "State elimination: solved problems",
+    "q": "Find regular expressions for (a) a DFA with three states, (b) an NFA with two accepting states.",
+    "page": 23
+   },
+   {
+    "id": "m2-q5",
+    "topic": "From regular expression to epsilon-NFA",
+    "q": "Prove that every language defined by a regular expression is accepted by a finite automaton.",
+    "page": 24
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Regular expression to epsilon-NFA: solved problems",
+    "q": "Construct ε-NFAs for (a) (a + b)<sup>*</sup>ab, (b) 01<sup>*</sup> + 1.",
+    "page": 25
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Applications of regular expressions",
+    "q": "Explain the applications of regular expressions: UNIX notation, lexical analysis and finding patterns in text.",
+    "page": 26
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Pumping lemma for regular languages",
+    "q": "State and prove the pumping lemma for regular languages. How is it used?",
+    "page": 27
+   },
+   {
+    "id": "m2-q9",
+    "topic": "Languages that are not regular",
+    "q": "Prove that these languages are not regular: (a) 0<sup>m</sup>1<sup>m</sup> with m ≥ 1, (b) ww<sup>R</sup>, (c) 0<sup>i</sup>1<sup>j</sup> with i &gt; j.",
+    "page": 28
+   },
+   {
+    "id": "m2-q10",
+    "topic": "Languages that are not regular: primes, squares, equal numbers",
+    "q": "Prove that these languages are not regular: (a) 1<sup>p</sup> with p prime, (b) 0<sup>s</sup> with s a perfect square, (c) strings with equally many 0s and 1s.",
+    "page": 29
+   },
+   {
+    "id": "m2-q11",
+    "topic": "Closure properties",
+    "q": "Show that the regular languages are closed under union, concatenation, star, complement, intersection and difference.",
+    "page": 29
+   },
+   {
+    "id": "m2-q12",
+    "topic": "Product automaton",
+    "q": "Construct a DFA for L ∩ M: L = strings over {0, 1} with an even number of 0s, M = strings that end with 1.",
+    "page": 30
+   },
+   {
+    "id": "m2-q13",
+    "topic": "Reversal, homomorphism and inverse homomorphism",
+    "q": "Prove that the regular languages are closed under reversal, homomorphism and inverse homomorphism.",
+    "page": 31
+   },
+   {
+    "id": "m2-q14",
+    "topic": "Table-filling algorithm and minimization",
+    "q": "When are two states equivalent? Explain the table-filling algorithm and the minimization of a DFA.",
+    "page": 32
+   },
+   {
+    "id": "m2-q15",
+    "topic": "Minimize a DFA with eight states",
+    "q": "Minimize the DFA given by the table.",
+    "page": 33
+   },
+   {
+    "id": "m2-q16",
+    "topic": "Equivalence of two DFAs",
+    "q": "How do we test whether two DFAs accept the same language? Test the DFA with the states A (start, accepting), B and the DFA with the states C (start, accepting), D, E (accepting), F. Every symbol leads A → B → A and C → D → E → F → C.",
+    "page": 34
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Context-Free Grammars and Pushdown Automata",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Context-free grammar and derivations",
+    "q": "Define a context-free grammar. Explain recursive inference, leftmost and rightmost derivation for the string (a + b1)*a.",
+    "page": 35
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Grammar for palindromes",
+    "q": "Write a grammar for the palindromes over {0, 1} and prove that it is correct.",
+    "page": 36
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Designing grammars",
+    "q": "Write context-free grammars for the following languages.",
+    "page": 36
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Parse trees",
+    "q": "What is a parse tree? Draw parse trees with examples. Show that recursive inference, derivations and parse trees are equivalent.",
+    "page": 37
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Ambiguity",
+    "q": "Define an ambiguous grammar. Show that the expression grammar E → I | E + E | E*E | (E) is ambiguous.",
+    "page": 39
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Removing ambiguity",
+    "q": "How is the ambiguity of the expression grammar removed? Write the new grammar and derive a + a*a.",
+    "page": 39
+   },
+   {
+    "id": "m3-q7",
+    "topic": "The dangling else",
+    "q": "(a) Show that S → iS | iSeS | a is ambiguous and repair it. (b) Is S → aSbS | bSaS | ε ambiguous?",
+    "page": 40
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Inherent ambiguity",
+    "q": "What is an inherently ambiguous language? Explain with an example.",
+    "page": 41
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Pushdown automaton",
+    "q": "Define a pushdown automaton. Explain its model, its moves and the instantaneous descriptions.",
+    "page": 42
+   },
+   {
+    "id": "m3-q10",
+    "topic": "PDA for 0<sup>n</sup>1<sup>n</sup> and ww<sup>R</sup>",
+    "q": "Design PDAs for (a) 0<sup>n</sup>1<sup>n</sup> with n ≥ 1, (b) ww<sup>R</sup>. Show an accepting computation for 0110.",
+    "page": 43
+   },
+   {
+    "id": "m3-q11",
+    "topic": "PDA: two more designs",
+    "q": "Design PDAs for (a) strings with equally many a’s and b’s, with the moves for abba, (b) a<sup>n</sup>b<sup>2n</sup> with n ≥ 1, with the moves for aabbbb.",
+    "page": 44
+   },
+   {
+    "id": "m3-q12",
+    "topic": "Final state and empty stack",
+    "q": "Explain the two ways in which a PDA accepts. Prove that both describe the same languages.",
+    "page": 45
+   },
+   {
+    "id": "m3-q13",
+    "topic": "Empty stack to final state: solved problem",
+    "q": "P<sub>N</sub> = ({q}, {a, b}, {Z}, δ, q, Z) with δ(q, a, Z) = {(q, ZZ)} and δ(q, b, Z) = {(q, ε)} accepts by empty stack. Which language does it accept? Convert it to a PDA with final state.",
+    "page": 46
+   },
+   {
+    "id": "m3-q14",
+    "topic": "From grammar to PDA",
+    "q": "Explain how a PDA is made from a context-free grammar and prove that it is correct. Convert S → aSb | ab and trace aabb.",
+    "page": 47
+   },
+   {
+    "id": "m3-q15",
+    "topic": "PDA for the expression grammar",
+    "q": "Convert E → I | E + E | E*E | (E), I → a | b to a PDA. Show that a*(b) is accepted.",
+    "page": 48
+   },
+   {
+    "id": "m3-q16",
+    "topic": "Deterministic PDA",
+    "q": "Define a deterministic PDA. Design a DPDA for wcw<sup>R</sup>. Why does this not work for ww<sup>R</sup>?",
+    "page": 48
+   },
+   {
+    "id": "m3-q17",
+    "topic": "Languages of deterministic PDAs",
+    "q": "How are the languages of DPDAs related to the regular languages, to the context-free languages and to ambiguous grammars?",
+    "page": 49
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Properties of Context-Free Languages",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Useless symbols",
+    "q": "What are useless symbols? How are they removed? Apply the method to the given grammar.",
+    "page": 51
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Epsilon-productions",
+    "q": "What are nullable variables? How are ε-productions removed? Apply the method to the given grammar.",
+    "page": 52
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Unit productions",
+    "q": "What are unit pairs? Remove the unit productions from E → T | E + T, T → F | T*F, F → I | (E), I → a | b | Ia | Ib | I0 | I1.",
+    "page": 53
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Chomsky normal form",
+    "q": "Define the Chomsky normal form. In which order is a grammar simplified? Show that every context-free language without ε has a CNF grammar.",
+    "page": 54
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Conversion to CNF with all steps",
+    "q": "Convert the given grammar to Chomsky normal form.",
+    "page": 54
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Conversion to CNF: nullable start symbol",
+    "q": "Convert the given grammar to Chomsky normal form.",
+    "page": 55
+   },
+   {
+    "id": "m4-q7",
+    "topic": "CNF for palindromes",
+    "q": "Find a CNF grammar for S → aSa | bSb | a | b | aa | bb. Draw the parse tree of ababa.",
+    "page": 56
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Pumping lemma for context-free languages",
+    "q": "State and prove the pumping lemma for context-free languages.",
+    "page": 56
+   },
+   {
+    "id": "m4-q9",
+    "topic": "a<sup>m</sup>b<sup>m</sup>c<sup>m</sup> is not context-free",
+    "q": "How is the pumping lemma used? Prove that a<sup>m</sup>b<sup>m</sup>c<sup>m</sup> with m ≥ 1 is not context-free.",
+    "page": 58
+   },
+   {
+    "id": "m4-q10",
+    "topic": "More languages that are not context-free",
+    "q": "Prove that these languages are not context-free: (a) 0<sup>i</sup>1<sup>j</sup>2<sup>i</sup>3<sup>j</sup> with i, j ≥ 1, (b) ww, (c) a<sup>i</sup>b<sup>j</sup>c<sup>k</sup> with i &lt; j &lt; k.",
+    "page": 59
+   },
+   {
+    "id": "m4-q11",
+    "topic": "Substitution theorem",
+    "q": "Prove the substitution theorem. Use it for union, concatenation, star and homomorphism.",
+    "page": 60
+   },
+   {
+    "id": "m4-q12",
+    "topic": "Intersection",
+    "q": "Show that the context-free languages are not closed under intersection. Prove that the intersection of a context-free and a regular language is context-free.",
+    "page": 61
+   },
+   {
+    "id": "m4-q13",
+    "topic": "Reversal and inverse homomorphism",
+    "q": "Prove that the context-free languages are closed under reversal and inverse homomorphism.",
+    "page": 62
+   },
+   {
+    "id": "m4-q14",
+    "topic": "Closure properties compared",
+    "q": "Compare the closure properties of regular and context-free languages.",
+    "page": 62
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Turing Machines and Undecidability",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "The hello-world problem",
+    "q": "Show that no program can decide whether a program prints hello, world.",
+    "page": 63
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Reduction",
+    "q": "What is a reduction? Show that the problem \"does program Q with input y ever call the function foo?\" is undecidable.",
+    "page": 64
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Turing machine",
+    "q": "Define a Turing machine. Explain the model, the moves, the instantaneous descriptions and the language of a Turing machine.",
+    "page": 64
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Turing machine for 0<sup>n</sup>1<sup>n</sup>",
+    "q": "Design a Turing machine for 0<sup>n</sup>1<sup>n</sup> with n ≥ 1. Draw the diagram and show the moves for 0011.",
+    "page": 66
+   },
+   {
+    "id": "m5-q5",
+    "topic": "Turing machine for a<sup>n</sup>b<sup>n</sup>c<sup>n</sup>",
+    "q": "Design a Turing machine for a<sup>n</sup>b<sup>n</sup>c<sup>n</sup> with n ≥ 1.",
+    "page": 66
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Turing machine for palindromes",
+    "q": "Design a Turing machine that accepts the palindromes over {0, 1}. Show its moves for 010.",
+    "page": 67
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Addition and subtraction",
+    "q": "Design Turing machines for (a) m + n, (b) the proper subtraction m ∸ n.",
+    "page": 68
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Programming techniques",
+    "q": "Explain storage in the state, multiple tracks and subroutines. Use the first one for 01<sup>*</sup> + 10<sup>*</sup>.",
+    "page": 69
+   },
+   {
+    "id": "m5-q9",
+    "topic": "Turing machines for wcw and for multiplication",
+    "q": "(a) Explain a Turing machine with two tracks for wcw. (b) Design a Turing machine that multiplies two numbers with a subroutine.",
+    "page": 70
+   },
+   {
+    "id": "m5-q10",
+    "topic": "Multitape Turing machine",
+    "q": "Explain the multitape Turing machine. Prove that it is not stronger than a machine with one tape.",
+    "page": 71
+   },
+   {
+    "id": "m5-q11",
+    "topic": "Nondeterministic Turing machine",
+    "q": "Explain the nondeterministic Turing machine. Prove that a deterministic Turing machine can simulate it.",
+    "page": 72
+   },
+   {
+    "id": "m5-q12",
+    "topic": "Codes and the diagonalization language",
+    "q": "How are Turing machines coded as binary strings? Define L<sub>d</sub> and prove that it is not recursively enumerable.",
+    "page": 73
+   },
+   {
+    "id": "m5-q13",
+    "topic": "Code of a Turing machine",
+    "q": "Write the code of M = ({q<sub>1</sub>, q<sub>2</sub>}, {0, 1}, {0, 1, B}, δ, q<sub>1</sub>, B, {q<sub>2</sub>}) with δ(q<sub>1</sub>, 0) = (q<sub>1</sub>, 0, R) and δ(q<sub>1</sub>, 1) = (q<sub>2</sub>, 1, R). Which language does it accept?",
+    "page": 74
+   },
+   {
+    "id": "m5-q14",
+    "topic": "Recursive and recursively enumerable languages",
+    "q": "Define recursive and recursively enumerable languages. Prove the two theorems on their complements.",
+    "page": 74
+   },
+   {
+    "id": "m5-q15",
+    "topic": "Universal Turing machine",
+    "q": "Define the universal language L<sub>u</sub>. Explain the universal Turing machine.",
+    "page": 76
+   },
+   {
+    "id": "m5-q16",
+    "topic": "Undecidability of L<sub>u</sub> and the halting problem",
+    "q": "Prove that L<sub>u</sub> is not recursive. Explain the halting problem.",
+    "page": 77
+   }
+  ]
+ }
+]
