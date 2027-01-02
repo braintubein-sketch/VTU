@@ -539,7 +539,7 @@ arrow 200 70 200 76 navy
 poly 145 32 255 32 255 48 145 48 thin fill=blue
 text 200 37.3 "MDR" center bold size=7.4
 arrow 70 40 145 40 navy
-arrow 255 40 330 40 navy
+arrow 255 40 386 40 navy
 poly 145 10 255 10 255 26 145 26 thin fill=blue
 text 200 15.3 "MAR" center bold size=7.4
 arrow 70 18 145 18 navy

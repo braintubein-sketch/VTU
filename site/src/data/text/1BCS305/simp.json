@@ -1,0 +1,483 @@
+[
+ {
+  "title": "Module 1: Introduction, Arrays, Structures and Sparse Matrices",
+  "questions": [
+   {
+    "id": "m1-q1",
+    "topic": "Data structures and their classification",
+    "q": "What is a data structure? Explain the classification of data structures with examples.",
+    "page": 5
+   },
+   {
+    "id": "m1-q2",
+    "topic": "Operations on data structures and the ADT",
+    "q": "Explain the operations on data structures. What is an abstract data type?",
+    "page": 6
+   },
+   {
+    "id": "m1-q3",
+    "topic": "Pointers",
+    "q": "What is a pointer? Explain the pointer operators, the null pointer and the operations on pointers with a program.",
+    "page": 6
+   },
+   {
+    "id": "m1-q4",
+    "topic": "Dynamic memory allocation",
+    "q": "Explain the functions malloc, calloc, realloc and free with examples.",
+    "page": 8
+   },
+   {
+    "id": "m1-q5",
+    "topic": "Arrays as an abstract data type",
+    "q": "Define an array as an abstract data type. How is an array stored in memory and passed to a function?",
+    "page": 9
+   },
+   {
+    "id": "m1-q6",
+    "topic": "Dynamically allocated arrays",
+    "q": "Explain dynamically allocated one-dimensional and two-dimensional arrays with C code.",
+    "page": 11
+   },
+   {
+    "id": "m1-q7",
+    "topic": "Structures",
+    "q": "What is a structure? Explain typedef, nested structures and the comparison of structures with a C program.",
+    "page": 13
+   },
+   {
+    "id": "m1-q8",
+    "topic": "Unions",
+    "q": "What is a union? Differentiate between a structure and a union.",
+    "page": 14
+   },
+   {
+    "id": "m1-q9",
+    "topic": "Padding and self-referential structures",
+    "q": "Explain the internal implementation of structures. What is a self-referential structure?",
+    "page": 15
+   },
+   {
+    "id": "m1-q10",
+    "topic": "Representation of polynomials",
+    "q": "Explain the two representations of a polynomial in C.",
+    "page": 15
+   },
+   {
+    "id": "m1-q11",
+    "topic": "Addition of polynomials",
+    "q": "Write a C function to add two polynomials, and trace it for an example.",
+    "page": 16
+   },
+   {
+    "id": "m1-q12",
+    "topic": "Sparse matrix representation",
+    "q": "What is a sparse matrix? Explain its representation by triples with an example.",
+    "page": 18
+   },
+   {
+    "id": "m1-q13",
+    "topic": "Transpose of a sparse matrix",
+    "q": "Write a C function to transpose a sparse matrix. What is its time?",
+    "page": 19
+   },
+   {
+    "id": "m1-q14",
+    "topic": "Fast transpose",
+    "q": "Write the fastTranspose function and explain it with an example.",
+    "page": 20
+   }
+  ]
+ },
+ {
+  "title": "Module 2: Stacks and Queues",
+  "questions": [
+   {
+    "id": "m2-q1",
+    "topic": "Stack and its ADT",
+    "q": "Define a stack. Explain the stack operations as an abstract data type, with a diagram.",
+    "page": 22
+   },
+   {
+    "id": "m2-q2",
+    "topic": "System stack",
+    "q": "Explain how the system uses a stack for function calls.",
+    "page": 22
+   },
+   {
+    "id": "m2-q3",
+    "topic": "Array representation of a stack",
+    "q": "Write a C program for the push, pop and display operations of a stack with an array.",
+    "page": 23
+   },
+   {
+    "id": "m2-q4",
+    "topic": "Stacks using dynamic arrays",
+    "q": "Explain the implementation of a stack with a dynamic array. Analyse the time of array doubling.",
+    "page": 25
+   },
+   {
+    "id": "m2-q5",
+    "topic": "Possible output orders of a stack",
+    "q": "The numbers 1, 2, 3 pass through a stack. Which output orders are possible?",
+    "page": 26
+   },
+   {
+    "id": "m2-q6",
+    "topic": "Polish notation",
+    "q": "What are infix, prefix and postfix expressions? Explain the conversion by hand with examples.",
+    "page": 27
+   },
+   {
+    "id": "m2-q7",
+    "topic": "Precedence and associativity",
+    "q": "Explain the precedence and the associativity of the operators in C.",
+    "page": 27
+   },
+   {
+    "id": "m2-q8",
+    "topic": "Infix to postfix conversion",
+    "q": "Explain the conversion of an infix expression into postfix with a stack, and trace it for an example.",
+    "page": 28
+   },
+   {
+    "id": "m2-q9",
+    "topic": "C program: infix to postfix",
+    "q": "Write a C program to convert an infix expression into a postfix expression.",
+    "page": 29
+   },
+   {
+    "id": "m2-q10",
+    "topic": "Evaluation of a postfix expression",
+    "q": "Explain the evaluation of a postfix expression with a stack. Write the C function and trace it for an example.",
+    "page": 31
+   },
+   {
+    "id": "m2-q11",
+    "topic": "Queue and its ADT",
+    "q": "Define a queue. Explain the queue operations as an abstract data type, with a diagram.",
+    "page": 32
+   },
+   {
+    "id": "m2-q12",
+    "topic": "Array representation of a queue",
+    "q": "Write C functions for the insertion and deletion of an element in a queue.",
+    "page": 33
+   },
+   {
+    "id": "m2-q13",
+    "topic": "Drawback of the simple queue",
+    "q": "What is the drawback of a simple queue? How is it overcome?",
+    "page": 34
+   },
+   {
+    "id": "m2-q14",
+    "topic": "Stack and queue compared",
+    "q": "Differentiate between a stack and a queue.",
+    "page": 35
+   }
+  ]
+ },
+ {
+  "title": "Module 3: Circular Queues and Linked Lists",
+  "questions": [
+   {
+    "id": "m3-q1",
+    "topic": "Circular queue",
+    "q": "What is a circular queue? Explain the conditions for an empty and a full queue. Write a C program for insertion and deletion.",
+    "page": 36
+   },
+   {
+    "id": "m3-q2",
+    "topic": "Circular queue with a dynamic array",
+    "q": "Explain a circular queue using a dynamic array. How is the array doubled?",
+    "page": 38
+   },
+   {
+    "id": "m3-q3",
+    "topic": "Multiple stacks in one array",
+    "q": "Explain how multiple stacks are stored in one array. Write the push and pop functions for the i-th stack.",
+    "page": 40
+   },
+   {
+    "id": "m3-q4",
+    "topic": "Linked lists and chains",
+    "q": "What is a linked list? Explain the insertion and the deletion of a node with diagrams. Compare it with an array.",
+    "page": 41
+   },
+   {
+    "id": "m3-q5",
+    "topic": "Chains in C",
+    "q": "Write C functions to insert, delete, search and print the nodes of a singly linked list.",
+    "page": 43
+   },
+   {
+    "id": "m3-q6",
+    "topic": "Linked stacks",
+    "q": "Explain the linked representation of stacks with C functions for push and pop.",
+    "page": 45
+   },
+   {
+    "id": "m3-q7",
+    "topic": "Linked queues",
+    "q": "Explain the linked representation of a queue with C functions for insertion and deletion.",
+    "page": 46
+   },
+   {
+    "id": "m3-q8",
+    "topic": "Inverting and concatenating chains",
+    "q": "Write C functions to invert a chain and to concatenate two chains.",
+    "page": 47
+   },
+   {
+    "id": "m3-q9",
+    "topic": "Circularly linked lists",
+    "q": "What is a circularly linked list? Write functions to insert a node at the front and to find the length.",
+    "page": 48
+   },
+   {
+    "id": "m3-q10",
+    "topic": "Linked representation of a sparse matrix",
+    "q": "Explain the linked representation of a sparse matrix with the node structures and an example.",
+    "page": 49
+   },
+   {
+    "id": "m3-q11",
+    "topic": "Doubly linked lists",
+    "q": "What is a doubly linked list? Write functions for the insertion and the deletion of a node.",
+    "page": 50
+   },
+   {
+    "id": "m3-q12",
+    "topic": "Singly and doubly linked lists compared",
+    "q": "Differentiate between singly and doubly linked lists.",
+    "page": 52
+   },
+   {
+    "id": "m3-q13",
+    "topic": "C program: doubly linked list",
+    "q": "Write a C program that creates a doubly linked list with a header node and displays it in both directions.",
+    "page": 52
+   }
+  ]
+ },
+ {
+  "title": "Module 4: Trees and Binary Search Trees",
+  "questions": [
+   {
+    "id": "m4-q1",
+    "topic": "Tree terminology",
+    "q": "Define a tree. Explain degree, leaf, parent, siblings, ancestors, level and height with an example.",
+    "page": 54
+   },
+   {
+    "id": "m4-q2",
+    "topic": "Binary trees",
+    "q": "Define a binary tree. Explain skewed, full and complete binary trees. How does a binary tree differ from a tree?",
+    "page": 55
+   },
+   {
+    "id": "m4-q3",
+    "topic": "Maximum number of nodes",
+    "q": "Prove that the maximum number of nodes on level i is 2<sup>i−1</sup>, and in a binary tree of depth k it is 2<sup>k</sup> − 1.",
+    "page": 55
+   },
+   {
+    "id": "m4-q4",
+    "topic": "Relation between leaves and nodes of degree 2",
+    "q": "Prove that n<sub>0</sub> = n<sub>2</sub> + 1 for any nonempty binary tree.",
+    "page": 56
+   },
+   {
+    "id": "m4-q5",
+    "topic": "Array representation",
+    "q": "Explain the array representation of a binary tree with an example. What are its advantages and disadvantages?",
+    "page": 56
+   },
+   {
+    "id": "m4-q6",
+    "topic": "Linked representation",
+    "q": "Explain the linked representation of a binary tree. Compare it with the array representation.",
+    "page": 57
+   },
+   {
+    "id": "m4-q7",
+    "topic": "Tree traversals",
+    "q": "Explain the inorder, preorder and postorder traversals with recursive C functions and an example.",
+    "page": 58
+   },
+   {
+    "id": "m4-q8",
+    "topic": "Iterative inorder and level-order traversal",
+    "q": "Write C functions for the iterative inorder traversal and for the level-order traversal.",
+    "page": 59
+   },
+   {
+    "id": "m4-q9",
+    "topic": "Traversals of a given tree",
+    "q": "Write the inorder, preorder, postorder and level-order traversals of the given tree.",
+    "page": 60
+   },
+   {
+    "id": "m4-q10",
+    "topic": "Constructing a tree from two traversals",
+    "q": "Construct the binary tree with preorder A B C D E F G H I and inorder B C A E D G H F I.",
+    "page": 61
+   },
+   {
+    "id": "m4-q11",
+    "topic": "Copying and testing of binary trees",
+    "q": "Write a C function to test whether two binary trees are equal. How is a tree copied?",
+    "page": 61
+   },
+   {
+    "id": "m4-q12",
+    "topic": "Threaded binary trees",
+    "q": "What is a threaded binary tree? Write the functions for its inorder traversal.",
+    "page": 62
+   },
+   {
+    "id": "m4-q13",
+    "topic": "Insertion into a threaded binary tree",
+    "q": "Write a C function to insert a node as the right child of a node in a threaded binary tree.",
+    "page": 63
+   },
+   {
+    "id": "m4-q14",
+    "topic": "Binary search tree: definition and search",
+    "q": "Define a binary search tree. Write the recursive and the iterative search functions.",
+    "page": 64
+   },
+   {
+    "id": "m4-q15",
+    "topic": "Insertion into a binary search tree",
+    "q": "Explain the insertion into a binary search tree. Build the tree for the keys 50, 30, 70, 20, 40, 60, 80, 35, 65.",
+    "page": 65
+   },
+   {
+    "id": "m4-q16",
+    "topic": "Deletion from a binary search tree",
+    "q": "Explain the three cases of deletion from a binary search tree with examples. Write the C function.",
+    "page": 65
+   },
+   {
+    "id": "m4-q17",
+    "topic": "Height of a binary search tree",
+    "q": "How does the height of a binary search tree depend on the order of the insertions?",
+    "page": 67
+   },
+   {
+    "id": "m4-q18",
+    "topic": "Counting binary trees",
+    "q": "Explain the counting of distinct binary trees. Derive the recurrence and the formula.",
+    "page": 67
+   }
+  ]
+ },
+ {
+  "title": "Module 5: Graphs, Hashing and Priority Queues",
+  "questions": [
+   {
+    "id": "m5-q1",
+    "topic": "Graph terminology",
+    "q": "Define a graph. Explain the terms used for graphs with examples.",
+    "page": 69
+   },
+   {
+    "id": "m5-q2",
+    "topic": "Graph representations",
+    "q": "Explain the adjacency matrix, the adjacency lists and the adjacency multilists of a graph with an example.",
+    "page": 70
+   },
+   {
+    "id": "m5-q3",
+    "topic": "Depth first search",
+    "q": "Explain depth first search. Write the C function and trace it for a graph.",
+    "page": 71
+   },
+   {
+    "id": "m5-q4",
+    "topic": "Breadth first search",
+    "q": "Explain breadth first search. Write the C function and trace it for a graph.",
+    "page": 72
+   },
+   {
+    "id": "m5-q5",
+    "topic": "DFS and BFS compared",
+    "q": "Differentiate between depth first search and breadth first search.",
+    "page": 73
+   },
+   {
+    "id": "m5-q6",
+    "topic": "Connected components and spanning trees",
+    "q": "Explain connected components and spanning trees, with depth first and breadth first spanning trees.",
+    "page": 74
+   },
+   {
+    "id": "m5-q7",
+    "topic": "Biconnected components",
+    "q": "What are articulation points and biconnected components? Explain how they are found.",
+    "page": 75
+   },
+   {
+    "id": "m5-q8",
+    "topic": "Hash tables",
+    "q": "What is hashing? Define home bucket, loading density, synonyms, collision and overflow.",
+    "page": 76
+   },
+   {
+    "id": "m5-q9",
+    "topic": "Hash functions",
+    "q": "Explain the hash functions division, mid-square, folding and digit analysis with examples.",
+    "page": 77
+   },
+   {
+    "id": "m5-q10",
+    "topic": "Linear probing",
+    "q": "Explain linear probing. Insert 25, 42, 96, 101, 102, 162, 197 into a table with 11 buckets, with h(k) = k % 11.",
+    "page": 78
+   },
+   {
+    "id": "m5-q11",
+    "topic": "Quadratic probing, rehashing and random probing",
+    "q": "Explain quadratic probing, rehashing and random probing.",
+    "page": 79
+   },
+   {
+    "id": "m5-q12",
+    "topic": "Chaining",
+    "q": "Explain chaining for overflow handling with an example. Compare it with the open addressing methods.",
+    "page": 79
+   },
+   {
+    "id": "m5-q13",
+    "topic": "Dynamic hashing using directories",
+    "q": "What is dynamic hashing? Explain dynamic hashing using directories with an example.",
+    "page": 80
+   },
+   {
+    "id": "m5-q14",
+    "topic": "Directoryless dynamic hashing",
+    "q": "Explain directoryless dynamic hashing with an example. Compare static and dynamic hashing.",
+    "page": 81
+   },
+   {
+    "id": "m5-q15",
+    "topic": "Single-ended and double-ended priority queues",
+    "q": "What is a priority queue? Explain single-ended and double-ended priority queues.",
+    "page": 82
+   },
+   {
+    "id": "m5-q16",
+    "topic": "Leftist trees",
+    "q": "Define a leftist tree. State and prove its properties.",
+    "page": 83
+   },
+   {
+    "id": "m5-q17",
+    "topic": "Operations on leftist trees",
+    "q": "Explain insertion, deletion and melding of min leftist trees. Meld the two given trees.",
+    "page": 84
+   }
+  ]
+ }
+]

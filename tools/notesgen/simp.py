@@ -12,6 +12,9 @@ the module notes, so that an answer never differs from the notes:
   @2 fig The sense         the figure whose caption starts with these words
   @2 table | Feature | No  the table with a row that starts like this
   @2 from Text .. Other    from the line that starts with "Text" to the line that starts with "Other"
+  @5 func dfs bfs         the C functions dfs and bfs of the programs, in one code box
+                           (push@3.6 = the function push of section 3.6)
+  @5 prog dfs             the complete program in which the function dfs stands, with its output
   @lab all 9.2             the same for a lab manual (content/<CODE>/lab.md)
   @q BMATEC301 4.1         a whole question (heading and answer) of another subject's simp.md
 
@@ -21,6 +24,7 @@ Changes to the copied text of the question they stand in (worked examples are nu
   @4 all 4.2.3             section 4.2.3 with its sub-sections (their headings become bold lines)
   @drop Text               leave out the paragraph, list item, table or box that starts with "Text"
   @nocode Text             leave out the program whose heading line starts with "Text", with that heading
+  @noprog -                leave out the complete programs (with main) and their outputs
   @sub old => new          replace words
 
 Usage: python simp.py CODE [CODE ...]
@@ -94,6 +98,31 @@ class Notes:
                 out.append('')
         return out
 
+    def func(self, name):
+        """A C function of a program: from its first line to the closing bracket."""
+        name, _, sec = name.partition('@')
+        first = next(k for k, l in enumerate(self.lines) if re.match(r'^#+ %s ' % re.escape(sec), l)) if sec else 0
+        for i, l in enumerate(self.lines):
+            if i >= first and re.match(r'^[A-Za-z][\w *]*\b%s\(' % re.escape(name), l) and not l.endswith(';'):
+                j = i
+                while not (self.lines[j].startswith('}') or j == i and l.endswith('}')):
+                    j += 1
+                return self.lines[i:j + 1]
+        raise SystemExit('%s: no function %s' % (self.name, name))
+
+    def prog(self, name):
+        i = self.lines.index(self.func(name)[0])
+        while not self.lines[i].startswith('```'):
+            i -= 1
+        j = i + 1
+        while not self.lines[j].startswith('```'):
+            j += 1
+        k = next((k for k in range(j + 1, j + 4) if self.lines[k] == '**Output**'), None)
+        if k:                                   # the output is the next code box
+            j = next(x for x in range(k, len(self.lines)) if self.lines[x].startswith('```'))
+            j = next(x for x in range(j + 1, len(self.lines)) if self.lines[x].startswith('```'))
+        return self.lines[i:j + 1]
+
     def table(self, start):
         i = self.find(start, 'table')
         while self.lines[i - 1].startswith('|'):
@@ -118,10 +147,10 @@ def expand(code):
         if m:
             out += [''] + question(*m.groups()) + ['']
             continue
-        if re.match(r'^@(no|drop|nocode|sub) ', line):
+        if re.match(r'^@(no|drop|nocode|noprog|sub) ', line):
             out.append(line)
             continue
-        m = re.match(r'^@(\w+/)?(\d|lab) (sec|all|ex|fig|table|from) (.+)$', line)
+        m = re.match(r'^@(\w+/)?(\d|lab) (sec|all|ex|fig|table|from|func|prog) (.+)$', line)
         if not m:
             if line.startswith('@'):
                 raise SystemExit('bad directive: ' + line)
@@ -142,6 +171,10 @@ def expand(code):
             got = n.block(n.find(':::fig ' + arg.strip(), 'figure'))
         elif what == 'table':
             got = n.table(arg.strip())
+        elif what == 'prog':
+            got = n.prog(arg.strip())
+        elif what == 'func':
+            got = ['```'] + '\n\n'.join('\n'.join(n.func(f)) for f in arg.split()).split('\n') + ['```']
         else:
             a, b = (x.strip() for x in arg.split(' .. '))
             i = n.find(a, 'text')
@@ -153,12 +186,14 @@ def expand(code):
 
 def tidy(q):
     """Apply the @no, @drop and @sub lines of one question and number its worked examples from 1."""
-    todo = re.findall(r'(?m)^@(no|drop|nocode|sub) (.+)$', q)
-    q = re.sub(r'(?m)^@(no|drop|nocode|sub) .+\n?', '', q)
+    todo = re.findall(r'(?m)^@(no|drop|nocode|noprog|sub) (.+)$', q)
+    q = re.sub(r'(?m)^@(no|drop|nocode|noprog|sub) .+\n?', '', q)
     for what, arg in todo:
         arg, old = arg.strip(), q
         if what == 'no':
             q = re.sub(r'(?ms)^:::note Example %s\b.*?^:::$\n?' % arg, '', q, count=1)
+        elif what == 'noprog':
+            q = re.sub(r'(?ms)^```\w*\n(?:(?!^```).)*?^int main\(.*?^```\n+(?:\*\*Output\*\*\n+```.*?^```\n*)?', '', q)
         elif what == 'nocode':
             q = re.sub(r'(?ms)^(\*\*)?%s[^\n]*\n+```.*?^```[^\n]*\n+(For the data [^\n]*\n+)?(\*\*Output:?\*\*:?[^\n]*\n+```.*?^```[^\n]*\n+)?' % re.escape(arg), '', q, count=1)
         elif what == 'drop':
