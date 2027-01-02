@@ -1,0 +1,382 @@
+<h2 id="s1">3.1 Background: Why Synchronization?</h2>
+<p>Cooperating processes share data. <b>Concurrent access to shared data may make the data inconsistent.</b> Synchronization is the set of mechanisms that ensure the <b>orderly execution</b> of cooperating processes, so that the data stay consistent.</p>
+<p>In Module 2 the bounded buffer could hold only BUFFER_SIZE − 1 items. To use all the places we can add a shared variable <b>counter</b>, which is increased when an item is added and decreased when an item is removed.</p>
+<pre>/* producer */                          /* consumer */
+while (1) {                             while (1) {
+  /* produce an item in nextProduced */   while (counter == 0)
+  while (counter == BUFFER_SIZE)            ;   /* do nothing */
+    ;   /* do nothing */                  nextConsumed = buffer[out];
+  buffer[in] = nextProduced;              out = (out + 1) % BUFFER_SIZE;
+  in = (in + 1) % BUFFER_SIZE;            counter--;
+  counter++;                              /* consume the item */
+}                                       }</pre>
+<p>Each part is correct alone, but they may fail when executed at the same time. In machine language <code>counter++</code> and <code>counter--</code> are three steps each:</p>
+<div class="tw"><table><thead><tr><th>counter++</th><th>counter--</th></tr></thead><tbody><tr><td>register1 = counter</td><td>register2 = counter</td></tr><tr><td>register1 = register1 + 1</td><td>register2 = register2 − 1</td></tr><tr><td>counter = register1</td><td>counter = register2</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example 1 (race condition)</p><p>counter = 5. The producer executes <code>counter++</code> and the consumer <code>counter--</code> at the same time. Show an execution that gives a wrong result.</p><div class="tw"><table><thead><tr><th>Time</th><th>Process</th><th>Step</th><th>Result</th></tr></thead><tbody><tr><td>T0</td><td>producer</td><td>register1 = counter</td><td>register1 = 5</td></tr><tr><td>T1</td><td>producer</td><td>register1 = register1 + 1</td><td>register1 = 6</td></tr><tr><td>T2</td><td>consumer</td><td>register2 = counter</td><td>register2 = 5</td></tr><tr><td>T3</td><td>consumer</td><td>register2 = register2 − 1</td><td>register2 = 4</td></tr><tr><td>T4</td><td>producer</td><td>counter = register1</td><td>counter = 6</td></tr><tr><td>T5</td><td>consumer</td><td>counter = register2</td><td><b>counter = 4</b></td></tr></tbody></table></div><p>The correct value is 5. If T4 and T5 are exchanged, the result is 6. So the possible results are 4, 5 and 6.</p></div>
+<p>A <b>race condition</b> is a situation in which several processes access and manipulate the same data concurrently, and the <b>outcome depends on the particular order</b> in which the accesses take place. To guard against it, only <b>one process at a time</b> may manipulate the variable.</p>
+<h2 id="s2">3.2 The Critical-Section Problem</h2>
+<p>Each process has a segment of code, called a <b>critical section</b>, in which it may change common variables, update a table, write a file, and so on. When one process is executing in its critical section, <b>no other process may execute in its critical section</b>. The critical-section problem is to design a protocol that the processes can use to cooperate.</p>
+<ul><li>The <b>entry section</b> requests permission to enter.</li><li>The <b>exit section</b> follows the critical section.</li><li>The remaining code is the <b>remainder section</b>.</li></ul>
+<figure><svg viewBox="0 0 493.3 164.5" role="img" aria-label="General structure of a typical process" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M79.7 42.3L292.2 42.3L292.2 20.1L79.7 20.1Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="158" y="33.9" font-size="7.6" fill="#1d1d1f" font-weight="700">entry section</text><path d="M79.7 70.6L292.2 70.6L292.2 48.4L79.7 48.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="154.8" y="62.2" font-size="7.6" fill="#1d1d1f" font-weight="700">critical section</text><path d="M79.7 99L292.2 99L292.2 76.7L79.7 76.7Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="161.2" y="90.6" font-size="7.6" fill="#1d1d1f" font-weight="700">exit section</text><path d="M79.7 127.3L292.2 127.3L292.2 105L79.7 105Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="147.2" y="118.9" font-size="7.6" fill="#1d1d1f" font-weight="700">remainder section</text><path d="M185.9 127.3L185.9 143.5L60.5 143.5L60.5 31.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M60.5 31.2L77.7 31.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M77.7 31.2L74 29.6L74 32.8Z" fill="#1f3a5f"/><text x="10" y="89.5" font-size="6.8" fill="#1d1d1f" font-style="italic">while (TRUE)</text><text x="301.3" y="33.8" font-size="7.2" fill="#1d1d1f">asks for permission to enter</text><text x="301.3" y="62.1" font-size="7.2" fill="#1d1d1f">one process at a time</text><text x="301.3" y="90.5" font-size="7.2" fill="#1d1d1f">lets another process enter</text><text x="301.3" y="118.8" font-size="7.2" fill="#1d1d1f">the rest of the code</text><path d="M185.9 42.3L185.9 48.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M185.9 48.4L187.5 44.7L184.4 44.7Z" fill="#1f3a5f"/><path d="M185.9 70.6L185.9 76.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M185.9 76.7L187.5 73L184.4 73Z" fill="#1f3a5f"/><path d="M185.9 99L185.9 105" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M185.9 105L187.5 101.3L184.4 101.3Z" fill="#1f3a5f"/></svg><figcaption>Figure 3.1 General structure of a typical process</figcaption></figure>
+<p><b>A solution must satisfy three requirements:</b></p>
+<ol><li><b>Mutual exclusion:</b> if a process is executing in its critical section, no other process can be executing in its critical section.</li><li><b>Progress:</b> if no process is in its critical section and some processes wish to enter, only the processes that are not in their remainder sections can take part in the decision, and this selection <b>cannot be postponed indefinitely</b>.</li><li><b>Bounded waiting:</b> there is a <b>limit on the number of times</b> that other processes are allowed to enter their critical sections after a process has made a request and before the request is granted.</li></ol>
+<p>Each process is assumed to execute at a nonzero speed. Nothing is assumed about the relative speeds.</p>
+<p><b>In the operating system</b> many kernel-mode processes may be active at the same time, and kernel data (such as the list of open files) can have race conditions.</p>
+<ul><li><b>Preemptive kernel:</b> a process can be preempted while running in kernel mode. It must be designed carefully. It is better for real-time programming and more responsive.</li><li><b>Nonpreemptive kernel:</b> a process runs until it leaves kernel mode, blocks or gives up the CPU. It is free from race conditions on kernel data.</li></ul>
+<h2 id="s3">3.3 Peterson's Solution</h2>
+<p>Peterson's solution is a classic <b>software-based</b> solution for <b>two processes</b>, P0 and P1. If one process is P<sub>i</sub>, the other is P<sub>j</sub>. They share two data items:</p>
+<ul><li><code>int turn;</code> shows <b>whose turn</b> it is to enter the critical section.</li><li><code>boolean flag[2];</code> shows whether a process is <b>ready to enter</b>.</li></ul>
+<pre>do {
+    flag[i] = TRUE;                 /* I want to enter */
+    turn = j;                       /* but you may go first */
+    while (flag[j] &amp;&amp; turn == j)
+        ;                           /* busy wait */
+
+        /* critical section */
+
+    flag[i] = FALSE;                /* I have left */
+
+        /* remainder section */
+} while (TRUE);</pre>
+<p>If both processes try to enter at the same time, <code>turn</code> is set to both i and j at about the same time. Only one of the assignments lasts, and it decides which process goes first.</p>
+<figure><svg viewBox="0 0 493.3 124.7" role="img" aria-label="Peterson&#x27;s solution: P1 set turn last, so P0 goes first" font-family="Verdana,DejaVu Sans,sans-serif"><text x="41.5" y="34.8" font-size="7.6" fill="#1d1d1f" font-weight="700">P0</text><text x="41.5" y="79.3" font-size="7.6" fill="#1d1d1f" font-weight="700">P1</text><path d="M59.5 44.3L126.3 44.3L126.3 20.1L59.5 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="74.1" y="30.3" font-size="6.8" fill="#1d1d1f">flag[0] = T</text><text x="78.5" y="39" font-size="6.8" fill="#1d1d1f">turn = 1</text><path d="M162.7 44.3L259.8 44.3L259.8 20.1L162.7 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="186.8" y="34.6" font-size="6.8" fill="#1d1d1f">critical section</text><path d="M269.9 44.3L334.6 44.3L334.6 20.1L269.9 20.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="283.6" y="34.6" font-size="6.8" fill="#1d1d1f">flag[0] = F</text><path d="M77.7 88.8L144.5 88.8L144.5 64.6L77.7 64.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="92.3" y="74.8" font-size="6.8" fill="#1d1d1f">flag[1] = T</text><text x="96.7" y="83.5" font-size="6.8" fill="#1d1d1f">turn = 0</text><path d="M156.6 88.8L318.5 88.8L318.5 64.6L156.6 64.6Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="184" y="79.1" font-size="6.8" fill="#1d1d1f">waits: flag[0] = T and turn = 0</text><path d="M347.8 88.8L444.9 88.8L444.9 64.6L347.8 64.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="371.9" y="79.1" font-size="6.8" fill="#1d1d1f">critical section</text><path d="M127.3 32.2L161.7 32.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M161.7 32.2L158 30.6L158 33.8Z" fill="#1f3a5f"/><path d="M260.8 32.2L268.9 32.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M268.9 32.2L265.2 30.6L265.2 33.8Z" fill="#1f3a5f"/><path d="M145.5 76.7L155.6 76.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M155.6 76.7L151.9 75.2L151.9 78.3Z" fill="#1f3a5f"/><path d="M319.5 76.7L346.8 76.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M346.8 76.7L343.1 75.2L343.1 78.3Z" fill="#1f3a5f"/><path d="M327.6 45.4L339.7 67.6" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M339.7 67.6L339.3 63.6L336.6 65.1Z" fill="#c0392b"/><text x="347.8" y="57.1" font-size="6.6" fill="#1d1d1f" font-style="italic">the loop ends</text><path d="M64.6 101L448.9 101" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M448.9 101L445.2 99.4L445.2 102.5Z" fill="#1f3a5f"/><text x="455" y="103.6" font-size="6.8" fill="#1d1d1f" font-style="italic">time</text></svg><figcaption>Figure 3.2 Peterson's solution: P1 set turn last, so P0 goes first</figcaption></figure>
+<p><b>Proof of correctness</b></p>
+<ol><li><b>Mutual exclusion.</b> P<sub>i</sub> enters only if <code>flag[j] == FALSE</code> or <code>turn == i</code>. If both were in their critical sections, both flags would be TRUE. But <code>turn</code> can be only 0 or 1, not both. So both cannot have passed the while statement.</li><li><b>Progress.</b> P<sub>i</sub> can be held back only in the while loop, with <code>flag[j] == TRUE</code> and <code>turn == j</code>. If P<sub>j</sub> is not ready to enter, <code>flag[j] == FALSE</code> and P<sub>i</sub> enters. If P<sub>j</sub> is also in its while loop, <code>turn</code> is i or j, and one of them enters.</li><li><b>Bounded waiting.</b> When P<sub>j</sub> leaves, it sets <code>flag[j] = FALSE</code>, so P<sub>i</sub> can enter. If P<sub>j</sub> asks again, it sets <code>turn = i</code>. As P<sub>i</sub> does not change <code>turn</code>, it enters <b>after at most one entry by P<sub>j</sub></b>.</li></ol>
+<p>On modern computers the hardware may reorder load and store instructions, so the solution is not guaranteed to work without special instructions.</p>
+<h2 id="s4">3.4 Synchronization Hardware</h2>
+<p>Any solution to the critical-section problem needs a simple tool, a <b>lock</b>. A process must acquire a lock before entering and release it when leaving.</p>
+<pre>do {
+    acquire lock
+        critical section
+    release lock
+        remainder section
+} while (TRUE);</pre>
+<p>On a <b>single processor</b> we could <b>prevent interrupts</b> while a shared variable is being modified. This is not feasible on a multiprocessor, because the message must be passed to all processors, which takes time.</p>
+<p>Many machines provide special instructions that work <b>atomically</b>, that is, as one uninterruptible unit.</p>
+<p><b>1. TestAndSet</b> returns the old value of a word and sets it to TRUE.</p>
+<pre>boolean TestAndSet(boolean *target)     /* executed atomically */
+{
+    boolean rv = *target;
+    *target = TRUE;
+    return rv;
+}
+
+/* mutual exclusion: lock is shared, initially FALSE */
+do {
+    while (TestAndSet(&amp;lock))
+        ;                               /* do nothing */
+    /* critical section */
+    lock = FALSE;
+    /* remainder section */
+} while (TRUE);</pre>
+<p><b>2. Swap</b> exchanges the contents of two words.</p>
+<pre>void Swap(boolean *a, boolean *b)       /* executed atomically */
+{
+    boolean temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+/* mutual exclusion: lock is shared, initially FALSE; key is local */
+do {
+    key = TRUE;
+    while (key == TRUE)
+        Swap(&amp;lock, &amp;key);
+    /* critical section */
+    lock = FALSE;
+    /* remainder section */
+} while (TRUE);</pre>
+<p>These two algorithms satisfy mutual exclusion but <b>not bounded waiting</b>.</p>
+<p><b>3. Bounded-waiting mutual exclusion with TestAndSet</b> satisfies all three requirements. The shared data are <code>boolean waiting[n]</code> and <code>boolean lock</code>, all FALSE at the start.</p>
+<pre>do {
+    waiting[i] = TRUE;
+    key = TRUE;
+    while (waiting[i] &amp;&amp; key)
+        key = TestAndSet(&amp;lock);
+    waiting[i] = FALSE;
+
+    /* critical section */
+
+    j = (i + 1) % n;                    /* look for the next waiting process */
+    while ((j != i) &amp;&amp; !waiting[j])
+        j = (j + 1) % n;
+    if (j == i)
+        lock = FALSE;                   /* nobody is waiting */
+    else
+        waiting[j] = FALSE;             /* let process j enter */
+
+    /* remainder section */
+} while (TRUE);</pre>
+<p>The leaving process scans the array in the cyclic order i + 1, i + 2, ..., n − 1, 0, ..., i − 1. It chooses the first process that is waiting. So any process that wants to enter does so <b>within n − 1 turns</b>.</p>
+<h2 id="s5">3.5 Semaphores</h2>
+<p>A <b>semaphore S</b> is an integer variable that, apart from initialization, is accessed only through two standard <b>atomic operations: wait() and signal()</b>. (They were first called P and V.)</p>
+<pre>wait(S) {                          signal(S) {
+    while (S &lt;= 0)                     S++;
+        ;   /* no-op */            }
+    S--;
+}</pre>
+<p>When one process modifies the semaphore value, no other process can modify the same value at the same time.</p>
+<h3>3.5.1 Usage</h3>
+<div class="tw"><table><thead><tr><th>Binary semaphore (mutex lock)</th><th>Counting semaphore</th></tr></thead><tbody><tr><td>Value only 0 or 1</td><td>Value over an unrestricted range</td></tr><tr><td>Used for <b>mutual exclusion</b>: initialized to 1</td><td>Used to control access to a resource with a <b>finite number of instances</b>: initialized to the number of instances</td></tr></tbody></table></div>
+<p><b>Mutual exclusion:</b></p>
+<pre>do {
+    wait(mutex);        /* mutex = 1 at the start */
+    /* critical section */
+    signal(mutex);
+    /* remainder section */
+} while (TRUE);</pre>
+<p><b>Ordering of statements:</b> statement S2 in process P2 must be executed only after S1 in P1. Use a semaphore <code>synch</code> initialized to <b>0</b>.</p>
+<pre>/* P1 */                           /* P2 */
+S1;                                wait(synch);
+signal(synch);                     S2;</pre>
+<div class="bx tip"><p class="bt">Example 2 (value of a counting semaphore)</p><p>A counting semaphore starts at 7. Then 10 wait operations and 4 signal operations are completed. What is its value?</p><p>7 − 10 + 4 = <b>1</b>.</p></div>
+<div class="bx tip"><p class="bt">Example 3 (three processes in order)</p><p>Processes A, B and C must print in the order A, B, C. Use semaphores.</p><p>Take s1 = 0 and s2 = 0.</p><p>A: <code>print A; signal(s1);</code></p><p>B: <code>wait(s1); print B; signal(s2);</code></p><p>C: <code>wait(s2); print C;</code></p></div>
+<h3>3.5.2 Implementation without busy waiting</h3>
+<p>The above definition needs <b>busy waiting</b>: a waiting process loops continuously in the entry code and wastes CPU cycles. Such a semaphore is a <b>spinlock</b>. (Spinlocks are useful when locks are held for a short time on multiprocessors, because no context switch is needed.)</p>
+<p>To overcome this, a process that must wait can <b>block</b> itself. It is placed in the waiting queue of the semaphore. It is restarted by a <b>wakeup()</b> operation when another process executes a signal().</p>
+<pre>typedef struct {
+    int value;
+    struct process *list;          /* queue of waiting processes */
+} semaphore;
+
+wait(semaphore *S) {               signal(semaphore *S) {
+    S-&gt;value--;                        S-&gt;value++;
+    if (S-&gt;value &lt; 0) {                if (S-&gt;value &lt;= 0) {
+        add this process to S-&gt;list;       remove a process P from S-&gt;list;
+        block();                           wakeup(P);
+    }                                  }
+}                                  }</pre>
+<figure><svg viewBox="0 0 493.3 95.8" role="img" aria-label="A semaphore with a queue of waiting processes (Example 4)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M39.3 68L150.5 68L150.5 27.6L39.3 27.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="67.9" y="40.3" font-size="7.4" fill="#1d1d1f" font-weight="700">semaphore S</text><text x="65.9" y="54.5" font-size="7" fill="#1d1d1f">value = −3 | list</text><path d="M189 58.9L243.6 58.9L243.6 36.7L189 36.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="211" y="50.5" font-size="7.4" fill="#1d1d1f" font-weight="700">P3</text><path d="M151.6 47.8L188 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M188 47.8L184.3 46.2L184.3 49.3Z" fill="#1f3a5f"/><path d="M273.9 58.9L328.6 58.9L328.6 36.7L273.9 36.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="295.9" y="50.5" font-size="7.4" fill="#1d1d1f" font-weight="700">P4</text><path d="M244.6 47.8L272.9 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M272.9 47.8L269.3 46.2L269.3 49.3Z" fill="#1f3a5f"/><path d="M358.9 58.9L413.5 58.9L413.5 36.7L358.9 36.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="380.9" y="50.5" font-size="7.4" fill="#1d1d1f" font-weight="700">P5</text><path d="M329.6 47.8L357.9 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M357.9 47.8L354.2 46.2L354.2 49.3Z" fill="#1f3a5f"/><text x="231.7" y="26.1" font-size="7" fill="#1d1d1f" font-style="italic">blocked processes (PCBs) in FIFO order</text><text x="171.1" y="74.7" font-size="6.8" fill="#1d1d1f">signal() wakes up this one</text><path d="M216.3 67L216.3 59.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M216.3 59.9L214.7 63.6L217.9 63.6Z" fill="#1f3a5f"/></svg><figcaption>Figure 3.3 A semaphore with a queue of waiting processes (Example 4)</figcaption></figure>
+<p>Here the value may become <b>negative</b>. Its magnitude is then the <b>number of processes waiting</b> on the semaphore. If the list is a FIFO queue, bounded waiting is ensured.</p>
+<div class="bx tip"><p class="bt">Example 4 (negative value)</p><p>A semaphore of this type starts at 2. Processes P1 to P5 execute wait() one after another, and then P1 executes signal(). Find the value and the state of the processes.</p><p>After five waits: 2 − 5 = −3. P1 and P2 go on; <b>P3, P4, P5 are blocked</b> (3 processes). After the signal: −3 + 1 = <b>−2</b>, which is ≤ 0, so P3 is woken up. P4 and P5 still wait.</p></div>
+<p>wait() and signal() must themselves be atomic. On a single processor we can inhibit interrupts during them. On a multiprocessor spinlocks are used.</p>
+<h3>3.5.3 Deadlocks, starvation and priority inversion</h3>
+<p>Two or more processes are in a <b>deadlock</b> when each is waiting for an event that can be caused only by one of the waiting processes. Let S and Q be semaphores set to 1:</p>
+<pre>/* P0 */            /* P1 */
+wait(S);            wait(Q);
+wait(Q);            wait(S);
+  ...                 ...
+signal(S);          signal(Q);
+signal(Q);          signal(S);</pre>
+<p>If P0 executes wait(S) and then P1 executes wait(Q), P0 waits for Q and P1 waits for S. They are <b>deadlocked</b>. The cure is to use the same order in both processes.</p>
+<p><b>Indefinite blocking (starvation):</b> processes wait indefinitely in the semaphore. It may occur if the list is served in LIFO order.</p>
+<p><b>Priority inversion:</b> a high-priority process waits for a lock held by a low-priority process, which is itself preempted by a medium-priority process. The solution is the <b>priority-inheritance protocol</b>: the process that holds the resource inherits the higher priority until it has finished with the resource.</p>
+<h2 id="s6">3.6 Classical Problems of Synchronization</h2>
+<h3>3.6.1 The bounded-buffer problem</h3>
+<p>The pool has n buffers, each able to hold one item. Three semaphores are used:</p>
+<ul><li><b>mutex</b> = 1: mutual exclusion for access to the buffer pool;</li><li><b>empty</b> = n: number of empty buffers;</li><li><b>full</b> = 0: number of full buffers.</li></ul>
+<pre>/* producer */                     /* consumer */
+do {                               do {
+  /* produce an item */              wait(full);
+  wait(empty);                       wait(mutex);
+  wait(mutex);                       /* remove an item from the buffer */
+  /* add the item to the buffer */   signal(mutex);
+  signal(mutex);                     signal(empty);
+  signal(full);                      /* consume the item */
+} while (TRUE);                    } while (TRUE);</pre>
+<p>The producer produces full buffers for the consumer, and the consumer produces empty buffers for the producer.</p>
+<div class="bx tip"><p class="bt">Example 5 (wrong order of the waits)</p><p>What can happen if the producer executes <code>wait(mutex)</code> before <code>wait(empty)</code>?</p><p>Suppose the buffer is full (empty = 0). The producer takes mutex and then waits for empty. The consumer executes wait(full) and then waits for mutex, which the producer holds. Neither can go on: <b>deadlock</b>. The order of the signal operations does not matter for correctness.</p></div>
+<p><b>C program with POSIX threads and semaphores</b></p>
+<pre>#include &lt;pthread.h&gt;
+#include &lt;semaphore.h&gt;
+#include &lt;stdio.h&gt;
+#define N 5                               /* size of the buffer */
+#define ITEMS 10                          /* items to produce */
+int buffer[N], in = 0, out = 0;
+sem_t empty, full;
+pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
+void *producer(void *arg)
+{
+    for (int i = 1; i &lt;= ITEMS; i++) {
+        sem_wait(&amp;empty);
+        pthread_mutex_lock(&amp;mutex);
+        buffer[in] = i;
+        printf("Produced %d at %d\n", i, in);
+        in = (in + 1) % N;
+        pthread_mutex_unlock(&amp;mutex);
+        sem_post(&amp;full);
+    }
+    return NULL;
+}
+void *consumer(void *arg)
+{
+    for (int i = 1; i &lt;= ITEMS; i++) {
+        sem_wait(&amp;full);
+        pthread_mutex_lock(&amp;mutex);
+        printf("Consumed %d from %d\n", buffer[out], out);
+        out = (out + 1) % N;
+        pthread_mutex_unlock(&amp;mutex);
+        sem_post(&amp;empty);
+    }
+    return NULL;
+}
+int main(void)
+{
+    pthread_t p, c;
+    sem_init(&amp;empty, 0, N);
+    sem_init(&amp;full, 0, 0);
+    pthread_create(&amp;p, NULL, producer, NULL);
+    pthread_create(&amp;c, NULL, consumer, NULL);
+    pthread_join(p, NULL);
+    pthread_join(c, NULL);
+    return 0;                             /* compile with: gcc file.c -pthread */
+}</pre>
+<h3>3.6.2 The readers-writers problem</h3>
+<p>A database is shared among several processes. <b>Readers</b> only read it. <b>Writers</b> update it. Several readers may read at the same time, but a <b>writer must have exclusive access</b>.</p>
+<ul><li><b>First readers-writers problem:</b> no reader is kept waiting unless a writer has already obtained permission. Writers may starve.</li><li><b>Second readers-writers problem:</b> once a writer is ready, it writes as soon as possible. Readers may starve.</li></ul>
+<p><b>Solution to the first problem.</b> The shared data are:</p>
+<ul><li>semaphore <b>wrt</b> = 1: mutual exclusion for writers, also used by the first and the last reader;</li><li>semaphore <b>mutex</b> = 1: protects readcount;</li><li><code>int readcount = 0</code>: number of processes reading.</li></ul>
+<pre>/* writer */                       /* reader */
+do {                               do {
+  wait(wrt);                         wait(mutex);
+  /* writing is performed */         readcount++;
+  signal(wrt);                       if (readcount == 1)
+} while (TRUE);                          wait(wrt);
+                                     signal(mutex);
+                                     /* reading is performed */
+                                     wait(mutex);
+                                     readcount--;
+                                     if (readcount == 0)
+                                         signal(wrt);
+                                     signal(mutex);
+                                   } while (TRUE);</pre>
+<p>If a writer is in the critical section and n readers are waiting, <b>one reader is queued on wrt and n − 1 readers on mutex</b>. When a writer executes signal(wrt), either the waiting readers or a single waiting writer may go on; the scheduler chooses.</p>
+<div class="bx tip"><p class="bt">Example 6 (readers and writers)</p><p>A writer is writing. Then 4 readers arrive. How many wait on wrt and how many on mutex? What happens after the writer leaves?</p><p>1 reader waits on wrt and 3 on mutex. After signal(wrt), and if the reader is chosen, it goes on and executes signal(mutex). The other three enter one after another, and all 4 read together.</p></div>
+<p><b>Reader-writer locks</b> are provided by some systems. A process asks for the lock in read or write mode. They are most useful when it is easy to know which processes only read, and when there are more readers than writers.</p>
+<h3>3.6.3 The dining-philosophers problem</h3>
+<p>Five philosophers spend their lives thinking and eating. They sit at a circular table with a bowl of rice in the centre and <b>five single chopsticks</b>. When a philosopher gets hungry, she tries to pick up the two chopsticks closest to her, <b>one at a time</b>. She cannot take one that is in the hand of a neighbour. When she has both, she eats, puts them down and starts thinking again.</p>
+<figure><svg viewBox="0 0 493.3 188.2" role="img" aria-label="The dining philosophers" font-family="Verdana,DejaVu Sans,sans-serif"><circle cx="246.6" cy="100" r="44.5" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="246.6" cy="100" r="12.1" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="240.6" y="102.6" font-size="6.6" fill="#1d1d1f">rice</text><circle cx="246.6" cy="33.2" r="13.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="241.3" y="35.8" font-size="7.4" fill="#1d1d1f" font-weight="700">P0</text><path d="M258.6 83.6L270.4 67.2" fill="none" stroke="#c0392b" stroke-width="1.2"/><text x="276.1" y="56.8" font-size="6.6" fill="#1d1d1f">c0</text><circle cx="183.1" cy="79.3" r="13.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="177.8" y="82" font-size="7.4" fill="#1d1d1f" font-weight="700">P1</text><path d="M234.7 83.6L222.9 67.2" fill="none" stroke="#c0392b" stroke-width="1.2"/><text x="209.5" y="56.8" font-size="6.6" fill="#1d1d1f">c1</text><circle cx="207.4" cy="154" r="13.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="202.1" y="156.6" font-size="7.4" fill="#1d1d1f" font-weight="700">P2</text><path d="M227.4 106.2L208.2 112.5" fill="none" stroke="#c0392b" stroke-width="1.2"/><text x="188.9" y="120.1" font-size="6.6" fill="#1d1d1f">c2</text><circle cx="285.9" cy="154" r="13.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="280.5" y="156.6" font-size="7.4" fill="#1d1d1f" font-weight="700">P3</text><path d="M246.6 120.2L246.6 140.4" fill="none" stroke="#c0392b" stroke-width="1.2"/><text x="242.8" y="159.2" font-size="6.6" fill="#1d1d1f">c3</text><circle cx="310.2" cy="79.3" r="13.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="304.8" y="82" font-size="7.4" fill="#1d1d1f" font-weight="700">P4</text><path d="M265.9 106.2L285.1 112.5" fill="none" stroke="#c0392b" stroke-width="1.2"/><text x="296.7" y="120.1" font-size="6.6" fill="#1d1d1f">c4</text><text x="347.8" y="88.4" font-size="7.2" fill="#1d1d1f">P0 to P4: philosophers</text><text x="347.8" y="104.6" font-size="7.2" fill="#1d1d1f">c0 to c4: chopsticks (red)</text></svg><figcaption>Figure 3.4 The dining philosophers</figcaption></figure>
+<p>It is an example of a large class of problems: allocate several resources among several processes in a <b>deadlock-free and starvation-free</b> manner. Each chopstick is a semaphore: <code>semaphore chopstick[5];</code> all initialized to 1.</p>
+<pre>/* philosopher i */
+do {
+    wait(chopstick[i]);
+    wait(chopstick[(i + 1) % 5]);
+    /* eat */
+    signal(chopstick[i]);
+    signal(chopstick[(i + 1) % 5]);
+    /* think */
+} while (TRUE);</pre>
+<p>No two neighbours eat at the same time, but a <b>deadlock is possible</b>: all five become hungry at once and each takes her left chopstick. Every chopstick is then 0, and all wait for ever.</p>
+<p><b>Remedies:</b></p>
+<ol><li>Allow at most <b>four philosophers</b> to sit at the table at the same time.</li><li>Allow a philosopher to pick up her chopsticks <b>only if both are available</b> (in a critical section).</li><li>Use an <b>asymmetric solution</b>: an odd philosopher picks up first the left and then the right chopstick; an even philosopher picks up first the right and then the left.</li></ol>
+<p>A deadlock-free solution does not necessarily remove the possibility of starvation.</p>
+<h2 id="s7">3.7 Deadlocks: System Model</h2>
+<p>A process requests resources. If they are not available, it enters a waiting state. Sometimes a waiting process can <b>never again change state</b>, because the resources it has requested are held by other waiting processes. This is a <b>deadlock</b>.</p>
+<p>A system has a finite number of <b>resources</b> of several <b>types</b>: memory space, CPU cycles, files, I/O devices. Each type has some number of identical <b>instances</b>. If a system has two CPUs, the resource type CPU has two instances.</p>
+<p>A process uses a resource in this sequence:</p>
+<ol><li><b>Request:</b> if the request cannot be granted at once, the process must wait.</li><li><b>Use:</b> the process operates on the resource, for example prints on the printer.</li><li><b>Release:</b> the process releases the resource.</li></ol>
+<p>Request and release are system calls: request() and release() of a device, open() and close() of a file, allocate() and free() of memory.</p>
+<div class="bx tip"><p class="bt">Example 7 (a deadlock)</p><p>A system has one printer and one DVD drive. Process P1 holds the DVD drive and P2 holds the printer. P1 requests the printer and P2 requests the DVD drive. A <b>deadlock</b> occurs: each waits for a device held by the other.</p></div>
+<h2 id="s8">3.8 Deadlock Characterization</h2>
+<h3>3.8.1 Necessary conditions</h3>
+<p>A deadlock can arise only if these <b>four conditions hold at the same time</b>:</p>
+<ol><li><b>Mutual exclusion:</b> at least one resource is held in a nonsharable mode. Only one process at a time can use it.</li><li><b>Hold and wait:</b> a process holds at least one resource and waits for more resources held by other processes.</li><li><b>No preemption:</b> a resource can be released only voluntarily by the process that holds it.</li><li><b>Circular wait:</b> there is a set {P<sub>0</sub>, P<sub>1</sub>, ..., P<sub>n</sub>} of waiting processes such that P<sub>0</sub> waits for a resource held by P<sub>1</sub>, P<sub>1</sub> for one held by P<sub>2</sub>, ..., and P<sub>n</sub> for one held by P<sub>0</sub>.</li></ol>
+<h3>3.8.2 Resource-allocation graph</h3>
+<p>A deadlock can be described by a directed graph.</p>
+<ul><li><b>Vertices:</b> processes P = {P1, P2, ...} drawn as <b>circles</b>, and resource types R = {R1, R2, ...} drawn as <b>rectangles</b>. Each instance is a <b>dot</b> in the rectangle.</li><li><b>Request edge</b> P<sub>i</sub> → R<sub>j</sub>: the process has requested an instance and is waiting.</li><li><b>Assignment edge</b> R<sub>j</sub> → P<sub>i</sub>: an instance has been allocated to the process. It starts from a dot.</li></ul>
+<figure><svg viewBox="0 0 493.3 164.1" role="img" aria-label="Resource-allocation graphs: (a) no deadlock, (b) with a deadlock" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M73.7 42.3L108.1 42.3L108.1 20.1L73.7 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="61.2" y="33.8" font-size="7.2" fill="#1d1d1f" font-weight="700">R1</text><circle cx="90.9" cy="31.2" r="1.4" fill="#1d1d1f"/><path d="M154.6 42.3L189 42.3L189 20.1L154.6 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="192.7" y="33.8" font-size="7.2" fill="#1d1d1f" font-weight="700">R3</text><circle cx="171.8" cy="31.2" r="1.4" fill="#1d1d1f"/><path d="M73.7 125.3L108.1 125.3L108.1 103L73.7 103Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="61.2" y="116.8" font-size="7.2" fill="#1d1d1f" font-weight="700">R2</text><circle cx="90.9" cy="109.6" r="1.4" fill="#1d1d1f"/><circle cx="90.9" cy="118.7" r="1.4" fill="#1d1d1f"/><path d="M184.9 128.3L219.3 128.3L219.3 100L184.9 100Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="172.5" y="116.8" font-size="7.2" fill="#1d1d1f" font-weight="700">R4</text><circle cx="202.1" cy="106" r="1.4" fill="#1d1d1f"/><circle cx="202.1" cy="114.1" r="1.4" fill="#1d1d1f"/><circle cx="202.1" cy="122.2" r="1.4" fill="#1d1d1f"/><circle cx="50.4" cy="71.7" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="45.1" y="74.3" font-size="7.4" fill="#1d1d1f" font-weight="700">P1</text><circle cx="131.3" cy="71.7" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="126" y="74.3" font-size="7.4" fill="#1d1d1f" font-weight="700">P2</text><circle cx="212.2" cy="71.7" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="206.9" y="74.3" font-size="7.4" fill="#1d1d1f" font-weight="700">P3</text><path d="M57.5 61.5L76.7 43.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M76.7 43.3L73 44.7L75.1 47Z" fill="#1f3a5f"/><path d="M92.9 32.2L123.2 61.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M123.2 61.5L121.7 57.9L119.5 60.1Z" fill="#1f3a5f"/><path d="M138.4 61.5L157.6 43.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M157.6 43.3L153.9 44.7L156 47Z" fill="#1f3a5f"/><path d="M173.8 32.2L204.2 61.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M204.2 61.5L202.6 57.9L200.4 60.1Z" fill="#1f3a5f"/><path d="M89.9 110.1L57.5 81.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M57.5 81.8L59.2 85.4L61.3 83Z" fill="#1f3a5f"/><path d="M91.9 118.2L125.3 81.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M125.3 81.8L121.6 83.4L123.9 85.5Z" fill="#1f3a5f"/><path d="M306.3 42.3L340.7 42.3L340.7 20.1L306.3 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="293.9" y="33.8" font-size="7.2" fill="#1d1d1f" font-weight="700">R1</text><circle cx="323.5" cy="31.2" r="1.4" fill="#1d1d1f"/><path d="M387.2 42.3L421.6 42.3L421.6 20.1L387.2 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="425.3" y="33.8" font-size="7.2" fill="#1d1d1f" font-weight="700">R3</text><circle cx="404.4" cy="31.2" r="1.4" fill="#1d1d1f"/><path d="M306.3 125.3L340.7 125.3L340.7 103L306.3 103Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="293.9" y="116.8" font-size="7.2" fill="#1d1d1f" font-weight="700">R2</text><circle cx="323.5" cy="109.6" r="1.4" fill="#1d1d1f"/><circle cx="323.5" cy="118.7" r="1.4" fill="#1d1d1f"/><path d="M417.6 128.3L452 128.3L452 100L417.6 100Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="405.1" y="116.8" font-size="7.2" fill="#1d1d1f" font-weight="700">R4</text><circle cx="434.8" cy="106" r="1.4" fill="#1d1d1f"/><circle cx="434.8" cy="114.1" r="1.4" fill="#1d1d1f"/><circle cx="434.8" cy="122.2" r="1.4" fill="#1d1d1f"/><circle cx="283.1" cy="71.7" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="277.7" y="74.3" font-size="7.4" fill="#1d1d1f" font-weight="700">P1</text><circle cx="364" cy="71.7" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="358.6" y="74.3" font-size="7.4" fill="#1d1d1f" font-weight="700">P2</text><circle cx="444.9" cy="71.7" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="439.5" y="74.3" font-size="7.4" fill="#1d1d1f" font-weight="700">P3</text><path d="M290.1 61.5L309.3 43.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M309.3 43.3L305.6 44.7L307.7 47Z" fill="#1f3a5f"/><path d="M325.5 32.2L355.9 61.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M355.9 61.5L354.3 57.9L352.1 60.1Z" fill="#1f3a5f"/><path d="M371 61.5L390.3 43.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M390.3 43.3L386.5 44.7L388.7 47Z" fill="#1f3a5f"/><path d="M406.4 32.2L436.8 61.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M436.8 61.5L435.2 57.9L433.1 60.1Z" fill="#1f3a5f"/><path d="M322.5 110.1L290.1 81.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M290.1 81.8L291.9 85.4L293.9 83Z" fill="#1f3a5f"/><path d="M324.5 118.2L357.9 81.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M357.9 81.8L354.3 83.4L356.6 85.5Z" fill="#1f3a5f"/><path d="M435.8 79.7L341.7 110.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M341.7 110.1L345.7 110.4L344.7 107.5Z" fill="#c0392b"/><text x="118.8" y="143.1" font-size="7.4" fill="#1d1d1f" font-weight="700">(a)</text><text x="351.3" y="143.1" font-size="7.4" fill="#1d1d1f" font-weight="700">(b)</text></svg><figcaption>Figure 3.5 Resource-allocation graphs: (a) no deadlock, (b) with a deadlock</figcaption></figure>
+<p>In graph (a): P1 holds R2 and waits for R1; P2 holds R1 and R2 and waits for R3; P3 holds R3. There is no cycle, so there is no deadlock. In graph (b), P3 also requests R2. Now there are two cycles: P1 → R1 → P2 → R3 → P3 → R2 → P1 and P2 → R3 → P3 → R2 → P2. <b>P1, P2 and P3 are deadlocked.</b></p>
+<p><b>Rules</b></p>
+<ul><li>If the graph has <b>no cycle</b>, no process is deadlocked.</li><li>If the graph has a cycle and each resource type has <b>only one instance</b>, there <b>is</b> a deadlock.</li><li>If the graph has a cycle and a type has <b>several instances</b>, there <b>may or may not</b> be a deadlock.</li></ul>
+<figure><svg viewBox="0 0 493.3 156.5" role="img" aria-label="A graph with a cycle but no deadlock" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M178.9 62.6L213.3 62.6L213.3 36.3L178.9 36.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="164.4" y="48" font-size="7.2" fill="#1d1d1f" font-weight="700">R1</text><circle cx="196.1" cy="44.3" r="1.4" fill="#1d1d1f"/><circle cx="196.1" cy="54.5" r="1.4" fill="#1d1d1f"/><path d="M178.9 127.3L213.3 127.3L213.3 101L178.9 101Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="164.4" y="120.8" font-size="7.2" fill="#1d1d1f" font-weight="700">R2</text><circle cx="196.1" cy="109.1" r="1.4" fill="#1d1d1f"/><circle cx="196.1" cy="119.2" r="1.4" fill="#1d1d1f"/><circle cx="125.3" cy="81.8" r="13.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="119.9" y="84.4" font-size="7.4" fill="#1d1d1f" font-weight="700">P1</text><circle cx="277" cy="33.2" r="13.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="271.6" y="35.8" font-size="7.4" fill="#1d1d1f" font-weight="700">P2</text><circle cx="277" cy="75.7" r="13.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="271.6" y="78.3" font-size="7.4" fill="#1d1d1f" font-weight="700">P3</text><circle cx="277" cy="122.2" r="13.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="271.6" y="124.9" font-size="7.4" fill="#1d1d1f" font-weight="700">P4</text><path d="M136.4 74.7L177.9 55.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M177.9 55.5L173.9 55.6L175.2 58.4Z" fill="#1f3a5f"/><path d="M197.1 44.3L263.8 35.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M263.8 35.2L260 34.2L260.4 37.3Z" fill="#1f3a5f"/><path d="M197.1 54.5L263.8 72.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M263.8 72.7L260.7 70.2L259.9 73.2Z" fill="#1f3a5f"/><path d="M265.9 82.8L214.3 106" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M214.3 106L218.3 105.9L217 103.1Z" fill="#1f3a5f"/><path d="M195.1 109.1L137.4 87.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M137.4 87.8L140.3 90.6L141.4 87.6Z" fill="#1f3a5f"/><path d="M197.1 119.2L263.8 122.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M263.8 122.2L260.2 120.5L260.1 123.6Z" fill="#1f3a5f"/><text x="307.3" y="64.2" font-size="7.2" fill="#1d1d1f">cycle: P1, R1, P3, R2, P1</text><text x="307.3" y="80.4" font-size="7.2" fill="#1d1d1f">P2 or P4 can finish and</text><text x="307.3" y="92.5" font-size="7.2" fill="#1d1d1f">release an instance</text></svg><figcaption>Figure 3.6 A graph with a cycle but no deadlock</figcaption></figure>
+<p>Here is the cycle P1 → R1 → P3 → R2 → P1, but <b>no deadlock</b>. P4 may release its instance of R2, and it can be given to P3. This breaks the cycle.</p>
+<h2 id="s9">3.9 Methods for Handling Deadlocks</h2>
+<ol><li>Use a protocol to <b>prevent or avoid</b> deadlocks, so that the system never enters a deadlock state.</li><li>Allow the system to enter a deadlock state, <b>detect it and recover</b>.</li><li><b>Ignore the problem</b> and pretend that deadlocks never occur. Most operating systems, including UNIX and Windows, do this, because deadlocks are rare and the other methods are expensive. (This is also called the ostrich algorithm.)</li></ol>
+<div class="tw"><table><thead><tr><th>Deadlock prevention</th><th>Deadlock avoidance</th></tr></thead><tbody><tr><td>Makes sure that at least one of the four necessary conditions cannot hold</td><td>Uses information given <b>in advance</b> about the resources a process will need, and decides for each request if it must wait</td></tr><tr><td>Limits how requests can be made</td><td>Needs the maximum needs of every process</td></tr><tr><td>Low device use and throughput</td><td>Better use of resources, but the check costs time</td></tr></tbody></table></div>
+<h2 id="s10">3.10 Deadlock Prevention</h2>
+<p><b>1. Mutual exclusion.</b> Sharable resources, such as read-only files, do not need it. But some resources are nonsharable by nature (a printer), so we <b>cannot in general</b> deny this condition.</p>
+<p><b>2. Hold and wait.</b> Whenever a process requests a resource, it must hold no other. There are two protocols:</p>
+<ul><li>each process must request and be allocated <b>all its resources before it begins</b> execution;</li><li>a process may request resources <b>only when it has none</b>. It must release all it holds before asking for more.</li></ul>
+<p>Disadvantages: <b>low resource utilization</b> and possible <b>starvation</b>.</p>
+<p><b>3. No preemption.</b> If a process that holds some resources requests another that cannot be allocated immediately, <b>all the resources it holds are preempted</b> (released). It restarts only when it can get back its old resources and the new ones. This works for resources whose state can be saved and restored easily, such as CPU registers and memory. It does not work for printers.</p>
+<p><b>4. Circular wait.</b> Impose a <b>total ordering</b> of all resource types, and make each process request resources in an <b>increasing order</b> of enumeration. Let F(R) be the number given to R. A process that holds R<sub>i</sub> can request R<sub>j</sub> only if <b>F(R<sub>j</sub>) &gt; F(R<sub>i</sub>)</b>.</p>
+<p><i>Proof:</i> in a circular wait, F(R<sub>0</sub>) &lt; F(R<sub>1</sub>) &lt; ... &lt; F(R<sub>n</sub>) &lt; F(R<sub>0</sub>). This means F(R<sub>0</sub>) &lt; F(R<sub>0</sub>), which is impossible.</p>
+<div class="bx tip"><p class="bt">Example 8 (ordering of resources)</p><p>F(tape drive) = 1, F(disk drive) = 5, F(printer) = 12. (a) A process holds the tape drive and wants the printer. (b) A process holds the printer and wants the disk drive. Which request is allowed?</p><p>(a) 12 &gt; 1: <b>allowed</b>. (b) 5 &lt; 12: <b>not allowed</b>. The process must first release the printer, then request the disk drive and the printer in this order.</p></div>
+<h2 id="s11">3.11 Deadlock Avoidance</h2>
+<p>Each process declares the <b>maximum number</b> of resources of each type that it may need. The algorithm examines the <b>resource-allocation state</b> (available, allocated and maximum resources) dynamically, so that a circular wait can never exist.</p>
+<h3>3.11.1 Safe state</h3>
+<p>A state is <b>safe</b> if the system can allocate resources to each process (up to its maximum) in some order and still avoid a deadlock. A <b>safe sequence</b> &lt;P<sub>1</sub>, P<sub>2</sub>, ..., P<sub>n</sub>&gt; is one in which the needs of each P<sub>i</sub> can be satisfied by the available resources plus the resources held by all P<sub>j</sub> with j &lt; i.</p>
+<ul><li>A safe state is <b>not a deadlocked state</b>.</li><li>A deadlocked state is an <b>unsafe state</b>.</li><li>Not all unsafe states are deadlocks. An unsafe state <b>may lead</b> to a deadlock.</li></ul>
+<figure><svg viewBox="0 0 493.3 146.3" role="img" aria-label="Safe, unsafe and deadlocked state spaces" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M79.7 125.3L413.5 125.3L413.5 20.1L79.7 20.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="141.2" y="75.3" font-size="8" fill="#1d1d1f" font-weight="700">safe states</text><path d="M265.9 121.2L409.5 121.2L409.5 24.1L265.9 24.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="309" y="42.9" font-size="7.6" fill="#1d1d1f" font-weight="700">unsafe states</text><path d="M299.2 111.1L396.3 111.1L396.3 70.6L299.2 70.6Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="328.7" y="93.6" font-size="7.6" fill="#1d1d1f" font-weight="700">deadlock</text></svg><figcaption>Figure 3.7 Safe, unsafe and deadlocked state spaces</figcaption></figure>
+<div class="bx tip"><p class="bt">Example 9 (safe and unsafe states, one resource type)</p><p>A system has 15 units of a resource.</p><div class="tw"><table><thead><tr><th>Process</th><th>Maximum need</th><th>Holds now</th><th>Still needs</th></tr></thead><tbody><tr><td>P0</td><td>13</td><td>6</td><td>7</td></tr><tr><td>P1</td><td>5</td><td>2</td><td>3</td></tr><tr><td>P2</td><td>9</td><td>3</td><td>6</td></tr></tbody></table></div><p><b>Is the state safe?</b> Held: 6 + 2 + 3 = 11, so 4 are free. P1 needs 3 ≤ 4: it runs and returns its units, free = 4 + 2 = 6. P2 needs 6 ≤ 6: free = 6 + 3 = 9. P0 needs 7 ≤ 9. The state is <b>safe</b> with the sequence <b>&lt;P1, P2, P0&gt;</b>.</p><p><b>Now P0 asks for one more unit. Should it get it?</b> P0 would hold 7 and need 6, and 3 would be free. P1 needs 3 ≤ 3: free = 3 + 2 = 5. P0 needs 6 and P2 needs 6, but only 5 are free. The state would be <b>unsafe</b>, so P0 must wait.</p></div>
+<h3>3.11.2 Resource-allocation-graph algorithm</h3>
+<p>It is used when each resource type has <b>only one instance</b>. A new type of edge, the <b>claim edge</b> P<sub>i</sub> ⇢ R<sub>j</sub> (dashed line), shows that P<sub>i</sub> may request R<sub>j</sub> in the future. When the process requests the resource, the claim edge becomes a request edge. When the resource is released, the assignment edge becomes a claim edge again.</p>
+<p>A request is granted only if changing the request edge into an assignment edge <b>does not form a cycle</b> in the graph. If there would be a cycle, the state would be unsafe and the process must wait. An algorithm to detect a cycle needs an order of n<sup>2</sup> operations, where n is the number of processes.</p>
+<figure><svg viewBox="0 0 493.3 130.2" role="img" aria-label="Resource-allocation graph for deadlock avoidance (claim edges dashed)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M175.8 40.3L216.3 40.3L216.3 20.1L175.8 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="190.7" y="32.8" font-size="7.2" fill="#1d1d1f" font-weight="700">R1</text><path d="M175.8 109.1L216.3 109.1L216.3 88.8L175.8 88.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="190.7" y="101.6" font-size="7.2" fill="#1d1d1f" font-weight="700">R2</text><circle cx="135.4" cy="64.6" r="13.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="130" y="67.2" font-size="7.4" fill="#1d1d1f" font-weight="700">P1</text><circle cx="256.8" cy="64.6" r="13.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="251.4" y="67.2" font-size="7.4" fill="#1d1d1f" font-weight="700">P2</text><path d="M178.9 41.3L146.5 56.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M146.5 56.5L150.5 56.3L149.2 53.5Z" fill="#1f3a5f"/><path d="M245.6 56.5L213.3 41.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M213.3 41.3L215.9 44.3L217.3 41.5Z" fill="#1f3a5f"/><path d="M146.5 72.7L177.9 86.8" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M173.8 85.1L178.9 87.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M178.9 87.4L176.2 84.5L174.9 87.3Z" fill="#1f3a5f"/><path d="M245.6 72.7L214.3 86.8" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M218.3 85.1L213.3 87.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M213.3 87.4L217.3 87.3L216 84.5Z" fill="#1f3a5f"/><path d="M297.2 36.3L317.4 36.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="323.5" y="38.9" font-size="7.2" fill="#1d1d1f">R1 is assigned to P1</text><path d="M297.2 52.4L317.4 52.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="323.5" y="55.1" font-size="7.2" fill="#1d1d1f">P2 requests R1</text><path d="M297.2 68.6L317.4 68.6" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="323.5" y="71.2" font-size="7.2" fill="#1d1d1f">P1 may request R2 (claim edge)</text><path d="M297.2 84.8L317.4 84.8" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="323.5" y="87.4" font-size="7.2" fill="#1d1d1f">P2 may request R2 (claim edge)</text></svg><figcaption>Figure 3.8 Resource-allocation graph for deadlock avoidance (claim edges dashed)</figcaption></figure>
+<p>Here R2 is free, but it must not be given to P2: then the cycle P1 → R2 → P2 → R1 → P1 would appear.</p>
+<h3>3.11.3 Banker's algorithm</h3>
+<p>It is used when resource types have <b>several instances</b>. The name comes from a bank that never gives out its cash in such a way that it could not satisfy the needs of all its customers. For n processes and m resource types the data structures are:</p>
+<ul><li><b>Available[m]:</b> number of available instances of each type.</li><li><b>Max[n][m]:</b> maximum demand of each process.</li><li><b>Allocation[n][m]:</b> number of instances now allocated to each process.</li><li><b>Need[n][m]:</b> remaining need: <b>Need = Max − Allocation</b>.</li></ul>
+<p><b>Safety algorithm</b> (finds out whether a state is safe)</p>
+<ol><li>Let Work = Available and Finish[i] = false for all i.</li><li>Find an i such that Finish[i] == false and Need<sub>i</sub> ≤ Work. If there is none, go to step 4.</li><li>Work = Work + Allocation<sub>i</sub>; Finish[i] = true; go to step 2.</li><li>If Finish[i] == true for all i, the system is in a <b>safe state</b>.</li></ol>
+<p>It may need an order of m × n<sup>2</sup> operations.</p>
+<p><b>Resource-request algorithm</b> (Request<sub>i</sub> is the request of process P<sub>i</sub>)</p>
+<ol><li>If Request<sub>i</sub> ≤ Need<sub>i</sub>, go to step 2. Otherwise raise an error: the process has exceeded its maximum claim.</li><li>If Request<sub>i</sub> ≤ Available, go to step 3. Otherwise P<sub>i</sub> must wait.</li><li>Pretend to allocate: Available = Available − Request<sub>i</sub>; Allocation<sub>i</sub> = Allocation<sub>i</sub> + Request<sub>i</sub>; Need<sub>i</sub> = Need<sub>i</sub> − Request<sub>i</sub>.</li><li>If the new state is <b>safe</b>, the resources are allocated. If it is <b>unsafe</b>, P<sub>i</sub> must wait and the old state is restored.</li></ol>
+<div class="bx tip"><p class="bt">Example 10 (banker's algorithm, a typical exam problem)</p><div class="tw"><table><thead><tr><th>Process</th><th>Allocation A B C</th><th>Max A B C</th><th>Available A B C</th></tr></thead><tbody><tr><td>P0</td><td>1 0 2</td><td>6 4 3</td><td>2 2 1</td></tr><tr><td>P1</td><td>2 1 1</td><td>3 2 2</td><td></td></tr><tr><td>P2</td><td>3 0 2</td><td>8 1 3</td><td></td></tr><tr><td>P3</td><td>1 1 0</td><td>3 2 1</td><td></td></tr><tr><td>P4</td><td>0 1 1</td><td>4 3 4</td><td></td></tr></tbody></table></div><p>(a) Find the Need matrix. (b) Is the system safe? (c) Can the request (1, 0, 1) of P1 be granted at once? (d) After (c), can the request (0, 2, 0) of P0 be granted?</p><p><b>(a) Need = Max − Allocation</b></p><div class="tw"><table><thead><tr><th>Process</th><th>P0</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th></tr></thead><tbody><tr><td>Need A B C</td><td>5 4 1</td><td>1 1 1</td><td>5 1 1</td><td>2 1 1</td><td>4 2 3</td></tr></tbody></table></div></div>
+<p><b>(b) Safety algorithm.</b> Work = Available = (2, 2, 1).</p>
+<div class="tw"><table><thead><tr><th>Step</th><th>Process</th><th>Need ≤ Work?</th><th>New Work = Work + Allocation</th></tr></thead><tbody><tr><td>1</td><td>P0</td><td>(5, 4, 1) ≤ (2, 2, 1): no</td><td></td></tr><tr><td>2</td><td>P1</td><td>(1, 1, 1) ≤ (2, 2, 1): <b>yes</b></td><td>(4, 3, 2)</td></tr><tr><td>3</td><td>P2</td><td>(5, 1, 1) ≤ (4, 3, 2): no</td><td></td></tr><tr><td>4</td><td>P3</td><td>(2, 1, 1) ≤ (4, 3, 2): <b>yes</b></td><td>(5, 4, 2)</td></tr><tr><td>5</td><td>P4</td><td>(4, 2, 3) ≤ (5, 4, 2): no (C)</td><td></td></tr><tr><td>6</td><td>P0</td><td>(5, 4, 1) ≤ (5, 4, 2): <b>yes</b></td><td>(6, 4, 4)</td></tr><tr><td>7</td><td>P2</td><td>(5, 1, 1) ≤ (6, 4, 4): <b>yes</b></td><td>(9, 4, 6)</td></tr><tr><td>8</td><td>P4</td><td>(4, 2, 3) ≤ (9, 4, 6): <b>yes</b></td><td>(9, 5, 7)</td></tr></tbody></table></div>
+<p>All processes can finish. The state is <b>safe</b> with the sequence <b>&lt;P1, P3, P0, P2, P4&gt;</b>. (Check: the last Work (9, 5, 7) is the total number of instances.)</p>
+<p><b>(c) Request of P1 = (1, 0, 1).</b> It is ≤ Need (1, 1, 1) and ≤ Available (2, 2, 1). Pretend to allocate: Available = (1, 2, 0), Allocation of P1 = (3, 1, 2), Need of P1 = (0, 1, 0). Safety: P1 (0, 1, 0) ≤ (1, 2, 0), Work = (4, 3, 2); then P3, P0, P2, P4 as before. The state is safe with &lt;P1, P3, P0, P2, P4&gt;, so the request <b>is granted</b>.</p>
+<p><b>(d) Request of P0 = (0, 2, 0).</b> It is ≤ Need (5, 4, 1) and ≤ Available (1, 2, 0). Pretend: Available = (1, 0, 0). Now no process has Need ≤ (1, 0, 0): P1 needs 1 of B, P3 needs (2, 1, 1), and so on. The state would be <b>unsafe</b>, so the request <b>is not granted</b>, although the resources are available.</p>
+<p><b>C program: safety algorithm</b></p>
+<pre>#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, m, i, j, k, count = 0, alloc[10][10], max[10][10];
+    int need[10][10], work[10], finish[10] = {0}, seq[10];
+    printf("Number of processes and resource types: ");
+    scanf("%d %d", &amp;n, &amp;m);
+    printf("Allocation matrix:\n");
+    for (i = 0; i &lt; n; i++)
+        for (j = 0; j &lt; m; j++) scanf("%d", &amp;alloc[i][j]);
+    printf("Max matrix:\n");
+    for (i = 0; i &lt; n; i++)
+        for (j = 0; j &lt; m; j++) {
+            scanf("%d", &amp;max[i][j]);
+            need[i][j] = max[i][j] - alloc[i][j];
+        }
+    printf("Available: ");
+    for (j = 0; j &lt; m; j++) scanf("%d", &amp;work[j]);
+    for (k = 0; k &lt; n; k++)                  /* at most n rounds */
+        for (i = 0; i &lt; n; i++) {
+            if (finish[i]) continue;
+            for (j = 0; j &lt; m; j++)
+                if (need[i][j] &gt; work[j]) break;
+            if (j == m) {                    /* need &lt;= work */
+                for (j = 0; j &lt; m; j++) work[j] += alloc[i][j];
+                finish[i] = 1;
+                seq[count++] = i;
+            }
+        }
+    if (count &lt; n)
+        printf("Unsafe state\n");
+    else {
+        printf("Safe state. Sequence:");
+        for (i = 0; i &lt; n; i++) printf(" P%d", seq[i]);
+        printf("\n");
+    }
+    return 0;
+}</pre>
+<p>For the data of Example 10 it prints the sequence P1 P3 P0 P2 P4.</p>
+<h2 id="s12">3.12 Deadlock Detection</h2>
+<p>If neither prevention nor avoidance is used, the system must provide an algorithm that <b>finds out whether a deadlock has occurred</b> and an algorithm to <b>recover</b>.</p>
+<h3>3.12.1 Single instance of each resource type</h3>
+<p>Use a <b>wait-for graph</b>. It is obtained from the resource-allocation graph by removing the resource nodes. An edge <b>P<sub>i</sub> → P<sub>j</sub></b> means that P<sub>i</sub> waits for a resource held by P<sub>j</sub>. <b>A deadlock exists if and only if the wait-for graph has a cycle.</b> The system must maintain the graph and periodically search it for a cycle, which needs an order of n<sup>2</sup> operations.</p>
+<figure><svg viewBox="0 0 493.3 151" role="img" aria-label="A graph and its wait-for graph: P1, P2 and P3 are deadlocked, and P4 waits for P3" font-family="Verdana,DejaVu Sans,sans-serif"><circle cx="54.5" cy="46.4" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="49.1" y="49" font-size="7.4" fill="#1d1d1f" font-weight="700">P1</text><circle cx="135.4" cy="46.4" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="130" y="49" font-size="7.4" fill="#1d1d1f" font-weight="700">P2</text><circle cx="216.3" cy="46.4" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="211" y="49" font-size="7.4" fill="#1d1d1f" font-weight="700">P3</text><circle cx="216.3" cy="109.1" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="211" y="111.7" font-size="7.4" fill="#1d1d1f" font-weight="700">P4</text><path d="M82.8 54.5L107.1 54.5L107.1 38.3L82.8 38.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="89.8" y="48.8" font-size="6.8" fill="#1d1d1f" font-weight="700">R1</text><path d="M163.7 54.5L188 54.5L188 38.3L163.7 38.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="170.8" y="48.8" font-size="6.8" fill="#1d1d1f" font-weight="700">R2</text><path d="M123.2 101L147.5 101L147.5 84.8L123.2 84.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="130.3" y="95.3" font-size="6.8" fill="#1d1d1f" font-weight="700">R3</text><path d="M67.6 46.4L81.8 46.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M81.8 46.4L78.1 44.8L78.1 47.9Z" fill="#1f3a5f"/><path d="M108.1 46.4L122.2 46.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M122.2 46.4L118.5 44.8L118.5 47.9Z" fill="#1f3a5f"/><path d="M148.5 46.4L162.7 46.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M162.7 46.4L159 44.8L159 47.9Z" fill="#1f3a5f"/><path d="M189 46.4L203.1 46.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M203.1 46.4L199.5 44.8L199.5 47.9Z" fill="#1f3a5f"/><path d="M207.2 55.5L148.5 87.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M148.5 87.8L152.5 87.4L151 84.7Z" fill="#1f3a5f"/><path d="M122.2 87.8L63.6 55.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M63.6 55.5L66 58.6L67.5 55.9Z" fill="#1f3a5f"/><path d="M208.2 100L181.9 55.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M181.9 55.5L182.4 59.4L185.1 57.8Z" fill="#1f3a5f"/><circle cx="307.3" cy="46.4" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="302" y="49" font-size="7.4" fill="#1d1d1f" font-weight="700">P1</text><circle cx="368" cy="46.4" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="362.7" y="49" font-size="7.4" fill="#1d1d1f" font-weight="700">P2</text><circle cx="428.7" cy="46.4" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="423.4" y="49" font-size="7.4" fill="#1d1d1f" font-weight="700">P3</text><circle cx="428.7" cy="109.1" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="423.4" y="111.7" font-size="7.4" fill="#1d1d1f" font-weight="700">P4</text><path d="M320.5 46.4L354.9 46.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M354.9 46.4L351.2 44.8L351.2 47.9Z" fill="#1f3a5f"/><path d="M381.2 46.4L415.6 46.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M415.6 46.4L411.9 44.8L411.9 47.9Z" fill="#1f3a5f"/><path d="M428.7 95.9L428.7 59.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M428.7 59.5L427.1 63.2L430.3 63.2Z" fill="#1f3a5f"/><path d="M428.7 33.2L428.7 20.1L307.3 20.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M307.3 20.1L307.3 33.2" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M307.3 33.2L308.9 29.5L305.8 29.5Z" fill="#c0392b"/><text x="65.5" y="129.9" font-size="7.2" fill="#1d1d1f" font-weight="700">(a) resource-allocation graph</text><text x="326" y="129.9" font-size="7.2" fill="#1d1d1f" font-weight="700">(b) wait-for graph</text></svg><figcaption>Figure 3.9 A graph and its wait-for graph: P1, P2 and P3 are deadlocked, and P4 waits for P3</figcaption></figure>
+<h3>3.12.2 Several instances of a resource type</h3>
+<p>The data structures are <b>Available[m]</b>, <b>Allocation[n][m]</b> and <b>Request[n][m]</b> (the current request of each process).</p>
+<ol><li>Work = Available. For each i, Finish[i] = false if Allocation<sub>i</sub> ≠ 0, otherwise true.</li><li>Find an i with Finish[i] == false and <b>Request<sub>i</sub> ≤ Work</b>. If there is none, go to step 4.</li><li>Work = Work + Allocation<sub>i</sub>; Finish[i] = true; go to step 2.</li><li>If Finish[i] == false for some i, the system is <b>deadlocked</b>, and P<sub>i</sub> is one of the deadlocked processes.</li></ol>
+<div class="bx tip"><p class="bt">Example 11 (deadlock detection)</p><p>The resource types A, B, C have 6, 3 and 5 instances. Available = (0, 0, 0).</p><div class="tw"><table><thead><tr><th>Process</th><th>Allocation A B C</th><th>Request A B C</th></tr></thead><tbody><tr><td>P0</td><td>1 0 1</td><td>0 0 0</td></tr><tr><td>P1</td><td>2 1 0</td><td>2 0 2</td></tr><tr><td>P2</td><td>1 1 2</td><td>0 0 0</td></tr><tr><td>P3</td><td>1 0 1</td><td>1 1 0</td></tr><tr><td>P4</td><td>1 1 1</td><td>0 0 2</td></tr></tbody></table></div><p><b>Is there a deadlock?</b> Work = (0, 0, 0). P0: Work = (1, 0, 1). P1 needs (2, 0, 2): no. P2: Work = (2, 1, 3). P3: Work = (3, 1, 4). P4: Work = (4, 2, 5). P1: Work = (6, 3, 5). All finish in the order &lt;P0, P2, P3, P4, P1&gt;: <b>no deadlock</b>.</p><p><b>Now P2 makes the request (0, 1, 0).</b> P0 finishes: Work = (1, 0, 1). No other request can be satisfied: P1 needs 2 of A, P2 and P3 need 1 of B, P4 needs 2 of C. The processes <b>P1, P2, P3 and P4 are deadlocked</b>.</p></div>
+<p><b>When should the algorithm be used?</b> It depends on how often a deadlock is likely to occur and how many processes will be affected. It can be run for every request that cannot be granted immediately (costly), or at intervals, for example once per hour or when the CPU utilization drops below 40%.</p>
+<h2 id="s13">3.13 Recovery from Deadlock</h2>
+<p><b>1. Process termination</b></p>
+<ul><li><b>Abort all deadlocked processes.</b> This breaks the cycle, but at great expense: results of long computations are lost.</li><li><b>Abort one process at a time</b> until the cycle is eliminated. The detection algorithm must be run after each abort.</li></ul>
+<p>The process to abort is chosen by the lowest cost: its priority; how long it has computed and how much longer it needs; the resources it has used; the resources it still needs; how many processes must be terminated; interactive or batch.</p>
+<p><b>2. Resource preemption.</b> Resources are taken from some processes and given to others until the cycle is broken. Three issues must be addressed:</p>
+<ul><li><b>Selecting a victim:</b> which resources and which processes are to be preempted, at the minimum cost?</li><li><b>Rollback:</b> the process must return to some safe state and restart from there. The simplest is a <b>total rollback</b>: abort and restart it.</li><li><b>Starvation:</b> the same process must not always be picked as the victim. Include the <b>number of rollbacks</b> in the cost factor.</li></ul>
+<h2 id="s14">3.14 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>Name the three requirements of a critical-section solution.</b> Mutual exclusion, progress, bounded waiting.</li><li><b>A counting semaphore is 4. Then 6 wait and 3 signal operations are completed. What is the value?</b> 4 − 6 + 3 = 1.</li><li><b>The value of a semaphore with a waiting list is −5. What does it mean?</b> 5 processes are waiting.</li><li><b>What is the initial value of the semaphores empty and full for 8 buffers?</b> empty = 8, full = 0.</li><li><b>Each of 4 processes needs at most 3 units of one resource type. What is the smallest number of units for which no deadlock is possible?</b> 4 × (3 − 1) + 1 = 9. If each holds 2, one unit is left, and one process can finish.</li><li><b>11 units; P0, P1, P2 have the maximum 9, 4, 7 and hold 4, 2, 3. Is the state safe?</b> Free = 2. P1 needs 2: free 4. P2 needs 4: free 7. P0 needs 5. Safe: &lt;P1, P2, P0&gt;.</li><li><b>Which condition is removed by numbering the resources?</b> Circular wait.</li><li><b>A graph has a cycle and one instance per type. Is there a deadlock?</b> Yes, always.</li><li><b>What does a claim edge show?</b> That the process may request the resource in the future.</li><li><b>Which algorithm uses Request and which uses Need?</b> Detection uses Request; the banker's safety algorithm uses Need.</li></ol></div>
+<h2 id="s15">Quick Revision</h2>
+<div class="bx panel"><ul><li>Race condition: the result depends on the order of the accesses.</li><li>Critical section: mutual exclusion, progress, bounded waiting.</li><li>Peterson: flag[2] and turn, two processes. Hardware: TestAndSet, Swap.</li><li>Semaphore: wait() decreases, signal() increases. Binary for mutual exclusion, counting for resources.</li><li>Bounded buffer: mutex = 1, empty = n, full = 0.</li><li>Readers-writers: wrt, mutex, readcount. Dining philosophers: chopstick[5].</li><li>Deadlock conditions: mutual exclusion, hold and wait, no preemption, circular wait.</li><li>Prevention: deny one condition. Avoidance: safe state, claim edges, banker's algorithm.</li><li>Need = Max − Allocation. Unsafe does not always mean deadlock.</li><li>Detection: wait-for graph or Request matrix. Recovery: terminate or preempt.</li></ul></div>
+<h2 id="s16">3.15 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>What is the critical-section problem? State the requirements that a solution must satisfy.</li><li>Explain Peterson's solution and prove that it is correct.</li><li>Explain TestAndSet and Swap. Give the bounded-waiting algorithm with TestAndSet.</li><li>Define semaphores. Explain their usage and the implementation without busy waiting.</li><li>Give the solution of the bounded-buffer problem with semaphores.</li><li>Explain the readers-writers problem and its solution.</li><li>Explain the dining-philosophers problem. How can the deadlock be avoided?</li><li>What is a deadlock? Explain the necessary conditions and the resource-allocation graph.</li><li>Explain the methods of deadlock prevention.</li><li>Explain the banker's algorithm. For a given state find the Need matrix, the safe sequence, and decide on a new request.</li><li>Explain deadlock detection for single and several instances.</li><li>How can the system recover from a deadlock?</li></ol></div>

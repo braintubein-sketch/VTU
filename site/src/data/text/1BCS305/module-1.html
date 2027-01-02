@@ -1,0 +1,468 @@
+<h2 id="s1">1.1 Introduction to Data Structures</h2>
+<p><b>Data</b> are values or sets of values, such as a mark, a name or a date. A program is useful only when its data are arranged so that they can be found and changed quickly.</p>
+<p>A <b>data structure</b> is a way of organizing data in the memory of a computer, together with the <b>relations</b> between the items and the <b>operations</b> that can be done on them. The choice of the data structure decides how simple and how fast a program is:</p>
+<p><b>Algorithm + Data structure = Program</b></p>
+<p><b>Examples:</b> a list of marks is kept in an array. The pages opened in a browser are kept in a stack, because Back must return to the last page. Print jobs wait in a queue. The folders of a disk form a tree. Cities and roads form a graph.</p>
+<h3>1.1.1 Classification of data structures</h3>
+<figure><svg viewBox="0 0 493.3 191.4" role="img" aria-label="Classification of data structures" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M197 41.9L296.3 41.9L296.3 23.3L197 23.3Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="212.6" y="35.5" font-size="7.8" fill="#1d1d1f" font-weight="700">Data structures</text><path d="M78.1 79.1L177.4 79.1L177.4 60.5L78.1 60.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="108.4" y="72.6" font-size="7.6" fill="#1d1d1f" font-weight="700">Primitive</text><path d="M300.4 79.1L399.7 79.1L399.7 60.5L300.4 60.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="320.5" y="72.6" font-size="7.6" fill="#1d1d1f" font-weight="700">Non-primitive</text><path d="M246.6 41.9L246.6 51.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M127.7 51.2L350 51.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M127.7 51.2L127.7 60.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M127.7 60.5L129.3 56.8L126.2 56.8Z" fill="#1f3a5f"/><path d="M350 51.2L350 60.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M350 60.5L351.6 56.8L348.5 56.8Z" fill="#1f3a5f"/><path d="M30.5 117.4L76 117.4L76 100.9L30.5 100.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="41.2" y="111.6" font-size="6.8" fill="#1d1d1f">integer</text><path d="M53.3 90.5L53.3 100.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M53.3 100.9L54.8 97.2L51.7 97.2Z" fill="#1f3a5f"/><path d="M80.2 117.4L125.7 117.4L125.7 100.9L80.2 100.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="95.3" y="111.6" font-size="6.8" fill="#1d1d1f">float</text><path d="M102.9 90.5L102.9 100.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M102.9 100.9L104.5 97.2L101.4 97.2Z" fill="#1f3a5f"/><path d="M129.8 117.4L175.3 117.4L175.3 100.9L129.8 100.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="136.5" y="111.6" font-size="6.8" fill="#1d1d1f">character</text><path d="M152.5 90.5L152.5 100.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M152.5 100.9L154.1 97.2L151 97.2Z" fill="#1f3a5f"/><path d="M179.4 117.4L224.9 117.4L224.9 100.9L179.4 100.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="190.1" y="111.6" font-size="6.8" fill="#1d1d1f">pointer</text><path d="M202.2 90.5L202.2 100.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M202.2 100.9L203.7 97.2L200.6 97.2Z" fill="#1f3a5f"/><path d="M127.7 79.1L127.7 90.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M53.3 90.5L202.2 90.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M266.3 117.4L330.4 117.4L330.4 100.9L266.3 100.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="285.7" y="111.8" font-size="7.2" fill="#1d1d1f" font-weight="700">Linear</text><path d="M298.3 90.5L298.3 100.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M298.3 100.9L299.9 97.2L296.8 97.2Z" fill="#1f3a5f"/><path d="M380 117.4L444.1 117.4L444.1 100.9L380 100.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="390.6" y="111.8" font-size="7.2" fill="#1d1d1f" font-weight="700">Non-linear</text><path d="M412.1 90.5L412.1 100.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M412.1 100.9L413.6 97.2L410.5 97.2Z" fill="#1f3a5f"/><path d="M350 79.1L350 90.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M298.3 90.5L412.1 90.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M298.3 117.4L298.3 129.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M412.1 117.4L412.1 129.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M228 158.8L263.2 158.8L263.2 142.2L228 142.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="236.6" y="153" font-size="6.8" fill="#1d1d1f">array</text><path d="M245.6 129.8L245.6 142.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M245.6 142.2L247.2 138.5L244 138.5Z" fill="#1f3a5f"/><path d="M267.3 158.8L302.5 158.8L302.5 142.2L267.3 142.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="279.9" y="153" font-size="6.8" fill="#1d1d1f">list</text><path d="M284.9 129.8L284.9 142.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M284.9 142.2L286.5 138.5L283.3 138.5Z" fill="#1f3a5f"/><path d="M304.5 158.8L339.7 158.8L339.7 142.2L304.5 142.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="313.2" y="153" font-size="6.8" fill="#1d1d1f">stack</text><path d="M322.1 129.8L322.1 142.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M322.1 142.2L323.7 138.5L320.6 138.5Z" fill="#1f3a5f"/><path d="M343.8 158.8L379 158.8L379 142.2L343.8 142.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="350.9" y="153" font-size="6.8" fill="#1d1d1f">queue</text><path d="M361.4 129.8L361.4 142.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M361.4 142.2L363 138.5L359.8 138.5Z" fill="#1f3a5f"/><path d="M383.1 158.8L418.3 158.8L418.3 142.2L383.1 142.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="393.9" y="153" font-size="6.8" fill="#1d1d1f">tree</text><path d="M400.7 129.8L400.7 142.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M400.7 142.2L402.3 138.5L399.1 138.5Z" fill="#1f3a5f"/><path d="M422.4 158.8L457.6 158.8L457.6 142.2L422.4 142.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="430.1" y="153" font-size="6.8" fill="#1d1d1f">graph</text><path d="M440 129.8L440 142.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M440 142.2L441.5 138.5L438.4 138.5Z" fill="#1f3a5f"/><path d="M245.6 129.8L361.4 129.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M400.7 129.8L440 129.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/></svg><figcaption>Figure 1.1 Classification of data structures</figcaption></figure>
+<p><b>Primitive data structures</b> are the basic types that the machine instructions can work on directly: <b>integer, floating-point number, character and pointer</b>. In C they are <code>int</code>, <code>float</code>, <code>double</code>, <code>char</code> and the pointer types.</p>
+<p><b>Non-primitive data structures</b> are built from the primitive ones. They hold a group of values. They are of two kinds:</p>
+<ul><li><b>Linear:</b> the items form a <b>sequence</b>. Every item except the first has one item before it, and every item except the last has one item after it. Examples: <b>array, linked list, stack, queue</b>.</li><li><b>Non-linear:</b> an item may be connected with <b>several</b> other items, so they do not form a sequence. Examples: <b>tree, graph</b>.</li></ul>
+<div class="tw"><table><thead><tr><th>Point</th><th>Primitive</th><th>Non-primitive</th></tr></thead><tbody><tr><td>Meaning</td><td>Basic types of the language</td><td>Built from the basic types</td></tr><tr><td>Contents</td><td>One value</td><td>A group of values, of the same or of different types</td></tr><tr><td>Operations</td><td>Directly by machine instructions</td><td>By functions that the programmer writes</td></tr><tr><td>Size</td><td>Fixed for each type</td><td>Depends on the number of items</td></tr><tr><td>Examples</td><td>int, float, char, pointer</td><td>array, structure, list, stack, queue, tree, graph</td></tr></tbody></table></div>
+<p>Data structures may also be called <b>static</b>, if the size is fixed when the program is compiled (array), or <b>dynamic</b>, if they can grow and shrink while the program runs (linked list).</p>
+<h3>1.1.2 Operations on data structures</h3>
+<div class="tw"><table><thead><tr><th>Operation</th><th>Meaning</th></tr></thead><tbody><tr><td><b>Traversing</b></td><td>Visiting every item exactly once, for example to print it</td></tr><tr><td><b>Searching</b></td><td>Finding the place of an item with a given value</td></tr><tr><td><b>Inserting</b></td><td>Adding a new item</td></tr><tr><td><b>Deleting</b></td><td>Removing an item</td></tr><tr><td><b>Sorting</b></td><td>Arranging the items in order</td></tr><tr><td><b>Merging</b></td><td>Combining two sorted groups into one sorted group</td></tr></tbody></table></div>
+<p>An <b>abstract data type (ADT)</b> is a data type described only by its objects and its operations. It says <b>what</b> each operation does, but not <b>how</b> the data are stored or how the operations are written. A stack, for example, is an ADT with the operations push and pop. It can be implemented with an array or with a linked list.</p>
+<h2 id="s2">1.2 Pointers</h2>
+<p>A <b>pointer</b> is a variable whose value is the <b>address</b> of another variable. For every type T in C there is a type <b>pointer to T</b>.</p>
+<p>Two operators are used with pointers:</p>
+<ul><li><b>&amp;</b> is the <b>address operator</b>: <code>&amp;i</code> is the address of i.</li><li><b>*</b> is the <b>dereferencing (indirection) operator</b>: <code>*pi</code> is the variable to which pi points.</li></ul>
+<figure><svg viewBox="0 0 493.3 90" role="img" aria-label="The pointer pi holds the address of i" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M109.1 55.4L167 55.4L167 34.7L109.1 34.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="126.7" y="48" font-size="8" fill="#1d1d1f" font-weight="700">1000</text><path d="M295.2 55.4L353.1 55.4L353.1 34.7L295.2 34.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="318.5" y="48" font-size="8" fill="#1d1d1f" font-weight="700">10</text><path d="M167 45L295.2 45" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M295.2 45L291.5 43.5L291.5 46.6Z" fill="#1f3a5f"/><text x="133.9" y="29.1" font-size="8" fill="#1d1d1f" font-weight="700">pi</text><text x="322.8" y="29.1" font-size="8" fill="#1d1d1f" font-weight="700">i</text><text x="114.9" y="66.3" font-size="6.8" fill="#1d1d1f">address 2000</text><text x="301" y="66.3" font-size="6.8" fill="#1d1d1f">address 1000</text><text x="215.7" y="39.4" font-size="7" fill="#1d1d1f" font-style="italic">points to</text></svg><figcaption>Figure 1.2 The pointer pi holds the address of i</figcaption></figure>
+<pre>int i, *pi;       /* i is an integer, pi is a pointer to an integer */
+pi = &amp;i;          /* pi now holds the address of i */
+i = 10;           /* these two statements */
+*pi = 10;         /* do the same thing */</pre>
+<p><b>The null pointer</b> points to no object or function. It is written <code>NULL</code> and has the value 0 in a test:</p>
+<pre>if (pi == NULL)   /* the same as if (!pi) */</pre>
+<p><b>What can be done with pointers</b></p>
+<ul><li>A pointer can be assigned to another pointer of the same type, and compared with it.</li><li>An integer can be added or subtracted: if p points to a[2], then p + 1 points to a[3]. C multiplies the integer by the size of the object.</li><li>Two pointers into the same array can be subtracted. The result is the number of elements between them.</li><li>A pointer can be passed to a function, so that the function can change a variable of the caller (<b>call by reference</b>).</li><li>A pointer may point to another pointer: <code>int **p</code>.</li></ul>
+<pre>#include &lt;stdio.h&gt;
+
+void swap(int *x, int *y)          /* x and y are pointers */
+{
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+}
+
+int main(void)
+{
+    int a = 5, b = 9, list[] = {10, 20, 30, 40};
+    int *p = list;
+
+    swap(&amp;a, &amp;b);
+    printf("a = %d, b = %d\n", a, b);
+    printf("*p = %d, *(p + 2) = %d, p[3] = %d\n", *p, *(p + 2), p[3]);
+    p++;
+    printf("after p++: *p = %d, index = %d\n", *p, (int)(p - list));
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>a = 9, b = 5
+*p = 10, *(p + 2) = 30, p[3] = 40
+after p++: *p = 20, index = 1</pre>
+<p><b>Pointers can be dangerous.</b> A pointer that is used before it gets a valid address may read or destroy any part of the memory. Good habits: set a pointer to <code>NULL</code> when it does not point to an object, and use an explicit type cast when one pointer type is changed into another.</p>
+<h2 id="s3">1.3 Dynamic Memory Allocation</h2>
+<p>Often the amount of memory that a program needs is known only when it runs. C gives the program memory from an area called the <b>heap</b>. The functions are declared in <code>stdlib.h</code>:</p>
+<div class="tw"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><code>malloc(size)</code></td><td>Allocates size bytes and returns a pointer to the first byte. The contents are <b>not initialized</b>.</td></tr><tr><td><code>calloc(n, size)</code></td><td>Allocates memory for n objects of the given size, and sets <b>all bits to 0</b></td></tr><tr><td><code>realloc(p, s)</code></td><td>Changes the size of the memory pointed to by p to s bytes. The old contents are kept (up to the smaller size). The block may move.</td></tr><tr><td><code>free(p)</code></td><td>Returns the memory to the system</td></tr></tbody></table></div>
+<p>If there is not enough memory, <code>malloc</code>, <code>calloc</code> and <code>realloc</code> return <b>NULL</b>. So the result must always be tested. Macros make this short:</p>
+<pre>#define MALLOC(p, s) \
+    if (!((p) = malloc(s))) { \
+        fprintf(stderr, "Insufficient memory\n"); \
+        exit(EXIT_FAILURE); \
+    }</pre>
+<p>Then <code>MALLOC(pi, sizeof(int));</code> allocates one integer and stops the program if this fails. <code>CALLOC(p, n, s)</code> and <code>REALLOC(p, s)</code> are written in the same way.</p>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void)
+{
+    int i, *p, *q;
+
+    p = malloc(3 * sizeof(int));           /* room for three integers */
+    if (p == NULL) exit(EXIT_FAILURE);
+    for (i = 0; i &lt; 3; i++) p[i] = 10 * (i + 1);
+
+    q = realloc(p, 5 * sizeof(int));       /* now room for five */
+    if (q == NULL) exit(EXIT_FAILURE);
+    p = q;
+    p[3] = 40; p[4] = 50;
+    for (i = 0; i &lt; 5; i++) printf("%d ", p[i]);
+    printf("\n");
+    free(p);
+
+    p = calloc(4, sizeof(int));            /* four integers, all zero */
+    if (p == NULL) exit(EXIT_FAILURE);
+    for (i = 0; i &lt; 4; i++) printf("%d ", p[i]);
+    printf("\n");
+    free(p);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>10 20 30 40 50
+0 0 0 0</pre>
+<p><b>Two common errors</b></p>
+<ul><li><b>Memory leak (lost storage):</b> if a pointer to an allocated block is changed before <code>free</code>, no pointer leads to the block any more, and it can never be returned.</li><li><b>Dangling reference:</b> if a block is freed, every other pointer that still holds its address is a dangling pointer. It must not be used.</li></ul>
+<div class="tw"><table><thead><tr><th>Point</th><th>malloc</th><th>calloc</th></tr></thead><tbody><tr><td>Arguments</td><td>One: number of bytes</td><td>Two: number of objects and size of one</td></tr><tr><td>Initial contents</td><td>Not defined</td><td>All bits 0</td></tr><tr><td>Speed</td><td>Slightly faster</td><td>Slightly slower, because the memory is cleared</td></tr><tr><td>Example</td><td><code>malloc(10 * sizeof(int))</code></td><td><code>calloc(10, sizeof(int))</code></td></tr></tbody></table></div>
+<h2 id="s4">1.4 Arrays</h2>
+<p>An <b>array</b> is a set of pairs <b>&lt;index, value&gt;</b>: for every index there is one value. In mathematics this is called a <b>correspondence</b> or a mapping. In most languages the elements of an array have the <b>same type</b> and are stored in <b>consecutive memory locations</b>.</p>
+<p><b>The array as an abstract data type</b></p>
+<div class="tw"><table><thead><tr><th>Operation</th><th>Result</th></tr></thead><tbody><tr><td><b>Create(j, list)</b></td><td>An array of j dimensions. list gives the size of each dimension. The items are undefined.</td></tr><tr><td><b>Retrieve(A, i)</b></td><td>The item with the index i, if i is in the index set; otherwise an error</td></tr><tr><td><b>Store(A, i, x)</b></td><td>The array A with the new pair &lt;i, x&gt; in it, if i is in the index set; otherwise an error</td></tr></tbody></table></div>
+<p><b>Arrays in C.</b> The declaration</p>
+<pre>int list[5], *plist[5];</pre>
+<p>gives an array of five integers and an array of five pointers to integers. The indices start at <b>0</b>, so the elements are list[0] to list[4].</p>
+<figure><svg viewBox="0 0 493.3 90" role="img" aria-label="Storage of the array int list[5]" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M127.7 45L179.4 45L179.4 24.3L127.7 24.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="141.2" y="37.3" font-size="7" fill="#1d1d1f" font-weight="700">list[0]</text><path d="M179.4 45L231.1 45L231.1 24.3L179.4 24.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="192.9" y="37.3" font-size="7" fill="#1d1d1f" font-weight="700">list[1]</text><path d="M231.1 45L282.8 45L282.8 24.3L231.1 24.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="244.6" y="37.3" font-size="7" fill="#1d1d1f" font-weight="700">list[2]</text><path d="M282.8 45L334.5 45L334.5 24.3L282.8 24.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="296.3" y="37.3" font-size="7" fill="#1d1d1f" font-weight="700">list[3]</text><path d="M334.5 45L386.2 45L386.2 24.3L334.5 24.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="348" y="37.3" font-size="7" fill="#1d1d1f" font-weight="700">list[4]</text><text x="151.4" y="56" font-size="7" fill="#1d1d1f">α</text><text x="195.5" y="56" font-size="7" fill="#1d1d1f">α + 4</text><text x="247.2" y="56" font-size="7" fill="#1d1d1f">α + 8</text><text x="296.7" y="56" font-size="7" fill="#1d1d1f">α + 12</text><text x="348.4" y="56" font-size="7" fill="#1d1d1f">α + 16</text><text x="90.8" y="56" font-size="6.8" fill="#1d1d1f" font-style="italic">address</text><text x="213.5" y="70.5" font-size="6.8" fill="#1d1d1f" font-style="italic">with sizeof(int) = 4 bytes</text></svg><figcaption>Figure 1.3 Storage of the array int list[5]</figcaption></figure>
+<p>If the <b>base address</b> of list is α, the address of list[i] is</p>
+<p><b>address of list[i] = α + i × sizeof(int)</b></p>
+<p>The name <code>list</code> is a pointer to list[0]. So <code>list + i</code> is the same as <code>&amp;list[i]</code>, and <code>*(list + i)</code> is the same as <code>list[i]</code>. C does <b>not check</b> whether an index is inside the array. The programmer must do it.</p>
+<p><b>Arrays as parameters.</b> When an array is passed to a function, only the <b>address of its first element</b> is copied. So the function works on the original array, and its size must be passed as another parameter.</p>
+<pre>#include &lt;stdio.h&gt;
+
+float sum(float list[], int n)     /* list[] is the same as *list */
+{
+    int i;
+    float temp = 0;
+    for (i = 0; i &lt; n; i++)
+        temp += list[i];
+    return temp;
+}
+
+int main(void)
+{
+    float marks[] = {72.5f, 64, 81.5f, 90};
+    int i, n = sizeof(marks) / sizeof(marks[0]);
+
+    for (i = 0; i &lt; n; i++)
+        printf("marks[%d] = %.1f\n", i, *(marks + i));
+    printf("sum = %.1f, average = %.2f\n", sum(marks, n), sum(marks, n) / n);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>marks[0] = 72.5
+marks[1] = 64.0
+marks[2] = 81.5
+marks[3] = 90.0
+sum = 308.0, average = 77.00</pre>
+<div class="bx tip"><p class="bt">Example 1 (address of an element)</p><p><b>Question.</b> An array <code>double d[50]</code> starts at the address 2000, and a double has 8 bytes. Find the address of d[12] and the last byte of the array.</p><p><b>Solution.</b> Address of d[12] = 2000 + 12 × 8 = <b>2096</b>.</p><p>The array has 50 × 8 = 400 bytes, so its last byte is at 2000 + 400 − 1 = <b>2399</b>.</p></div>
+<h2 id="s5">1.5 Dynamically Allocated Arrays</h2>
+<h3>1.5.1 One-dimensional arrays</h3>
+<p>With <code>#define MAX_SIZE 100</code> the size of an array is fixed in the program. If it is too small the program fails, and if it is too large memory is wasted. It is better to <b>ask for the size at run time</b> and to allocate the array then:</p>
+<pre>int i, n, *list;
+printf("Enter the number of numbers to generate: ");
+scanf("%d", &amp;n);
+if (n &lt; 1) {
+    fprintf(stderr, "Improper value of n\n");
+    exit(EXIT_FAILURE);
+}
+MALLOC(list, n * sizeof(int));</pre>
+<p>The program now fails only if n &lt; 1 or if there is not enough memory. The array is used in the normal way: list[0], list[1], and so on.</p>
+<h3>1.5.2 Two-dimensional arrays</h3>
+<p>C represents a two-dimensional array as a one-dimensional array in which <b>every element is itself a one-dimensional array</b>. For</p>
+<pre>int x[3][5];</pre>
+<p>x is an array of length 3. Each of x[0], x[1] and x[2] is an array of five integers. To find x[i][j], C first uses the <b>pointer in x[i]</b>, and then the element j of that row.</p>
+<figure><svg viewBox="0 0 493.3 133.5" role="img" aria-label="A 3 × 5 array as an array of arrays" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M72.9 68.8L99.8 68.8L99.8 50.2L72.9 50.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="83.7" y="62.5" font-size="8" fill="#1d1d1f" font-weight="700">x</text><path d="M99.8 59.5L136 40.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M136 40.9L132 41.2L133.4 44Z" fill="#1f3a5f"/><path d="M136 51.2L171.2 51.2L171.2 30.5L136 30.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="144.9" y="43.5" font-size="7" fill="#1d1d1f" font-weight="700">x[0]</text><path d="M171.2 40.9L220.8 40.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M220.8 40.9L217.1 39.3L217.1 42.4Z" fill="#1f3a5f"/><path d="M220.8 49.7L251.8 49.7L251.8 32.1L220.8 32.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="224.9" y="43.2" font-size="6.2" fill="#1d1d1f">x[0][0]</text><path d="M251.8 49.7L282.8 49.7L282.8 32.1L251.8 32.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="255.9" y="43.2" font-size="6.2" fill="#1d1d1f">x[0][1]</text><path d="M282.8 49.7L313.8 49.7L313.8 32.1L282.8 32.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="286.9" y="43.2" font-size="6.2" fill="#1d1d1f">x[0][2]</text><path d="M313.8 49.7L344.9 49.7L344.9 32.1L313.8 32.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="317.9" y="43.2" font-size="6.2" fill="#1d1d1f">x[0][3]</text><path d="M344.9 49.7L375.9 49.7L375.9 32.1L344.9 32.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="349" y="43.2" font-size="6.2" fill="#1d1d1f">x[0][4]</text><path d="M136 76L171.2 76L171.2 55.4L136 55.4Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="144.9" y="68.3" font-size="7" fill="#1d1d1f" font-weight="700">x[1]</text><path d="M171.2 65.7L220.8 65.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M220.8 65.7L217.1 64.1L217.1 67.3Z" fill="#1f3a5f"/><path d="M220.8 74.5L251.8 74.5L251.8 56.9L220.8 56.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="224.9" y="68" font-size="6.2" fill="#1d1d1f">x[1][0]</text><path d="M251.8 74.5L282.8 74.5L282.8 56.9L251.8 56.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="255.9" y="68" font-size="6.2" fill="#1d1d1f">x[1][1]</text><path d="M282.8 74.5L313.8 74.5L313.8 56.9L282.8 56.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="286.9" y="68" font-size="6.2" fill="#1d1d1f">x[1][2]</text><path d="M313.8 74.5L344.9 74.5L344.9 56.9L313.8 56.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="317.9" y="68" font-size="6.2" fill="#1d1d1f">x[1][3]</text><path d="M344.9 74.5L375.9 74.5L375.9 56.9L344.9 56.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="349" y="68" font-size="6.2" fill="#1d1d1f">x[1][4]</text><path d="M136 100.9L171.2 100.9L171.2 80.2L136 80.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="144.9" y="93.1" font-size="7" fill="#1d1d1f" font-weight="700">x[2]</text><path d="M171.2 90.5L220.8 90.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M220.8 90.5L217.1 89L217.1 92.1Z" fill="#1f3a5f"/><path d="M220.8 99.3L251.8 99.3L251.8 81.7L220.8 81.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="224.9" y="92.8" font-size="6.2" fill="#1d1d1f">x[2][0]</text><path d="M251.8 99.3L282.8 99.3L282.8 81.7L251.8 81.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="255.9" y="92.8" font-size="6.2" fill="#1d1d1f">x[2][1]</text><path d="M282.8 99.3L313.8 99.3L313.8 81.7L282.8 81.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="286.9" y="92.8" font-size="6.2" fill="#1d1d1f">x[2][2]</text><path d="M313.8 99.3L344.9 99.3L344.9 81.7L313.8 81.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="317.9" y="92.8" font-size="6.2" fill="#1d1d1f">x[2][3]</text><path d="M344.9 99.3L375.9 99.3L375.9 81.7L344.9 81.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="349" y="92.8" font-size="6.2" fill="#1d1d1f">x[2][4]</text><text x="132.2" y="25" font-size="6.8" fill="#1d1d1f" font-style="italic">row pointers</text><text x="290.3" y="25" font-size="6.8" fill="#1d1d1f" font-style="italic">rows</text></svg><figcaption>Figure 1.4 A 3 × 5 array as an array of arrays</figcaption></figure>
+<p>A two-dimensional array is made at run time in the same way: first the array of <b>row pointers</b>, and then the <b>rows</b>.</p>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int **make2dArray(int rows, int cols)
+{
+    int **x, i;
+    x = malloc(rows * sizeof(*x));             /* the row pointers */
+    if (x == NULL) exit(EXIT_FAILURE);
+    for (i = 0; i &lt; rows; i++) {
+        x[i] = malloc(cols * sizeof(**x));     /* one row */
+        if (x[i] == NULL) exit(EXIT_FAILURE);
+    }
+    return x;
+}
+
+int main(void)
+{
+    int **a, r, c, i, j;
+
+    printf("Rows and columns: ");
+    scanf("%d%d", &amp;r, &amp;c);
+    a = make2dArray(r, c);
+    for (i = 0; i &lt; r; i++)
+        for (j = 0; j &lt; c; j++)
+            a[i][j] = 10 * i + j;
+    for (i = 0; i &lt; r; i++) {
+        for (j = 0; j &lt; c; j++) printf("%4d", a[i][j]);
+        printf("\n");
+    }
+    for (i = 0; i &lt; r; i++) free(a[i]);        /* first the rows */
+    free(a);                                   /* then the pointers */
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Rows and columns: 2 3
+   0   1   2
+  10  11  12</pre>
+<p><b>calloc and realloc</b> are also useful for arrays. <code>x = calloc(n, sizeof(int));</code> gives an array of n integers that are all 0. <code>realloc</code> makes an array longer when it is full, as will be done for stacks and queues.</p>
+<h2 id="s6">1.6 Structures and Unions</h2>
+<h3>1.6.1 Structures</h3>
+<p>An array holds items of the same type. A <b>structure</b> groups items of <b>different types</b> under one name. Each item (<b>member</b> or field) has a type and a name.</p>
+<pre>struct {
+    char  name[10];
+    int   age;
+    float salary;
+} person;</pre>
+<p>The members are reached with the <b>dot operator</b>: <code>person.age = 20;</code>. A string member is set with <code>strcpy(person.name, "asha");</code>.</p>
+<p><b>typedef</b> makes a new type name, so that several variables can be declared easily:</p>
+<pre>typedef struct {
+    char  name[10];
+    int   age;
+    float salary;
+} humanBeing;
+
+humanBeing person1, person2;</pre>
+<p><b>Rules:</b></p>
+<ul><li>A structure can be <b>assigned</b>: <code>person1 = person2;</code> copies all the members.</li><li>Two structures <b>cannot be compared</b> with <code>==</code> or <code>!=</code>. A function must compare them member by member.</li><li>A structure can be a member of another structure (<b>nested structure</b>): <code>person1.dob.month = 2;</code>.</li><li>If p is a pointer to a structure, a member is reached with the <b>arrow operator</b>: <code>p-&gt;age</code>, which means <code>(*p).age</code>.</li></ul>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+typedef struct { int day, month, year; } date;
+typedef struct {
+    char name[10];
+    int  age;
+    date dob;                      /* a structure inside a structure */
+} humanBeing;
+
+int humansEqual(humanBeing p, humanBeing q)
+{   /* returns 1 if p and q are the same person, otherwise 0 */
+    if (strcmp(p.name, q.name)) return 0;
+    if (p.age != q.age) return 0;
+    if (p.dob.day != q.dob.day || p.dob.month != q.dob.month) return 0;
+    return p.dob.year == q.dob.year;
+}
+
+int main(void)
+{
+    humanBeing a = {"asha", 19, {12, 5, 2007}}, b, *p = &amp;b;
+
+    b = a;                         /* all the members are copied */
+    printf("%s\n", humansEqual(a, b) ? "same person" : "different");
+    p-&gt;age = 20;                   /* the same as b.age = 20 */
+    printf("%s, %d and %d\n", humansEqual(a, b) ? "same person" : "different",
+           a.age, b.age);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>same person
+different, 19 and 20</pre>
+<h3>1.6.2 Unions</h3>
+<p>A <b>union</b> is declared like a structure, but its members <b>share the same memory</b>. Only <b>one member is active</b> at a time. It is used when an item can have one of several forms.</p>
+<pre>typedef struct {
+    enum {student, teacher} kind;    /* the tag: which member is valid */
+    union {
+        int   usnNumber;             /* only for a student */
+        float salary;                /* only for a teacher */
+    } u;
+} member;</pre>
+<p>For a variable m we write <code>m.kind = student; m.u.usnNumber = 45;</code>. C does not check that the right member is used, so the program keeps a <b>tag</b> such as kind.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Structure</th><th>Union</th></tr></thead><tbody><tr><td>Keyword</td><td><code>struct</code></td><td><code>union</code></td></tr><tr><td>Memory</td><td>Every member has its own place</td><td>All the members share one place</td></tr><tr><td>Size</td><td>At least the sum of the sizes of the members</td><td>The size of the largest member (plus padding)</td></tr><tr><td>Use of members</td><td>All can be used at the same time</td><td>Only one is valid at a time</td></tr><tr><td>Change of a member</td><td>Does not affect the others</td><td>Overwrites the others</td></tr></tbody></table></div>
+<h3>1.6.3 Internal implementation of structures</h3>
+<p>The members of a structure are stored <b>in the order of their declaration</b>, with increasing addresses. There may be <b>holes (padding)</b> between them or at the end, because an <code>int</code> must often start at an address that is a multiple of 4. So two structures with the same members can have different sizes.</p>
+<figure><svg viewBox="0 0 493.3 110.7" role="img" aria-label="Two structures with the same members (grey = padding)" font-family="Verdana,DejaVu Sans,sans-serif"><text x="97.5" y="35.3" font-size="7" fill="#1d1d1f">char a; int b; char c;</text><path d="M179.4 40.9L194.9 40.9L194.9 24.3L179.4 24.3Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="184.9" y="35.1" font-size="6.8" fill="#1d1d1f" font-weight="700">a</text><text x="185.3" y="48.7" font-size="5.8" fill="#1d1d1f">0</text><path d="M194.9 40.9L210.4 40.9L210.4 24.3L194.9 24.3Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="200.9" y="48.7" font-size="5.8" fill="#1d1d1f">1</text><path d="M210.4 40.9L226 40.9L226 24.3L210.4 24.3Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="216.4" y="48.7" font-size="5.8" fill="#1d1d1f">2</text><path d="M226 40.9L241.5 40.9L241.5 24.3L226 24.3Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="231.9" y="48.7" font-size="5.8" fill="#1d1d1f">3</text><path d="M241.5 40.9L257 40.9L257 24.3L241.5 24.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="246.8" y="35.1" font-size="6.8" fill="#1d1d1f" font-weight="700">b</text><text x="247.4" y="48.7" font-size="5.8" fill="#1d1d1f">4</text><path d="M257 40.9L272.5 40.9L272.5 24.3L257 24.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="262.4" y="35.1" font-size="6.8" fill="#1d1d1f" font-weight="700">b</text><text x="262.9" y="48.7" font-size="5.8" fill="#1d1d1f">5</text><path d="M272.5 40.9L288 40.9L288 24.3L272.5 24.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="277.9" y="35.1" font-size="6.8" fill="#1d1d1f" font-weight="700">b</text><text x="278.4" y="48.7" font-size="5.8" fill="#1d1d1f">6</text><path d="M288 40.9L303.5 40.9L303.5 24.3L288 24.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="293.4" y="35.1" font-size="6.8" fill="#1d1d1f" font-weight="700">b</text><text x="293.9" y="48.7" font-size="5.8" fill="#1d1d1f">7</text><path d="M303.5 40.9L319 40.9L319 24.3L303.5 24.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="309.3" y="35.1" font-size="6.8" fill="#1d1d1f" font-weight="700">c</text><text x="309.4" y="48.7" font-size="5.8" fill="#1d1d1f">8</text><path d="M319 40.9L334.5 40.9L334.5 24.3L319 24.3Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="324.9" y="48.7" font-size="5.8" fill="#1d1d1f">9</text><path d="M334.5 40.9L350 40.9L350 24.3L334.5 24.3Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="338.6" y="48.7" font-size="5.8" fill="#1d1d1f">10</text><path d="M350 40.9L365.5 40.9L365.5 24.3L350 24.3Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="354.1" y="48.7" font-size="5.8" fill="#1d1d1f">11</text><text x="375.9" y="35.3" font-size="7.4" fill="#1d1d1f" font-weight="700">12 bytes</text><text x="97.5" y="74.6" font-size="7" fill="#1d1d1f">int b; char a; char c;</text><path d="M179.4 80.2L194.9 80.2L194.9 63.6L179.4 63.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="184.8" y="74.4" font-size="6.8" fill="#1d1d1f" font-weight="700">b</text><text x="185.3" y="88" font-size="5.8" fill="#1d1d1f">0</text><path d="M194.9 80.2L210.4 80.2L210.4 63.6L194.9 63.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="200.3" y="74.4" font-size="6.8" fill="#1d1d1f" font-weight="700">b</text><text x="200.9" y="88" font-size="5.8" fill="#1d1d1f">1</text><path d="M210.4 80.2L226 80.2L226 63.6L210.4 63.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="215.8" y="74.4" font-size="6.8" fill="#1d1d1f" font-weight="700">b</text><text x="216.4" y="88" font-size="5.8" fill="#1d1d1f">2</text><path d="M226 80.2L241.5 80.2L241.5 63.6L226 63.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="231.3" y="74.4" font-size="6.8" fill="#1d1d1f" font-weight="700">b</text><text x="231.9" y="88" font-size="5.8" fill="#1d1d1f">3</text><path d="M241.5 80.2L257 80.2L257 63.6L241.5 63.6Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="247" y="74.4" font-size="6.8" fill="#1d1d1f" font-weight="700">a</text><text x="247.4" y="88" font-size="5.8" fill="#1d1d1f">4</text><path d="M257 80.2L272.5 80.2L272.5 63.6L257 63.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="262.7" y="74.4" font-size="6.8" fill="#1d1d1f" font-weight="700">c</text><text x="262.9" y="88" font-size="5.8" fill="#1d1d1f">5</text><path d="M272.5 80.2L288 80.2L288 63.6L272.5 63.6Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="278.4" y="88" font-size="5.8" fill="#1d1d1f">6</text><path d="M288 80.2L303.5 80.2L303.5 63.6L288 63.6Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="293.9" y="88" font-size="5.8" fill="#1d1d1f">7</text><text x="375.9" y="74.6" font-size="7.4" fill="#1d1d1f" font-weight="700">8 bytes</text></svg><figcaption>Figure 1.5 Two structures with the same members (grey = padding)</figcaption></figure>
+<div class="bx tip"><p class="bt">Example 2 (size of a structure)</p><p><b>Question.</b> A char has 1 byte, and an int has 4 bytes and is aligned at multiples of 4. Find the sizes of <code>struct {char a; int b; char c;}</code> and <code>struct {int b; char a; char c;}</code>.</p><p><b>Solution.</b> First structure: a at 0, padding 1 to 3, b at 4 to 7, c at 8, padding 9 to 11. Size = <b>12 bytes</b>.</p><p>Second structure: b at 0 to 3, a at 4, c at 5, padding 6 and 7. Size = <b>8 bytes</b>.</p><p>A union of an int and a char would need 4 bytes.</p></div>
+<h3>1.6.4 Self-referential structures</h3>
+<p>A structure in which one or more members are <b>pointers to the structure itself</b> is a <b>self-referential structure</b>. It is the basis of linked lists and trees.</p>
+<pre>typedef struct list {
+    char         data;
+    struct list *link;          /* points to another list node */
+} list;
+
+list item1, item2, item3;
+item1.data = 'a'; item2.data = 'b'; item3.data = 'c';
+item1.link = &amp;item2;            /* a -&gt; b */
+item2.link = &amp;item3;            /* b -&gt; c */
+item3.link = NULL;</pre>
+<h2 id="s7">1.7 Polynomials</h2>
+<p>An array can also represent an <b>ordered (linear) list</b> of items. An important example is a <b>polynomial</b>: a sum of terms, each of the form <b>a x<sup>e</sup></b>. Here x is the variable, a is the <b>coefficient</b> and e is the <b>exponent</b>. The largest exponent of a term with a nonzero coefficient is the <b>degree</b>.</p>
+<p>If A(x) = Σ a<sub>i</sub>x<sup>i</sup> and B(x) = Σ b<sub>i</sub>x<sup>i</sup>, then A(x) + B(x) = Σ (a<sub>i</sub> + b<sub>i</sub>)x<sup>i</sup>.</p>
+<p><b>Operations of the ADT:</b> Zero( ), IsZero(p), Coef(p, e), LeadExp(p), Attach(p, c, e), Remove(p, e), SingleMult(p, c, e), Add(p, q), Mult(p, q).</p>
+<h3>1.7.1 First representation: an array of coefficients</h3>
+<pre>#define MAX_DEGREE 101
+typedef struct {
+    int   degree;
+    float coef[MAX_DEGREE];
+} polynomial;</pre>
+<p>The terms are stored in <b>decreasing order of exponents</b>: for a polynomial a of degree n, <code>a.coef[i]</code> is the coefficient of x<sup>n−i</sup>. The operations are simple, but <b>much memory is wasted</b> if the degree is large and most coefficients are zero, as in x<sup>1000</sup> + 1.</p>
+<h3>1.7.2 Second representation: one global array of terms</h3>
+<p>Only the <b>nonzero terms</b> are stored. All the polynomials share one array, and each one is given by the indices of its first and last term.</p>
+<pre>#define MAX_TERMS 100
+typedef struct {
+    float coef;
+    int   expon;
+} polynomial;
+polynomial terms[MAX_TERMS];
+int avail = 0;                  /* the next free place */</pre>
+<p>For A(x) = 5x<sup>50</sup> + 2x<sup>3</sup> + 7 and B(x) = 4x<sup>3</sup> + 6x<sup>2</sup> + 1:</p>
+<figure><svg viewBox="0 0 493.3 125.2" role="img" aria-label="Two polynomials in the global array terms" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M117.4 63.6L156.7 63.6L156.7 47.1L117.4 47.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="134.3" y="58.1" font-size="7.6" fill="#1d1d1f" font-weight="700">5</text><path d="M117.4 80.2L156.7 80.2L156.7 63.6L117.4 63.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="131.6" y="74.7" font-size="7.6" fill="#1d1d1f" font-weight="700">50</text><text x="134.9" y="88" font-size="6.6" fill="#1d1d1f">0</text><path d="M156.7 63.6L196 63.6L196 47.1L156.7 47.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="173.6" y="58.1" font-size="7.6" fill="#1d1d1f" font-weight="700">2</text><path d="M156.7 80.2L196 80.2L196 63.6L156.7 63.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="173.6" y="74.7" font-size="7.6" fill="#1d1d1f" font-weight="700">3</text><text x="174.2" y="88" font-size="6.6" fill="#1d1d1f">1</text><path d="M196 63.6L235.3 63.6L235.3 47.1L196 47.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="212.9" y="58.1" font-size="7.6" fill="#1d1d1f" font-weight="700">7</text><path d="M196 80.2L235.3 80.2L235.3 63.6L196 63.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="212.9" y="74.7" font-size="7.6" fill="#1d1d1f" font-weight="700">0</text><text x="213.5" y="88" font-size="6.6" fill="#1d1d1f">2</text><path d="M235.3 63.6L274.6 63.6L274.6 47.1L235.3 47.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="252.2" y="58.1" font-size="7.6" fill="#1d1d1f" font-weight="700">4</text><path d="M235.3 80.2L274.6 80.2L274.6 63.6L235.3 63.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="252.2" y="74.7" font-size="7.6" fill="#1d1d1f" font-weight="700">3</text><text x="252.8" y="88" font-size="6.6" fill="#1d1d1f">3</text><path d="M274.6 63.6L313.8 63.6L313.8 47.1L274.6 47.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="291.5" y="58.1" font-size="7.6" fill="#1d1d1f" font-weight="700">6</text><path d="M274.6 80.2L313.8 80.2L313.8 63.6L274.6 63.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="291.5" y="74.7" font-size="7.6" fill="#1d1d1f" font-weight="700">2</text><text x="292.1" y="88" font-size="6.6" fill="#1d1d1f">4</text><path d="M313.8 63.6L353.1 63.6L353.1 47.1L313.8 47.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="330.8" y="58.1" font-size="7.6" fill="#1d1d1f" font-weight="700">1</text><path d="M313.8 80.2L353.1 80.2L353.1 63.6L313.8 63.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="330.8" y="74.7" font-size="7.6" fill="#1d1d1f" font-weight="700">0</text><text x="331.4" y="88" font-size="6.6" fill="#1d1d1f">5</text><path d="M353.1 63.6L392.4 63.6L392.4 47.1L353.1 47.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M353.1 80.2L392.4 80.2L392.4 63.6L353.1 63.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="370.7" y="88" font-size="6.6" fill="#1d1d1f">6</text><path d="M392.4 63.6L431.7 63.6L431.7 47.1L392.4 47.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M392.4 80.2L431.7 80.2L431.7 63.6L392.4 63.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="410" y="88" font-size="6.6" fill="#1d1d1f">7</text><text x="92.1" y="58" font-size="7.2" fill="#1d1d1f" font-weight="700">coef</text><text x="84.4" y="74.6" font-size="7.2" fill="#1d1d1f" font-weight="700">expon</text><path d="M137 30.5L137 46.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M137 46.1L138.6 42.4L135.5 42.4Z" fill="#1f3a5f"/><text x="126.5" y="27" font-size="7" fill="#1d1d1f">startA</text><path d="M215.6 30.5L215.6 46.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M215.6 46.1L217.2 42.4L214.1 42.4Z" fill="#1f3a5f"/><text x="203.8" y="27" font-size="7" fill="#1d1d1f">finishA</text><path d="M254.9 30.5L254.9 46.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M254.9 46.1L256.5 42.4L253.4 42.4Z" fill="#1f3a5f"/><text x="244.3" y="27" font-size="7" fill="#1d1d1f">startB</text><path d="M333.5 30.5L333.5 46.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M333.5 46.1L335 42.4L331.9 42.4Z" fill="#1f3a5f"/><text x="321.7" y="27" font-size="7" fill="#1d1d1f">finishB</text><path d="M372.8 30.5L372.8 46.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M372.8 46.1L374.3 42.4L371.2 42.4Z" fill="#1f3a5f"/><text x="364.6" y="27" font-size="7" fill="#1d1d1f">avail</text><text x="167" y="103.5" font-size="7.4" fill="#1d1d1f" font-weight="700">A(x)</text><text x="284.9" y="103.5" font-size="7.4" fill="#1d1d1f" font-weight="700">B(x)</text><path d="M119.5 93.6L233.2 93.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M237.3 93.6L351.1 93.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/></svg><figcaption>Figure 1.6 Two polynomials in the global array terms</figcaption></figure>
+<p>The number of nonzero terms of A is finishA − startA + 1. A polynomial with n nonzero terms needs 2n numbers and the two indices. If <b>all</b> the terms are nonzero, this representation needs about <b>twice</b> the memory of the first one.</p>
+<h3>1.7.3 Addition of two polynomials</h3>
+<p>The two lists are scanned together, like a merge:</p>
+<ol><li>Compare the exponents of the present terms of A and B.</li><li>If A has the <b>smaller</b> exponent, attach the term of B and advance in B.</li><li>If the exponents are <b>equal</b>, add the coefficients. Attach the term if the sum is not zero. Advance in both.</li><li>If A has the <b>larger</b> exponent, attach the term of A and advance in A.</li><li>At the end, attach the terms that remain in A or in B.</li></ol>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#define MAX_TERMS 100
+#define COMPARE(x, y) (((x) &lt; (y)) ? -1 : ((x) == (y)) ? 0 : 1)
+
+typedef struct { float coef; int expon; } polynomial;
+polynomial terms[MAX_TERMS] = {{5, 50}, {2, 3}, {7, 0}, {4, 3}, {6, 2}, {1, 0}};
+int avail = 6;
+
+void attach(float coefficient, int exponent)
+{   /* add a new term to the polynomial */
+    if (avail &gt;= MAX_TERMS) {
+        fprintf(stderr, "Too many terms in the polynomial\n");
+        exit(EXIT_FAILURE);
+    }
+    terms[avail].coef = coefficient;
+    terms[avail++].expon = exponent;
+}
+
+void padd(int startA, int finishA, int startB, int finishB,
+          int *startD, int *finishD)
+{   /* add A(x) and B(x) to obtain D(x) */
+    float coefficient;
+    *startD = avail;
+    while (startA &lt;= finishA &amp;&amp; startB &lt;= finishB)
+        switch (COMPARE(terms[startA].expon, terms[startB].expon)) {
+        case -1:                             /* a expon &lt; b expon */
+            attach(terms[startB].coef, terms[startB].expon);
+            startB++;
+            break;
+        case 0:                              /* equal exponents */
+            coefficient = terms[startA].coef + terms[startB].coef;
+            if (coefficient)
+                attach(coefficient, terms[startA].expon);
+            startA++; startB++;
+            break;
+        case 1:                              /* a expon &gt; b expon */
+            attach(terms[startA].coef, terms[startA].expon);
+            startA++;
+        }
+    for (; startA &lt;= finishA; startA++)      /* rest of A(x) */
+        attach(terms[startA].coef, terms[startA].expon);
+    for (; startB &lt;= finishB; startB++)      /* rest of B(x) */
+        attach(terms[startB].coef, terms[startB].expon);
+    *finishD = avail - 1;
+}
+
+void print(int s, int f)
+{
+    for (; s &lt;= f; s++)
+        printf("%g x^%d%s", terms[s].coef, terms[s].expon, s &lt; f ? " + " : "\n");
+}
+
+int main(void)
+{
+    int startD, finishD;
+    padd(0, 2, 3, 5, &amp;startD, &amp;finishD);
+    printf("A = "); print(0, 2);
+    printf("B = "); print(3, 5);
+    printf("D = "); print(startD, finishD);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>A = 5 x^50 + 2 x^3 + 7 x^0
+B = 4 x^3 + 6 x^2 + 1 x^0
+D = 5 x^50 + 6 x^3 + 6 x^2 + 8 x^0</pre>
+<p><b>Analysis.</b> Let m and n be the numbers of nonzero terms in A and B. In each turn of the while loop startA or startB or both increase, so there are at most m + n − 1 turns. The two for loops add the rest. The time is <b>O(m + n)</b>.</p>
+<h2 id="s8">1.8 Sparse Matrices</h2>
+<p>A matrix with m rows and n columns has m × n elements. If <b>many of the elements are zero</b>, it is a <b>sparse matrix</b>. Storing it as a two-dimensional array wastes memory and time. A 1000 × 1000 matrix with only 2000 nonzero elements needs a million places, but only 2000 hold useful data.</p>
+<h3>1.8.1 Representation by triples</h3>
+<p>Each nonzero element is stored as a <b>triple &lt;row, col, value&gt;</b>. The triples are kept in an array, ordered <b>by rows, and inside a row by columns</b>. The first place a[0] holds the number of rows, the number of columns and the number of nonzero elements.</p>
+<pre>#define MAX_TERMS 101            /* maximum number of terms + 1 */
+typedef struct {
+    int row;
+    int col;
+    int value;
+} term;
+term a[MAX_TERMS];</pre>
+<p>Take this matrix with 5 rows, 6 columns and 8 nonzero elements:</p>
+<div class="fx">A = <table class="mt"><tbody><tr><td>0</td><td>0</td><td>9</td><td>0</td><td>0</td><td>4</td></tr><tr><td>0</td><td>7</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>5</td><td>0</td><td>0</td><td>3</td><td>0</td><td>0</td></tr><tr><td>0</td><td>6</td><td>0</td><td>0</td><td>8</td><td>0</td></tr><tr><td>0</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Place</th><th>row</th><th>col</th><th>value</th><th>Place</th><th>row</th><th>col</th><th>value</th></tr></thead><tbody><tr><td><b>a[0]</b></td><td>5</td><td>6</td><td>8</td><td><b>b[0]</b></td><td>6</td><td>5</td><td>8</td></tr><tr><td>a[1]</td><td>0</td><td>2</td><td>9</td><td>b[1]</td><td>0</td><td>2</td><td>5</td></tr><tr><td>a[2]</td><td>0</td><td>5</td><td>4</td><td>b[2]</td><td>1</td><td>1</td><td>7</td></tr><tr><td>a[3]</td><td>1</td><td>1</td><td>7</td><td>b[3]</td><td>1</td><td>3</td><td>6</td></tr><tr><td>a[4]</td><td>2</td><td>0</td><td>5</td><td>b[4]</td><td>2</td><td>0</td><td>9</td></tr><tr><td>a[5]</td><td>2</td><td>3</td><td>3</td><td>b[5]</td><td>2</td><td>4</td><td>2</td></tr><tr><td>a[6]</td><td>3</td><td>1</td><td>6</td><td>b[6]</td><td>3</td><td>2</td><td>3</td></tr><tr><td>a[7]</td><td>3</td><td>4</td><td>8</td><td>b[7]</td><td>4</td><td>3</td><td>8</td></tr><tr><td>a[8]</td><td>4</td><td>2</td><td>2</td><td>b[8]</td><td>5</td><td>0</td><td>4</td></tr></tbody></table></div>
+<p>The left half is the matrix A, and the right half is its <b>transpose B</b>, in the same order by rows.</p>
+<h3>1.8.2 Transposing a matrix</h3>
+<p>To transpose a matrix, the rows and columns are interchanged: element a[i][j] becomes b[j][i]. It is not enough to exchange row and col in every triple, because then the triples are no longer in the order of rows.</p>
+<p><b>Simple method:</b> for all the elements in column 0 of A, place them in row 0 of B. Then do the same for column 1, and so on. Since A is ordered by rows, the elements of one column are found in the right order.</p>
+<pre>void transpose(term a[], term b[])
+{   /* b is set to the transpose of a */
+    int n, i, j, currentb;
+    n = a[0].value;                   /* number of elements */
+    b[0].row = a[0].col;              /* rows in b = columns in a */
+    b[0].col = a[0].row;              /* columns in b = rows in a */
+    b[0].value = n;
+    if (n &gt; 0) {
+        currentb = 1;
+        for (i = 0; i &lt; a[0].col; i++)        /* by the columns of a */
+            for (j = 1; j &lt;= n; j++)          /* elements of column i */
+                if (a[j].col == i) {
+                    b[currentb].row = a[j].col;
+                    b[currentb].col = a[j].row;
+                    b[currentb].value = a[j].value;
+                    currentb++;
+                }
+    }
+}</pre>
+<p>The triples are scanned once for every column, so the time is <b>O(columns × elements)</b>. For a matrix with rows × columns nonzero elements this becomes O(columns<sup>2</sup> × rows), which is worse than the O(rows × columns) of a normal array.</p>
+<h3>1.8.3 Fast transpose</h3>
+<p>A little extra memory makes it much faster. First count the elements in every column of A. These counts are the sizes of the rows of B, so the <b>starting position</b> of each row of B is known in advance:</p>
+<ul><li>rowTerms[i] = number of elements in column i of A</li><li>startingPos[0] = 1 and <b>startingPos[i] = startingPos[i − 1] + rowTerms[i − 1]</b></li></ul>
+<p>For the matrix A above:</p>
+<div class="tw"><table><thead><tr><th>i (column of A)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td><b>rowTerms</b></td><td>1</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td><b>startingPos</b></td><td>1</td><td>2</td><td>4</td><td>6</td><td>7</td><td>8</td></tr></tbody></table></div>
+<p>Now every triple of A can be moved directly to its place in B, in <b>one scan</b>.</p>
+<pre>#include &lt;stdio.h&gt;
+#define MAX_TERMS 101
+#define MAX_COL 50
+typedef struct { int row, col, value; } term;
+
+void fastTranspose(term a[], term b[])
+{   /* the transpose of a is placed in b */
+    int rowTerms[MAX_COL], startingPos[MAX_COL];
+    int i, j, numCols = a[0].col, numTerms = a[0].value;
+    b[0].row = numCols;
+    b[0].col = a[0].row;
+    b[0].value = numTerms;
+    if (numTerms &gt; 0) {
+        for (i = 0; i &lt; numCols; i++)
+            rowTerms[i] = 0;
+        for (i = 1; i &lt;= numTerms; i++)
+            rowTerms[a[i].col]++;
+        startingPos[0] = 1;
+        for (i = 1; i &lt; numCols; i++)
+            startingPos[i] = startingPos[i - 1] + rowTerms[i - 1];
+        for (i = 1; i &lt;= numTerms; i++) {
+            j = startingPos[a[i].col]++;
+            b[j].row = a[i].col;
+            b[j].col = a[i].row;
+            b[j].value = a[i].value;
+        }
+    }
+}
+
+int main(void)
+{
+    term a[MAX_TERMS] = {{5, 6, 8}, {0, 2, 9}, {0, 5, 4}, {1, 1, 7}, {2, 0, 5},
+                         {2, 3, 3}, {3, 1, 6}, {3, 4, 8}, {4, 2, 2}};
+    term b[MAX_TERMS];
+    int i;
+
+    fastTranspose(a, b);
+    for (i = 0; i &lt;= b[0].value; i++)
+        printf("b[%d]  %d  %d  %d\n", i, b[i].row, b[i].col, b[i].value);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>b[0]  6  5  8
+b[1]  0  2  5
+b[2]  1  1  7
+b[3]  1  3  6
+b[4]  2  0  9
+b[5]  2  4  2
+b[6]  3  2  3
+b[7]  4  3  8
+b[8]  5  0  4</pre>
+<p><b>Analysis.</b> There are four loops one after the other. They run numCols, numTerms, numCols − 1 and numTerms times. So the time is <b>O(columns + elements)</b>. Even for a full matrix this is only O(columns × rows), the same as for a normal array.</p>
+<div class="bx tip"><p class="bt">Example 3 (is the triple form worth it?)</p><p><b>Question.</b> A 200 × 300 matrix of integers has 900 nonzero elements. An integer needs 4 bytes. Compare the memory of the two-dimensional array and of the triples. From how many nonzero elements on is the triple form no longer better?</p><p><b>Solution.</b> Two-dimensional array: 200 × 300 × 4 = <b>240 000 bytes</b>.</p><p>Triples: (900 + 1) × 3 × 4 = <b>10 812 bytes</b>, about 4.5% of it.</p><p>The triple form needs 12(t + 1) bytes. 12(t + 1) &lt; 240 000 gives t &lt; 19 999. So with <b>20 000 or more</b> nonzero elements, one third of all, the normal array is better.</p></div>
+<div class="bx tip"><p class="bt">Example 4 (addition of polynomials by hand)</p><p><b>Question.</b> Show the steps of padd for A(x) = 3x<sup>14</sup> + 2x<sup>8</sup> + 1 and B(x) = 8x<sup>14</sup> − 2x<sup>8</sup> + 10x<sup>6</sup>.</p><p><b>Solution.</b> The exponents of the present terms are compared:</p><div class="tw"><table><thead><tr><th>A term</th><th>B term</th><th>Comparison</th><th>Attached to D</th></tr></thead><tbody><tr><td>3x<sup>14</sup></td><td>8x<sup>14</sup></td><td>equal</td><td>11x<sup>14</sup></td></tr><tr><td>2x<sup>8</sup></td><td>−2x<sup>8</sup></td><td>equal, sum 0</td><td>nothing</td></tr><tr><td>1 (x<sup>0</sup>)</td><td>10x<sup>6</sup></td><td>A smaller</td><td>10x<sup>6</sup></td></tr><tr><td>1</td><td>none</td><td>rest of A</td><td>1</td></tr></tbody></table></div><p><b>D(x) = 11x<sup>14</sup> + 10x<sup>6</sup> + 1.</b></p></div>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li><code>*p</code> must not be used before p has a valid address. Always set or allocate the pointer first.</li><li>The result of <code>malloc</code>, <code>calloc</code> and <code>realloc</code> must be tested for NULL.</li><li>Write <code>malloc(n * sizeof(int))</code>, not <code>malloc(n)</code>. The argument is the number of bytes.</li><li>A two-dimensional array made with <code>malloc</code> is freed in the opposite order: first the rows, then the array of pointers.</li><li>Structures cannot be compared with <code>==</code>. Compare them member by member.</li><li>In the triple form a[0] does not hold an element. It holds the numbers of rows, columns and nonzero elements.</li><li>Exchanging row and col in every triple is not the transpose yet: the triples must also be in the order of rows.</li></ul></div>
+<h2 id="s9">1.9 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>Is a pointer a primitive or a non-primitive data structure?</b> Primitive.</li><li><b>Classify: queue, graph, array, tree.</b> Linear: queue, array. Non-linear: graph, tree.</li><li><b>int a[10]; the base address is 1000 and an int has 4 bytes. Find the address of a[7].</b> 1000 + 7 × 4 = 1028.</li><li><b>What is the difference between <code>malloc</code> and <code>calloc</code>?</b> calloc takes two arguments and sets the memory to zero. malloc does not initialize it.</li><li><b>What is a dangling pointer?</b> A pointer that holds the address of memory that was already freed.</li><li><b>What is the size of a union of <code>char c[10]</code> and <code>int i</code> (4-byte alignment)?</b> 12 bytes: the largest member has 10 bytes, rounded up to a multiple of 4.</li><li><b>How many numbers are stored for x<sup>1000</sup> + 1 in the two representations?</b> With an array of coefficients: 1001 coefficients and the degree. With terms: 4 numbers and two indices.</li><li><b>In <code>padd</code>, A has 4 nonzero terms and B has 6. What is the largest number of terms in D?</b> 10.</li><li><b>A sparse matrix has rowTerms = 2, 0, 3, 1. Find startingPos.</b> 1, 3, 3, 6.</li><li><b>What is the time of the simple transpose and of the fast transpose?</b> O(columns × elements) and O(columns + elements).</li></ol></div>
+<h2 id="s10">Quick Revision</h2>
+<div class="bx panel"><ul><li>Data structure: organization of data + relations + operations. ADT: what the operations do, not how.</li><li>Primitive: int, float, char, pointer. Non-primitive: linear (array, list, stack, queue) and non-linear (tree, graph).</li><li><code>&amp;</code> gives the address, <code>*</code> gives the object. NULL points to nothing.</li><li>malloc: bytes, not initialized. calloc: n objects, set to 0. realloc: new size. free: give back.</li><li>Address of list[i] = base + i × size of one element.</li><li>Two-dimensional array at run time: an array of row pointers and one array for each row.</li><li>Structure: own memory for every member. Union: shared memory, one active member.</li><li>Self-referential structure: has a pointer to its own type.</li><li>Polynomial: coefficients in an array, or &lt;coef, expon&gt; terms in a global array with start and finish. padd is O(m + n).</li><li>Sparse matrix: triples &lt;row, col, value&gt; ordered by rows; a[0] = rows, columns, number of elements.</li><li>Fast transpose: rowTerms, startingPos[i] = startingPos[i − 1] + rowTerms[i − 1]; O(columns + elements).</li></ul></div>
+<h2 id="s11">1.10 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>Define a data structure. Explain the classification of data structures with a neat diagram.</li><li>Differentiate between primitive and non-primitive data structures, and between linear and non-linear ones.</li><li>What is a pointer? Explain the pointer operators and pointer arithmetic with a program.</li><li>Explain the dynamic memory allocation functions malloc, calloc, realloc and free with examples.</li><li>Explain the array as an ADT. How is the address of an element computed?</li><li>How are one-dimensional and two-dimensional arrays allocated dynamically? Write a function for a two-dimensional array.</li><li>Differentiate between structures and unions with examples.</li><li>What is a self-referential structure? Give an example.</li><li>Explain the two representations of polynomials with arrays. Write a function to add two polynomials.</li><li>What is a sparse matrix? Explain its representation by triples with an example.</li><li>Write a function to transpose a sparse matrix and analyse its time.</li><li>Explain the fast transpose of a sparse matrix with rowTerms and startingPos.</li></ol></div>

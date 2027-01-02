@@ -1,0 +1,409 @@
+<h2 id="s1">5.1 Multithreaded Programming</h2>
+<p>A <b>thread</b> is one path of execution in a program. A <b>multithreaded</b> program has two or more parts that run at the same time.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Process-based multitasking</th><th>Thread-based multitasking</th></tr></thead><tbody><tr><td>Unit</td><td>Program (process)</td><td>Thread, a part of a program</td></tr><tr><td>Memory</td><td>Own address space</td><td>All threads share the memory of the process</td></tr><tr><td>Communication</td><td>Expensive</td><td>Cheap</td></tr><tr><td>Switching</td><td>Slow (heavyweight)</td><td>Fast (lightweight)</td></tr><tr><td>Example</td><td>Music player and editor at the same time</td><td>An editor prints and checks the spelling at the same time</td></tr></tbody></table></div>
+<p><b>Advantage:</b> while one thread waits (for the network, a file or the user), another one works. So the idle time of the CPU is small.</p>
+<h3>5.1.1 The Java thread model</h3>
+<ul><li><b>Single-threaded systems</b> use an <b>event loop with polling</b>: one event at a time. If one part waits, the complete program waits.</li><li>In Java only the <b>waiting thread</b> stops; the others continue.</li><li><b>Priorities:</b> each thread has a number that says how important it is. It is used when the system decides about a <b>context switch</b> (change from one thread to another).</li><li><b>Synchronization:</b> with a <b>monitor</b> only one thread at a time can be in the protected code.</li><li><b>Messaging:</b> threads talk to each other with wait( ), notify( ) and notifyAll( ).</li><li>The class <b>Thread</b> and the interface <b>Runnable</b> are the base of everything.</li></ul>
+<div class="tw"><table><thead><tr><th>Method of Thread</th><th>Purpose</th></tr></thead><tbody><tr><td><code>getName()</code>, <code>setName()</code></td><td>Name of the thread</td></tr><tr><td><code>getPriority()</code>, <code>setPriority()</code></td><td>Priority</td></tr><tr><td><code>isAlive()</code></td><td>Is the thread still running?</td></tr><tr><td><code>join()</code></td><td>Waits for the end of the thread</td></tr><tr><td><code>run()</code></td><td>The code of the thread (entry point)</td></tr><tr><td><code>sleep(ms)</code></td><td>Stops the thread for a time (static)</td></tr><tr><td><code>start()</code></td><td>Starts the thread; it calls run( )</td></tr><tr><td><code>currentThread()</code></td><td>The thread that is running now (static)</td></tr></tbody></table></div>
+<h3>5.1.2 The main thread</h3>
+<p>When a program starts, one thread runs at once: the <b>main thread</b>. The other threads are started from it, and often it must finish last.</p>
+<pre>class MainThread {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = Thread.currentThread();
+        System.out.println("Current thread: " + t);
+        t.setName("My Thread");
+        System.out.println("After the change: " + t);
+        for (int n = 3; n &gt; 0; n--) {
+            System.out.print(n + " ");
+            Thread.sleep(200);                 // 200 milliseconds
+        }
+        System.out.println("end");
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Current thread: Thread[main,5,main]
+After the change: Thread[My Thread,5,main]
+3 2 1 end</pre>
+<p>In <code>Thread[main,5,main]</code> the parts are the <b>name</b>, the <b>priority</b> (5 is normal) and the name of the <b>thread group</b>.</p>
+<h2 id="s2">5.2 Creating a Thread</h2>
+<p>There are two ways: implement <b>Runnable</b> or extend <b>Thread</b>. In both cases the code is in run( ), and <b>start( )</b> starts the thread.</p>
+<h3>5.2.1 Implementing Runnable</h3>
+<ol><li>Write a class that implements Runnable and give it <code>public void run()</code>.</li><li>Make a Thread object: <code>Thread t = new Thread(runnableObject, "name");</code></li><li>Call <code>t.start();</code></li></ol>
+<h4>Program 1: Threads with Runnable and sleep</h4>
+<p><b>Question.</b> Create threads with the Runnable interface. Call start( ) on them. In run( ) use sleep(500).</p>
+<pre>class Task implements Runnable {
+    private final int wait;
+    Task(int wait) { this.wait = wait; }
+    public void run() {                              // code of the thread
+        String name = Thread.currentThread().getName();
+        try {
+            Thread.sleep(wait);
+            for (int i = 1; i &lt;= 2; i++) {
+                System.out.println(name + ": step " + i);
+                Thread.sleep(500);
+            }
+        } catch (InterruptedException e) {
+            System.out.println(name + " was interrupted");
+        }
+        System.out.println(name + " ends");
+    }
+}
+class RunnableDemo {
+    public static void main(String[] args) {
+        new Thread(new Task(0), "One").start();
+        new Thread(new Task(150), "Two").start();    // starts 150 ms later
+        new Thread(new Task(300), "Three").start();
+        System.out.println("main ends first");
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>main ends first
+One: step 1
+Two: step 1
+Three: step 1
+One: step 2
+Two: step 2
+Three: step 2
+One ends
+Two ends
+Three ends</pre>
+<p>The threads run at the same time, so their lines are mixed. Without the different waiting times the order could change from run to run.</p>
+<h3>5.2.2 Extending Thread</h3>
+<h4>Program 2: The class MyThread</h4>
+<p><b>Question.</b> Create a class MyThread. Its constructor calls the constructor of the base class with super and starts the thread. Show that the main thread and the child thread run at the same time.</p>
+<pre>class MyThread extends Thread {
+    MyThread(String name) {
+        super(name);                       // constructor of Thread
+        start();                           // starts the new thread
+    }
+    @Override public void run() {
+        for (int i = 1; i &lt;= 3; i++) {
+            pause(100);
+            System.out.println("   " + getName() + ": " + i);
+            pause(300);
+        }
+    }
+    static void pause(int ms) {
+        try { Thread.sleep(ms); } catch (InterruptedException e) { return; }
+    }
+}
+class ExtendDemo {
+    public static void main(String[] args) {
+        new MyThread("child");
+        for (int i = 1; i &lt;= 3; i++) {
+            MyThread.pause(300);
+            System.out.println("main: " + i);
+            MyThread.pause(100);
+        }
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>   child: 1
+main: 1
+   child: 2
+main: 2
+   child: 3
+main: 3</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>implements Runnable</th><th>extends Thread</th></tr></thead><tbody><tr><td>Other superclass</td><td>Possible</td><td>Not possible (only one superclass)</td></tr><tr><td>Objects</td><td>One Runnable can be used by several threads</td><td>One object, one thread</td></tr><tr><td>Design</td><td>The task and the thread are separate</td><td>The class is itself a thread</td></tr><tr><td>Use</td><td>Normally preferred</td><td>Only if methods of Thread are changed</td></tr></tbody></table></div>
+<p><b>start( ) and run( ):</b> start( ) makes a new thread, which then executes run( ). A direct call of run( ) makes <b>no</b> new thread; it is a normal method call. start( ) can be called only <b>once</b> for a thread (otherwise IllegalThreadStateException).</p>
+<h2 id="s3">5.3 isAlive( ), join( ) and Priorities</h2>
+<ul><li><code>final boolean isAlive()</code> gives true while the thread is running.</li><li><code>final void join() throws InterruptedException</code> waits until the thread has ended. This is the normal way to let the main thread finish last.</li></ul>
+<h4>Program 3: isAlive and join</h4>
+<pre>class Sum extends Thread {
+    private final int from, to;
+    long result;
+    Sum(int from, int to) { this.from = from; this.to = to; }
+    @Override public void run() {
+        try { Thread.sleep(200); } catch (InterruptedException e) { return; }
+        for (int i = from; i &lt;= to; i++) result += i;
+    }
+}
+class JoinDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Sum a = new Sum(1, 500), b = new Sum(501, 1000);
+        a.start(); b.start();
+        System.out.println("a alive: " + a.isAlive() + ", b alive: " + b.isAlive());
+        a.join(); b.join();                       // wait for both
+        System.out.println("a alive: " + a.isAlive() + ", b alive: " + b.isAlive());
+        System.out.println("Sum 1 to 1000 = " + (a.result + b.result));
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>a alive: true, b alive: true
+a alive: false, b alive: false
+Sum 1 to 1000 = 500500</pre>
+<p><b>Thread priorities.</b> A thread with a higher priority normally gets more CPU time.</p>
+<pre>final void setPriority(int level)      // 1 to 10
+final int getPriority()</pre>
+<p>Constants: <b>MIN_PRIORITY = 1, NORM_PRIORITY = 5, MAX_PRIORITY = 10</b>. The effect depends on the operating system, so a correct program must not depend on priorities. Use synchronization instead.</p>
+<h2 id="s4">5.4 Synchronization</h2>
+<p>If two threads use the same data at the same time, the result can be wrong: a <b>race condition</b>. <b>Synchronization</b> makes sure that only one thread at a time uses the resource.</p>
+<p><b>Monitor:</b> an object that works as a lock. Every Java object has its own monitor. Only one thread can <b>own</b> it at a time. All the other threads that try to enter must wait until it is free.</p>
+<figure><svg viewBox="0 0 493.3 124.5" role="img" aria-label="Only one thread at a time owns the monitor" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M172.8 101.4L324.5 101.4L324.5 30.6L172.8 30.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="190.1" y="26.1" font-size="7.4" fill="#1d1d1f" font-weight="700">object with a monitor (lock)</text><path d="M193 78.1L304.3 78.1L304.3 53.9L193 53.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="213.8" y="68.7" font-size="7.4" fill="#1d1d1f" font-weight="700">Thread 1 owns it</text><path d="M34.2 50.8L107.1 50.8L107.1 32.6L34.2 32.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="54.5" y="44.3" font-size="7.2" fill="#1d1d1f">Thread 2</text><path d="M34.2 77.1L107.1 77.1L107.1 58.9L34.2 58.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="54.5" y="70.6" font-size="7.2" fill="#1d1d1f">Thread 3</text><path d="M34.2 103.4L107.1 103.4L107.1 85.2L34.2 85.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="54.5" y="96.9" font-size="7.2" fill="#1d1d1f">Thread 4</text><path d="M109.1 66L169.8 66" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M169.8 66L166.1 64.4L166.1 67.5Z" fill="#1f3a5f"/><text x="132.1" y="63.1" font-size="7" fill="#1d1d1f">wait</text><text x="38.3" y="26.1" font-size="7.2" fill="#1d1d1f" font-weight="700">blocked threads</text><path d="M327.6 66L384.2 66" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M384.2 66L380.5 64.4L380.5 67.5Z" fill="#1f3a5f"/><text x="344.7" y="63.1" font-size="7" fill="#1d1d1f">leaves</text><path d="M386.2 78.1L459 78.1L459 53.9L386.2 53.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="403.5" y="64.2" font-size="7" fill="#1d1d1f">lock is free</text><text x="401.9" y="72.9" font-size="7" fill="#1d1d1f">for the next</text></svg><figcaption>Figure 5.1 Only one thread at a time owns the monitor</figcaption></figure>
+<h3>5.4.1 Synchronized methods and the synchronized statement</h3>
+<pre>synchronized void call(String msg) { … }        // synchronized method
+
+synchronized (object) {                         // synchronized statement
+    // code that is protected by the monitor of object
+}</pre>
+<ul><li>When a thread is inside a synchronized method of an object, no other thread can enter <b>any</b> synchronized method of the <b>same object</b>. Methods without synchronized can still be called.</li><li>The <b>synchronized statement</b> is used when the class was written by others and its methods are not synchronized.</li></ul>
+<h4>Program 4: Synchronized method</h4>
+<pre>class Printer {
+    synchronized void print(String msg) {          // only one thread at a time
+        System.out.print("[" + msg);
+        try { Thread.sleep(100); } catch (InterruptedException e) { return; }
+        System.out.println("]");
+    }
+}
+class Account {
+    int balance = 0;
+    synchronized void add() { balance++; }         // without synchronized: too small
+}
+class SyncDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Printer p = new Printer();
+        Thread[] t = new Thread[3];
+        for (int i = 0; i &lt; 3; i++) {
+            t[i] = new Thread(() -&gt; p.print("message"));
+            t[i].start();
+        }
+        for (Thread x : t) x.join();
+        Account a = new Account();
+        Runnable r = () -&gt; { for (int i = 0; i &lt; 50000; i++) a.add(); };
+        Thread t1 = new Thread(r), t2 = new Thread(r);
+        t1.start(); t2.start(); t1.join(); t2.join();
+        System.out.println("Balance = " + a.balance);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>[message]
+[message]
+[message]
+Balance = 100000</pre>
+<p><b>Without synchronized</b> the output could be <code>[message[message[message]</code> and so on, and the balance would normally be less than 100000, because some additions get lost.</p>
+<h2 id="s5">5.5 Interthread Communication</h2>
+<p><b>Polling</b> (asking again and again in a loop) wastes CPU time. Java has a better way with three methods of Object. They can be called <b>only inside synchronized code</b>.</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Effect</th></tr></thead><tbody><tr><td><code>wait()</code></td><td>The thread <b>leaves the monitor</b> and sleeps until another thread calls notify( ) for the same object</td></tr><tr><td><code>notify()</code></td><td>Wakes up <b>one</b> thread that waits for the object</td></tr><tr><td><code>notifyAll()</code></td><td>Wakes up <b>all</b> the threads that wait; one of them gets the monitor</td></tr></tbody></table></div>
+<p><b>wait( ) is always called in a while loop</b> that checks the condition again, because a thread can also wake up without a notify (spurious wakeup).</p>
+<figure><svg viewBox="0 0 493.3 112.6" role="img" aria-label="Producer and consumer with wait and notify" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M33.2 57.5L120.2 57.5L120.2 27.1L33.2 27.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="56.4" y="45.3" font-size="8" fill="#1d1d1f" font-weight="700">Producer</text><path d="M363 57.5L449.9 57.5L449.9 27.1L363 27.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="383.9" y="45.3" font-size="8" fill="#1d1d1f" font-weight="700">Consumer</text><path d="M185.9 64.6L297.2 64.6L297.2 20.1L185.9 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="229.6" y="36.4" font-size="7.4" fill="#1d1d1f">Queue</text><text x="219.9" y="45.1" font-size="7.4" fill="#1d1d1f">one value n</text><text x="227.8" y="53.8" font-size="7.4" fill="#1d1d1f">flag full</text><path d="M121.2 34.2L183.9 34.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M183.9 34.2L180.2 32.7L180.2 35.8Z" fill="#1f3a5f"/><text x="141.4" y="30.8" font-size="7" fill="#1d1d1f">put(n)</text><path d="M299.2 34.2L361.9 34.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M361.9 34.2L358.3 32.7L358.3 35.8Z" fill="#1f3a5f"/><text x="320.5" y="30.8" font-size="7" fill="#1d1d1f">get( )</text><text x="56.2" y="75.3" font-size="7.2" fill="#1d1d1f">full: wait( )</text><text x="378.8" y="75.3" font-size="7.2" fill="#1d1d1f">not full: wait( )</text><path d="M121.2 50.4L183.9 50.4" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M299.2 50.4L361.9 50.4" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="125" y="91.5" font-size="7.2" fill="#1d1d1f">after each put( ) and get( ): notify( ) wakes up the other thread</text></svg><figcaption>Figure 5.2 Producer and consumer with wait and notify</figcaption></figure>
+<h4>Program 5: Producer and consumer</h4>
+<p><b>Question.</b> Solve the producer–consumer problem with interthread communication.</p>
+<pre>class Queue {
+    private int n;
+    private boolean full = false;
+    synchronized void put(int n) throws InterruptedException {
+        while (full) wait();                 // the old value is not yet used
+        this.n = n;
+        full = true;
+        System.out.println("Put: " + n);
+        notify();                            // wake up the consumer
+    }
+    synchronized int get() throws InterruptedException {
+        while (!full) wait();                // no value yet
+        full = false;
+        System.out.println("Got: " + n);
+        notify();                            // wake up the producer
+        return n;
+    }
+}
+class PCDemo {
+    public static void main(String[] args) {
+        Queue q = new Queue();
+        new Thread(() -&gt; {
+            try { for (int i = 1; i &lt;= 4; i++) q.put(i); }
+            catch (InterruptedException e) { return; }
+        }, "Producer").start();
+        new Thread(() -&gt; {
+            try { for (int i = 1; i &lt;= 4; i++) q.get(); }
+            catch (InterruptedException e) { return; }
+        }, "Consumer").start();
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Put: 1
+Got: 1
+Put: 2
+Got: 2
+Put: 3
+Got: 3
+Put: 4
+Got: 4</pre>
+<p>Without wait( ) and notify( ) the producer could write several values before the consumer reads one, or the consumer could read the same value twice.</p>
+<h3>5.5.1 Deadlock</h3>
+<p>A <b>deadlock</b> happens when two threads wait for each other for ever. Thread 1 owns the monitor of X and wants Y. Thread 2 owns Y and wants X. Neither can continue.</p>
+<figure><svg viewBox="0 0 493.3 134.2" role="img" aria-label="Deadlock of two threads" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M59.5 44.3L150.5 44.3L150.5 20.1L59.5 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="85.6" y="35" font-size="7.8" fill="#1d1d1f" font-weight="700">Thread 1</text><path d="M332.6 44.3L423.6 44.3L423.6 20.1L332.6 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="358.7" y="35" font-size="7.8" fill="#1d1d1f" font-weight="700">Thread 2</text><path d="M59.5 113.1L150.5 113.1L150.5 88.8L59.5 88.8Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="81.2" y="103.7" font-size="7.6" fill="#1d1d1f">monitor of X</text><path d="M332.6 113.1L423.6 113.1L423.6 88.8L332.6 88.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="354.6" y="103.7" font-size="7.6" fill="#1d1d1f">monitor of Y</text><path d="M105 45.4L105 87.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M105 87.8L106.6 84.2L103.5 84.2Z" fill="#1f3a5f"/><text x="80.4" y="71.2" font-size="7.2" fill="#1d1d1f">owns</text><path d="M378.1 45.4L378.1 87.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M378.1 87.8L379.7 84.2L376.6 84.2Z" fill="#1f3a5f"/><text x="384.2" y="71.2" font-size="7.2" fill="#1d1d1f">owns</text><path d="M151.6 40.3L331.6 92.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M331.6 92.9L328.5 90.4L327.6 93.4Z" fill="#c0392b"/><path d="M331.6 40.3L151.6 92.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M151.6 92.9L155.5 93.4L154.7 90.4Z" fill="#c0392b"/><text x="180" y="45" font-size="7.2" fill="#1d1d1f">each one wants the other monitor</text></svg><figcaption>Figure 5.3 Deadlock of two threads</figcaption></figure>
+<pre>// thread 1                              // thread 2
+synchronized (x) {                       synchronized (y) {
+    synchronized (y) { … }                   synchronized (x) { … }
+}                                        }</pre>
+<p><b>To avoid it:</b> all the threads take the locks in the <b>same order</b>, hold them only for a short time, and take as few locks as possible. A deadlock is hard to find, because it happens only when the timing is just right.</p>
+<h2 id="s6">5.6 Suspending, Resuming and Stopping Threads</h2>
+<p>Early Java had suspend( ), resume( ) and stop( ). They are <b>deprecated and must not be used</b>:</p>
+<ul><li><b>suspend( )</b> keeps all the locks, so a deadlock is possible;</li><li><b>resume( )</b> is useless without suspend( );</li><li><b>stop( )</b> can leave data in a wrong, half-changed state.</li></ul>
+<p><b>Modern way:</b> the thread itself checks a flag in run( ). wait( ) and notify( ) are used for suspend and resume.</p>
+<h4>Program 6: Suspend, resume and stop with flags</h4>
+<pre>class Worker extends Thread {
+    private boolean suspended = false, stopped = false;
+    private int count = 0;
+    @Override public void run() {
+        try {
+            while (true) {
+                synchronized (this) {
+                    while (suspended &amp;&amp; !stopped) wait();
+                    if (stopped) break;
+                    count++;
+                }
+                Thread.sleep(50);
+            }
+        } catch (InterruptedException e) { return; }
+        System.out.println("Worker stopped");
+    }
+    synchronized int getCount() { return count; }
+    synchronized void mySuspend() { suspended = true; }
+    synchronized void myResume() { suspended = false; notify(); }
+    synchronized void myStop() { stopped = true; suspended = false; notify(); }
+}
+class SuspendDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Worker w = new Worker();
+        w.start();
+        Thread.sleep(300);
+        w.mySuspend();
+        int a = w.getCount();
+        Thread.sleep(300);
+        System.out.println("No work while suspended: " + (w.getCount() == a));
+        w.myResume();
+        Thread.sleep(300);
+        System.out.println("Work after resume: " + (w.getCount() &gt; a));
+        w.myStop();
+        w.join();
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>No work while suspended: true
+Work after resume: true
+Worker stopped</pre>
+<h2 id="s7">5.7 Obtaining a Thread's State</h2>
+<p><code>Thread.State getState()</code> returns the present state of the thread.</p>
+<figure><svg viewBox="0 0 493.3 144.9" role="img" aria-label="States of a thread" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M30.2 44.3L94.9 44.3L94.9 20.1L30.2 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="52.2" y="35" font-size="7.8" fill="#1d1d1f" font-weight="700">NEW</text><path d="M160.7 44.3L251.7 44.3L251.7 20.1L160.7 20.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="182.2" y="35" font-size="7.8" fill="#1d1d1f" font-weight="700">RUNNABLE</text><path d="M360.9 44.3L452 44.3L452 20.1L360.9 20.1Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="377.4" y="35" font-size="7.8" fill="#1d1d1f" font-weight="700">TERMINATED</text><path d="M95.9 32.2L159.7 32.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M159.7 32.2L156 30.6L156 33.8Z" fill="#1f3a5f"/><text x="114.7" y="28.8" font-size="7" fill="#1d1d1f">start( )</text><path d="M252.7 32.2L359.9 32.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M359.9 32.2L356.2 30.6L356.2 33.8Z" fill="#1f3a5f"/><text x="286.4" y="28.8" font-size="7" fill="#1d1d1f">run( ) ends</text><path d="M36.3 113.1L129.3 113.1L129.3 88.8L36.3 88.8Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="62.8" y="103.7" font-size="7.6" fill="#1d1d1f" font-weight="700">BLOCKED</text><path d="M159.7 113.1L252.7 113.1L252.7 88.8L159.7 88.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="185.9" y="103.7" font-size="7.6" fill="#1d1d1f" font-weight="700">WAITING</text><path d="M291.1 113.1L404.4 113.1L404.4 88.8L291.1 88.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="310.8" y="103.7" font-size="7.6" fill="#1d1d1f" font-weight="700">TIMED_WAITING</text><path d="M173.8 45.4L92.9 87.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M92.9 87.8L96.9 87.5L95.4 84.7Z" fill="#1f3a5f"/><path d="M107.1 87.8L188 45.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M188 45.4L184 45.7L185.4 48.4Z" fill="#1f3a5f"/><path d="M201.1 45.4L201.1 87.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M201.1 87.8L202.7 84.2L199.6 84.2Z" fill="#1f3a5f"/><path d="M213.3 87.8L213.3 45.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M213.3 45.4L211.7 49L214.8 49Z" fill="#1f3a5f"/><path d="M228.4 45.4L327.6 87.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M327.6 87.8L324.8 85L323.6 87.8Z" fill="#1f3a5f"/><path d="M345.8 87.8L246.6 45.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M246.6 45.4L249.4 48.2L250.6 45.4Z" fill="#1f3a5f"/><text x="61.2" y="65.2" font-size="7" fill="#1d1d1f">wants a lock</text><text x="220.3" y="73.3" font-size="6.8" fill="#1d1d1f">wait( )</text><text x="319.5" y="65.2" font-size="7" fill="#1d1d1f">sleep(ms), wait(ms), join(ms)</text><text x="50.2" y="123.8" font-size="6.8" fill="#1d1d1f">gets the lock: back</text><text x="181.5" y="123.8" font-size="6.8" fill="#1d1d1f">notify( ): back</text><text x="316.8" y="123.8" font-size="6.8" fill="#1d1d1f">time is over: back</text></svg><figcaption>Figure 5.4 States of a thread</figcaption></figure>
+<div class="tw"><table><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody><tr><td>NEW</td><td>Created, but start( ) was not yet called</td></tr><tr><td>RUNNABLE</td><td>Running, or ready to run when it gets the CPU</td></tr><tr><td>BLOCKED</td><td>Waits for a monitor (lock)</td></tr><tr><td>WAITING</td><td>Waits without time limit: wait( ), join( )</td></tr><tr><td>TIMED_WAITING</td><td>Waits for a given time: sleep(ms), wait(ms), join(ms)</td></tr><tr><td>TERMINATED</td><td>run( ) has ended</td></tr></tbody></table></div>
+<pre>class StateDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = new Thread(() -&gt; {
+            try { Thread.sleep(300); } catch (InterruptedException e) { return; }
+        });
+        System.out.println("Before start : " + t.getState());
+        t.start();
+        Thread.sleep(100);
+        System.out.println("While asleep : " + t.getState());
+        t.join();
+        System.out.println("At the end   : " + t.getState());
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Before start : NEW
+While asleep : TIMED_WAITING
+At the end   : TERMINATED</pre>
+<p>The state can change directly after the call. So it is good for testing, not for synchronization.</p>
+<h2 id="s8">5.8 Enumerations</h2>
+<p>An <b>enumeration</b> is a list of named constants that defines a new type. It is made with the keyword <b>enum</b>.</p>
+<pre>enum Apple { JONATHAN, GOLDEN, RED, WINESAP }
+
+Apple ap = Apple.RED;             // no new is used
+if (ap == Apple.RED) …            // compare with ==
+switch (ap) { case RED: … }       // only the name, without Apple.</pre>
+<p>The constants are automatically <b>public, static and final</b>. A variable of the type can hold only these values, so wrong values are impossible.</p>
+<h3>5.8.1 values( ) and valueOf( )</h3>
+<ul><li><code>static EnumType[] values()</code> gives an array of all the constants.</li><li><code>static EnumType valueOf(String str)</code> gives the constant with exactly this name; otherwise an IllegalArgumentException.</li></ul>
+<h3>5.8.2 Java enumerations are class types</h3>
+<p>An enum can have <b>constructors, fields and methods</b>. The constructor is called once for each constant. Limits: an enum <b>cannot extend</b> a class, and it cannot be a superclass. Every enum is a subclass of <b>java.lang.Enum</b>, which gives:</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Result</th></tr></thead><tbody><tr><td><code>int ordinal()</code></td><td>Position in the list, from 0</td></tr><tr><td><code>int compareTo(e)</code></td><td>Negative, 0 or positive, by the position</td></tr><tr><td><code>boolean equals(Object o)</code></td><td>true for the same constant</td></tr></tbody></table></div>
+<h4>Program 7: Enumeration with constructor, fields and methods</h4>
+<pre>enum Department {
+    CSE("Computer Science", 120), ECE("Electronics", 90), MECH("Mechanical", 60);
+    private final String title;              // field of every constant
+    private final int seats;
+    Department(String title, int seats) {    // constructor
+        this.title = title; this.seats = seats;
+    }
+    String getTitle() { return title; }
+    int getSeats() { return seats; }
+}
+class EnumDemo {
+    public static void main(String[] args) {
+        for (Department d : Department.values())              // values()
+            System.out.println(d.ordinal() + " " + d + ": " + d.getTitle());
+        Department x = Department.valueOf("ECE");             // valueOf()
+        System.out.println("Seats in " + x + " = " + x.getSeats());
+        System.out.println("CSE before ECE: " + (Department.CSE.compareTo(x) &lt; 0));
+        switch (x) {
+            case CSE: System.out.println("Block A"); break;
+            case ECE: System.out.println("Block B"); break;
+            default:  System.out.println("Block C");
+        }
+        try {
+            Department.valueOf("CIVIL");
+        } catch (IllegalArgumentException e) {
+            System.out.println("CIVIL is not in the list");
+        }
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>0 CSE: Computer Science
+1 ECE: Electronics
+2 MECH: Mechanical
+Seats in ECE = 90
+CSE before ECE: true
+Block B
+CIVIL is not in the list</pre>
+<h2 id="s9">5.9 Type Wrappers</h2>
+<p>Primitive types are not objects. They cannot be passed by reference, and collections such as ArrayList can hold only objects. A <b>type wrapper</b> is a class that puts a primitive value into an object.</p>
+<div class="tw"><table><thead><tr><th>Primitive</th><th>Wrapper</th><th>Get the value</th></tr></thead><tbody><tr><td>char</td><td>Character</td><td><code>charValue()</code></td></tr><tr><td>boolean</td><td>Boolean</td><td><code>booleanValue()</code></td></tr><tr><td>byte, short</td><td>Byte, Short</td><td><code>byteValue()</code>, <code>shortValue()</code></td></tr><tr><td>int, long</td><td>Integer, Long</td><td><code>intValue()</code>, <code>longValue()</code></td></tr><tr><td>float, double</td><td>Float, Double</td><td><code>floatValue()</code>, <code>doubleValue()</code></td></tr></tbody></table></div>
+<ul><li><b>Boxing:</b> value into an object: <code>Integer iOb = Integer.valueOf(100);</code></li><li><b>Unboxing:</b> value out of the object: <code>int i = iOb.intValue();</code></li><li>The numeric wrappers are subclasses of the abstract class <b>Number</b>.</li><li>Text into a number: <code>Integer.parseInt("25")</code>, <code>Double.parseDouble("2.5")</code>. Number into text: <code>iOb.toString()</code>.</li><li>The constructors such as <code>new Integer(100)</code> are deprecated since JDK 9; valueOf( ) is used.</li></ul>
+<h2 id="s10">5.10 Autoboxing and Auto-Unboxing</h2>
+<p>From JDK 5 boxing and unboxing are done automatically.</p>
+<pre>Integer iOb = 100;        // autobox
+int i = iOb;              // auto-unbox</pre>
+<p>It happens in assignments, when <b>arguments</b> are passed, when a method <b>returns</b> a value, and in <b>expressions</b>: in <code>iOb++</code> the value is unboxed, increased and boxed again. Boolean and Character are treated in the same way, so a Boolean can be used in if and a Character in switch.</p>
+<p><b>Prevention of errors:</b> with hand-made unboxing a wrong method gives a wrong value: <code>Integer iOb = 1000; iOb.byteValue()</code> is −24. Auto-unboxing always takes the right type.</p>
+<p><b>Warning:</b> do not use wrappers in place of primitive types everywhere. Each boxing costs time and memory.</p>
+<h4>Program 8: Wrappers and autoboxing</h4>
+<pre>import java.util.ArrayList;
+class BoxingDemo {
+    static int half(Integer v) { return v / 2; }        // unboxing in the method
+    public static void main(String[] args) {
+        Integer a = Integer.valueOf(100);               // boxing by hand
+        int b = a.intValue();                           // unboxing by hand
+        Integer c = 250;                                // autoboxing
+        c++;                                            // unbox, add, box
+        Integer h = half(c);                            // argument and return value
+        System.out.println(a + " " + b + " " + c + " " + h);
+        Integer i = 100;
+        Double d = 98.6;
+        d = d + i;                                      // mixed types in an expression
+        System.out.println("d = " + d);
+        String[] marks = {"72", "88", "65"};            // marks as text
+        ArrayList&lt;Integer&gt; list = new ArrayList&lt;&gt;();
+        for (String s : marks) list.add(Integer.parseInt(s));     // autoboxing
+        int sum = 0;
+        for (int m : list) sum += m;                    // auto-unboxing
+        System.out.println(list + " average = " + (double) sum / list.size());
+        Integer big = 1000;
+        System.out.println("byteValue of 1000 = " + big.byteValue());
+        Boolean ok = true; Character ch = 'x';
+        if (ok) System.out.println("ch = " + ch);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>100 100 251 125
+d = 198.6
+[72, 88, 65] average = 75.0
+byteValue of 1000 = -24
+ch = x</pre>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>Calling run( ) in place of start( ). No new thread is made.</li><li>Calling start( ) two times for the same thread.</li><li>Using wait( ) or notify( ) outside synchronized code: IllegalMonitorStateException.</li><li>Using if in place of while around wait( ).</li><li>Depending on thread priorities for a correct result.</li><li>Using suspend( ), resume( ) or stop( ), which are deprecated.</li><li>Writing <code>case Apple.RED:</code> in a traditional switch. Only RED is written.</li><li>Comparing two Integer objects with ==. Use equals( ), because == compares the references.</li></ul></div>
+<h2 id="s11">5.11 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>What is the normal priority of a thread?</b> 5. A new thread gets the priority of the thread that made it.</li><li><b>Which thread runs when a program starts?</b> The main thread.</li><li><b>What is the state of a thread during sleep(1000)?</b> TIMED_WAITING.</li><li><b>Does a thread keep the monitor during wait( )? And during sleep( )?</b> wait( ) gives it up; sleep( ) keeps it.</li><li><b>What does Apple.valueOf("Red") give for enum Apple { RED }?</b> IllegalArgumentException, because the name must be exactly RED.</li><li><b>What is the ordinal of the first constant?</b> 0.</li><li><b>What is printed by Integer x = 5; x += 3; System.out.println(x);?</b> 8 (unboxing, addition, boxing).</li><li><b>Which wrapper belongs to char?</b> Character.</li></ol></div>
+<h2 id="s12">Quick Revision</h2>
+<div class="bx panel"><ul><li>Thread = path of execution; lightweight; shares the memory of the process.</li><li>Create: implements Runnable (preferred) or extends Thread; code in run( ), started with start( ).</li><li>isAlive( ) = running? join( ) = wait for the end. Priorities 1 to 10, normal 5.</li><li>synchronized method or statement: one thread at a time in the monitor of an object.</li><li>wait( ) leaves the monitor; notify( ) wakes one; notifyAll( ) wakes all; always in synchronized code.</li><li>Deadlock: two threads wait for each other; take the locks in the same order.</li><li>suspend, resume, stop are deprecated; use flags with wait and notify.</li><li>States: NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED.</li><li>enum: constants are public static final; values( ), valueOf( ), ordinal( ); can have constructors, fields and methods.</li><li>Wrappers: Integer, Double, Character …; boxing and unboxing are automatic from JDK 5.</li></ul></div>
+<h2 id="s13">5.12 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>What is a thread? Compare multithreading and multitasking with processes.</li><li>Explain the Java thread model. What is the main thread?</li><li>Explain the two ways to create a thread, with programs.</li><li>Explain isAlive( ) and join( ), with a program.</li><li>What is the use of thread priorities? How are they set and read?</li><li>What is synchronization? Explain the synchronized method and the synchronized statement, with a program.</li><li>Explain interthread communication. Write a program for the producer–consumer problem.</li><li>What is a deadlock? How can it be avoided?</li><li>Why are suspend( ), resume( ) and stop( ) deprecated? Show the modern way.</li><li>Explain the states of a thread, with a diagram.</li><li>What is an enumeration? Explain values( ) and valueOf( ), with a program.</li><li>Show that an enumeration can have constructors, fields and methods.</li><li>What are type wrappers? Explain boxing and unboxing.</li><li>Explain autoboxing and auto-unboxing in methods and expressions, with a program.</li></ol></div>

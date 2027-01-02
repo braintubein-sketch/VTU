@@ -1,0 +1,220 @@
+<h2 id="s1">4.1 More Complex SQL Retrieval Queries</h2>
+<p>All the queries use the college database of module 1.</p>
+<h3>4.1.1 NULL and three-valued logic</h3>
+<p>NULL means <i>unknown</i>, <i>not available</i> or <i>not applicable</i>. Every NULL is different from every other NULL. A comparison with NULL gives <b>UNKNOWN</b>, so SQL uses <b>three-valued logic</b>.</p>
+<div class="tw"><table><thead><tr><th>AND</th><th>TRUE</th><th>FALSE</th><th>UNKNOWN</th></tr></thead><tbody><tr><td><b>TRUE</b></td><td>TRUE</td><td>FALSE</td><td>UNKNOWN</td></tr><tr><td><b>FALSE</b></td><td>FALSE</td><td>FALSE</td><td>FALSE</td></tr><tr><td><b>UNKNOWN</b></td><td>UNKNOWN</td><td>FALSE</td><td>UNKNOWN</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>OR</th><th>TRUE</th><th>FALSE</th><th>UNKNOWN</th></tr></thead><tbody><tr><td><b>TRUE</b></td><td>TRUE</td><td>TRUE</td><td>TRUE</td></tr><tr><td><b>FALSE</b></td><td>TRUE</td><td>FALSE</td><td>UNKNOWN</td></tr><tr><td><b>UNKNOWN</b></td><td>TRUE</td><td>UNKNOWN</td><td>UNKNOWN</td></tr></tbody></table></div>
+<p>NOT UNKNOWN is UNKNOWN. A row is selected only if the WHERE condition is <b>TRUE</b>.</p>
+<p>To test for NULL write <b>IS NULL</b> or <b>IS NOT NULL</b>, never <code>= NULL</code>:</p>
+<pre>SELECT TName FROM TEACHER WHERE SeniorId IS NULL;      -- Anil</pre>
+<h3>4.1.2 Nested queries with IN, ANY and ALL</h3>
+<p>A <b>nested query</b> has a complete SELECT block inside the WHERE clause of the outer query.</p>
+<ul><li><b>IN</b> tests whether a value is in a set or multiset.</li><li><b>= ANY</b> (or = SOME) is the same as IN. ANY can also be used with &gt;, &gt;=, &lt;, &lt;= and &lt;&gt;.</li><li><b>ALL</b> compares a value with every value of the inner result.</li></ul>
+<pre>-- students who take a course offered by department 20
+SELECT SName FROM STUDENT
+WHERE  USN IN ( SELECT USN FROM ENROL
+                WHERE  CCode IN ( SELECT CCode FROM COURSE WHERE DeptNo = 20 ));</pre>
+<p>Result: Tarun, Uma</p>
+<pre>-- teachers who earn more than every teacher of ECE
+SELECT TName FROM TEACHER
+WHERE  Salary &gt; ALL ( SELECT Salary FROM TEACHER WHERE DeptNo = 20 );</pre>
+<p>Result: Anil</p>
+<h3>4.1.3 Correlated nested queries</h3>
+<p>If the inner query uses an attribute of the outer query, the two are <b>correlated</b>. The inner query is evaluated <b>once for each row</b> of the outer query.</p>
+<pre>-- teachers who earn less than the average of their own department
+SELECT T.TName FROM TEACHER T
+WHERE  T.Salary &lt; ( SELECT AVG(X.Salary) FROM TEACHER X
+                    WHERE  X.DeptNo = T.DeptNo );</pre>
+<p>Result: Bhavya, Charan, Eshan</p>
+<h3>4.1.4 EXISTS, NOT EXISTS and UNIQUE</h3>
+<ul><li><b>EXISTS (Q)</b> is TRUE if the result of Q has at least one row. <b>NOT EXISTS (Q)</b> is TRUE if it is empty.</li><li><b>UNIQUE (Q)</b> is TRUE if there are no duplicate rows in the result.</li></ul>
+<pre>-- students without any course
+SELECT SName FROM STUDENT S
+WHERE  NOT EXISTS ( SELECT * FROM ENROL E WHERE E.USN = S.USN );</pre>
+<p>Result: Waqar</p>
+<p><b>"For all" queries:</b> use NOT EXISTS with a set difference, or NOT EXISTS twice. <i>Students who take all the courses of department 10</i> means: there is no course of department 10 that the student does not take.</p>
+<pre>SELECT S.SName FROM STUDENT S
+WHERE  NOT EXISTS ( SELECT * FROM COURSE C
+                    WHERE  C.DeptNo = 10 AND NOT EXISTS
+                         ( SELECT * FROM ENROL E
+                           WHERE  E.USN = S.USN AND E.CCode = C.CCode ));</pre>
+<p>Result: Ravi (the same answer as the division in module 2)</p>
+<p>An <b>explicit set</b> may be used: <code>WHERE DeptNo IN (10, 20)</code>. <b>AS</b> renames a column of the result.</p>
+<h3>4.1.5 Joined tables and outer joins</h3>
+<p>The join can be written in the FROM clause. So the join condition is separated from the selection conditions.</p>
+<pre>SELECT S.SName, D.DName
+FROM   STUDENT S JOIN DEPARTMENT D ON S.DeptNo = D.DeptNo
+WHERE  S.Sem = 6;</pre>
+<p>Result: (Uma, ECE), (Vinay, Civil)</p>
+<div class="tw"><table><thead><tr><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td>(INNER) JOIN … ON</td><td>Only the rows with a partner</td></tr><tr><td>NATURAL JOIN</td><td>Equal values in all the columns with the same name</td></tr><tr><td>LEFT OUTER JOIN</td><td>All the rows of the left table</td></tr><tr><td>RIGHT OUTER JOIN</td><td>All the rows of the right table</td></tr><tr><td>FULL OUTER JOIN</td><td>All the rows of both</td></tr><tr><td>CROSS JOIN</td><td>Cartesian product</td></tr></tbody></table></div>
+<pre>-- every teacher with the senior, also those who have none
+SELECT T.TName, S.TName AS Senior
+FROM   TEACHER T LEFT OUTER JOIN TEACHER S ON T.SeniorId = S.TId;</pre>
+<p>Result: six rows. The row of Anil has Senior = NULL.</p>
+<h3>4.1.6 Aggregate functions, GROUP BY and HAVING</h3>
+<p>The functions are <b>COUNT, SUM, MAX, MIN</b> and <b>AVG</b>. COUNT(*) counts rows. NULL values are <b>ignored</b> by the other functions and by COUNT(column).</p>
+<pre>SELECT SUM(Salary), MAX(Salary), MIN(Salary), AVG(Salary), COUNT(*)
+FROM   TEACHER;                -- 440000, 90000, 55000, 73333.33, 6</pre>
+<ul><li><b>GROUP BY</b> makes one group for each value of the grouping attributes. Only grouping attributes and aggregate functions may stand in the SELECT clause. Rows with NULL in the grouping attribute form their own group.</li><li><b>HAVING</b> is a condition on <b>groups</b>. WHERE is a condition on <b>rows</b> and is applied <i>before</i> the grouping.</li></ul>
+<div class="bx tip"><p class="bt">Example 1 (GROUP BY and HAVING)</p><p><b>Question.</b> For each course with at least two students, list the course code, the number of students and the average marks.</p><p><b>Solution.</b></p><pre>SELECT   CCode, COUNT(*) AS N, AVG(Marks) AS AvgMarks
+FROM     ENROL
+GROUP BY CCode
+HAVING   COUNT(*) &gt;= 2;</pre><div class="tw"><table><thead><tr><th>CCode</th><th>N</th><th>AvgMarks</th></tr></thead><tbody><tr><td>C1</td><td>3</td><td>75.0</td></tr><tr><td>C2</td><td>2</td><td>56.0</td></tr><tr><td>C3</td><td>2</td><td>79.5</td></tr><tr><td>C4</td><td>2</td><td>70.5</td></tr></tbody></table></div><p><i>Check for C1:</i> (78 + 92 + 55) ÷ 3 = 75. C5 has only one student, so HAVING removes it.</p></div>
+<p><b>The general form of a query and the order in which it is evaluated</b></p>
+<figure><svg viewBox="0 0 493.3 76.8" role="img" aria-label="How a query is evaluated (the order is different from the way it is written)" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="59.2" height="48.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="43.6" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">FROM</text><text x="43.6" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">tables, joins</text><rect x="95.2" y="14" width="59.2" height="48.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="124.8" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">WHERE</text><text x="124.8" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">choose rows</text><rect x="176.4" y="14" width="59.2" height="48.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="206" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">GROUP BY</text><text x="206" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">make groups</text><rect x="257.6" y="14" width="59.2" height="48.8" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="287.2" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">HAVING</text><text x="287.2" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">choose</text><text x="287.2" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">groups</text><rect x="338.9" y="14" width="59.2" height="48.8" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="368.5" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">SELECT</text><text x="368.5" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">columns</text><rect x="420.1" y="14" width="59.2" height="48.8" rx="4" fill="#ededed" stroke="#1f3a5f" stroke-width="0.8"/><text x="449.7" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">ORDER BY</text><text x="449.7" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">sort</text><path d="M75.2 38.4L93.2 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M93.2 38.4L88.6 36.5L88.6 40.3Z" fill="#1f3a5f"/><path d="M156.4 38.4L174.4 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M174.4 38.4L169.8 36.5L169.8 40.3Z" fill="#1f3a5f"/><path d="M237.6 38.4L255.6 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M255.6 38.4L251 36.5L251 40.3Z" fill="#1f3a5f"/><path d="M318.9 38.4L336.9 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M336.9 38.4L332.2 36.5L332.2 40.3Z" fill="#1f3a5f"/><path d="M400.1 38.4L418.1 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M418.1 38.4L413.5 36.5L413.5 40.3Z" fill="#1f3a5f"/></svg><figcaption>Figure 4.1 How a query is evaluated (the order is different from the way it is written)</figcaption></figure>
+<h3>4.1.7 WITH, CASE and recursive queries</h3>
+<ul><li><b>WITH</b> defines a temporary table that is used only in this query.</li></ul>
+<pre>WITH PAY(DeptNo, Total) AS
+     ( SELECT DeptNo, SUM(Salary) FROM TEACHER GROUP BY DeptNo )
+SELECT D.DName FROM DEPARTMENT D, PAY P
+WHERE  D.DeptNo = P.DeptNo AND P.Total = ( SELECT MAX(Total) FROM PAY );</pre>
+<p>Result: CSE (the total is 220000)</p>
+<ul><li><b>CASE</b> gives different values for different conditions.</li></ul>
+<pre>UPDATE TEACHER SET Salary =
+  CASE WHEN DeptNo = 10 THEN Salary + 2000
+       WHEN DeptNo = 20 THEN Salary + 1500
+       ELSE Salary + 1000
+  END;</pre>
+<ul><li><b>WITH RECURSIVE</b> repeats a query until no new rows appear. It gives the closure of a recursive relationship.</li></ul>
+<pre>WITH RECURSIVE JUNIOR(TId) AS
+  ( SELECT TId FROM TEACHER WHERE SeniorId = 'T1'
+    UNION
+    SELECT T.TId FROM TEACHER T, JUNIOR J WHERE T.SeniorId = J.TId )
+SELECT TId FROM JUNIOR;              -- T2, T3, T4, T6, T5</pre>
+<h2 id="s2">4.2 Constraints as Assertions and Actions as Triggers</h2>
+<h3>4.2.1 CREATE ASSERTION</h3>
+<p>An <b>assertion</b> is a general constraint that can use several tables. It has a name and a condition that must always be true. Usually the condition says that the rows that break the rule do <b>not exist</b>.</p>
+<pre>CREATE ASSERTION SALARY_LIMIT
+CHECK ( NOT EXISTS
+        ( SELECT * FROM TEACHER T, TEACHER H, DEPARTMENT D
+          WHERE  T.DeptNo = D.DeptNo AND D.HodId = H.TId
+            AND  T.Salary &gt; H.Salary ));</pre>
+<p><i>Rule:</i> no teacher earns more than the head of the department. If an operation breaks the rule, it is rejected.</p>
+<ul><li>CHECK on a column or a row is tested only when rows of <i>that</i> table are inserted or updated. An assertion is tested for every change in any of its tables, so it is costly. Many systems do not support assertions; triggers are used instead.</li></ul>
+<h3>4.2.2 CREATE TRIGGER</h3>
+<p>A <b>trigger</b> is an action that the DBMS runs by itself when an event happens. Databases with triggers are called <b>active databases</b>. A trigger is an <b>ECA rule</b> with three parts:</p>
+<ol><li><b>Event:</b> INSERT, DELETE or UPDATE, with the time BEFORE, AFTER or INSTEAD OF</li><li><b>Condition:</b> the WHEN clause (may be missing)</li><li><b>Action:</b> SQL statements or a stored procedure</li></ol>
+<p><b>FOR EACH ROW</b> makes a <i>row-level</i> trigger, which runs once for each changed row. Without it, it is a <i>statement-level</i> trigger. <b>NEW</b> is the row after the change, and <b>OLD</b> the row before the change.</p>
+<pre>CREATE TRIGGER SALARY_CHECK
+BEFORE INSERT OR UPDATE OF Salary, SeniorId ON TEACHER
+FOR EACH ROW
+WHEN ( NEW.Salary &gt; ( SELECT Salary FROM TEACHER
+                      WHERE  TId = NEW.SeniorId ))
+     INFORM_SENIOR( NEW.SeniorId, NEW.TId );</pre>
+<p><i>Action:</i> if a teacher would earn more than the senior, a procedure informs the senior.</p>
+<p><b>Uses:</b> checking complex rules, keeping derived data correct, writing a log of changes, sending messages.</p>
+<div class="tw"><table><thead><tr><th>Assertion</th><th>Trigger</th></tr></thead><tbody><tr><td>A condition that must always be true</td><td>An action when an event happens</td></tr><tr><td>The operation is rejected</td><td>Any action is possible</td></tr><tr><td>No event is named</td><td>Event, condition and action are written</td></tr><tr><td>Rarely supported</td><td>Supported by most systems</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example 2 (Lab: trigger that shows the change of a salary)</p><p><b>Question.</b> Create a row-level trigger for CUSTOMERS(ID, NAME, AGE, ADDRESS, SALARY) that runs for INSERT, UPDATE or DELETE and shows the difference between the old and the new salary.</p><p><b>Solution.</b> (Oracle PL/SQL)</p><pre>CREATE OR REPLACE TRIGGER show_salary_change
+BEFORE INSERT OR UPDATE OR DELETE ON CUSTOMERS
+FOR EACH ROW
+DECLARE
+  diff NUMBER;
+BEGIN
+  diff := NVL(:NEW.SALARY, 0) - NVL(:OLD.SALARY, 0);
+  DBMS_OUTPUT.PUT_LINE('Old salary: ' || :OLD.SALARY);
+  DBMS_OUTPUT.PUT_LINE('New salary: ' || :NEW.SALARY);
+  DBMS_OUTPUT.PUT_LINE('Difference: ' || diff);
+END;
+/</pre><p>For <code>UPDATE CUSTOMERS SET SALARY = SALARY + 500 WHERE ID = 2;</code> with the old salary 1500 it prints 1500, 2000 and 500. NVL changes NULL to 0, because an INSERT has no old row and a DELETE has no new row.</p></div>
+<div class="bx tip"><p class="bt">Example 3 (Lab: cursor)</p><p><b>Question.</b> Write a block that reads the rows of Employee(E_id, E_name, Age, Salary) one after another with an explicit cursor.</p><p><b>Solution.</b> A <b>cursor</b> is a pointer to the rows of a query result. Steps: declare, open, fetch in a loop, close.</p><pre>DECLARE
+  v_id Employee.E_id%TYPE;      v_name Employee.E_name%TYPE;
+  v_sal Employee.Salary%TYPE;
+  CURSOR c_emp IS SELECT E_id, E_name, Salary FROM Employee;
+BEGIN
+  OPEN c_emp;
+  LOOP
+    FETCH c_emp INTO v_id, v_name, v_sal;
+    EXIT WHEN c_emp%NOTFOUND;
+    DBMS_OUTPUT.PUT_LINE(v_id || ' ' || v_name || ' ' || v_sal);
+  END LOOP;
+  CLOSE c_emp;
+END;
+/</pre></div>
+<h2 id="s3">4.3 Views in SQL</h2>
+<p>A <b>view</b> is a single table that is derived from other tables. It is a <b>virtual table</b>: its rows are usually not stored. The tables from which it is made are the <b>defining (base) tables</b>.</p>
+<pre>CREATE VIEW RESULT AS
+  SELECT S.SName, C.Title, E.Marks
+  FROM   STUDENT S, ENROL E, COURSE C
+  WHERE  S.USN = E.USN AND E.CCode = C.CCode;
+
+CREATE VIEW DEPT_INFO(DName, NoOfTeachers, TotalSalary) AS
+  SELECT   D.DName, COUNT(*), SUM(T.Salary)
+  FROM     DEPARTMENT D, TEACHER T
+  WHERE    D.DeptNo = T.DeptNo
+  GROUP BY D.DName;</pre>
+<p>A view is used like a table:</p>
+<pre>SELECT SName, Title FROM RESULT WHERE Marks &lt; 60;</pre>
+<p>Result: (Tarun, Databases), (Uma, Networks)</p>
+<div class="tw"><table><thead><tr><th>DName</th><th>NoOfTeachers</th><th>TotalSalary</th></tr></thead><tbody><tr><td>CSE</td><td>3</td><td>220000</td></tr><tr><td>Civil</td><td>1</td><td>80000</td></tr><tr><td>ECE</td><td>2</td><td>140000</td></tr></tbody></table></div>
+<p><b>Advantages:</b> queries become simple; <b>security</b>, because a user sees only some rows and columns; the view is always <b>up to date</b>; logical data independence. <code>DROP VIEW RESULT;</code> removes it.</p>
+<p><b>Implementation of views</b></p>
+<ul><li><b>Query modification:</b> the query on the view is changed into a query on the base tables. It is slow for complex views that are used often.</li><li><b>View materialization:</b> the result is stored when the view is first used, and kept up to date with <i>incremental update</i>. It may be refreshed immediately, lazily (when needed) or periodically.</li></ul>
+<p><b>Updating a view</b></p>
+<ul><li>A view on <b>one table</b> can be updated if it contains the primary key and all the NOT NULL attributes without default values.</li><li>A view on <b>several tables (joins)</b> can in general <i>not</i> be updated, because the change is not clear. To change the title in RESULT, should the title in COURSE change, or the course in ENROL?</li><li>A view with <b>grouping or aggregate functions</b> cannot be updated. A new value for TotalSalary has no meaning.</li><li><b>WITH CHECK OPTION</b> at the end of the definition rejects updates that would move a row out of the view.</li></ul>
+<h2 id="s4">4.4 Introduction to Transaction Processing</h2>
+<p>A <b>transaction</b> is an executing program that forms a <b>logical unit</b> of database processing. It contains one or more read or write operations.</p>
+<ul><li><b>Multiuser systems:</b> many users work at the same time. On one CPU their programs are <b>interleaved</b>; on several CPUs they run in <b>parallel</b>.</li><li><b>Basic operations:</b> read_item(X) copies the item X from the disk (through a buffer) into a program variable. write_item(X) copies the variable into the item X.</li></ul>
+<h3>4.4.1 Why concurrency control is needed</h3>
+<p>Let T<sub>1</sub> move 5 seats from flight X to flight Y, and let T<sub>2</sub> book 4 seats on X. At the start X = 80.</p>
+<p><b>1. Lost update problem:</b> two transactions read the same old value, and one update is lost.</p>
+<div class="tw"><table><thead><tr><th>Time</th><th>T<sub>1</sub></th><th>T<sub>2</sub></th><th>X in the database</th></tr></thead><tbody><tr><td>1</td><td>read X (80); X = 80 − 5</td><td></td><td>80</td></tr><tr><td>2</td><td></td><td>read X (80); X = 80 + 4</td><td>80</td></tr><tr><td>3</td><td>write X</td><td></td><td>75</td></tr><tr><td>4</td><td></td><td>write X</td><td><b>84</b></td></tr></tbody></table></div>
+<p>The correct value is 80 − 5 + 4 = <b>79</b>. The update of T<sub>1</sub> is lost.</p>
+<p><b>2. Temporary update (dirty read):</b> T<sub>1</sub> writes X and then fails. Before X is set back to its old value, T<sub>2</sub> reads the temporary value. This value is called <b>dirty data</b>.</p>
+<p><b>3. Incorrect summary:</b> T<sub>3</sub> adds up the seats of all the flights while T<sub>1</sub> moves seats. It reads X after the subtraction and Y before the addition, so the sum is 5 too low.</p>
+<p><b>4. Unrepeatable read:</b> T reads the same item twice and gets two different values, because another transaction changed it in between.</p>
+<h3>4.4.2 Why recovery is needed</h3>
+<p>Either all the operations of a transaction are completed, or it has no effect at all. <b>Types of failures:</b></p>
+<ol><li>Computer failure (system crash)</li><li>Transaction or system error, for example division by zero</li><li>Local errors or exceptions, for example not enough money in the account</li><li>Concurrency control: the transaction is aborted because of a deadlock</li><li>Disk failure</li><li>Physical problems: power, fire, theft</li></ol>
+<h2 id="s5">4.5 Transaction and System Concepts</h2>
+<figure><svg viewBox="0 0 493.3 160.9" role="img" aria-label="State transition diagram of a transaction" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M28.2 55.9L60.5 55.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M60.5 55.9L56.8 54.3L56.8 57.4Z" fill="#1f3a5f"/><text x="30.2" y="45.4" font-size="6.6" fill="#1d1d1f">begin</text><text x="19.8" y="71.7" font-size="6.6" fill="#1d1d1f">transaction</text><path d="M60.5 69L137.4 69L137.4 42.7L60.5 42.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="87.9" y="58.5" font-size="7.2" fill="#1d1d1f">Active</text><path d="M137.4 55.9L198.1 55.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M198.1 55.9L194.4 54.3L194.4 57.4Z" fill="#1f3a5f"/><text x="142" y="51.4" font-size="6.6" fill="#1d1d1f">end transaction</text><text x="80.9" y="26.1" font-size="6.6" fill="#1d1d1f">read, write</text><path d="M80.8 42.7L80.8 31.6L117.2 31.6L117.2 42.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M117.2 39.7L117.2 42.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M117.2 42.2L118.7 38.5L115.6 38.5Z" fill="#1f3a5f"/><path d="M198.1 69L283.1 69L283.1 42.7L198.1 42.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="226" y="54.2" font-size="7.2" fill="#1d1d1f">Partially</text><text x="221.3" y="62.9" font-size="7.2" fill="#1d1d1f">committed</text><path d="M283.1 55.9L339.7 55.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M339.7 55.9L336 54.3L336 57.4Z" fill="#1f3a5f"/><text x="299" y="51.4" font-size="6.6" fill="#1d1d1f">commit</text><path d="M339.7 69L416.6 69L416.6 42.7L339.7 42.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="358.2" y="58.5" font-size="7.2" fill="#1d1d1f">Committed</text><path d="M378.1 69L378.1 113.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M378.1 113.5L379.7 109.8L376.6 109.8Z" fill="#1f3a5f"/><path d="M198.1 139.8L283.1 139.8L283.1 113.5L198.1 113.5Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="230" y="129.3" font-size="7.2" fill="#1d1d1f">Failed</text><path d="M99 69L198.1 122.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M198.1 122.6L195.6 119.5L194.1 122.2Z" fill="#1f3a5f"/><text x="124.6" y="105" font-size="6.6" fill="#1d1d1f">abort</text><path d="M240.6 69L240.6 113.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M240.6 113.5L242.1 109.8L239 109.8Z" fill="#1f3a5f"/><text x="248.7" y="93.9" font-size="6.6" fill="#1d1d1f">abort</text><path d="M283.1 126.7L339.7 126.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M339.7 126.7L336 125.1L336 128.2Z" fill="#1f3a5f"/><path d="M339.7 139.8L416.6 139.8L416.6 113.5L339.7 113.5Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="357.5" y="129.3" font-size="7.2" fill="#1d1d1f">Terminated</text></svg><figcaption>Figure 4.2 State transition diagram of a transaction</figcaption></figure>
+<ul><li><b>BEGIN_TRANSACTION:</b> the start. The state is <i>active</i> while the read and write operations run.</li><li><b>END_TRANSACTION:</b> the operations have ended. In the <i>partially committed</i> state the system checks whether the changes can be made permanent.</li><li><b>COMMIT_TRANSACTION:</b> a successful end. The changes are permanent: <i>committed</i>.</li><li><b>ROLLBACK (ABORT):</b> an unsuccessful end. The changes must be undone: <i>failed</i>.</li></ul>
+<p><b>System log:</b> a sequential, append-only file on disk that records all the operations. It is used for recovery.</p>
+<div class="tw"><table><thead><tr><th>Log record</th><th>Meaning</th></tr></thead><tbody><tr><td>[start_transaction, T]</td><td>T has started</td></tr><tr><td>[write_item, T, X, old_value, new_value]</td><td>T changed X</td></tr><tr><td>[read_item, T, X]</td><td>T read X</td></tr><tr><td>[commit, T]</td><td>T has ended successfully</td></tr><tr><td>[abort, T]</td><td>T has been aborted</td></tr></tbody></table></div>
+<p><b>UNDO</b> uses the old values, and <b>REDO</b> the new values.</p>
+<p><b>Commit point:</b> a transaction reaches it when all its operations are executed and recorded in the log. Before that, the log must be written to the disk: <b>force-writing</b> the log.</p>
+<h2 id="s6">4.6 Desirable Properties of Transactions (ACID)</h2>
+<div class="tw"><table><thead><tr><th>Property</th><th>Meaning</th><th>Who is responsible</th></tr></thead><tbody><tr><td><b>Atomicity</b></td><td>All the operations are done, or none</td><td>Recovery subsystem</td></tr><tr><td><b>Consistency preservation</b></td><td>A complete transaction takes the database from one consistent state to another</td><td>Programmer, constraint checks</td></tr><tr><td><b>Isolation</b></td><td>It looks as if the transaction runs alone</td><td>Concurrency control</td></tr><tr><td><b>Durability</b></td><td>The changes of a committed transaction are never lost</td><td>Recovery subsystem</td></tr></tbody></table></div>
+<p><i>Example:</i> move ₹500 from account A to account B. <i>Atomicity:</i> never only the withdrawal. <i>Consistency:</i> A + B stays the same. <i>Isolation:</i> nobody sees the state in the middle. <i>Durability:</i> after the message "done", a crash does not undo it.</p>
+<h2 id="s7">4.7 Schedules Based on Recoverability</h2>
+<p>A <b>schedule (history)</b> S of n transactions is an ordering of their operations, in which the operations of each transaction keep their own order. We write r<sub>1</sub>(X), w<sub>1</sub>(X), c<sub>1</sub> and a<sub>1</sub> for read, write, commit and abort of T<sub>1</sub>.</p>
+<p>Two operations <b>conflict</b> if all three are true: (1) they belong to <b>different transactions</b>; (2) they use the <b>same item</b>; (3) at least one of them is a <b>write</b>.</p>
+<p><i>Examples:</i> r<sub>1</sub>(X) and w<sub>2</sub>(X) conflict. r<sub>1</sub>(X) and r<sub>2</sub>(X) do not. w<sub>1</sub>(X) and w<sub>2</sub>(Y) do not.</p>
+<div class="tw"><table><thead><tr><th>Type</th><th>Rule</th><th>Effect</th></tr></thead><tbody><tr><td><b>Recoverable</b></td><td>T commits only after every transaction from which it has read has committed</td><td>A committed transaction is never rolled back</td></tr><tr><td><b>Cascadeless</b></td><td>T reads only items written by committed transactions</td><td>No cascading rollback</td></tr><tr><td><b>Strict</b></td><td>T neither reads nor writes an item until the last transaction that wrote it has committed or aborted</td><td>Recovery is simple: put back the old value</td></tr></tbody></table></div>
+<p>Every strict schedule is cascadeless, and every cascadeless schedule is recoverable.</p>
+<div class="bx tip"><p class="bt">Example 4 (Recoverable, cascadeless or strict?)</p><p><b>Question.</b> Classify the schedules.</p><ul><li>S<sub>a</sub>: r1(X); w1(X); r2(X); w2(X); c2; c1</li><li>S<sub>b</sub>: r1(X); w1(X); r2(X); w2(X); c1; c2</li><li>S<sub>c</sub>: r1(X); w1(X); w2(X); c1; c2</li><li>S<sub>d</sub>: r1(X); w1(X); c1; r2(X); w2(X); c2</li></ul><p><b>Solution.</b></p><ul><li>S<sub>a</sub>: T2 reads X from T1 and commits <b>before</b> T1: <b>not recoverable</b>.</li><li>S<sub>b</sub>: T2 commits after T1: <b>recoverable</b>. But T2 has read uncommitted data: not cascadeless. If T1 aborts, T2 must be aborted too.</li><li>S<sub>c</sub>: no dirty read: <b>cascadeless</b>. T2 writes X before T1 commits: not strict.</li><li>S<sub>d</sub>: <b>strict</b>.</li></ul></div>
+<h2 id="s8">4.8 Schedules Based on Serializability</h2>
+<ul><li><b>Serial schedule:</b> the transactions run one after another without interleaving. It is always correct, but it wastes time. For n transactions there are n! serial schedules.</li><li><b>Serializable schedule:</b> a schedule that is <b>equivalent</b> to some serial schedule of the same transactions.</li></ul>
+<h3>4.8.1 Conflict serializability</h3>
+<p>Two schedules are <b>conflict equivalent</b> if the order of any two conflicting operations is the same in both. A schedule is <b>conflict serializable</b> if it is conflict equivalent to a serial schedule.</p>
+<p><b>Test with the precedence graph</b></p>
+<ol><li>Make a node for each transaction.</li><li>Make an edge T<sub>i</sub> → T<sub>j</sub> for each pair of conflicting operations in which the operation of T<sub>i</sub> comes first: w<sub>i</sub>(X) before r<sub>j</sub>(X), r<sub>i</sub>(X) before w<sub>j</sub>(X), or w<sub>i</sub>(X) before w<sub>j</sub>(X).</li><li>The schedule is conflict serializable <b>if and only if the graph has no cycle</b>. The equivalent serial order is found by topological sorting.</li></ol>
+<div class="bx tip"><p class="bt">Example 5 (Precedence graph with two transactions)</p><p><b>Question.</b> Is S<sub>1</sub>: r1(X); r2(X); w1(X); r1(Y); w2(X); w1(Y) conflict serializable?</p><p><b>Solution.</b></p><ul><li>r1(X) comes before w2(X): edge T1 → T2</li><li>r2(X) comes before w1(X): edge T2 → T1</li><li>w1(X) comes before w2(X): edge T1 → T2</li></ul><p>There is a cycle T1 → T2 → T1. So S<sub>1</sub> is <b>not conflict serializable</b>. (This is the lost update.)</p></div>
+<div class="bx tip"><p class="bt">Example 6 (Precedence graph with three transactions)</p><p><b>Question.</b> Test the two schedules and give the equivalent serial schedule if there is one.</p><ul><li>S<sub>2</sub>: r1(X); r2(Z); r1(Z); r3(X); r3(Y); w1(X); w3(Y); r2(Y); w2(Z); w2(Y)</li><li>S<sub>3</sub>: r1(X); r2(Z); r3(X); r1(Z); r2(Y); r3(Y); w1(X); w2(Z); w3(Y); w2(Y)</li></ul><p><b>Solution for S2.</b></p><ul><li>On X: r3(X) before w1(X): T3 → T1</li><li>On Y: r3(Y) before w2(Y), w3(Y) before r2(Y) and w2(Y): T3 → T2</li><li>On Z: r1(Z) before w2(Z): T1 → T2</li></ul><p>There is no cycle. S<sub>2</sub> is <b>conflict serializable</b> and equivalent to the serial schedule <b>T3, T1, T2</b>.</p><p><b>Solution for S3.</b></p><ul><li>On X: r3(X) before w1(X): T3 → T1</li><li>On Y: r2(Y) before w3(Y): T2 → T3; r3(Y) before w2(Y): T3 → T2</li><li>On Z: r1(Z) before w2(Z): T1 → T2</li></ul><p>There are two cycles: T2 → T3 → T2 and T1 → T2 → T3 → T1. S<sub>3</sub> is <b>not conflict serializable</b>.</p></div>
+<figure><svg viewBox="0 0 493.3 157.1" role="img" aria-label="Precedence graphs: S2 has no cycle, S3 has cycles" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M79.7 41.3L79.6 39.7L79.4 38.2L79 36.7L78.4 35.1L77.7 33.7L76.8 32.4L75.8 31.2L74.7 30.1L73.5 29.1L72.2 28.2L70.7 27.5L69.2 26.8L67.7 26.4L66.2 26.2L64.6 26.1L63 26.2L61.4 26.4L59.9 26.8L58.4 27.5L57 28.2L55.7 29.1L54.5 30.1L53.3 31.2L52.3 32.4L51.4 33.7L50.7 35.1L50.1 36.7L49.7 38.2L49.5 39.7L49.4 41.3L49.5 42.9L49.7 44.4L50.1 46L50.7 47.5L51.4 48.9L52.3 50.2L53.3 51.4L54.5 52.5L55.7 53.5L57 54.5L58.4 55.2L59.9 55.8L61.4 56.2L63 56.4L64.6 56.5L66.2 56.4L67.7 56.2L69.2 55.8L70.7 55.2L72.2 54.5L73.5 53.5L74.7 52.5L75.8 51.4L76.8 50.2L77.7 48.9L78.4 47.5L79 46L79.4 44.4L79.6 42.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="59.4" y="43.9" font-size="7.4" fill="#1d1d1f" font-weight="700">T1</text><path d="M201.1 41.3L201 39.7L200.8 38.2L200.4 36.7L199.8 35.1L199.1 33.7L198.2 32.4L197.2 31.2L196.1 30.1L194.9 29.1L193.5 28.2L192.1 27.5L190.6 26.8L189.1 26.4L187.6 26.2L185.9 26.1L184.3 26.2L182.8 26.4L181.3 26.8L179.8 27.5L178.4 28.2L177 29.1L175.8 30.1L174.7 31.2L173.7 32.4L172.8 33.7L172.1 35.1L171.5 36.7L171.1 38.2L170.9 39.7L170.8 41.3L170.9 42.9L171.1 44.4L171.5 46L172.1 47.5L172.8 48.9L173.7 50.2L174.7 51.4L175.8 52.5L177 53.5L178.4 54.5L179.8 55.2L181.3 55.8L182.8 56.2L184.3 56.4L185.9 56.5L187.6 56.4L189.1 56.2L190.6 55.8L192.1 55.2L193.5 54.5L194.9 53.5L196.1 52.5L197.2 51.4L198.2 50.2L199.1 48.9L199.8 47.5L200.4 46L200.8 44.4L201 42.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="180.8" y="43.9" font-size="7.4" fill="#1d1d1f" font-weight="700">T2</text><path d="M140.4 106L140.3 104.4L140.1 102.9L139.7 101.4L139.1 99.9L138.4 98.5L137.5 97.1L136.5 95.9L135.4 94.8L134.2 93.8L132.8 92.9L131.4 92.2L129.9 91.6L128.4 91.2L126.9 91L125.3 90.9L123.6 91L122.1 91.2L120.6 91.6L119.1 92.2L117.7 92.9L116.4 93.8L115.1 94.8L114 95.9L113 97.1L112.1 98.5L111.4 99.9L110.8 101.4L110.4 102.9L110.2 104.4L110.1 106L110.2 107.7L110.4 109.2L110.8 110.7L111.4 112.2L112.1 113.6L113 114.9L114 116.2L115.1 117.3L116.4 118.3L117.7 119.2L119.1 119.9L120.6 120.5L122.1 120.9L123.6 121.1L125.3 121.2L126.9 121.1L128.4 120.9L129.9 120.5L131.4 119.9L132.8 119.2L134.2 118.3L135.4 117.3L136.5 116.2L137.5 114.9L138.4 113.6L139.1 112.2L139.7 110.7L140.1 109.2L140.3 107.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="120.1" y="108.7" font-size="7.4" fill="#1d1d1f" font-weight="700">T3</text><path d="M79.7 41.3L169.8 41.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M169.8 41.3L166.1 39.8L166.1 42.9Z" fill="#1f3a5f"/><text x="122.8" y="36.9" font-size="7" fill="#1d1d1f" font-weight="700">Z</text><path d="M115.1 93.9L74.7 53.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M74.7 53.4L76.2 57.2L78.4 55Z" fill="#1f3a5f"/><text x="81.5" y="81.4" font-size="7" fill="#1d1d1f" font-weight="700">X</text><path d="M135.4 93.9L175.8 53.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M175.8 53.4L172.1 55L174.3 57.2Z" fill="#1f3a5f"/><text x="163.7" y="81.4" font-size="7" fill="#1d1d1f" font-weight="700">Y</text><text x="78.4" y="136" font-size="7" fill="#1d1d1f" font-style="italic">S2: serial order T3, T1, T2</text><path d="M312.4 41.3L312.3 39.7L312.1 38.2L311.7 36.7L311.1 35.1L310.4 33.7L309.5 32.4L308.4 31.2L307.3 30.1L306.1 29.1L304.8 28.2L303.4 27.5L301.9 26.8L300.3 26.4L298.8 26.2L297.2 26.1L295.6 26.2L294.1 26.4L292.6 26.8L291 27.5L289.6 28.2L288.3 29.1L287.1 30.1L286 31.2L285 32.4L284.1 33.7L283.4 35.1L282.7 36.7L282.3 38.2L282.1 39.7L282 41.3L282.1 42.9L282.3 44.4L282.7 46L283.4 47.5L284.1 48.9L285 50.2L286 51.4L287.1 52.5L288.3 53.5L289.6 54.5L291 55.2L292.6 55.8L294.1 56.2L295.6 56.4L297.2 56.5L298.8 56.4L300.3 56.2L301.9 55.8L303.4 55.2L304.8 54.5L306.1 53.5L307.3 52.5L308.4 51.4L309.5 50.2L310.4 48.9L311.1 47.5L311.7 46L312.1 44.4L312.3 42.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="292.1" y="43.9" font-size="7.4" fill="#1d1d1f" font-weight="700">T1</text><path d="M433.8 41.3L433.7 39.7L433.5 38.2L433.1 36.7L432.4 35.1L431.7 33.7L430.8 32.4L429.8 31.2L428.7 30.1L427.5 29.1L426.2 28.2L424.8 27.5L423.2 26.8L421.7 26.4L420.2 26.2L418.6 26.1L417 26.2L415.5 26.4L413.9 26.8L412.4 27.5L411 28.2L409.7 29.1L408.5 30.1L407.4 31.2L406.3 32.4L405.4 33.7L404.7 35.1L404.1 36.7L403.7 38.2L403.5 39.7L403.4 41.3L403.5 42.9L403.7 44.4L404.1 46L404.7 47.5L405.4 48.9L406.3 50.2L407.4 51.4L408.5 52.5L409.7 53.5L411 54.5L412.4 55.2L413.9 55.8L415.5 56.2L417 56.4L418.6 56.5L420.2 56.4L421.7 56.2L423.2 55.8L424.8 55.2L426.2 54.5L427.5 53.5L428.7 52.5L429.8 51.4L430.8 50.2L431.7 48.9L432.4 47.5L433.1 46L433.5 44.4L433.7 42.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="413.4" y="43.9" font-size="7.4" fill="#1d1d1f" font-weight="700">T2</text><path d="M373.1 106L373 104.4L372.8 102.9L372.4 101.4L371.8 99.9L371 98.5L370.1 97.1L369.1 95.9L368 94.8L366.8 93.8L365.5 92.9L364.1 92.2L362.6 91.6L361 91.2L359.5 91L357.9 90.9L356.3 91L354.8 91.2L353.2 91.6L351.7 92.2L350.3 92.9L349 93.8L347.8 94.8L346.7 95.9L345.7 97.1L344.8 98.5L344 99.9L343.4 101.4L343 102.9L342.8 104.4L342.7 106L342.8 107.7L343 109.2L343.4 110.7L344 112.2L344.8 113.6L345.7 114.9L346.7 116.2L347.8 117.3L349 118.3L350.3 119.2L351.7 119.9L353.2 120.5L354.8 120.9L356.3 121.1L357.9 121.2L359.5 121.1L361 120.9L362.6 120.5L364.1 119.9L365.5 119.2L366.8 118.3L368 117.3L369.1 116.2L370.1 114.9L371 113.6L371.8 112.2L372.4 110.7L372.8 109.2L373 107.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="352.7" y="108.7" font-size="7.4" fill="#1d1d1f" font-weight="700">T3</text><path d="M312.4 41.3L402.4 41.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M402.4 41.3L398.7 39.8L398.7 42.9Z" fill="#1f3a5f"/><text x="355.5" y="36.9" font-size="7" fill="#1d1d1f" font-weight="700">Z</text><path d="M347.8 93.9L307.3 53.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M307.3 53.4L308.8 57.2L311 55Z" fill="#1f3a5f"/><text x="314.1" y="81.4" font-size="7" fill="#1d1d1f" font-weight="700">X</text><path d="M365 91.9L405.4 50.4" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M405.4 50.4L401.8 52L404 54.1Z" fill="#c0392b"/><text x="369.9" y="68.2" font-size="7" fill="#1d1d1f" font-weight="700">Y</text><path d="M415.6 56.5L373.1 100" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M373.1 100L376.8 98.4L374.5 96.3Z" fill="#c0392b"/><text x="404.4" y="84.4" font-size="7" fill="#1d1d1f" font-weight="700">Y</text><text x="324" y="136" font-size="7" fill="#1d1d1f" font-style="italic">S3: not serializable</text><path d="M241.6 126.3L241.6 20.1" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/></svg><figcaption>Figure 4.3 Precedence graphs: S2 has no cycle, S3 has cycles</figcaption></figure>
+<h3>4.8.2 View serializability</h3>
+<p>Two schedules are <b>view equivalent</b> if (1) they have the same transactions and operations; (2) each read operation reads the value written by the same write in both; (3) the <b>final write</b> of each item is done by the same transaction. A schedule is <b>view serializable</b> if it is view equivalent to a serial schedule.</p>
+<ul><li>Every conflict serializable schedule is view serializable. The reverse is not true if there are <b>blind writes</b> (a write without reading the item before).</li></ul>
+<p><i>Example:</i> r1(X); w2(X); w1(X); w3(X). The graph has the cycle T1 → T2 → T1, so it is not conflict serializable. But it is view equivalent to T1, T2, T3: r1 reads the first value of X, and T3 does the final write.</p>
+<ul><li>Testing view serializability is an NP-hard problem. In practice the systems use <b>protocols</b> such as two-phase locking (module 5), which guarantee serializability without a test.</li></ul>
+<h2 id="s9">4.9 Transaction Support in SQL</h2>
+<p>There is no BEGIN statement: a transaction starts by itself with the first SQL statement. It must end with <b>COMMIT</b> or <b>ROLLBACK</b>. Its characteristics are given with SET TRANSACTION:</p>
+<ul><li><b>Access mode:</b> READ ONLY or READ WRITE</li><li><b>Diagnostic area size:</b> the number of conditions that can be kept</li><li><b>Isolation level:</b></li></ul>
+<div class="tw"><table><thead><tr><th>Isolation level</th><th>Dirty read</th><th>Nonrepeatable read</th><th>Phantom</th></tr></thead><tbody><tr><td>READ UNCOMMITTED</td><td>Possible</td><td>Possible</td><td>Possible</td></tr><tr><td>READ COMMITTED</td><td>No</td><td>Possible</td><td>Possible</td></tr><tr><td>REPEATABLE READ</td><td>No</td><td>No</td><td>Possible</td></tr><tr><td><b>SERIALIZABLE</b> (default of the standard)</td><td>No</td><td>No</td><td>No</td></tr></tbody></table></div>
+<ul><li><b>Dirty read:</b> reading the update of a transaction that has not committed.</li><li><b>Nonrepeatable read:</b> a second read gives a different value.</li><li><b>Phantom:</b> a query is repeated, and a <i>new row</i> of another transaction appears in the result.</li></ul>
+<pre>EXEC SQL WHENEVER SQLERROR GOTO UNDO;
+EXEC SQL SET TRANSACTION READ WRITE
+         DIAGNOSTIC SIZE 5  ISOLATION LEVEL SERIALIZABLE;
+EXEC SQL INSERT INTO STUDENT VALUES ('S7', 'Yash', 4, 'Hubli', 20);
+EXEC SQL UPDATE TEACHER SET Salary = Salary * 1.1 WHERE DeptNo = 20;
+EXEC SQL COMMIT;
+GOTO THE_END;
+UNDO: EXEC SQL ROLLBACK;
+THE_END: ... ;</pre>
+<p>Either both changes are made, or none. Some systems also offer <b>snapshot isolation</b>: a transaction sees the committed values at the time when it started.</p>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>Writing WHERE SeniorId = NULL. The result is always UNKNOWN; use IS NULL.</li><li>Using an aggregate function in WHERE. Conditions on groups belong in HAVING.</li><li>Putting a column in SELECT that is not in GROUP BY.</li><li>Using EXISTS for "all". Use NOT EXISTS twice, or a set difference.</li><li>Saying that a view stores data. A normal view is virtual.</li><li>Giving an edge for two reads. Two reads never conflict.</li><li>Drawing the edge in the wrong direction. It goes from the transaction whose operation is first.</li><li>Mixing up recoverability and serializability. They are two different properties of a schedule.</li></ul></div>
+<h2 id="s10">4.10 Practice (with answers)</h2>
+<div class="bx panel"><ol><li>Write SQL: the departments with an average salary above 72000. <b>Answer:</b> SELECT DeptNo FROM TEACHER GROUP BY DeptNo HAVING AVG(Salary) &gt; 72000; gives 10 and 30</li><li>Write SQL: the highest marks in every course. <b>Answer:</b> SELECT CCode, MAX(Marks) FROM ENROL GROUP BY CCode; C1 92, C2 65, C3 88, C4 81, C5 73</li><li>What is TRUE OR UNKNOWN, and what is FALSE OR UNKNOWN? <b>Answer:</b> TRUE and UNKNOWN</li><li>Is r1(X); w1(X); r2(X); w2(X); r1(Y); w1(Y) conflict serializable? <b>Answer:</b> Yes, equivalent to T1, T2</li><li>Is r1(X); r3(X); w1(X); r2(X); w3(X) conflict serializable? <b>Answer:</b> No, there is a cycle between T1 and T3</li><li>Is r3(X); r2(X); w3(X); r1(X); w1(X) conflict serializable? <b>Answer:</b> Yes, equivalent to T2, T3, T1</li><li>Classify w1(X); r2(X); c1; c2. <b>Answer:</b> Recoverable, not cascadeless</li><li>Which isolation level allows phantoms but not nonrepeatable reads? <b>Answer:</b> REPEATABLE READ</li><li>How many serial schedules do 4 transactions have? <b>Answer:</b> 4! = 24</li></ol></div>
+<h2 id="s11">Quick Revision</h2>
+<div class="bx panel"><ul><li>NULL gives UNKNOWN; only TRUE rows are selected; IS NULL.</li><li>Nested queries: IN, ANY, ALL; correlated = once for each outer row; EXISTS and NOT EXISTS.</li><li>Joins in FROM: inner, left, right, full outer.</li><li>WHERE chooses rows, HAVING chooses groups.</li><li>Assertion = condition; trigger = event, condition, action.</li><li>View = virtual table; query modification or materialization; join and aggregate views cannot be updated.</li><li>Problems: lost update, dirty read, incorrect summary, unrepeatable read.</li><li>States: active, partially committed, committed, failed, terminated.</li><li>ACID: atomicity, consistency, isolation, durability.</li><li>Strict, cascadeless, recoverable. Precedence graph without a cycle = conflict serializable.</li><li>Isolation levels: read uncommitted, read committed, repeatable read, serializable.</li></ul></div>
+<h2 id="s12">4.11 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>Explain nested and correlated nested queries with examples.</li><li>Explain the EXISTS and NOT EXISTS functions of SQL with examples.</li><li>Explain the aggregate functions, GROUP BY and HAVING with examples.</li><li>Explain the joined tables and the outer joins of SQL.</li><li>What are assertions and triggers? Explain with examples.</li><li>What is a view? Explain its creation, implementation and update.</li><li>Why is concurrency control needed? Explain the problems with examples.</li><li>Explain the states of a transaction with a neat state diagram. What is the system log?</li><li>Explain the ACID properties of a transaction.</li><li>Explain recoverable, cascadeless and strict schedules with examples.</li><li>Explain conflict serializability and the test with a precedence graph.</li><li>Explain view serializability and compare it with conflict serializability.</li><li>Explain the transaction support in SQL with the isolation levels.</li><li>Write SQL queries for a given schema.</li></ol></div>

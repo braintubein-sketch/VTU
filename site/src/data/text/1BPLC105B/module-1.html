@@ -1,0 +1,329 @@
+<h2 id="s1">1.1 The Way of the Program</h2>
+<h3>1.1.1 The Python programming language</h3>
+<p>Python is a <b>high-level</b>, <b>interpreted</b>, <b>general-purpose</b> programming language created by <b>Guido van Rossum</b> (first released in 1991). Other high-level languages are C, C++, Java and PHP.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>High-level language</th><th>Low-level language</th></tr></thead><tbody><tr><td>Form</td><td>Close to English and mathematics</td><td>Machine or assembly language</td></tr><tr><td>Writing and reading</td><td>Quick to write, short, easy to read</td><td>Slow to write, long, hard to read</td></tr><tr><td>Portability</td><td>Runs on different kinds of computers</td><td>Runs on one kind of processor only</td></tr><tr><td>Execution</td><td>Must first be translated (interpreter or compiler)</td><td>Machine code runs directly</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 76.8" role="img" aria-label="How Python runs a program" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="140.4" height="48.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="84.2" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Source code</text><text x="84.2" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">text you type</text><text x="84.2" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">prog.py</text><rect x="176.4" y="14" width="140.4" height="48.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Python interpreter</text><text x="246.6" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">translates to byte code and executes</text><text x="246.6" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">it</text><rect x="338.9" y="14" width="140.4" height="48.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="409.1" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Output</text><text x="409.1" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">result on the screen, or an error</text><text x="409.1" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">message</text><path d="M156.4 38.4L174.4 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M174.4 38.4L169.8 36.5L169.8 40.3Z" fill="#1f3a5f"/><path d="M318.9 38.4L336.9 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M336.9 38.4L332.2 36.5L332.2 40.3Z" fill="#1f3a5f"/></svg><figcaption>Figure 1.1 How Python runs a program</figcaption></figure>
+<p>There are two ways to use the interpreter:</p>
+<ul><li><b>Immediate (interactive) mode:</b> type an expression at the prompt <code>&gt;&gt;&gt;</code> and Python shows the result at once. Useful for trying out small pieces of code.</li><li><b>Script mode:</b> write the program in a file whose name ends with <code>.py</code> and run the whole file. Results are shown only if the program prints them.</li></ul>
+<pre>&gt;&gt;&gt; 2 + 3
+5
+&gt;&gt;&gt; print("Hello, VTU!")
+Hello, VTU!</pre>
+<p><b>Features of Python:</b> simple syntax, free and open source, portable, dynamically typed, object-oriented, with a large <b>standard library</b> and many third-party packages (NumPy, pandas, Django).</p>
+<h3>1.1.2 What is a program?</h3>
+<p>A <b>program</b> is a <b>sequence of instructions that specifies how to perform a computation</b>. The computation may be mathematical (solving equations) or symbolic (searching and replacing text). A few basic instructions appear in almost every language:</p>
+<figure><svg viewBox="0 0 493.3 96.4" role="img" aria-label="Basic instructions found in every program" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="83.5" height="68.4" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="55.7" y="35.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Input</text><text x="55.7" y="48.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">get data from the</text><text x="55.7" y="58" font-size="6.9" fill="#1d1d1f" text-anchor="middle">keyboard, a file or a</text><text x="55.7" y="67.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">device</text><rect x="109.5" y="14" width="83.5" height="68.4" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="151.2" y="35.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Output</text><text x="151.2" y="48.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">show data on the</text><text x="151.2" y="58" font-size="6.9" fill="#1d1d1f" text-anchor="middle">screen or send it to</text><text x="151.2" y="67.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">a file</text><rect x="204.9" y="14" width="83.5" height="68.4" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="40.2" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Math</text><text x="246.6" y="53.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">basic operations</text><text x="246.6" y="62.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">such as addition</text><rect x="300.4" y="14" width="83.5" height="68.4" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="342.1" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Conditional</text><text x="342.1" y="40.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">execution</text><text x="342.1" y="54" font-size="6.9" fill="#1d1d1f" text-anchor="middle">check a condition</text><text x="342.1" y="63.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">run the right</text><text x="342.1" y="72.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">statements</text><rect x="395.8" y="14" width="83.5" height="68.4" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="437.5" y="35.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Repetition</text><text x="437.5" y="48.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">do an action again</text><text x="437.5" y="58" font-size="6.9" fill="#1d1d1f" text-anchor="middle">and again, with</text><text x="437.5" y="67.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">some change</text></svg><figcaption>Figure 1.2 Basic instructions found in every program</figcaption></figure>
+<p>Programming is the process of <b>breaking a large, complex task into smaller and smaller subtasks</b> until each subtask is simple enough for one of these basic instructions.</p>
+<h3>1.1.3 What is debugging?</h3>
+<p>Programming errors are called <b>bugs</b>, and tracking them down and correcting them is <b>debugging</b>. Three kinds of errors can occur:</p>
+<div class="tw"><table><thead><tr><th>Error</th><th>When it is found</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Syntax error</td><td>Before the program runs</td><td>The rules about the structure of a program are broken; nothing is executed</td><td><code>print("Hi"</code> (bracket missing)</td></tr><tr><td>Runtime error (exception)</td><td>While the program is running</td><td>Something exceptional and bad happens; the program stops there</td><td><code>10 / 0</code>, using an undefined name</td></tr><tr><td>Semantic error</td><td>Never reported by Python</td><td>The program runs, but does the wrong thing: its meaning is wrong</td><td><code>a + b / 2</code> for an average</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example 1 (find and correct the three errors)</p><p>A program must print the average of 10 and 20 (that is, 15).</p><div class="tw"><table><thead><tr><th>Version</th><th>What happens</th><th>Type of error</th></tr></thead><tbody><tr><td><code>print((10 + 20) / 2</code></td><td>SyntaxError: '(' was never closed</td><td>Syntax</td></tr><tr><td><code>print((10 + x) / 2)</code></td><td>NameError: name 'x' is not defined</td><td>Runtime</td></tr><tr><td><code>print(10 + 20 / 2)</code></td><td>Prints 20.0, not 15.0</td><td>Semantic</td></tr><tr><td><code>print((10 + 20) / 2)</code></td><td>Prints 15.0</td><td>Correct</td></tr></tbody></table></div></div>
+<p><b>Experimental debugging:</b> debugging is like <b>detective work</b> and like an <b>experimental science</b>. You are given clues (the error message and the output) and must infer what happened.</p>
+<ol><li>Form a <b>hypothesis</b> about what is going wrong.</li><li><b>Predict</b> the result of a change, make the change and <b>run the program again</b>.</li><li>If the prediction was right, you are one step closer to a working program; if not, form a new hypothesis.</li></ol>
+<p>So start with a program that does <b>something</b> and make <b>small modifications</b>, debugging them as you go: you then always have a working program.</p>
+<h2 id="s2">1.2 Variables, Expressions and Statements</h2>
+<h3>1.2.1 Values and data types</h3>
+<p>A <b>value</b> is one of the basic things a program works with, such as a letter or a number. Values belong to different <b>data types</b> (classes). The function <code>type()</code> tells the type of a value.</p>
+<div class="tw"><table><thead><tr><th>Type</th><th>Holds</th><th>Examples</th></tr></thead><tbody><tr><td><code>int</code></td><td>Whole numbers, of any size</td><td><code>17</code>, <code>-4</code>, <code>42000</code></td></tr><tr><td><code>float</code></td><td>Numbers with a decimal point</td><td><code>3.2</code>, <code>-0.5</code>, <code>1e3</code></td></tr><tr><td><code>str</code></td><td>Strings of characters</td><td><code>"Hello"</code>, <code>'VTU'</code>, <code>"17"</code></td></tr><tr><td><code>bool</code></td><td>Truth values</td><td><code>True</code>, <code>False</code></td></tr></tbody></table></div>
+<pre>&gt;&gt;&gt; type(17)
+&lt;class 'int'&gt;
+&gt;&gt;&gt; type("17")          # quotes make it a string
+&lt;class 'str'&gt;
+&gt;&gt;&gt; type(3.2)
+&lt;class 'float'&gt;
+&gt;&gt;&gt; print("""Triple quotes can
+... span several lines""")
+Triple quotes can
+span several lines
+&gt;&gt;&gt; 42,500              # commas make a tuple of two values, not one number
+(42, 500)</pre>
+<p>Strings may be enclosed in single, double or triple quotes. Use double quotes outside when the string contains a single quote: <code>"Bruce's beard"</code>.</p>
+<h3>1.2.2 Variables, names and keywords</h3>
+<p>A <b>variable</b> is a <b>name that refers to a value</b>. The <b>assignment statement</b> <code>name = value</code> creates it and gives it a value. The type of a variable is the type of the value it refers to <b>now</b>, so it may change.</p>
+<pre>&gt;&gt;&gt; message = "What's up?"
+&gt;&gt;&gt; n = 17
+&gt;&gt;&gt; n = "seventeen"     # the same name now refers to a string
+&gt;&gt;&gt; type(n)
+&lt;class 'str'&gt;</pre>
+<p><b>Rules for variable names:</b></p>
+<ul><li>They may contain letters, digits and the underscore <code>_</code>, and <b>must begin with a letter or an underscore</b>.</li><li>They are <b>case-sensitive</b>: <code>Price</code> and <code>price</code> are different.</li><li>They cannot contain spaces or symbols such as <code>$</code>, <code>-</code> and <code>@</code>.</li><li>A <b>keyword</b> cannot be used as a name.</li></ul>
+<p><b>Keywords</b> define the language's rules and structure: <code>and as assert async await break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass raise return True try while with yield</code>.</p>
+<div class="bx tip"><p class="bt">Example 2 (valid or invalid names?)</p><div class="tw"><table><thead><tr><th>Name</th><th>Valid?</th><th>Reason</th></tr></thead><tbody><tr><td><code>total_marks</code></td><td>Yes</td><td>Letters and underscore</td></tr><tr><td><code>_count2</code></td><td>Yes</td><td>May begin with an underscore</td></tr><tr><td><code>76trombones</code></td><td>No</td><td>Begins with a digit</td></tr><tr><td><code>more$</code></td><td>No</td><td>Illegal character <code>$</code></td></tr><tr><td><code>class</code></td><td>No</td><td>It is a keyword</td></tr><tr><td><code>roll-no</code></td><td>No</td><td><code>-</code> is the minus operator</td></tr></tbody></table></div></div>
+<p>Choose <b>meaningful names</b> (<code>average</code>, not <code>x1</code>). The computer does not understand them: they only help human readers.</p>
+<h3>1.2.3 Statements and evaluating expressions</h3>
+<p>A <b>statement</b> is an instruction that the interpreter can execute: assignment, <code>for</code>, <code>while</code>, <code>if</code>, <code>import</code>. A statement does not produce a value.</p>
+<p>An <b>expression</b> is a combination of values, variables, operators and function calls. The interpreter <b>evaluates</b> it to <b>one value</b>. Expressions can stand on the right side of an assignment.</p>
+<pre>&gt;&gt;&gt; 1 + 1
+2
+&gt;&gt;&gt; len("hello")
+5
+&gt;&gt;&gt; y = 3.14            # a statement: nothing is displayed
+&gt;&gt;&gt; x = len("hello") + 1
+&gt;&gt;&gt; x
+6</pre>
+<h3>1.2.4 Operators and operands</h3>
+<p><b>Operators</b> are special tokens that represent computations; the values they work on are <b>operands</b>.</p>
+<div class="tw"><table><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td><code>+</code> <code>-</code> <code>*</code></td><td>Add, subtract, multiply</td><td><code>7 * 3</code></td><td>21</td></tr><tr><td><code>/</code></td><td>True division (always a float)</td><td><code>7 / 2</code></td><td>3.5</td></tr><tr><td><code>//</code></td><td>Floor division (rounds down)</td><td><code>7 // 2</code>, <code>-7 // 2</code></td><td>3, -4</td></tr><tr><td><code>%</code></td><td>Modulus (remainder)</td><td><code>7 % 3</code></td><td>1</td></tr><tr><td><code>**</code></td><td>Exponentiation (power)</td><td><code>2 ** 10</code></td><td>1024</td></tr><tr><td><code>==</code> <code>!=</code> <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td><td>Comparison (gives a bool)</td><td><code>5 &gt;= 3</code></td><td>True</td></tr><tr><td><code>and</code> <code>or</code> <code>not</code></td><td>Logical</td><td><code>5 &gt; 3 and 2 &gt; 4</code></td><td>False</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example 3 (minutes to hours)</p><p>Convert 645 minutes into hours, and into hours and minutes.</p><pre>&gt;&gt;&gt; minutes = 645
+&gt;&gt;&gt; minutes / 60
+10.75
+&gt;&gt;&gt; hours = minutes // 60
+&gt;&gt;&gt; print(hours, "hours and", minutes % 60, "minutes")
+10 hours and 45 minutes</pre></div>
+<h3>1.2.5 Type converter functions</h3>
+<p>The functions <code>int()</code>, <code>float()</code> and <code>str()</code> <b>convert</b> their argument to that type (if possible). <code>int()</code> <b>truncates</b> towards zero; it does not round.</p>
+<pre>&gt;&gt;&gt; int(3.99), int(-3.99)
+(3, -3)
+&gt;&gt;&gt; int("2345")
+2345
+&gt;&gt;&gt; float("123.45"), float(17)
+(123.45, 17.0)
+&gt;&gt;&gt; str(17) + "5"
+'175'
+&gt;&gt;&gt; int("23 bottles")
+ValueError: invalid literal for int() with base 10: '23 bottles'</pre>
+<h3>1.2.6 Order of operations</h3>
+<p>When more than one operator appears, the <b>rules of precedence (PEMDAS)</b> decide the order:</p>
+<ol><li><b>P</b>arentheses.</li><li><b>E</b>xponentiation <code>**</code> (evaluated <b>right to left</b>).</li><li><b>M</b>ultiplication and <b>D</b>ivision: <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code> (equal precedence, <b>left to right</b>).</li><li><b>A</b>ddition and <b>S</b>ubtraction (equal precedence, left to right).</li><li>Comparisons, then <code>not</code>, <code>and</code>, <code>or</code>.</li></ol>
+<div class="bx tip"><p class="bt">Example 4 (evaluate step by step)</p><p><b>(a)</b> <code>2 + 3 * 4 ** 2 // 5 - 1</code> = 2 + 3 × 16 // 5 − 1 = 2 + 48 // 5 − 1 = 2 + 9 − 1 = <b>10</b></p><p><b>(b)</b> <code>2 ** 3 ** 2</code> = 2<sup>9</sup> = <b>512</b>, but <code>(2 ** 3) ** 2</code> = 8² = <b>64</b></p><p><b>(c)</b> <code>17 - 4 % 3 * 2</code> = 17 − 1 × 2 = <b>15</b></p><pre>&gt;&gt;&gt; 2 + 3 * 4 ** 2 // 5 - 1, 2 ** 3 ** 2, (2 ** 3) ** 2, 17 - 4 % 3 * 2
+(10, 512, 64, 15)</pre></div>
+<h3>1.2.7 Operations on strings</h3>
+<p>Mathematical operations cannot be performed on strings, even if they look like numbers: <code>"15" / 3</code> is an error. But two operators have a special meaning:</p>
+<ul><li><code>+</code> is <b>concatenation</b>: it joins the operands end to end.</li><li><code>*</code> is <b>repetition</b>: one operand must be a string and the other an integer.</li></ul>
+<pre>&gt;&gt;&gt; "banana" + " nut bread"
+'banana nut bread'
+&gt;&gt;&gt; "Fun" * 3
+'FunFunFun'
+&gt;&gt;&gt; "15" / 3
+TypeError: unsupported operand type(s) for /: 'str' and 'int'</pre>
+<h3>1.2.8 Input</h3>
+<p>The function <code>input(prompt)</code> shows the prompt, waits for the user to type a line and press Enter, and returns the text. <b>It always returns a string</b>: convert it with <code>int()</code> or <code>float()</code> before calculating.</p>
+<div class="bx tip"><p class="bt">Example 5 (area of a circle)</p><pre>r = float(input("Enter the radius: "))
+area = 3.14159 * r ** 2
+print("The area is", area)</pre><p><b>Output:</b></p><pre>Enter the radius: 7
+The area is 153.93791</pre></div>
+<h3>1.2.9 Composition</h3>
+<p><b>Composition</b> means <b>combining small building blocks into larger ones</b>. The input, the conversion and the calculation of Example 5 can be composed into a single statement:</p>
+<pre>print("The area is", 3.14159 * float(input("Enter the radius: ")) ** 2)</pre>
+<p><b>Output:</b></p>
+<pre>Enter the radius: 7
+The area is 153.93791</pre>
+<p>Compose with care: shorter code is good only while a human can still read it easily.</p>
+<h3>1.2.10 The modulus operator</h3>
+<p><code>a % b</code> gives the <b>remainder</b> when a is divided by b. Uses:</p>
+<ul><li><b>Divisibility:</b> if <code>x % y</code> is 0, x is divisible by y; <code>n % 2 == 0</code> tests for an even number.</li><li><b>Last digits:</b> <code>x % 10</code> is the last digit of x, and <code>x % 100</code> the last two.</li><li><b>Converting units</b>, such as seconds into hours, minutes and seconds.</li></ul>
+<div class="bx tip"><p class="bt">Example 6 (seconds to hours, minutes and seconds)</p><pre>total = int(input("Total seconds: "))
+hours = total // 3600
+left = total % 3600
+minutes = left // 60
+seconds = left % 60
+print("Hrs =", hours, " mins =", minutes, " secs =", seconds)</pre><p><b>Output:</b></p><pre>Total seconds: 7684
+Hrs = 2  mins = 8  secs = 4</pre><p>Check: 2 × 3600 + 8 × 60 + 4 = 7200 + 480 + 4 = <b>7684</b>.</p></div>
+<h3>1.2.11 Choosing with if (needed for the lab programs)</h3>
+<p>The <code>if</code> statement runs a block only when its condition is true; <code>elif</code> and <code>else</code> give the alternatives. The block is shown by <b>indentation</b> (four spaces).</p>
+<div class="bx tip"><p class="bt">Example 7 (Lab program 1a: basic arithmetic by choice)</p><pre>a = float(input("First number: "))
+b = float(input("Second number: "))
+print("1-Add  2-Subtract  3-Multiply  4-Divide")
+choice = int(input("Your choice: "))
+if choice == 1:
+    print("Sum =", a + b)
+elif choice == 2:
+    print("Difference =", a - b)
+elif choice == 3:
+    print("Product =", a * b)
+elif choice == 4:
+    if b == 0:
+        print("Cannot divide by zero")
+    else:
+        print("Quotient =", a / b)
+else:
+    print("Invalid choice")</pre><p><b>Output:</b></p><pre>First number: 12
+Second number: 5
+1-Add  2-Subtract  3-Multiply  4-Divide
+Your choice: 4
+Quotient = 2.4</pre></div>
+<div class="bx tip"><p class="bt">Example 8 (Lab program 1b: senior citizen or not)</p><pre>from datetime import date
+name = input("Name: ")
+year = int(input("Year of birth: "))
+age = date.today().year - year
+if age &gt;= 60:
+    print(name, "is a senior citizen")
+else:
+    print(name, "is not a senior citizen")</pre><p><b>Output:</b></p><pre>Name: Lakshmi
+Year of birth: 1962
+Lakshmi is a senior citizen</pre></div>
+<h2 id="s3">1.3 Iteration</h2>
+<p><b>Iteration</b> is the <b>repeated execution of a set of statements</b>.</p>
+<h3>1.3.1 Assignment and updating variables</h3>
+<p>A new assignment makes an existing variable refer to a <b>new value</b>. <code>=</code> is not equality: <code>a = 7</code> is legal and <code>7 = a</code> is not; <code>a == 7</code> tests for equality.</p>
+<p><b>Updating</b> gives a variable a new value that depends on its old one. It must be <b>initialised</b> first.</p>
+<pre>&gt;&gt;&gt; w = 10
+&gt;&gt;&gt; w = w + 1           # increment (update)
+&gt;&gt;&gt; w += 5              # short form of w = w + 5
+&gt;&gt;&gt; w -= 2; w *= 3
+&gt;&gt;&gt; w
+42
+&gt;&gt;&gt; count = count + 1   # never initialised
+NameError: name 'count' is not defined</pre>
+<h3>1.3.2 The for loop</h3>
+<p><code>for variable in sequence:</code> runs its <b>body</b> once for <b>each item</b>. The loop variable refers to the next item every time.</p>
+<pre>for friend in ["Joe", "Zoe", "Brad"]:
+    print("Hi", friend + ", please come to my party!")
+print("Invitations sent")</pre>
+<p><b>Output:</b></p>
+<pre>Hi Joe, please come to my party!
+Hi Zoe, please come to my party!
+Hi Brad, please come to my party!
+Invitations sent</pre>
+<p><b>range</b> produces the integers for a counting loop: <code>range(5)</code> gives 0, 1, 2, 3, 4; <code>range(1, 6)</code> gives 1 to 5; <code>range(10, 0, -2)</code> gives 10, 8, 6, 4, 2. <b>The stop value is never included.</b></p>
+<div class="bx tip"><p class="bt">Example 9 (Lab program 2a: Fibonacci sequence of length N)</p><p>Each term is the sum of the two terms before it.</p><pre>n = int(input("Length of the sequence: "))
+a, b = 0, 1
+for i in range(n):
+    print(a, end=" ")
+    a, b = b, a + b
+print()</pre><p><b>Output:</b></p><pre>Length of the sequence: 10
+0 1 1 2 3 5 8 13 21 34</pre></div>
+<h3>1.3.3 The while statement</h3>
+<p><code>while condition:</code> repeats its body <b>as long as the condition is true</b>.</p>
+<ol><li>Evaluate the condition: <code>True</code> or <code>False</code>.</li><li>If it is false, leave the loop and continue with the next statement after it.</li><li>If it is true, execute the body and go back to step 1.</li></ol>
+<pre>n = int(input("n = "))
+total, i = 0, 1
+while i &lt;= n:
+    total = total + i
+    i = i + 1           # without this line the loop never ends
+print("Sum of the first", n, "integers =", total)</pre>
+<p><b>Output:</b></p>
+<pre>n = 6
+Sum of the first 6 integers = 21</pre>
+<p>The body must change a variable so that the condition finally becomes false; otherwise we get an <b>infinite loop</b>.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th><code>for</code> loop</th><th><code>while</code> loop</th></tr></thead><tbody><tr><td>Kind</td><td><b>Definite</b> iteration: the number of repetitions is known at the start</td><td><b>Indefinite</b> iteration: repeat until something happens</td></tr><tr><td>Loop variable</td><td>Set automatically from the sequence</td><td>Must be initialised and updated by the programmer</td></tr><tr><td>Infinite loop</td><td>Not possible with a finite sequence</td><td>Possible, if the condition never becomes false</td></tr><tr><td>Typical use</td><td>Every item of a list, counting</td><td>Reading until the user types a particular value, Collatz sequence</td></tr></tbody></table></div>
+<h3>1.3.4 The Collatz 3n + 1 sequence</h3>
+<p>Start from any positive n. If n is <b>even, halve it</b>; if n is <b>odd, replace it by 3n + 1</b>. Stop when n is 1. Nobody has yet proved that every starting value reaches 1, so the number of steps cannot be known in advance: a <code>while</code> loop is needed.</p>
+<div class="bx tip"><p class="bt">Example 10 (Collatz sequence with the number of steps)</p><pre>n = int(input("Starting value: "))
+steps = 0
+while n != 1:
+    print(n, end=", ")
+    if n % 2 == 0:
+        n = n // 2
+    else:
+        n = n * 3 + 1
+    steps += 1
+print(n)
+print("Steps:", steps)</pre><p><b>Output:</b></p><pre>Starting value: 7
+7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1
+Steps: 16</pre></div>
+<h3>1.3.5 Tables</h3>
+<p>Loops are good for generating <b>tables</b>. The string <code>"\t"</code> is a <b>tab</b> character, which moves the cursor to the next tab stop, so that columns line up. <code>"\n"</code> is a <b>newline</b>.</p>
+<div class="bx tip"><p class="bt">Example 11 (powers of two)</p><pre>print("n", "2**n", sep="\t")
+for x in range(6):
+    print(x, 2 ** x, sep="\t")</pre><p><b>Output:</b></p><pre>n       2**n
+0       1
+1       2
+2       4
+3       8
+4       16
+5       32</pre></div>
+<h3>1.3.6 Two-dimensional tables</h3>
+<p>A <b>two-dimensional table</b> has rows and columns, for example a multiplication table. One loop prints a row; an <b>outer loop</b> repeats it for every row (<b>nested loops</b>).</p>
+<div class="bx tip"><p class="bt">Example 12 (multiplication table)</p><pre>for row in range(1, 6):
+    for col in range(1, 6):
+        print(row * col, end="\t")
+    print()                     # go to the next line</pre><p><b>Output:</b></p><pre>1       2       3       4       5
+2       4       6       8       10
+3       6       9       12      15
+4       8       12      16      20
+5       10      15      20      25</pre><p>The inner body runs 5 × 5 = <b>25</b> times. <code>end="\t"</code> stops <code>print</code> from starting a new line.</p></div>
+<h3>1.3.7 The break and continue statements</h3>
+<ul><li><b>break</b> leaves the <b>innermost loop immediately</b>; execution continues after the loop.</li><li><b>continue</b> skips the <b>rest of the body for this iteration</b> only; the loop goes on with the next item.</li></ul>
+<pre>print("break:   ", end=" ")
+for i in [12, 16, 17, 24, 29]:
+    if i % 2 == 1:              # odd number: leave the loop
+        break
+    print(i, end=" ")
+print("done")
+print("continue:", end=" ")
+for i in [12, 16, 17, 24, 29, 30]:
+    if i % 2 == 1:              # odd number: skip it
+        continue
+    print(i, end=" ")
+print("done")</pre>
+<p><b>Output:</b></p>
+<pre>break:    12 16 done
+continue: 12 16 24 30 done</pre>
+<figure><svg viewBox="0 0 493.3 179.7" role="img" aria-label="Effect of break and continue inside a loop" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M34.2 52.4L125.3 52.4L125.3 28.2L34.2 28.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="52.2" y="43.3" font-size="7" fill="#1d1d1f">next item / test</text><path d="M79.7 52.4L79.7 72.7" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M79.7 72.7L81.3 69L78.2 69Z" fill="#1d1d1f"/><path d="M34.2 96.9L125.3 96.9L125.3 72.7L34.2 72.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="67.9" y="87.8" font-size="7" fill="#1d1d1f">break?</text><path d="M79.7 96.9L79.7 117.2" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M79.7 117.2L81.3 113.5L78.2 113.5Z" fill="#1d1d1f"/><path d="M34.2 141.4L125.3 141.4L125.3 117.2L34.2 117.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="51.7" y="132.3" font-size="7" fill="#1d1d1f">rest of the body</text><path d="M125.3 84.8L185.9 84.8L185.9 153.6" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M185.9 152.6L185.9 157.6" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M185.9 157.6L187.5 153.9L184.4 153.9Z" fill="#c0392b"/><text x="190" y="105" font-size="6.6" fill="#1d1d1f">yes: leave the loop</text><text x="155.6" y="165.7" font-size="6.6" fill="#1d1d1f">statement after the loop</text><path d="M34.2 129.3L20.1 129.3L20.1 40.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M20.1 40.3L34.2 40.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M34.2 40.3L30.5 38.7L30.5 41.9Z" fill="#1d1d1f"/><text x="67.7" y="21.1" font-size="7.5" fill="#1d1d1f" font-weight="700">break</text><path d="M287.1 52.4L378.1 52.4L378.1 28.2L287.1 28.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="305.1" y="43.3" font-size="7" fill="#1d1d1f">next item / test</text><path d="M332.6 52.4L332.6 72.7" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M332.6 72.7L334.2 69L331.1 69Z" fill="#1d1d1f"/><path d="M287.1 96.9L378.1 96.9L378.1 72.7L287.1 72.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="315.7" y="87.8" font-size="7" fill="#1d1d1f">continue?</text><path d="M332.6 96.9L332.6 117.2" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M332.6 117.2L334.2 113.5L331.1 113.5Z" fill="#1d1d1f"/><path d="M287.1 141.4L378.1 141.4L378.1 117.2L287.1 117.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="304.5" y="132.3" font-size="7" fill="#1d1d1f">rest of the body</text><path d="M378.1 84.8L410.5 84.8L410.5 40.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M410.5 40.3L378.1 40.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M378.1 40.3L381.8 41.9L381.8 38.7Z" fill="#c0392b"/><text x="414.5" y="66.6" font-size="6.6" fill="#1d1d1f">yes: skip the rest</text><path d="M287.1 129.3L272.9 129.3L272.9 40.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M272.9 40.3L287.1 40.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 40.3L283.4 38.7L283.4 41.9Z" fill="#1d1d1f"/><text x="314.3" y="21.1" font-size="7.5" fill="#1d1d1f" font-weight="700">continue</text></svg><figcaption>Figure 1.3 Effect of break and continue inside a loop</figcaption></figure>
+<div class="bx tip"><p class="bt">Example 13 (guess until correct: a loop that ends in the middle)</p><pre>secret = 37
+tries = 0
+while True:                     # ends only by break
+    guess = int(input("Guess: "))
+    tries += 1
+    if guess == secret:
+        break
+    print("Too high" if guess &gt; secret else "Too low")
+print("Correct in", tries, "tries")</pre><p><b>Output:</b></p><pre>Guess: 50
+Too high
+Guess: 25
+Too low
+Guess: 37
+Correct in 3 tries</pre></div>
+<h3>1.3.8 Paired data</h3>
+<p>A <b>pair</b> (tuple) groups two related values, such as a name and a year. A <code>for</code> loop can <b>unpack</b> each pair into two variables.</p>
+<pre>celebs = [("Brad Pitt", 1963), ("Jack Nicholson", 1937), ("Justin Bieber", 1994)]
+print(len(celebs), "pairs")
+for name, year in celebs:
+    if year &lt; 1980:
+        print(name, year)</pre>
+<p><b>Output:</b></p>
+<pre>3 pairs
+Brad Pitt 1963
+Jack Nicholson 1937</pre>
+<h3>1.3.9 Nested loops for nested data</h3>
+<p>When each item of a list itself <b>contains a list</b>, one loop goes through the outer list and a nested loop through the inner one.</p>
+<div class="bx tip"><p class="bt">Example 14 (students and their subjects)</p><p>Print the number of subjects of each student, and count the students taking Python.</p><pre>students = [("Anil", ["Python", "Physics"]),
+            ("Bina", ["Maths", "Python", "Chemistry"]),
+            ("Charan", ["Maths", "Physics"])]
+count = 0
+for name, subjects in students:
+    print(name, "takes", len(subjects), "subjects")
+    for s in subjects:
+        if s == "Python":
+            count += 1
+print("Students taking Python:", count)</pre><p><b>Output:</b></p><pre>Anil takes 2 subjects
+Bina takes 3 subjects
+Charan takes 2 subjects
+Students taking Python: 2</pre></div>
+<h2 id="s4">1.4 Functions with Arguments and Return Values</h2>
+<p>A <b>function</b> is a <b>named sequence of statements</b> that belong together. It helps to divide a program into parts, avoid repeating code, and test each part separately.</p>
+<pre>def name(parameters):        # header: keyword def, name, parameters, colon
+    """docstring"""          # optional description
+    statements               # indented body
+    return expression        # optional: the value given back to the caller</pre>
+<ul><li><b>Parameters</b> are the names in the definition; <b>arguments</b> are the values supplied in the <b>call</b>. Each argument is assigned to the matching parameter.</li><li><code>return</code> <b>ends the function immediately</b> and gives its value back. A function that returns a value is <b>fruitful</b>; without <code>return</code> a function returns <code>None</code> (<b>void</b>).</li><li>Variables created inside a function are <b>local</b>: they exist only while the function is running.</li></ul>
+<div class="bx tip"><p class="bt">Example 15 (compound interest)</p><p>A = P(1 + r/n)<sup>nt</sup>, with P = 10 000, r = 8% compounded monthly (n = 12) for 5 years.</p><pre>def final_amount(p, r, n, t):
+    """Amount after t years; interest is compounded n times a year."""
+    a = p * (1 + r / n) ** (n * t)
+    return a
+
+print("Amount =", round(final_amount(10000, 0.08, 12, 5), 2))</pre><p><b>Output:</b></p><pre>Amount = 14898.46</pre><p>Here <code>p, r, n, t</code> are the parameters and <code>10000, 0.08, 12, 5</code> the arguments.</p></div>
+<figure><svg viewBox="0 0 493.3 76.8" role="img" aria-label="Flow of execution in a function call" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="99.8" height="48.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="63.9" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Call</text><text x="63.9" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">final_amount(10000,</text><text x="63.9" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">0.08, 12, 5)</text><rect x="135.8" y="14" width="99.8" height="48.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="185.7" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Assign</text><text x="185.7" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">arguments are copied to</text><text x="185.7" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">p, r, n, t</text><rect x="257.6" y="14" width="99.8" height="48.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="307.5" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Execute</text><text x="307.5" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">the body runs with its</text><text x="307.5" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">local variables</text><rect x="379.5" y="14" width="99.8" height="48.8" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="429.4" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Return</text><text x="429.4" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">the value replaces the</text><text x="429.4" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">call in the expression</text><path d="M115.8 38.4L133.8 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M133.8 38.4L129.2 36.5L129.2 40.3Z" fill="#1f3a5f"/><path d="M237.6 38.4L255.6 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M255.6 38.4L251 36.5L251 40.3Z" fill="#1f3a5f"/><path d="M359.5 38.4L377.5 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M377.5 38.4L372.9 36.5L372.9 40.3Z" fill="#1f3a5f"/></svg><figcaption>Figure 1.4 Flow of execution in a function call</figcaption></figure>
+<div class="bx tip"><p class="bt">Example 16 (functions that call functions)</p><pre>def square(x):
+    return x * x
+
+def distance(x1, y1, x2, y2):
+    return (square(x2 - x1) + square(y2 - y1)) ** 0.5
+
+def is_prime(n):
+    if n &lt; 2:
+        return False
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            return False        # a divisor was found: stop at once
+    return True
+
+print(distance(1, 2, 4, 6))
+print([n for n in range(30) if is_prime(n)])</pre><p><b>Output:</b></p><pre>5.0
+[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</pre></div>
+<div class="bx panel"><p><b>Practice (with answers):</b></p><ol><li>What is the value of <code>17 // 5 + 17 % 5</code>? Answer: 3 + 2 = 5.</li><li>What does <code>print("ab" * 2 + "c")</code> display? Answer: ababc.</li><li>How many times is the body of <code>for i in range(3, 20, 4)</code> executed? Answer: 5 (i = 3, 7, 11, 15, 19).</li><li>What is the type of the value returned by <code>input()</code>? Answer: str.</li><li>How many steps does the Collatz sequence take from 6? Answer: 8 (6, 3, 10, 5, 16, 8, 4, 2, 1).</li><li>What is printed by a function call whose function has no <code>return</code>, as in <code>print(f())</code>? Answer: None (after anything f itself prints).</li></ol></div>
+<h2 id="s5">Quick Revision</h2>
+<div class="bx panel"><ul><li>Python: high-level, interpreted; immediate mode (<code>&gt;&gt;&gt;</code>) and script mode (<code>.py</code>).</li><li>Program: input, output, math, conditional execution, repetition.</li><li>Errors: syntax (before running), runtime (while running), semantic (wrong meaning, no message).</li><li>Types: int, float, str, bool; <code>type()</code>, <code>int()</code>, <code>float()</code>, <code>str()</code>; <code>input()</code> returns a string.</li><li>Precedence: ( ), <code>**</code>, then <code>*</code> <code>/</code> <code>//</code> <code>%</code>, then <code>+</code> <code>-</code>; <code>**</code> goes right to left.</li><li><code>/</code> gives a float, <code>//</code> rounds down, <code>%</code> gives the remainder; <code>+</code> joins and <code>*</code> repeats strings.</li><li><code>for</code>: definite iteration; <code>while</code>: indefinite. break leaves the loop; continue skips to the next iteration.</li><li>Collatz: even n becomes n/2, odd n becomes 3n + 1, until 1.</li><li>Function: def, parameters, arguments, return; without return it gives None.</li></ul></div>
+<h2 id="s6">1.5 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>What is a program? Explain the basic instructions that appear in every language.</li><li>Differentiate between high-level and low-level languages, and between immediate and script mode.</li><li>What is debugging? Explain syntax, runtime and semantic errors with examples.</li><li>Explain the rules for variable names. What are keywords?</li><li>Explain the arithmetic operators and the order of operations. Evaluate <code>2 + 3 * 4 ** 2 // 5 - 1</code>.</li><li>Explain the type converter functions and <code>input()</code> with examples.</li><li>Write a program to convert seconds into hours, minutes and seconds using the modulus operator.</li><li>Differentiate between <code>for</code> and <code>while</code> loops. Write a program to generate the Fibonacci sequence of length N.</li><li>Explain the Collatz 3n + 1 sequence with a program.</li><li>Explain <code>break</code> and <code>continue</code> with a diagram and examples.</li><li>Write a program using nested loops to print a multiplication table.</li><li>What is a function? Explain arguments, parameters and return values. Write a function to find the final amount with compound interest.</li></ol></div>

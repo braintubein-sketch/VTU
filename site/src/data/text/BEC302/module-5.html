@@ -1,0 +1,363 @@
+<h2 id="s1">5.1 Highlights of Behavioral Description</h2>
+<div class="bx panel"><ul><li>Behavioral description tells <b>how the outputs behave</b> when the inputs change. The details of the logic circuit need not be known.</li><li>It looks like a program in C: it has <code>if</code>, <code>case</code> and loops.</li><li>The main statements are <b><code>always</code></b> and <b><code>initial</code></b>.</li><li>The statements <b>inside</b> an <code>always</code> or <code>initial</code> block are <b>sequential</b>: they are executed in the order in which they are written.</li><li>Several <code>always</code> blocks in one module work <b>at the same time</b>.</li><li>It is the best style for complex circuits and for sequential circuits (flip-flops, counters, state machines).</li></ul></div>
+<h2 id="s2">5.2 Structure of Behavioral Description</h2>
+<pre>module half_adder (input a, b, output reg s, c);
+  always @(a, b)          // sensitivity list
+    begin
+      s = a ^ b;          // statement 1
+      c = a &amp; b;          // statement 2
+    end
+endmodule</pre>
+<ul><li>Every signal on the <b>left side</b> of an assignment in the block must be declared as <b><code>reg</code></b>.</li><li><code>@(a, b)</code> is the <b>sensitivity list</b>. The block waits until one of these signals changes. Then all its statements are executed once from top to bottom, and the block waits again.</li><li><code>begin</code> and <code>end</code> group two or more statements. They are not necessary for one statement.</li><li><code>always @(*)</code> puts all signals that are read in the block into the list. This is the safest form for <b>combinational</b> circuits.</li><li><code>always @(posedge clk)</code> reacts to the rising edge only, <code>negedge</code> to the falling edge. This is used for <b>sequential</b> circuits.</li></ul>
+<div class="tw"><table><thead><tr><th><code>initial</code></th><th><code>always</code></th></tr></thead><tbody><tr><td>Starts at time 0 and runs <b>once</b></td><td>Runs <b>again and again</b> during the whole simulation</td></tr><tr><td>Used in test benches and for starting values</td><td>Used to describe the hardware</td></tr><tr><td>Usually cannot be synthesized</td><td>Can be synthesized</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 134.8" role="img" aria-label="The blocks of a module work at the same time, the statements inside a block one after the other" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M48.4 96.9L161.7 96.9L161.7 20.1L48.4 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="74.4" y="34.8" font-size="7.4" fill="#1d1d1f" font-weight="700">always block 1</text><path d="M62.6 55.5L147.5 55.5L147.5 41.3L62.6 41.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="84.9" y="50.8" font-size="6.6" fill="#1d1d1f">statement 1</text><path d="M62.6 73.7L147.5 73.7L147.5 59.5L62.6 59.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="84.9" y="69" font-size="6.6" fill="#1d1d1f">statement 2</text><path d="M62.6 91.9L147.5 91.9L147.5 77.7L62.6 77.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="84.9" y="87.2" font-size="6.6" fill="#1d1d1f">statement 3</text><path d="M105 55.5L105 59.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M105 59.1L106.6 55.4L103.5 55.4Z" fill="#1f3a5f"/><path d="M105 73.7L105 77.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M105 77.3L106.6 73.6L103.5 73.6Z" fill="#1f3a5f"/><path d="M190 96.9L303.3 96.9L303.3 20.1L190 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="216" y="34.8" font-size="7.4" fill="#1d1d1f" font-weight="700">always block 2</text><path d="M204.2 55.5L289.1 55.5L289.1 41.3L204.2 41.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="226.5" y="50.8" font-size="6.6" fill="#1d1d1f">statement 1</text><path d="M204.2 73.7L289.1 73.7L289.1 59.5L204.2 59.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="226.5" y="69" font-size="6.6" fill="#1d1d1f">statement 2</text><path d="M204.2 91.9L289.1 91.9L289.1 77.7L204.2 77.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="226.5" y="87.2" font-size="6.6" fill="#1d1d1f">statement 3</text><path d="M246.6 55.5L246.6 59.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M246.6 59.1L248.2 55.4L245.1 55.4Z" fill="#1f3a5f"/><path d="M246.6 73.7L246.6 77.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M246.6 77.3L248.2 73.6L245.1 73.6Z" fill="#1f3a5f"/><path d="M331.6 96.9L444.9 96.9L444.9 20.1L331.6 20.1Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="364.1" y="34.8" font-size="7.4" fill="#1d1d1f" font-weight="700">initial block</text><path d="M345.8 55.5L430.7 55.5L430.7 41.3L345.8 41.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="368.2" y="50.8" font-size="6.6" fill="#1d1d1f">statement 1</text><path d="M345.8 73.7L430.7 73.7L430.7 59.5L345.8 59.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="368.2" y="69" font-size="6.6" fill="#1d1d1f">statement 2</text><path d="M345.8 91.9L430.7 91.9L430.7 77.7L345.8 77.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="368.2" y="87.2" font-size="6.6" fill="#1d1d1f">statement 3</text><path d="M388.2 55.5L388.2 59.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M388.2 59.1L389.8 55.4L386.7 55.4Z" fill="#1f3a5f"/><path d="M388.2 73.7L388.2 77.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M388.2 77.3L389.8 73.6L386.7 73.6Z" fill="#1f3a5f"/><text x="183.2" y="113.7" font-size="7" fill="#1d1d1f" font-style="italic">concurrent: all blocks start together</text></svg><figcaption>Figure 5.1 The blocks of a module work at the same time, the statements inside a block one after the other</figcaption></figure>
+<h2 id="s3">5.3 Assignment Statements</h2>
+<p>Inside a block there are two kinds of assignment.</p>
+<div class="tw"><table><thead><tr><th>Blocking assignment <code>=</code></th><th>Non-blocking assignment <code>&lt;=</code></th></tr></thead><tbody><tr><td>The next statement waits until the assignment is finished</td><td>All right sides are calculated first; the values are assigned together at the end</td></tr><tr><td>The new value can be used at once in the next line</td><td>The next lines still use the <b>old</b> values</td></tr><tr><td>Used for <b>combinational</b> circuits</td><td>Used for <b>sequential</b> circuits (clocked blocks)</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example 1 (blocking and non-blocking)</p><p>Before the clock edge a = 1, b = 0, c = 0. Find the values after the edge for both blocks.</p><div class="tw"><table><thead><tr><th>Block 1: <code>b = a; c = b;</code></th><th>Block 2: <code>b &lt;= a; c &lt;= b;</code></th></tr></thead><tbody><tr><td>b becomes 1 at once, then c = b = 1</td><td>b gets the old a = 1, c gets the old b = 0</td></tr><tr><td><b>b = 1, c = 1</b></td><td><b>b = 1, c = 0</b></td></tr></tbody></table></div><p>Block 2 describes a <b>2-bit shift register</b> with two flip-flops. In block 1 both outputs get the same value, so it is only one flip-flop.</p></div>
+<pre>module shift2 (input clk, a, output reg b, c);
+  always @(posedge clk) begin
+    b &lt;= a;        // non-blocking: two flip-flops
+    c &lt;= b;
+  end
+endmodule</pre>
+<p><b>Swap of two values:</b> <code>a &lt;= b; b &lt;= a;</code> exchanges a and b in one clock pulse. With <code>=</code> both would become equal to b.</p>
+<p><b>Delays in a block:</b> <code>#5 s = a ^ b;</code> waits 5 time units and then calculates and assigns. <code>s = #5 a ^ b;</code> calculates now and assigns after 5 units.</p>
+<h2 id="s4">5.4 Sequential Statements</h2>
+<h3>5.4.1 The if statement</h3>
+<pre>if (condition)
+  statement1;
+else
+  statement2;</pre>
+<p>The condition is true when its value is not zero. For more than one statement use <code>begin ... end</code>. The form <b>else-if</b> tests several conditions one after the other. The first true condition wins, so it describes a circuit with <b>priority</b>.</p>
+<pre>if (condition1)      statement1;
+else if (condition2) statement2;
+else                 statement3;</pre>
+<p><b>D latch with if:</b> when E = 0 nothing is assigned, so q keeps its value. The synthesis tool makes a <b>latch</b>.</p>
+<pre>module d_latch (input d, E, output reg q, output qbar);
+  always @(d, E)
+    if (E) q = d;        // no else: the value is stored
+  assign qbar = ~q;
+endmodule</pre>
+<div class="bx tip"><p class="bt">Example 2 (unwanted latch)</p><p>What is wrong in <code>always @(*) if (s) y = a;</code> when a combinational circuit is wanted?</p><p>For s = 0 no value is given to y, so y must be stored: the tool adds a latch. Correct: <code>if (s) y = a; else y = b;</code>, or give y a default value at the beginning of the block.</p></div>
+<h3>5.4.2 The case statement</h3>
+<pre>case (expression)
+  value1:  statement1;
+  value2:  statement2;
+  default: statement3;
+endcase</pre>
+<p>The expression is compared with each value from top to bottom. The statement of the first equal value is executed. <code>default</code> is used for all other values.</p>
+<ul><li><b><code>casez</code></b> treats <b>z</b> (also written as ?) in a value as don't care.</li><li><b><code>casex</code></b> treats <b>z and x</b> as don't care.</li></ul>
+<p><b>Priority encoder with casex:</b> the highest input that is 1 decides.</p>
+<pre>module priority_encoder (input [3:0] D, output reg [1:0] Y, output reg V);
+  always @(D) begin
+    V = 1'b1;
+    casex (D)
+      4'b1xxx: Y = 2'd3;
+      4'b01xx: Y = 2'd2;
+      4'b001x: Y = 2'd1;
+      4'b0001: Y = 2'd0;
+      default: begin Y = 2'd0; V = 1'b0; end
+    endcase
+  end
+endmodule</pre>
+<div class="tw"><table><thead><tr><th>if - else if</th><th>case</th></tr></thead><tbody><tr><td>Tests different conditions one after the other</td><td>Compares <b>one</b> expression with several values</td></tr><tr><td>Has priority</td><td>All values are equal in rank when they do not overlap</td></tr><tr><td>Good for few or complex conditions</td><td>Good for multiplexers, decoders, state machines</td></tr></tbody></table></div>
+<h2 id="s5">5.5 Loop Statements</h2>
+<div class="tw"><table><thead><tr><th>Loop</th><th>Form</th><th>Number of repetitions</th></tr></thead><tbody><tr><td><b>for</b></td><td><code>for (i = 0; i &lt; 8; i = i + 1)</code></td><td>Fixed by a counter</td></tr><tr><td><b>while</b></td><td><code>while (condition)</code></td><td>As long as the condition is true</td></tr><tr><td><b>repeat</b></td><td><code>repeat (n)</code></td><td>Exactly n times</td></tr><tr><td><b>forever</b></td><td><code>forever</code></td><td>Without end; needs a delay inside</td></tr></tbody></table></div>
+<p><b>For loop:</b> counts the 1s in an 8-bit word.</p>
+<pre>module count_ones (input [7:0] a, output reg [3:0] n);
+  integer i;
+  always @(a) begin
+    n = 4'd0;
+    for (i = 0; i &lt; 8; i = i + 1)
+      if (a[i]) n = n + 4'd1;
+  end
+endmodule</pre>
+<p>A for loop does not mean that something is repeated in time. The synthesis tool makes a <b>copy of the hardware for each step</b> of the loop.</p>
+<p><b>While loop:</b> finds the largest power of 2 (its exponent) that is not greater than a.</p>
+<pre>i = 0;
+while ((a &gt;&gt; i) &gt; 1)
+  i = i + 1;</pre>
+<p><b>Repeat loop:</b> adds a to itself b times (multiplication by addition).</p>
+<pre>p = 0;
+repeat (b)
+  p = p + a;</pre>
+<p><b>Forever loop:</b> makes a clock with a period of 20 units in a test bench.</p>
+<pre>initial begin
+  clk = 1'b0;
+  forever #10 clk = ~clk;
+end</pre>
+<div class="bx tip"><p class="bt">Example 3 (for loop)</p><p>Find n of the module count_ones for a = 1011_0010.</p><p>The bits a[1], a[4], a[5] and a[7] are 1. n is increased four times: <b>n = 0100 (4)</b>.</p></div>
+<div class="bx tip"><p class="bt">Example 4 (factorial with a loop)</p><p>Write statements that calculate N! for N = 5. Show the steps.</p><p><code>y = 1; for (i = 2; i &lt;= N; i = i + 1) y = y * i;</code></p><p>i = 2: y = 2; i = 3: y = 6; i = 4: y = 24; i = 5: y = <b>120</b>.</p></div>
+<h2 id="s6">5.6 Behavioral Description of Multiplexers</h2>
+<figure><svg viewBox="0 0 493.3 160.1" role="img" aria-label="Multiplexers with 2, 4 and 8 inputs" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M74.7 94.9L74.7 44.3L109.1 53.4L109.1 85.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="85.5" y="70.2" font-size="7" fill="#1d1d1f" font-weight="700">2:1</text><text x="84.7" y="79.3" font-size="6.4" fill="#1d1d1f">MUX</text><path d="M56.5 51.4L74.7 51.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="48.3" y="54.1" font-size="6.6" fill="#1d1d1f" font-weight="700">A</text><path d="M56.5 87.8L74.7 87.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="48.4" y="90.5" font-size="6.6" fill="#1d1d1f" font-weight="700">B</text><path d="M109.1 69.6L127.3 69.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="130.3" y="72.3" font-size="7.2" fill="#1d1d1f" font-weight="700">Y</text><path d="M91.9 90.4L91.9 103" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="85" y="114.7" font-size="6.8" fill="#1d1d1f" font-weight="700">SEL</text><path d="M221.4 103L221.4 36.3L255.7 45.4L255.7 93.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="232.2" y="70.2" font-size="7" fill="#1d1d1f" font-weight="700">4:1</text><text x="231.3" y="79.3" font-size="6.4" fill="#1d1d1f">MUX</text><path d="M203.1 43.3L221.4 43.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="184.6" y="46" font-size="6.6" fill="#1d1d1f" font-weight="700">I[0]</text><path d="M203.1 60.8L221.4 60.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="184.6" y="63.5" font-size="6.6" fill="#1d1d1f" font-weight="700">I[1]</text><path d="M203.1 78.4L221.4 78.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="184.6" y="81.1" font-size="6.6" fill="#1d1d1f" font-weight="700">I[2]</text><path d="M203.1 95.9L221.4 95.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="184.6" y="98.6" font-size="6.6" fill="#1d1d1f" font-weight="700">I[3]</text><path d="M255.7 69.6L273.9 69.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="277" y="72.3" font-size="7.2" fill="#1d1d1f" font-weight="700">Y</text><path d="M238.5 98.5L238.5 111.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="226.2" y="122.8" font-size="6.8" fill="#1d1d1f" font-weight="700">S[1:0]</text><path d="M368 119.2L368 20.1L402.4 29.2L402.4 110.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="378.8" y="70.2" font-size="7" fill="#1d1d1f" font-weight="700">8:1</text><text x="378" y="79.3" font-size="6.4" fill="#1d1d1f">MUX</text><path d="M349.8 27.1L368 27.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="331.3" y="29.8" font-size="6.6" fill="#1d1d1f" font-weight="700">I[0]</text><path d="M349.8 39.3L368 39.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="331.3" y="41.9" font-size="6.6" fill="#1d1d1f" font-weight="700">I[1]</text><path d="M349.8 51.4L368 51.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="331.3" y="54.1" font-size="6.6" fill="#1d1d1f" font-weight="700">I[2]</text><path d="M349.8 63.6L368 63.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="331.3" y="66.2" font-size="6.6" fill="#1d1d1f" font-weight="700">I[3]</text><path d="M349.8 75.7L368 75.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="331.3" y="78.3" font-size="6.6" fill="#1d1d1f" font-weight="700">I[4]</text><path d="M349.8 87.8L368 87.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="331.3" y="90.5" font-size="6.6" fill="#1d1d1f" font-weight="700">I[5]</text><path d="M349.8 100L368 100" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="331.3" y="102.6" font-size="6.6" fill="#1d1d1f" font-weight="700">I[6]</text><path d="M349.8 112.1L368 112.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="331.3" y="114.7" font-size="6.6" fill="#1d1d1f" font-weight="700">I[7]</text><path d="M402.4 69.6L420.6 69.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="423.6" y="72.3" font-size="7.2" fill="#1d1d1f" font-weight="700">Y</text><path d="M385.2 114.6L385.2 127.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="372.9" y="139" font-size="6.8" fill="#1d1d1f" font-weight="700">S[2:0]</text></svg><figcaption>Figure 5.2 Multiplexers with 2, 4 and 8 inputs</figcaption></figure>
+<h3>5.6.1 Two-to-one multiplexer</h3>
+<p><b>With if-else</b> (with active-low enable Gbar):</p>
+<pre>module mux2x1_if (input A, B, SEL, Gbar, output reg Y);
+  always @(SEL, A, B, Gbar)
+    begin
+      if (Gbar == 1'b1)
+        Y = 1'b0;          // not enabled
+      else if (SEL)
+        Y = B;
+      else
+        Y = A;
+    end
+endmodule</pre>
+<p><b>With case:</b></p>
+<pre>module mux2x1_case (input A, B, SEL, output reg Y);
+  always @(*)
+    case (SEL)
+      1'b0:    Y = A;
+      default: Y = B;
+    endcase
+endmodule</pre>
+<h3>5.6.2 Four-to-one multiplexer</h3>
+<div class="tw"><table><thead><tr><th>S<sub>1</sub></th><th>S<sub>0</sub></th><th>Y</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>I<sub>0</sub></td></tr><tr><td>0</td><td>1</td><td>I<sub>1</sub></td></tr><tr><td>1</td><td>0</td><td>I<sub>2</sub></td></tr><tr><td>1</td><td>1</td><td>I<sub>3</sub></td></tr></tbody></table></div>
+<pre>module mux4x1 (input [3:0] I, input [1:0] S, output reg Y);
+  always @(I, S)
+    case (S)
+      2'b00: Y = I[0];
+      2'b01: Y = I[1];
+      2'b10: Y = I[2];
+      2'b11: Y = I[3];
+    endcase
+endmodule</pre>
+<h3>5.6.3 Eight-to-one multiplexer</h3>
+<pre>module mux8x1 (input [7:0] I, input [2:0] S, input En,
+               output reg Y);
+  always @(*)
+    if (!En) Y = 1'b0;
+    else
+      case (S)
+        3'd0: Y = I[0];
+        3'd1: Y = I[1];
+        3'd2: Y = I[2];
+        3'd3: Y = I[3];
+        3'd4: Y = I[4];
+        3'd5: Y = I[5];
+        3'd6: Y = I[6];
+        3'd7: Y = I[7];
+      endcase
+endmodule</pre>
+<p><b>Test bench for the 8:1 multiplexer</b></p>
+<pre>module mux8x1_tb;
+  reg  [7:0] I;
+  reg  [2:0] S;
+  reg  En;
+  wire Y;
+  integer k;
+  mux8x1 UUT (I, S, En, Y);
+  initial begin
+    I = 8'b1010_0110; En = 1'b1;
+    for (k = 0; k &lt; 8; k = k + 1) begin
+      S = k; #10;
+    end
+    En = 1'b0; #10 $finish;
+  end
+  initial $monitor ("%0t En=%b S=%d Y=%b", $time, En, S, Y);
+endmodule</pre>
+<div class="bx tip"><p class="bt">Example 5 (result of the test bench)</p><p>Which values of Y does the test bench show?</p><p>I[0] = 0, I[1] = 1, I[2] = 1, I[3] = 0, I[4] = 0, I[5] = 1, I[6] = 0, I[7] = 1. So Y = <b>0, 1, 1, 0, 0, 1, 0, 1</b> for S = 0 to 7. After that En = 0 gives Y = <b>0</b>.</p></div>
+<h2 id="s7">5.7 Behavioral Description of Other Circuits (Laboratory)</h2>
+<h3>5.7.1 Demultiplexer, decoder and encoder</h3>
+<pre>module demux1x8 (input d, input [2:0] S, output reg [7:0] Y);
+  always @(*) begin
+    Y = 8'b0;
+    Y[S] = d;              // the data go to the selected line
+  end
+endmodule
+module decoder3x8 (input [2:0] A, input En, output reg [7:0] D);
+  always @(*)
+    if (En) D = 8'b0000_0001 &lt;&lt; A;
+    else    D = 8'b0;
+endmodule
+module encoder8x3 (input [7:0] D, output reg [2:0] Y);
+  always @(D)
+    case (D)               // exactly one input is 1
+      8'h01: Y = 3'd0;
+      8'h02: Y = 3'd1;
+      8'h04: Y = 3'd2;
+      8'h08: Y = 3'd3;
+      8'h10: Y = 3'd4;
+      8'h20: Y = 3'd5;
+      8'h40: Y = 3'd6;
+      8'h80: Y = 3'd7;
+      default: Y = 3'bxxx;
+    endcase
+endmodule</pre>
+<h3>5.7.2 Four-bit ALU</h3>
+<p>An <b>arithmetic logic unit</b> performs one of several operations. The operation code <code>op</code> chooses it.</p>
+<div class="tw"><table><thead><tr><th>op</th><th>Operation</th><th>op</th><th>Operation</th></tr></thead><tbody><tr><td>000</td><td>A + B</td><td>100</td><td>A AND B</td></tr><tr><td>001</td><td>A − B</td><td>101</td><td>A OR B</td></tr><tr><td>010</td><td>A + 1</td><td>110</td><td>A XOR B</td></tr><tr><td>011</td><td>A − 1</td><td>111</td><td>NOT A</td></tr></tbody></table></div>
+<pre>module alu4 (input [3:0] A, B, input [2:0] op, output reg [4:0] F);
+  always @(*)
+    case (op)
+      3'b000: F = A + B;
+      3'b001: F = A - B;
+      3'b010: F = A + 1;
+      3'b011: F = A - 1;
+      3'b100: F = A &amp; B;
+      3'b101: F = A | B;
+      3'b110: F = A ^ B;
+      3'b111: F = {1'b0, ~A};
+    endcase
+endmodule</pre>
+<div class="bx tip"><p class="bt">Example 6 (ALU)</p><p>A = 1001, B = 0011. Find F for op = 000, 001, 100 and 110.</p><p>000: 9 + 3 = 12 = <b>01100</b>. 001: 9 − 3 = 6 = <b>00110</b>. 100: <b>00001</b>. 110: <b>01010</b>.</p></div>
+<h3>5.7.3 Flip-flops</h3>
+<pre>module d_ff (input d, clk, reset, output reg q);
+  always @(posedge clk)
+    if (reset) q &lt;= 1'b0;      // synchronous reset
+    else       q &lt;= d;
+endmodule
+module t_ff (input t, clk, reset, output reg q);
+  always @(posedge clk, posedge reset)
+    if (reset)  q &lt;= 1'b0;     // asynchronous reset
+    else if (t) q &lt;= ~q;
+endmodule
+module jk_ff (input J, K, clk, output reg q, output qbar);
+  always @(posedge clk)
+    case ({J, K})
+      2'b00: q &lt;= q;           // no change
+      2'b01: q &lt;= 1'b0;        // reset
+      2'b10: q &lt;= 1'b1;        // set
+      2'b11: q &lt;= ~q;          // toggle
+    endcase
+  assign qbar = ~q;
+endmodule
+module sr_ff (input S, R, clk, output reg q);
+  always @(posedge clk)
+    case ({S, R})
+      2'b00: q &lt;= q;
+      2'b01: q &lt;= 1'b0;
+      2'b10: q &lt;= 1'b1;
+      2'b11: q &lt;= 1'bx;        // not allowed
+    endcase
+endmodule</pre>
+<figure><svg viewBox="0 0 493.3 122.1" role="img" aria-label="D latch (open while clk = 1) and D flip-flop (positive edge)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M115.1 101L115.1 20.1" fill="none" stroke="#9aa3ad" stroke-width="0.4"/><path d="M155.6 101L155.6 20.1" fill="none" stroke="#9aa3ad" stroke-width="0.4"/><path d="M196.1 101L196.1 20.1" fill="none" stroke="#9aa3ad" stroke-width="0.4"/><path d="M236.5 101L236.5 20.1" fill="none" stroke="#9aa3ad" stroke-width="0.4"/><path d="M277 101L277 20.1" fill="none" stroke="#9aa3ad" stroke-width="0.4"/><path d="M317.4 101L317.4 20.1" fill="none" stroke="#9aa3ad" stroke-width="0.4"/><path d="M357.9 101L357.9 20.1" fill="none" stroke="#9aa3ad" stroke-width="0.4"/><path d="M398.4 101L398.4 20.1" fill="none" stroke="#9aa3ad" stroke-width="0.4"/><path d="M438.8 101L438.8 20.1" fill="none" stroke="#9aa3ad" stroke-width="0.4"/><path d="M115.1 34.2L125.3 34.2L125.3 34.2L135.4 34.2L135.4 34.2L145.5 34.2L145.5 34.2L155.6 34.2L155.6 23.1L165.7 23.1L165.7 23.1L175.8 23.1L175.8 23.1L185.9 23.1L185.9 23.1L196.1 23.1L196.1 34.2L206.2 34.2L206.2 34.2L216.3 34.2L216.3 34.2L226.4 34.2L226.4 34.2L236.5 34.2L236.5 23.1L246.6 23.1L246.6 23.1L256.8 23.1L256.8 23.1L266.9 23.1L266.9 23.1L277 23.1L277 34.2L287.1 34.2L287.1 34.2L297.2 34.2L297.2 34.2L307.3 34.2L307.3 34.2L317.4 34.2L317.4 23.1L327.6 23.1L327.6 23.1L337.7 23.1L337.7 23.1L347.8 23.1L347.8 23.1L357.9 23.1L357.9 34.2L368 34.2L368 34.2L378.1 34.2L378.1 34.2L388.2 34.2L388.2 34.2L398.4 34.2L398.4 23.1L408.5 23.1L408.5 23.1L418.6 23.1L418.6 23.1L428.7 23.1L428.7 23.1L438.8 23.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="97.2" y="31.3" font-size="7.4" fill="#1d1d1f" font-weight="700">clk</text><path d="M115.1 55.5L125.3 55.5L125.3 55.5L135.4 55.5L135.4 44.3L145.5 44.3L145.5 44.3L155.6 44.3L155.6 44.3L165.7 44.3L165.7 44.3L175.8 44.3L175.8 44.3L185.9 44.3L185.9 44.3L196.1 44.3L196.1 55.5L206.2 55.5L206.2 55.5L216.3 55.5L216.3 55.5L226.4 55.5L226.4 55.5L236.5 55.5L236.5 55.5L246.6 55.5L246.6 44.3L256.8 44.3L256.8 44.3L266.9 44.3L266.9 44.3L277 44.3L277 44.3L287.1 44.3L287.1 44.3L297.2 44.3L297.2 44.3L307.3 44.3L307.3 55.5L317.4 55.5L317.4 55.5L327.6 55.5L327.6 55.5L337.7 55.5L337.7 55.5L347.8 55.5L347.8 55.5L357.9 55.5L357.9 55.5L368 55.5L368 44.3L378.1 44.3L378.1 44.3L388.2 44.3L388.2 55.5L398.4 55.5L398.4 44.3L408.5 44.3L408.5 44.3L418.6 44.3L418.6 44.3L428.7 44.3L428.7 44.3L438.8 44.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="103.9" y="52.5" font-size="7.4" fill="#1d1d1f" font-weight="700">d</text><path d="M115.1 76.7L125.3 76.7L125.3 76.7L135.4 76.7L135.4 76.7L145.5 76.7L145.5 76.7L155.6 76.7L155.6 65.6L165.7 65.6L165.7 65.6L175.8 65.6L175.8 65.6L185.9 65.6L185.9 65.6L196.1 65.6L196.1 65.6L206.2 65.6L206.2 65.6L216.3 65.6L216.3 65.6L226.4 65.6L226.4 65.6L236.5 65.6L236.5 76.7L246.6 76.7L246.6 65.6L256.8 65.6L256.8 65.6L266.9 65.6L266.9 65.6L277 65.6L277 65.6L287.1 65.6L287.1 65.6L297.2 65.6L297.2 65.6L307.3 65.6L307.3 65.6L317.4 65.6L317.4 76.7L327.6 76.7L327.6 76.7L337.7 76.7L337.7 76.7L347.8 76.7L347.8 76.7L357.9 76.7L357.9 76.7L368 76.7L368 76.7L378.1 76.7L378.1 76.7L388.2 76.7L388.2 76.7L398.4 76.7L398.4 65.6L408.5 65.6L408.5 65.6L418.6 65.6L418.6 65.6L428.7 65.6L428.7 65.6L438.8 65.6" fill="none" stroke="#2f6db5" stroke-width="1.1"/><text x="80.9" y="73.8" font-size="7.4" fill="#1d1d1f" font-weight="700">latch q</text><path d="M115.1 98L125.3 98L125.3 98L135.4 98L135.4 98L145.5 98L145.5 98L155.6 98L155.6 86.8L165.7 86.8L165.7 86.8L175.8 86.8L175.8 86.8L185.9 86.8L185.9 86.8L196.1 86.8L196.1 86.8L206.2 86.8L206.2 86.8L216.3 86.8L216.3 86.8L226.4 86.8L226.4 86.8L236.5 86.8L236.5 98L246.6 98L246.6 98L256.8 98L256.8 98L266.9 98L266.9 98L277 98L277 98L287.1 98L287.1 98L297.2 98L297.2 98L307.3 98L307.3 98L317.4 98L317.4 98L327.6 98L327.6 98L337.7 98L337.7 98L347.8 98L347.8 98L357.9 98L357.9 98L368 98L368 98L378.1 98L378.1 98L388.2 98L388.2 98L398.4 98L398.4 86.8L408.5 86.8L408.5 86.8L418.6 86.8L418.6 86.8L428.7 86.8L428.7 86.8L438.8 86.8" fill="none" stroke="#c0392b" stroke-width="1.2"/><text x="68.6" y="95" font-size="7.4" fill="#1d1d1f" font-weight="700">flip-flop q</text></svg><figcaption>Figure 5.3 D latch (open while clk = 1) and D flip-flop (positive edge)</figcaption></figure>
+<h3>5.7.4 Counters</h3>
+<pre>module up_down_counter (input clk, reset, up, output reg [3:0] q);
+  always @(posedge clk)
+    if (reset)   q &lt;= 4'd0;
+    else if (up) q &lt;= q + 4'd1;
+    else         q &lt;= q - 4'd1;
+endmodule
+module bcd_counter (input clk, reset, output reg [3:0] q);
+  always @(posedge clk)
+    if (reset || q == 4'd9) q &lt;= 4'd0;    // after 9 comes 0
+    else                    q &lt;= q + 4'd1;
+endmodule</pre>
+<p>A 4-bit register returns from 15 to 0 by itself. The BCD counter must be set to 0 after 9.</p>
+<h3>5.7.5 Stepper motor and LEDs with an FPGA</h3>
+<p>A <b>stepper motor</b> has four windings. It turns by one step when the next winding gets current. The FPGA cannot supply the current of the motor, so a <b>driver</b> (for example ULN2003) is connected between them. The order of the pattern gives the direction, and the frequency of the clock gives the speed.</p>
+<figure><svg viewBox="0 0 493.3 115.4" role="img" aria-label="Stepper motor connected to an FPGA" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M40.3 49.8L80.8 49.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M80.8 49.8L77.1 48.2L77.1 51.4Z" fill="#1f3a5f"/><text x="26.1" y="52.4" font-size="7" fill="#1d1d1f" font-weight="700">clk</text><path d="M40.3 70L80.8 70" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M80.8 70L77.1 68.5L77.1 71.6Z" fill="#1f3a5f"/><text x="26.5" y="72.7" font-size="7" fill="#1d1d1f" font-weight="700">dir</text><path d="M80.8 87.2L149.5 87.2L149.5 32.6L80.8 32.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="103.3" y="60.5" font-size="8" fill="#1d1d1f" font-weight="700">FPGA</text><text x="88.9" y="71.7" font-size="6" fill="#1d1d1f">(module stepper)</text><path d="M149.5 38.7L185.9 38.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="161.1" y="35.6" font-size="5.6" fill="#1d1d1f">w[0]</text><path d="M246.6 38.7L279 38.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M149.5 52.8L185.9 52.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="161.1" y="49.8" font-size="5.6" fill="#1d1d1f">w[1]</text><path d="M246.6 52.8L279 52.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M149.5 67L185.9 67" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="161.1" y="64" font-size="5.6" fill="#1d1d1f">w[2]</text><path d="M246.6 67L279 67" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M149.5 81.2L185.9 81.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="161.1" y="78.1" font-size="5.6" fill="#1d1d1f">w[3]</text><path d="M246.6 81.2L279 81.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M185.9 87.2L246.6 87.2L246.6 32.6L185.9 32.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="203.9" y="60.5" font-size="7.4" fill="#1d1d1f" font-weight="700">driver</text><text x="201.2" y="70.6" font-size="6.6" fill="#1d1d1f">ULN2003</text><circle cx="313.4" cy="59.9" r="34.4" fill="#ededed" stroke="#1d1d1f" stroke-width="1.3"/><text x="298" y="60.5" font-size="7.2" fill="#1d1d1f" font-weight="700">stepper</text><text x="301.2" y="70.1" font-size="7.2" fill="#1d1d1f" font-weight="700">motor</text><text x="381.3" y="26.1" font-size="7" fill="#1d1d1f" font-weight="700">w for one direction</text><text x="409.2" y="40.3" font-size="7.4" fill="#1d1d1f">0001</text><path d="M443.9 36.7L443.9 45.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M443.9 45.8L445.4 42.1L442.3 42.1Z" fill="#1f3a5f"/><text x="409.2" y="53.4" font-size="7.4" fill="#1d1d1f">0010</text><path d="M443.9 49.8L443.9 58.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M443.9 58.9L445.4 55.2L442.3 55.2Z" fill="#1f3a5f"/><text x="409.2" y="66.6" font-size="7.4" fill="#1d1d1f">0100</text><path d="M443.9 63L443.9 72.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M443.9 72.1L445.4 68.4L442.3 68.4Z" fill="#1f3a5f"/><text x="409.2" y="79.7" font-size="7.4" fill="#1d1d1f">1000</text><path d="M443.9 76.1L443.9 85.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M443.9 85.2L445.4 81.5L442.3 81.5Z" fill="#1f3a5f"/><text x="409.2" y="92.9" font-size="7.4" fill="#1d1d1f">0001</text></svg><figcaption>Figure 5.4 Stepper motor connected to an FPGA</figcaption></figure>
+<pre>module stepper (input clk, reset, dir, output reg [3:0] w);
+  reg [19:0] div;                       // slows down the clock
+  always @(posedge clk)
+    if (reset) begin
+      div &lt;= 0; w &lt;= 4'b0001;
+    end else begin
+      div &lt;= div + 1;
+      if (div == 0)
+        w &lt;= dir ? {w[2:0], w[3]} : {w[0], w[3:1]};   // rotate
+    end
+endmodule
+module switch_led (input [7:0] sw, output [7:0] led);
+  assign led = sw;                      // each switch controls its LED
+endmodule</pre>
+<div class="bx tip"><p class="bt">Example 7 (speed of the stepper motor)</p><p>The clock of the board is 50 MHz and the counter div has 20 bits. The motor makes 200 steps per revolution. Find the speed.</p><p>div is 0 once in 2<sup>20</sup> = 1 048 576 pulses: 50 000 000/1 048 576 = 47.7 steps per second. Speed = 47.7/200 = 0.238 revolutions per second = <b>14.3 rpm</b>.</p></div>
+<h2 id="s8">5.8 Highlights of Structural Description</h2>
+<div class="bx panel"><ul><li>Structural description describes the circuit by its <b>components and their connections</b>. It is the text form of a logic diagram.</li><li>It is used when the <b>digital logic diagram is known</b>.</li><li>Components are <b>primitive gates</b> that are built into Verilog, or <b>modules</b> written by the user.</li><li>All component statements are <b>concurrent</b>: their order has no influence.</li><li>Large systems are built from small, tested modules. This is called <b>hierarchical design</b>.</li></ul></div>
+<h2 id="s9">5.9 Organization of Structural Description</h2>
+<pre>module system (input a, b, output s, c);
+  xor X1 (s, a, b);      // gate name, instance name, (output, inputs)
+  and A1 (c, a, b);
+endmodule</pre>
+<p><b>Built-in gates</b></p>
+<div class="tw"><table><thead><tr><th>Gate</th><th>Statement</th><th>Remark</th></tr></thead><tbody><tr><td><code>and</code>, <code>nand</code>, <code>or</code>, <code>nor</code>, <code>xor</code>, <code>xnor</code></td><td><code>and A1 (y, a, b, c);</code></td><td>One output, then any number of inputs</td></tr><tr><td><code>not</code>, <code>buf</code></td><td><code>not N1 (y, a);</code></td><td>One input, the input is the last</td></tr><tr><td><code>bufif1</code>, <code>bufif0</code></td><td><code>bufif1 B1 (y, a, en);</code></td><td>Three-state buffer: y = a or z</td></tr><tr><td><code>notif1</code>, <code>notif0</code></td><td><code>notif1 B2 (y, a, en);</code></td><td>Three-state inverter</td></tr></tbody></table></div>
+<ul><li>The <b>output always comes first</b> in the list of a gate.</li><li>The instance name (X1, A1) is optional for gates, but necessary for modules.</li><li>A delay can be added: <code>and #5 A1 (y, a, b);</code></li></ul>
+<p><b>Using a module in another module (instantiation).</b> The ports can be connected in two ways:</p>
+<pre>half_adder H1 (x, y, s1, c1);                       // by position
+half_adder H2 (.a(s1), .b(z), .s(s), .c(c2));       // by name</pre>
+<ul><li><b>By position:</b> the order must be the same as in the module.</li><li><b>By name:</b> <code>.port(signal)</code>; the order is free. This is safer for modules with many ports.</li></ul>
+<h3>5.9.1 Structural description of small circuits</h3>
+<p><b>Two-to-one multiplexer with active-low enable</b> (logic diagram in Module 4):</p>
+<pre>module mux2x1_str (input A, B, SEL, Gbar, output Y);
+  wire S1, S2, S4, S5;
+  not N1 (S1, Gbar);
+  not N2 (S2, SEL);
+  and A1 (S4, A, S2, S1);
+  and A2 (S5, B, SEL, S1);
+  or  R1 (Y, S4, S5);
+endmodule</pre>
+<p><b>Two-to-four decoder with enable:</b></p>
+<pre>module decoder2x4_str (input [1:0] A, input En, output [3:0] D);
+  wire n1, n0;
+  not N1 (n1, A[1]);
+  not N0 (n0, A[0]);
+  and A0 (D[0], En, n1, n0);
+  and A1 (D[1], En, n1, A[0]);
+  and A2 (D[2], En, A[1], n0);
+  and A3 (D[3], En, A[1], A[0]);
+endmodule</pre>
+<p><b>SR latch with NOR gates</b> (the outputs are fed back):</p>
+<pre>module sr_latch (input S, R, output Q, Qbar);
+  nor N1 (Q, R, Qbar);
+  nor N2 (Qbar, S, Q);
+endmodule</pre>
+<h2 id="s10">5.10 Structural Description of a Ripple Carry Adder</h2>
+<p>The adder is built in three levels: <b>gates → half adder → full adder → 4-bit adder</b>.</p>
+<figure><svg viewBox="0 0 493.3 120" role="img" aria-label="Full adder made with two half adders and an OR gate" font-family="Verdana,DejaVu Sans,sans-serif"><text x="55.4" y="32.8" font-size="7.6" fill="#1d1d1f" font-weight="700">x</text><text x="55.6" y="49" font-size="7.6" fill="#1d1d1f" font-weight="700">y</text><path d="M64.6 30.2L115.1 30.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M64.6 46.4L115.1 46.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M115.1 56.5L165.7 56.5L165.7 20.1L115.1 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="134.3" y="38.9" font-size="7.6" fill="#1d1d1f" font-weight="700">HA</text><text x="135.9" y="48.5" font-size="6.6" fill="#1d1d1f">H1</text><path d="M165.7 30.2L246.6 30.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="201.6" y="26.2" font-size="7" fill="#1d1d1f" font-weight="700">s0</text><path d="M246.6 56.5L297.2 56.5L297.2 20.1L246.6 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="265.8" y="38.9" font-size="7.6" fill="#1d1d1f" font-weight="700">HA</text><text x="267.3" y="48.5" font-size="6.6" fill="#1d1d1f">H2</text><text x="48" y="85.4" font-size="7.6" fill="#1d1d1f" font-weight="700">cin</text><path d="M64.6 82.8L226.4 82.8L226.4 46.4L246.6 46.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M297.2 30.2L408.5 30.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="412.5" y="32.8" font-size="7.6" fill="#1d1d1f" font-weight="700">sum</text><path d="M297.2 46.4L317.4 46.4L317.4 67.6L333.6 67.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="323.5" y="58.1" font-size="7" fill="#1d1d1f" font-weight="700">c1</text><path d="M165.7 46.4L185.9 46.4L185.9 99L317.4 99L317.4 77.7L333.6 77.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="192" y="67.2" font-size="7" fill="#1d1d1f" font-weight="700">c0</text><path d="M330.6 60.5L333.4 60.6L336.3 60.8L339.1 61.3L341.9 62L344.8 63L347.6 64.3L350.4 65.9L353.2 67.8L356.1 70L358.9 72.7L358.9 72.7L356.1 75.3L353.2 77.5L350.4 79.4L347.6 81.1L344.8 82.4L341.9 83.3L339.1 84L336.3 84.5L333.4 84.7L330.6 84.8L332.8 81.8L334.4 78.7L335.3 75.7L335.6 72.7L335.3 69.6L334.4 66.6L332.8 63.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="1.3"/><path d="M330.6 66.6L334.4 66.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M330.6 78.7L334.4 78.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="340.5" y="59.1" font-size="6.4" fill="#1d1d1f">R1</text><path d="M358.9 72.7L408.5 72.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="412.5" y="75.3" font-size="7.6" fill="#1d1d1f" font-weight="700">cout</text></svg><figcaption>Figure 5.5 Full adder made with two half adders and an OR gate</figcaption></figure>
+<pre>module HA (input a, b, output s, c);
+  xor X1 (s, a, b);
+  and A1 (c, a, b);
+endmodule
+module FULL_ADDER (input x, y, cin, output sum, cout);
+  wire s0, c0, c1;
+  HA H1 (x, y, s0, c0);
+  HA H2 (s0, cin, sum, c1);
+  or R1 (cout, c0, c1);
+endmodule
+module ripple_adder4 (input [3:0] a, b, input cin,
+                      output [3:0] sum, output cout);
+  wire c0, c1, c2;                       // carries between the stages
+  FULL_ADDER M0 (a[0], b[0], cin, sum[0], c0);
+  FULL_ADDER M1 (a[1], b[1], c0,  sum[1], c1);
+  FULL_ADDER M2 (a[2], b[2], c1,  sum[2], c2);
+  FULL_ADDER M3 (a[3], b[3], c2,  sum[3], cout);
+endmodule</pre>
+<figure><svg viewBox="0 0 493.3 137.2" role="img" aria-label="Four-bit ripple-carry adder" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M375.1 85.2L431.7 85.2L431.7 48.8L375.1 48.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="385.1" y="67.6" font-size="6.8" fill="#1d1d1f" font-weight="700">full adder</text><text x="398.5" y="77.2" font-size="6.6" fill="#1d1d1f">M0</text><path d="M390.3 28.6L390.3 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M390.3 47.8L391.8 44.1L388.7 44.1Z" fill="#1f3a5f"/><path d="M416.6 28.6L416.6 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M416.6 47.8L418.1 44.1L415 44.1Z" fill="#1f3a5f"/><text x="381.1" y="26.1" font-size="6.6" fill="#1d1d1f" font-weight="700">a[0]</text><text x="409.3" y="26.1" font-size="6.6" fill="#1d1d1f" font-weight="700">b[0]</text><path d="M403.4 85.2L403.4 103.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M403.4 103.4L405 99.7L401.9 99.7Z" fill="#1f3a5f"/><text x="389.3" y="116.2" font-size="6.8" fill="#1d1d1f" font-weight="700">sum[0]</text><path d="M375.1 67L336.7 67" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M336.7 67L340.3 68.6L340.3 65.4Z" fill="#1f3a5f"/><text x="351.5" y="64.6" font-size="6.8" fill="#1d1d1f" font-weight="700">c0</text><path d="M279 85.2L335.6 85.2L335.6 48.8L279 48.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="289" y="67.6" font-size="6.8" fill="#1d1d1f" font-weight="700">full adder</text><text x="302.4" y="77.2" font-size="6.6" fill="#1d1d1f">M1</text><path d="M294.2 28.6L294.2 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M294.2 47.8L295.7 44.1L292.6 44.1Z" fill="#1f3a5f"/><path d="M320.5 28.6L320.5 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M320.5 47.8L322 44.1L318.9 44.1Z" fill="#1f3a5f"/><text x="285" y="26.1" font-size="6.6" fill="#1d1d1f" font-weight="700">a[1]</text><text x="313.2" y="26.1" font-size="6.6" fill="#1d1d1f" font-weight="700">b[1]</text><path d="M307.3 85.2L307.3 103.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M307.3 103.4L308.9 99.7L305.8 99.7Z" fill="#1f3a5f"/><text x="293.2" y="116.2" font-size="6.8" fill="#1d1d1f" font-weight="700">sum[1]</text><path d="M279 67L240.6 67" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M240.6 67L244.3 68.6L244.3 65.4Z" fill="#1f3a5f"/><text x="255.4" y="64.6" font-size="6.8" fill="#1d1d1f" font-weight="700">c1</text><path d="M182.9 85.2L239.6 85.2L239.6 48.8L182.9 48.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="192.9" y="67.6" font-size="6.8" fill="#1d1d1f" font-weight="700">full adder</text><text x="206.4" y="77.2" font-size="6.6" fill="#1d1d1f">M2</text><path d="M198.1 28.6L198.1 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M198.1 47.8L199.6 44.1L196.5 44.1Z" fill="#1f3a5f"/><path d="M224.4 28.6L224.4 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M224.4 47.8L225.9 44.1L222.8 44.1Z" fill="#1f3a5f"/><text x="188.9" y="26.1" font-size="6.6" fill="#1d1d1f" font-weight="700">a[2]</text><text x="217.2" y="26.1" font-size="6.6" fill="#1d1d1f" font-weight="700">b[2]</text><path d="M211.2 85.2L211.2 103.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M211.2 103.4L212.8 99.7L209.7 99.7Z" fill="#1f3a5f"/><text x="197.1" y="116.2" font-size="6.8" fill="#1d1d1f" font-weight="700">sum[2]</text><path d="M182.9 67L144.5 67" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M144.5 67L148.2 68.6L148.2 65.4Z" fill="#1f3a5f"/><text x="159.3" y="64.6" font-size="6.8" fill="#1d1d1f" font-weight="700">c2</text><path d="M86.8 85.2L143.5 85.2L143.5 48.8L86.8 48.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="96.8" y="67.6" font-size="6.8" fill="#1d1d1f" font-weight="700">full adder</text><text x="110.3" y="77.2" font-size="6.6" fill="#1d1d1f">M3</text><path d="M102 28.6L102 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M102 47.8L103.6 44.1L100.4 44.1Z" fill="#1f3a5f"/><path d="M128.3 28.6L128.3 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M128.3 47.8L129.9 44.1L126.7 44.1Z" fill="#1f3a5f"/><text x="92.8" y="26.1" font-size="6.6" fill="#1d1d1f" font-weight="700">a[3]</text><text x="121.1" y="26.1" font-size="6.6" fill="#1d1d1f" font-weight="700">b[3]</text><path d="M115.1 85.2L115.1 103.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M115.1 103.4L116.7 99.7L113.6 99.7Z" fill="#1f3a5f"/><text x="101" y="116.2" font-size="6.8" fill="#1d1d1f" font-weight="700">sum[3]</text><path d="M86.8 67L64.6 67" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M64.6 67L68.3 68.6L68.3 65.4Z" fill="#1f3a5f"/><text x="45.5" y="69.6" font-size="7" fill="#1d1d1f" font-weight="700">cout</text><path d="M455 67L432.7 67" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M432.7 67L436.4 68.6L436.4 65.4Z" fill="#1f3a5f"/><text x="457" y="69.6" font-size="7" fill="#1d1d1f" font-weight="700">cin</text></svg><figcaption>Figure 5.6 Four-bit ripple-carry adder</figcaption></figure>
+<p><b>Working:</b> each full adder adds one bit pair and the carry of the stage before. The carry runs like a ripple from the first to the last stage. So the delay of an n-bit adder is about n times the carry delay of one stage.</p>
+<div class="bx tip"><p class="bt">Example 8 (addition in the ripple-carry adder)</p><p>a = 1011 (11), b = 0110 (6), cin = 0. Find the carries and the sum.</p><p>Stage 0: 1 + 0 + 0 = 01: sum[0] = 1, c0 = 0. Stage 1: 1 + 1 + 0 = 10: sum[1] = 0, c1 = 1.</p><p>Stage 2: 0 + 1 + 1 = 10: sum[2] = 0, c2 = 1. Stage 3: 1 + 0 + 1 = 10: sum[3] = 0, cout = 1.</p><p>Result: <b>1 0001 = 17</b> ✓</p></div>
+<div class="bx tip"><p class="bt">Example 9 (delay)</p><p>One full adder needs 6 ns to make its carry and 8 ns to make its sum. When is the result of a 4-bit ripple-carry adder ready?</p><p>The carry c2 is ready after 3 × 6 = 18 ns. Then sum[3] needs 8 ns more: <b>26 ns</b>. A 16-bit adder needs 15 × 6 + 8 = 98 ns.</p></div>
+<p><b>With a generate loop</b> the adder can have any number of bits:</p>
+<pre>module ripple_adder_n #(parameter N = 8)
+    (input [N-1:0] a, b, input cin, output [N-1:0] sum, output cout);
+  wire [N:0] c;
+  genvar i;
+  assign c[0] = cin;
+  generate
+    for (i = 0; i &lt; N; i = i + 1) begin : stage
+      assign sum[i] = a[i] ^ b[i] ^ c[i];
+      assign c[i+1] = (a[i] &amp; b[i]) | (c[i] &amp; (a[i] ^ b[i]));
+    end
+  endgenerate
+  assign cout = c[N];
+endmodule</pre>
+<h3>5.10.1 Four-bit adder-subtractor</h3>
+<p>With M = 0 the circuit adds, with M = 1 it subtracts: each bit of b passes an XOR gate with M, and M is also the input carry.</p>
+<pre>module add_sub4 (input [3:0] a, b, input M,
+                 output [3:0] s, output cout);
+  wire [3:0] bx;
+  xor X0 (bx[0], b[0], M);
+  xor X1 (bx[1], b[1], M);
+  xor X2 (bx[2], b[2], M);
+  xor X3 (bx[3], b[3], M);
+  ripple_adder4 U1 (.a(a), .b(bx), .cin(M), .sum(s), .cout(cout));
+endmodule</pre>
+<h3>5.10.2 Comparison of the styles</h3>
+<div class="tw"><table><thead><tr><th>Point</th><th>Data flow</th><th>Behavioral</th><th>Structural</th></tr></thead><tbody><tr><td>Describes</td><td>Boolean equations</td><td>Behaviour, algorithm</td><td>Components and connections</td></tr><tr><td>Main words</td><td><code>assign</code></td><td><code>always</code>, <code>initial</code>, <code>if</code>, <code>case</code></td><td>Gate and module names</td></tr><tr><td>Execution</td><td>Concurrent</td><td>Sequential inside a block</td><td>Concurrent</td></tr><tr><td>Output type</td><td>wire</td><td>reg</td><td>wire</td></tr><tr><td>Must be known</td><td>Equations</td><td>Function only</td><td>Logic diagram</td></tr><tr><td>Typical use</td><td>Small combinational circuits</td><td>Sequential and complex circuits</td><td>Joining of tested modules</td></tr></tbody></table></div>
+<h2 id="s11">5.11 Practice (with answers)</h2>
+<div class="bx panel"><ol><li>Which type has a signal that is assigned in an <code>always</code> block? (<b>reg</b>)</li><li>Which assignment is used for flip-flops? (<b>non-blocking, &lt;=</b>)</li><li>x = 0, y = 1. What are x and y after <code>x &lt;= y; y &lt;= x;</code>? (<b>x = 1, y = 0</b>)</li><li>How many times does <code>for (i = 1; i &lt; 10; i = i + 2)</code> run? (<b>5</b>: i = 1, 3, 5, 7, 9)</li><li>Y = 1 is needed for S = 101 in mux8x1. Which input must be 1? (<b>I[5]</b>)</li><li>Which values does casex treat as don't care? (<b>x and z</b>)</li><li>What is the first port of a built-in gate? (<b>the output</b>)</li><li>How many half adders are used in ripple_adder4? (<b>8</b>)</li><li>A BCD counter shows 9. What does it show after 3 more pulses? (<b>2</b>)</li><li>Write the port connection by name for port clk and signal ck. (<b>.clk(ck)</b>)</li></ol></div>
+<h2 id="s12">5.12 Quick Revision</h2>
+<div class="bx panel"><p><b>Behavioral:</b> <code>always @(list)</code> with sequential statements; left side is <code>reg</code>; <code>initial</code> runs once.</p><p><b>Blocking =</b> one after the other (combinational). <b>Non-blocking &lt;=</b> all together (sequential).</p><p><b>if:</b> priority. <b>case:</b> compares one expression. <b>casez:</b> z is don't care, <b>casex:</b> x and z.</p><p><b>Loops:</b> for, while, repeat, forever.</p><p><b>Missing else or default</b> in a combinational block makes an unwanted latch.</p><p><b>Structural:</b> gates and modules with connections; output first; by position or by name.</p><p><b>Ripple-carry adder:</b> 2 half adders + OR = full adder; 4 full adders in a chain = 4-bit adder.</p></div>
+<h2 id="s13">5.13 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>Write the highlights of behavioral description. Explain its structure with an example.</li><li>Compare blocking and non-blocking assignments with an example.</li><li>Explain the if, else-if and case statements with syntax and examples. What are casex and casez?</li><li>Explain the loop statements of Verilog with examples.</li><li>Write a behavioral description of a 2:1 multiplexer with if-else and with case.</li><li>Write behavioral descriptions of 4:1 and 8:1 multiplexers.</li><li>Write a behavioral description of a D latch, a D flip-flop and a JK flip-flop.</li><li>Write Verilog programs for a 4-bit up/down counter and a BCD counter.</li><li>Write a Verilog program for a 4-bit ALU with eight operations.</li><li>Write the highlights of structural description. Explain its organization and the built-in gates.</li><li>Write a structural description of a full adder with two half adders and of a 4-bit ripple carry adder.</li><li>Compare data flow, behavioral and structural descriptions.</li><li>Write a Verilog program that turns a stepper motor in both directions.</li></ol></div>

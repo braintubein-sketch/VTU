@@ -1,0 +1,450 @@
+<h2 id="s1">5.1 Structures</h2>
+<p>An array can store many items of one type. But the record of a student has a roll number (integer), a name (string) and marks (real number). A <b>structure</b> keeps such different items together.</p>
+<p>A <b>structure</b> is a user-defined data type that groups data items of <b>different types</b> under one name. Each item is called a <b>member</b> (field).</p>
+<div class="tw"><table><thead><tr><th>Array</th><th>Structure</th></tr></thead><tbody><tr><td>All the elements are of the same type</td><td>Members can be of different types</td></tr><tr><td>Derived data type</td><td>User-defined data type</td></tr><tr><td>Elements are reached by an index: <code>a[2]</code></td><td>Members are reached by name: <code>s.marks</code></td></tr><tr><td>It is only declared</td><td>It is first defined, and then variables are declared</td></tr></tbody></table></div>
+<p><b>Defining a structure</b></p>
+<pre>struct tag_name
+{
+    data_type member1;
+    data_type member2;
+    ...
+};                               /* the semicolon is necessary */</pre>
+<p>The definition only describes a <b>template</b>. It does not occupy any memory.</p>
+<p><b>Declaring structure variables</b></p>
+<pre>struct student s1, s2;           /* after the definition */</pre>
+<p>Variables may also be declared together with the definition, between <code>}</code> and <code>;</code>.</p>
+<figure><svg viewBox="0 0 493.3 83.6" role="img" aria-label="Structure variable s1 of type struct student in memory" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M92.9 53.4L157.6 53.4L157.6 31.2L92.9 31.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="120.2" y="45.3" font-size="8" fill="#1d1d1f">21</text><path d="M157.6 53.4L349.8 53.4L349.8 31.2L157.6 31.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="244" y="45.3" font-size="8" fill="#1d1d1f">Asha</text><path d="M349.8 53.4L414.5 53.4L414.5 31.2L349.8 31.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="373.1" y="45.3" font-size="8" fill="#1d1d1f">88.5</text><text x="118.4" y="26.1" font-size="7.4" fill="#1d1d1f" font-weight="700">roll</text><text x="242.2" y="26.1" font-size="7.4" fill="#1d1d1f" font-weight="700">name</text><text x="369.3" y="26.1" font-size="7.4" fill="#1d1d1f" font-weight="700">marks</text><text x="112.6" y="62.6" font-size="6.8" fill="#1d1d1f">4 bytes</text><text x="238.9" y="62.6" font-size="6.8" fill="#1d1d1f">20 bytes</text><text x="369.6" y="62.6" font-size="6.8" fill="#1d1d1f">4 bytes</text><text x="74.9" y="45.4" font-size="7.6" fill="#1d1d1f" font-weight="700">s1</text></svg><figcaption>Figure 5.1 Structure variable s1 of type struct student in memory</figcaption></figure>
+<p><b>Accessing the members</b></p>
+<p>The <b>dot operator</b> (<code>.</code>) links a variable with its member: <code>s1.roll = 21;</code> or <code>scanf("%f", &amp;s1.marks);</code>.</p>
+<p><b>Initialization</b></p>
+<p>The values are given in braces, in the order of the members: <code>struct student s1 = {21, "Asha", 88.5};</code>. Members that are not given a value become zero.</p>
+<pre>#include &lt;stdio.h&gt;
+struct student
+{
+    int roll;
+    char name[20];
+    float marks;
+};
+
+int main()
+{
+    struct student s1 = {21, "Asha", 88.5}, s2;
+    printf("Enter roll number, name and marks: ");
+    scanf("%d %s %f", &amp;s2.roll, s2.name, &amp;s2.marks);
+    printf("%d %s %.1f\n", s1.roll, s1.name, s1.marks);
+    printf("%d %s %.1f\n", s2.roll, s2.name, s2.marks);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter roll number, name and marks: 34 Kiran 76.5
+21 Asha 88.5
+34 Kiran 76.5</pre>
+<h3>5.1.1 Short name with typedef</h3>
+<p><code>typedef</code> gives a new name to a type, so that the word <code>struct</code> need not be written every time.</p>
+<pre>typedef struct
+{
+    int day, month, year;
+} DATE;
+
+DATE d1 = {15, 8, 1947};</pre>
+<h3>5.1.2 Size of a structure and slack bytes</h3>
+<p>The compiler may leave some bytes unused between the members, so that each member begins at an address that the processor can read quickly. These are the <b>slack bytes</b>. So the size of a structure can be more than the sum of the sizes of its members.</p>
+<figure><svg viewBox="0 0 493.3 83" role="img" aria-label="struct item in memory: 1 byte + 3 slack bytes + 4 bytes" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M84.8 52.8L125.3 52.8L125.3 30.6L84.8 30.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="102.3" y="44.6" font-size="8" fill="#1d1d1f">B</text><text x="94.2" y="61.9" font-size="6.8" fill="#1d1d1f">byte 0</text><path d="M125.3 52.8L165.7 52.8L165.7 30.6L125.3 30.6Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="134.6" y="61.9" font-size="6.8" fill="#1d1d1f">byte 1</text><path d="M165.7 52.8L206.2 52.8L206.2 30.6L165.7 30.6Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="175.1" y="61.9" font-size="6.8" fill="#1d1d1f">byte 2</text><path d="M206.2 52.8L246.6 52.8L246.6 30.6L206.2 30.6Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="215.6" y="61.9" font-size="6.8" fill="#1d1d1f">byte 3</text><path d="M246.6 52.8L287.1 52.8L287.1 30.6L246.6 30.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="256" y="61.9" font-size="6.8" fill="#1d1d1f">byte 4</text><path d="M287.1 52.8L327.6 52.8L327.6 30.6L287.1 30.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="296.5" y="61.9" font-size="6.8" fill="#1d1d1f">byte 5</text><path d="M327.6 52.8L368 52.8L368 30.6L327.6 30.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="336.9" y="61.9" font-size="6.8" fill="#1d1d1f">byte 6</text><path d="M368 52.8L408.5 52.8L408.5 30.6L368 30.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="377.4" y="61.9" font-size="6.8" fill="#1d1d1f">byte 7</text><text x="95.3" y="26.1" font-size="7.4" fill="#1d1d1f" font-weight="700">code</text><text x="165.3" y="26.1" font-size="7.4" fill="#1d1d1f">slack bytes</text><text x="305.5" y="26.1" font-size="7.4" fill="#1d1d1f" font-weight="700">stock = 40</text></svg><figcaption>Figure 5.2 struct item in memory: 1 byte + 3 slack bytes + 4 bytes</figcaption></figure>
+<div class="bx tip"><p class="bt">Example 1 (Size of a structure)</p><pre>#include &lt;stdio.h&gt;
+struct item
+{
+    char code;
+    int stock;
+};
+
+int main()
+{
+    struct item x = {'B', 40};
+    printf("%c %d\n", x.code, x.stock);
+    printf("char + int  = %d bytes\n", (int)(sizeof(char) + sizeof(int)));
+    printf("struct item = %d bytes\n", (int)sizeof(struct item));
+    return 0;
+}</pre><p><b>Output</b></p><pre>B 40
+char + int  = 5 bytes
+struct item = 8 bytes</pre><p>Three slack bytes follow the member code. The exact size depends on the compiler.</p></div>
+<div class="bx tip"><p class="bt">Example 2 (Add two times given in hours and minutes)</p><pre>#include &lt;stdio.h&gt;
+struct time
+{
+    int h, m;
+};
+
+int main()
+{
+    struct time a, b, c;
+    printf("Enter two times (hours minutes): ");
+    scanf("%d %d %d %d", &amp;a.h, &amp;a.m, &amp;b.h, &amp;b.m);
+    c.m = a.m + b.m;
+    c.h = a.h + b.h + c.m / 60;         /* 60 minutes make one more hour */
+    c.m = c.m % 60;
+    printf("Total = %d h %d min\n", c.h, c.m);
+    return 0;
+}</pre><p><b>Output</b></p><pre>Enter two times (hours minutes): 2 45 3 30
+Total = 6 h 15 min</pre><p>Check: 45 + 30 = 75 minutes = 1 h 15 min, and 2 + 3 + 1 = <b>6 h</b>.</p></div>
+<h2 id="s2">5.2 Copying and Comparing Structure Variables</h2>
+<p><b>Copying</b></p>
+<p>Two variables of the <b>same structure type</b> can be copied with the assignment operator:</p>
+<pre>s2 = s1;                         /* all the members are copied */</pre>
+<p>Every member is copied, even an array member such as a name. (A normal array cannot be copied like this.)</p>
+<p><b>Comparing</b></p>
+<p>C does <b>not</b> allow <code>s1 == s2</code> or <code>s1 != s2</code>. Two structure variables are compared <b>member by member</b>. The compiler may leave unused bytes (<b>slack bytes</b>) between members, and these bytes have no fixed value. So a direct comparison would not be reliable.</p>
+<ul><li>Numbers are compared with <code>==</code>.</li><li>Strings are compared with <code>strcmp</code>.</li></ul>
+<p><b>Operations on members</b></p>
+<p>A member can be used like any other variable of its type: <code>s1.marks = s1.marks + 5;</code>, <code>s1.roll++;</code>, <code>total = s1.marks + s2.marks;</code>.</p>
+<p><b>Program</b></p>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+struct book
+{
+    char title[20];
+    int pages;
+    float price;
+};
+
+int main()
+{
+    struct book b1 = {"C Basics", 320, 250.0}, b2, b3 = {"C Basics", 280, 250.0};
+    b2 = b1;                                          /* copy */
+    printf("b2: %s %d %.2f\n", b2.title, b2.pages, b2.price);
+
+    if (strcmp(b1.title, b2.title) == 0 &amp;&amp; b1.pages == b2.pages &amp;&amp; b1.price == b2.price)
+        printf("b1 and b2 are the same\n");
+    else
+        printf("b1 and b2 are different\n");
+
+    if (strcmp(b1.title, b3.title) == 0 &amp;&amp; b1.pages == b3.pages &amp;&amp; b1.price == b3.price)
+        printf("b1 and b3 are the same\n");
+    else
+        printf("b1 and b3 are different\n");
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>b2: C Basics 320 250.00
+b1 and b2 are the same
+b1 and b3 are different</pre>
+<p>b1 and b3 have the same title and price, but their pages differ, so they are different.</p>
+<h3>5.2.1 Lab program 10: employee with the higher salary</h3>
+<p><b>Design</b></p>
+<ul><li>A structure <code>employee</code> with the members id, name and salary.</li><li>Two variables <code>e1</code> and <code>e2</code>, read from the keyboard.</li><li>A third variable <code>high</code>, which gets a copy of the record with the higher salary.</li></ul>
+<p><b>Algorithm</b></p>
+<ol><li>Define the structure employee.</li><li>Read the records of e1 and e2.</li><li>If e1.salary is greater than or equal to e2.salary, copy e1 into high. Otherwise copy e2 into high.</li><li>Display the members of high.</li></ol>
+<p><b>Program</b></p>
+<pre>#include &lt;stdio.h&gt;
+struct employee
+{
+    int id;
+    char name[20];
+    float salary;
+};
+
+int main()
+{
+    struct employee e1, e2, high;
+    printf("Enter id, name and salary of employee 1: ");
+    scanf("%d %s %f", &amp;e1.id, e1.name, &amp;e1.salary);
+    printf("Enter id, name and salary of employee 2: ");
+    scanf("%d %s %f", &amp;e2.id, e2.name, &amp;e2.salary);
+
+    if (e1.salary &gt;= e2.salary)
+        high = e1;                       /* the whole record is copied */
+    else
+        high = e2;
+
+    printf("\nEmployee with the higher salary\n");
+    printf("Id     : %d\n", high.id);
+    printf("Name   : %s\n", high.name);
+    printf("Salary : %.2f\n", high.salary);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter id, name and salary of employee 1: 101 Ravi 42000
+Enter id, name and salary of employee 2: 102 Meena 56500
+
+Employee with the higher salary
+Id     : 102
+Name   : Meena
+Salary : 56500.00</pre>
+<p><b>Working:</b> 42000 &gt;= 56500 is false, so e2 is copied into high, and the record of Meena is displayed. If the two salaries are equal, the first record is displayed.</p>
+<h2 id="s3">5.3 Array of Structures</h2>
+<p>An array in which every element is a structure is called an <b>array of structures</b>. It is used to store the records of many persons or things of the same kind.</p>
+<pre>struct book
+{
+    char title[30], author[20];
+    int copies;
+};
+struct book b[3];</pre>
+<p><code>b[0]</code>, <code>b[1]</code> and <code>b[2]</code> are three structure variables. The members of the element i are <code>b[i].title</code>, <code>b[i].author</code> and <code>b[i].copies</code>.</p>
+<figure><svg viewBox="0 0 493.3 112" role="img" aria-label="The array of structures b as a table: one row for each book" font-family="Verdana,DejaVu Sans,sans-serif"><text x="157.4" y="26.1" font-size="7.4" fill="#1d1d1f" font-weight="700">title</text><text x="263.2" y="26.1" font-size="7.4" fill="#1d1d1f" font-weight="700">author</text><text x="354.8" y="26.1" font-size="7.4" fill="#1d1d1f" font-weight="700">copies</text><path d="M110.1 50.4L221.4 50.4L221.4 30.2L110.1 30.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="141.4" y="42.9" font-size="7.2" fill="#1d1d1f">Programming</text><path d="M221.4 50.4L332.6 50.4L332.6 30.2L221.4 30.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="251.2" y="42.9" font-size="7.2" fill="#1d1d1f">Balagurusamy</text><path d="M332.6 50.4L403.4 50.4L403.4 30.2L332.6 30.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="365.7" y="42.9" font-size="7.2" fill="#1d1d1f">4</text><text x="84.5" y="42.8" font-size="7.4" fill="#1d1d1f" font-weight="700">b[0]</text><path d="M110.1 70.6L221.4 70.6L221.4 50.4L110.1 50.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="152.5" y="63.2" font-size="7.2" fill="#1d1d1f">Physics</text><path d="M221.4 70.6L332.6 70.6L332.6 50.4L221.4 50.4Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="255.7" y="63.2" font-size="7.2" fill="#1d1d1f">Avadhanulu</text><path d="M332.6 70.6L403.4 70.6L403.4 50.4L332.6 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="365.7" y="63.2" font-size="7.2" fill="#1d1d1f">0</text><text x="84.5" y="63.1" font-size="7.4" fill="#1d1d1f" font-weight="700">b[1]</text><path d="M110.1 90.9L221.4 90.9L221.4 70.6L110.1 70.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="150.8" y="83.4" font-size="7.2" fill="#1d1d1f">Drawing</text><path d="M221.4 90.9L332.6 90.9L332.6 70.6L221.4 70.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="267.2" y="83.4" font-size="7.2" fill="#1d1d1f">Bhatt</text><path d="M332.6 90.9L403.4 90.9L403.4 70.6L332.6 70.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="365.7" y="83.4" font-size="7.2" fill="#1d1d1f">2</text><text x="84.5" y="83.3" font-size="7.4" fill="#1d1d1f" font-weight="700">b[2]</text></svg><figcaption>Figure 5.3 The array of structures b as a table: one row for each book</figcaption></figure>
+<p><b>Lab program 14: is the book available?</b></p>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+struct book
+{
+    char title[30], author[20];
+    int copies;
+};
+
+int main()
+{
+    struct book b[50];
+    char key[30];
+    int n, i, found = 0;
+    printf("Number of books: ");
+    scanf("%d", &amp;n);
+    for (i = 0; i &lt; n; i++)
+    {
+        printf("Title, author and copies of book %d: ", i + 1);
+        scanf("%s %s %d", b[i].title, b[i].author, &amp;b[i].copies);
+    }
+    printf("Which title do you want? ");
+    scanf("%s", key);
+    for (i = 0; i &lt; n; i++)
+    {
+        if (strcmp(b[i].title, key) == 0 &amp;&amp; b[i].copies &gt; 0)
+        {
+            found = 1;
+            printf("Available: %s by %s, %d copies\n", b[i].title, b[i].author, b[i].copies);
+            break;
+        }
+    }
+    if (!found)
+        printf("%s is not available\n", key);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Number of books: 3
+Title, author and copies of book 1: Programming Balagurusamy 4
+Title, author and copies of book 2: Physics Avadhanulu 0
+Title, author and copies of book 3: Drawing Bhatt 2
+Which title do you want? Drawing
+Available: Drawing by Bhatt, 2 copies</pre>
+<p>It is a <b>linear search</b> on the member title. If the user asks for Physics, the result is "Physics is not available", because no copy is left.</p>
+<div class="bx tip"><p class="bt">Example 3 (Average, and the record with the highest value)</p><pre>#include &lt;stdio.h&gt;
+struct city
+{
+    char name[15];
+    float rain;                  /* rainfall in mm */
+};
+
+int main()
+{
+    struct city c[4] = {{"Agumbe", 7620}, {"Mysuru", 785},
+                        {"Bengaluru", 970}, {"Mangaluru", 3480}};
+    int i, max = 0;
+    float sum = 0;
+    for (i = 0; i &lt; 4; i++)
+    {
+        sum = sum + c[i].rain;
+        if (c[i].rain &gt; c[max].rain)
+            max = i;             /* remember the index, not the value */
+    }
+    printf("Average = %.2f mm\n", sum / 4);
+    printf("Highest = %s, %.0f mm\n", c[max].name, c[max].rain);
+    return 0;
+}</pre><p><b>Output</b></p><pre>Average = 3213.75 mm
+Highest = Agumbe, 7620 mm</pre><p>The index of the largest record is stored, so its name can be printed too. (The rainfall values are only an example.)</p></div>
+<h2 id="s4">5.4 Arrays within Structures</h2>
+<p>A structure can have an <b>array as a member</b>. A character array for a name is the simplest case. An array of numbers can be a member too.</p>
+<pre>struct marks
+{
+    char name[20];
+    int sub[3];                  /* array inside the structure */
+    int total;
+};
+struct marks s[2];</pre>
+<ul><li><code>s[0].sub[2]</code> is the mark of the <b>first student</b> in the <b>third subject</b>.</li><li>The subscript after the variable selects the student. The subscript after the member selects the subject.</li></ul>
+<p><b>Program</b></p>
+<pre>#include &lt;stdio.h&gt;
+struct marks
+{
+    char name[20];
+    int sub[3];
+    int total;
+};
+
+int main()
+{
+    struct marks s[2];
+    int i, j;
+    for (i = 0; i &lt; 2; i++)
+    {
+        printf("Name and three marks of student %d: ", i + 1);
+        scanf("%s", s[i].name);
+        s[i].total = 0;
+        for (j = 0; j &lt; 3; j++)
+        {
+            scanf("%d", &amp;s[i].sub[j]);
+            s[i].total = s[i].total + s[i].sub[j];
+        }
+    }
+    printf("\n%-10s %5s %8s\n", "Name", "Total", "Average");
+    for (i = 0; i &lt; 2; i++)
+        printf("%-10s %5d %8.2f\n", s[i].name, s[i].total, s[i].total / 3.0);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Name and three marks of student 1: Asha 78 85 92
+Name and three marks of student 2: Kiran 66 71 59
+
+Name       Total  Average
+Asha         255    85.00
+Kiran        196    65.33</pre>
+<p>Check: 78 + 85 + 92 = <b>255</b> and 66 + 71 + 59 = <b>196</b>.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Array of structures</th><th>Array within a structure</th></tr></thead><tbody><tr><td>Meaning</td><td>Many records of the same kind</td><td>One record that has a list inside it</td></tr><tr><td>Declaration</td><td><code>struct marks s[2];</code></td><td><code>int sub[3];</code> as a member</td></tr><tr><td>Access</td><td><code>s[1].total</code></td><td><code>s1.sub[2]</code></td></tr></tbody></table></div>
+<p>Both can be used together: <code>s[1].sub[2]</code> is the mark of the <b>second</b> student in the <b>third</b> subject.</p>
+<h2 id="s5">5.5 Understanding Pointers</h2>
+<p>The memory of a computer is a long row of bytes. Each byte has a number, which is its <b>address</b>. When a variable is declared, the compiler gives it a place in memory. So every variable has three things: a <b>name</b>, a <b>value</b> and an <b>address</b>.</p>
+<figure><svg viewBox="0 0 493.3 117" role="img" aria-label="Variables in memory (the addresses are an example)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M57 79.1L132.8 79.1L132.8 54.9L57 54.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="89.8" y="69.9" font-size="8" fill="#1d1d1f">12</text><text x="92.3" y="51.4" font-size="7.8" fill="#1d1d1f" font-weight="700">x</text><text x="86" y="93.9" font-size="7" fill="#1d1d1f" font-style="italic">4000</text><path d="M132.8 79.1L208.7 79.1L208.7 54.9L132.8 54.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="165.7" y="69.9" font-size="8" fill="#1d1d1f">30</text><text x="168.2" y="51.4" font-size="7.8" fill="#1d1d1f" font-weight="700">y</text><text x="161.9" y="93.9" font-size="7" fill="#1d1d1f" font-style="italic">4004</text><path d="M208.7 79.1L284.6 79.1L284.6 54.9L208.7 54.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="237.7" y="93.9" font-size="7" fill="#1d1d1f" font-style="italic">4008</text><path d="M284.6 79.1L360.4 79.1L360.4 54.9L284.6 54.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="313.6" y="93.9" font-size="7" fill="#1d1d1f" font-style="italic">4012</text><path d="M360.4 79.1L436.3 79.1L436.3 54.9L360.4 54.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="388.2" y="69.9" font-size="8" fill="#1d1d1f">4000</text><text x="395.6" y="51.4" font-size="7.8" fill="#1d1d1f" font-weight="700">p</text><text x="389.5" y="93.9" font-size="7" fill="#1d1d1f" font-style="italic">4016</text><text x="29.5" y="72.2" font-size="7" fill="#1d1d1f">value</text><text x="28.8" y="54" font-size="7" fill="#1d1d1f">name</text><text x="21" y="95.9" font-size="7" fill="#1d1d1f" font-style="italic">address</text><path d="M410.5 53.9L410.5 30.6L80.8 30.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M80.8 30.6L80.8 52.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M80.8 52.8L82.3 49.2L79.2 49.2Z" fill="#1f3a5f"/><text x="177.6" y="26.1" font-size="7" fill="#1d1d1f">p has the address of x, so p points to x</text></svg><figcaption>Figure 5.4 Variables in memory (the addresses are an example)</figcaption></figure>
+<p>A <b>pointer</b> is a variable that stores the <b>memory address</b> of another variable.</p>
+<p>Every variable is stored in some memory location, and each location has an address. In the figure the variable <code>stock</code> has the value 85 and the address 6420. The pointer <code>p</code> has the value 6420, so <code>p</code> <b>points to</b> <code>stock</code>.</p>
+<figure><svg viewBox="0 0 493.3 82.6" role="img" aria-label="The pointer p holds the address of stock" font-family="Verdana,DejaVu Sans,sans-serif"><text x="142.8" y="26.1" font-size="7.6" fill="#1d1d1f" font-weight="700">p</text><path d="M110.1 52.4L180.9 52.4L180.9 32.2L110.1 32.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="135.3" y="45.3" font-size="8" fill="#1d1d1f">6420</text><text x="122.4" y="61.5" font-size="6.8" fill="#1d1d1f" font-style="italic">address 6880</text><path d="M180.9 42.3L306.3 42.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M306.3 42.3L302.6 40.8L302.6 43.9Z" fill="#1f3a5f"/><text x="229.2" y="37.3" font-size="7" fill="#1d1d1f">points to</text><text x="331.3" y="26.1" font-size="7.6" fill="#1d1d1f" font-weight="700">stock</text><path d="M307.3 52.4L378.1 52.4L378.1 32.2L307.3 32.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="337.6" y="45.3" font-size="8" fill="#1d1d1f">85</text><text x="319.6" y="61.5" font-size="6.8" fill="#1d1d1f" font-style="italic">address 6420</text></svg><figcaption>Figure 5.5 The pointer p holds the address of stock</figcaption></figure>
+<p><b>Accessing the address of a variable</b></p>
+<p>The <b>address operator</b> <code>&amp;</code> gives the address: <code>p = &amp;stock;</code>. It can be used only with a variable or an array element, not with a constant or an expression.</p>
+<p><b>Declaring a pointer</b></p>
+<pre>data_type *pointer_name;
+int *p;                          /* p can point to an int */
+float *x;                        /* x can point to a float */</pre>
+<p>The <code>*</code> tells that the variable is a pointer. The data type is the type of the variable it points to.</p>
+<p><b>Initializing a pointer</b></p>
+<pre>int stock = 85;
+int *p;
+p = &amp;stock;                   /* or: int *p = &amp;stock; */</pre>
+<ul><li>The types must agree: an <code>int</code> pointer must be given the address of an <code>int</code> variable.</li><li>A pointer that is not initialized has an unknown address and must not be used. <code>p = NULL;</code> makes it point to nothing.</li></ul>
+<p><b>Accessing a variable through its pointer</b></p>
+<p>The <b>indirection operator</b> <code>*</code> gives the value stored at the address: <code>n = *p;</code> is the same as <code>n = stock;</code>. Similarly <code>*p = 200;</code> changes stock to 200.</p>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int stock = 85, n;
+    int *p = &amp;stock;
+    n = *p;                                  /* value at the address in p */
+    printf("n = %d\n", n);
+    *p = 200;                                /* changes stock */
+    printf("stock = %d\n", stock);
+    if (p == &amp;stock)
+        printf("p holds the address of stock\n");
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>n = 85
+stock = 200
+p holds the address of stock</pre>
+<p>An address is printed with the format <code>%p</code>. It may be different each time the program is run.</p>
+<p><b>Advantages of pointers</b></p>
+<ul><li>A function can return more than one value and can change the variables of the calling function.</li><li>Arrays and strings are handled more efficiently.</li><li>Memory can be allocated while the program is running (dynamic memory).</li><li>They are needed for linked lists, trees and other data structures.</li><li>They reduce the length and the execution time of a program.</li></ul>
+<h3>5.5.1 The operators &amp; and *</h3>
+<div class="tw"><table><thead><tr><th>Expression</th><th>Meaning</th><th>Value in the figure of memory</th></tr></thead><tbody><tr><td><code>x</code></td><td>Value of x</td><td>12</td></tr><tr><td><code>&amp;x</code></td><td>Address of x</td><td>4000</td></tr><tr><td><code>p</code></td><td>Value of p, that is, the address of x</td><td>4000</td></tr><tr><td><code>*p</code></td><td>Value at the address 4000</td><td>12</td></tr><tr><td><code>&amp;p</code></td><td>Address of p itself</td><td>4016</td></tr><tr><td><code>*&amp;x</code></td><td>The same as x</td><td>12</td></tr></tbody></table></div>
+<p><code>&amp;</code> and <code>*</code> are opposite to each other: one goes from the variable to its address, and the other goes from the address to the variable.</p>
+<div class="bx tip"><p class="bt">Example 4 (Trace of a program with two pointers)</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int x = 12, y = 30;
+    int *p = &amp;x, *q = &amp;y;
+    *p = *p + 5;                 /* x = 17 */
+    printf("x = %d, y = %d\n", x, y);
+    *q = *p * 2;                 /* y = 34 */
+    printf("x = %d, y = %d\n", x, y);
+    q = p;                       /* now q also points to x */
+    *q = 50;                     /* x = 50, y is not changed */
+    printf("x = %d, y = %d\n", x, y);
+    printf("%d\n", p == q);      /* both have the same address */
+    return 0;
+}</pre><p><b>Output</b></p><pre>x = 17, y = 30
+x = 17, y = 34
+x = 50, y = 34
+1</pre><p><code>*q = *p</code> copies a <b>value</b>. <code>q = p</code> copies an <b>address</b>, so both the pointers point to the same variable.</p></div>
+<div class="bx tip"><p class="bt">Example 5 (Pointers in expressions)</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a = 12, b = 4, s;
+    int *p = &amp;a, *q = &amp;b;
+    printf("%d\n", *p * *q - 6);
+    printf("%d\n", 4 * - *q / *p + 10);
+    s = *p / *q;
+    printf("%d\n", s);
+    *q = *q + 3;
+    (*p)++;
+    printf("a = %d, b = %d\n", a, b);
+    return 0;
+}</pre><p><b>Output</b></p><pre>42
+9
+3
+a = 13, b = 7</pre><ul><li><code>*p * *q - 6</code> is 12 × 4 − 6 = 42.</li><li><code>4 * - *q / *p + 10</code> is 4 × (−4)/12 + 10 = −16/12 + 10 = −1 + 10 = 9.</li><li>A blank is needed in <code>*p / *q</code>, because <code>/*</code> would begin a comment.</li><li>The brackets in <code>(*p)++</code> are necessary. <code>*p++</code> moves the pointer, not the value.</li></ul></div>
+<h2 id="s6">5.6 Programs with Pointers</h2>
+<p><b>Lab program 11: addition using pointers</b></p>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a, b, sum;
+    int *p = &amp;a, *q = &amp;b;                /* p points to a, q points to b */
+    printf("Enter two numbers: ");
+    scanf("%d %d", p, q);                /* p and q are already addresses */
+    sum = *p + *q;
+    printf("Sum = %d\n", sum);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter two numbers: 25 17
+Sum = 42</pre>
+<p><code>*p</code> is the value of a and <code>*q</code> is the value of b, so <code>*p + *q</code> is a + b.</p>
+<p><b>Call by reference</b></p>
+<p>When the <b>addresses</b> of the variables are passed to a function, the formal parameters must be pointers. The function then works on the original variables, not on copies. So the changes remain after the function ends.</p>
+<figure><svg viewBox="0 0 493.3 148.4" role="img" aria-label="Call by reference: x and y point to a and b, so the originals are exchanged" font-family="Verdana,DejaVu Sans,sans-serif"><text x="84.1" y="26.1" font-size="7.8" fill="#1d1d1f" font-weight="700">Before the exchange</text><text x="72.1" y="44.3" font-size="7.6" fill="#1d1d1f" font-weight="700">a</text><path d="M39.3 70.6L110.1 70.6L110.1 50.4L39.3 50.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="69.6" y="63.5" font-size="8" fill="#1d1d1f">25</text><text x="181.3" y="44.3" font-size="7.6" fill="#1d1d1f" font-weight="700">b</text><path d="M148.5 70.6L219.3 70.6L219.3 50.4L148.5 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="178.8" y="63.5" font-size="8" fill="#1d1d1f">17</text><path d="M39.3 118.2L110.1 118.2L110.1 100L39.3 100Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="52.5" y="111.7" font-size="7.2" fill="#1d1d1f">address of a</text><path d="M148.5 118.2L219.3 118.2L219.3 100L148.5 100Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="161.6" y="111.7" font-size="7.2" fill="#1d1d1f">address of b</text><text x="72.1" y="127.3" font-size="7.6" fill="#1d1d1f" font-weight="700">x</text><text x="181.5" y="127.3" font-size="7.6" fill="#1d1d1f" font-weight="700">y</text><path d="M74.7 100L74.7 71.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M74.7 71.1L73.1 74.8L76.2 74.8Z" fill="#1f3a5f"/><path d="M183.9 100L183.9 71.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M183.9 71.1L182.4 74.8L185.5 74.8Z" fill="#1f3a5f"/><text x="322.2" y="26.1" font-size="7.8" fill="#1d1d1f" font-weight="700">After the exchange</text><text x="306.8" y="44.3" font-size="7.6" fill="#1d1d1f" font-weight="700">a</text><path d="M273.9 70.6L344.8 70.6L344.8 50.4L273.9 50.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="304.3" y="63.5" font-size="8" fill="#1d1d1f">17</text><text x="415.9" y="44.3" font-size="7.6" fill="#1d1d1f" font-weight="700">b</text><path d="M383.2 70.6L454 70.6L454 50.4L383.2 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="413.5" y="63.5" font-size="8" fill="#1d1d1f">25</text><path d="M273.9 118.2L344.8 118.2L344.8 100L273.9 100Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="287.1" y="111.7" font-size="7.2" fill="#1d1d1f">address of a</text><path d="M383.2 118.2L454 118.2L454 100L383.2 100Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="396.3" y="111.7" font-size="7.2" fill="#1d1d1f">address of b</text><text x="306.8" y="127.3" font-size="7.6" fill="#1d1d1f" font-weight="700">x</text><text x="416.1" y="127.3" font-size="7.6" fill="#1d1d1f" font-weight="700">y</text><path d="M309.3 100L309.3 71.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M309.3 71.1L307.8 74.8L310.9 74.8Z" fill="#1f3a5f"/><path d="M418.6 100L418.6 71.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M418.6 71.1L417 74.8L420.1 74.8Z" fill="#1f3a5f"/></svg><figcaption>Figure 5.6 Call by reference: x and y point to a and b, so the originals are exchanged</figcaption></figure>
+<pre>#include &lt;stdio.h&gt;
+void exchange(int *x, int *y);
+
+int main()
+{
+    int a, b;
+    printf("Enter a and b: ");
+    scanf("%d %d", &amp;a, &amp;b);
+    exchange(&amp;a, &amp;b);                    /* addresses are passed */
+    printf("After exchange: a = %d, b = %d\n", a, b);
+    return 0;
+}
+
+void exchange(int *x, int *y)
+{
+    int temp;
+    temp = *x;                           /* temp = a */
+    *x = *y;                             /* a = b    */
+    *y = temp;                           /* b = temp */
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter a and b: 25 17
+After exchange: a = 17, b = 25</pre>
+<div class="tw"><table><thead><tr><th>Call by value</th><th>Call by reference</th></tr></thead><tbody><tr><td>Values are passed</td><td>Addresses are passed</td></tr><tr><td>The function works on copies</td><td>The function works on the original variables</td></tr><tr><td>Actual parameters do not change</td><td>Actual parameters can change</td></tr><tr><td><code>exchange(a, b)</code> has no effect in main</td><td><code>exchange(&amp;a, &amp;b)</code> exchanges a and b</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example 6 (One function, two results)</p><p>A return statement sends back only one value. With pointers, a function can send back as many as are needed.</p><pre>#include &lt;stdio.h&gt;
+void divide(int a, int b, int *q, int *r);
+
+int main()
+{
+    int a, b, quo, rem;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &amp;a, &amp;b);
+    divide(a, b, &amp;quo, &amp;rem);
+    printf("Quotient = %d, remainder = %d\n", quo, rem);
+    return 0;
+}
+
+void divide(int a, int b, int *q, int *r)
+{
+    *q = a / b;                  /* stored in quo */
+    *r = a % b;                  /* stored in rem */
+}</pre><p><b>Output</b></p><pre>Enter two numbers: 17 5
+Quotient = 3, remainder = 2</pre></div>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>Leaving out the semicolon after the closing brace of a structure definition.</li><li>Giving a value to a member inside the definition.</li><li>Writing <code>student.roll</code> with the tag name. The dot needs a variable: <code>s1.roll</code>.</li><li>Comparing two structure variables with <code>==</code>.</li><li>Writing <code>&amp;s1.name</code> with <code>%s</code> in scanf. Only <code>s1.name</code> is needed for a string.</li><li>Using a pointer that has not been given an address.</li><li>Giving the address of a float to an int pointer.</li><li>Writing <code>p = 200;</code> in place of <code>*p = 200;</code>.</li><li>Calling <code>exchange(a, b)</code> where addresses are needed: <code>exchange(&amp;a, &amp;b)</code>.</li></ul></div>
+<h2 id="s7">5.7 Practice (with answers)</h2>
+<div class="bx panel"><ol><li>How many members can be reached with <code>struct marks s[2];</code>, where the members are name, sub[3] and total? Count each subject separately. (<b>2 × 5 = 10</b>)</li><li>Write the statement that reads the second subject of the first student. (<b><code>scanf("%d", &amp;s[0].sub[1]);</code></b>)</li><li><code>int x = 8, *p = &amp;x; *p = *p * 3;</code> What is x? (<b>24</b>)</li><li><code>int a = 5, b = 9, *p = &amp;a, *q = &amp;b; p = q; *p = 1;</code> Find a and b. (<b>a = 5, b = 1</b>)</li><li>x is stored at 5000 and has the value 75, and <code>p = &amp;x</code>. Find <code>p</code>, <code>*p</code> and <code>&amp;x</code>. (<b>5000, 75, 5000</b>)</li><li>Two times are 4 h 50 min and 1 h 25 min. Find their sum. (<b>6 h 15 min</b>)</li><li>Is <code>s2 = s1;</code> allowed for two structure variables of the same type? (<b>Yes</b>)</li></ol></div>
+<h2 id="s8">Quick Revision</h2>
+<div class="bx panel"><ul><li><b>Structure:</b> different types under one name. Define, declare, and use the dot operator.</li><li><b>Initialization:</b> values in braces, in the order of the members.</li><li><b>Copy</b> with <code>=</code>; <b>compare</b> member by member, with <code>strcmp</code> for strings.</li><li><b>Array of structures:</b> <code>b[i].title</code>. <b>Array in a structure:</b> <code>s1.sub[j]</code>.</li><li><b>Slack bytes</b> make a structure larger than the sum of its members.</li><li><b>Pointer:</b> a variable that stores an address. <code>&amp;</code> gives the address, <code>*</code> gives the value at it.</li><li><b>Declare</b> <code>int *p;</code>, <b>initialize</b> <code>p = &amp;x;</code>, <b>use</b> <code>*p</code>.</li><li><b>Call by reference:</b> addresses are passed, so the original variables change.</li></ul></div>
+<h2 id="s9">5.8 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>What is a structure? How is it different from an array?</li><li>Explain how a structure is defined, declared, initialized and accessed.</li><li>Explain how structure variables are copied and compared.</li><li>Write a C program to display the record of the employee with the higher salary among two employees.</li><li>Explain the array of structures. Write a program to check whether a book is available.</li><li>Explain arrays within structures with a program.</li><li>What is a pointer? Explain the declaration and initialization of pointers.</li><li>Explain the operators <code>&amp;</code> and <code>*</code> with an example.</li><li>How is a variable accessed through its pointer? Explain with a program.</li><li>Write a C program to add two numbers using pointers.</li><li>Explain call by value and call by reference with programs.</li><li>List the advantages of pointers.</li></ol></div>

@@ -1,0 +1,408 @@
+<h2 id="s1">2.1 Strings in Java</h2>
+<p>A <b>string</b> is a sequence of characters. In Java a string is not an array of characters, as in C, but an <b>object of the class String</b>. This has advantages: the class offers many ready methods for comparing, searching, joining and changing text.</p>
+<p><b>Strings are immutable.</b> After a String object has been created, its characters cannot be changed. Each method that seems to change a string makes a <b>new</b> String object with the result; the old one stays as it is. A String <b>variable</b>, on the other hand, can refer to another object at any time.</p>
+<figure><svg viewBox="0 0 493.3 155" role="img" aria-label="A String object never changes: the variable refers to a new object" font-family="Verdana,DejaVu Sans,sans-serif"><text x="34.2" y="26.7" font-size="7.2" fill="#1d1d1f" font-weight="700">String s = "VTU";</text><text x="266.9" y="26.7" font-size="7.2" fill="#1d1d1f" font-weight="700">s = s.concat(" Belagavi");</text><text x="42.1" y="63.2" font-size="7.4" fill="#1d1d1f" font-weight="700">s</text><path d="M55.5 68.6L73.7 68.6L73.7 52.4L55.5 52.4Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M64.6 60.5L112.1 60.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M112.1 60.5L108.4 59L108.4 62.1Z" fill="#1f3a5f"/><path d="M198.1 60.5L197.9 59.2L197.2 58L196 56.8L194.4 55.6L192.4 54.5L190 53.3L187.2 52.4L184 51.5L180.6 50.7L176.8 50L172.9 49.4L168.8 49L164.4 48.7L160.1 48.5L155.6 48.4L151.2 48.5L146.8 48.7L142.5 49L138.3 49.4L134.4 50L130.6 50.7L127.2 51.5L124 52.4L121.2 53.3L118.8 54.5L116.8 55.6L115.2 56.8L114 58L113.3 59.2L113.1 60.5L113.3 61.8L114 63.1L115.2 64.3L116.8 65.5L118.8 66.6L121.2 67.7L124 68.6L127.2 69.5L130.6 70.3L134.4 71L138.3 71.7L142.5 72.1L146.8 72.4L151.2 72.6L155.6 72.7L160.1 72.6L164.4 72.4L168.8 72.1L172.9 71.7L176.8 71L180.6 70.3L184 69.5L187.2 68.6L190 67.7L192.4 66.6L194.4 65.5L196 64.3L197.2 63.1L197.9 61.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="142.9" y="66.2" font-size="7.4" fill="#1d1d1f" font-weight="700">"VTU"</text><text x="272.8" y="87.4" font-size="7.4" fill="#1d1d1f" font-weight="700">s</text><path d="M286.1 92.9L304.3 92.9L304.3 76.7L286.1 76.7Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M304.3 78.7L345.8 56.5" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M295.2 88.8L344.8 105" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M344.8 105L341.7 102.4L340.8 105.4Z" fill="#1f3a5f"/><path d="M442.9 52.4L442.6 51.1L441.9 49.9L440.5 48.7L438.7 47.5L436.4 46.4L433.6 45.3L430.4 44.3L426.8 43.4L422.8 42.6L418.6 41.9L414 41.3L409.3 40.9L404.4 40.6L399.4 40.4L394.3 40.3L389.3 40.4L384.2 40.6L379.3 40.9L374.6 41.3L370 41.9L365.8 42.6L361.8 43.4L358.2 44.3L355.1 45.3L352.2 46.4L349.9 47.5L348.1 48.7L346.8 49.9L346.1 51.1L345.8 52.4L346.1 53.8L346.8 55L348.1 56.2L349.9 57.4L352.2 58.5L355.1 59.6L358.2 60.5L361.8 61.4L365.8 62.2L370 63L374.6 63.6L379.3 64L384.2 64.3L389.3 64.5L394.3 64.6L399.4 64.5L404.4 64.3L409.3 64L414 63.6L418.6 63L422.8 62.2L426.8 61.4L430.4 60.5L433.6 59.6L436.4 58.5L438.7 57.4L440.5 56.2L441.9 55L442.6 53.8Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="381.6" y="58.1" font-size="7.4" fill="#1d1d1f" font-weight="700">"VTU"</text><path d="M442.9 109.1L442.6 107.8L441.9 106.5L440.5 105.3L438.7 104.1L436.4 103L433.6 101.9L430.4 101L426.8 100.1L422.8 99.3L418.6 98.6L414 98L409.3 97.5L404.4 97.2L399.4 97L394.3 96.9L389.3 97L384.2 97.2L379.3 97.5L374.6 98L370 98.6L365.8 99.3L361.8 100.1L358.2 101L355.1 101.9L352.2 103L349.9 104.1L348.1 105.3L346.8 106.5L346.1 107.8L345.8 109.1L346.1 110.4L346.8 111.6L348.1 112.8L349.9 114L352.2 115.1L355.1 116.3L358.2 117.2L361.8 118.1L365.8 118.9L370 119.6L374.6 120.2L379.3 120.6L384.2 120.9L389.3 121.1L394.3 121.2L399.4 121.1L404.4 120.9L409.3 120.6L414 120.2L418.6 119.6L422.8 118.9L426.8 118.1L430.4 117.2L433.6 116.3L436.4 115.1L438.7 114L440.5 112.8L441.9 111.6L442.6 110.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="362.6" y="114.7" font-size="7.4" fill="#1d1d1f" font-weight="700">"VTU Belagavi"</text><path d="M234.5 129.3L234.5 20.1" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><text x="347.5" y="76.3" font-size="6.4" fill="#1d1d1f" font-style="italic">the old object is not changed</text><text x="360" y="134" font-size="6.4" fill="#1d1d1f" font-style="italic">a new object is made</text></svg><figcaption>Figure 2.1 A String object never changes: the variable refers to a new object</figcaption></figure>
+<p><b>Reasons for immutable strings:</b></p>
+<ol><li>They can be implemented more efficiently than changeable ones.</li><li>Equal literals can <b>share</b> one object (string pool).</li><li>They are safe for several threads and as keys of a HashMap, because they can never change.</li><li>They are safe for file names, addresses and class names.</li></ol>
+<p>For text that must be changed often, Java has the classes <b>StringBuffer</b> and <b>StringBuilder</b>. All three classes are in the package <b>java.lang</b>, so no import is needed. They are declared <b>final</b>: no subclass can be made. They implement the interface <b>CharSequence</b>.</p>
+<figure><svg viewBox="0 0 493.3 153" role="img" aria-label="The three string classes and their common interface" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M191 40.3L302.3 40.3L302.3 20.1L191 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="217" y="32.9" font-size="7.4" fill="#1d1d1f" font-weight="700">CharSequence</text><text x="313.4" y="35.8" font-size="6.4" fill="#1d1d1f" font-style="italic">interface</text><path d="M246.6 40.3L246.6 52.4" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M94.9 52.4L398.4 52.4" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M94.9 52.4L94.9 70.6" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M42.3 94.9L147.5 94.9L147.5 70.6L42.3 70.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="81.9" y="85.5" font-size="7.6" fill="#1d1d1f" font-weight="700">String</text><text x="76.8" y="109.7" font-size="6.8" fill="#1d1d1f">immutable</text><path d="M246.6 52.4L246.6 70.6" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M194 94.9L299.2 94.9L299.2 70.6L194 70.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="220.4" y="85.5" font-size="7.6" fill="#1d1d1f" font-weight="700">StringBuffer</text><text x="205.1" y="109.7" font-size="6.8" fill="#1d1d1f">changeable, thread-safe</text><path d="M398.4 52.4L398.4 70.6" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M345.8 94.9L451 94.9L451 70.6L345.8 70.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="370.1" y="85.5" font-size="7.6" fill="#1d1d1f" font-weight="700">StringBuilder</text><text x="370.2" y="109.7" font-size="6.8" fill="#1d1d1f">changeable, fast</text><text x="189.8" y="131.9" font-size="6.6" fill="#1d1d1f" font-style="italic">all three: final classes in java.lang</text></svg><figcaption>Figure 2.2 The three string classes and their common interface</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Point</th><th>String</th><th>StringBuffer</th><th>StringBuilder</th></tr></thead><tbody><tr><td>Can be changed?</td><td>No (immutable)</td><td>Yes</td><td>Yes</td></tr><tr><td>Thread-safe?</td><td>Yes</td><td>Yes (synchronized)</td><td><b>No</b></td></tr><tr><td>Speed when text is changed</td><td>Slow</td><td>Medium</td><td><b>Fast</b></td></tr><tr><td>Since</td><td>JDK 1.0</td><td>JDK 1.0</td><td>JDK 5</td></tr><tr><td>Comparing the contents</td><td><code>equals()</code></td><td><code>compareTo()</code> (JDK 11)</td><td><code>compareTo()</code> (JDK 11)</td></tr></tbody></table></div>
+<h2 id="s2">2.2 The String Constructors</h2>
+<p>The class String has several constructors:</p>
+<div class="tw"><table><thead><tr><th>Constructor</th><th>Makes a string from</th></tr></thead><tbody><tr><td><code>String()</code></td><td>Nothing: the empty string</td></tr><tr><td><code>String(char[] chars)</code></td><td>All characters of the array</td></tr><tr><td><code>String(char[] chars, int start, int num)</code></td><td>num characters, beginning at index start</td></tr><tr><td><code>String(String s)</code></td><td>A copy of another string</td></tr><tr><td><code>String(byte[] a)</code>, <code>String(byte[] a, int start, int num)</code></td><td>Bytes, using the default character set</td></tr><tr><td><code>String(byte[] a, Charset cs)</code></td><td>Bytes, using the given character set</td></tr><tr><td><code>String(int[] codePoints, int start, int num)</code></td><td>Unicode code points</td></tr><tr><td><code>String(StringBuffer b)</code>, <code>String(StringBuilder b)</code></td><td>The contents of a buffer or builder</td></tr></tbody></table></div>
+<p><b>Why bytes?</b> Java stores characters as 16-bit Unicode, but files and networks often use 8-bit bytes (ASCII, UTF-8). The byte constructors convert the 8-bit values into characters.</p>
+<p><b>Copies are independent.</b> The contents of the array are copied. If the array is changed later, the string stays the same.</p>
+<p><b>Java program: the String constructors (laboratory program)</b></p>
+<pre>import java.nio.charset.StandardCharsets;
+
+public class StrCtor {
+    public static void main(String[] args) {
+        char[] c = {'B', 'e', 'n', 'g', 'a', 'l', 'u', 'r', 'u'};
+        byte[] ascii = {74, 97, 118, 97, 33};
+        int[] points = {0x56, 0x54, 0x55, 0x20, 0x1F393};      // VTU and a cap symbol
+
+        String s1 = new String();                    // empty string
+        String s2 = new String(c);                   // from a char array
+        String s3 = new String(c, 4, 5);             // 5 characters from index 4
+        String s4 = new String(s2);                  // copy of another string
+        String s5 = new String(ascii, StandardCharsets.US_ASCII);
+        String s6 = new String(ascii, 0, 4, StandardCharsets.US_ASCII);
+        String s7 = new String(points, 0, 3);        // from Unicode code points
+        String s8 = new String(new StringBuffer("buffer"));
+        String s9 = new String(new StringBuilder("builder"));
+
+        c[0] = 'X';                                  // the strings do not change
+        System.out.println("s1 [" + s1 + "] length " + s1.length());
+        System.out.println("s2 " + s2 + "\ns3 " + s3 + "\ns4 " + s4);
+        System.out.println("s5 " + s5 + "\ns6 " + s6 + "\ns7 " + s7);
+        System.out.println("s8 " + s8 + "\ns9 " + s9);
+        System.out.println("s2 == s4 " + (s2 == s4) + ", equals " + s2.equals(s4));
+        System.out.println("With the symbol: " + new String(points, 0, 5).length() + " char values, "
+            + new String(points, 0, 5).codePointCount(0, 6) + " code points");
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>s1 [] length 0
+s2 Bengaluru
+s3 aluru
+s4 Bengaluru
+s5 Java!
+s6 Java
+s7 VTU
+s8 buffer
+s9 builder
+s2 == s4 false, equals true
+With the symbol: 6 char values, 5 code points</pre>
+<div class="bx tip"><p class="bt">Example 1 (start and number)</p><p>char[] c = {'n','o','t','e','b','o','o','k'}; What is new String(c, 4, 4)? What happens with new String(c, 6, 4)?</p><p>From index 4 four characters: <b>book</b>. The second call needs the indexes 6 to 9, but the last index is 7: <b>StringIndexOutOfBoundsException</b>.</p></div>
+<h2 id="s3">2.3 String Length</h2>
+<p>The <b>length</b> of a string is the number of characters in it: <b><code>int length()</code></b>.</p>
+<p><code>"Udupi".length()</code> is 5; the empty string has length 0. Spaces are counted too. Note the difference: for an array, <code>length</code> is a <b>field</b> (<code>a.length</code>), for a string it is a <b>method</b> (<code>s.length()</code>).</p>
+<p>A character outside the basic Unicode range (for example an emoji) needs <b>two</b> char values. Then <code>length()</code> counts 2, while <code>codePointCount()</code> counts 1 (see the last line of the program above).</p>
+<h2 id="s4">2.4 Special String Operations</h2>
+<p>Strings are used so often that Java supports them directly in the language.</p>
+<h3>2.4.1 String literals</h3>
+<p>For every text in quotation marks, Java makes a String object automatically. So a literal can be used wherever a String object is allowed: <code>String s = "abc";</code> or even <code>"abc".length()</code>.</p>
+<p>Equal literals refer to the <b>same</b> object in the <b>string pool</b>. <code>new String("abc")</code> always makes a <b>new</b> object outside the pool. The method <code>intern()</code> returns the pool object with the same text.</p>
+<figure><svg viewBox="0 0 493.3 150.4" role="img" aria-label="String pool: a == b is true, a == c is false" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M211.2 92.9L403.4 92.9L403.4 20.1L211.2 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="219.3" y="34.8" font-size="6.6" fill="#1d1d1f" font-style="italic">string pool</text><path d="M350.8 60.5L350.6 59.1L349.9 57.8L348.7 56.5L347.1 55.2L345 54L342.5 52.8L339.7 51.7L336.5 50.7L332.9 49.9L329.1 49.1L325 48.5L320.8 48L316.3 47.7L311.9 47.5L307.3 47.4L302.8 47.5L298.3 47.7L293.9 48L289.6 48.5L285.6 49.1L281.7 49.9L278.2 50.7L275 51.7L272.1 52.8L269.7 54L267.6 55.2L266 56.5L264.7 57.8L264 59.1L263.8 60.5L264 61.9L264.7 63.3L266 64.6L267.6 65.9L269.7 67.1L272.1 68.2L275 69.3L278.2 70.3L281.7 71.1L285.6 72L289.6 72.6L293.9 73.1L298.3 73.4L302.8 73.6L307.3 73.7L311.9 73.6L316.3 73.4L320.8 73.1L325 72.6L329.1 72L332.9 71.1L336.5 70.3L339.7 69.3L342.5 68.2L345 67.1L347.1 65.9L348.7 64.6L349.9 63.3L350.6 61.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="295.4" y="66.2" font-size="7.6" fill="#1d1d1f" font-weight="700">"abc"</text><path d="M350.8 117.2L350.6 115.9L349.9 114.6L348.7 113.4L347.1 112.2L345 111.1L342.5 110L339.7 109.1L336.5 108.2L332.9 107.4L329.1 106.7L325 106L320.8 105.6L316.3 105.3L311.9 105.1L307.3 105L302.8 105.1L298.3 105.3L293.9 105.6L289.6 106L285.6 106.7L281.7 107.4L278.2 108.2L275 109.1L272.1 110L269.7 111.1L267.6 112.2L266 113.4L264.7 114.6L264 115.9L263.8 117.2L264 118.5L264.7 119.7L266 120.9L267.6 122.1L269.7 123.2L272.1 124.4L275 125.3L278.2 126.2L281.7 127L285.6 127.7L289.6 128.3L293.9 128.7L298.3 129L302.8 129.2L307.3 129.3L311.9 129.2L316.3 129L320.8 128.7L325 128.3L329.1 127.7L332.9 127L336.5 126.2L339.7 125.3L342.5 124.4L345 123.2L347.1 122.1L348.7 120.9L349.9 119.7L350.6 118.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="295.4" y="122.8" font-size="7.6" fill="#1d1d1f" font-weight="700">"abc"</text><text x="357.9" y="122.8" font-size="6.4" fill="#1d1d1f" font-style="italic">new object outside the pool</text><text x="34.2" y="43.9" font-size="7.2" fill="#1d1d1f" font-weight="700">a = "abc"</text><path d="M146.5 46.4L164.7 46.4L164.7 30.2L146.5 30.2Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="34.2" y="78.3" font-size="7.2" fill="#1d1d1f" font-weight="700">b = "abc"</text><path d="M146.5 80.8L164.7 80.8L164.7 64.6L146.5 64.6Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="34.2" y="122.8" font-size="7.2" fill="#1d1d1f" font-weight="700">c = new String("abc")</text><path d="M146.5 125.3L164.7 125.3L164.7 109.1L146.5 109.1Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M155.6 38.3L263.8 57.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M263.8 57.5L260.5 55.3L259.9 58.4Z" fill="#1f3a5f"/><path d="M155.6 72.7L263.8 63.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M263.8 63.6L260 62.3L260.3 65.4Z" fill="#1f3a5f"/><path d="M155.6 117.2L263.8 117.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M263.8 117.2L260.1 115.6L260.1 118.7Z" fill="#1f3a5f"/></svg><figcaption>Figure 2.3 String pool: a == b is true, a == c is false</figcaption></figure>
+<p><b>Text blocks</b> (since JDK 15) are literals over several lines between three quotation marks. Line breaks and inner quotation marks are kept, and the common indentation is removed.</p>
+<h3>2.4.2 String concatenation</h3>
+<p>Operators are not applied to String objects in general, with one exception: the operator <b>+</b> joins two strings and gives a new String object. It is also useful for splitting a long text over several program lines.</p>
+<p><b>With other types:</b> if one operand is a string, the other operand is changed into a string automatically. The operands are taken <b>from left to right</b>, so brackets can be important:</p>
+<div class="tw"><table><thead><tr><th>Expression</th><th>Result</th><th>Reason</th></tr></thead><tbody><tr><td><code>"sum: " + 2 + 3</code></td><td>sum: 23</td><td>The string comes first, so 2 and then 3 are added as text</td></tr><tr><td><code>"sum: " + (2 + 3)</code></td><td>sum: 5</td><td>The brackets are calculated first</td></tr><tr><td><code>2 + 3 + " is the sum"</code></td><td>5 is the sum</td><td>Two numbers are added first</td></tr></tbody></table></div>
+<h3>2.4.3 String conversion and toString()</h3>
+<p>During concatenation Java calls <b><code>String.valueOf()</code></b>. For primitive types it gives the readable value; for objects it calls the method <b><code>toString()</code></b> of the object. Every class inherits <code>toString()</code> from <b>Object</b>, but the inherited version prints only the class name and a hash code, such as <code>Book@1b6d3586</code>. So a class should <b>override</b> it:</p>
+<p><b><code>public String toString()</code></b></p>
+<p>Then the object can be used in print statements and in concatenation.</p>
+<p><b>Java program: literals, concatenation and toString()</b></p>
+<pre>class Book {
+    private final String title; private final int pages;
+    Book(String title, int pages) { this.title = title; this.pages = pages; }
+    @Override public String toString() { return title + " (" + pages + " pages)"; }
+}
+
+public class StrOps {
+    public static void main(String[] args) {
+        System.out.println("Udupi".length());        // a literal is an object
+        int age = 19;
+        String s = "He is " + age + " years old.";   // concatenation
+        System.out.println(s);
+        System.out.println("sum: " + 2 + 3);         // text first: 23
+        System.out.println("sum: " + (2 + 3));       // brackets: 5
+        System.out.println(2 + 3 + " is the sum");   // numbers first: 5
+        Book b = new Book("Advanced Java", 420);
+        System.out.println("Book: " + b);            // calls b.toString()
+        String t = """
+            Name:  Asha
+            Class: IV Sem ISE""";                    // text block
+        System.out.println(t);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>5
+He is 19 years old.
+sum: 23
+sum: 5
+5 is the sum
+Book: Advanced Java (420 pages)
+Name:  Asha
+Class: IV Sem ISE</pre>
+<div class="bx tip"><p class="bt">Example 2 (order of the + operator)</p><p>What is printed by System.out.println(1 + 2 + "3" + 4 * 5 + 6)?</p><p>The multiplication first: 4 * 5 = 20. Then from the left: 1 + 2 = 3, 3 + "3" = "33", "33" + 20 = "3320", and + 6 gives <b>33206</b>.</p></div>
+<h2 id="s5">2.5 Character Extraction</h2>
+<p>The characters of a string cannot be read with [ ] as in an array, but the index still starts at <b>0</b>.</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Use</th></tr></thead><tbody><tr><td><code>char charAt(int where)</code></td><td>The character at index where</td></tr><tr><td><code>void getChars(int start, int end, char[] target, int tStart)</code></td><td>Copies the characters start to <b>end - 1</b> into the array target from tStart on</td></tr><tr><td><code>byte[] getBytes()</code></td><td>The characters as bytes, for example for an 8-bit file</td></tr><tr><td><code>char[] toCharArray()</code></td><td>All characters as a new array</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 121.1" role="img" aria-label="Index of the characters: from 0 to length() - 1" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M78.7 66L115.1 66L115.1 43.7L78.7 43.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="93.5" y="58.1" font-size="9" fill="#1d1d1f" font-weight="700">B</text><text x="94.7" y="77.7" font-size="7" fill="#1d1d1f">0</text><path d="M115.1 66L151.6 66L151.6 43.7L115.1 43.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="129.9" y="58.1" font-size="9" fill="#1d1d1f" font-weight="700">A</text><text x="131.1" y="77.7" font-size="7" fill="#1d1d1f">1</text><path d="M151.6 66L188 66L188 43.7L151.6 43.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="166" y="58.1" font-size="9" fill="#1d1d1f" font-weight="700">N</text><text x="167.5" y="77.7" font-size="7" fill="#1d1d1f">2</text><path d="M188 66L224.4 66L224.4 43.7L188 43.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="202.5" y="58.1" font-size="9" fill="#1d1d1f" font-weight="700">G</text><text x="204" y="77.7" font-size="7" fill="#1d1d1f">3</text><path d="M224.4 66L260.8 66L260.8 43.7L224.4 43.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="239.1" y="58.1" font-size="9" fill="#1d1d1f" font-weight="700">A</text><text x="240.4" y="77.7" font-size="7" fill="#1d1d1f">4</text><path d="M260.8 66L297.2 66L297.2 43.7L260.8 43.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="276.1" y="58.1" font-size="9" fill="#1d1d1f" font-weight="700">L</text><text x="276.8" y="77.7" font-size="7" fill="#1d1d1f">5</text><path d="M297.2 66L333.6 66L333.6 43.7L297.2 43.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="311.6" y="58.1" font-size="9" fill="#1d1d1f" font-weight="700">O</text><text x="313.2" y="77.7" font-size="7" fill="#1d1d1f">6</text><path d="M333.6 66L370 66L370 43.7L333.6 43.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="348.3" y="58.1" font-size="9" fill="#1d1d1f" font-weight="700">R</text><text x="349.6" y="77.7" font-size="7" fill="#1d1d1f">7</text><path d="M370 66L406.4 66L406.4 43.7L370 43.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="385.2" y="58.1" font-size="9" fill="#1d1d1f" font-weight="700">E</text><text x="386" y="77.7" font-size="7" fill="#1d1d1f">8</text><text x="44.9" y="77.7" font-size="7" fill="#1d1d1f" font-style="italic">index</text><path d="M188 38.7L188 30.6L297.2 30.6L297.2 38.7" fill="none" stroke="#c0392b" stroke-width="1.2"/><text x="169.5" y="26.1" font-size="7" fill="#1d1d1f" font-weight="700">substring(3, 6) = "GAL": index 3 to 5</text><text x="80.6" y="100" font-size="6.8" fill="#1d1d1f">charAt(0)</text><path d="M96.9 91.3L96.9 79.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M96.9 79.1L95.4 82.8L98.5 82.8Z" fill="#1f3a5f"/><text x="354.2" y="100" font-size="6.8" fill="#1d1d1f">charAt(length() - 1)</text><path d="M388.2 91.3L388.2 79.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M388.2 79.1L386.7 82.8L389.8 82.8Z" fill="#1f3a5f"/></svg><figcaption>Figure 2.4 Index of the characters: from 0 to length() - 1</figcaption></figure>
+<ul><li>With <code>getChars()</code> the target array must be large enough.</li><li><code>charAt()</code> with a negative index, or an index that is not less than the length, throws a <b>StringIndexOutOfBoundsException</b>.</li></ul>
+<p><b>Java program: character extraction</b></p>
+<pre>import java.util.Arrays;
+
+public class StrExtract {
+    public static void main(String[] args) {
+        String s = "Visvesvaraya Technological University";
+        System.out.println("charAt(0)     " + s.charAt(0));
+        char[] buf = new char[13];
+        s.getChars(13, 26, buf, 0);                  // index 13 to 25
+        System.out.println("getChars      " + new String(buf));
+        System.out.println("getBytes      " + Arrays.toString("Java".getBytes()));
+        int vowels = 0;
+        for (char c : s.toCharArray())
+            if ("aeiouAEIOU".indexOf(c) &gt;= 0) vowels++;
+        System.out.println("vowels        " + vowels);
+        try {
+            s.charAt(99);
+        } catch (StringIndexOutOfBoundsException e) {
+            System.out.println("charAt(99)    " + e.getClass().getSimpleName());
+        }
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>charAt(0)     V
+getChars      Technological
+getBytes      [74, 97, 118, 97]
+vowels        14
+charAt(99)    StringIndexOutOfBoundsException</pre>
+<h2 id="s6">2.6 String Comparison</h2>
+<h3>2.6.1 equals() and equalsIgnoreCase()</h3>
+<p><b><code>boolean equals(Object str)</code></b> returns true if both strings contain the <b>same characters in the same order</b>. Upper and lower case are different. <b><code>boolean equalsIgnoreCase(String str)</code></b> treats A to Z the same as a to z.</p>
+<h3>2.6.2 regionMatches(), startsWith() and endsWith()</h3>
+<p><b><code>boolean regionMatches(int start, String str2, int start2, int num)</code></b> compares a part of this string with a part of str2. A second version has the first parameter <b><code>boolean ignoreCase</code></b>.</p>
+<p><b><code>startsWith(str)</code></b> and <b><code>endsWith(str)</code></b> are special cases: does the string begin or end with str? <b><code>startsWith(str, index)</code></b> begins the test at the given index.</p>
+<h3>2.6.3 equals() versus ==</h3>
+<div class="tw"><table><thead><tr><th><code>equals()</code></th><th><code>==</code></th></tr></thead><tbody><tr><td>Compares the <b>characters</b></td><td>Compares the <b>references</b></td></tr><tr><td>True if the texts are equal</td><td>True only if both variables refer to the <b>same object</b></td></tr><tr><td>The right choice for texts</td><td>Rarely useful for strings</td></tr></tbody></table></div>
+<p><code>"Hello" == new String("Hello")</code> is <b>false</b>, although the characters are the same (see the figure of the string pool).</p>
+<h3>2.6.4 compareTo()</h3>
+<p>For sorting, it is not enough to know that two strings are different. <b><code>int compareTo(String str)</code></b> also says which one comes first in dictionary order. The method belongs to the interface <b>Comparable</b>.</p>
+<div class="tw"><table><thead><tr><th>Result</th><th>Meaning</th></tr></thead><tbody><tr><td>Less than 0</td><td>The calling string comes <b>before</b> str</td></tr><tr><td>0</td><td>The strings are equal</td></tr><tr><td>Greater than 0</td><td>The calling string comes <b>after</b> str</td></tr></tbody></table></div>
+<p><b>How the number is found:</b> at the first position with different characters, the result is the difference of the two character codes. If one string is the beginning of the other, the result is the difference of the lengths. All capital letters come <b>before</b> the small letters (Z = 90, a = 97). <code>compareToIgnoreCase()</code> ignores this difference.</p>
+<div class="bx tip"><p class="bt">Example 3 (values of compareTo)</p><p>Find "car".compareTo("cap"), "java".compareTo("javac") and "Z".compareTo("a").</p><p>r - p = 114 - 112 = <b>2</b>. Beginning is the same: 4 - 5 = <b>-1</b>. Z - a = 90 - 97 = <b>-7</b>, so Z comes before a.</p></div>
+<p><b>Java program: comparing and sorting strings</b></p>
+<pre>public class StrCompare {
+    public static void main(String[] args) {
+        String a = "Hello", b = "hello", c = "Hello", d = new String("Hello");
+        System.out.println("equals            " + a.equals(d) + " " + a.equals(b));
+        System.out.println("equalsIgnoreCase  " + a.equalsIgnoreCase(b));
+        System.out.println("==                " + (a == c) + " " + (a == d) + " " + (a == d.intern()));
+
+        String s = "Mangaluru port";
+        System.out.println("startsWith        " + s.startsWith("Man") + " " + s.startsWith("port", 10));
+        System.out.println("endsWith          " + s.endsWith("port"));
+        System.out.println("regionMatches     " + s.regionMatches(10, "airport", 3, 4)
+            + " " + s.regionMatches(true, 10, "PORTAL", 0, 4));
+
+        System.out.println("compareTo         " + "apple".compareTo("banana") + " "
+            + "car".compareTo("cap") + " " + "java".compareTo("javac") + " " + "Z".compareTo("a"));
+        System.out.println("ignoring case     " + "Z".compareToIgnoreCase("a"));
+
+        String[] n = {"Tumakuru", "Kolar", "Udupi", "Hassan", "Gadag"};
+        for (int i = 0; i &lt; n.length - 1; i++)       // exchange sort with compareTo
+            for (int j = i + 1; j &lt; n.length; j++)
+                if (n[j].compareTo(n[i]) &lt; 0) { String t = n[i]; n[i] = n[j]; n[j] = t; }
+        System.out.println("sorted            " + String.join(", ", n));
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>equals            true false
+equalsIgnoreCase  true
+==                true false true
+startsWith        true true
+endsWith          true
+regionMatches     true true
+compareTo         -1 2 -1 -7
+ignoring case     25
+sorted            Gadag, Hassan, Kolar, Tumakuru, Udupi</pre>
+<h2 id="s7">2.7 Searching Strings</h2>
+<div class="tw"><table><thead><tr><th>Method</th><th>Returns</th></tr></thead><tbody><tr><td><code>int indexOf(int ch)</code>, <code>int indexOf(String str)</code></td><td>The index of the <b>first</b> occurrence</td></tr><tr><td><code>int lastIndexOf(int ch)</code>, <code>int lastIndexOf(String str)</code></td><td>The index of the <b>last</b> occurrence</td></tr><tr><td><code>int indexOf(x, int start)</code></td><td>The first occurrence from index start <b>to the end</b></td></tr><tr><td><code>int lastIndexOf(x, int start)</code></td><td>The last occurrence from index start <b>back to 0</b></td></tr></tbody></table></div>
+<p>All of them return <b>-1</b> if nothing is found.</p>
+<p><b>Java program: searching</b></p>
+<pre>public class StrSearch {
+    public static void main(String[] args) {
+        String s = "the cat and the dog and the bird";
+        System.out.println("indexOf('t')           " + s.indexOf('t'));
+        System.out.println("lastIndexOf('t')       " + s.lastIndexOf('t'));
+        System.out.println("indexOf(\"the\")         " + s.indexOf("the"));
+        System.out.println("lastIndexOf(\"the\")     " + s.lastIndexOf("the"));
+        System.out.println("indexOf(\"the\", 1)      " + s.indexOf("the", 1));
+        System.out.println("lastIndexOf(\"the\", 23) " + s.lastIndexOf("the", 23));
+        System.out.println("indexOf(\"fish\")        " + s.indexOf("fish"));
+        System.out.println("contains(\"dog\")        " + s.contains("dog"));
+        int count = 0;                               // count all occurrences
+        for (int i = s.indexOf("the"); i &gt;= 0; i = s.indexOf("the", i + 1)) count++;
+        System.out.println("\"the\" occurs           " + count + " times");
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>indexOf('t')           0
+lastIndexOf('t')       24
+indexOf("the")         0
+lastIndexOf("the")     24
+indexOf("the", 1)      12
+lastIndexOf("the", 23) 12
+indexOf("fish")        -1
+contains("dog")        true
+"the" occurs           3 times</pre>
+<h2 id="s8">2.8 Modifying a String</h2>
+<p>String objects are immutable, so each of these methods returns a <b>new</b> string. The result must be used or stored; the call <code>s.toUpperCase();</code> alone has no effect on s.</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Use</th></tr></thead><tbody><tr><td><code>String substring(int start)</code></td><td>From start to the end</td></tr><tr><td><code>String substring(int start, int end)</code></td><td>From start to <b>end - 1</b></td></tr><tr><td><code>String concat(String str)</code></td><td>Adds str at the end (same as +)</td></tr><tr><td><code>String replace(char old, char new)</code></td><td>Replaces every old character</td></tr><tr><td><code>String replace(CharSequence old, CharSequence new)</code></td><td>Replaces every old text</td></tr><tr><td><code>String trim()</code></td><td>Without spaces at the beginning and the end</td></tr><tr><td><code>String strip()</code>, <code>stripLeading()</code>, <code>stripTrailing()</code></td><td>The same for all Unicode white space; only in front; only at the end (JDK 11)</td></tr></tbody></table></div>
+<p>The length of <code>substring(start, end)</code> is <b>end - start</b>.</p>
+<p><b>Java program: modifying strings</b></p>
+<pre>public class StrModify {
+    public static void main(String[] args) {
+        String s = "programming";
+        System.out.println("substring(3)      " + s.substring(3));
+        System.out.println("substring(3, 7)   " + s.substring(3, 7));
+        System.out.println("concat            " + "Java ".concat(s));
+        System.out.println("replace char      " + s.replace('g', 'G'));
+        System.out.println("replace text      " + "red car, red bus".replace("red", "blue"));
+        System.out.println("trim              [" + "  \t VTU  ".trim() + "]");
+        System.out.println("strip             [" + "  VTU  ".stripLeading() + "] ["
+            + "  VTU  ".stripTrailing() + "]");
+        s.toUpperCase();                             // result not used: s is unchanged
+        System.out.println("s is still        " + s);
+
+        String text = "This is a test. This is, too.", old = "is", neu = "was";
+        String r = text; int i = 0;                  // replace all by hand, with substring
+        while ((i = r.indexOf(old, i)) &gt;= 0) {
+            r = r.substring(0, i) + neu + r.substring(i + old.length());
+            i += neu.length();
+        }
+        System.out.println(r);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>substring(3)      gramming
+substring(3, 7)   gram
+concat            Java programming
+replace char      proGramminG
+replace text      blue car, blue bus
+trim              [VTU]
+strip             [VTU  ] [  VTU]
+s is still        programming
+Thwas was a test. Thwas was, too.</pre>
+<p>The first sentence becomes "Thwas was a test", because "is" is also a part of the word "This". A program that must replace only whole words uses a regular expression: <code>text.replaceAll("\\bis\\b", "was")</code>.</p>
+<div class="bx tip"><p class="bt">Example 4 (parts of a string)</p><p>s = "2BU24IS042". Take the year, the branch and the number out of this USN.</p><p>Year: s.substring(3, 5) = <b>24</b>. Branch: s.substring(5, 7) = <b>IS</b>. Number: s.substring(7) = <b>042</b>, and Integer.parseInt("042") = <b>42</b>.</p></div>
+<h2 id="s9">2.9 Data Conversion Using valueOf()</h2>
+<p><b><code>String.valueOf()</code></b> changes data from the inner form into readable text. It is a <b>static, overloaded</b> method for all primitive types, for objects and for char arrays:</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Result</th></tr></thead><tbody><tr><td><code>static String valueOf(double num)</code>, <code>valueOf(long num)</code>, ...</td><td>The number as text</td></tr><tr><td><code>static String valueOf(Object ob)</code></td><td>The result of <code>ob.toString()</code>; the text null for a null reference</td></tr><tr><td><code>static String valueOf(char[] chars)</code></td><td>The characters as a string</td></tr><tr><td><code>static String valueOf(char[] chars, int start, int num)</code></td><td>num characters from index start</td></tr></tbody></table></div>
+<p><code>valueOf()</code> is called when another type is joined with a string by +, and by <code>print()</code> and <code>println()</code>. For most arrays the result is only a cryptic text such as <code>[I@4e50df2e</code>; for a <b>char</b> array it is the text itself.</p>
+<p>The other direction, from text to number, is done by the wrapper classes: <code>Integer.parseInt("42")</code>, <code>Double.parseDouble("3.5")</code>. A wrong text gives a <b>NumberFormatException</b>.</p>
+<h2 id="s10">2.10 Changing the Case of Characters</h2>
+<p><b><code>String toLowerCase()</code></b> and <b><code>String toUpperCase()</code></b> return a new string with small or capital letters. Digits and signs are not changed. Both methods also have a version with a <b>Locale</b>, because some languages have special rules.</p>
+<h2 id="s11">2.11 Joining Strings</h2>
+<p>JDK 8 added the static method <b><code>join()</code></b>. It joins two or more strings and puts a <b>delimiter</b> between them, but not at the end:</p>
+<p><b><code>static String join(CharSequence delim, CharSequence... strs)</code></b></p>
+<p>A second version joins the elements of a collection: <code>String.join(", ", list)</code>.</p>
+<h2 id="s12">2.12 Additional String Methods</h2>
+<div class="tw"><table><thead><tr><th>Method</th><th>Use</th></tr></thead><tbody><tr><td><code>boolean contains(CharSequence s)</code></td><td>Does the string contain s?</td></tr><tr><td><code>boolean contentEquals(CharSequence s)</code></td><td>Same characters as s (also for a StringBuffer)</td></tr><tr><td><code>boolean isEmpty()</code>, <code>boolean isBlank()</code></td><td>Length 0; only white space (JDK 11)</td></tr><tr><td><code>boolean matches(String regex)</code></td><td>Does the whole string match the regular expression?</td></tr><tr><td><code>String replaceAll(String regex, String s)</code>, <code>replaceFirst(...)</code></td><td>Replaces all matches, or the first one</td></tr><tr><td><code>String[] split(String regex)</code></td><td>Splits the string at each match</td></tr><tr><td><code>static String format(String fmt, Object... args)</code></td><td>A formatted string, as in printf</td></tr><tr><td><code>int codePointAt(int i)</code>, <code>int codePointCount(int a, int b)</code></td><td>Unicode code point; number of code points</td></tr><tr><td><code>IntStream chars()</code>, <code>Stream&lt;String&gt; lines()</code></td><td>Streams of the characters and of the lines</td></tr><tr><td><code>String repeat(int n)</code></td><td>The string n times (JDK 11)</td></tr><tr><td><code>String indent(int n)</code></td><td>Moves every line n places (JDK 12)</td></tr></tbody></table></div>
+<p><b>Java program: conversion, case, joining and more methods</b></p>
+<pre>import java.util.*;
+
+public class StrMore {
+    public static void main(String[] args) {
+        char[] v = {'a', 'b', 'c', 'd'};
+        System.out.println(String.valueOf(3.5) + " " + String.valueOf(true) + " "
+            + String.valueOf(v) + " " + String.valueOf(v, 1, 2) + " "
+            + String.valueOf((Object) null));
+        System.out.println(Integer.parseInt("42") + 1);                    // text to number
+        System.out.println("VTU Belagavi".toLowerCase() + " / " + "VTU Belagavi".toUpperCase());
+
+        System.out.println(String.join(" -&gt; ", "login", "search", "pay"));
+        System.out.println(String.join("/", List.of("2026", "12", "28")));
+
+        String line = "IS07, Meena , 8.4";
+        for (String p : line.split("\\s*,\\s*")) System.out.print("[" + p + "] ");
+        System.out.println();
+        System.out.println(String.format("%-8s|%5d|%6.2f", "Meena", 7, 8.4));
+        System.out.println("isEmpty " + "".isEmpty() + ", isBlank " + "  ".isBlank()
+            + ", repeat " + "ab".repeat(3) + ", matches " + "IS07".matches("[A-Z]{2}\\d{2}"));
+        System.out.println("lines " + "one\ntwo\nthree".lines().count()
+            + ", codePointAt " + "A".codePointAt(0)
+            + ", upper case letters " + "Java Server Pages".chars()
+                .filter(Character::isUpperCase).count());
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>3.5 true abcd bc null
+43
+vtu belagavi / VTU BELAGAVI
+login -&gt; search -&gt; pay
+2026/12/28
+[IS07] [Meena] [8.4]
+Meena   |    7|  8.40
+isEmpty true, isBlank true, repeat ababab, matches true
+lines 3, codePointAt 65, upper case letters 3</pre>
+<h2 id="s13">2.13 StringBuffer</h2>
+<p>A <b>StringBuffer</b> is a string that can <b>grow and be changed</b>. Characters can be inserted in the middle or added at the end. It has two sizes:</p>
+<ul><li><b><code>length()</code></b>: the number of characters in it now;</li><li><b><code>capacity()</code></b>: the number of characters for which there is room.</li></ul>
+<div class="tw"><table><thead><tr><th>Constructor</th><th>Room</th></tr></thead><tbody><tr><td><code>StringBuffer()</code></td><td>16 characters</td></tr><tr><td><code>StringBuffer(int size)</code></td><td>size characters</td></tr><tr><td><code>StringBuffer(String str)</code></td><td>Contains str, and has room for <b>16 more</b></td></tr><tr><td><code>StringBuffer(CharSequence chars)</code></td><td>Contains chars, and has room for 16 more</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 115" role="img" aria-label="new StringBuffer(&quot;Java&quot;): length and capacity" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M55 66L74.2 66L74.2 43.7L55 43.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="62.4" y="57.8" font-size="8" fill="#1d1d1f" font-weight="700">J</text><path d="M74.2 66L93.4 66L93.4 43.7L74.2 43.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="81.1" y="57.8" font-size="8" fill="#1d1d1f" font-weight="700">a</text><path d="M93.4 66L112.6 66L112.6 43.7L93.4 43.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="100.4" y="57.8" font-size="8" fill="#1d1d1f" font-weight="700">v</text><path d="M112.6 66L131.8 66L131.8 43.7L112.6 43.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="119.6" y="57.8" font-size="8" fill="#1d1d1f" font-weight="700">a</text><path d="M131.8 66L151.1 66L151.1 43.7L131.8 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M151.1 66L170.3 66L170.3 43.7L151.1 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M170.3 66L189.5 66L189.5 43.7L170.3 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M189.5 66L208.7 66L208.7 43.7L189.5 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M208.7 66L227.9 66L227.9 43.7L208.7 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M227.9 66L247.1 66L247.1 43.7L227.9 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M247.1 66L266.4 66L266.4 43.7L247.1 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M266.4 66L285.6 66L285.6 43.7L266.4 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M285.6 66L304.8 66L304.8 43.7L285.6 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M304.8 66L324 66L324 43.7L304.8 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M324 66L343.2 66L343.2 43.7L324 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M343.2 66L362.5 66L362.5 43.7L343.2 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M362.5 66L381.7 66L381.7 43.7L362.5 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M381.7 66L400.9 66L400.9 43.7L381.7 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M400.9 66L420.1 66L420.1 43.7L400.9 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M420.1 66L439.3 66L439.3 43.7L420.1 43.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M55 38.7L55 30.6L131.8 30.6L131.8 38.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="69.1" y="26.1" font-size="7" fill="#1d1d1f" font-weight="700">length() = 4</text><path d="M55 71L55 79.1L439.3 79.1L439.3 71" fill="none" stroke="#c0392b" stroke-width="1.2"/><text x="197.8" y="93.9" font-size="7" fill="#1d1d1f" font-weight="700">capacity() = 4 + 16 = 20</text><text x="234.3" y="37.3" font-size="7" fill="#1d1d1f" font-style="italic">room for 16 more characters</text></svg><figcaption>Figure 2.5 new StringBuffer("Java"): length and capacity</figcaption></figure>
+<p>The extra room is important: new memory does not have to be allocated for every small change. That costs time and splits the memory into small pieces.</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Use</th></tr></thead><tbody><tr><td><code>void ensureCapacity(int min)</code></td><td>Makes room in advance</td></tr><tr><td><code>void setLength(int len)</code></td><td>Sets the length: cuts the text, or adds null characters</td></tr><tr><td><code>char charAt(int i)</code>, <code>void setCharAt(int i, char ch)</code></td><td>Reads or changes one character</td></tr><tr><td><code>void getChars(int a, int b, char[] t, int s)</code></td><td>Copies characters into an array</td></tr><tr><td><code>StringBuffer append(x)</code></td><td>Adds any type at the end</td></tr><tr><td><code>StringBuffer insert(int i, x)</code></td><td>Inserts any type at index i</td></tr><tr><td><code>StringBuffer reverse()</code></td><td>Reverses the characters</td></tr><tr><td><code>StringBuffer delete(int start, int end)</code></td><td>Removes start to <b>end - 1</b></td></tr><tr><td><code>StringBuffer deleteCharAt(int i)</code></td><td>Removes one character</td></tr><tr><td><code>StringBuffer replace(int start, int end, String s)</code></td><td>Puts s in place of start to end - 1</td></tr><tr><td><code>String substring(int a)</code>, <code>substring(int a, int b)</code></td><td>A part as a String</td></tr><tr><td><code>int indexOf(String s)</code>, <code>lastIndexOf(String s)</code></td><td>Searches a text</td></tr><tr><td><code>void trimToSize()</code></td><td>Reduces the capacity to the length</td></tr><tr><td><code>String toString()</code></td><td>The contents as a String</td></tr></tbody></table></div>
+<p><code>append()</code>, <code>insert()</code>, <code>delete()</code>, <code>replace()</code> and <code>reverse()</code> return the <b>same buffer</b>, so the calls can be <b>chained</b>: <code>b.append(a).append(" = ").append(42);</code></p>
+<figure><svg viewBox="0 0 493.3 155.4" role="img" aria-label="Changing one and the same StringBuffer (new characters in green)" font-family="Verdana,DejaVu Sans,sans-serif"><text x="38.3" y="34.3" font-size="7.2" fill="#1d1d1f" font-weight="700">b = "I Java"</text><path d="M196.6 37.3L215.8 37.3L215.8 20.1L196.6 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="204.1" y="31.4" font-size="7.6" fill="#1d1d1f" font-weight="700">I</text><path d="M215.8 37.3L235 37.3L235 20.1L215.8 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M235 37.3L254.2 37.3L254.2 20.1L235 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="242.5" y="31.4" font-size="7.6" fill="#1d1d1f" font-weight="700">J</text><path d="M254.2 37.3L273.4 37.3L273.4 20.1L254.2 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="261.3" y="31.4" font-size="7.6" fill="#1d1d1f" font-weight="700">a</text><path d="M273.4 37.3L292.7 37.3L292.7 20.1L273.4 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="280.6" y="31.4" font-size="7.6" fill="#1d1d1f" font-weight="700">v</text><path d="M292.7 37.3L311.9 37.3L311.9 20.1L292.7 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="299.7" y="31.4" font-size="7.6" fill="#1d1d1f" font-weight="700">a</text><text x="38.3" y="58.6" font-size="7.2" fill="#1d1d1f" font-weight="700">b.insert(2, "like ")</text><path d="M196.6 61.5L215.8 61.5L215.8 44.3L196.6 44.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="204.1" y="55.7" font-size="7.6" fill="#1d1d1f" font-weight="700">I</text><path d="M215.8 61.5L235 61.5L235 44.3L215.8 44.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M235 61.5L254.2 61.5L254.2 44.3L235 44.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="243.3" y="55.7" font-size="7.6" fill="#1d1d1f" font-weight="700">l</text><path d="M254.2 61.5L273.4 61.5L273.4 44.3L254.2 44.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="262.5" y="55.7" font-size="7.6" fill="#1d1d1f" font-weight="700">i</text><path d="M273.4 61.5L292.7 61.5L292.7 44.3L273.4 44.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="280.5" y="55.7" font-size="7.6" fill="#1d1d1f" font-weight="700">k</text><path d="M292.7 61.5L311.9 61.5L311.9 44.3L292.7 44.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="299.7" y="55.7" font-size="7.6" fill="#1d1d1f" font-weight="700">e</text><path d="M311.9 61.5L331.1 61.5L331.1 44.3L311.9 44.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M331.1 61.5L350.3 61.5L350.3 44.3L331.1 44.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="338.6" y="55.7" font-size="7.6" fill="#1d1d1f" font-weight="700">J</text><path d="M350.3 61.5L369.5 61.5L369.5 44.3L350.3 44.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="357.4" y="55.7" font-size="7.6" fill="#1d1d1f" font-weight="700">a</text><path d="M369.5 61.5L388.7 61.5L388.7 44.3L369.5 44.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="376.7" y="55.7" font-size="7.6" fill="#1d1d1f" font-weight="700">v</text><path d="M388.7 61.5L408 61.5L408 44.3L388.7 44.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="395.8" y="55.7" font-size="7.6" fill="#1d1d1f" font-weight="700">a</text><text x="38.3" y="82.9" font-size="7.2" fill="#1d1d1f" font-weight="700">b.append("!")</text><path d="M196.6 85.8L215.8 85.8L215.8 68.6L196.6 68.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="204.1" y="79.9" font-size="7.6" fill="#1d1d1f" font-weight="700">I</text><path d="M215.8 85.8L235 85.8L235 68.6L215.8 68.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M235 85.8L254.2 85.8L254.2 68.6L235 68.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="243.3" y="79.9" font-size="7.6" fill="#1d1d1f" font-weight="700">l</text><path d="M254.2 85.8L273.4 85.8L273.4 68.6L254.2 68.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="262.5" y="79.9" font-size="7.6" fill="#1d1d1f" font-weight="700">i</text><path d="M273.4 85.8L292.7 85.8L292.7 68.6L273.4 68.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="280.5" y="79.9" font-size="7.6" fill="#1d1d1f" font-weight="700">k</text><path d="M292.7 85.8L311.9 85.8L311.9 68.6L292.7 68.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="299.7" y="79.9" font-size="7.6" fill="#1d1d1f" font-weight="700">e</text><path d="M311.9 85.8L331.1 85.8L331.1 68.6L311.9 68.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M331.1 85.8L350.3 85.8L350.3 68.6L331.1 68.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="338.6" y="79.9" font-size="7.6" fill="#1d1d1f" font-weight="700">J</text><path d="M350.3 85.8L369.5 85.8L369.5 68.6L350.3 68.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="357.4" y="79.9" font-size="7.6" fill="#1d1d1f" font-weight="700">a</text><path d="M369.5 85.8L388.7 85.8L388.7 68.6L369.5 68.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="376.7" y="79.9" font-size="7.6" fill="#1d1d1f" font-weight="700">v</text><path d="M388.7 85.8L408 85.8L408 68.6L388.7 68.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="395.8" y="79.9" font-size="7.6" fill="#1d1d1f" font-weight="700">a</text><path d="M408 85.8L427.2 85.8L427.2 68.6L408 68.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="416" y="79.9" font-size="7.6" fill="#1d1d1f" font-weight="700">!</text><text x="38.3" y="107.2" font-size="7.2" fill="#1d1d1f" font-weight="700">b.replace(2, 6, "love")</text><path d="M196.6 110.1L215.8 110.1L215.8 92.9L196.6 92.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="204.1" y="104.2" font-size="7.6" fill="#1d1d1f" font-weight="700">I</text><path d="M215.8 110.1L235 110.1L235 92.9L215.8 92.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M235 110.1L254.2 110.1L254.2 92.9L235 92.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="243.3" y="104.2" font-size="7.6" fill="#1d1d1f" font-weight="700">l</text><path d="M254.2 110.1L273.4 110.1L273.4 92.9L254.2 92.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="261.2" y="104.2" font-size="7.6" fill="#1d1d1f" font-weight="700">o</text><path d="M273.4 110.1L292.7 110.1L292.7 92.9L273.4 92.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="280.6" y="104.2" font-size="7.6" fill="#1d1d1f" font-weight="700">v</text><path d="M292.7 110.1L311.9 110.1L311.9 92.9L292.7 92.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="299.7" y="104.2" font-size="7.6" fill="#1d1d1f" font-weight="700">e</text><path d="M311.9 110.1L331.1 110.1L331.1 92.9L311.9 92.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M331.1 110.1L350.3 110.1L350.3 92.9L331.1 92.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="338.6" y="104.2" font-size="7.6" fill="#1d1d1f" font-weight="700">J</text><path d="M350.3 110.1L369.5 110.1L369.5 92.9L350.3 92.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="357.4" y="104.2" font-size="7.6" fill="#1d1d1f" font-weight="700">a</text><path d="M369.5 110.1L388.7 110.1L388.7 92.9L369.5 92.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="376.7" y="104.2" font-size="7.6" fill="#1d1d1f" font-weight="700">v</text><path d="M388.7 110.1L408 110.1L408 92.9L388.7 92.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="395.8" y="104.2" font-size="7.6" fill="#1d1d1f" font-weight="700">a</text><path d="M408 110.1L427.2 110.1L427.2 92.9L408 92.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="416" y="104.2" font-size="7.6" fill="#1d1d1f" font-weight="700">!</text><text x="38.3" y="131.4" font-size="7.2" fill="#1d1d1f" font-weight="700">b.delete(1, 6)</text><path d="M196.6 134.4L215.8 134.4L215.8 117.2L196.6 117.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="204.1" y="128.5" font-size="7.6" fill="#1d1d1f" font-weight="700">I</text><path d="M215.8 134.4L235 134.4L235 117.2L215.8 117.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M235 134.4L254.2 134.4L254.2 117.2L235 117.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="242.5" y="128.5" font-size="7.6" fill="#1d1d1f" font-weight="700">J</text><path d="M254.2 134.4L273.4 134.4L273.4 117.2L254.2 117.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="261.3" y="128.5" font-size="7.6" fill="#1d1d1f" font-weight="700">a</text><path d="M273.4 134.4L292.7 134.4L292.7 117.2L273.4 117.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="280.6" y="128.5" font-size="7.6" fill="#1d1d1f" font-weight="700">v</text><path d="M292.7 134.4L311.9 134.4L311.9 117.2L292.7 117.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="299.7" y="128.5" font-size="7.6" fill="#1d1d1f" font-weight="700">a</text><path d="M311.9 134.4L331.1 134.4L331.1 117.2L311.9 117.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="320" y="128.5" font-size="7.6" fill="#1d1d1f" font-weight="700">!</text></svg><figcaption>Figure 2.6 Changing one and the same StringBuffer (new characters in green)</figcaption></figure>
+<p><b>Java program: the StringBuffer methods (laboratory program)</b></p>
+<pre>public class BufDemo {
+    static void show(String what, StringBuffer b) {
+        System.out.printf("%-26s %-22s length %2d, capacity %2d%n", what, b, b.length(), b.capacity());
+    }
+    public static void main(String[] args) {
+        StringBuffer b = new StringBuffer("Java");   // capacity 4 + 16
+        show("new", b);
+        b.append(' ').append(17).append(" is fun");
+        show("append", b);
+        b.insert(8, "really ");
+        show("insert(8, ...)", b);
+        b.replace(8, 14, "is");
+        show("replace(8, 14, \"is\")", b);
+        b.delete(10, 13);
+        show("delete(10, 13)", b);
+        b.deleteCharAt(4);
+        show("deleteCharAt(4)", b);
+        b.setCharAt(0, 'L');
+        show("setCharAt(0, 'L')", b);
+        b.reverse();
+        show("reverse", b);
+        b.setLength(5);
+        show("setLength(5)", b);
+        b.ensureCapacity(60);
+        show("ensureCapacity(60)", b);
+        b.trimToSize();
+        show("trimToSize", b);
+        System.out.println(new StringBuffer().capacity() + " " + new StringBuffer(50).capacity());
+
+        StringBuffer t = new StringBuffer("one two one");
+        System.out.println(t.indexOf("one") + " " + t.lastIndexOf("one") + " "
+            + t.substring(4, 7) + " " + t.charAt(4));
+        String w = "madam";
+        System.out.println(w + " palindrome? " + w.contentEquals(new StringBuffer(w).reverse()));
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>new                        Java                   length  4, capacity 20
+append                     Java 17 is fun         length 14, capacity 20
+insert(8, ...)             Java 17 really is fun  length 21, capacity 42
+replace(8, 14, "is")       Java 17 is is fun      length 17, capacity 42
+delete(10, 13)             Java 17 is fun         length 14, capacity 42
+deleteCharAt(4)            Java17 is fun          length 13, capacity 42
+setCharAt(0, 'L')          Lava17 is fun          length 13, capacity 42
+reverse                    nuf si 71avaL          length 13, capacity 42
+setLength(5)               nuf s                  length  5, capacity 42
+ensureCapacity(60)         nuf s                  length  5, capacity 86
+trimToSize                 nuf s                  length  5, capacity  5
+16 50
+0 8 two t
+madam palindrome? true</pre>
+<p><b>New capacity:</b> when the room is not enough, the usual implementation makes the new capacity <b>2 × old + 2</b>. So 20 became 42, and 42 became 86.</p>
+<div class="bx tip"><p class="bt">Example 5 (capacity)</p><p>A StringBuffer is made with new StringBuffer("Module"). What are its length and capacity? Twenty letters are added with one append(). What are they now?</p><p>Length <b>6</b>, capacity 6 + 16 = <b>22</b>. After the call the length is <b>26</b>. This is more than 22, so the capacity is 2 × 22 + 2 = <b>46</b>.</p></div>
+<h2 id="s14">2.14 StringBuilder</h2>
+<p><b>StringBuilder</b> was added in JDK 5. It has the <b>same constructors and methods</b> as StringBuffer, with one important difference: it is <b>not synchronized</b>, which means that it is not thread-safe. Its advantage is <b>speed</b>.</p>
+<ul><li>One thread works with the text: use <b>StringBuilder</b> (the normal case).</li><li>Several threads change the same text without other synchronization: use <b>StringBuffer</b>.</li></ul>
+<p><b>Why not simply +?</b> In a loop, <code>s = s + "x"</code> makes a new object in every step and copies the whole old text. The following program counts the characters that are copied.</p>
+<pre>public class Copies {
+    public static void main(String[] args) {
+        int n = 10_000;
+        long plus = 0;                               // s = s + "x": the whole text is copied each time
+        for (int len = 1; len &lt;= n; len++) plus += len;
+
+        long builder = n;                            // each character is written once ...
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i &lt; n; i++) {
+            int before = b.capacity();
+            b.append('x');
+            if (b.capacity() != before) builder += b.length() - 1;   // ... and moved when it grows
+        }
+        System.out.println("Characters copied with +       " + plus);
+        System.out.println("Characters copied with builder " + builder);
+        System.out.println("Capacity at the end            " + b.capacity());
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Characters copied with +       50005000
+Characters copied with builder 28394
+Capacity at the end            18430</pre>
+<p>With + the number is 1 + 2 + ... + n = <b>n(n + 1)/2</b>, which is O(n²). With a builder it is O(n): here about 1760 times fewer copies.</p>
+<div class="tw"><table><thead><tr><th>Task</th><th>Good choice</th></tr></thead><tbody><tr><td>Fixed text, keys, parameters</td><td>String</td></tr><tr><td>A few parts in one statement</td><td>String with +</td></tr><tr><td>Building text in a loop</td><td>StringBuilder</td></tr><tr><td>Building text that is shared by threads</td><td>StringBuffer</td></tr></tbody></table></div>
+<h2 id="s15">2.15 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>What does immutable mean?</b> The contents of the object cannot be changed after it has been created.</li><li><b>What is the result of "Hello".substring(1, 3)?</b> el (index 1 and 2).</li><li><b>What does "banana".lastIndexOf('a', 4) return?</b> 3, because the search goes from index 4 back.</li><li><b>"abc" == new String("abc")?</b> false: different objects.</li><li><b>How do you turn a String into a char array?</b> With toCharArray().</li><li><b>What does "a,b,,c".split(",") contain?</b> a, b, an empty string and c: 4 elements.</li><li><b>What is String.join("-", "a", "b", "c")?</b> a-b-c.</li><li><b>What is the capacity of new StringBuffer()?</b> 16.</li><li><b>How is a string reversed?</b> new StringBuilder(s).reverse().toString().</li><li><b>Which class is thread-safe, StringBuffer or StringBuilder?</b> StringBuffer.</li></ol></div>
+<h2 id="s16">Quick Revision</h2>
+<div class="bx panel"><ul><li>String: object, immutable, final, in java.lang. Equal literals share one object in the pool.</li><li>Constructors: empty, char array, part of an array, copy, bytes, code points, buffer, builder.</li><li>length() is a method; index from 0 to length() - 1.</li><li>+ joins from left to right; objects are converted with toString().</li><li>Extraction: charAt, getChars, getBytes, toCharArray.</li><li>Comparison: equals, equalsIgnoreCase, regionMatches, startsWith, endsWith, compareTo. == compares references.</li><li>Search: indexOf, lastIndexOf; -1 if not found.</li><li>Modify: substring, concat, replace, trim, strip. All return new strings.</li><li>valueOf: other types to text; parseInt: text to number. join: text with a delimiter.</li><li>StringBuffer: capacity 16 more than the text; append, insert, delete, replace, reverse, setCharAt.</li><li>StringBuilder: the same methods, faster, not thread-safe.</li></ul></div>
+<h2 id="s17">2.16 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>Explain the String constructors with an example for each.</li><li>Why are strings immutable in Java? Explain with a diagram.</li><li>Explain string literals, concatenation and string conversion with toString().</li><li>Explain the character extraction methods with a program.</li><li>Explain the string comparison methods with examples.</li><li>Differentiate between equals() and ==.</li><li>Write a program that sorts an array of strings with compareTo().</li><li>Explain indexOf() and lastIndexOf() with their different forms.</li><li>Explain the methods for modifying a string: substring(), concat(), replace(), trim().</li><li>What is the use of valueOf()? Explain its forms.</li><li>Explain join() and any six additional String methods.</li><li>Explain the StringBuffer constructors and the difference between length() and capacity().</li><li>Explain append(), insert(), reverse(), delete(), deleteCharAt() and replace() of StringBuffer with a program.</li><li>Compare String, StringBuffer and StringBuilder.</li><li>Write a program that checks whether a string is a palindrome.</li></ol></div>

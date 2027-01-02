@@ -1,0 +1,490 @@
+<h2 id="s1">3.1 One-dimensional Arrays</h2>
+<p>To store the ages of 50 students we would need 50 variables: <code>age1</code>, <code>age2</code> and so on. An array stores all of them under <b>one name</b>, and a loop can work on them.</p>
+<p>An <b>array</b> is a group of related data items of the <b>same type</b> that share one name. The items are stored in <b>continuous memory locations</b>. Each item is reached by its <b>index</b> (subscript), which begins at <b>0</b>.</p>
+<p><b>Declaration</b></p>
+<pre>type variable-name[size];
+int marks[5];                 /* elements marks[0] to marks[4] */</pre>
+<figure><svg viewBox="0 0 493.3 80.6" role="img" aria-label="The array marks in memory (4 bytes for each int; the addresses are an example)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M105 50.4L169.8 50.4L169.8 30.2L105 30.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="132.3" y="43.2" font-size="8" fill="#1d1d1f">67</text><text x="121.6" y="59.5" font-size="6.8" fill="#1d1d1f">marks[0]</text><path d="M169.8 50.4L234.5 50.4L234.5 30.2L169.8 30.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="197" y="43.2" font-size="8" fill="#1d1d1f">89</text><text x="186.3" y="59.5" font-size="6.8" fill="#1d1d1f">marks[1]</text><path d="M234.5 50.4L299.2 50.4L299.2 30.2L234.5 30.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="261.8" y="43.2" font-size="8" fill="#1d1d1f">45</text><text x="251" y="59.5" font-size="6.8" fill="#1d1d1f">marks[2]</text><path d="M299.2 50.4L364 50.4L364 30.2L299.2 30.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="326.5" y="43.2" font-size="8" fill="#1d1d1f">92</text><text x="315.8" y="59.5" font-size="6.8" fill="#1d1d1f">marks[3]</text><path d="M364 50.4L428.7 50.4L428.7 30.2L364 30.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="391.2" y="43.2" font-size="8" fill="#1d1d1f">78</text><text x="380.5" y="59.5" font-size="6.8" fill="#1d1d1f">marks[4]</text><text x="129" y="26.1" font-size="6.6" fill="#1d1d1f" font-style="italic">2000</text><text x="193.7" y="26.1" font-size="6.6" fill="#1d1d1f" font-style="italic">2004</text><text x="258.5" y="26.1" font-size="6.6" fill="#1d1d1f" font-style="italic">2008</text><text x="323.2" y="26.1" font-size="6.6" fill="#1d1d1f" font-style="italic">2012</text><text x="387.9" y="26.1" font-size="6.6" fill="#1d1d1f" font-style="italic">2016</text><text x="78.6" y="43.3" font-size="6.8" fill="#1d1d1f">value</text><text x="71.1" y="26.1" font-size="6.6" fill="#1d1d1f" font-style="italic">address</text></svg><figcaption>Figure 3.1 The array marks in memory (4 bytes for each int; the addresses are an example)</figcaption></figure>
+<p><b>Initialization</b></p>
+<ol><li>At <b>compile time</b>: <code>int marks[5] = {67, 89, 45, 92, 78};</code></li></ol><ul><li>If fewer values are given, the remaining elements become zero.</li><li>The size may be left out: <code>int a[] = {1, 2, 3};</code> makes an array of 3 elements.</li></ul><ol><li>At <b>run time</b>, with a loop: <code>for (i = 0; i &lt; n; i++) scanf("%d", &amp;a[i]);</code></li></ol>
+<p>C does not check the limits of an array. Using <code>marks[5]</code> in an array of size 5 is an error that the compiler may not report.</p>
+<p><b>Program</b></p>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[50], n, i, sum = 0, large;
+    printf("How many numbers? ");
+    scanf("%d", &amp;n);
+    printf("Enter %d numbers: ", n);
+    for (i = 0; i &lt; n; i++)
+        scanf("%d", &amp;a[i]);
+    large = a[0];
+    for (i = 0; i &lt; n; i++)
+    {
+        sum = sum + a[i];
+        if (a[i] &gt; large)
+            large = a[i];
+    }
+    printf("Sum = %d\n", sum);
+    printf("Average = %.2f\n", (float)sum / n);
+    printf("Largest = %d\n", large);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>How many numbers? 5
+Enter 5 numbers: 67 89 45 92 78
+Sum = 371
+Average = 74.20
+Largest = 92</pre>
+<p><code>(float)sum</code> changes the sum into a real number, so that the fraction of the average is not lost.</p>
+<p><b>Address of an element</b></p>
+<p>The elements are next to one another in memory, so the address of any element can be calculated:</p>
+<p>address of a[i] = address of a[0] + i × size of one element</p>
+<p>If <code>marks[0]</code> is at 2000 and an int has 4 bytes, <code>marks[3]</code> is at 2000 + 3 × 4 = <b>2012</b>.</p>
+<div class="bx tip"><p class="bt">Example 1 (Numbers above the average)</p><p>The numbers are needed twice: first to find the average and then to compare them with it. So they must be stored in an array.</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[50], n, i, sum = 0, count = 0;
+    float avg;
+    printf("How many numbers? ");
+    scanf("%d", &amp;n);
+    printf("Enter the numbers: ");
+    for (i = 0; i &lt; n; i++)
+    {
+        scanf("%d", &amp;a[i]);
+        sum = sum + a[i];
+    }
+    avg = (float)sum / n;
+    printf("Average = %.2f\nAbove the average: ", avg);
+    for (i = 0; i &lt; n; i++)
+        if (a[i] &gt; avg)
+        {
+            printf("%d ", a[i]);
+            count++;
+        }
+    printf("\nCount = %d\n", count);
+    return 0;
+}</pre><p><b>Output</b></p><pre>How many numbers? 6
+Enter the numbers: 12 45 30 27 50 16
+Average = 30.00
+Above the average: 45 50
+Count = 2</pre><p>Check: 12 + 45 + 30 + 27 + 50 + 16 = 180 and 180/6 = <b>30</b>. The number 30 itself is not above the average.</p></div>
+<div class="bx tip"><p class="bt">Example 2 (Reverse an array in the same array)</p><p>The first element is exchanged with the last, the second with the last but one, and so on up to the middle.</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[] = {3, 8, 5, 9, 1}, n = 5, i, temp;
+    for (i = 0; i &lt; n / 2; i++)
+    {
+        temp = a[i];
+        a[i] = a[n - 1 - i];
+        a[n - 1 - i] = temp;
+    }
+    printf("Reversed: ");
+    for (i = 0; i &lt; n; i++)
+        printf("%d ", a[i]);
+    printf("\n");
+    return 0;
+}</pre><p><b>Output</b></p><pre>Reversed: 1 9 5 8 3</pre></div>
+<h2 id="s2">3.2 Searching an Array</h2>
+<p><b>Linear search</b> compares the key with each element of the array, one after another, from the first element. The search ends when the key is found or when the array ends. The array need not be sorted.</p>
+<figure><svg viewBox="0 0 493.3 104.9" role="img" aria-label="Linear search for the key 38" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M88.8 74.7L141.4 74.7L141.4 54.5L88.8 54.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="110.1" y="67.5" font-size="8" fill="#1d1d1f">25</text><text x="107.9" y="83.8" font-size="6.8" fill="#1d1d1f">a[0]</text><path d="M141.4 74.7L194 74.7L194 54.5L141.4 54.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="162.7" y="67.5" font-size="8" fill="#1d1d1f">12</text><text x="160.5" y="83.8" font-size="6.8" fill="#1d1d1f">a[1]</text><path d="M194 74.7L246.6 74.7L246.6 54.5L194 54.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="215.3" y="67.5" font-size="8" fill="#1d1d1f">60</text><text x="213" y="83.8" font-size="6.8" fill="#1d1d1f">a[2]</text><path d="M246.6 74.7L299.2 74.7L299.2 54.5L246.6 54.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="267.9" y="67.5" font-size="8" fill="#1d1d1f">38</text><text x="265.6" y="83.8" font-size="6.8" fill="#1d1d1f">a[3]</text><path d="M299.2 74.7L351.8 74.7L351.8 54.5L299.2 54.5Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="320.4" y="67.5" font-size="8" fill="#1d1d1f">71</text><text x="318.2" y="83.8" font-size="6.8" fill="#1d1d1f">a[4]</text><path d="M351.8 74.7L404.4 74.7L404.4 54.5L351.8 54.5Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="375.6" y="67.5" font-size="8" fill="#1d1d1f">9</text><text x="370.8" y="83.8" font-size="6.8" fill="#1d1d1f">a[5]</text><path d="M115.1 30.2L115.1 52.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M115.1 52.9L116.7 49.3L113.6 49.3Z" fill="#1f3a5f"/><text x="99.6" y="26.1" font-size="6.6" fill="#1d1d1f">not equal</text><path d="M167.7 30.2L167.7 52.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M167.7 52.9L169.3 49.3L166.2 49.3Z" fill="#1f3a5f"/><text x="152.2" y="26.1" font-size="6.6" fill="#1d1d1f">not equal</text><path d="M220.3 30.2L220.3 52.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M220.3 52.9L221.9 49.3L218.8 49.3Z" fill="#1f3a5f"/><text x="204.8" y="26.1" font-size="6.6" fill="#1d1d1f">not equal</text><path d="M272.9 30.2L272.9 52.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M272.9 52.9L274.5 49.3L271.4 49.3Z" fill="#1f3a5f"/><text x="254.2" y="26.1" font-size="6.6" fill="#1d1d1f">equal: stop</text></svg><figcaption>Figure 3.2 Linear search for the key 38</figcaption></figure>
+<p><b>Algorithm</b></p>
+<ol><li>Read n, the n elements and the key.</li><li>For i = 0 to n − 1: if a[i] is equal to the key, note the position and leave the loop.</li><li>If the key was found, print its position. Otherwise print "not found".</li></ol>
+<p><b>Lab program 4: linear search</b></p>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[50], n, key, i, pos = -1;
+    printf("Enter the number of elements: ");
+    scanf("%d", &amp;n);
+    printf("Enter the elements: ");
+    for (i = 0; i &lt; n; i++)
+        scanf("%d", &amp;a[i]);
+    printf("Enter the key: ");
+    scanf("%d", &amp;key);
+    for (i = 0; i &lt; n; i++)
+    {
+        if (a[i] == key)
+        {
+            pos = i;
+            break;
+        }
+    }
+    if (pos &gt;= 0)
+        printf("%d found at position %d\n", key, pos + 1);
+    else
+        printf("%d not found\n", key);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter the number of elements: 6
+Enter the elements: 25 12 60 38 71 9
+Enter the key: 38
+38 found at position 4</pre>
+<p>In the best case the key is the first element (1 comparison). In the worst case it is the last element or absent (n comparisons).</p>
+<div class="bx tip"><p class="bt">Example 3 (Binary search in a sorted array)</p><p>If the array is <b>sorted</b>, the key is compared with the middle element. If they are not equal, one half of the array can be left out. This is repeated until the key is found or nothing is left.</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[] = {9, 12, 25, 38, 60, 71, 84}, low = 0, high = 6, mid, key;
+    printf("Enter the key: ");
+    scanf("%d", &amp;key);
+    while (low &lt;= high)
+    {
+        mid = (low + high) / 2;
+        if (a[mid] == key)
+        {
+            printf("%d found at position %d\n", key, mid + 1);
+            return 0;
+        }
+        if (key &gt; a[mid])
+            low = mid + 1;          /* search the right half */
+        else
+            high = mid - 1;         /* search the left half */
+    }
+    printf("%d not found\n", key);
+    return 0;
+}</pre><p><b>Output</b></p><pre>Enter the key: 38
+38 found at position 4</pre><p>For 1000 elements, binary search needs at most 10 comparisons, but linear search may need 1000.</p></div>
+<h2 id="s3">3.3 Sorting an Array</h2>
+<p><b>Bubble sort</b> compares each pair of neighbouring elements and exchanges them if they are in the wrong order. After the first pass the largest element is at the end. After the second pass the second largest is in its place, and so on. For n elements, n − 1 passes are needed.</p>
+<p><b>Example: 40, 10, 50, 20</b></p>
+<div class="tw"><table><thead><tr><th>Pass</th><th>Comparisons and exchanges</th><th>Array after the pass</th></tr></thead><tbody><tr><td>1</td><td>40 &gt; 10: exchange; 40 &lt; 50; 50 &gt; 20: exchange</td><td>10, 40, 20, 50</td></tr><tr><td>2</td><td>10 &lt; 40; 40 &gt; 20: exchange</td><td>10, 20, 40, 50</td></tr><tr><td>3</td><td>10 &lt; 20</td><td>10, 20, 40, 50</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 146.3" role="img" aria-label="The first pass of bubble sort on 40, 10, 50, 20 (shaded: the pair that is compared)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M125.3 40.3L165.7 40.3L165.7 20.1L125.3 20.1Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="140.4" y="33.1" font-size="8" fill="#1d1d1f">40</text><path d="M165.7 40.3L206.2 40.3L206.2 20.1L165.7 20.1Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="180.9" y="33.1" font-size="8" fill="#1d1d1f">10</text><path d="M206.2 40.3L246.6 40.3L246.6 20.1L206.2 20.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="221.3" y="33.1" font-size="8" fill="#1d1d1f">50</text><path d="M246.6 40.3L287.1 40.3L287.1 20.1L246.6 20.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="261.8" y="33.1" font-size="8" fill="#1d1d1f">20</text><text x="301.3" y="35.2" font-size="7.2" fill="#1d1d1f">40 &gt; 10: exchange</text><text x="83.5" y="35.2" font-size="7" fill="#1d1d1f">Compare</text><path d="M125.3 68.6L165.7 68.6L165.7 48.4L125.3 48.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="140.4" y="61.4" font-size="8" fill="#1d1d1f">10</text><path d="M165.7 68.6L206.2 68.6L206.2 48.4L165.7 48.4Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="180.9" y="61.4" font-size="8" fill="#1d1d1f">40</text><path d="M206.2 68.6L246.6 68.6L246.6 48.4L206.2 48.4Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="221.3" y="61.4" font-size="8" fill="#1d1d1f">50</text><path d="M246.6 68.6L287.1 68.6L287.1 48.4L246.6 48.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="261.8" y="61.4" font-size="8" fill="#1d1d1f">20</text><text x="301.3" y="63.6" font-size="7.2" fill="#1d1d1f">40 &lt; 50: no change</text><text x="83.5" y="63.6" font-size="7" fill="#1d1d1f">Compare</text><path d="M125.3 96.9L165.7 96.9L165.7 76.7L125.3 76.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="140.4" y="89.8" font-size="8" fill="#1d1d1f">10</text><path d="M165.7 96.9L206.2 96.9L206.2 76.7L165.7 76.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="180.9" y="89.8" font-size="8" fill="#1d1d1f">40</text><path d="M206.2 96.9L246.6 96.9L246.6 76.7L206.2 76.7Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="221.3" y="89.8" font-size="8" fill="#1d1d1f">50</text><path d="M246.6 96.9L287.1 96.9L287.1 76.7L246.6 76.7Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="261.8" y="89.8" font-size="8" fill="#1d1d1f">20</text><text x="301.3" y="91.9" font-size="7.2" fill="#1d1d1f">50 &gt; 20: exchange</text><text x="83.5" y="91.9" font-size="7" fill="#1d1d1f">Compare</text><path d="M125.3 125.3L165.7 125.3L165.7 105L125.3 105Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="140.4" y="118.1" font-size="8" fill="#1d1d1f">10</text><path d="M165.7 125.3L206.2 125.3L206.2 105L165.7 105Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="180.9" y="118.1" font-size="8" fill="#1d1d1f">40</text><path d="M206.2 125.3L246.6 125.3L246.6 105L206.2 105Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="221.3" y="118.1" font-size="8" fill="#1d1d1f">20</text><path d="M246.6 125.3L287.1 125.3L287.1 105L246.6 105Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="261.8" y="118.1" font-size="8" fill="#1d1d1f">50</text><text x="301.3" y="120.2" font-size="7.2" fill="#1d1d1f">the largest is now at the end</text><text x="72.8" y="120.2" font-size="7" fill="#1d1d1f">After pass 1</text></svg><figcaption>Figure 3.3 The first pass of bubble sort on 40, 10, 50, 20 (shaded: the pair that is compared)</figcaption></figure>
+<p><b>Program</b></p>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[50], n, i, j, temp;
+    printf("Enter the number of elements: ");
+    scanf("%d", &amp;n);
+    printf("Enter the elements: ");
+    for (i = 0; i &lt; n; i++)
+        scanf("%d", &amp;a[i]);
+    for (i = 0; i &lt; n - 1; i++)              /* passes */
+    {
+        for (j = 0; j &lt; n - 1 - i; j++)      /* comparisons of one pass */
+        {
+            if (a[j] &gt; a[j + 1])
+            {
+                temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+        }
+    }
+    printf("Sorted array: ");
+    for (i = 0; i &lt; n; i++)
+        printf("%d ", a[i]);
+    printf("\n");
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter the number of elements: 4
+Enter the elements: 40 10 50 20
+Sorted array: 10 20 40 50</pre>
+<p>The number of comparisons is (n − 1) + (n − 2) + … + 1 = n(n − 1)/2. For 4 elements it is <b>6</b>.</p>
+<h2 id="s4">3.4 Two-dimensional Arrays</h2>
+<p>A <b>two-dimensional array</b> stores data in rows and columns, like a table or a matrix. It needs two subscripts: the first is the row and the second is the column.</p>
+<pre>type array-name[row_size][column_size];
+int m[2][3];                       /* 2 rows and 3 columns: 6 elements */</pre>
+<figure><svg viewBox="0 0 493.3 95.8" role="img" aria-label="The array m[2][3] as a table and in memory" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M74.7 52.4L109.1 52.4L109.1 30.2L74.7 30.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="89.3" y="44.2" font-size="8" fill="#1d1d1f">4</text><path d="M109.1 52.4L143.5 52.4L143.5 30.2L109.1 30.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="123.7" y="44.2" font-size="8" fill="#1d1d1f">7</text><path d="M143.5 52.4L177.9 52.4L177.9 30.2L143.5 30.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="158.1" y="44.2" font-size="8" fill="#1d1d1f">1</text><text x="49.3" y="44.3" font-size="6.8" fill="#1d1d1f">row 0</text><path d="M74.7 74.7L109.1 74.7L109.1 52.4L74.7 52.4Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="89.3" y="66.5" font-size="8" fill="#1d1d1f">2</text><path d="M109.1 74.7L143.5 74.7L143.5 52.4L109.1 52.4Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="123.7" y="66.5" font-size="8" fill="#1d1d1f">9</text><path d="M143.5 74.7L177.9 74.7L177.9 52.4L143.5 52.4Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="158.1" y="66.5" font-size="8" fill="#1d1d1f">5</text><text x="49.3" y="66.6" font-size="6.8" fill="#1d1d1f">row 1</text><text x="84" y="26.1" font-size="6.6" fill="#1d1d1f">col 0</text><text x="118.4" y="26.1" font-size="6.6" fill="#1d1d1f">col 1</text><text x="152.8" y="26.1" font-size="6.6" fill="#1d1d1f">col 2</text><path d="M188 52.4L222.4 52.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M222.4 52.4L218.7 50.9L218.7 54Z" fill="#1f3a5f"/><text x="187.3" y="47.4" font-size="6.6" fill="#1d1d1f">in memory</text><path d="M228.4 63.6L266.9 63.6L266.9 41.3L228.4 41.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="245.1" y="55.4" font-size="8" fill="#1d1d1f">4</text><text x="234.2" y="72.7" font-size="6.6" fill="#1d1d1f">m[0][0]</text><path d="M266.9 63.6L305.3 63.6L305.3 41.3L266.9 41.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="283.5" y="55.4" font-size="8" fill="#1d1d1f">7</text><text x="272.7" y="72.7" font-size="6.6" fill="#1d1d1f">m[0][1]</text><path d="M305.3 63.6L343.7 63.6L343.7 41.3L305.3 41.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="322" y="55.4" font-size="8" fill="#1d1d1f">1</text><text x="311.1" y="72.7" font-size="6.6" fill="#1d1d1f">m[0][2]</text><path d="M343.7 63.6L382.2 63.6L382.2 41.3L343.7 41.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="360.4" y="55.4" font-size="8" fill="#1d1d1f">2</text><text x="349.6" y="72.7" font-size="6.6" fill="#1d1d1f">m[1][0]</text><path d="M382.2 63.6L420.6 63.6L420.6 41.3L382.2 41.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="398.8" y="55.4" font-size="8" fill="#1d1d1f">9</text><text x="388" y="72.7" font-size="6.6" fill="#1d1d1f">m[1][1]</text><path d="M420.6 63.6L459 63.6L459 41.3L420.6 41.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="437.3" y="55.4" font-size="8" fill="#1d1d1f">5</text><text x="426.4" y="72.7" font-size="6.6" fill="#1d1d1f">m[1][2]</text></svg><figcaption>Figure 3.4 The array m[2][3] as a table and in memory</figcaption></figure>
+<p><b>Initialization</b></p>
+<pre>int m[2][3] = {{4, 7, 1}, {2, 9, 5}};
+int m[2][3] = {4, 7, 1, 2, 9, 5};      /* the same, filled row by row */
+int m[][3]  = {{4, 7, 1}, {2, 9, 5}};  /* the row size may be left out */</pre>
+<p>In memory the elements are stored <b>row after row</b>.</p>
+<p><b>Transpose</b></p>
+<p>The transpose of a matrix is found by changing its rows into columns: t[j][i] = a[i][j].</p>
+<p><b>Lab program 7: transpose</b></p>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[10][10], t[10][10], m, n, i, j;
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &amp;m, &amp;n);
+    printf("Enter the matrix:\n");
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; n; j++)
+            scanf("%d", &amp;a[i][j]);
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; n; j++)
+            t[j][i] = a[i][j];
+    printf("Transpose:\n");
+    for (i = 0; i &lt; n; i++)
+    {
+        for (j = 0; j &lt; m; j++)
+            printf("%4d", t[i][j]);
+        printf("\n");
+    }
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter rows and columns: 2 3
+Enter the matrix:
+4 7 1
+2 9 5
+Transpose:
+   4   2
+   7   9
+   1   5</pre>
+<div class="bx tip"><p class="bt">Example 4 (Sum of each row, and trace of a square matrix)</p><p>The trace is the sum of the elements on the main diagonal, where the row and the column numbers are equal.</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[3][3] = {{2, 4, 1}, {0, 5, 7}, {6, 3, 8}}, i, j, row, trace = 0;
+    for (i = 0; i &lt; 3; i++)
+    {
+        row = 0;                     /* start again for each row */
+        for (j = 0; j &lt; 3; j++)
+            row = row + a[i][j];
+        trace = trace + a[i][i];
+        printf("Sum of row %d = %d\n", i + 1, row);
+    }
+    printf("Trace = %d\n", trace);
+    return 0;
+}</pre><p><b>Output</b></p><pre>Sum of row 1 = 7
+Sum of row 2 = 12
+Sum of row 3 = 17
+Trace = 15</pre><p>Check: 2 + 5 + 8 = <b>15</b>.</p></div>
+<h2 id="s5">3.5 Matrix Multiplication</h2>
+<p>Two matrices A (m × n) and B (p × q) can be multiplied only if <b>n = p</b>, that is, the number of columns of A is equal to the number of rows of B. The product C has the order m × q, and</p>
+<p>c[i][j] = Σ a[i][k] × b[k][j], for k = 0 to n − 1</p>
+<figure><svg viewBox="0 0 493.3 98.2" role="img" aria-label="Each element of the product needs one row of A and one column of B" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M54.5 54.9L88.8 54.9L88.8 32.6L54.5 32.6Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="69.1" y="46.7" font-size="8" fill="#1d1d1f">1</text><path d="M88.8 54.9L123.2 54.9L123.2 32.6L88.8 32.6Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="103.5" y="46.7" font-size="8" fill="#1d1d1f">2</text><path d="M54.5 77.1L88.8 77.1L88.8 54.9L54.5 54.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="69.1" y="68.9" font-size="8" fill="#1d1d1f">3</text><path d="M88.8 77.1L123.2 77.1L123.2 54.9L88.8 54.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="103.5" y="68.9" font-size="8" fill="#1d1d1f">4</text><text x="85.7" y="26.1" font-size="8" fill="#1d1d1f" font-weight="700">A</text><text x="133.3" y="60.5" font-size="10" fill="#1d1d1f">×</text><path d="M151.6 54.9L185.9 54.9L185.9 32.6L151.6 32.6Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="166.2" y="46.7" font-size="8" fill="#1d1d1f">5</text><path d="M185.9 54.9L220.3 54.9L220.3 32.6L185.9 32.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="200.6" y="46.7" font-size="8" fill="#1d1d1f">6</text><path d="M151.6 77.1L185.9 77.1L185.9 54.9L151.6 54.9Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="166.2" y="68.9" font-size="8" fill="#1d1d1f">7</text><path d="M185.9 77.1L220.3 77.1L220.3 54.9L185.9 54.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="200.6" y="68.9" font-size="8" fill="#1d1d1f">8</text><text x="182.9" y="26.1" font-size="8" fill="#1d1d1f" font-weight="700">B</text><text x="230.4" y="60.5" font-size="10" fill="#1d1d1f">=</text><path d="M248.7 54.9L283.1 54.9L283.1 32.6L248.7 32.6Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="260.8" y="46.7" font-size="8" fill="#1d1d1f">19</text><path d="M283.1 54.9L317.4 54.9L317.4 32.6L283.1 32.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="295.2" y="46.7" font-size="8" fill="#1d1d1f">22</text><path d="M248.7 77.1L283.1 77.1L283.1 54.9L248.7 54.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="260.8" y="68.9" font-size="8" fill="#1d1d1f">43</text><path d="M283.1 77.1L317.4 77.1L317.4 54.9L283.1 54.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="295.2" y="68.9" font-size="8" fill="#1d1d1f">50</text><text x="280.2" y="26.1" font-size="8" fill="#1d1d1f" font-weight="700">C</text><text x="337.7" y="48.4" font-size="7" fill="#1d1d1f">row 0 of A with column 0 of B:</text><text x="337.7" y="62.6" font-size="7.8" fill="#1d1d1f" font-weight="700">1 × 5 + 2 × 7 = 19</text></svg><figcaption>Figure 3.5 Each element of the product needs one row of A and one column of B</figcaption></figure>
+<p><b>Algorithm</b></p>
+<ol><li>Read the orders m, n and p, q.</li><li>If n ≠ p, print "Multiplication is not possible" and stop.</li><li>Read the elements of A and B.</li><li>For each row i of A and each column j of B: set c[i][j] = 0, and add a[i][k] × b[k][j] for all k.</li><li>Print C and stop.</li></ol>
+<p><b>Lab program 13: matrix multiplication</b></p>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[10][10], b[10][10], c[10][10], m, n, p, q, i, j, k;
+    printf("Rows and columns of A: ");
+    scanf("%d %d", &amp;m, &amp;n);
+    printf("Rows and columns of B: ");
+    scanf("%d %d", &amp;p, &amp;q);
+    if (n != p)
+    {
+        printf("Multiplication is not possible\n");
+        return 0;
+    }
+    printf("Enter matrix A:\n");
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; n; j++)
+            scanf("%d", &amp;a[i][j]);
+    printf("Enter matrix B:\n");
+    for (i = 0; i &lt; p; i++)
+        for (j = 0; j &lt; q; j++)
+            scanf("%d", &amp;b[i][j]);
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; q; j++)
+        {
+            c[i][j] = 0;
+            for (k = 0; k &lt; n; k++)
+                c[i][j] = c[i][j] + a[i][k] * b[k][j];
+        }
+    printf("Product:\n");
+    for (i = 0; i &lt; m; i++)
+    {
+        for (j = 0; j &lt; q; j++)
+            printf("%5d", c[i][j]);
+        printf("\n");
+    }
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Rows and columns of A: 2 2
+Rows and columns of B: 2 2
+Enter matrix A:
+1 2
+3 4
+Enter matrix B:
+5 6
+7 8
+Product:
+   19   22
+   43   50</pre>
+<p>Check: c[0][0] = 1 × 5 + 2 × 7 = <b>19</b> and c[1][1] = 3 × 6 + 4 × 8 = <b>50</b>.</p>
+<h2 id="s6">3.6 Strings: Declaration, Reading and Writing</h2>
+<p>A <b>string</b> is a sequence of characters treated as one item. In C it is stored in a <b>character array</b>, and its end is marked by the <b>null character</b> <code>'\0'</code>.</p>
+<p><b>Declaration and initialization</b></p>
+<pre>char city[10];
+char city[10] = "NEW DELHI";
+char city[10] = {'N','E','W',' ','D','E','L','H','I','\0'};</pre>
+<figure><svg viewBox="0 0 493.3 70.5" role="img" aria-label="The string stored in the array city (the empty cell is the blank space)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M84.8 40.3L119.2 40.3L119.2 20.1L84.8 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="99" y="33.1" font-size="8" fill="#1d1d1f">N</text><text x="96.7" y="49.4" font-size="6.8" fill="#1d1d1f">[0]</text><path d="M119.2 40.3L153.6 40.3L153.6 20.1L119.2 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="133.9" y="33.1" font-size="8" fill="#1d1d1f">E</text><text x="131.1" y="49.4" font-size="6.8" fill="#1d1d1f">[1]</text><path d="M153.6 40.3L188 40.3L188 20.1L153.6 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="166.8" y="33.1" font-size="8" fill="#1d1d1f">W</text><text x="165.5" y="49.4" font-size="6.8" fill="#1d1d1f">[2]</text><path d="M188 40.3L222.4 40.3L222.4 20.1L188 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="203.8" y="33.1" font-size="8" fill="#1d1d1f"> </text><text x="199.9" y="49.4" font-size="6.8" fill="#1d1d1f">[3]</text><path d="M222.4 40.3L256.8 40.3L256.8 20.1L222.4 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="236.5" y="33.1" font-size="8" fill="#1d1d1f">D</text><text x="234.3" y="49.4" font-size="6.8" fill="#1d1d1f">[4]</text><path d="M256.8 40.3L291.1 40.3L291.1 20.1L256.8 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="271.4" y="33.1" font-size="8" fill="#1d1d1f">E</text><text x="268.7" y="49.4" font-size="6.8" fill="#1d1d1f">[5]</text><path d="M291.1 40.3L325.5 40.3L325.5 20.1L291.1 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="306.1" y="33.1" font-size="8" fill="#1d1d1f">L</text><text x="303.1" y="49.4" font-size="6.8" fill="#1d1d1f">[6]</text><path d="M325.5 40.3L359.9 40.3L359.9 20.1L325.5 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="339.7" y="33.1" font-size="8" fill="#1d1d1f">H</text><text x="337.5" y="49.4" font-size="6.8" fill="#1d1d1f">[7]</text><path d="M359.9 40.3L394.3 40.3L394.3 20.1L359.9 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="375.4" y="33.1" font-size="8" fill="#1d1d1f">I</text><text x="371.9" y="49.4" font-size="6.8" fill="#1d1d1f">[8]</text><path d="M394.3 40.3L428.7 40.3L428.7 20.1L394.3 20.1Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="407.1" y="33.1" font-size="8" fill="#1d1d1f">\0</text><text x="406.3" y="49.4" font-size="6.8" fill="#1d1d1f">[9]</text><text x="63.7" y="33.2" font-size="7.4" fill="#1d1d1f" font-weight="700">city</text></svg><figcaption>Figure 3.6 The string stored in the array city (the empty cell is the blank space)</figcaption></figure>
+<p>The size must be at least <b>one more</b> than the number of characters, to leave room for <code>'\0'</code>. "NEW DELHI" has 9 characters (with the space), so the size is 10.</p>
+<p><b>Reading strings</b></p>
+<ul><li><code>scanf("%s", name);</code> reads one word. It stops at the first blank space. No <code>&amp;</code> is needed, because the array name is itself an address.</li><li><code>scanf("%[^\n]", line);</code> reads a full line with spaces.</li><li><code>fgets(line, size, stdin);</code> reads a full line, but never more than size − 1 characters, so it is safe. It also stores the new-line character. (The older function <code>gets</code> is unsafe and has been removed from the language since C11.)</li><li><code>getchar()</code> in a loop reads the characters one by one.</li></ul>
+<p><b>Writing strings</b></p>
+<ul><li><code>printf("%s", name);</code> writes the string. <code>%10s</code> uses 10 columns, and <code>%-10.4s</code> writes only the first 4 characters from the left.</li><li><code>puts(name);</code> writes the string and moves to a new line.</li><li><code>putchar()</code> in a loop writes the characters one by one.</li></ul>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    char name[20], place[40];
+    printf("Enter a name: ");
+    scanf("%s", name);
+    printf("Enter a place: ");
+    scanf(" %[^\n]", place);
+    printf("%s lives at %s\n", name, place);
+    printf("|%10s|%-10.2s|\n", name, name);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter a name: Asha
+Enter a place: Mysuru Road, Bengaluru
+Asha lives at Mysuru Road, Bengaluru
+|      Asha|As        |</pre>
+<div class="tw"><table><thead><tr><th>To read</th><th>Use</th><th>Stops at</th></tr></thead><tbody><tr><td>One word</td><td><code>scanf("%s", s)</code></td><td>The first white space</td></tr><tr><td>A line</td><td><code>scanf("%[^\n]", s)</code></td><td>The new line</td></tr><tr><td>A line, with a limit</td><td><code>fgets(s, size, stdin)</code></td><td>The new line or size − 1 characters</td></tr><tr><td>One character</td><td><code>getchar()</code></td><td>After one character</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example 5 (Count the vowels, digits and spaces of a line)</p><pre>#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int main()
+{
+    char s[80], ch;
+    int i, v = 0, d = 0, sp = 0;
+    printf("Enter a line: ");
+    scanf("%[^\n]", s);
+    for (i = 0; s[i] != '\0'; i++)
+    {
+        ch = tolower(s[i]);
+        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u')
+            v++;
+        else if (isdigit(ch))
+            d++;
+        else if (ch == ' ')
+            sp++;
+    }
+    printf("Vowels = %d, digits = %d, spaces = %d\n", v, d, sp);
+    return 0;
+}</pre><p><b>Output</b></p><pre>Enter a line: Room 24 is on floor 3
+Vowels = 6, digits = 3, spaces = 5</pre><p>The loop stops at the null character, so the length of the line need not be known.</p></div>
+<h2 id="s7">3.7 Arithmetic Operations on Characters</h2>
+<p>A character in an expression is changed into its integer (ASCII) value: 'A' is 65, 'a' is 97 and '0' is 48.</p>
+<ul><li><code>x = 'd' - 1;</code> gives 99, the value of 'c'.</li><li><code>ch &gt;= 'A' &amp;&amp; ch &lt;= 'Z'</code> tests for a capital letter.</li><li><code>ch + 32</code> (or <code>ch - 'A' + 'a'</code>) changes a capital letter into a small letter.</li><li><code>'7' - '0'</code> gives the number 7. The function <code>atoi("2025")</code> changes a string of digits into the integer 2025.</li></ul>
+<div class="bx tip"><p class="bt">Example 6 (Change a word into capital letters without a library function)</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    char s[30];
+    int i;
+    printf("Enter a word: ");
+    scanf("%s", s);
+    for (i = 0; s[i] != '\0'; i++)
+        if (s[i] &gt;= 'a' &amp;&amp; s[i] &lt;= 'z')
+            s[i] = s[i] - 'a' + 'A';       /* the same as s[i] - 32 */
+    printf("In capitals: %s\n", s);
+    return 0;
+}</pre><p><b>Output</b></p><pre>Enter a word: Mysuru
+In capitals: MYSURU</pre><p>The letter M is already a capital letter, so the test is false and it is not changed.</p></div>
+<h2 id="s8">3.8 Comparison of Two Strings</h2>
+<p>Two strings <b>cannot</b> be compared with <code>==</code>, because the name of an array gives only its address. They are compared <b>character by character</b> until two characters differ or a null character is reached.</p>
+<div class="bx tip"><p class="bt">Example 7 (Compare two strings without strcmp)</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    char a[30], b[30];
+    int i = 0;
+    printf("Enter two words: ");
+    scanf("%s %s", a, b);
+    while (a[i] == b[i] &amp;&amp; a[i] != '\0')
+        i++;                            /* go on while they are equal */
+    if (a[i] == b[i])
+        printf("The words are equal\n");
+    else if (a[i] &lt; b[i])
+        printf("%s comes before %s\n", a, b);
+    else
+        printf("%s comes after %s\n", a, b);
+    return 0;
+}</pre><p><b>Output</b></p><pre>Enter two words: board boat
+board comes before boat</pre><p>The first three letters b, o, a are equal. Then r (114) is less than t (116), so board comes first, as in a dictionary.</p></div>
+<h2 id="s9">3.9 String-handling Functions</h2>
+<p>The header file <code>string.h</code> has the functions that work on strings.</p>
+<div class="tw"><table><thead><tr><th>Function</th><th>Action</th><th>Example</th></tr></thead><tbody><tr><td><code>strlen(s)</code></td><td>Returns the number of characters, without <code>'\0'</code></td><td><code>strlen("VTU")</code> is 3</td></tr><tr><td><code>strcpy(s1, s2)</code></td><td>Copies s2 into s1</td><td><code>strcpy(city, "MYSURU")</code></td></tr><tr><td><code>strcat(s1, s2)</code></td><td>Joins s2 at the end of s1</td><td>"NEW " and "DELHI" give "NEW DELHI"</td></tr><tr><td><code>strcmp(s1, s2)</code></td><td>Compares two strings: 0 if equal, negative if s1 comes first, positive if s2 comes first</td><td><code>strcmp("ram", "ram")</code> is 0</td></tr></tbody></table></div>
+<ul><li>s1 must be large enough to hold the result of <code>strcpy</code> and <code>strcat</code>.</li><li>Strings cannot be copied with <code>=</code> or compared with <code>==</code>.</li><li><code>strncpy</code>, <code>strncat</code> and <code>strncmp</code> work on the first n characters only. <code>strstr(s1, s2)</code> finds s2 inside s1.</li></ul>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main()
+{
+    char s1[30] = "Good ", s2[] = "Morning", s3[30];
+    printf("Length of s2 = %d\n", (int)strlen(s2));
+    strcpy(s3, s2);
+    printf("Copy of s2   = %s\n", s3);
+    strcat(s1, s2);
+    printf("Joined       = %s\n", s1);
+    if (strcmp(s2, s3) == 0)
+        printf("s2 and s3 are equal\n");
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Length of s2 = 7
+Copy of s2   = Morning
+Joined       = Good Morning
+s2 and s3 are equal</pre>
+<figure><svg viewBox="0 0 493.3 134.2" role="img" aria-label="strcat(s1, s2): the null character of s1 is replaced by the first letter of s2" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M76.7 38.3L103 38.3L103 20.1L76.7 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="86.8" y="32.1" font-size="8" fill="#1d1d1f">G</text><path d="M103 38.3L129.3 38.3L129.3 20.1L103 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="113.7" y="32.1" font-size="8" fill="#1d1d1f">o</text><path d="M129.3 38.3L155.6 38.3L155.6 20.1L129.3 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="140" y="32.1" font-size="8" fill="#1d1d1f">o</text><path d="M155.6 38.3L181.9 38.3L181.9 20.1L155.6 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="166.3" y="32.1" font-size="8" fill="#1d1d1f">d</text><path d="M181.9 38.3L208.2 38.3L208.2 20.1L181.9 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="193.6" y="32.1" font-size="8" fill="#1d1d1f"> </text><path d="M208.2 38.3L234.5 38.3L234.5 20.1L208.2 20.1Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="217" y="32.1" font-size="8" fill="#1d1d1f">\0</text><text x="35.7" y="34.3" font-size="7" fill="#1d1d1f">s1 before</text><path d="M76.7 72.7L103 72.7L103 54.5L76.7 54.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="86.5" y="66.5" font-size="8" fill="#1d1d1f">M</text><path d="M103 72.7L129.3 72.7L129.3 54.5L103 54.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="113.7" y="66.5" font-size="8" fill="#1d1d1f">o</text><path d="M129.3 72.7L155.6 72.7L155.6 54.5L129.3 54.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="140.7" y="66.5" font-size="8" fill="#1d1d1f">r</text><path d="M155.6 72.7L181.9 72.7L181.9 54.5L155.6 54.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="166.2" y="66.5" font-size="8" fill="#1d1d1f">n</text><path d="M181.9 72.7L208.2 72.7L208.2 54.5L181.9 54.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="194" y="66.5" font-size="8" fill="#1d1d1f">i</text><path d="M208.2 72.7L234.5 72.7L234.5 54.5L208.2 54.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="218.8" y="66.5" font-size="8" fill="#1d1d1f">n</text><path d="M234.5 72.7L260.8 72.7L260.8 54.5L234.5 54.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="245.2" y="66.5" font-size="8" fill="#1d1d1f">g</text><path d="M260.8 72.7L287.1 72.7L287.1 54.5L260.8 54.5Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="269.6" y="66.5" font-size="8" fill="#1d1d1f">\0</text><text x="60.5" y="68.7" font-size="7" fill="#1d1d1f">s2</text><path d="M76.7 113.1L103 113.1L103 94.9L76.7 94.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="86.8" y="107" font-size="8" fill="#1d1d1f">G</text><path d="M103 113.1L129.3 113.1L129.3 94.9L103 94.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="113.7" y="107" font-size="8" fill="#1d1d1f">o</text><path d="M129.3 113.1L155.6 113.1L155.6 94.9L129.3 94.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="140" y="107" font-size="8" fill="#1d1d1f">o</text><path d="M155.6 113.1L181.9 113.1L181.9 94.9L155.6 94.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="166.3" y="107" font-size="8" fill="#1d1d1f">d</text><path d="M181.9 113.1L208.2 113.1L208.2 94.9L181.9 94.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="193.6" y="107" font-size="8" fill="#1d1d1f"> </text><path d="M208.2 113.1L234.5 113.1L234.5 94.9L208.2 94.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="218" y="107" font-size="8" fill="#1d1d1f">M</text><path d="M234.5 113.1L260.8 113.1L260.8 94.9L234.5 94.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="245.2" y="107" font-size="8" fill="#1d1d1f">o</text><path d="M260.8 113.1L287.1 113.1L287.1 94.9L260.8 94.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="272.2" y="107" font-size="8" fill="#1d1d1f">r</text><path d="M287.1 113.1L313.4 113.1L313.4 94.9L287.1 94.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="297.7" y="107" font-size="8" fill="#1d1d1f">n</text><path d="M313.4 113.1L339.7 113.1L339.7 94.9L313.4 94.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="325.4" y="107" font-size="8" fill="#1d1d1f">i</text><path d="M339.7 113.1L366 113.1L366 94.9L339.7 94.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="350.3" y="107" font-size="8" fill="#1d1d1f">n</text><path d="M366 113.1L392.3 113.1L392.3 94.9L366 94.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="376.6" y="107" font-size="8" fill="#1d1d1f">g</text><path d="M392.3 113.1L418.6 113.1L418.6 94.9L392.3 94.9Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="401.1" y="107" font-size="8" fill="#1d1d1f">\0</text><text x="41.5" y="109.2" font-size="7" fill="#1d1d1f">s1 after</text><path d="M89.9 73.7L219.3 93.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M219.3 93.9L215.9 91.8L215.4 94.9Z" fill="#1f3a5f"/><text x="230.5" y="88.4" font-size="6.8" fill="#1d1d1f">s2 is copied from the place of the null character</text></svg><figcaption>Figure 3.7 strcat(s1, s2): the null character of s1 is replaced by the first letter of s2</figcaption></figure>
+<p><b>Lab program 8: length, copy and joining without the library functions</b></p>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    char s1[50], s2[50], s3[100];
+    int i, j;
+    printf("Enter two strings: ");
+    scanf("%s %s", s1, s2);
+
+    for (i = 0; s1[i] != '\0'; i++)          /* length of s1 */
+        ;
+    printf("Length of the first string = %d\n", i);
+
+    for (i = 0; s1[i] != '\0'; i++)          /* copy s1 into s3 */
+        s3[i] = s1[i];
+    s3[i] = '\0';
+    printf("Copy = %s\n", s3);
+
+    for (j = 0; s2[j] != '\0'; j++)          /* join s2 at the end of s3 */
+        s3[i + j] = s2[j];
+    s3[i + j] = '\0';
+    printf("Joined = %s\n", s3);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter two strings: Good Morning
+Length of the first string = 4
+Copy = Good
+Joined = GoodMorning</pre>
+<div class="bx tip"><p class="bt">Example 8 (Sort names in alphabetical order)</p><p>A list of names is stored in a two-dimensional character array: one row for each name. <code>strcmp</code> compares two rows and <code>strcpy</code> copies them.</p><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main()
+{
+    char name[4][10] = {"Kiran", "Asha", "Ravi", "Deepa"}, temp[10];
+    int i, j;
+    for (i = 0; i &lt; 3; i++)
+        for (j = 0; j &lt; 3 - i; j++)
+            if (strcmp(name[j], name[j + 1]) &gt; 0)
+            {
+                strcpy(temp, name[j]);
+                strcpy(name[j], name[j + 1]);
+                strcpy(name[j + 1], temp);
+            }
+    for (i = 0; i &lt; 4; i++)
+        printf("%s\n", name[i]);
+    return 0;
+}</pre><p><b>Output</b></p><pre>Asha
+Deepa
+Kiran
+Ravi</pre></div>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>Using <code>a[n]</code> in an array of size n. The last element is <code>a[n - 1]</code>.</li><li>Forgetting to make the sum zero before adding. In a matrix program, <code>c[i][j]</code> must be made zero for every element.</li><li>Giving a size that is not enough for the null character.</li><li>Copying a string with <code>=</code> or comparing strings with <code>==</code>.</li><li>Writing <code>&amp;name</code> with <code>%s</code> in scanf. Only <code>name</code> is needed.</li><li>Using <code>%s</code> to read a name that has blank spaces.</li><li>Using binary search on an array that is not sorted.</li><li>Multiplying matrices without checking that the columns of A are equal to the rows of B.</li></ul></div>
+<h2 id="s10">3.10 Practice (with answers)</h2>
+<div class="bx panel"><ol><li>How many elements has <code>float x[4][5]</code>, and how many bytes does it need? (<b>20 elements, 80 bytes</b>)</li><li><code>int a[10]</code> starts at the address 3000. Find the address of <code>a[6]</code> if an int has 4 bytes. (<b>3024</b>)</li><li>What are the values in <code>int a[5] = {4, 9};</code>? (<b>4, 9, 0, 0, 0</b>)</li><li>How many comparisons does bubble sort make for 6 elements? (<b>15</b>)</li><li>Write the array 7, 3, 9, 1 after the first pass of bubble sort. (<b>3, 7, 1, 9</b>)</li><li>What is the value of <code>strlen("C Program")</code>? (<b>9</b>)</li><li>What is the least size of an array that can store "BENGALURU"? (<b>10</b>)</li><li>A has the order 2 × 3 and B has the order 3 × 4. What is the order of the product? (<b>2 × 4</b>)</li></ol></div>
+<h2 id="s11">Quick Revision</h2>
+<div class="bx panel"><ul><li><b>Array:</b> items of the same type, one name, continuous memory, index from 0.</li><li><b>Address</b> of a[i] = base address + i × size of one element.</li><li><b>Linear search:</b> any array, up to n comparisons. <b>Binary search:</b> sorted array only.</li><li><b>Bubble sort:</b> n − 1 passes and n(n − 1)/2 comparisons.</li><li><b>Transpose:</b> <code>t[j][i] = a[i][j]</code>.</li><li><b>Product:</b> <code>c[i][j] += a[i][k] * b[k][j]</code>, possible only if the columns of A are equal to the rows of B.</li><li><b>String:</b> characters ending with <code>'\0'</code>.</li><li><b>Functions:</b> <code>strlen</code> length, <code>strcpy</code> copy, <code>strcat</code> join, <code>strcmp</code> compare (0 if equal).</li></ul></div>
+<h2 id="s12">3.11 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>What is an array? Explain the declaration and initialization of one-dimensional arrays.</li><li>Write a C program to find the sum, average and largest of N numbers.</li><li>Explain linear search and write a C program for it.</li><li>Explain the bubble sort technique with an example and a program.</li><li>Explain the declaration and initialization of two-dimensional arrays.</li><li>Write a C program to find the transpose of a matrix.</li><li>Write a C program to multiply two matrices.</li><li>What is a string? Explain the ways of reading and writing strings.</li><li>Explain arithmetic operations on characters with examples.</li><li>Explain any four string-handling functions with examples.</li><li>Write a C program to compare two strings without using the library function.</li><li>Write a C program to find the length of a string, copy it and join two strings without library functions.</li></ol></div>

@@ -7,7 +7,7 @@ import DownloadCount from '../../../components/DownloadCount.astro';
 import { SITE } from '../../../config';
 import { subjectIndex, syllabus, getBranch, getScheme, semUrl, subjectUrl } from '../../../lib/catalog';
 import { getAllNotes, noteKey, noteLabel, noteUrl, type NoteFile } from '../../../lib/notes';
-import { simpQuestions } from '../../../lib/text';
+import { noteText, simpQuestions, textSections } from '../../../lib/text';
 
 export async function getStaticPaths() {
   const all = await getAllNotes();
@@ -25,6 +25,8 @@ const branch = getBranch(primary.branch)!;
 const scheme = getScheme(primary.scheme)!;
 const mod = file.module != null ? syllabus[file.code]?.modules.find((m) => m.num === file.module) : undefined;
 const questions = file.simp ? simpQuestions(file.code) : [];
+const html = noteText(file.code, file.slug);   // the same notes as text, shown under the PDF
+const sections = textSections(html);
 const isLab = subject.type === 'Lab';   // a lab has experiments, not modules
 const heading = file.lab ? `${subject.code} Lab Manual` : file.mcq ? `${subject.code} MCQ Questions with Answers` : file.simp ? `${subject.code} Important Questions with Answers (SIMP)` : file.module != null ? `${subject.code} Module ${file.module} Notes` : `${subject.code} Complete Notes`;
 const title = file.lab ? `${subject.code} Lab Manual PDF with Viva Questions – ${subject.name} | VTU ${scheme.label}` : file.mcq ? `${subject.code} MCQ Questions with Answers – ${subject.name}` : file.simp ? `${subject.code} Important Questions with Answers (SIMP) – ${subject.name}`
@@ -48,7 +50,7 @@ const ld = {
 <Base
   title={title}
   description={description}
-  ads={SITE.adsOnPdfPages}
+  ads={SITE.adsOnPdfPages && !!html}
   jsonLd={ld}
   type="article">
   <section class="page-hero">
@@ -66,6 +68,7 @@ const ld = {
         <span class="chip">{file.size}</span>
         <span class="chip" hidden><Icon name="download" size={14} /> <DownloadCount files={[file]} /></span>
         <span class="chip">{scheme.label}</span>
+        {html && <a class="chip" href="#text"><Icon name="book" size={14} /> Read as text</a>}
       </div>
     </div>
   </section>
@@ -112,6 +115,14 @@ const ld = {
           </a>
         )}
       </div>
+
+      {html && (
+        <article class="panel" id="text" style="margin-top:14px">
+          <div class="panel-head"><h2><Icon name="book" /> {heading} as text</h2></div>
+          {sections.length > 1 && <nav class="chips text-nav" aria-label="Sections of the text">{sections.map((x) => <a class="chip" href={`#${x.id}`} set:html={x.title} />)}</nav>}
+          <div class="note-text" set:html={html} />
+        </article>
+      )}
     </div>
   </section>
 </Base>

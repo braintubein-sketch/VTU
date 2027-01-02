@@ -1,0 +1,438 @@
+<h2 id="module-1">Module 1: Probability Distributions</h2>
+<h3 id="m1-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Probability Mass Function</span> Define a probability mass function. A random variable X has the distribution x: 0, 1, 2, 3, 4, 5, 6, 7 with p(x): 0, k, 2k, 2k, 3k, k<sup>2</sup>, 2k<sup>2</sup>, 7k<sup>2</sup> + k. Find k, P(X &lt; 6), P(X ≥ 6), P(0 &lt; X &lt; 5), the mean and the variance.</span></h3>
+<p class="ans">Answer</p>
+<p>If a discrete random variable X takes the values x<sub>1</sub>, x<sub>2</sub>, ..., then p(x<sub>i</sub>) = P(X = x<sub>i</sub>) is its <b>probability mass function (pmf)</b> when <b>p(x<sub>i</sub>) ≥ 0 for every i</b> and <b>Σ p(x<sub>i</sub>) = 1</b>.</p>
+<p><b>To find k:</b> the probabilities must add up to 1:</p>
+<p>0 + k + 2k + 2k + 3k + k<sup>2</sup> + 2k<sup>2</sup> + 7k<sup>2</sup> + k = 1 ⇒ 10k<sup>2</sup> + 9k − 1 = 0 ⇒ (10k − 1)(k + 1) = 0.</p>
+<p>k = −1 is rejected, because a probability cannot be negative. So <b>k = 1/10</b>, and the distribution is:</p>
+<div class="tw"><table><thead><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody><tr><td>p(x)</td><td>0</td><td>0.1</td><td>0.2</td><td>0.2</td><td>0.3</td><td>0.01</td><td>0.02</td><td>0.17</td></tr></tbody></table></div>
+<h4>Probabilities</h4>
+<ul><li>P(X &lt; 6) = 0 + 0.1 + 0.2 + 0.2 + 0.3 + 0.01 = <b>0.81</b></li><li>P(X ≥ 6) = 1 − P(X &lt; 6) = 1 − 0.81 = <b>0.19</b></li><li>P(0 &lt; X &lt; 5) = 0.1 + 0.2 + 0.2 + 0.3 = <b>0.8</b></li></ul>
+<p><b>Mean</b> μ = Σ x p(x) = 1(0.1) + 2(0.2) + 3(0.2) + 4(0.3) + 5(0.01) + 6(0.02) + 7(0.17) = <b>3.66</b></p>
+<p><b>Variance:</b> E(X<sup>2</sup>) = Σ x<sup>2</sup> p(x) = 0.1 + 0.8 + 1.8 + 4.8 + 0.25 + 0.72 + 8.33 = 16.80</p>
+<p>σ<sup>2</sup> = E(X<sup>2</sup>) − μ<sup>2</sup> = 16.80 − (3.66)<sup>2</sup> = 16.80 − 13.3956 = <b>3.4044</b></p>
+<h3 id="m1-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Binomial Distribution: Mean and SD</span> Derive the mean and the standard deviation of the binomial distribution.</span></h3>
+<p class="ans">Answer</p>
+<p>In n independent trials, let p be the probability of success in each trial and q = 1 − p. The number of successes X has the pmf</p>
+<p><b>P(X = x) = <sup>n</sup>C<sub>x</sub> p<sup>x</sup> q<sup>n − x</sup>,  x = 0, 1, 2, ..., n.</b></p>
+<h4>Mean</h4>
+<p>μ = E(X) = Σ<sub>x=0</sub><sup>n</sup> x <sup>n</sup>C<sub>x</sub> p<sup>x</sup> q<sup>n−x</sup></p>
+<p>The term x = 0 is zero, and x <sup>n</sup>C<sub>x</sub> = n <sup>n−1</sup>C<sub>x−1</sub>. So</p>
+<p>μ = Σ<sub>x=1</sub><sup>n</sup> n <sup>n−1</sup>C<sub>x−1</sub> p<sup>x</sup> q<sup>n−x</sup> = np Σ<sub>x=1</sub><sup>n</sup> <sup>n−1</sup>C<sub>x−1</sub> p<sup>x−1</sup> q<sup>(n−1)−(x−1)</sup></p>
+<p>The sum is the binomial expansion of (q + p)<sup>n−1</sup>, and q + p = 1. Hence <b>μ = np</b>.</p>
+<h4>Variance</h4>
+<p>First find E[X(X − 1)] with x(x − 1) <sup>n</sup>C<sub>x</sub> = n(n − 1) <sup>n−2</sup>C<sub>x−2</sub>:</p>
+<p>E[X(X − 1)] = n(n − 1)p<sup>2</sup> Σ<sub>x=2</sub><sup>n</sup> <sup>n−2</sup>C<sub>x−2</sub> p<sup>x−2</sup> q<sup>n−x</sup> = n(n − 1)p<sup>2</sup>(q + p)<sup>n−2</sup> = n(n − 1)p<sup>2</sup></p>
+<p>E(X<sup>2</sup>) = E[X(X − 1)] + E(X) = n(n − 1)p<sup>2</sup> + np</p>
+<p>σ<sup>2</sup> = E(X<sup>2</sup>) − μ<sup>2</sup> = n<sup>2</sup>p<sup>2</sup> − np<sup>2</sup> + np − n<sup>2</sup>p<sup>2</sup> = np − np<sup>2</sup> = np(1 − p) = <b>npq</b></p>
+<p><b>Standard deviation</b> σ = <b>√(npq)</b></p>
+<p><b>Result:</b> mean = np, variance = npq, SD = √(npq). Since q &lt; 1, the variance is always less than the mean.</p>
+<h3 id="m1-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Poisson Distribution: Mean and Variance</span> Derive the mean and the variance of the Poisson distribution.</span></h3>
+<p class="ans">Answer</p>
+<p>The Poisson distribution is the limit of the binomial distribution when n is very large, p is very small and np = m stays finite. Its pmf is</p>
+<p><b>P(X = x) = e<sup>−m</sup> m<sup>x</sup>/x!,  x = 0, 1, 2, ...  (m &gt; 0)</b></p>
+<h4>Mean</h4>
+<p>μ = E(X) = Σ<sub>x=0</sub><sup>∞</sup> x e<sup>−m</sup> m<sup>x</sup>/x!</p>
+<p>The term x = 0 is zero, and x/x! = 1/(x − 1)!. So</p>
+<p>μ = e<sup>−m</sup> Σ<sub>x=1</sub><sup>∞</sup> m<sup>x</sup>/(x − 1)! = m e<sup>−m</sup> Σ<sub>x=1</sub><sup>∞</sup> m<sup>x−1</sup>/(x − 1)!</p>
+<p>The sum is 1 + m + m<sup>2</sup>/2! + ... = e<sup>m</sup>. Hence μ = m e<sup>−m</sup> e<sup>m</sup> = <b>m</b>.</p>
+<h4>Variance</h4>
+<p>E[X(X − 1)] = Σ<sub>x=0</sub><sup>∞</sup> x(x − 1) e<sup>−m</sup> m<sup>x</sup>/x!</p>
+<p>The terms x = 0 and x = 1 are zero, and x(x − 1)/x! = 1/(x − 2)!. So</p>
+<p>E[X(X − 1)] = m<sup>2</sup> e<sup>−m</sup> Σ<sub>x=2</sub><sup>∞</sup> m<sup>x−2</sup>/(x − 2)! = m<sup>2</sup> e<sup>−m</sup> e<sup>m</sup> = m<sup>2</sup></p>
+<p>E(X<sup>2</sup>) = E[X(X − 1)] + E(X) = m<sup>2</sup> + m</p>
+<p>σ<sup>2</sup> = E(X<sup>2</sup>) − μ<sup>2</sup> = m<sup>2</sup> + m − m<sup>2</sup> = <b>m</b></p>
+<p><b>Result:</b> for a Poisson distribution <b>mean = variance = m</b>, and the standard deviation is √m.</p>
+<h3 id="m1-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Probability Density Function</span> A continuous random variable has the density f(x) = kx<sup>2</sup> for 0 ≤ x ≤ 3 and 0 elsewhere. Find k, P(1 ≤ X ≤ 2), P(X ≤ 1), P(X &gt; 1), the mean and the variance.</span></h3>
+<p class="ans">Answer</p>
+<p>A function f(x) is a <b>probability density function</b> if f(x) ≥ 0 and ∫<sub>−∞</sub><sup>∞</sup> f(x) dx = 1.</p>
+<p><b>To find k:</b> ∫<sub>0</sub><sup>3</sup> kx<sup>2</sup> dx = k[x<sup>3</sup>/3]<sub>0</sub><sup>3</sup> = 9k = 1 ⇒ <b>k = 1/9</b>. So f(x) = x<sup>2</sup>/9 for 0 ≤ x ≤ 3.</p>
+<h4>Probabilities</h4>
+<ul><li>P(1 ≤ X ≤ 2) = ∫<sub>1</sub><sup>2</sup> (x<sup>2</sup>/9) dx = (1/27)[x<sup>3</sup>]<sub>1</sub><sup>2</sup> = (8 − 1)/27 = <b>7/27 = 0.2593</b></li><li>P(X ≤ 1) = ∫<sub>0</sub><sup>1</sup> (x<sup>2</sup>/9) dx = <b>1/27 = 0.0370</b></li><li>P(X &gt; 1) = 1 − P(X ≤ 1) = 1 − 1/27 = <b>26/27 = 0.9630</b></li></ul>
+<p><b>Mean</b> μ = ∫<sub>0</sub><sup>3</sup> x f(x) dx = (1/9) ∫<sub>0</sub><sup>3</sup> x<sup>3</sup> dx = (1/9)(81/4) = <b>9/4 = 2.25</b></p>
+<p><b>Variance:</b> E(X<sup>2</sup>) = (1/9) ∫<sub>0</sub><sup>3</sup> x<sup>4</sup> dx = (1/9)(243/5) = 27/5</p>
+<p>σ<sup>2</sup> = E(X<sup>2</sup>) − μ<sup>2</sup> = 27/5 − 81/16 = (432 − 405)/80 = <b>27/80 = 0.3375</b></p>
+<h3 id="m1-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Binomial and Poisson Problems</span> (a) Out of 800 families with 4 children each, how many would you expect to have (i) 2 boys and 2 girls (ii) at least one boy (iii) no girl? Assume that boys and girls are equally likely. (b) The chance that a driver has an accident in a year is 0.003. Out of 1000 drivers, find the probability of (i) no accident (ii) more than 2 accidents.</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a) Binomial distribution.</b> Let X be the number of boys. n = 4, p = q = 1/2, so P(x) = <sup>4</sup>C<sub>x</sub> (1/2)<sup>4</sup> = <sup>4</sup>C<sub>x</sub>/16.</p>
+<ul><li>(i) P(2 boys) = 6/16. Expected families = 800 × 6/16 = <b>300</b></li><li>(ii) P(at least one boy) = 1 − P(0) = 1 − 1/16 = 15/16. Expected families = 800 × 15/16 = <b>750</b></li><li>(iii) No girl means 4 boys: P(4) = 1/16. Expected families = 800 × 1/16 = <b>50</b></li></ul>
+<p><b>(b) Poisson distribution.</b> n = 1000 is large and p = 0.003 is small, so use the Poisson distribution with m = np = 1000 × 0.003 = 3:</p>
+<p>P(x) = e<sup>−3</sup> 3<sup>x</sup>/x!, with e<sup>−3</sup> = 0.0498</p>
+<ul><li>(i) P(0) = e<sup>−3</sup> = <b>0.0498</b></li><li>(ii) P(1) = 3e<sup>−3</sup> = 0.1494 and P(2) = (9/2)e<sup>−3</sup> = 0.2240</li></ul>
+<p>P(X &gt; 2) = 1 − [P(0) + P(1) + P(2)] = 1 − (0.0498 + 0.1494 + 0.2240) = 1 − 0.4232 = <b>0.5768</b></p>
+<h3 id="m1-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Normal Distribution</span> The marks of 1000 students are normally distributed with mean 65 and standard deviation 8. Find how many students scored (i) less than 57 (ii) more than 77 (iii) between 57 and 73. Given A(1) = 0.3413 and A(1.5) = 0.4332.</span></h3>
+<p class="ans">Answer</p>
+<p>Let X be the marks: μ = 65, σ = 8. The standard normal variate is <b>z = (x − μ)/σ = (x − 65)/8</b>, and A(z) is the area under the standard normal curve from 0 to z.</p>
+<p><b>(i) Less than 57:</b> z = (57 − 65)/8 = −1</p>
+<p>P(X &lt; 57) = P(z &lt; −1) = P(z &gt; 1) = 0.5 − A(1) = 0.5 − 0.3413 = 0.1587</p>
+<p>Number of students = 1000 × 0.1587 ≈ <b>159</b></p>
+<p><b>(ii) More than 77:</b> z = (77 − 65)/8 = 1.5</p>
+<p>P(X &gt; 77) = P(z &gt; 1.5) = 0.5 − A(1.5) = 0.5 − 0.4332 = 0.0668</p>
+<p>Number of students = 1000 × 0.0668 ≈ <b>67</b></p>
+<p><b>(iii) Between 57 and 73:</b> z<sub>1</sub> = −1 and z<sub>2</sub> = (73 − 65)/8 = 1</p>
+<p>P(57 &lt; X &lt; 73) = P(−1 &lt; z &lt; 1) = 2A(1) = 2(0.3413) = 0.6826</p>
+<p>Number of students = 1000 × 0.6826 ≈ <b>683</b></p>
+<figure><svg viewBox="0 0 493.3 231.6" role="img" aria-label="The normal curve: about 68% of the area lies within μ ± σ, 95% within μ ± 2σ and 99.7% within μ ± 3σ" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M31.4 188.5L461.8 188.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M43.1 188.2L48.9 188.2L54.7 187.9L60.5 187.6L66.3 187.3L72.2 187L78 186.4L83.8 185.9L89.6 185.3L95.4 184.1L101.2 183L107.1 181.2L112.9 179.5L118.7 177.1L124.5 174.5L130.3 171.3L136.1 167.5L142 163.2L147.8 158.5L153.6 153L159.4 147.2L165.2 140.5L171 133.5L176.8 126.2L182.7 118.7L188.5 111.1L194.3 103.3L200.1 95.7L205.9 88.7L211.7 81.8L217.6 75.9L223.4 70.7L229.2 66.3L235 63.4L240.8 61.4L246.6 60.8L252.5 61.4L258.3 63.4L264.1 66.3L269.9 70.7L275.7 75.9L281.5 81.8L287.3 88.7L293.2 95.7L299 103.3L304.8 111.1L310.6 118.7L316.4 126.2L322.2 133.5L328.1 140.5L333.9 147.2L339.7 153L345.5 158.5L351.3 163.2L357.1 167.5L363 171.3L368.8 174.5L374.6 177.1L380.4 179.5L386.2 181.2L392 183L397.9 184.1L403.7 185.3L409.5 185.9L415.3 186.4L421.1 187L426.9 187.3L432.7 187.6L438.6 187.9L444.4 188.2L450.2 188.2" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M246.6 188.5L246.6 60.5" fill="none" stroke="#1d1d1f" stroke-width="0.5" stroke-dasharray="8 2 1.5 2"/><path d="M188.5 188.5L188.5 110" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M304.8 188.5L304.8 110" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M130.3 188.5L130.3 166.7" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M363 188.5L363 166.7" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="244.1" y="205.9" font-size="7" fill="#1d1d1f" font-weight="700">μ</text><text x="179.5" y="205.9" font-size="6.4" fill="#1d1d1f">μ − σ</text><text x="295.9" y="205.9" font-size="6.4" fill="#1d1d1f">μ + σ</text><text x="119.4" y="205.9" font-size="6.4" fill="#1d1d1f">μ − 2σ</text><text x="352" y="205.9" font-size="6.4" fill="#1d1d1f">μ + 2σ</text><text x="232.3" y="147.8" font-size="6.4" fill="#1d1d1f" font-weight="700">68.27%</text><text x="224.9" y="37.3" font-size="6.2" fill="#1d1d1f">total area = 1</text></svg><figcaption>Figure 1 The normal curve: about 68% of the area lies within μ ± σ, 95% within μ ± 2σ and 99.7% within μ ± 3σ</figcaption></figure>
+<h3 id="m1-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Exponential Distribution</span> Find the mean and variance of the exponential distribution. If the length of a telephone call is exponential with mean 5 minutes, find the probability that a call lasts (i) less than 5 minutes (ii) between 5 and 10 minutes (iii) more than 5 minutes.</span></h3>
+<p class="ans">Answer</p>
+<p>The exponential density is <b>f(x) = αe<sup>−αx</sup> for x &gt; 0</b> (and 0 otherwise), with α &gt; 0.</p>
+<p><b>Mean</b> μ = ∫<sub>0</sub><sup>∞</sup> x αe<sup>−αx</sup> dx. Integrating by parts:</p>
+<p>μ = α[x(e<sup>−αx</sup>/(−α)) − e<sup>−αx</sup>/α<sup>2</sup>]<sub>0</sub><sup>∞</sup> = α[0 − (0 − 1/α<sup>2</sup>)] = <b>1/α</b></p>
+<p><b>Variance:</b> E(X<sup>2</sup>) = α ∫<sub>0</sub><sup>∞</sup> x<sup>2</sup>e<sup>−αx</sup> dx = α(2/α<sup>3</sup>) = 2/α<sup>2</sup></p>
+<p>σ<sup>2</sup> = E(X<sup>2</sup>) − μ<sup>2</sup> = 2/α<sup>2</sup> − 1/α<sup>2</sup> = <b>1/α<sup>2</sup></b> (so mean = SD = 1/α)</p>
+<p><b>Telephone call:</b> mean = 1/α = 5 ⇒ α = 1/5, and f(x) = (1/5)e<sup>−x/5</sup>.</p>
+<p>(i) P(X &lt; 5) = ∫<sub>0</sub><sup>5</sup> (1/5)e<sup>−x/5</sup> dx = [−e<sup>−x/5</sup>]<sub>0</sub><sup>5</sup> = 1 − e<sup>−1</sup> = 1 − 0.3679 = <b>0.6321</b></p>
+<p>(ii) P(5 &lt; X &lt; 10) = [−e<sup>−x/5</sup>]<sub>5</sub><sup>10</sup> = e<sup>−1</sup> − e<sup>−2</sup> = 0.3679 − 0.1353 = <b>0.2325</b></p>
+<p>(iii) P(X &gt; 5) = e<sup>−1</sup> = <b>0.3679</b></p>
+<h2 id="module-2">Module 2: Joint Probability Distribution and Markov Chains</h2>
+<h3 id="m2-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Joint Distribution, Covariance and Correlation</span> The joint distribution of X and Y is given by P(1, −4) = 1/8, P(1, 2) = 1/4, P(1, 7) = 1/8, P(5, −4) = 1/4, P(5, 2) = 1/8, P(5, 7) = 1/8. Find the marginal distributions, E(X), E(Y), E(XY), the covariance and the correlation of X and Y. Are they independent?</span></h3>
+<p class="ans">Answer</p>
+<p>Adding each row gives the marginal distribution of X, and adding each column gives that of Y:</p>
+<div class="tw"><table><thead><tr><th>X \ Y</th><th>−4</th><th>2</th><th>7</th><th>f(x)</th></tr></thead><tbody><tr><td>1</td><td>1/8</td><td>1/4</td><td>1/8</td><td>1/2</td></tr><tr><td>5</td><td>1/4</td><td>1/8</td><td>1/8</td><td>1/2</td></tr><tr><td>g(y)</td><td>3/8</td><td>3/8</td><td>1/4</td><td>1</td></tr></tbody></table></div>
+<p>E(X) = Σ x f(x) = 1(1/2) + 5(1/2) = <b>3</b></p>
+<p>E(Y) = Σ y g(y) = −4(3/8) + 2(3/8) + 7(1/4) = (−12 + 6 + 14)/8 = <b>1</b></p>
+<p>E(XY) = ΣΣ xy J = (1)(−4)(1/8) + (1)(2)(1/4) + (1)(7)(1/8) + (5)(−4)(1/4) + (5)(2)(1/8) + (5)(7)(1/8) = (−4 + 4 + 7 − 40 + 10 + 35)/8 = 12/8 = <b>3/2</b></p>
+<p><b>Cov(X, Y)</b> = E(XY) − E(X)E(Y) = 3/2 − (3)(1) = <b>−3/2</b></p>
+<p>E(X<sup>2</sup>) = 1(1/2) + 25(1/2) = 13 ⇒ σ<sub>X</sub><sup>2</sup> = 13 − 9 = 4 ⇒ σ<sub>X</sub> = 2</p>
+<p>E(Y<sup>2</sup>) = 16(3/8) + 4(3/8) + 49(1/4) = 79/4 ⇒ σ<sub>Y</sub><sup>2</sup> = 79/4 − 1 = 75/4 ⇒ σ<sub>Y</sub> = 4.3301</p>
+<p><b>Correlation</b> ρ = Cov(X, Y)/(σ<sub>X</sub>σ<sub>Y</sub>) = −1.5/(2 × 4.3301) = <b>−0.1732</b></p>
+<p>Since Cov(X, Y) ≠ 0, X and Y are <b>not independent</b>. (Also P(1, −4) = 1/8, but f(1)g(−4) = 3/16.)</p>
+<h3 id="m2-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Joint Probability Function with a Constant k</span> The joint probability function of X and Y is f(x, y) = k(2x + y) for x = 0, 1, 2 and y = 0, 1, 2, 3. Find k, P(X = 2, Y = 1), P(X ≥ 1, Y ≤ 2) and the marginal distributions. Show that X and Y are dependent.</span></h3>
+<p class="ans">Answer</p>
+<p>Write the values of k(2x + y) in a table:</p>
+<div class="tw"><table><thead><tr><th>X \ Y</th><th>0</th><th>1</th><th>2</th><th>3</th><th>f(x)</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>k</td><td>2k</td><td>3k</td><td>6k</td></tr><tr><td>1</td><td>2k</td><td>3k</td><td>4k</td><td>5k</td><td>14k</td></tr><tr><td>2</td><td>4k</td><td>5k</td><td>6k</td><td>7k</td><td>22k</td></tr><tr><td>g(y)</td><td>6k</td><td>9k</td><td>12k</td><td>15k</td><td>42k</td></tr></tbody></table></div>
+<p><b>To find k:</b> the total probability is 1 ⇒ 42k = 1 ⇒ <b>k = 1/42</b></p>
+<p><b>P(X = 2, Y = 1)</b> = 5k = <b>5/42</b></p>
+<p><b>P(X ≥ 1, Y ≤ 2)</b> = (2k + 3k + 4k) + (4k + 5k + 6k) = 24k = 24/42 = <b>4/7</b></p>
+<h4>Marginal distribution of X</h4>
+<div class="tw"><table><thead><tr><th>x</th><th>0</th><th>1</th><th>2</th></tr></thead><tbody><tr><td>f(x)</td><td>6/42 = 1/7</td><td>14/42 = 1/3</td><td>22/42 = 11/21</td></tr></tbody></table></div>
+<h4>Marginal distribution of Y</h4>
+<div class="tw"><table><thead><tr><th>y</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody><tr><td>g(y)</td><td>6/42 = 1/7</td><td>9/42 = 3/14</td><td>12/42 = 2/7</td><td>15/42 = 5/14</td></tr></tbody></table></div>
+<p><b>Dependence:</b> X and Y are independent only if f(x, y) = f(x)g(y) for every cell. Here f(0, 0) = 0, but f(0)g(0) = (1/7)(1/7) = 1/49 ≠ 0. Hence X and Y are <b>dependent</b>.</p>
+<h3 id="m2-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Joint Distribution from Coin Tosses</span> A fair coin is tossed three times. X = 1 or 0 according as the first toss is a head or a tail, and Y is the number of heads. Find the joint distribution of X and Y, the marginal distributions, Cov(X, Y) and ρ(X, Y).</span></h3>
+<p class="ans">Answer</p>
+<p>The 8 equally likely outcomes, with the values of X and Y:</p>
+<div class="tw"><table><thead><tr><th>Outcome</th><th>HHH</th><th>HHT</th><th>HTH</th><th>HTT</th><th>THH</th><th>THT</th><th>TTH</th><th>TTT</th></tr></thead><tbody><tr><td>X</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Y</td><td>3</td><td>2</td><td>2</td><td>1</td><td>2</td><td>1</td><td>1</td><td>0</td></tr></tbody></table></div>
+<h4>Joint distribution (each outcome has probability 1/8)</h4>
+<div class="tw"><table><thead><tr><th>X \ Y</th><th>0</th><th>1</th><th>2</th><th>3</th><th>f(x)</th></tr></thead><tbody><tr><td>0</td><td>1/8</td><td>2/8</td><td>1/8</td><td>0</td><td>1/2</td></tr><tr><td>1</td><td>0</td><td>1/8</td><td>2/8</td><td>1/8</td><td>1/2</td></tr><tr><td>g(y)</td><td>1/8</td><td>3/8</td><td>3/8</td><td>1/8</td><td>1</td></tr></tbody></table></div>
+<p>The last column is the marginal distribution of X and the last row is that of Y.</p>
+<p>E(X) = 0(1/2) + 1(1/2) = <b>1/2</b></p>
+<p>E(Y) = 0(1/8) + 1(3/8) + 2(3/8) + 3(1/8) = 12/8 = <b>3/2</b></p>
+<p>E(XY) = (1)(1)(1/8) + (1)(2)(2/8) + (1)(3)(1/8) = 8/8 = <b>1</b></p>
+<p><b>Cov(X, Y)</b> = E(XY) − E(X)E(Y) = 1 − (1/2)(3/2) = <b>1/4</b></p>
+<p>E(X<sup>2</sup>) = 1/2 ⇒ σ<sub>X</sub><sup>2</sup> = 1/2 − 1/4 = 1/4 ⇒ σ<sub>X</sub> = 1/2</p>
+<p>E(Y<sup>2</sup>) = 0 + 1(3/8) + 4(3/8) + 9(1/8) = 24/8 = 3 ⇒ σ<sub>Y</sub><sup>2</sup> = 3 − 9/4 = 3/4 ⇒ σ<sub>Y</sub> = √3/2</p>
+<p><b>ρ(X, Y)</b> = (1/4)/[(1/2)(√3/2)] = 1/√3 = <b>0.5774</b></p>
+<p>X and Y are positively correlated, so they are dependent.</p>
+<h3 id="m2-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Stochastic Matrix and Fixed Probability Vector</span> Define probability vector, stochastic matrix, regular stochastic matrix and fixed probability vector. Show that A = [[0, 2/3, 1/3], [1/2, 0, 1/2], [1/2, 1/2, 0]] is regular and find its unique fixed probability vector.</span></h3>
+<p class="ans">Answer</p>
+<ul><li><b>Probability vector:</b> a vector whose entries are non-negative and add up to 1, such as (1/4, 0, 3/4).</li><li><b>Stochastic matrix:</b> a square matrix in which every row is a probability vector.</li><li><b>Regular stochastic matrix:</b> a stochastic matrix P for which some power P<sup>m</sup> has all entries positive.</li><li><b>Fixed probability vector</b> of P: a probability vector t with tP = t. A regular matrix has exactly one.</li></ul>
+<p><b>A is regular:</b> the first row of A is (0, 2/3, 1/3), the second (1/2, 0, 1/2) and the third (1/2, 1/2, 0). Multiplying A by itself:</p>
+<div class="tw"><table><thead><tr><th>A<sup>2</sup></th><th>column 1</th><th>column 2</th><th>column 3</th></tr></thead><tbody><tr><td>row 1</td><td>1/2</td><td>1/6</td><td>1/3</td></tr><tr><td>row 2</td><td>1/4</td><td>7/12</td><td>1/6</td></tr><tr><td>row 3</td><td>1/4</td><td>1/3</td><td>5/12</td></tr></tbody></table></div>
+<p>All entries of A<sup>2</sup> are positive, so <b>A is regular</b>.</p>
+<p><b>Fixed vector:</b> let t = (x, y, z) with x + y + z = 1 and tA = t. Then</p>
+<p>(1/2)y + (1/2)z = x ... (1)</p>
+<p>(2/3)x + (1/2)z = y ... (2)</p>
+<p>(1/3)x + (1/2)y = z ... (3)</p>
+<p>From (1), y + z = 2x. With x + y + z = 1 this gives 3x = 1 ⇒ x = 1/3 and y + z = 2/3.</p>
+<p>From (3), z = 1/9 + y/2. Then y + 1/9 + y/2 = 2/3 ⇒ (3/2)y = 5/9 ⇒ y = 10/27, and z = 2/3 − 10/27 = 8/27.</p>
+<p><b>t = (1/3, 10/27, 8/27) = (9/27, 10/27, 8/27)</b>. Check with (2): (2/3)(1/3) + (1/2)(8/27) = 6/27 + 4/27 = 10/27 = y.</p>
+<h3 id="m2-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Markov Chain: Three Boys and a Ball</span> Three boys A, B and C are throwing a ball to each other. A always throws to B, B always throws to C, but C is just as likely to throw to B as to A. If C was the first person to throw the ball, find the probability that after three throws (i) A has the ball (ii) B has the ball (iii) C has the ball. Who has the ball most often in the long run?</span></h3>
+<p class="ans">Answer</p>
+<p>The state is the boy who has the ball: A, B or C. The <b>transition matrix</b> (rows: who throws; columns: who receives) is</p>
+<div class="tw"><table><thead><tr><th>P</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><td>A</td><td>0</td><td>1</td><td>0</td></tr><tr><td>B</td><td>0</td><td>0</td><td>1</td></tr><tr><td>C</td><td>1/2</td><td>1/2</td><td>0</td></tr></tbody></table></div>
+<p>C throws first, so the initial vector is p<sup>(0)</sup> = (0, 0, 1). Using p<sup>(n)</sup> = p<sup>(n−1)</sup>P:</p>
+<p>p<sup>(1)</sup> = (0, 0, 1)P = (1/2, 1/2, 0)</p>
+<p>p<sup>(2)</sup> = (1/2, 1/2, 0)P = (0, 1/2, 1/2)</p>
+<p>p<sup>(3)</sup> = (0, 1/2, 1/2)P = (1/4, 1/4, 1/2)</p>
+<p>After three throws: <b>(i) P(A) = 1/4  (ii) P(B) = 1/4  (iii) P(C) = 1/2</b></p>
+<p><b>Long run:</b> P<sup>5</sup> has all its entries positive, so P is regular and has a unique fixed vector t = (x, y, z) with tP = t:</p>
+<p>x = z/2,  y = x + z/2,  z = y,  and x + y + z = 1</p>
+<p>y = z and x = z/2 ⇒ z/2 + z + z = 1 ⇒ z = 2/5. So <b>t = (1/5, 2/5, 2/5)</b>.</p>
+<p>In the long run A has the ball 20% of the time, and <b>B and C have it most often, 40% each</b>.</p>
+<h3 id="m2-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Markov Chain: Salesman in Three Cities</span> A salesman's area has three cities A, B and C. He never sells in the same city on two successive days. If he sells in A, the next day he sells in B. If he sells in B or C, the next day he is twice as likely to sell in A as in the other city. How often does he sell in each city in the long run?</span></h3>
+<p class="ans">Answer</p>
+<p><b>Transition matrix.</b> The state is the city of the day.</p>
+<ul><li>From A he always goes to B: (0, 1, 0).</li><li>From B he goes to A or C, and A is twice as likely as C: the probabilities are 2/3 and 1/3, so the row is (2/3, 0, 1/3).</li><li>From C he goes to A or B, and A is twice as likely as B: the row is (2/3, 1/3, 0).</li></ul>
+<div class="tw"><table><thead><tr><th>P</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><td>A</td><td>0</td><td>1</td><td>0</td></tr><tr><td>B</td><td>2/3</td><td>0</td><td>1/3</td></tr><tr><td>C</td><td>2/3</td><td>1/3</td><td>0</td></tr></tbody></table></div>
+<p><b>P is regular:</b> P<sup>5</sup> has all its entries positive (first row 26/81, 49/81, 2/27). So there is a unique fixed probability vector t = (x, y, z) that gives the long-run proportions.</p>
+<p><b>Solving tP = t with x + y + z = 1:</b></p>
+<p>(2/3)y + (2/3)z = x ... (1)</p>
+<p>x + (1/3)z = y ... (2)</p>
+<p>(1/3)y = z ... (3)</p>
+<p>From (3), y = 3z. Put this in (1): x = (2/3)(3z + z) = 8z/3.</p>
+<p>x + y + z = 1 ⇒ 8z/3 + 3z + z = 20z/3 = 1 ⇒ z = 3/20.</p>
+<p>Then y = 9/20 and x = 8/20 = 2/5. Check with (2): 8/20 + 1/20 = 9/20 = y.</p>
+<p><b>t = (2/5, 9/20, 3/20)</b></p>
+<p>In the long run he sells in <b>A 40%, in B 45% and in C 15%</b> of the days.</p>
+<h3 id="m2-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Markov Chain: Gambler's Luck</span> A gambler's luck follows a pattern. If he wins a game, the probability of winning the next is 0.6. If he loses a game, the probability of losing the next is 0.7. There is an even chance that he wins the first game. Find the probability that he wins (i) the second game (ii) the third game (iii) in the long run.</span></h3>
+<p class="ans">Answer</p>
+<p>The states are W (win) and L (lose). After a win: win 0.6, lose 0.4. After a loss: win 0.3, lose 0.7.</p>
+<div class="tw"><table><thead><tr><th>P</th><th>W</th><th>L</th></tr></thead><tbody><tr><td>W</td><td>0.6</td><td>0.4</td></tr><tr><td>L</td><td>0.3</td><td>0.7</td></tr></tbody></table></div>
+<p>There is an even chance for the first game, so p<sup>(1)</sup> = (0.5, 0.5).</p>
+<p><b>(i) Second game:</b> p<sup>(2)</sup> = p<sup>(1)</sup>P = (0.5 × 0.6 + 0.5 × 0.3, 0.5 × 0.4 + 0.5 × 0.7) = (0.45, 0.55)</p>
+<p>P(wins the second game) = <b>0.45</b></p>
+<p><b>(ii) Third game:</b> p<sup>(3)</sup> = p<sup>(2)</sup>P = (0.45 × 0.6 + 0.55 × 0.3, 0.45 × 0.4 + 0.55 × 0.7) = (0.435, 0.565)</p>
+<p>P(wins the third game) = <b>0.435</b></p>
+<p><b>(iii) Long run:</b> all entries of P are positive, so P is regular. Let t = (x, y) with tP = t and x + y = 1:</p>
+<p>0.6x + 0.3y = x ⇒ 0.3y = 0.4x ⇒ y = 4x/3</p>
+<p>x + 4x/3 = 1 ⇒ x = 3/7, y = 4/7</p>
+<p>In the long run he wins <b>3/7 = 42.86%</b> of the games.</p>
+<h2 id="module-3">Module 3: Statistical Inference 1</h2>
+<h3 id="m3-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Basic Terms of Hypothesis Testing</span> Explain the terms: null hypothesis, alternative hypothesis, Type I and Type II errors, level of significance, critical region, standard error, and one-tailed and two-tailed tests.</span></h3>
+<p class="ans">Answer</p>
+<ul><li><b>Null hypothesis (H<sub>0</sub>):</b> the hypothesis of no difference, which is tested for possible rejection. Example: "the coin is unbiased", H<sub>0</sub>: P = 1/2.</li><li><b>Alternative hypothesis (H<sub>1</sub>):</b> the statement accepted if H<sub>0</sub> is rejected. It can be two-sided (μ ≠ μ<sub>0</sub>) or one-sided (μ &gt; μ<sub>0</sub> or μ &lt; μ<sub>0</sub>).</li><li><b>Type I error:</b> rejecting H<sub>0</sub> when it is true. Its probability is α.</li><li><b>Type II error:</b> accepting H<sub>0</sub> when it is false. Its probability is β.</li></ul>
+<div class="tw"><table><thead><tr><th>Decision</th><th>H<sub>0</sub> true</th><th>H<sub>0</sub> false</th></tr></thead><tbody><tr><td>Accept H<sub>0</sub></td><td>Correct decision</td><td><b>Type II error</b> (probability β)</td></tr><tr><td>Reject H<sub>0</sub></td><td><b>Type I error</b> (probability α)</td><td>Correct decision (power = 1 − β)</td></tr></tbody></table></div>
+<ul><li><b>Level of significance (α):</b> the largest probability of a Type I error that we are ready to accept, usually 5% or 1%.</li><li><b>Critical region:</b> the set of values of the test statistic for which H<sub>0</sub> is rejected. Its area under the curve is α.</li><li><b>Standard error (SE):</b> the standard deviation of the sampling distribution of a statistic. For the sample mean SE = σ/√n, and for a proportion SE = √(PQ/n).</li><li><b>Two-tailed test:</b> H<sub>1</sub> is two-sided, and the critical region is divided equally between both tails. <b>One-tailed test:</b> H<sub>1</sub> is one-sided, and the whole critical region is in one tail.</li></ul>
+<div class="tw"><table><thead><tr><th>Level</th><th>Two-tailed critical value of z</th><th>One-tailed critical value of z</th></tr></thead><tbody><tr><td>5%</td><td>1.96</td><td>1.645</td></tr><tr><td>1%</td><td>2.58</td><td>2.33</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 219.9" role="img" aria-label="Two-tailed test at the 5% level: the shaded tails (area 0.025 each) are the critical region" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M31.4 176.8L461.8 176.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M43.1 176.6L48.9 176.6L54.7 176.3L60.5 176L66.3 175.7L72.2 175.4L78 174.8L83.8 174.2L89.6 173.6L95.4 172.5L101.2 171.3L107.1 169.6L112.9 167.8L118.7 165.5L124.5 162.9L130.3 159.7L136.1 155.9L142 151.5L147.8 146.9L153.6 141.4L159.4 135.6L165.2 128.9L171 121.9L176.8 114.6L182.7 107.1L188.5 99.5L194.3 91.6L200.1 84.1L205.9 77.1L211.7 70.1L217.6 64.3L223.4 59.1L229.2 54.7L235 51.8L240.8 49.8L246.6 49.2L252.5 49.8L258.3 51.8L264.1 54.7L269.9 59.1L275.7 64.3L281.5 70.1L287.3 77.1L293.2 84.1L299 91.6L304.8 99.5L310.6 107.1L316.4 114.6L322.2 121.9L328.1 128.9L333.9 135.6L339.7 141.4L345.5 146.9L351.3 151.5L357.1 155.9L363 159.7L368.8 162.9L374.6 165.5L380.4 167.8L386.2 169.6L392 171.3L397.9 172.5L403.7 173.6L409.5 174.2L415.3 174.8L421.1 175.4L426.9 175.7L432.7 176L438.6 176.3L444.4 176.6L450.2 176.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M132.6 176.8L132.6 158.2" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M360.6 176.8L360.6 158.2" fill="none" stroke="#c0392b" stroke-width="1.2"/><clipPath id="c1"><path d="M43.1 176.8L132.6 176.8L132.6 158.2L101.2 171.3L43.1 176.6Z"/></clipPath><path d="M24.5 176.8L43.1 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M27.7 176.8L46.3 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M30.9 176.8L49.5 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M34.1 176.8L52.7 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M37.3 176.8L55.9 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M40.5 176.8L59.1 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M43.7 176.8L62.3 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M46.9 176.8L65.5 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M50.1 176.8L68.7 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M53.3 176.8L71.9 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M56.5 176.8L75.1 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M59.7 176.8L78.3 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M62.9 176.8L81.5 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M66.1 176.8L84.7 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M69.3 176.8L87.9 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M72.5 176.8L91.1 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M75.7 176.8L94.3 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M78.9 176.8L97.5 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M82.1 176.8L100.7 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M85.3 176.8L103.9 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M88.5 176.8L107.1 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M91.7 176.8L110.3 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M94.9 176.8L113.5 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M98.1 176.8L116.7 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M101.3 176.8L119.9 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M104.5 176.8L123.1 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M107.7 176.8L126.3 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M110.9 176.8L129.5 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M114.1 176.8L132.7 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M117.3 176.8L135.9 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M120.5 176.8L139.1 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M123.7 176.8L142.3 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M126.9 176.8L145.5 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><path d="M130.1 176.8L148.7 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c1)"/><clipPath id="c2"><path d="M360.6 176.8L450.2 176.8L450.2 176.6L392 171.3L360.6 158.2Z"/></clipPath><path d="M342 176.8L360.6 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M345.2 176.8L363.8 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M348.4 176.8L367 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M351.6 176.8L370.2 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M354.8 176.8L373.4 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M358 176.8L376.6 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M361.2 176.8L379.8 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M364.4 176.8L383 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M367.6 176.8L386.2 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M370.8 176.8L389.4 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M374 176.8L392.6 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M377.2 176.8L395.8 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M380.4 176.8L399 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M383.6 176.8L402.2 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M386.8 176.8L405.4 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M390 176.8L408.6 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M393.2 176.8L411.8 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M396.4 176.8L415 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M399.6 176.8L418.2 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M402.8 176.8L421.4 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M406 176.8L424.6 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M409.2 176.8L427.8 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M412.4 176.8L431 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M415.6 176.8L434.2 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M418.8 176.8L437.4 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M422 176.8L440.6 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M425.2 176.8L443.8 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M428.4 176.8L447 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M431.6 176.8L450.2 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M434.8 176.8L453.4 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M438 176.8L456.6 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M441.2 176.8L459.8 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M444.4 176.8L463 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><path d="M447.6 176.8L466.2 158.2" fill="none" stroke="#1d1d1f" stroke-width="0.55" clip-path="url(#c2)"/><text x="116.7" y="194.3" font-size="6.2" fill="#1d1d1f">z = −1.96</text><text x="347.2" y="194.3" font-size="6.2" fill="#1d1d1f">z = 1.96</text><text x="202.7" y="118.7" font-size="6.2" fill="#1d1d1f" font-weight="700">acceptance region (0.95)</text><text x="64.1" y="147.8" font-size="6" fill="#1d1d1f">reject H0</text><text x="401.5" y="147.8" font-size="6" fill="#1d1d1f">reject H0</text></svg><figcaption>Figure 2 Two-tailed test at the 5% level: the shaded tails (area 0.025 each) are the critical region</figcaption></figure>
+<h3 id="m3-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Test for the Number of Successes</span> (a) A coin is tossed 1000 times and a head turns up 540 times. Test at the 5% level whether the coin is unbiased. (b) A die is thrown 9000 times and a throw of 3 or 4 is observed 3240 times. Is the die unbiased?</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a) H<sub>0</sub>:</b> the coin is unbiased, p = 1/2, q = 1/2. <b>H<sub>1</sub>:</b> p ≠ 1/2 (two-tailed).</p>
+<p>n = 1000, expected number of heads np = 500, standard error √(npq) = √250 = 15.81</p>
+<p>z = (x − np)/√(npq) = (540 − 500)/15.81 = <b>2.53</b></p>
+<p>At the 5% level the critical value is 1.96. Since 2.53 &gt; 1.96, the difference is significant and <b>H<sub>0</sub> is rejected: the coin is biased</b> at the 5% level. (At the 1% level, 2.53 &lt; 2.58, so H<sub>0</sub> would be accepted.)</p>
+<p><b>(b) H<sub>0</sub>:</b> the die is unbiased, so p = P(3 or 4) = 2/6 = 1/3 and q = 2/3.</p>
+<p>n = 9000, np = 3000, √(npq) = √(9000 × 1/3 × 2/3) = √2000 = 44.72</p>
+<p>z = (3240 − 3000)/44.72 = 240/44.72 = <b>5.37</b></p>
+<p>Since 5.37 &gt; 2.58 (it is even greater than 3), the difference is highly significant. <b>H<sub>0</sub> is rejected: the die is biased.</b></p>
+<h3 id="m3-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Test for a Single Proportion</span> In a random sample of 1000 people from a state, 540 are rice eaters and the rest are wheat eaters. Can we assume that rice and wheat are equally popular at the 1% level of significance? Find the 95% confidence limits for the proportion of rice eaters.</span></h3>
+<p class="ans">Answer</p>
+<p><b>H<sub>0</sub>:</b> rice and wheat are equally popular, P = 0.5, Q = 0.5. <b>H<sub>1</sub>:</b> P ≠ 0.5 (two-tailed).</p>
+<p>Sample proportion p = 540/1000 = 0.54</p>
+<p>Standard error = √(PQ/n) = √(0.5 × 0.5/1000) = √0.00025 = 0.0158</p>
+<p><b>z = (p − P)/SE</b> = (0.54 − 0.50)/0.0158 = <b>2.53</b></p>
+<p>The critical value at the 1% level is 2.58. Since |z| = 2.53 &lt; 2.58, the difference is not significant and <b>H<sub>0</sub> is accepted: rice and wheat are equally popular at the 1% level</b>.</p>
+<p>(At the 5% level the critical value is 1.96. Since 2.53 &gt; 1.96, H<sub>0</sub> would be rejected there, so always write the level that you used.)</p>
+<h4>95% confidence limits for the proportion of rice eaters</h4>
+<p>The limits are p ± 1.96√(pq/n), with p = 0.54 and q = 0.46:</p>
+<p>√(pq/n) = √(0.54 × 0.46/1000) = √0.0002484 = 0.01576</p>
+<p>0.54 ± 1.96 × 0.01576 = 0.54 ± 0.0309 = <b>0.509 and 0.571</b></p>
+<p>So between 50.9% and 57.1% of the people of the state are rice eaters, with 95% confidence.</p>
+<h3 id="m3-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Test for the Difference of Two Proportions</span> (a) In a sample of 400 students of one university 80 were smokers, and in a sample of 600 students of another 90 were smokers. Is the difference of the proportions significant? (b) A machine produced 16 defective articles in a batch of 500. After it was overhauled it produced 3 defectives in a batch of 100. Has the machine improved?</span></h3>
+<p class="ans">Answer</p>
+<p>For two sample proportions p<sub>1</sub> and p<sub>2</sub>, under H<sub>0</sub>: P<sub>1</sub> = P<sub>2</sub>,</p>
+<p><b>z = (p<sub>1</sub> − p<sub>2</sub>)/√(PQ(1/n<sub>1</sub> + 1/n<sub>2</sub>))</b>, where P = (x<sub>1</sub> + x<sub>2</sub>)/(n<sub>1</sub> + n<sub>2</sub>) and Q = 1 − P.</p>
+<p><b>(a) H<sub>0</sub>:</b> the two universities have the same proportion of smokers.</p>
+<p>p<sub>1</sub> = 80/400 = 0.20, p<sub>2</sub> = 90/600 = 0.15</p>
+<p>P = (80 + 90)/(400 + 600) = 0.17, Q = 0.83</p>
+<p>SE = √(0.17 × 0.83 × (1/400 + 1/600)) = √(0.1411 × 0.004167) = 0.02425</p>
+<p>z = (0.20 − 0.15)/0.02425 = <b>2.06</b></p>
+<p>Since 2.06 &gt; 1.96, the difference is <b>significant at the 5% level</b>. Since 2.06 &lt; 2.58, it is <b>not significant at the 1% level</b>.</p>
+<p><b>(b) H<sub>0</sub>:</b> the machine has not improved, P<sub>1</sub> = P<sub>2</sub>. <b>H<sub>1</sub>:</b> P<sub>1</sub> &gt; P<sub>2</sub> (one-tailed, critical value 1.645 at 5%).</p>
+<p>p<sub>1</sub> = 16/500 = 0.032, p<sub>2</sub> = 3/100 = 0.030</p>
+<p>P = (16 + 3)/(500 + 100) = 19/600 = 0.0317, Q = 0.9683</p>
+<p>SE = √(0.0317 × 0.9683 × (1/500 + 1/100)) = √(0.0307 × 0.012) = 0.0192</p>
+<p>z = (0.032 − 0.030)/0.0192 = <b>0.10</b></p>
+<p>Since 0.10 &lt; 1.645, the difference is not significant. H<sub>0</sub> is accepted: <b>the machine has not improved</b> after the overhaul.</p>
+<h3 id="m3-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Test for a Single Mean (Large Sample)</span> A sample of 900 members has a mean of 3.4 cm and SD 2.61 cm. Can the sample be regarded as drawn from a large population of mean 3.25 cm? Find the 95% and 99% confidence limits for the population mean.</span></h3>
+<p class="ans">Answer</p>
+<p><b>H<sub>0</sub>:</b> the sample is from the population with mean μ = 3.25 cm. <b>H<sub>1</sub>:</b> μ ≠ 3.25 (two-tailed).</p>
+<p>n = 900 is large, so the sample SD is used for σ:</p>
+<p>Standard error = σ/√n = 2.61/√900 = 2.61/30 = 0.087</p>
+<p><b>z = (<span class="ov">x</span> − μ)/(σ/√n)</b> = (3.40 − 3.25)/0.087 = 0.15/0.087 = <b>1.72</b></p>
+<p>At the 5% level the critical value is 1.96. Since 1.72 &lt; 1.96, the difference is not significant. <b>H<sub>0</sub> is accepted: the sample may be regarded as drawn from this population.</b></p>
+<h4>Confidence limits for the population mean</h4>
+<ul><li><b>95% limits:</b> <span class="ov">x</span> ± 1.96 SE = 3.4 ± 1.96 × 0.087 = 3.4 ± 0.1705 = <b>3.2295 and 3.5705 cm</b></li><li><b>99% limits:</b> <span class="ov">x</span> ± 2.58 SE = 3.4 ± 2.58 × 0.087 = 3.4 ± 0.2245 = <b>3.1755 and 3.6245 cm</b></li></ul>
+<p>The claimed mean 3.25 cm lies inside both intervals, which agrees with the result of the test.</p>
+<h3 id="m3-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Test for the Difference of Two Means (Large Samples)</span> In an intelligence test, 121 girls had a mean score of 75 with SD 8, and 81 boys had a mean score of 70 with SD 10. Test at the 1% level whether the difference of the means is significant, and find the 95% confidence limits for the difference.</span></h3>
+<p class="ans">Answer</p>
+<p><b>H<sub>0</sub>:</b> there is no difference between the mean scores, μ<sub>1</sub> = μ<sub>2</sub>. <b>H<sub>1</sub>:</b> μ<sub>1</sub> ≠ μ<sub>2</sub> (two-tailed).</p>
+<p>n<sub>1</sub> = 121, <span class="ov">x</span><sub>1</sub> = 75, σ<sub>1</sub> = 8;  n<sub>2</sub> = 81, <span class="ov">x</span><sub>2</sub> = 70, σ<sub>2</sub> = 10</p>
+<p><b>z = (<span class="ov">x</span><sub>1</sub> − <span class="ov">x</span><sub>2</sub>)/√(σ<sub>1</sub><sup>2</sup>/n<sub>1</sub> + σ<sub>2</sub><sup>2</sup>/n<sub>2</sub>)</b></p>
+<p>SE = √(64/121 + 100/81) = √(0.5289 + 1.2346) = √1.7635 = 1.328</p>
+<p>z = (75 − 70)/1.328 = <b>3.77</b></p>
+<p>At the 1% level the critical value is 2.58. Since 3.77 &gt; 2.58, the difference is highly significant and <b>H<sub>0</sub> is rejected: the mean scores of girls and boys differ</b>, and the girls did better.</p>
+<p><b>95% confidence limits for μ<sub>1</sub> − μ<sub>2</sub>:</b> (<span class="ov">x</span><sub>1</sub> − <span class="ov">x</span><sub>2</sub>) ± 1.96 SE = 5 ± 1.96 × 1.328 = 5 ± 2.60 = <b>2.40 and 7.60</b></p>
+<p>Zero is not inside this interval, which agrees with the test.</p>
+<h3 id="m3-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Procedure and One-Tailed Test</span> Write the procedure for testing a hypothesis. A manufacturer claims that at least 95% of the equipment supplied to a factory conforms to the specifications. A check of 200 pieces shows that 18 are faulty. Test the claim at the 5% level.</span></h3>
+<p class="ans">Answer</p>
+<h4>Procedure for a test of significance</h4>
+<ol><li>Set up the <b>null hypothesis H<sub>0</sub></b> and the <b>alternative hypothesis H<sub>1</sub></b>, and decide whether the test is one-tailed or two-tailed.</li><li>Choose the <b>level of significance α</b> (usually 5% or 1%).</li><li>Compute the <b>test statistic</b> z = (statistic − its expected value under H<sub>0</sub>)/standard error.</li><li>Find the <b>critical value</b> z<sub>α</sub> from the table.</li><li><b>Conclude:</b> if |z| ≤ z<sub>α</sub>, the difference is not significant and H<sub>0</sub> is accepted. If |z| &gt; z<sub>α</sub>, the difference is significant and H<sub>0</sub> is rejected.</li></ol>
+<h4>Problem</h4>
+<p><b>H<sub>0</sub>:</b> the claim is true, P = 0.95 and Q = 0.05. <b>H<sub>1</sub>:</b> P &lt; 0.95 (left-tailed test).</p>
+<p>Pieces that conform = 200 − 18 = 182, so p = 182/200 = 0.91</p>
+<p>Standard error = √(PQ/n) = √(0.95 × 0.05/200) = √0.0002375 = 0.0154</p>
+<p>z = (p − P)/SE = (0.91 − 0.95)/0.0154 = <b>−2.60</b></p>
+<p>For a one-tailed test at the 5% level the critical value is 1.645. Since |z| = 2.60 &gt; 1.645, <b>H<sub>0</sub> is rejected: the manufacturer's claim is not supported</b> at the 5% level.</p>
+<h2 id="module-4">Module 4: Statistical Inference 2</h2>
+<h3 id="m4-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Student's t-Test for a Single Mean</span> A random sample of 10 boys had the IQs 70, 120, 110, 101, 88, 83, 95, 98, 107, 100. Do these data support the assumption of a population mean IQ of 100? Find the 95% confidence limits for the mean IQ. Given t<sub>0.05</sub> = 2.262 for 9 degrees of freedom.</span></h3>
+<p class="ans">Answer</p>
+<p>The sample is small (n = 10) and σ is not known, so Student's t-test is used.</p>
+<p><b>H<sub>0</sub>:</b> the population mean IQ is μ = 100. <b>H<sub>1</sub>:</b> μ ≠ 100.</p>
+<p><span class="ov">x</span> = Σx/n = 972/10 = <b>97.2</b></p>
+<div class="tw"><table><thead><tr><th>x</th><th>70</th><th>120</th><th>110</th><th>101</th><th>88</th><th>83</th><th>95</th><th>98</th><th>107</th><th>100</th></tr></thead><tbody><tr><td>x − <span class="ov">x</span></td><td>−27.2</td><td>22.8</td><td>12.8</td><td>3.8</td><td>−9.2</td><td>−14.2</td><td>−2.2</td><td>0.8</td><td>9.8</td><td>2.8</td></tr><tr><td>(x − <span class="ov">x</span>)<sup>2</sup></td><td>739.84</td><td>519.84</td><td>163.84</td><td>14.44</td><td>84.64</td><td>201.64</td><td>4.84</td><td>0.64</td><td>96.04</td><td>7.84</td></tr></tbody></table></div>
+<p>Σ(x − <span class="ov">x</span>)<sup>2</sup> = 1833.60</p>
+<p>s<sup>2</sup> = Σ(x − <span class="ov">x</span>)<sup>2</sup>/(n − 1) = 1833.6/9 = 203.73 ⇒ s = 14.27</p>
+<p>Standard error = s/√n = 14.27/√10 = 4.514</p>
+<p><b>t = (<span class="ov">x</span> − μ)/(s/√n)</b> = (97.2 − 100)/4.514 = <b>−0.62</b></p>
+<p>Degrees of freedom ν = n − 1 = 9, t<sub>0.05</sub> = 2.262. Since |t| = 0.62 &lt; 2.262, the difference is not significant. <b>H<sub>0</sub> is accepted: the data support a mean IQ of 100.</b></p>
+<p><b>95% confidence limits:</b> <span class="ov">x</span> ± t<sub>0.05</sub>(s/√n) = 97.2 ± 2.262 × 4.514 = 97.2 ± 10.21 = <b>86.99 and 107.41</b></p>
+<h3 id="m4-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Student's t-Test for Two Means</span> Two horses A and B were timed (in seconds) on a track. Horse A: 28, 30, 32, 33, 33, 29, 34. Horse B: 29, 30, 30, 24, 27, 29. Test whether the two horses have the same running capacity. Given t<sub>0.05</sub> = 2.2 for 11 degrees of freedom.</span></h3>
+<p class="ans">Answer</p>
+<p><b>H<sub>0</sub>:</b> the two horses have the same running capacity, μ<sub>1</sub> = μ<sub>2</sub>. <b>H<sub>1</sub>:</b> μ<sub>1</sub> ≠ μ<sub>2</sub>.</p>
+<p><span class="ov">x</span><sub>1</sub> = 219/7 = 31.29,  <span class="ov">x</span><sub>2</sub> = 169/6 = 28.17</p>
+<div class="tw"><table><thead><tr><th>Horse A: x<sub>1</sub></th><th>28</th><th>30</th><th>32</th><th>33</th><th>33</th><th>29</th><th>34</th><th>Sum</th></tr></thead><tbody><tr><td>(x<sub>1</sub> − <span class="ov">x</span><sub>1</sub>)<sup>2</sup></td><td>10.80</td><td>1.65</td><td>0.51</td><td>2.94</td><td>2.94</td><td>5.22</td><td>7.37</td><td>31.43</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Horse B: x<sub>2</sub></th><th>29</th><th>30</th><th>30</th><th>24</th><th>27</th><th>29</th><th>Sum</th></tr></thead><tbody><tr><td>(x<sub>2</sub> − <span class="ov">x</span><sub>2</sub>)<sup>2</sup></td><td>0.69</td><td>3.36</td><td>3.36</td><td>17.36</td><td>1.36</td><td>0.69</td><td>26.83</td></tr></tbody></table></div>
+<p><b>Pooled variance:</b> s<sup>2</sup> = (31.43 + 26.83)/(n<sub>1</sub> + n<sub>2</sub> − 2) = 58.26/11 = 5.297 ⇒ s = 2.301</p>
+<p><b>Test statistic:</b> t = (<span class="ov">x</span><sub>1</sub> − <span class="ov">x</span><sub>2</sub>)/(s√(1/n<sub>1</sub> + 1/n<sub>2</sub>))</p>
+<p>s√(1/7 + 1/6) = 2.301 × 0.5563 = 1.281</p>
+<p>t = (31.29 − 28.17)/1.281 = <b>2.44</b></p>
+<p>Degrees of freedom ν = 7 + 6 − 2 = 11, t<sub>0.05</sub> = 2.2. Since 2.44 &gt; 2.2, the difference is significant. <b>H<sub>0</sub> is rejected: the horses do not have the same running capacity.</b> Horse B has the smaller mean time, so it is the faster one.</p>
+<h3 id="m4-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Paired t-Test</span> Ten students were given a test, then a month of coaching, and then a second test. Marks in test 1: 24, 18, 21, 19, 22, 16, 20, 17, 23, 20. Marks in test 2: 26, 20, 20, 22, 24, 19, 21, 18, 24, 22. Do the marks show that the students gained from the coaching? Given t<sub>0.05</sub> = 1.83 for 9 degrees of freedom (one-tailed).</span></h3>
+<p class="ans">Answer</p>
+<p>The same students were tested twice, so the samples are not independent and the <b>paired t-test</b> is used on the differences d = (test 2) − (test 1).</p>
+<p><b>H<sub>0</sub>:</b> the coaching has no effect, the mean difference is 0. <b>H<sub>1</sub>:</b> the mean difference is positive (one-tailed).</p>
+<div class="tw"><table><thead><tr><th>Student</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>Sum</th></tr></thead><tbody><tr><td>d</td><td>2</td><td>2</td><td>−1</td><td>3</td><td>2</td><td>3</td><td>1</td><td>1</td><td>1</td><td>2</td><td>16</td></tr><tr><td>d<sup>2</sup></td><td>4</td><td>4</td><td>1</td><td>9</td><td>4</td><td>9</td><td>1</td><td>1</td><td>1</td><td>4</td><td>38</td></tr></tbody></table></div>
+<p>Mean difference <span class="ov">d</span> = 16/10 = <b>1.6</b></p>
+<p>Σ(d − <span class="ov">d</span>)<sup>2</sup> = Σd<sup>2</sup> − n <span class="ov">d</span><sup>2</sup> = 38 − 10(1.6)<sup>2</sup> = 38 − 25.6 = 12.4</p>
+<p>s<sup>2</sup> = 12.4/9 = 1.378 ⇒ s = 1.174</p>
+<p><b>t = <span class="ov">d</span>/(s/√n)</b> = 1.6/(1.174/√10) = 1.6/0.3712 = <b>4.31</b></p>
+<p>Degrees of freedom ν = n − 1 = 9, t<sub>0.05</sub> = 1.83. Since 4.31 &gt; 1.83, the difference is highly significant. <b>H<sub>0</sub> is rejected: the students gained from the coaching.</b></p>
+<h3 id="m4-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Chi-Square Test of Goodness of Fit</span> (a) The number of accidents on the seven days of a week was 14, 16, 8, 12, 11, 9, 14. Are the accidents uniformly distributed over the week? (b) Theory predicts that beans of four types occur in the ratio 9 : 3 : 3 : 1. In an experiment with 1600 beans the numbers were 882, 313, 287 and 118. Does the experiment support the theory? Given χ<sup>2</sup><sub>0.05</sub> = 12.59 for 6 and 7.82 for 3 degrees of freedom.</span></h3>
+<p class="ans">Answer</p>
+<p>The chi-square statistic for goodness of fit is <b>χ<sup>2</sup> = Σ(O − E)<sup>2</sup>/E</b>, with ν = (number of classes) − 1.</p>
+<p><b>(a) H<sub>0</sub>:</b> the accidents are uniformly distributed. The total is 84, so E = 84/7 = 12 for each day.</p>
+<div class="tw"><table><thead><tr><th>Day</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>Sum</th></tr></thead><tbody><tr><td>O</td><td>14</td><td>16</td><td>8</td><td>12</td><td>11</td><td>9</td><td>14</td><td>84</td></tr><tr><td>E</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>84</td></tr><tr><td>(O − E)<sup>2</sup></td><td>4</td><td>16</td><td>16</td><td>0</td><td>1</td><td>9</td><td>4</td><td>50</td></tr></tbody></table></div>
+<p>χ<sup>2</sup> = 50/12 = <b>4.17</b>, ν = 7 − 1 = 6. Since 4.17 &lt; 12.59, <b>H<sub>0</sub> is accepted: the accidents are uniformly distributed over the week.</b></p>
+<p><b>(b) H<sub>0</sub>:</b> the beans occur in the ratio 9 : 3 : 3 : 1. The sum of the ratio is 16 and the total is 1600.</p>
+<div class="tw"><table><thead><tr><th>Type</th><th>O</th><th>E</th><th>(O − E)<sup>2</sup></th><th>(O − E)<sup>2</sup>/E</th></tr></thead><tbody><tr><td>A</td><td>882</td><td>1600 × 9/16 = 900</td><td>324</td><td>0.360</td></tr><tr><td>B</td><td>313</td><td>1600 × 3/16 = 300</td><td>169</td><td>0.563</td></tr><tr><td>C</td><td>287</td><td>1600 × 3/16 = 300</td><td>169</td><td>0.563</td></tr><tr><td>D</td><td>118</td><td>1600 × 1/16 = 100</td><td>324</td><td>3.240</td></tr><tr><td>Sum</td><td>1600</td><td>1600</td><td></td><td>4.727</td></tr></tbody></table></div>
+<p>χ<sup>2</sup> = <b>4.73</b>, ν = 4 − 1 = 3. Since 4.73 &lt; 7.82, <b>H<sub>0</sub> is accepted: the experiment supports the theory.</b></p>
+<h3 id="m4-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Fitting a Poisson Distribution</span> Fit a Poisson distribution to the following data and test the goodness of fit at the 5% level. x: 0, 1, 2, 3, 4 with frequency f: 122, 60, 15, 2, 1. Given e<sup>−0.5</sup> = 0.6065 and χ<sup>2</sup><sub>0.05</sub> = 3.84 for 1 degree of freedom.</span></h3>
+<p class="ans">Answer</p>
+<p><b>H<sub>0</sub>:</b> the data follow a Poisson distribution.</p>
+<p><b>Mean of the data:</b> N = Σf = 122 + 60 + 15 + 2 + 1 = 200</p>
+<p>m = Σfx/N = (0 + 60 + 30 + 6 + 4)/200 = 100/200 = <b>0.5</b></p>
+<p><b>Fitted distribution:</b> the expected frequency is E(x) = N P(x) = 200 e<sup>−0.5</sup>(0.5)<sup>x</sup>/x!</p>
+<ul><li>E(0) = 200 × 0.6065 = 121.3</li><li>E(1) = 121.3 × 0.5/1 = 60.65</li><li>E(2) = 60.65 × 0.5/2 = 15.16</li><li>E(3) = 15.16 × 0.5/3 = 2.53</li><li>E(4) = 2.53 × 0.5/4 = 0.32</li></ul>
+<p>So the theoretical frequencies are <b>121, 61, 15, 3, 0</b> (total 200).</p>
+<p><b>Test of goodness of fit:</b> the expected frequencies of the last classes are less than 5, so the classes x = 2, 3, 4 are combined. The last expected value is 200 − 121.31 − 60.65 = 18.04.</p>
+<div class="tw"><table><thead><tr><th>x</th><th>O</th><th>E</th><th>(O − E)<sup>2</sup>/E</th></tr></thead><tbody><tr><td>0</td><td>122</td><td>121.31</td><td>0.0039</td></tr><tr><td>1</td><td>60</td><td>60.65</td><td>0.0070</td></tr><tr><td>2 or more</td><td>18</td><td>18.04</td><td>0.0001</td></tr><tr><td>Sum</td><td>200</td><td>200</td><td>0.0110</td></tr></tbody></table></div>
+<p><b>χ<sup>2</sup> = 0.011</b></p>
+<p>Degrees of freedom: 3 classes, less 1 for the total and less 1 because m was found from the data: ν = 3 − 2 = 1.</p>
+<p>Since 0.011 &lt; 3.84, <b>H<sub>0</sub> is accepted: the Poisson distribution is a very good fit.</b></p>
+<h3 id="m4-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Central Limit Theorem and t Distribution</span> State the central limit theorem. A population has mean 60 and standard deviation 10. If a random sample of size 64 is drawn, find the probability that the sample mean lies between 58 and 62. Write the properties of Student's t distribution. Given A(1.6) = 0.4452.</span></h3>
+<p class="ans">Answer</p>
+<p><b>Central limit theorem:</b> if <span class="ov">x</span> is the mean of a random sample of size n from any population with mean μ and finite standard deviation σ, then for large n the distribution of</p>
+<p><b>z = (<span class="ov">x</span> − μ)/(σ/√n)</b> approaches the standard normal distribution N(0, 1).</p>
+<p>It holds whatever the shape of the population is. In practice n ≥ 30 is large enough.</p>
+<p><b>Problem:</b> μ = 60, σ = 10, n = 64. Standard error = σ/√n = 10/8 = 1.25.</p>
+<p>z<sub>1</sub> = (58 − 60)/1.25 = −1.6 and z<sub>2</sub> = (62 − 60)/1.25 = 1.6</p>
+<p>P(58 &lt; <span class="ov">x</span> &lt; 62) = P(−1.6 &lt; z &lt; 1.6) = 2A(1.6) = 2 × 0.4452 = <b>0.8904</b></p>
+<h4>Properties of Student's t distribution</h4>
+<ol><li>The curve is bell-shaped and symmetric about t = 0, and t goes from −∞ to ∞.</li><li>Its mean is 0 and its variance ν/(ν − 2) (for ν &gt; 2) is greater than 1.</li><li>It has a lower peak and heavier tails than the normal curve.</li><li>Its shape depends only on the degrees of freedom ν = n − 1.</li><li>As ν becomes large (above 30), it approaches the standard normal distribution.</li></ol>
+<h3 id="m4-q7" class="sq"><span class="no">Q7</span><span><span class="topic">F-Test for Two Variances</span> Two independent samples gave these values. Sample 1: 20, 16, 26, 27, 23, 22, 18, 24, 25, 19. Sample 2: 27, 33, 42, 35, 32, 34, 38, 28, 41, 43, 30, 37. Test at the 5% level whether the two populations have the same variance. Given F<sub>0.05</sub>(11, 9) = 3.10.</span></h3>
+<p class="ans">Answer</p>
+<p><b>H<sub>0</sub>:</b> the population variances are equal, σ<sub>1</sub><sup>2</sup> = σ<sub>2</sub><sup>2</sup>. <b>H<sub>1</sub>:</b> they are not equal.</p>
+<p>n<sub>1</sub> = 10, <span class="ov">x</span><sub>1</sub> = 220/10 = <b>22</b>;  n<sub>2</sub> = 12, <span class="ov">x</span><sub>2</sub> = 420/12 = <b>35</b></p>
+<div class="tw"><table><thead><tr><th>Sample 1: x</th><th>20</th><th>16</th><th>26</th><th>27</th><th>23</th><th>22</th><th>18</th><th>24</th><th>25</th><th>19</th><th>Sum</th></tr></thead><tbody><tr><td>(x − 22)<sup>2</sup></td><td>4</td><td>36</td><td>16</td><td>25</td><td>1</td><td>0</td><td>16</td><td>4</td><td>9</td><td>9</td><td>120</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Sample 2: y</th><th>27</th><th>33</th><th>42</th><th>35</th><th>32</th><th>34</th><th>38</th><th>28</th><th>41</th><th>43</th><th>30</th><th>37</th><th>Sum</th></tr></thead><tbody><tr><td>(y − 35)<sup>2</sup></td><td>64</td><td>4</td><td>49</td><td>0</td><td>9</td><td>1</td><td>9</td><td>49</td><td>36</td><td>64</td><td>25</td><td>4</td><td>314</td></tr></tbody></table></div>
+<h4>Estimates of the variances</h4>
+<p>s<sub>1</sub><sup>2</sup> = 120/(10 − 1) = 13.33</p>
+<p>s<sub>2</sub><sup>2</sup> = 314/(12 − 1) = 28.55</p>
+<p><b>F = (larger variance)/(smaller variance)</b> = 28.55/13.33 = <b>2.14</b></p>
+<p>The larger variance is from sample 2, so the degrees of freedom are (n<sub>2</sub> − 1, n<sub>1</sub> − 1) = (11, 9), and F<sub>0.05</sub>(11, 9) = 3.10.</p>
+<p>Since 2.14 &lt; 3.10, the difference is not significant. <b>H<sub>0</sub> is accepted: the two populations may have the same variance.</b></p>
+<h2 id="module-5">Module 5: Design of Experiments and ANOVA</h2>
+<h3 id="m5-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Principles of Experimental Design</span> Explain the three basic principles of experimental design. Compare the completely randomised, randomised block and Latin square designs. State the assumptions of ANOVA.</span></h3>
+<p class="ans">Answer</p>
+<p>An <b>experimental design</b> is a plan for allotting treatments to experimental units so that valid conclusions can be drawn with the least cost.</p>
+<h4>Basic principles (R. A. Fisher)</h4>
+<figure><svg viewBox="0 0 493.3 95.2" role="img" aria-label="The three principles of experimental design" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="147.1" height="67.2" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="87.5" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Randomisation</text><text x="87.5" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">treatments are allotted to units at</text><text x="87.5" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">random, so that uncontrolled factors</text><text x="87.5" y="62" font-size="6.9" fill="#1d1d1f" text-anchor="middle">affect all treatments equally and the</text><text x="87.5" y="71.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">error estimate is unbiased</text><rect x="173.1" y="14" width="147.1" height="67.2" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Replication</text><text x="246.6" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">each treatment is repeated on several</text><text x="246.6" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">units, which gives an estimate of the</text><text x="246.6" y="62" font-size="6.9" fill="#1d1d1f" text-anchor="middle">experimental error and increases</text><text x="246.6" y="71.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">precision</text><rect x="332.2" y="14" width="147.1" height="67.2" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="405.7" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Local control (blocking)</text><text x="405.7" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">units are grouped into homogeneous</text><text x="405.7" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">blocks, and the comparison is made</text><text x="405.7" y="62" font-size="6.9" fill="#1d1d1f" text-anchor="middle">within blocks, which reduces the</text><text x="405.7" y="71.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">experimental error</text></svg><figcaption>Figure 3 The three principles of experimental design</figcaption></figure>
+<ol><li><b>Randomisation:</b> the treatments are allotted to the units at random, by lottery or random numbers. It removes personal bias and spreads the effect of unknown factors evenly, so that the statistical tests are valid.</li><li><b>Replication:</b> each treatment is repeated on several units. It gives an estimate of the experimental error, and it makes the comparison more precise, because the standard error of a treatment mean with r replications is σ/√r.</li><li><b>Local control (blocking):</b> the units are grouped into homogeneous blocks and the treatments are compared inside each block. The difference between blocks is taken out of the error, which makes the design more efficient.</li></ol>
+<h4>Comparison of the designs</h4>
+<div class="tw"><table><thead><tr><th>Feature</th><th>CRD</th><th>RBD</th><th>LSD</th></tr></thead><tbody><tr><td>Principles used</td><td>Randomisation, replication</td><td>All three (one-way blocking)</td><td>All three (two-way blocking)</td></tr><tr><td>Sources of variation controlled</td><td>None</td><td>One (blocks)</td><td>Two (rows and columns)</td></tr><tr><td>Analysis</td><td>One-way ANOVA</td><td>Two-way ANOVA</td><td>Three-way (rows, columns, treatments)</td></tr><tr><td>Error df</td><td>N − k</td><td>(k − 1)(r − 1)</td><td>(m − 1)(m − 2)</td></tr><tr><td>Best when</td><td>Units homogeneous</td><td>One known source of heterogeneity</td><td>Two known sources of heterogeneity</td></tr></tbody></table></div>
+<h4>Assumptions of ANOVA</h4>
+<ul><li>Each group is a random sample from a <b>normal</b> population.</li><li>All the populations have the <b>same variance</b>.</li><li>The observations are <b>independent</b> of each other.</li><li>The effects of the treatments, blocks and error are <b>additive</b>.</li></ul>
+<p><b>Basic idea of ANOVA:</b> the total variation is divided into the variation between the treatments and the variation within the treatments (error). The ratio F = (mean square between treatments)/(mean square of error) is compared with the table value of F. A large F shows that the treatment means are not equal.</p>
+<h3 id="m5-q2" class="sq"><span class="no">Q2</span><span><span class="topic">One-Way ANOVA (Equal Groups)</span> Fifteen students were divided at random into three groups and taught by methods A, B and C. Their marks were A: 8, 10, 7, 14, 11; B: 7, 5, 10, 9, 9; C: 12, 9, 13, 12, 14. Carry out a one-way analysis of variance and test at the 5% level whether the methods differ. Given F<sub>0.05</sub>(2, 12) = 3.89.</span></h3>
+<p class="ans">Answer</p>
+<p><b>H<sub>0</sub>:</b> the three methods have the same mean marks, μ<sub>A</sub> = μ<sub>B</sub> = μ<sub>C</sub>. <b>H<sub>1</sub>:</b> at least two means differ.</p>
+<p><b>Step 1: totals.</b> There are k = 3 methods and N = 15 observations.</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Marks</th><th>Total T</th><th>T<sup>2</sup>/5</th><th>Sum of squares of the marks</th></tr></thead><tbody><tr><td>A</td><td>8, 10, 7, 14, 11</td><td>50</td><td>500</td><td>64 + 100 + 49 + 196 + 121 = 530</td></tr><tr><td>B</td><td>7, 5, 10, 9, 9</td><td>40</td><td>320</td><td>49 + 25 + 100 + 81 + 81 = 336</td></tr><tr><td>C</td><td>12, 9, 13, 12, 14</td><td>60</td><td>720</td><td>144 + 81 + 169 + 144 + 196 = 734</td></tr><tr><td>Sum</td><td></td><td>G = 150</td><td>1540</td><td>Σx<sup>2</sup> = 1600</td></tr></tbody></table></div>
+<p><b>Step 2: correction factor.</b> CF = G<sup>2</sup>/N = 150<sup>2</sup>/15 = <b>1500</b></p>
+<p><b>Step 3: total sum of squares.</b> TSS = Σx<sup>2</sup> − CF = 1600 − 1500 = <b>100</b></p>
+<p><b>Step 4: sum of squares between the methods.</b> SST = Σ(T<sup>2</sup>/n) − CF = 1540 − 1500 = <b>40</b></p>
+<p><b>Step 5: sum of squares within the methods (error).</b> SSE = TSS − SST = 100 − 40 = <b>60</b></p>
+<h4>Step 6: ANOVA table</h4>
+<div class="tw"><table><thead><tr><th>Source of variation</th><th>Sum of squares</th><th>Degrees of freedom</th><th>Mean square</th><th>F ratio</th></tr></thead><tbody><tr><td>Between methods</td><td>40</td><td>k − 1 = 2</td><td>40/2 = 20</td><td>20/5 = <b>4.0</b></td></tr><tr><td>Within methods (error)</td><td>60</td><td>N − k = 12</td><td>60/12 = 5</td><td></td></tr><tr><td>Total</td><td>100</td><td>N − 1 = 14</td><td></td><td></td></tr></tbody></table></div>
+<p><b>Step 7: conclusion.</b> F = 4.0 is greater than F<sub>0.05</sub>(2, 12) = 3.89, so the difference is significant and <b>H<sub>0</sub> is rejected: the teaching methods differ significantly</b> at the 5% level.</p>
+<p>The means are A = 10, B = 8 and C = 12, so method C gives the best result.</p>
+<h3 id="m5-q3" class="sq"><span class="no">Q3</span><span><span class="topic">One-Way ANOVA (Unequal Groups, Coding)</span> Three varieties of wheat were sown in 12 plots and the yields (in kg) were A: 14, 16, 18; B: 14, 13, 15, 22; C: 18, 16, 19, 19, 20. Test whether there is a significant difference between the varieties, by the coding method. Given F<sub>0.05</sub>(2, 9) = 4.26.</span></h3>
+<p class="ans">Answer</p>
+<p><b>H<sub>0</sub>:</b> there is no difference between the mean yields of the three varieties. <b>H<sub>1</sub>:</b> the mean yields differ.</p>
+<p><b>Step 1: coding.</b> Subtracting the same number from all observations does not change any sum of squares. Subtract 16 from every yield:</p>
+<div class="tw"><table><thead><tr><th>Variety</th><th>Coded values x</th><th>n</th><th>Total T</th><th>T<sup>2</sup>/n</th><th>Σx<sup>2</sup></th></tr></thead><tbody><tr><td>A</td><td>−2, 0, 2</td><td>3</td><td>0</td><td>0</td><td>4 + 0 + 4 = 8</td></tr><tr><td>B</td><td>−2, −3, −1, 6</td><td>4</td><td>0</td><td>0</td><td>4 + 9 + 1 + 36 = 50</td></tr><tr><td>C</td><td>2, 0, 3, 3, 4</td><td>5</td><td>12</td><td>28.8</td><td>4 + 0 + 9 + 9 + 16 = 38</td></tr><tr><td>Sum</td><td></td><td>N = 12</td><td>G = 12</td><td>28.8</td><td>96</td></tr></tbody></table></div>
+<p><b>Step 2: correction factor.</b> CF = G<sup>2</sup>/N = 144/12 = <b>12</b></p>
+<p><b>Step 3: total sum of squares.</b> TSS = Σx<sup>2</sup> − CF = 96 − 12 = <b>84</b></p>
+<p><b>Step 4: between varieties.</b> SST = Σ(T<sup>2</sup>/n) − CF = 28.8 − 12 = <b>16.8</b></p>
+<p><b>Step 5: within varieties (error).</b> SSE = TSS − SST = 84 − 16.8 = <b>67.2</b></p>
+<h4>Step 6: ANOVA table</h4>
+<div class="tw"><table><thead><tr><th>Source of variation</th><th>Sum of squares</th><th>Degrees of freedom</th><th>Mean square</th><th>F ratio</th></tr></thead><tbody><tr><td>Between varieties</td><td>16.8</td><td>3 − 1 = 2</td><td>8.4</td><td>8.4/7.467 = <b>1.125</b></td></tr><tr><td>Within varieties (error)</td><td>67.2</td><td>12 − 3 = 9</td><td>7.467</td><td></td></tr><tr><td>Total</td><td>84</td><td>12 − 1 = 11</td><td></td><td></td></tr></tbody></table></div>
+<p><b>Step 7: conclusion.</b> F = 1.125 is less than F<sub>0.05</sub>(2, 9) = 4.26, so the difference is not significant. <b>H<sub>0</sub> is accepted: there is no significant difference between the three varieties of wheat.</b></p>
+<h3 id="m5-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Two-Way ANOVA: Varieties and Blocks</span> Three varieties of rice A, B and C were grown in four blocks and gave the yields A: 45, 49, 42, 52; B: 51, 52, 49, 55; C: 41, 45, 41, 46 in blocks 1 to 4. Carry out a two-way analysis of variance. Given F<sub>0.05</sub>(2, 6) = 5.14 and F<sub>0.05</sub>(3, 6) = 4.76.</span></h3>
+<p class="ans">Answer</p>
+<p><b>H<sub>0</sub>:</b> (i) there is no difference between the varieties, and (ii) there is no difference between the blocks.</p>
+<p><b>Step 1: coding.</b> Subtract 45 from every yield:</p>
+<div class="tw"><table><thead><tr><th>Variety</th><th>Block 1</th><th>Block 2</th><th>Block 3</th><th>Block 4</th><th>Row total</th></tr></thead><tbody><tr><td>A</td><td>0</td><td>4</td><td>−3</td><td>7</td><td>8</td></tr><tr><td>B</td><td>6</td><td>7</td><td>4</td><td>10</td><td>27</td></tr><tr><td>C</td><td>−4</td><td>0</td><td>−4</td><td>1</td><td>−7</td></tr><tr><td>Column total</td><td>2</td><td>11</td><td>−3</td><td>18</td><td>G = 28</td></tr></tbody></table></div>
+<p><b>Step 2: correction factor.</b> N = 12, CF = G<sup>2</sup>/N = 28<sup>2</sup>/12 = 784/12 = <b>65.33</b></p>
+<h4>Step 3: total sum of squares</h4>
+<p>Σx<sup>2</sup> = (0 + 16 + 9 + 49) + (36 + 49 + 16 + 100) + (16 + 0 + 16 + 1) = 74 + 201 + 33 = 308</p>
+<p>TSS = 308 − 65.33 = <b>242.67</b></p>
+<h4>Step 4: between varieties (rows)</h4>
+<p>SSR = (8<sup>2</sup> + 27<sup>2</sup> + (−7)<sup>2</sup>)/4 − CF = (64 + 729 + 49)/4 − 65.33 = 210.5 − 65.33 = <b>145.17</b></p>
+<h4>Step 5: between blocks (columns)</h4>
+<p>SSC = (2<sup>2</sup> + 11<sup>2</sup> + (−3)<sup>2</sup> + 18<sup>2</sup>)/3 − CF = (4 + 121 + 9 + 324)/3 − 65.33 = 152.67 − 65.33 = <b>87.33</b></p>
+<p><b>Step 6: error.</b> SSE = TSS − SSR − SSC = 242.67 − 145.17 − 87.33 = <b>10.17</b></p>
+<h4>Step 7: ANOVA table</h4>
+<div class="tw"><table><thead><tr><th>Source of variation</th><th>Sum of squares</th><th>Degrees of freedom</th><th>Mean square</th><th>F ratio</th><th>Table value</th></tr></thead><tbody><tr><td>Varieties (rows)</td><td>145.17</td><td>3 − 1 = 2</td><td>72.58</td><td>72.58/1.694 = <b>42.84</b></td><td>5.14</td></tr><tr><td>Blocks (columns)</td><td>87.33</td><td>4 − 1 = 3</td><td>29.11</td><td>29.11/1.694 = <b>17.18</b></td><td>4.76</td></tr><tr><td>Error</td><td>10.17</td><td>2 × 3 = 6</td><td>1.694</td><td></td><td></td></tr><tr><td>Total</td><td>242.67</td><td>11</td><td></td><td></td><td></td></tr></tbody></table></div>
+<p><b>Step 8: conclusion.</b> Both F ratios are greater than the table values, so both hypotheses are rejected. <b>The varieties differ significantly, and so do the blocks.</b> Variety B gives the highest yield.</p>
+<h3 id="m5-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Two-Way ANOVA: Doctors and Treatments</span> Three doctors each treated patients with four treatments for the same disease. The number of days to recover was: Doctor 1: 10, 14, 13, 18; Doctor 2: 12, 17, 15, 20; Doctor 3: 9, 12, 11, 16 for treatments 1 to 4. Test whether there is a significant difference (i) between the doctors (ii) between the treatments. Given F<sub>0.05</sub>(2, 6) = 5.14 and F<sub>0.05</sub>(3, 6) = 4.76.</span></h3>
+<p class="ans">Answer</p>
+<p><b>H<sub>0</sub>:</b> (i) the doctors do not differ, and (ii) the treatments do not differ.</p>
+<p><b>Step 1: coding.</b> Subtract 14 from every value:</p>
+<div class="tw"><table><thead><tr><th>Doctor</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>Row total</th></tr></thead><tbody><tr><td>D1</td><td>−4</td><td>0</td><td>−1</td><td>4</td><td>−1</td></tr><tr><td>D2</td><td>−2</td><td>3</td><td>1</td><td>6</td><td>8</td></tr><tr><td>D3</td><td>−5</td><td>−2</td><td>−3</td><td>2</td><td>−8</td></tr><tr><td>Column total</td><td>−11</td><td>1</td><td>−3</td><td>12</td><td>G = −1</td></tr></tbody></table></div>
+<p><b>Step 2: correction factor.</b> CF = G<sup>2</sup>/N = 1/12 = <b>0.083</b></p>
+<h4>Step 3: total sum of squares</h4>
+<p>Σx<sup>2</sup> = (16 + 0 + 1 + 16) + (4 + 9 + 1 + 36) + (25 + 4 + 9 + 4) = 33 + 50 + 42 = 125</p>
+<p>TSS = 125 − 0.083 = <b>124.92</b></p>
+<h4>Step 4: between doctors (rows)</h4>
+<p>SSR = ((−1)<sup>2</sup> + 8<sup>2</sup> + (−8)<sup>2</sup>)/4 − CF = 129/4 − 0.083 = 32.25 − 0.083 = <b>32.17</b></p>
+<h4>Step 5: between treatments (columns)</h4>
+<p>SSC = ((−11)<sup>2</sup> + 1<sup>2</sup> + (−3)<sup>2</sup> + 12<sup>2</sup>)/3 − CF = 275/3 − 0.083 = 91.67 − 0.083 = <b>91.58</b></p>
+<p><b>Step 6: error.</b> SSE = 124.92 − 32.17 − 91.58 = <b>1.17</b></p>
+<h4>Step 7: ANOVA table</h4>
+<div class="tw"><table><thead><tr><th>Source of variation</th><th>Sum of squares</th><th>Degrees of freedom</th><th>Mean square</th><th>F ratio</th><th>Table value</th></tr></thead><tbody><tr><td>Doctors (rows)</td><td>32.17</td><td>2</td><td>16.08</td><td>16.08/0.194 = <b>82.7</b></td><td>5.14</td></tr><tr><td>Treatments (columns)</td><td>91.58</td><td>3</td><td>30.53</td><td>30.53/0.194 = <b>157</b></td><td>4.76</td></tr><tr><td>Error</td><td>1.17</td><td>6</td><td>0.194</td><td></td><td></td></tr><tr><td>Total</td><td>124.92</td><td>11</td><td></td><td></td><td></td></tr></tbody></table></div>
+<p><b>Step 8: conclusion.</b> Both F ratios are much greater than the table values, so both hypotheses are rejected. <b>There is a significant difference between the doctors and between the treatments.</b> Doctor 3 and treatment 1 have the shortest recovery times.</p>
+<h3 id="m5-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Latin Square Design (4 × 4)</span> Four fertilisers A, B, C, D were tried in a 4 × 4 Latin square. The yields were Row 1: A 12, B 9, C 10, D 14; Row 2: B 11, C 7, D 13, A 14; Row 3: C 8, D 15, A 11, B 10; Row 4: D 13, A 12, B 12, C 9. Analyse the data and test whether the fertilisers differ. Given F<sub>0.05</sub>(3, 6) = 4.76.</span></h3>
+<p class="ans">Answer</p>
+<p><b>H<sub>0</sub>:</b> there is no difference between the rows, between the columns and between the fertilisers.</p>
+<h4>Step 1: row and column totals</h4>
+<div class="tw"><table><thead><tr><th></th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>Row total</th></tr></thead><tbody><tr><td>R1</td><td>A 12</td><td>B 9</td><td>C 10</td><td>D 14</td><td>45</td></tr><tr><td>R2</td><td>B 11</td><td>C 7</td><td>D 13</td><td>A 14</td><td>45</td></tr><tr><td>R3</td><td>C 8</td><td>D 15</td><td>A 11</td><td>B 10</td><td>44</td></tr><tr><td>R4</td><td>D 13</td><td>A 12</td><td>B 12</td><td>C 9</td><td>46</td></tr><tr><td>Column total</td><td>44</td><td>43</td><td>46</td><td>47</td><td>G = 180</td></tr></tbody></table></div>
+<p><b>Fertiliser totals:</b> A = 12 + 14 + 11 + 12 = 49;  B = 9 + 11 + 10 + 12 = 42;  C = 10 + 7 + 8 + 9 = 34;  D = 14 + 13 + 15 + 13 = 55</p>
+<p><b>Step 2: correction factor.</b> CF = G<sup>2</sup>/N = 180<sup>2</sup>/16 = <b>2025</b></p>
+<h4>Step 3: sums of squares</h4>
+<p>Σx<sup>2</sup> = 521 + 535 + 510 + 538 = 2104, so TSS = 2104 − 2025 = <b>79</b></p>
+<p>Rows: SSR = (45<sup>2</sup> + 45<sup>2</sup> + 44<sup>2</sup> + 46<sup>2</sup>)/4 − 2025 = 2025.5 − 2025 = <b>0.5</b></p>
+<p>Columns: SSC = (44<sup>2</sup> + 43<sup>2</sup> + 46<sup>2</sup> + 47<sup>2</sup>)/4 − 2025 = 2027.5 − 2025 = <b>2.5</b></p>
+<p>Fertilisers: SST = (49<sup>2</sup> + 42<sup>2</sup> + 34<sup>2</sup> + 55<sup>2</sup>)/4 − 2025 = 2086.5 − 2025 = <b>61.5</b></p>
+<p>Error: SSE = 79 − 0.5 − 2.5 − 61.5 = <b>14.5</b></p>
+<h4>Step 4: ANOVA table</h4>
+<div class="tw"><table><thead><tr><th>Source of variation</th><th>Sum of squares</th><th>Degrees of freedom</th><th>Mean square</th><th>F ratio</th></tr></thead><tbody><tr><td>Rows</td><td>0.5</td><td>3</td><td>0.167</td><td>0.07</td></tr><tr><td>Columns</td><td>2.5</td><td>3</td><td>0.833</td><td>0.34</td></tr><tr><td>Fertilisers</td><td>61.5</td><td>3</td><td>20.5</td><td>20.5/2.417 = <b>8.48</b></td></tr><tr><td>Error</td><td>14.5</td><td>(4 − 1)(4 − 2) = 6</td><td>2.417</td><td></td></tr><tr><td>Total</td><td>79</td><td>15</td><td></td><td></td></tr></tbody></table></div>
+<p><b>Step 5: conclusion.</b> For the fertilisers F = 8.48 &gt; 4.76, so H<sub>0</sub> is rejected: <b>the fertilisers differ significantly</b>, and D gives the highest yield. For the rows and columns F is less than 4.76, so they do not differ significantly.</p>
+<h3 id="m5-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Latin Square Design (5 × 5)</span> The yields of five varieties A to E in a 5 × 5 Latin square were Row 1: A 25, B 28, C 23, D 31, E 26; Row 2: B 29, C 22, D 30, E 27, A 24; Row 3: C 24, D 32, E 25, A 26, B 27; Row 4: D 33, E 28, A 23, B 30, C 22; Row 5: E 27, A 25, B 28, C 21, D 34. Analyse the data. Given F<sub>0.05</sub>(4, 12) = 3.26.</span></h3>
+<p class="ans">Answer</p>
+<p><b>H<sub>0</sub>:</b> the rows, the columns and the varieties do not differ.</p>
+<p><b>Step 1: coding.</b> Subtract 25 from every yield:</p>
+<div class="tw"><table><thead><tr><th></th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>Row total</th></tr></thead><tbody><tr><td>R1</td><td>A 0</td><td>B 3</td><td>C −2</td><td>D 6</td><td>E 1</td><td>8</td></tr><tr><td>R2</td><td>B 4</td><td>C −3</td><td>D 5</td><td>E 2</td><td>A −1</td><td>7</td></tr><tr><td>R3</td><td>C −1</td><td>D 7</td><td>E 0</td><td>A 1</td><td>B 2</td><td>9</td></tr><tr><td>R4</td><td>D 8</td><td>E 3</td><td>A −2</td><td>B 5</td><td>C −3</td><td>11</td></tr><tr><td>R5</td><td>E 2</td><td>A 0</td><td>B 3</td><td>C −4</td><td>D 9</td><td>10</td></tr><tr><td>Column total</td><td>13</td><td>10</td><td>4</td><td>10</td><td>8</td><td>G = 45</td></tr></tbody></table></div>
+<p><b>Variety totals:</b> A = 0 − 1 + 1 − 2 + 0 = −2;  B = 3 + 4 + 2 + 5 + 3 = 17;  C = −2 − 3 − 1 − 3 − 4 = −13;  D = 6 + 5 + 7 + 8 + 9 = 35;  E = 1 + 2 + 0 + 3 + 2 = 8</p>
+<p><b>Step 2: correction factor.</b> CF = G<sup>2</sup>/N = 45<sup>2</sup>/25 = <b>81</b></p>
+<h4>Step 3: sums of squares</h4>
+<p>Σx<sup>2</sup> = 50 + 55 + 55 + 111 + 110 = 381, so TSS = 381 − 81 = <b>300</b></p>
+<p>Rows: SSR = (64 + 49 + 81 + 121 + 100)/5 − 81 = 83 − 81 = <b>2</b></p>
+<p>Columns: SSC = (169 + 100 + 16 + 100 + 64)/5 − 81 = 89.8 − 81 = <b>8.8</b></p>
+<p>Varieties: SST = (4 + 289 + 169 + 1225 + 64)/5 − 81 = 350.2 − 81 = <b>269.2</b></p>
+<p>Error: SSE = 300 − 2 − 8.8 − 269.2 = <b>20</b></p>
+<h4>Step 4: ANOVA table</h4>
+<div class="tw"><table><thead><tr><th>Source of variation</th><th>Sum of squares</th><th>Degrees of freedom</th><th>Mean square</th><th>F ratio</th></tr></thead><tbody><tr><td>Rows</td><td>2</td><td>4</td><td>0.5</td><td>0.5/1.667 = 0.30</td></tr><tr><td>Columns</td><td>8.8</td><td>4</td><td>2.2</td><td>2.2/1.667 = 1.32</td></tr><tr><td>Varieties</td><td>269.2</td><td>4</td><td>67.3</td><td>67.3/1.667 = <b>40.4</b></td></tr><tr><td>Error</td><td>20</td><td>(5 − 1)(5 − 2) = 12</td><td>1.667</td><td></td></tr><tr><td>Total</td><td>300</td><td>24</td><td></td><td></td></tr></tbody></table></div>
+<p><b>Step 5: conclusion.</b> For the varieties F = 40.4 &gt; 3.26, so <b>the varieties differ significantly</b>, and D gives the highest yield. The rows and the columns do not differ significantly, because their F ratios are less than 3.26.</p>

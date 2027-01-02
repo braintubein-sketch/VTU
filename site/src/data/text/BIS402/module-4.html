@@ -1,0 +1,506 @@
+<h2 id="s1">4.1 Background</h2>
+<p>A browser asks for a web page with an <b>HTTP request</b>. The web server sends back an <b>HTTP response</b>. The header of the response tells the kind of the content, for example <code>text/html</code> or <code>image/png</code> (the <b>MIME type</b>).</p>
+<ul><li>A <b>static page</b> is a file on the server. Every user gets the same content.</li><li>A <b>dynamic page</b> is made by a program at the time of the request, for example the result of a student from a database.</li></ul>
+<p><b>Early solution: CGI.</b> With the <b>Common Gateway Interface</b> the web server starts a separate program for every request. The program can be written in C, C++ or Perl. CGI has serious problems:</p>
+<ol><li>A <b>new process</b> is started for each request. This costs much processor time and memory.</li><li>The connection to a <b>database is opened again</b> for each request.</li><li>CGI programs are <b>not independent of the platform</b>.</li></ol>
+<p><b>Better solution: servlets.</b> A <b>servlet</b> is a small Java program that runs <b>on the server</b> and makes the answer to a request. It extends the functions of a web server.</p>
+<figure><svg viewBox="0 0 493.3 193.5" role="img" aria-label="Three requests with CGI and with a servlet" font-family="Verdana,DejaVu Sans,sans-serif"><text x="92.8" y="28.8" font-size="7.4" fill="#1d1d1f" font-weight="700">(a) CGI program</text><text x="340.3" y="28.8" font-size="7.4" fill="#1d1d1f" font-weight="700">(b) Servlet</text><path d="M244.6 169.8L244.6 20.1" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><text x="22.1" y="63.6" font-size="6.6" fill="#1d1d1f">request 1</text><path d="M60.5 58.5L80.8 58.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M80.8 58.5L77.1 56.9L77.1 60.1Z" fill="#1f3a5f"/><path d="M127.3 58.5L151.6 58.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M151.6 58.5L147.9 56.9L147.9 60.1Z" fill="#1f3a5f"/><path d="M152.6 70.6L235.5 70.6L235.5 46.4L152.6 46.4Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="176.3" y="56.6" font-size="6.6" fill="#1d1d1f" font-weight="700">process 1</text><text x="170.2" y="65.3" font-size="6.6" fill="#1d1d1f" font-weight="700">CGI program</text><text x="252.7" y="63.6" font-size="6.6" fill="#1d1d1f">request 1</text><path d="M291.1 58.5L317.4 58.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M317.4 58.5L313.8 56.9L313.8 60.1Z" fill="#1f3a5f"/><text x="22.1" y="104" font-size="6.6" fill="#1d1d1f">request 2</text><path d="M60.5 99L80.8 99" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M80.8 99L77.1 97.4L77.1 100.5Z" fill="#1f3a5f"/><path d="M127.3 99L151.6 99" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M151.6 99L147.9 97.4L147.9 100.5Z" fill="#1f3a5f"/><path d="M152.6 111.1L235.5 111.1L235.5 86.8L152.6 86.8Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="176.3" y="97" font-size="6.6" fill="#1d1d1f" font-weight="700">process 2</text><text x="170.2" y="105.7" font-size="6.6" fill="#1d1d1f" font-weight="700">CGI program</text><text x="252.7" y="104" font-size="6.6" fill="#1d1d1f">request 2</text><path d="M291.1 99L317.4 99" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M317.4 99L313.8 97.4L313.8 100.5Z" fill="#1f3a5f"/><text x="22.1" y="144.5" font-size="6.6" fill="#1d1d1f">request 3</text><path d="M60.5 139.4L80.8 139.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M80.8 139.4L77.1 137.9L77.1 141Z" fill="#1f3a5f"/><path d="M127.3 139.4L151.6 139.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M151.6 139.4L147.9 137.9L147.9 141Z" fill="#1f3a5f"/><path d="M152.6 151.6L235.5 151.6L235.5 127.3L152.6 127.3Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="176.3" y="137.5" font-size="6.6" fill="#1d1d1f" font-weight="700">process 3</text><text x="170.2" y="146.2" font-size="6.6" fill="#1d1d1f" font-weight="700">CGI program</text><text x="252.7" y="144.5" font-size="6.6" fill="#1d1d1f">request 3</text><path d="M291.1 139.4L317.4 139.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M317.4 139.4L313.8 137.9L313.8 141Z" fill="#1f3a5f"/><path d="M80.8 151.6L127.3 151.6L127.3 46.4L80.8 46.4Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="95.8" y="97.1" font-size="7" fill="#1d1d1f" font-weight="700">web</text><text x="91.5" y="105.8" font-size="7" fill="#1d1d1f" font-weight="700">server</text><path d="M318.5 158.6L470.2 158.6L470.2 39.3L318.5 39.3Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="331.8" y="53" font-size="6.6" fill="#1d1d1f" font-weight="700">web server with servlet container</text><path d="M375.1 147.5L462.1 147.5L462.1 62.6L375.1 62.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="385.2" y="74.3" font-size="6.6" fill="#1d1d1f" font-weight="700">one servlet object</text><path d="M386.2 91.9L451 91.9L451 77.7L386.2 77.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="404.5" y="87.2" font-size="6.6" fill="#1d1d1f">thread 1</text><path d="M386.2 112.1L451 112.1L451 98L386.2 98Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="404.5" y="107.5" font-size="6.6" fill="#1d1d1f">thread 2</text><path d="M386.2 132.3L451 132.3L451 118.2L386.2 118.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="404.5" y="127.7" font-size="6.6" fill="#1d1d1f">thread 3</text><path d="M321.5 58.5L384.2 84.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M384.2 84.8L381.4 81.9L380.2 84.8Z" fill="#1f3a5f"/><path d="M321.5 99L384.2 105" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M384.2 105L380.7 103.1L380.4 106.2Z" fill="#1f3a5f"/><path d="M321.5 139.4L384.2 125.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M384.2 125.3L380.3 124.6L380.9 127.6Z" fill="#1f3a5f"/><text x="73.8" y="168.4" font-size="6.6" fill="#1d1d1f" font-style="italic">a new process for every request</text><text x="311.1" y="172.4" font-size="6.6" fill="#1d1d1f" font-style="italic">only a thread for every request</text></svg><figcaption>Figure 4.1 Three requests with CGI and with a servlet</figcaption></figure>
+<p><b>Advantages of servlets:</b></p>
+<ol><li><b>Fast:</b> the servlet stays in the memory of the server. A request needs only a thread, no new process.</li><li><b>Independent of the platform</b>, because servlets are written in Java.</li><li><b>Safe:</b> the type checks, array checks and exceptions of Java protect the server from many errors that crash a C program.</li><li><b>The full Java library</b> is available: collections, sockets, JDBC, and so on.</li></ol>
+<div class="tw"><table><thead><tr><th>Point</th><th>CGI</th><th>Servlet</th></tr></thead><tbody><tr><td>For each request</td><td>A new process</td><td>A thread</td></tr><tr><td>Program in memory</td><td>Ends after the request</td><td>Stays until the server stops</td></tr><tr><td>Language</td><td>Any (C, Perl, ...)</td><td>Java</td></tr><tr><td>Database connection</td><td>Opened each time</td><td>Can be kept open</td></tr><tr><td>Data between requests</td><td>Not kept</td><td>Kept in fields and sessions</td></tr><tr><td>Speed with many users</td><td>Low</td><td>High</td></tr></tbody></table></div>
+<h2 id="s2">4.2 The Life Cycle of a Servlet</h2>
+<p>The program that manages the servlets is called the <b>servlet container</b> (or servlet engine). It calls three methods of the interface <code>Servlet</code>: <b>init()</b>, <b>service()</b> and <b>destroy()</b>.</p>
+<figure><svg viewBox="0 0 493.3 154.4" role="img" aria-label="Life cycle of a servlet" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M22.1 84.2L94.9 84.2L94.9 49.8L22.1 49.8Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="29.9" y="65.1" font-size="6.6" fill="#1d1d1f" font-weight="700">container loads</text><text x="42.1" y="73.8" font-size="6.6" fill="#1d1d1f" font-weight="700">the class</text><path d="M115.1 84.2L188 84.2L188 49.8L115.1 49.8Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="135.8" y="65.1" font-size="6.6" fill="#1d1d1f" font-weight="700">object is</text><text x="137.6" y="73.8" font-size="6.6" fill="#1d1d1f" font-weight="700">created</text><path d="M208.2 84.2L281 84.2L281 49.8L208.2 49.8Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="234.3" y="65.2" font-size="7" fill="#1d1d1f" font-weight="700">init()</text><text x="235.3" y="73.9" font-size="7" fill="#1d1d1f" font-weight="700">once</text><path d="M301.3 84.2L378.1 84.2L378.1 49.8L301.3 49.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="321.9" y="65.2" font-size="7" fill="#1d1d1f" font-weight="700">service()</text><text x="314.3" y="73.9" font-size="7" fill="#1d1d1f" font-weight="700">each request</text><path d="M398.4 84.2L471.2 84.2L471.2 49.8L398.4 49.8Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="416.1" y="65.2" font-size="7" fill="#1d1d1f" font-weight="700">destroy()</text><text x="425.5" y="73.9" font-size="7" fill="#1d1d1f" font-weight="700">once</text><path d="M94.9 67L115.1 67" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M115.1 67L111.5 65.4L111.5 68.6Z" fill="#1f3a5f"/><path d="M188 67L208.2 67" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M208.2 67L204.5 65.4L204.5 68.6Z" fill="#1f3a5f"/><path d="M281 67L301.3 67" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M301.3 67L297.6 65.4L297.6 68.6Z" fill="#1f3a5f"/><path d="M378.1 67L398.4 67" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M398.4 67L394.7 65.4L394.7 68.6Z" fill="#1f3a5f"/><path d="M355.9 49.8L355.9 28.6L323.5 28.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M323.5 28.6L323.5 49.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M323.5 49.8L325.1 46.1L322 46.1Z" fill="#1f3a5f"/><text x="319.4" y="26.1" font-size="6.4" fill="#1d1d1f">next request</text><path d="M339.7 121.6L339.7 84.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M339.7 84.2L338.1 87.9L341.3 87.9Z" fill="#1f3a5f"/><text x="345.8" y="110.1" font-size="6.4" fill="#1d1d1f">request</text><text x="324.5" y="133.4" font-size="6.6" fill="#1d1d1f" font-weight="700">browser</text><text x="410.6" y="104" font-size="6.4" fill="#1d1d1f">server stops or</text><text x="405" y="113.1" font-size="6.4" fill="#1d1d1f">servlet is removed</text></svg><figcaption>Figure 4.2 Life cycle of a servlet</figcaption></figure>
+<ol><li>The user types a <b>URL</b> in the browser. The browser makes an HTTP request and sends it to the server.</li><li>The web server receives the request and <b>maps it to a servlet</b>. The servlet class is loaded into the memory of the server and one object is created.</li><li>The server calls <b>init()</b>. It is called <b>only once</b>, when the servlet is loaded. Initial parameters can be read here, or a database can be opened.</li><li>The server calls <b>service()</b> for <b>every request</b>. This method reads the data of the request and writes the response.</li><li>When the server removes the servlet from memory, it calls <b>destroy()</b> <b>once</b>. Here files and connections are closed.</li></ol>
+<p>The following servlet counts its requests and shows all three steps.</p>
+<pre>import java.io.IOException;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+
+public class LifeServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+    private int calls = 0;
+
+    @Override public void init(ServletConfig config) throws ServletException {
+        super.init(config);
+        log2("init:    unit = " + config.getInitParameter("unit"));
+    }
+    @Override protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        synchronized (this) { calls++; }             // several threads can be here
+        log2("service: request " + calls);
+        response.getWriter().println("Request " + calls);
+    }
+    @Override public void destroy() { log2("destroy: " + calls + " requests were served"); }
+
+    private void log2(String s) { System.out.println(s); }
+}</pre>
+<p>The initial parameter <code>unit</code> was set to <code>marks</code>. Two requests were sent and then the server was stopped.</p>
+<p><b>Output:</b></p>
+<pre>init:    unit = marks
+service: request 1
+service: request 2
+destroy: 2 requests were served</pre>
+<div class="bx tip"><p class="bt">Example 1 (how often is each method called)</p><p>A servlet receives 500 requests from 40 browsers. Then the server is stopped.</p><ul><li>Objects of the servlet: <b>1</b></li><li>Calls of <code>init()</code>: <b>1</b></li><li>Calls of <code>service()</code>: <b>500</b> (one for each request, not for each browser)</li><li>Calls of <code>destroy()</code>: <b>1</b></li></ul><p>A CGI program would need <b>500 processes</b>.</p></div>
+<p><b>Important:</b> many threads use the <b>same object</b> at the same time. Fields of a servlet are therefore shared by all users. Data of one user must be kept in local variables or in the session, and a change of a shared field must be synchronized.</p>
+<h2 id="s3">4.3 Using Tomcat for Servlet Development</h2>
+<p>A servlet needs a container. <b>Apache Tomcat</b> is a free, open-source container that contains the libraries and the run-time support for servlets and JSP. It can be used alone or inside an IDE such as Eclipse or NetBeans.</p>
+<p><b>Folders of a web application with the name <code>app</code>:</b></p>
+<pre>apache-tomcat-10.1.x
+  bin                      startup.bat, shutdown.bat
+  lib                      servlet-api.jar, jsp-api.jar
+  webapps
+    app                    web pages: result.html, first.jsp
+      WEB-INF
+        web.xml            deployment descriptor
+        classes            HelloServlet.class, ...
+        lib                extra libraries, for example the JDBC driver</pre>
+<p>The browser cannot open the files in <b>WEB-INF</b> directly. So classes and settings are protected.</p>
+<p><b>The deployment descriptor <code>web.xml</code></b> connects the name of a servlet with its class and its URL:</p>
+<pre>&lt;web-app&gt;
+  &lt;servlet&gt;
+    &lt;servlet-name&gt;Life&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;LifeServlet&lt;/servlet-class&gt;
+    &lt;init-param&gt;
+      &lt;param-name&gt;unit&lt;/param-name&gt;
+      &lt;param-value&gt;marks&lt;/param-value&gt;
+    &lt;/init-param&gt;
+  &lt;/servlet&gt;
+  &lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;Life&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/life&lt;/url-pattern&gt;
+  &lt;/servlet-mapping&gt;
+&lt;/web-app&gt;</pre>
+<p>Instead of the entries in <code>web.xml</code>, the <b>annotation</b> <code>@WebServlet("/life")</code> can be written before the class. This is shorter and is used in the later programs.</p>
+<p><b>Steps to run a servlet:</b></p>
+<ol><li>Install the JDK and Tomcat. Set the environment variable <b>JAVA_HOME</b> to the folder of the JDK.</li><li><b>Compile</b> the servlet with the servlet library: <code>javac -cp C:\tomcat\lib\servlet-api.jar HelloServlet.java</code></li><li><b>Copy</b> the class file into the folder <code>WEB-INF/classes</code> of the application.</li><li>Add the <b>mapping</b> in <code>web.xml</code>, or use <code>@WebServlet</code>.</li><li><b>Start Tomcat</b> with <code>startup.bat</code> (Windows) or <code>startup.sh</code> (Linux).</li><li>Open <b>http://localhost:8080/app/hello</b> in the browser. <code>localhost</code> is the own computer and <b>8080</b> is the default port of Tomcat.</li><li>Stop the server with <code>shutdown.bat</code>.</li></ol>
+<h2 id="s4">4.4 A Simple Servlet</h2>
+<pre>import java.io.*;
+import jakarta.servlet.*;
+
+public class HelloServlet extends GenericServlet {
+    private static final long serialVersionUID = 1L;
+
+    @Override public void service(ServletRequest request, ServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html");
+        PrintWriter pw = response.getWriter();
+        pw.println("&lt;b&gt;Hello from a servlet!&lt;/b&gt;");
+        pw.close();
+    }
+}</pre>
+<p>The browser shows <b>Hello from a servlet!</b> in bold letters.</p>
+<p><b>Explanation:</b></p>
+<ul><li>The class extends <b>GenericServlet</b>. This class already contains simple versions of <code>init()</code> and <code>destroy()</code>, so only <code>service()</code> must be written.</li><li><b><code>service(ServletRequest, ServletResponse)</code></b> is called for each request. The first object gives the data of the client, the second one takes the answer.</li><li><b><code>setContentType("text/html")</code></b> sets the MIME type. The browser then treats the text as HTML. It must be called <b>before</b> <code>getWriter()</code>.</li><li><b><code>getWriter()</code></b> returns a <b>PrintWriter</b>. Everything that is written to it is sent to the browser.</li></ul>
+<h2 id="s5">4.5 The Servlet API</h2>
+<p>The classes and interfaces for servlets are in two packages. They are <b>not a part of Java SE</b>; they come with the container.</p>
+<div class="tw"><table><thead><tr><th>Package</th><th>Content</th></tr></thead><tbody><tr><td><code>jakarta.servlet</code></td><td>Servlets for any protocol: Servlet, GenericServlet, ServletRequest, ...</td></tr><tr><td><code>jakarta.servlet.http</code></td><td>Servlets for HTTP: HttpServlet, HttpServletRequest, Cookie, HttpSession, ...</td></tr></tbody></table></div>
+<p><b>javax or jakarta?</b> In older versions the packages were called <code>javax.servlet</code> and <code>javax.servlet.http</code>. Since the enterprise part of Java moved to the Eclipse Foundation, its name is <b>Jakarta EE</b>, and the packages begin with <b>jakarta</b>. <b>Tomcat 10</b> and later use <code>jakarta.servlet</code>; Tomcat 9 and earlier use <code>javax.servlet</code>. An old program usually needs only a change of its import lines.</p>
+<figure><svg viewBox="0 0 493.3 169.6" role="img" aria-label="Main types of the Servlet API (violet = interface, dashed = implements)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M28.2 37.3L125.3 37.3L125.3 20.1L28.2 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="63.6" y="31.1" font-size="6.6" fill="#1d1d1f" font-weight="700">Servlet</text><path d="M139.4 37.3L236.5 37.3L236.5 20.1L139.4 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="163" y="31.1" font-size="6.6" fill="#1d1d1f" font-weight="700">ServletConfig</text><path d="M83.8 75.7L180.9 75.7L180.9 58.5L83.8 58.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="105.1" y="69.5" font-size="6.6" fill="#1d1d1f" font-weight="700">GenericServlet</text><path d="M83.8 112.1L180.9 112.1L180.9 94.9L83.8 94.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="111.1" y="105.9" font-size="6.6" fill="#1d1d1f" font-weight="700">HttpServlet</text><path d="M83.8 148.5L180.9 148.5L180.9 131.3L83.8 131.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="110.1" y="142.4" font-size="6.6" fill="#1d1d1f" font-weight="700">your servlet</text><path d="M115.1 58.5L91.7 40.9" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M91.7 40.9L86.8 37.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M86.8 37.3L88.8 40.7L90.7 38.2Z" fill="#1d1d1f"/><path d="M149.5 58.5L173 40.9" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M173 40.9L177.9 37.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M177.9 37.3L174 38.2L175.8 40.7Z" fill="#1d1d1f"/><path d="M132.3 94.9L132.3 75.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M132.3 75.7L130.8 79.4L133.9 79.4Z" fill="#1f3a5f"/><path d="M132.3 131.3L132.3 112.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M132.3 112.1L130.8 115.8L133.9 115.8Z" fill="#1f3a5f"/><text x="185.9" y="72.2" font-size="6.4" fill="#1d1d1f" font-style="italic">abstract; any protocol</text><text x="185.9" y="108.6" font-size="6.4" fill="#1d1d1f" font-style="italic">abstract; HTTP</text><path d="M289.1 37.3L386.2 37.3L386.2 20.1L289.1 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="309.4" y="31.1" font-size="6.6" fill="#1d1d1f" font-weight="700">ServletRequest</text><path d="M289.1 75.7L386.2 75.7L386.2 58.5L289.1 58.5Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="301.4" y="69.5" font-size="6.6" fill="#1d1d1f" font-weight="700">HttpServletRequest</text><path d="M337.7 58.5L337.7 37.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M337.7 37.3L336.1 40.9L339.2 40.9Z" fill="#1f3a5f"/><path d="M289.1 112.1L386.2 112.1L386.2 94.9L289.1 94.9Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="306.7" y="105.9" font-size="6.6" fill="#1d1d1f" font-weight="700">ServletResponse</text><path d="M289.1 148.5L386.2 148.5L386.2 131.3L289.1 131.3Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="298.6" y="142.4" font-size="6.6" fill="#1d1d1f" font-weight="700">HttpServletResponse</text><path d="M337.7 131.3L337.7 112.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M337.7 112.1L336.1 115.8L339.2 115.8Z" fill="#1f3a5f"/><text x="392.3" y="33.7" font-size="6.4" fill="#1d1d1f" font-style="italic">jakarta.servlet</text><text x="392.3" y="72.2" font-size="6.4" fill="#1d1d1f" font-style="italic">jakarta.servlet.http</text><text x="392.3" y="108.6" font-size="6.4" fill="#1d1d1f" font-style="italic">jakarta.servlet</text><text x="392.3" y="145" font-size="6.4" fill="#1d1d1f" font-style="italic">jakarta.servlet.http</text></svg><figcaption>Figure 4.3 Main types of the Servlet API (violet = interface, dashed = implements)</figcaption></figure>
+<h2 id="s6">4.6 The jakarta.servlet Package</h2>
+<div class="tw"><table><thead><tr><th>Interface</th><th>Purpose</th></tr></thead><tbody><tr><td>Servlet</td><td>Declares the life-cycle methods of a servlet</td></tr><tr><td>ServletConfig</td><td>Lets a servlet read its initial parameters</td></tr><tr><td>ServletContext</td><td>Information about the application and the server</td></tr><tr><td>ServletRequest</td><td>Reads data from the request of a client</td></tr><tr><td>ServletResponse</td><td>Writes data to the response for a client</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Class</th><th>Purpose</th></tr></thead><tbody><tr><td>GenericServlet</td><td>Implements Servlet and ServletConfig</td></tr><tr><td>ServletInputStream</td><td>Input stream for the bytes of a request</td></tr><tr><td>ServletOutputStream</td><td>Output stream for the bytes of a response</td></tr><tr><td>ServletException</td><td>Shows that a servlet error occurred</td></tr><tr><td>UnavailableException</td><td>Shows that a servlet is not available</td></tr></tbody></table></div>
+<h3>4.6.1 The Servlet interface</h3>
+<div class="tw"><table><thead><tr><th>Method</th><th>Meaning</th></tr></thead><tbody><tr><td>void init(ServletConfig sc)</td><td>Called once when the servlet is initialized</td></tr><tr><td>void service(ServletRequest req, ServletResponse res)</td><td>Called for each request</td></tr><tr><td>void destroy()</td><td>Called when the servlet is unloaded</td></tr><tr><td>ServletConfig getServletConfig()</td><td>Returns the object with the initial parameters</td></tr><tr><td>String getServletInfo()</td><td>Returns a text that describes the servlet</td></tr></tbody></table></div>
+<h3>4.6.2 ServletConfig and ServletContext</h3>
+<div class="tw"><table><thead><tr><th>ServletConfig</th><th>ServletContext</th></tr></thead><tbody><tr><td>One object for <b>each servlet</b></td><td>One object for the <b>whole application</b></td></tr><tr><td>getInitParameter(String name)</td><td>getAttribute(String), setAttribute(String, Object)</td></tr><tr><td>getInitParameterNames()</td><td>getMimeType(String file)</td></tr><tr><td>getServletName()</td><td>getRealPath(String path), getServerInfo()</td></tr><tr><td>getServletContext()</td><td>log(String s)</td></tr></tbody></table></div>
+<p>Data that all servlets need, such as the number of visitors of the website, are stored as attributes of the ServletContext.</p>
+<h3>4.6.3 ServletRequest</h3>
+<div class="tw"><table><thead><tr><th>Method</th><th>Returns</th></tr></thead><tbody><tr><td>String getParameter(String name)</td><td>The value of a parameter, or null</td></tr><tr><td>Enumeration getParameterNames()</td><td>The names of all parameters</td></tr><tr><td>String[] getParameterValues(String name)</td><td>All values of a parameter</td></tr><tr><td>String getContentType(), int getContentLength()</td><td>Type and size of the request</td></tr><tr><td>String getProtocol(), String getScheme()</td><td>For example HTTP/1.1 and http</td></tr><tr><td>String getRemoteAddr(), String getRemoteHost()</td><td>Address and name of the client</td></tr><tr><td>String getServerName(), int getServerPort()</td><td>Name and port of the server</td></tr><tr><td>BufferedReader getReader()</td><td>A reader for text data</td></tr><tr><td>ServletInputStream getInputStream()</td><td>A stream for binary data</td></tr></tbody></table></div>
+<h3>4.6.4 ServletResponse</h3>
+<div class="tw"><table><thead><tr><th>Method</th><th>Meaning</th></tr></thead><tbody><tr><td>PrintWriter getWriter()</td><td>Stream for text</td></tr><tr><td>ServletOutputStream getOutputStream()</td><td>Stream for binary data, such as a picture</td></tr><tr><td>void setContentType(String type)</td><td>Sets the MIME type</td></tr><tr><td>void setContentLength(int size)</td><td>Sets the length</td></tr><tr><td>String getCharacterEncoding()</td><td>Returns the character set</td></tr></tbody></table></div>
+<p>Only <b>one</b> of <code>getWriter()</code> and <code>getOutputStream()</code> can be used for a response. Otherwise an IllegalStateException is thrown.</p>
+<h2 id="s7">4.7 Reading Servlet Parameters</h2>
+<p>A <b>parameter</b> is a pair of a name and a value that comes from the client, usually from the fields of an HTML form. <code>ServletRequest</code> has methods to read them. The names are always <code>String</code>, and so are the values; numbers must be converted, for example with <code>Integer.parseInt()</code>.</p>
+<p>The servlet below lists all parameters, whatever their names are.</p>
+<pre>import java.io.*;
+import java.util.*;
+import jakarta.servlet.*;
+
+public class ParamServlet extends GenericServlet {
+    private static final long serialVersionUID = 1L;
+
+    @Override public void service(ServletRequest request, ServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/plain");
+        PrintWriter pw = response.getWriter();
+        Enumeration&lt;String&gt; e = request.getParameterNames();
+        while (e.hasMoreElements()) {
+            String name = e.nextElement();
+            String value = request.getParameter(name);
+            pw.println(name + " = " + value);
+        }
+        pw.close();
+    }
+}</pre>
+<p>For the address <code>http://localhost:8080/app/param?name=Ravi&amp;sem=4</code>:</p>
+<p><b>Output:</b></p>
+<pre>name = Ravi
+sem = 4</pre>
+<div class="tw"><table><thead><tr><th>Method</th><th>If the parameter is missing</th><th>If the field is empty</th></tr></thead><tbody><tr><td>getParameter("x")</td><td>null</td><td>"" (empty string)</td></tr><tr><td>getParameterValues("x")</td><td>null</td><td>An array with one empty string</td></tr></tbody></table></div>
+<p>So a servlet should always test for <b>null</b> before it uses a value.</p>
+<h2 id="s8">4.8 The jakarta.servlet.http Package</h2>
+<p>This package makes it easy to write servlets that work with HTTP requests and responses.</p>
+<div class="tw"><table><thead><tr><th>Interface or class</th><th>Purpose</th></tr></thead><tbody><tr><td>HttpServlet (class)</td><td>Base class with methods for each kind of HTTP request</td></tr><tr><td>HttpServletRequest</td><td>Reads data from an HTTP request</td></tr><tr><td>HttpServletResponse</td><td>Writes data to an HTTP response</td></tr><tr><td>HttpSession</td><td>Keeps data of one user between requests</td></tr><tr><td>Cookie (class)</td><td>Information stored on the computer of the client</td></tr></tbody></table></div>
+<p><b>Methods of HttpServletRequest</b></p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Returns</th></tr></thead><tbody><tr><td>Cookie[] getCookies()</td><td>The cookies of this request, or null</td></tr><tr><td>String getHeader(String name)</td><td>The value of a header field, such as User-Agent</td></tr><tr><td>String getMethod()</td><td>GET, POST, ...</td></tr><tr><td>String getQueryString()</td><td>The part of the URL after the ?</td></tr><tr><td>String getRequestURI(), StringBuffer getRequestURL()</td><td>The path, the complete URL</td></tr><tr><td>String getServletPath()</td><td>The part of the URL that names the servlet</td></tr><tr><td>HttpSession getSession()</td><td>The session; a new one if there is none</td></tr><tr><td>HttpSession getSession(boolean create)</td><td>With false: null if there is no session</td></tr></tbody></table></div>
+<p><b>Methods of HttpServletResponse</b></p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Meaning</th></tr></thead><tbody><tr><td>void addCookie(Cookie c)</td><td>Adds a cookie to the response</td></tr><tr><td>void setHeader(String name, String value)</td><td>Sets a header field</td></tr><tr><td>void setStatus(int code)</td><td>Sets the status code</td></tr><tr><td>void sendError(int code, String msg)</td><td>Sends an error code with a message</td></tr><tr><td>void sendRedirect(String url)</td><td>Sends the browser to another address</td></tr><tr><td>String encodeURL(String url)</td><td>Adds the session ID to the URL if it is needed</td></tr></tbody></table></div>
+<p><b>Common status codes:</b> SC_OK (200), SC_BAD_REQUEST (400), SC_FORBIDDEN (403), SC_NOT_FOUND (404), SC_INTERNAL_SERVER_ERROR (500).</p>
+<h2 id="s9">4.9 Handling HTTP Requests and Responses</h2>
+<p><b>HttpServlet</b> extends GenericServlet. Its method <code>service()</code> looks at the method of the HTTP request and calls the matching method. A programmer therefore overrides <b>doGet()</b> or <b>doPost()</b>, not <code>service()</code>.</p>
+<figure><svg viewBox="0 0 493.3 143.3" role="img" aria-label="service() calls the method for the kind of request" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M34.2 86.3L115.1 86.3L115.1 56L34.2 56Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="49" y="69.2" font-size="6.8" fill="#1d1d1f" font-weight="700">HTTP request</text><text x="50.5" y="77.9" font-size="6.8" fill="#1d1d1f" font-weight="700">method, URI</text><path d="M165.7 89.4L258.8 89.4L258.8 52.9L165.7 52.9Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="194.4" y="69.3" font-size="7" fill="#1d1d1f" font-weight="700">service()</text><text x="184.7" y="78" font-size="7" fill="#1d1d1f" font-weight="700">of HttpServlet</text><path d="M115.1 71.1L165.7 71.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M165.7 71.1L162 69.6L162 72.7Z" fill="#1f3a5f"/><path d="M258.8 71.1L339.7 28.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M339.7 28.7L335.7 29L337.2 31.8Z" fill="#1f3a5f"/><path d="M339.7 37.3L416.6 37.3L416.6 20.1L339.7 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="363.2" y="31.1" font-size="6.8" fill="#1d1d1f" font-weight="700">doGet()</text><text x="420.6" y="33.7" font-size="6.6" fill="#1d1d1f">GET</text><path d="M258.8 71.1L339.7 57" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M339.7 57L335.8 56.1L336.3 59.2Z" fill="#1f3a5f"/><path d="M339.7 65.6L416.6 65.6L416.6 48.4L339.7 48.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="361.3" y="59.4" font-size="6.8" fill="#1d1d1f" font-weight="700">doPost()</text><text x="420.6" y="62" font-size="6.6" fill="#1d1d1f">POST</text><path d="M258.8 71.1L339.7 85.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M339.7 85.3L336.3 83.1L335.8 86.2Z" fill="#1f3a5f"/><path d="M339.7 93.9L416.6 93.9L416.6 76.7L339.7 76.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="363.3" y="87.7" font-size="6.8" fill="#1d1d1f" font-weight="700">doPut()</text><text x="420.6" y="90.4" font-size="6.6" fill="#1d1d1f">PUT</text><path d="M258.8 71.1L339.7 113.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M339.7 113.6L337.2 110.5L335.7 113.3Z" fill="#1f3a5f"/><path d="M339.7 122.2L416.6 122.2L416.6 105L339.7 105Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="357.4" y="116.1" font-size="6.8" fill="#1d1d1f" font-weight="700">doDelete()</text><text x="420.6" y="118.7" font-size="6.6" fill="#1d1d1f">DELETE</text></svg><figcaption>Figure 4.4 service() calls the method for the kind of request</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Point</th><th>GET</th><th>POST</th></tr></thead><tbody><tr><td>Place of the data</td><td>In the URL, after ?</td><td>In the body of the request</td></tr><tr><td>Visible in the address bar</td><td>Yes</td><td>No</td></tr><tr><td>Amount of data</td><td>Small (length of the URL is limited)</td><td>Large</td></tr><tr><td>Bookmark, reload</td><td>Possible without problem</td><td>Browser asks before sending again</td></tr><tr><td>Use</td><td>Read or search data</td><td>Change data, login, upload</td></tr><tr><td>Servlet method</td><td>doGet()</td><td>doPost()</td></tr></tbody></table></div>
+<p><b>POST does not encrypt the data.</b> Only <b>HTTPS</b> protects them on the way.</p>
+<h3>4.9.1 GET: greeting servlet</h3>
+<p><b>Lab program 8:</b> accept the user name and show "Hello UserName" and "How Are You?".</p>
+<p><b>greet.html</b></p>
+<pre>&lt;form action="greet" method="get"&gt;
+  Your name &lt;input type="text" name="user"&gt;
+  &lt;input type="submit" value="Send"&gt;
+&lt;/form&gt;</pre>
+<p><b>GreetServlet.java</b></p>
+<pre>import java.io.*;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.*;
+
+@WebServlet("/greet")
+public class GreetServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    @Override protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        response.setContentType("text/html");
+        String name = request.getParameter("user");
+        if (name == null || name.isBlank()) name = "UserName";
+        PrintWriter pw = response.getWriter();
+        pw.println("&lt;html&gt;&lt;body&gt;");
+        pw.println("&lt;h2&gt;Hello " + name + "&lt;/h2&gt;");
+        pw.println("&lt;p&gt;How Are You?&lt;/p&gt;");
+        pw.println("&lt;/body&gt;&lt;/html&gt;");
+        pw.close();
+    }
+}</pre>
+<p>If the user types Asha, the browser opens <code>/app/greet?user=Asha</code> and gets this page:</p>
+<p><b>Output:</b></p>
+<pre>&lt;html&gt;&lt;body&gt;
+&lt;h2&gt;Hello Asha&lt;/h2&gt;
+&lt;p&gt;How Are You?&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;</pre>
+<h3>4.9.2 POST: student details</h3>
+<p><b>Lab program 9:</b> accept the name, USN and total marks of a student and display them.</p>
+<p><b>result.html</b></p>
+<pre>&lt;form action="result" method="post"&gt;
+  Name        &lt;input type="text" name="name"&gt;&lt;br&gt;
+  USN         &lt;input type="text" name="usn"&gt;&lt;br&gt;
+  Total Marks &lt;input type="text" name="total"&gt;&lt;br&gt;
+  &lt;input type="submit" value="Submit"&gt;
+&lt;/form&gt;</pre>
+<p><b>ResultServlet.java</b></p>
+<pre>import java.io.*;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.*;
+
+@WebServlet("/result")
+public class ResultServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    @Override protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        response.setContentType("text/html");
+        PrintWriter pw = response.getWriter();
+        try {
+            int total = Integer.parseInt(request.getParameter("total").trim());
+            if (total &lt; 0 || total &gt; 600) throw new NumberFormatException();
+            pw.println("&lt;h2&gt;Student Details&lt;/h2&gt;");
+            pw.println("&lt;p&gt;Name: " + safe(request.getParameter("name")) + "&lt;/p&gt;");
+            pw.println("&lt;p&gt;USN: " + safe(request.getParameter("usn")).toUpperCase() + "&lt;/p&gt;");
+            pw.println("&lt;p&gt;Total Marks: " + total + " of 600&lt;/p&gt;");
+            pw.printf("&lt;p&gt;Percentage: %.2f&lt;/p&gt;%n", total * 100.0 / 600);
+        } catch (NumberFormatException e) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);     // code 400
+            pw.println("&lt;p&gt;Please enter total marks from 0 to 600.&lt;/p&gt;");
+        }
+        pw.close();
+    }
+    private static String safe(String s) {           // no HTML from the user
+        return s == null ? "" : s.replace("&amp;", "&amp;amp;").replace("&lt;", "&amp;lt;");
+    }
+}</pre>
+<figure><svg viewBox="0 0 493.3 154.4" role="img" aria-label="Form and answer of the student servlet" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M38.3 133.4L230.5 133.4L230.5 20.1L38.3 20.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M38.3 34.2L230.5 34.2L230.5 20.1L38.3 20.1Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M63.6 31.7L221.4 31.7L221.4 22.6L63.6 22.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="66.6" y="30.4" font-size="6.2" fill="#1d1d1f">localhost:8080/app/result.html</text><text x="44.5" y="30.8" font-size="6.6" fill="#1d1d1f" font-weight="700">&lt;</text><text x="48.4" y="55.5" font-size="6.8" fill="#1d1d1f" font-weight="700">Name</text><path d="M117.2 57.5L218.3 57.5L218.3 43.3L117.2 43.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="123.2" y="53.6" font-size="6.8" fill="#1d1d1f">Meena K</text><text x="48.4" y="75.7" font-size="6.8" fill="#1d1d1f" font-weight="700">USN</text><path d="M117.2 77.7L218.3 77.7L218.3 63.6L117.2 63.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="123.2" y="73.9" font-size="6.8" fill="#1d1d1f">2bu24is042</text><text x="48.4" y="95.9" font-size="6.8" fill="#1d1d1f" font-weight="700">Total Marks</text><path d="M117.2 98L218.3 98L218.3 83.8L117.2 83.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="123.2" y="94.1" font-size="6.8" fill="#1d1d1f">498</text><path d="M48.4 124.8L96.9 124.8L96.9 109.6L48.4 109.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="59.1" y="119.6" font-size="6.8" fill="#1d1d1f" font-weight="700">Submit</text><path d="M234.5 76.7L260.8 76.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M260.8 76.7L257.1 75.2L257.1 78.3Z" fill="#1f3a5f"/><path d="M264.8 133.4L457 133.4L457 20.1L264.8 20.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M264.8 34.2L457 34.2L457 20.1L264.8 20.1Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M290.1 31.7L447.9 31.7L447.9 22.6L290.1 22.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="293.2" y="30.4" font-size="6.2" fill="#1d1d1f">localhost:8080/app/result</text><text x="271.1" y="30.8" font-size="6.6" fill="#1d1d1f" font-weight="700">&lt;</text><text x="275" y="55.1" font-size="9" fill="#1d1d1f" font-weight="700">Student Details</text><text x="275" y="77.7" font-size="6.8" fill="#1d1d1f">Name: Meena K</text><text x="275" y="93.9" font-size="6.8" fill="#1d1d1f">USN: 2BU24IS042</text><text x="275" y="110.1" font-size="6.8" fill="#1d1d1f">Total Marks: 498 of 600</text><text x="275" y="126.3" font-size="6.8" fill="#1d1d1f">Percentage: 83.00</text></svg><figcaption>Figure 4.5 Form and answer of the student servlet</figcaption></figure>
+<p>Percentage = 498 × 100 / 600 = <b>83.00</b>. With the text <code>abc</code> as marks, the servlet sends the status code 400 and the line "Please enter total marks from 0 to 600."</p>
+<p><b>Do not trust the input.</b> A user can type HTML or JavaScript instead of a name. If the servlet prints it as it is, the browser runs it. This attack is called <b>cross-site scripting (XSS)</b>. The method <code>safe()</code> replaces <code>&lt;</code> and <code>&amp;</code>, so the text is only shown. GreetServlet prints the name directly to stay short; a real program must also protect it.</p>
+<div class="bx tip"><p class="bt">Example 2 (read a query string)</p><p><b>Query string:</b> <code>name=Meena+K&amp;city=Hubballi%2DDharwad&amp;lang=C%2B%2B</code></p><p>Fields are separated by <b>&amp;</b>, the name and the value by <b>=</b>. In a value, <b>+</b> stands for a space and <b>%xx</b> for the character with the hexadecimal code xx: %2D is -, %2B is +.</p><div class="tw"><table><thead><tr><th>Call</th><th>Result</th></tr></thead><tbody><tr><td>getParameter("name")</td><td>Meena K</td></tr><tr><td>getParameter("city")</td><td>Hubballi-Dharwad</td></tr><tr><td>getParameter("lang")</td><td>C++</td></tr><tr><td>getParameter("sem")</td><td>null</td></tr></tbody></table></div><p>The container decodes the values itself. <code>getQueryString()</code> returns the text without decoding.</p></div>
+<h2 id="s10">4.10 Using Cookies</h2>
+<p>A <b>cookie</b> is a small text (a name and a value) that the server sends and the <b>browser stores</b>. The browser sends it back with each later request to the same server. Uses: remember a language, a login, or the way of a user through a shop.</p>
+<p>A servlet writes a cookie with <b><code>addCookie()</code></b> of HttpServletResponse. This must be done before the output. It reads the cookies with <b><code>getCookies()</code></b> of HttpServletRequest.</p>
+<figure><svg viewBox="0 0 493.3 164.5" role="img" aria-label="A cookie is created and sent back" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M42.3 40.3L127.3 40.3L127.3 20.1L42.3 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="68" y="32.8" font-size="7.2" fill="#1d1d1f" font-weight="700">Browser</text><path d="M84.8 40.3L84.8 143.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M357.9 40.3L459 40.3L459 20.1L357.9 20.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="395.2" y="32.8" font-size="7.2" fill="#1d1d1f" font-weight="700">Server</text><path d="M408.5 40.3L408.5 143.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M84.8 58.5L408.5 58.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M408.5 58.5L404.8 56.9L404.8 60.1Z" fill="#1f3a5f"/><text x="226.1" y="55.1" font-size="6.8" fill="#1d1d1f">1. GET /add</text><path d="M408.5 78.7L84.8 78.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M84.8 78.7L88.5 80.3L88.5 77.2Z" fill="#1f3a5f"/><text x="135.4" y="75.3" font-size="6.8" fill="#1d1d1f">2. page + header Set-Cookie: EMPID=AN2356; Max-Age=86400</text><path d="M84.8 105L408.5 105" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M408.5 105L404.8 103.5L404.8 106.6Z" fill="#1f3a5f"/><text x="167.1" y="101.6" font-size="6.8" fill="#1d1d1f">3. GET /get + header Cookie: EMPID=AN2356</text><path d="M408.5 127.3L84.8 127.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M84.8 127.3L88.5 128.8L88.5 125.7Z" fill="#1f3a5f"/><text x="194.3" y="123.8" font-size="6.8" fill="#1d1d1f">4. page with EMPID = AN2356</text><text x="44.5" y="93.5" font-size="6.4" fill="#1d1d1f" font-style="italic">stores the</text><text x="56.3" y="101.6" font-size="6.4" fill="#1d1d1f" font-style="italic">cookie</text></svg><figcaption>Figure 4.6 A cookie is created and sent back</figcaption></figure>
+<p>A cookie has a name, a value, a <b>maximum age</b>, a <b>domain</b> and a <b>path</b>. The browser sends it only if the domain and the path match the URL.</p>
+<div class="tw"><table><thead><tr><th>Method of the class Cookie</th><th>Meaning</th></tr></thead><tbody><tr><td>Cookie(String name, String value)</td><td>Constructor</td></tr><tr><td>String getName(), String getValue()</td><td>Return the name and the value</td></tr><tr><td>void setValue(String v)</td><td>Changes the value</td></tr><tr><td>void setMaxAge(int seconds)</td><td>Sets the life time in seconds</td></tr><tr><td>void setDomain(String d), void setPath(String p)</td><td>Set where it is sent</td></tr><tr><td>void setSecure(boolean b)</td><td>true: send only with HTTPS</td></tr><tr><td>void setHttpOnly(boolean b)</td><td>true: scripts in the page cannot read it</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example 3 (life time of a cookie)</p><p>A cookie shall live for 30 days: 30 × 24 × 60 × 60 = <b>2 592 000 seconds</b>, so <code>c.setMaxAge(2592000)</code>.</p><div class="tw"><table><thead><tr><th>Value</th><th>Effect</th></tr></thead><tbody><tr><td>Positive</td><td>The browser keeps the cookie for so many seconds</td></tr><tr><td>Negative (default -1)</td><td>It is deleted when the browser is closed</td></tr><tr><td>0</td><td>It is deleted at once</td></tr></tbody></table></div><p>There is no method "delete": send the same cookie again with <code>setMaxAge(0)</code>.</p></div>
+<p><b>Lab program 10:</b> create a cookie with the name EMPID and the value AN2356, and read it.</p>
+<p><b>AddCookie.java</b></p>
+<pre>import java.io.*;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.*;
+
+@WebServlet("/add")
+public class AddCookie extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    @Override protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        Cookie c = new Cookie("EMPID", "AN2356");
+        c.setMaxAge(24 * 60 * 60);                   // one day, in seconds
+        c.setHttpOnly(true);                         // not readable by scripts
+        response.addCookie(c);                       // before any output
+        response.setContentType("text/html");
+        PrintWriter pw = response.getWriter();
+        pw.println("&lt;p&gt;Cookie EMPID has been created.&lt;/p&gt;");
+        pw.println("&lt;a href=\"get\"&gt;Read the cookie&lt;/a&gt;");
+        pw.close();
+    }
+}</pre>
+<p><b>GetCookie.java</b></p>
+<pre>import java.io.*;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.*;
+
+@WebServlet("/get")
+public class GetCookie extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    @Override protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        response.setContentType("text/html");
+        PrintWriter pw = response.getWriter();
+        Cookie[] all = request.getCookies();         // null if there is none
+        String id = null;
+        if (all != null)
+            for (Cookie c : all)
+                if (c.getName().equals("EMPID")) id = c.getValue();
+        pw.println(id == null ? "&lt;p&gt;No cookie EMPID.&lt;/p&gt;" : "&lt;p&gt;EMPID = " + id + "&lt;/p&gt;");
+        pw.close();
+    }
+}</pre>
+<div class="tw"><table><thead><tr><th>Request</th><th>Answer</th></tr></thead><tbody><tr><td>/get (first)</td><td>No cookie EMPID.</td></tr><tr><td>/add</td><td>Cookie EMPID has been created.</td></tr><tr><td>/get (again)</td><td>EMPID = AN2356</td></tr></tbody></table></div>
+<h2 id="s11">4.11 Session Tracking</h2>
+<p>HTTP is a <b>stateless</b> protocol: each request is independent, and the server does not know that two requests came from the same user. A shop needs this knowledge, for example for the shopping cart. <b>Session tracking</b> joins the requests of one user.</p>
+<p><b>Methods of session tracking:</b></p>
+<ol><li><b>Cookies:</b> an ID of the user is stored in a cookie.</li><li><b>URL rewriting:</b> the ID is added to every link, for example with <code>encodeURL()</code>. It works even if cookies are switched off.</li><li><b>Hidden fields:</b> <code>&lt;input type="hidden" name="id" value="42"&gt;</code> in each form.</li><li><b>HttpSession:</b> the servlet API does the work. It uses the cookie <b>JSESSIONID</b>, or URL rewriting.</li></ol>
+<p>With <b><code>request.getSession(true)</code></b> a servlet gets the session of the user; a new one is created if there is none. The data are kept on the <b>server</b>; the browser stores only the ID.</p>
+<figure><svg viewBox="0 0 493.3 166.6" role="img" aria-label="Each browser has its own session object" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M226.4 145.5L469.2 145.5L469.2 20.1L226.4 20.1Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="335.3" y="32.8" font-size="7" fill="#1d1d1f" font-weight="700">server</text><path d="M26.1 70.6L99 70.6L99 42.3L26.1 42.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="41.7" y="59.1" font-size="7.2" fill="#1d1d1f" font-weight="700">Browser A</text><path d="M99 56.5L238.5 56.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M238.5 56.5L234.9 54.9L234.9 58Z" fill="#1f3a5f"/><text x="118" y="54.1" font-size="6.4" fill="#1d1d1f">Cookie: JSESSIONID=7F3A...</text><path d="M238.5 66.6L319.5 66.6L319.5 46.4L238.5 46.4Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="265.6" y="58.9" font-size="6.8" fill="#1d1d1f" font-weight="700">7F3A...</text><path d="M319.5 56.5L357.9 56.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M357.9 56.5L354.2 54.9L354.2 58Z" fill="#1f3a5f"/><path d="M357.9 73.7L459 73.7L459 39.3L357.9 39.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="385.5" y="54.6" font-size="6.8" fill="#1d1d1f" font-weight="700">HttpSession</text><text x="390.1" y="63.3" font-size="6.8" fill="#1d1d1f" font-weight="700">count = 4</text><path d="M26.1 125.3L99 125.3L99 96.9L26.1 96.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="41.7" y="113.7" font-size="7.2" fill="#1d1d1f" font-weight="700">Browser B</text><path d="M99 111.1L238.5 111.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M238.5 111.1L234.9 109.5L234.9 112.7Z" fill="#1f3a5f"/><text x="117.8" y="108.7" font-size="6.4" fill="#1d1d1f">Cookie: JSESSIONID=C21E...</text><path d="M238.5 121.2L319.5 121.2L319.5 101L238.5 101Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="265.7" y="113.5" font-size="6.8" fill="#1d1d1f" font-weight="700">C21E...</text><path d="M319.5 111.1L357.9 111.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M357.9 111.1L354.2 109.5L354.2 112.7Z" fill="#1f3a5f"/><path d="M357.9 128.3L459 128.3L459 93.9L357.9 93.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="385.5" y="109.2" font-size="6.8" fill="#1d1d1f" font-weight="700">HttpSession</text><text x="390.1" y="117.9" font-size="6.8" fill="#1d1d1f" font-weight="700">count = 1</text></svg><figcaption>Figure 4.7 Each browser has its own session object</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Method of HttpSession</th><th>Meaning</th></tr></thead><tbody><tr><td>void setAttribute(String name, Object value)</td><td>Stores an object in the session</td></tr><tr><td>Object getAttribute(String name)</td><td>Returns it, or null</td></tr><tr><td>void removeAttribute(String name)</td><td>Removes it</td></tr><tr><td>Enumeration getAttributeNames()</td><td>All names</td></tr><tr><td>String getId()</td><td>The ID of the session</td></tr><tr><td>boolean isNew()</td><td>true if the client does not know the session yet</td></tr><tr><td>long getCreationTime(), long getLastAccessedTime()</td><td>Times in milliseconds since 1 January 1970, GMT</td></tr><tr><td>void setMaxInactiveInterval(int seconds)</td><td>Time without requests until the session ends</td></tr><tr><td>void invalidate()</td><td>Ends the session and removes its data</td></tr></tbody></table></div>
+<p><b>Program:</b> the servlet shows the number of visits and the time of the last visit.</p>
+<pre>import java.io.*;
+import java.util.Date;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.*;
+
+@WebServlet("/visit")
+public class VisitServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    @Override protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        HttpSession hs = request.getSession(true);   // the session, or a new one
+        Date last = (Date) hs.getAttribute("date");
+        Integer n = (Integer) hs.getAttribute("count");
+        int count = n == null ? 1 : n + 1;
+        hs.setAttribute("date", new Date());
+        hs.setAttribute("count", count);
+
+        response.setContentType("text/html");
+        PrintWriter pw = response.getWriter();
+        pw.println("&lt;p&gt;Visit number " + count + (hs.isNew() ? ", new session" : "") + "&lt;/p&gt;");
+        if (last != null) pw.println("&lt;p&gt;Last access: " + last + "&lt;/p&gt;");
+        pw.close();
+    }
+}</pre>
+<p>The first request gives <b>Visit number 1, new session</b>. The second one gives <b>Visit number 2</b> and a line with the date and time of the first visit. Another browser starts again with number 1, because it has its own session.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Cookie</th><th>HttpSession</th></tr></thead><tbody><tr><td>Data are stored</td><td>In the browser</td><td>On the server</td></tr><tr><td>Type of data</td><td>Only text, about 4 KB</td><td>Any Java object</td></tr><tr><td>Safety</td><td>The user can see and change it</td><td>Safer; only the ID is sent</td></tr><tr><td>Life time</td><td>setMaxAge(); also for years</td><td>Until timeout or invalidate()</td></tr><tr><td>Load on the server</td><td>None</td><td>Memory for each user</td></tr></tbody></table></div>
+<h2 id="s12">4.12 Java Server Pages (JSP)</h2>
+<p>In a servlet, HTML must be written inside <code>println()</code> calls. For a large page this is difficult to read and to change. A <b>Java Server Page (JSP)</b> is the opposite: an <b>HTML page with pieces of Java</b> inside special tags. The file has the extension <b>.jsp</b> and is saved in the folder of the web application, not in WEB-INF/classes.</p>
+<p><b>A JSP page becomes a servlet.</b> The container translates the page into a Java class, compiles it and runs it.</p>
+<figure><svg viewBox="0 0 493.3 153.9" role="img" aria-label="What happens with a JSP page" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M24.1 72.1L96.9 72.1L96.9 41.7L24.1 41.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="44.8" y="59.5" font-size="7.2" fill="#1d1d1f" font-weight="700">first.jsp</text><path d="M143.5 72.1L228.4 72.1L228.4 41.7L143.5 41.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="160.6" y="55" font-size="6.8" fill="#1d1d1f" font-weight="700">first_jsp.java</text><text x="165.7" y="63.7" font-size="6.8" fill="#1d1d1f" font-weight="700">(a servlet)</text><path d="M272.9 72.1L349.8 72.1L349.8 41.7L272.9 41.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="284.6" y="59.3" font-size="6.8" fill="#1d1d1f" font-weight="700">first_jsp.class</text><path d="M392.3 72.1L469.2 72.1L469.2 41.7L392.3 41.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="414.1" y="55" font-size="6.8" fill="#1d1d1f" font-weight="700">object in</text><text x="405.2" y="63.7" font-size="6.8" fill="#1d1d1f" font-weight="700">the container</text><path d="M96.9 56.9L143.5 56.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M143.5 56.9L139.8 55.3L139.8 58.4Z" fill="#1f3a5f"/><text x="106" y="53.4" font-size="6.4" fill="#1d1d1f">translate</text><path d="M228.4 56.9L272.9 56.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M272.9 56.9L269.3 55.3L269.3 58.4Z" fill="#1f3a5f"/><text x="238.3" y="53.4" font-size="6.4" fill="#1d1d1f">compile</text><path d="M349.8 56.9L392.3 56.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M392.3 56.9L388.6 55.3L388.6 58.4Z" fill="#1f3a5f"/><text x="364.3" y="53.4" font-size="6.4" fill="#1d1d1f">load</text><path d="M24.1 127.7L96.9 127.7L96.9 103.4L24.1 103.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="43.7" y="118.2" font-size="7.2" fill="#1d1d1f" font-weight="700">Browser</text><path d="M96.9 110.5L392.3 110.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M392.3 110.5L388.6 108.9L388.6 112.1Z" fill="#1f3a5f"/><text x="222.4" y="107.6" font-size="6.4" fill="#1d1d1f">every request</text><path d="M392.3 120.6L96.9 120.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M96.9 120.6L100.6 122.2L100.6 119.1Z" fill="#1f3a5f"/><text x="226.8" y="132.8" font-size="6.4" fill="#1d1d1f">HTML page</text><path d="M392.3 127.7L469.2 127.7L469.2 103.4L392.3 103.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="404.9" y="118" font-size="6.8" fill="#1d1d1f" font-weight="700">_jspService()</text><path d="M430.7 103.4L430.7 72.1" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M24.1 32.6L24.1 28.6L469.2 28.6L469.2 32.6" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><text x="155.1" y="26.1" font-size="6.6" fill="#1d1d1f" font-style="italic">only for the first request, or after a change of the page</text></svg><figcaption>Figure 4.8 What happens with a JSP page</figcaption></figure>
+<p>The first request is therefore slower; later requests use the compiled class. If the page is changed, it is translated again.</p>
+<p><b>Life-cycle methods of a JSP page:</b></p>
+<div class="tw"><table><thead><tr><th>Method</th><th>When it is called</th><th>Same as in a servlet</th></tr></thead><tbody><tr><td>jspInit()</td><td>Once, at the start</td><td>init()</td></tr><tr><td>_jspService()</td><td>For every request</td><td>service()</td></tr><tr><td>jspDestroy()</td><td>Once, at the end</td><td>destroy()</td></tr></tbody></table></div>
+<p>The programmer may write jspInit() and jspDestroy(), but <b>never</b> _jspService(); it is made by the container.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Servlet</th><th>JSP</th></tr></thead><tbody><tr><td>Basic form</td><td>Java code with HTML inside</td><td>HTML with Java inside</td></tr><tr><td>Best for</td><td>Program logic, control</td><td>Design of the page</td></tr><tr><td>Compilation</td><td>By the programmer</td><td>By the container</td></tr><tr><td>After a change</td><td>Compile and load again</td><td>Save the file</td></tr><tr><td>URL</td><td>Needs a mapping</td><td>Name of the file</td></tr></tbody></table></div>
+<h2 id="s13">4.13 JSP Tags</h2>
+<p>A JSP tag begins with <code>&lt;%</code> and ends with <code>%&gt;</code>. There are five types.</p>
+<div class="tw"><table><thead><tr><th>Tag</th><th>Form</th><th>Purpose</th></tr></thead><tbody><tr><td>Comment</td><td><code>&lt;%-- text --%&gt;</code></td><td>Note for the programmer; it is not sent to the browser</td></tr><tr><td>Declaration</td><td><code>&lt;%! code %&gt;</code></td><td>Declares fields and methods of the class</td></tr><tr><td>Directive</td><td><code>&lt;%@ name attribute="value" %&gt;</code></td><td>Instruction for the translation of the page</td></tr><tr><td>Expression</td><td><code>&lt;%= expression %&gt;</code></td><td>Calculates a value and prints it; <b>no semicolon</b></td></tr><tr><td>Scriptlet</td><td><code>&lt;% code %&gt;</code></td><td>Any Java statements; run for each request</td></tr></tbody></table></div>
+<p><b>Three directives:</b></p>
+<ul><li><b>page:</b> settings of this page, for example <code>&lt;%@ page import="java.util.*, java.sql.*" %&gt;</code> or <code>&lt;%@ page errorPage="error.jsp" %&gt;</code>.</li><li><b>include:</b> puts the text of another file into the page when it is translated: <code>&lt;%@ include file="menu.html" %&gt;</code>.</li><li><b>taglib:</b> gives access to a library with own tags: <code>&lt;%@ taglib uri="myTags.tld" prefix="my" %&gt;</code>.</li></ul>
+<p><b>Action tags</b> are written in XML form and work at run time: <code>&lt;jsp:include page="news.jsp"/&gt;</code>, <code>&lt;jsp:forward page="login.jsp"/&gt;</code>, <code>&lt;jsp:useBean id="s" class="Student"/&gt;</code>.</p>
+<p><b>first.jsp</b></p>
+<pre>&lt;%@ page contentType="text/html" import="java.util.*" %&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;%-- this comment is not sent to the browser --%&gt;
+  &lt;h2&gt;My first JSP&lt;/h2&gt;
+  &lt;%! private int visits = 0; %&gt;
+  &lt;%! int square(int n) { return n * n; } %&gt;
+  &lt;% visits++;
+     String city = "Belagavi"; %&gt;
+  &lt;p&gt;City: &lt;%= city %&gt;&lt;/p&gt;
+  &lt;p&gt;Square of 12: &lt;%= square(12) %&gt;&lt;/p&gt;
+  &lt;p&gt;This page was called &lt;%= visits %&gt; time(s).&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p>Second request of the page (empty lines are left out):</p>
+<p><b>Output:</b></p>
+<pre>&lt;html&gt;
+&lt;body&gt;
+  &lt;h2&gt;My first JSP&lt;/h2&gt;
+  &lt;p&gt;City: Belagavi&lt;/p&gt;
+  &lt;p&gt;Square of 12: 144&lt;/p&gt;
+  &lt;p&gt;This page was called 2 time(s).&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p>The comment is not in the output. The field <code>visits</code> keeps its value, so the second request shows 2.</p>
+<h2 id="s14">4.14 Variables and Objects</h2>
+<p>Variables and objects can be made in two places:</p>
+<ul><li><b>In a declaration tag</b> <code>&lt;%! int a = 0; %&gt;</code>: a <b>field</b> of the servlet class. It is created once and is shared by all requests and all users.</li><li><b>In a scriptlet</b> <code>&lt;% int b = 0; %&gt;</code>: a <b>local variable</b> of _jspService(). It is new for every request.</li></ul>
+<p>Objects are declared in the same way: <code>&lt;%! java.util.Random r = new java.util.Random(); %&gt;</code>, and arrays: <code>&lt;%! int[] m = {82, 34, 67}; %&gt;</code>.</p>
+<div class="bx tip"><p class="bt">Example 4 (declaration or scriptlet)</p><pre>&lt;%! int a = 0; %&gt;
+&lt;% int b = 0;
+   a++;  b++; %&gt;
+a = &lt;%= a %&gt;, b = &lt;%= b %&gt;</pre><div class="tw"><table><thead><tr><th>Request</th><th>a (field)</th><th>b (local variable)</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>2</td><td>1</td></tr><tr><td>3 (another browser)</td><td>3</td><td>1</td></tr></tbody></table></div></div>
+<p><b>Implicit objects.</b> Nine objects are ready in every JSP page without a declaration.</p>
+<div class="tw"><table><thead><tr><th>Object</th><th>Type</th><th>Use</th></tr></thead><tbody><tr><td>request</td><td>HttpServletRequest</td><td>Data from the browser</td></tr><tr><td>response</td><td>HttpServletResponse</td><td>Cookies, headers, redirect</td></tr><tr><td>out</td><td>JspWriter</td><td>Writes to the page: <code>out.println("Hi")</code></td></tr><tr><td>session</td><td>HttpSession</td><td>Data of one user</td></tr><tr><td>application</td><td>ServletContext</td><td>Data of the whole application</td></tr><tr><td>config</td><td>ServletConfig</td><td>Initial parameters</td></tr><tr><td>pageContext</td><td>PageContext</td><td>Access to all other objects and scopes</td></tr><tr><td>page</td><td>Object</td><td>This servlet object (this)</td></tr><tr><td>exception</td><td>Throwable</td><td>The error; only in an error page (<code>isErrorPage="true"</code>)</td></tr></tbody></table></div>
+<h2 id="s15">4.15 Methods</h2>
+<p>A method is defined inside a <b>declaration tag</b> and is called in a scriptlet or an expression. A method cannot be defined in a scriptlet, because a scriptlet is already inside a method.</p>
+<pre>&lt;%! int square(int n) { return n * n; } %&gt;
+&lt;p&gt;Square of 12: &lt;%= square(12) %&gt;&lt;/p&gt;</pre>
+<ul><li>Several methods can stand in one declaration tag, and they can be <b>overloaded</b>.</li><li>The implicit objects (<code>request</code>, <code>out</code>, ...) are <b>not known</b> in such a method. They must be passed as arguments.</li></ul>
+<h2 id="s16">4.16 Control Statements and Loops</h2>
+<p>The statements <b>if</b>, <b>switch</b>, <b>for</b>, <b>while</b> and <b>do-while</b> are the same as in Java. The special point: HTML can stand <b>between the braces</b>. The parts of the statement are then written in several scriptlets.</p>
+<ul><li>If the condition is false, the HTML between the braces is <b>not</b> sent.</li><li>In a loop the HTML is sent <b>again for each round</b>. This is the usual way to fill a table or a list.</li></ul>
+<p><b>control.jsp:</b> a method with <code>switch</code>, a <code>for</code> loop with <code>if-else</code>, and a <code>while</code> loop.</p>
+<pre>&lt;%@ page contentType="text/html" %&gt;
+&lt;%! String[] name = {"Asha", "Ravi", "Farha"};
+    int[] marks = {82, 34, 67};
+    String grade(int m) {                 // a method with a switch
+        switch (m / 10) {
+            case 10: case 9: case 8: return "A";
+            case 7: case 6: return "B";
+            case 5: case 4: return "C";
+            default: return "F";
+        }
+    } %&gt;
+&lt;html&gt;
+&lt;body&gt;
+&lt;table&gt;
+&lt;% int i = 0;
+   for (i = 0; i &lt; name.length; i++) { %&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;%= name[i] %&gt;&lt;/td&gt;&lt;td&gt;&lt;%= grade(marks[i]) %&gt;&lt;/td&gt;
+  &lt;% if (marks[i] &gt;= 40) { %&gt;
+    &lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;
+  &lt;% } else { %&gt;
+    &lt;td&gt;Fail&lt;/td&gt;&lt;/tr&gt;
+  &lt;% } %&gt;
+&lt;% } %&gt;
+&lt;/table&gt;
+&lt;% int sum = 0; i = 0;
+   while (i &lt; marks.length) sum += marks[i++]; %&gt;
+&lt;p&gt;Total &lt;%= sum %&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<figure><svg viewBox="0 0 493.3 136.2" role="img" aria-label="The page in the browser" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M145.5 115.1L347.8 115.1L347.8 20.1L145.5 20.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M145.5 34.2L347.8 34.2L347.8 20.1L145.5 20.1Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M170.8 31.7L338.7 31.7L338.7 22.6L170.8 22.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="173.8" y="30.4" font-size="6.2" fill="#1d1d1f">localhost:8080/app/control.jsp</text><text x="151.7" y="30.8" font-size="6.6" fill="#1d1d1f" font-weight="700">&lt;</text><text x="165.7" y="53.4" font-size="6.8" fill="#1d1d1f">Asha</text><text x="216.3" y="53.4" font-size="6.8" fill="#1d1d1f">A</text><text x="252.7" y="53.4" font-size="6.8" fill="#1d1d1f">Pass</text><text x="165.7" y="69.6" font-size="6.8" fill="#1d1d1f">Ravi</text><text x="216.3" y="69.6" font-size="6.8" fill="#1d1d1f">F</text><text x="252.7" y="69.6" font-size="6.8" fill="#1d1d1f">Fail</text><text x="165.7" y="85.8" font-size="6.8" fill="#1d1d1f">Farha</text><text x="216.3" y="85.8" font-size="6.8" fill="#1d1d1f">B</text><text x="252.7" y="85.8" font-size="6.8" fill="#1d1d1f">Pass</text><text x="165.7" y="108.1" font-size="6.8" fill="#1d1d1f">Total 183</text></svg><figcaption>Figure 4.9 The page in the browser</figcaption></figure>
+<p><b>Take care of the braces:</b> every <code>{</code> of a scriptlet needs its <code>}</code> in a later scriptlet. A missing brace is reported as an error in the translated Java file.</p>
+<h2 id="s17">4.17 Request String and Parsing Other Information</h2>
+<p>The browser sends a <b>request string</b> to the JSP page. It contains the URL and the values of the form.</p>
+<figure><svg viewBox="0 0 493.3 109.9" role="img" aria-label="Parts of the request string" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M44.3 57.9L78.7 57.9L78.7 39.7L44.3 39.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="53.4" y="51.3" font-size="7" fill="#1d1d1f" font-weight="700">http</text><text x="48.1" y="70.6" font-size="6.6" fill="#1d1d1f">protocol</text><path d="M78.7 57.9L96.9 57.9L96.9 39.7L78.7 39.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="81.6" y="51.3" font-size="7" fill="#1d1d1f" font-weight="700">://</text><path d="M96.9 57.9L155.6 57.9L155.6 39.7L96.9 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="108.5" y="51.3" font-size="7" fill="#1d1d1f" font-weight="700">localhost</text><text x="119.2" y="70.6" font-size="6.6" fill="#1d1d1f">host</text><path d="M155.6 57.9L163.7 57.9L163.7 39.7L155.6 39.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="158.2" y="51.3" font-size="7" fill="#1d1d1f" font-weight="700">:</text><path d="M163.7 57.9L198.1 57.9L198.1 39.7L163.7 39.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="170.9" y="51.3" font-size="7" fill="#1d1d1f" font-weight="700">8080</text><text x="174.1" y="70.6" font-size="6.6" fill="#1d1d1f">port</text><path d="M198.1 57.9L297.2 57.9L297.2 39.7L198.1 39.7Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="211" y="51.3" font-size="7" fill="#1d1d1f" font-weight="700">/app/welcome.jsp</text><text x="228.5" y="70.6" font-size="6.6" fill="#1d1d1f">virtual path</text><path d="M297.2 57.9L305.3 57.9L305.3 39.7L297.2 39.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="299.1" y="51.3" font-size="7" fill="#1d1d1f" font-weight="700">?</text><path d="M305.3 57.9L374.1 57.9L374.1 39.7L305.3 39.7Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="314.7" y="51.3" font-size="7" fill="#1d1d1f" font-weight="700">fname=Asha</text><text x="318.8" y="70.6" font-size="6.6" fill="#1d1d1f">field = value</text><path d="M374.1 57.9L386.2 57.9L386.2 39.7L374.1 39.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="377.1" y="51.3" font-size="7" fill="#1d1d1f" font-weight="700">&amp;</text><path d="M386.2 57.9L448.9 57.9L448.9 39.7L386.2 39.7Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="395" y="51.3" font-size="7" fill="#1d1d1f" font-weight="700">lname=Rao</text><text x="396.7" y="70.6" font-size="6.6" fill="#1d1d1f">field = value</text><path d="M305.3 32.6L305.3 28.6L448.9 28.6L448.9 32.6" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><text x="353.8" y="26.1" font-size="6.8" fill="#1d1d1f" font-weight="700">query string</text><text x="219.7" y="88.8" font-size="6.8" fill="#1d1d1f" font-weight="700">request string</text><path d="M44.3 75.1L44.3 78.1L448.9 78.1L448.9 75.1" fill="none" stroke="#1d1d1f" stroke-width="0.55"/></svg><figcaption>Figure 4.10 Parts of the request string</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody><tr><td>Protocol</td><td>http, https, ftp, ...</td></tr><tr><td>Host</td><td>Name or IP address of the server</td></tr><tr><td>Port</td><td>Number of the service; without it 80 (http) or 443 (https)</td></tr><tr><td>Virtual path</td><td>Folder and file on the server; the server maps it to the real path</td></tr><tr><td>Query string</td><td>Fields with their values after ?</td></tr></tbody></table></div>
+<p><b>Reading the fields:</b></p>
+<ul><li><b><code>request.getParameter("fname")</code></b> returns the value of one field.</li><li><b><code>request.getParameterValues("skill")</code></b> returns an array. It is used for fields with several values, such as check boxes and lists with multiple selection.</li></ul>
+<p><b>Parsing other information:</b> <code>getMethod()</code>, <code>getRequestURI()</code>, <code>getQueryString()</code>, <code>getProtocol()</code>, <code>getServerName()</code>, <code>getServerPort()</code>, <code>getHeader("User-Agent")</code>.</p>
+<p><b>welcome.jsp</b></p>
+<pre>&lt;%@ page contentType="text/html" %&gt;
+&lt;html&gt;
+&lt;body&gt;
+&lt;%  String first = request.getParameter("fname");
+    String last = request.getParameter("lname");
+    String[] skill = request.getParameterValues("skill"); %&gt;
+&lt;p&gt;Welcome &lt;%= first + " " + last %&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;%  if (skill != null)
+        for (String s : skill) { %&gt;
+  &lt;li&gt;&lt;%= s %&gt;&lt;/li&gt;
+&lt;%      } %&gt;
+&lt;/ul&gt;
+&lt;p&gt;Method: &lt;%= request.getMethod() %&gt;&lt;/p&gt;
+&lt;p&gt;Page: &lt;%= request.getRequestURI() %&gt;&lt;/p&gt;
+&lt;p&gt;Query string: &lt;%= request.getQueryString() %&gt;&lt;/p&gt;
+&lt;p&gt;Protocol: &lt;%= request.getProtocol() %&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p>Request: <code>/app/welcome.jsp?fname=Asha&amp;lname=Rao&amp;skill=Java&amp;skill=SQL</code></p>
+<p><b>Output:</b></p>
+<pre>&lt;html&gt;
+&lt;body&gt;
+&lt;p&gt;Welcome Asha Rao&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;Java&lt;/li&gt;
+  &lt;li&gt;SQL&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Method: GET&lt;/p&gt;
+&lt;p&gt;Page: /app/welcome.jsp&lt;/p&gt;
+&lt;p&gt;Query string: fname=Asha&amp;lname=Rao&amp;skill=Java&amp;skill=SQL&lt;/p&gt;
+&lt;p&gt;Protocol: HTTP/1.1&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<div class="bx tip"><p class="bt">Example 5 (parts of a request string)</p><p><code>https://www.example.com:8443/shop/find.jsp?item=pen&amp;max=50</code></p><p>Protocol <b>https</b>, host <b>www.example.com</b>, port <b>8443</b>, virtual path <b>/shop/find.jsp</b>, query string <b>item=pen&amp;max=50</b>. Fields: item = pen, max = 50. The value of max is the <b>text</b> "50"; <code>Integer.parseInt()</code> gives the number.</p></div>
+<h2 id="s18">4.18 User Sessions, Cookies and Session Objects</h2>
+<h3>4.18.1 User sessions</h3>
+<p>A JSP page must be able to follow a user from page to page. There are three usual ways: a <b>hidden field</b>, a <b>cookie</b> and a <b>session object</b>. A hidden field sends its value to the next page:</p>
+<pre>&lt;form action="next.jsp" method="post"&gt;
+  &lt;input type="hidden" name="id" value="IS042"&gt;
+  &lt;input type="submit" value="Next"&gt;
+&lt;/form&gt;</pre>
+<p>It works only from form to form, and the user can see it in the source text of the page.</p>
+<h3>4.18.2 Cookies</h3>
+<p>A cookie is made and read as in a servlet. The implicit objects <code>response</code> and <code>request</code> are used.</p>
+<p><b>setcookie.jsp</b></p>
+<pre>&lt;%@ page contentType="text/html" %&gt;
+&lt;%  Cookie c = new Cookie("lang", "Kannada");
+    c.setMaxAge(7 * 24 * 60 * 60);        // one week
+    response.addCookie(c); %&gt;
+&lt;p&gt;Cookie lang was sent. &lt;a href="showcookie.jsp"&gt;Show it&lt;/a&gt;&lt;/p&gt;</pre>
+<p><b>showcookie.jsp</b></p>
+<pre>&lt;%@ page contentType="text/html" %&gt;
+&lt;%  String value = "not found";
+    Cookie[] all = request.getCookies();
+    if (all != null)
+        for (Cookie c : all)
+            if (c.getName().equals("lang")) value = c.getValue(); %&gt;
+&lt;p&gt;lang = &lt;%= value %&gt;&lt;/p&gt;</pre>
+<p>Before the first page is opened, the second one shows <code>lang = not found</code>; afterwards it shows <code>lang = Kannada</code>.</p>
+<h3>4.18.3 Session objects</h3>
+<p>A session is created <b>automatically</b> when a user opens a JSP page. The object <code>session</code> is ready; <code>getSession()</code> is not needed. The attributes can be read by all pages of the application. A session ends</p>
+<ul><li>when the user sends no request for some time (30 minutes is the default in Tomcat), or</li><li>when the program calls <code>session.invalidate()</code>, for example at logout.</li></ul>
+<p><b>cart.jsp:</b> a small shopping cart</p>
+<pre>&lt;%@ page contentType="text/html" import="java.util.*" %&gt;
+&lt;%  @SuppressWarnings("unchecked")
+    List&lt;String&gt; cart = (List&lt;String&gt;) session.getAttribute("cart");
+    if (cart == null) {                   // first visit of this user
+        cart = new ArrayList&lt;&gt;();
+        session.setAttribute("cart", cart);
+    }
+    String item = request.getParameter("item");
+    if (item != null) cart.add(item); %&gt;
+&lt;p&gt;Your cart has &lt;%= cart.size() %&gt; item(s): &lt;%= cart %&gt;&lt;/p&gt;
+&lt;%  if ("yes".equals(request.getParameter("end"))) {
+        session.invalidate(); %&gt;
+&lt;p&gt;You are logged out.&lt;/p&gt;
+&lt;%  } %&gt;</pre>
+<div class="tw"><table><thead><tr><th>Request</th><th>Answer</th></tr></thead><tbody><tr><td><code>/cart.jsp?item=Pen</code></td><td>Your cart has 1 item(s): [Pen]</td></tr><tr><td><code>/cart.jsp?item=Book</code></td><td>Your cart has 2 item(s): [Pen, Book]</td></tr><tr><td><code>/cart.jsp?end=yes</code></td><td>Your cart has 2 item(s): [Pen, Book] You are logged out.</td></tr><tr><td><code>/cart.jsp</code></td><td>Your cart has 0 item(s): []</td></tr></tbody></table></div>
+<p>After <code>end=yes</code> the session is removed. The next request starts a new session with an empty cart.</p>
+<h2 id="s19">4.19 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>What is the default port of Tomcat?</b> 8080.</li><li><b>Which method of a servlet is called for each request?</b> service().</li><li><b>In which folder are the class files of the servlets?</b> WEB-INF/classes.</li><li><b>Which method returns all values of a group of check boxes?</b> getParameterValues().</li><li><b>How is a cookie deleted?</b> Send it again with setMaxAge(0) and the same path.</li><li><b>What is the name of the session cookie of Tomcat?</b> JSESSIONID.</li><li><b><code>&lt;%= 5 + 3; %&gt;</code> gives an error. Why?</b> An expression must not end with a semicolon.</li><li><b>What does getSession(false) return if there is no session?</b> null.</li><li><b>Which JSP tag declares a method?</b> The declaration tag <code>&lt;%! %&gt;</code>.</li><li><b>A page is requested 10 times and is not changed. How often is it translated?</b> Once.</li></ol></div>
+<h2 id="s20">Quick Revision</h2>
+<div class="bx panel"><ul><li>Servlet: Java program on the server; one object, one thread for each request. CGI: one process for each request.</li><li>Life cycle: init() once, service() for each request, destroy() once.</li><li>Tomcat: webapps/app/WEB-INF/classes, web.xml or @WebServlet, port 8080.</li><li>jakarta.servlet: Servlet, ServletConfig, ServletContext, ServletRequest, ServletResponse, GenericServlet.</li><li>jakarta.servlet.http: HttpServlet, HttpServletRequest, HttpServletResponse, HttpSession, Cookie.</li><li>GET: data in the URL. POST: data in the body. doGet(), doPost().</li><li>Cookie: addCookie(), getCookies(), setMaxAge(). It is stored in the browser.</li><li>Session: getSession(), setAttribute(), getAttribute(), invalidate(). It is stored on the server.</li><li>JSP is translated into a servlet: jspInit(), _jspService(), jspDestroy().</li><li>Tags: comment <code>&lt;%-- --%&gt;</code>, declaration <code>&lt;%! %&gt;</code>, directive <code>&lt;%@ %&gt;</code>, expression <code>&lt;%= %&gt;</code>, scriptlet <code>&lt;% %&gt;</code>.</li><li>Implicit objects: request, response, out, session, application, config, pageContext, page, exception.</li></ul></div>
+<h2 id="s21">4.20 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>What is a servlet? What are its advantages over CGI?</li><li>Explain the life cycle of a servlet with a diagram.</li><li>Explain the steps to develop and run a servlet with Tomcat.</li><li>Write a simple servlet and explain each part of it.</li><li>Explain the interfaces and classes of the jakarta.servlet package.</li><li>Write a servlet that reads and displays all parameters of a request.</li><li>Explain the interfaces and classes of the jakarta.servlet.http package.</li><li>Differentiate between GET and POST. Explain how HttpServlet handles them.</li><li>Write a servlet program to accept the name, USN and total marks of a student and display them.</li><li>What is a cookie? Write a program to create and read a cookie with the name EMPID and the value AN2356.</li><li>What is session tracking? Explain HttpSession with a program.</li><li>What is JSP? How does it differ from a servlet? Explain what happens when a JSP page is requested.</li><li>Explain the different types of JSP tags with examples.</li><li>Explain the implicit objects of JSP.</li><li>Explain control statements, loops and methods in JSP with a program.</li><li>Explain the request string. How are the values of a form read in JSP?</li><li>Explain cookies and session objects in JSP with programs.</li></ol></div>

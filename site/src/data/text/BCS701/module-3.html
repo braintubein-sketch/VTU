@@ -1,0 +1,270 @@
+<h2 id="s1">3.1 Introduction to IoT Design Methodology</h2>
+<p>Designing IoT systems can be complex and challenging because they involve <b>interactions between various components</b> such as IoT devices and network resources, web services, analytics components, application and database servers. Because of this wide range of choices, IoT system designers tend to make designs that are <b>specific to a particular product or service</b>, which makes it hard to update or reuse the design when requirements change or when the product must use a different set of devices.</p>
+<p>A <b>generic design methodology</b> that is <b>independent of specific product, service or programming language</b> solves this problem. The IoT design methodology described here gives a step-by-step process in which each step builds on the previous one. It reduces design, testing and maintenance time, gives better interoperability, and lowers cost. The methodology is explained with the example of a <b>smart home-automation (smart lighting) system</b>, and then applied to a <b>weather monitoring</b> case study.</p>
+<h2 id="s2">3.2 IoT Design Methodology</h2>
+<p>The IoT design methodology has <b>ten steps</b>:</p>
+<figure><svg viewBox="0 0 493.3 209.6" role="img" aria-label="Steps in the IoT design methodology" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="75.5" height="78.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="51.7" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">1. Purpose</text><text x="51.7" y="40.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">and</text><text x="51.7" y="51.2" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">requirements</text><text x="51.7" y="64.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">define purpose,</text><text x="51.7" y="73.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">behaviour,</text><text x="51.7" y="82.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">requirements</text><rect x="111.5" y="14" width="75.5" height="78.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="149.2" y="44.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">2. Process</text><text x="149.2" y="55.2" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">specification</text><text x="149.2" y="68.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">use cases</text><rect x="208.9" y="14" width="75.5" height="78.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="40.2" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">3. Domain</text><text x="246.6" y="50.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">model</text><text x="246.6" y="63.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">entities, objects,</text><text x="246.6" y="73" font-size="6.9" fill="#1d1d1f" text-anchor="middle">concepts</text><rect x="306.4" y="14" width="75.5" height="78.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="344.1" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">4.</text><text x="344.1" y="45.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Information</text><text x="344.1" y="55.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">model</text><text x="344.1" y="69" font-size="6.9" fill="#1d1d1f" text-anchor="middle">structure of</text><text x="344.1" y="78.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">information</text><rect x="403.8" y="14" width="75.5" height="78.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="441.5" y="40.2" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">5. Service</text><text x="441.5" y="50.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">specifications</text><text x="441.5" y="63.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">services, inputs,</text><text x="441.5" y="73" font-size="6.9" fill="#1d1d1f" text-anchor="middle">outputs</text><rect x="403.8" y="116.8" width="75.5" height="78.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="441.5" y="148.2" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">6. IoT level</text><text x="441.5" y="161.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">choose</text><text x="441.5" y="170.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">deployment level</text><rect x="306.4" y="116.8" width="75.5" height="78.8" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="344.1" y="147.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">7. Functional</text><text x="344.1" y="158" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">view</text><text x="344.1" y="171.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">functional groups</text><rect x="208.9" y="116.8" width="75.5" height="78.8" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="143" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">8. Operational</text><text x="246.6" y="153.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">view</text><text x="246.6" y="166.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">deployment and</text><text x="246.6" y="175.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">operation options</text><rect x="111.5" y="116.8" width="75.5" height="78.8" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="149.2" y="137.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">9. Device and</text><text x="149.2" y="148.2" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">component</text><text x="149.2" y="158.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">integration</text><text x="149.2" y="171.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">wire up the</text><text x="149.2" y="181" font-size="6.9" fill="#1d1d1f" text-anchor="middle">hardware</text><rect x="14" y="116.8" width="75.5" height="78.8" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="51.7" y="137.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">10.</text><text x="51.7" y="148.2" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Application</text><text x="51.7" y="158.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">development</text><text x="51.7" y="171.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">build the</text><text x="51.7" y="181" font-size="6.9" fill="#1d1d1f" text-anchor="middle">application</text><path d="M91.5 53.4L109.5 53.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M109.5 53.4L104.8 51.5L104.8 55.3Z" fill="#1f3a5f"/><path d="M188.9 53.4L206.9 53.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M206.9 53.4L202.3 51.5L202.3 55.3Z" fill="#1f3a5f"/><path d="M286.4 53.4L304.4 53.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M304.4 53.4L299.8 51.5L299.8 55.3Z" fill="#1f3a5f"/><path d="M383.8 53.4L401.8 53.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M401.8 53.4L397.2 51.5L397.2 55.3Z" fill="#1f3a5f"/><path d="M441.5 94.8L441.5 114.8" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M441.5 114.8L443.5 110.2L439.6 110.2Z" fill="#1f3a5f"/><path d="M401.8 156.2L383.8 156.2" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M383.8 156.2L388.4 158.1L388.4 154.3Z" fill="#1f3a5f"/><path d="M304.4 156.2L286.4 156.2" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M286.4 156.2L291 158.1L291 154.3Z" fill="#1f3a5f"/><path d="M206.9 156.2L188.9 156.2" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M188.9 156.2L193.5 158.1L193.5 154.3Z" fill="#1f3a5f"/><path d="M109.5 156.2L91.5 156.2" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M91.5 156.2L96.1 158.1L96.1 154.3Z" fill="#1f3a5f"/></svg><figcaption>Figure 3.1 Steps in the IoT design methodology</figcaption></figure>
+<h3>3.2.1 Step 1: Purpose and requirements specification</h3>
+<p>The first step defines the <b>purpose</b> of the system, its <b>behaviour</b> and its <b>requirements</b> (data collection requirements, data analysis requirements, system management requirements, data privacy and security requirements, user interface requirements).</p>
+<div class="tw"><table><thead><tr><th>Item</th><th>Smart lighting (home automation) example</th></tr></thead><tbody><tr><td>Purpose</td><td>A home-automation system that allows controlling the lights in a home remotely using a web application</td></tr><tr><td>Behaviour</td><td>Two modes: <b>auto</b> and <b>manual</b>. In auto mode the system measures the light level in the room and switches on the light when it gets dark. In manual mode the user can remotely switch the light on or off</td></tr><tr><td>System management requirement</td><td>Remote monitoring and control functions</td></tr><tr><td>Data analysis requirement</td><td>Local analysis of data</td></tr><tr><td>Application deployment requirement</td><td>Deployed locally on the device, but accessible remotely</td></tr><tr><td>Security requirement</td><td>Basic user authentication</td></tr></tbody></table></div>
+<h3>3.2.2 Step 2: Process specification</h3>
+<p>The second step defines the <b>process specification</b>. The use cases of the IoT system are formally described based on and derived from the purpose and requirement specifications. For smart lighting, the process diagram shows two modes. In <b>auto</b> mode, the system monitors the light level: if it is night (dark), the light is switched on; otherwise it is switched off. In <b>manual</b> mode, the system checks the light state set by the user and switches the light on or off accordingly.</p>
+<figure><svg viewBox="0 0 493.3 78" role="img" aria-label="Process specification for smart lighting (auto mode)" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="75.5" height="50" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="51.7" y="35.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Start</text><text x="51.7" y="48.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">mode = auto</text><rect x="111.5" y="14" width="75.5" height="50" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="149.2" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Read light</text><text x="149.2" y="40.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">level</text><text x="149.2" y="54" font-size="6.9" fill="#1d1d1f" text-anchor="middle">LDR sensor</text><rect x="208.9" y="14" width="75.5" height="50" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="31" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Is it dark?</text><text x="246.6" y="44.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">compare with</text><text x="246.6" y="53.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">threshold</text><rect x="306.4" y="14" width="75.5" height="50" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="344.1" y="31" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Set light state</text><text x="344.1" y="44.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">on if dark, off if</text><text x="344.1" y="53.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">not</text><rect x="403.8" y="14" width="75.5" height="50" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="441.5" y="31" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Repeat</text><text x="441.5" y="44.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">after a fixed</text><text x="441.5" y="53.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">interval</text><path d="M91.5 39L109.5 39" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M109.5 39L104.8 37.1L104.8 40.9Z" fill="#1f3a5f"/><path d="M188.9 39L206.9 39" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M206.9 39L202.3 37.1L202.3 40.9Z" fill="#1f3a5f"/><path d="M286.4 39L304.4 39" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M304.4 39L299.8 37.1L299.8 40.9Z" fill="#1f3a5f"/><path d="M383.8 39L401.8 39" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M401.8 39L397.2 37.1L397.2 40.9Z" fill="#1f3a5f"/></svg><figcaption>Figure 3.2 Process specification for smart lighting (auto mode)</figcaption></figure>
+<h3>3.2.3 Step 3: Domain model specification</h3>
+<p>The domain model describes the <b>main concepts, entities and objects</b> in the domain of the IoT system to be designed. It defines the attributes of the objects and the relationships between them. The domain model is <b>independent of any specific technology or platform</b>: it gives an abstract representation that the designers can share. The main entities are:</p>
+<ul><li><b>Physical entity:</b> a discrete and identifiable entity in the physical environment (a room, a light, an appliance, a car). The IoT system gives information about it (using sensors) or performs actuation on it (using actuators).</li><li><b>Virtual entity:</b> a representation of the physical entity in the digital world. For each physical entity there is a virtual entity.</li><li><b>Device:</b> provides a medium for interactions between physical entities and virtual entities. Devices are used to gather information about physical entities (sensors), perform actuation (actuators), or identify them (tags).</li><li><b>Resource:</b> a software component, either <b>on-device</b> (on the IoT device, e.g. software that reads the sensor or switches a relay) or <b>network resource</b> (available in the network, e.g. a database).</li><li><b>Service:</b> provides an interface for interacting with the physical entity. Services access resources hosted on the device or in the network to get information about the physical entity or to act on it.</li></ul>
+<p>For smart lighting: physical entities are the <b>room</b> and the <b>light</b> (appliance); the virtual entities are their digital representations; the device is a <b>single-board computer</b> with a light sensor and a relay; the resources are the software that reads the light sensor and the software that switches the relay; and the services are the mode, state and controller services.</p>
+<h3>3.2.4 Step 4: Information model specification</h3>
+<p>The information model defines the <b>structure of all the information</b> in the IoT system, such as the attributes of virtual entities and the relations between them. It <b>does not</b> describe how the information is represented or stored. To define the information model, first list the virtual entities from the domain model, then add their attributes and relations. For smart lighting there are two virtual entities: the <b>room</b>, with attribute <i>light level</i> (dark or light), and the <b>light</b>, with attribute <i>light state</i> (on or off).</p>
+<h3>3.2.5 Step 5: Service specifications</h3>
+<p>Service specifications define the <b>services in the IoT system</b>: service types, service inputs/outputs, service endpoints, service schedules, service preconditions and service effects. Services are derived from the process specification and the information model. Smart lighting has three services:</p>
+<div class="tw"><table><thead><tr><th>Service</th><th>Type</th><th>What it does</th></tr></thead><tbody><tr><td>Mode service</td><td>REST web service</td><td>Sets the mode to auto or manual, or retrieves the current mode</td></tr><tr><td>State service</td><td>REST web service</td><td>Sets the light state to on or off, or retrieves the current light state</td></tr><tr><td>Controller service</td><td>Native service on the device</td><td>In auto mode, monitors the light level and switches the light on/off and updates the status in the database. In manual mode, reads the state set by the user and switches the light accordingly</td></tr></tbody></table></div>
+<h3>3.2.6 Step 6: IoT level specification</h3>
+<p>The sixth step defines the <b>IoT level</b> for the system (Levels 1 to 6 from Module 1). Smart lighting uses <b>IoT Level-1</b>: a single device does the sensing, actuation, local storage and analysis, and hosts the application.</p>
+<h3>3.2.7 Step 7: Functional view specification</h3>
+<p>The functional view defines the <b>functions of the IoT system grouped into Functional Groups (FGs)</b>. Each functional group either provides functionalities for interacting with instances of concepts defined in the domain model or provides information related to these concepts. The functional groups are:</p>
+<div class="tw"><table><thead><tr><th>Functional group</th><th>Smart-lighting mapping</th></tr></thead><tbody><tr><td>Device</td><td>The single-board computer, light sensor (LDR) and relay switch (actuator)</td></tr><tr><td>Communication</td><td>Communication protocols that form the backbone of the system (Wi-Fi link layer, IPv4/IPv6, TCP, HTTP)</td></tr><tr><td>Services</td><td>Device monitoring, device control, data publishing and device discovery services (mode, state and controller services)</td></tr><tr><td>Management</td><td>Functions to configure and manage the system</td></tr><tr><td>Security</td><td>Authentication and authorisation, data security</td></tr><tr><td>Application</td><td>The interface the user uses to control and monitor the lights (web application)</td></tr></tbody></table></div>
+<h3>3.2.8 Step 8: Operational view specification</h3>
+<p>The operational view specification defines the <b>options for IoT system deployment and operation</b>, such as service hosting options, storage options, device options and application hosting options. For smart lighting:</p>
+<div class="tw"><table><thead><tr><th>Aspect</th><th>Operational choice</th></tr></thead><tbody><tr><td>Devices</td><td>Computing device (Raspberry Pi), light-dependent resistor (sensor), relay switch (actuator)</td></tr><tr><td>Communication APIs</td><td>REST APIs</td></tr><tr><td>Communication protocols</td><td>Link layer: 802.11 (Wi-Fi); network layer: IPv4/IPv6; transport: TCP; application: HTTP</td></tr><tr><td>Services</td><td>Controller service hosted on the device, implemented in Python and run as a native service; mode and state services are REST services implemented with the Django REST framework</td></tr><tr><td>Application</td><td>Web application (Django) and JavaScript/jQuery front end, hosted on the device</td></tr><tr><td>Database</td><td>MySQL</td></tr><tr><td>Security</td><td>Authentication through the web application (Django) and database user authentication</td></tr><tr><td>Management</td><td>Application management through Django; database management through MySQL; device management through the Raspberry Pi device management</td></tr></tbody></table></div>
+<h3>3.2.9 Step 9: Device and component integration</h3>
+<p>The ninth step is the <b>integration of the devices and components</b> and drawing a <b>schematic diagram</b> that shows how the sensors, actuators and computing device are connected. For smart lighting, the LDR (with a capacitor) is connected to a GPIO pin of the Raspberry Pi, and a relay module connected to another GPIO pin switches the light (Module 4 shows the wiring and code).</p>
+<h3>3.2.10 Step 10: Application development</h3>
+<p>The final step is to <b>develop the IoT application</b>: the web application through which the user sets the mode (auto/manual) and the light state (on/off) and sees the current status. The application calls the REST services (mode and state services), and the controller service on the device does the actual sensing and switching.</p>
+<div class="tw"><table><thead><tr><th>Step</th><th>Question it answers</th></tr></thead><tbody><tr><td>1. Purpose and requirements</td><td>What should the system do, and under what requirements?</td></tr><tr><td>2. Process specification</td><td>What are the use cases and process flow?</td></tr><tr><td>3. Domain model</td><td>Which entities, devices, resources and services exist?</td></tr><tr><td>4. Information model</td><td>What information (attributes, relations) does each virtual entity have?</td></tr><tr><td>5. Service specifications</td><td>Which services exist, with what inputs, outputs and schedule?</td></tr><tr><td>6. IoT level</td><td>Where do storage, analysis and application run?</td></tr><tr><td>7. Functional view</td><td>Which functional groups provide each function?</td></tr><tr><td>8. Operational view</td><td>Which concrete devices, protocols, services and hosting options are used?</td></tr><tr><td>9. Device and component integration</td><td>How are the hardware components wired together?</td></tr><tr><td>10. Application development</td><td>How does the user interact with the system?</td></tr></tbody></table></div>
+<h2 id="s3">3.3 Case Study on IoT System for Weather Monitoring</h2>
+<p>Applying the methodology to a <b>weather monitoring system</b>:</p>
+<ul><li><b>Purpose and requirements:</b> the purpose is to collect data on environmental conditions such as <b>temperature, pressure, humidity and light</b> in an area using multiple end nodes. The end nodes send the data to the cloud, where it is aggregated and analysed. Requirements: data collection from multiple nodes at regular intervals; data analysis in the cloud (aggregation, trends); remote monitoring of the nodes; secure, authenticated data upload; a web dashboard to view the data.</li><li><b>Process specification:</b> each end node reads its sensors at a fixed interval (for example every 10 seconds), packages the readings with a timestamp and sends them to the cloud. The cloud stores the readings and an analysis process aggregates them (per hour, per day). The user opens the dashboard to view current values and trends.</li><li><b>Domain model:</b> physical entity: the <b>environment</b> (the area being monitored); virtual entity: its digital representation; devices: the end nodes; resources: the temperature, pressure, humidity and light sensor software on each node; service: the controller service.</li><li><b>Information model:</b> the virtual entity <i>environment</i> has attributes <b>temperature, pressure, humidity, light and timestamp</b> (plus the node location).</li><li><b>Service specification:</b> a <b>controller service</b> runs as a native service on each device. It monitors the sensor readings every few seconds and sends them to the cloud using a REST API (or WebSocket). In the cloud, a data storage service stores the readings and an analysis service computes aggregates.</li><li><b>IoT level:</b> <b>Level-6</b>: multiple independent end nodes send data to the cloud; storage, analysis and the application are in the cloud, and a centralised controller can monitor the nodes.</li><li><b>Functional view:</b> device FG (end node with sensors), communication FG (Wi-Fi, IP, TCP, HTTP/REST), services FG (controller service, cloud storage and analysis services), management FG (node and application management), security FG (authentication of nodes and users), application FG (web dashboard).</li><li><b>Operational view:</b> each end node is a <b>Raspberry Pi</b> with a <b>DHT22</b> (temperature and humidity), a <b>BMP180</b> (pressure) and an <b>LDR</b> (light) sensor; communication over Wi-Fi with REST APIs; a cloud storage platform (the textbook uses the Xively cloud; services such as AWS IoT or ThingSpeak are used today); a cloud-hosted web application with charts.</li><li><b>Device and component integration:</b> the sensors are wired to the Raspberry Pi: DHT22 data pin to a GPIO pin, BMP180 to the I2C pins (SDA, SCL), and the LDR with a capacitor to another GPIO pin.</li><li><b>Application development:</b> a web dashboard that shows the latest readings of each node and charts over time, and alerts when values cross thresholds.</li></ul>
+<figure><svg viewBox="0 0 493.3 127.2" role="img" aria-label="Weather monitoring system (IoT Level-6)" font-family="Verdana,DejaVu Sans,sans-serif"><text x="73" y="22" font-size="7.4" fill="#1f3a5f" font-weight="700" text-anchor="middle">End nodes (Raspberry Pi)</text><text x="420.3" y="22" font-size="7.4" fill="#1f3a5f" font-weight="700" text-anchor="middle">Users</text><rect x="171.6" y="28" width="150" height="37.6" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="43.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Cloud storage</text><text x="246.6" y="56.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">REST API receives readings</text><rect x="171.6" y="75.6" width="150" height="37.6" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="91" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Analysis service</text><text x="246.6" y="104.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">hourly / daily aggregates</text><path d="M246.6 66.6L246.6 74.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M246.6 74.6L248.2 70.9L245.1 70.9Z" fill="#1f3a5f"/><path d="M246.6 66.6L245.1 70.3L248.2 70.3Z" fill="#1f3a5f"/><rect x="14" y="31.6" width="118" height="22" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="73" y="40.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">Node 1: DHT22 + BMP180 +</text><text x="73" y="49.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">LDR</text><rect x="14" y="59.6" width="118" height="22" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="73" y="68.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">Node 2: DHT22 + BMP180 +</text><text x="73" y="77.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">LDR</text><rect x="14" y="87.6" width="118" height="22" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="73" y="96.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">Node 3: DHT22 + BMP180 +</text><text x="73" y="105.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">LDR</text><path d="M133 42.6L169.6 46.8" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M169.6 46.8L166.2 44.8L165.8 47.9Z" fill="#1f3a5f"/><path d="M133 70.6L169.6 46.8" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M169.6 46.8L165.7 47.5L167.4 50.1Z" fill="#1f3a5f"/><path d="M133 98.6L169.6 46.8" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M169.6 46.8L166.2 48.9L168.8 50.7Z" fill="#1f3a5f"/><rect x="361.3" y="31.6" width="118" height="22" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="420.3" y="45.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">Web dashboard</text><rect x="361.3" y="59.6" width="118" height="22" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="420.3" y="73.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">Charts and trends</text><rect x="361.3" y="87.6" width="118" height="22" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="420.3" y="101.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">Alerts</text><path d="M323.6 94.4L359.3 42.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M359.3 42.6L355.9 44.8L358.5 46.5Z" fill="#1f3a5f"/><path d="M323.6 94.4L359.3 70.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M359.3 70.6L355.3 71.4L357.1 73.9Z" fill="#1f3a5f"/><path d="M323.6 94.4L359.3 98.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M359.3 98.6L355.8 96.6L355.4 99.7Z" fill="#1f3a5f"/></svg><figcaption>Figure 3.3 Weather monitoring system (IoT Level-6)</figcaption></figure>
+<p>A simplified <b>controller service</b> for one weather node (runs on the Raspberry Pi):</p>
+<pre>import time, json, datetime
+import urllib.request
+
+API_URL = "https://example-weather-cloud.com/api/nodes/node1/readings"
+
+def read_sensors():
+    # In a real node these come from the DHT22, BMP180 and LDR drivers
+    return {"temperature": 28.4, "humidity": 61.0, "pressure": 1008.2, "light": 512}
+
+while True:
+    reading = read_sensors()
+    reading["timestamp"] = datetime.datetime.now().isoformat()
+    data = json.dumps(reading).encode("utf-8")
+    req = urllib.request.Request(API_URL, data=data,
+                                 headers={"Content-Type": "application/json"})
+    urllib.request.urlopen(req)          # send to the cloud (REST POST)
+    time.sleep(10)                       # read again after 10 seconds</pre>
+<h2 id="s4">3.4 Logical Design using Python: Introduction</h2>
+<p><b>Python</b> is a general-purpose, high-level programming language and is well suited for IoT because of its simple syntax, large standard library and huge number of packages for networking, data handling and hardware access. The main characteristics of Python are:</p>
+<ul><li><b>Multi-paradigm:</b> supports object-oriented, procedural and functional programming styles.</li><li><b>Interpreted:</b> Python code is executed by the interpreter line by line; no separate compilation step is needed.</li><li><b>Interactive:</b> statements can be typed and run directly at the Python prompt, which makes testing easy.</li><li><b>Easy to learn, read and maintain:</b> a clean, readable syntax with indentation instead of braces, and a small set of keywords.</li><li><b>Object and procedure oriented:</b> allows structuring programs with classes and objects, or with functions.</li><li><b>Extendable:</b> code written in C or C++ can be called from Python (and vice versa), which is useful for hardware drivers.</li><li><b>Scalable:</b> works for small scripts as well as large applications.</li><li><b>Portable:</b> the same code runs on Windows, Linux and macOS, and on small boards such as the Raspberry Pi.</li><li><b>Broad library support:</b> a large standard library and thousands of external packages (for JSON, XML, HTTP, e-mail, GPIO).</li></ul>
+<h3>3.4.1 Installing Python</h3>
+<p>On <b>Windows</b>, download the installer from python.org, run it and tick "Add Python to PATH". On <b>Linux</b> (including Raspberry Pi OS), Python is usually pre-installed; otherwise use the package manager. The <code>pip</code> tool installs extra packages.</p>
+<pre>$ sudo apt-get update
+$ sudo apt-get install python3 python3-pip     # Debian / Ubuntu / Raspberry Pi OS
+$ python3 --version
+$ pip3 install requests                         # install a package</pre>
+<h2 id="s5">3.5 Python Data Types and Data Structures</h2>
+<h3>3.5.1 Numbers</h3>
+<p>Python supports <b>int</b> (integers), <b>float</b> (decimal numbers) and <b>complex</b> numbers. The type of a value is found with <code>type()</code>.</p>
+<pre>&gt;&gt;&gt; a = 5; b = 2.5; c = 2 + 3j
+&gt;&gt;&gt; type(a), type(b), type(c)
+(&lt;class 'int'&gt;, &lt;class 'float'&gt;, &lt;class 'complex'&gt;)
+&gt;&gt;&gt; a + b, a * b, a / 2, a // 2, a % 2, a ** 2
+(7.5, 12.5, 2.5, 2, 1, 25)</pre>
+<h3>3.5.2 Strings</h3>
+<p>A string is a sequence of characters, written in single, double or triple quotes. Strings are <b>immutable</b>. They support indexing, slicing and many methods.</p>
+<pre>&gt;&gt;&gt; s = "Internet of Things"
+&gt;&gt;&gt; len(s), s[0], s[-1], s[0:8]
+(18, 'I', 's', 'Internet')
+&gt;&gt;&gt; s.upper(), s.lower(), s.split(" ")
+('INTERNET OF THINGS', 'internet of things', ['Internet', 'of', 'Things'])
+&gt;&gt;&gt; "temp=" + str(28.5), s.find("of"), s.replace("Things", "Everything")
+('temp=28.5', 9, 'Internet of Everything')</pre>
+<h3>3.5.3 Lists</h3>
+<p>A list is an <b>ordered, mutable</b> collection of items, which can be of different types. Lists are written in square brackets.</p>
+<pre>&gt;&gt;&gt; readings = [28.5, 29.0, 27.8]
+&gt;&gt;&gt; readings.append(30.1); readings.insert(0, 26.9)
+&gt;&gt;&gt; readings
+[26.9, 28.5, 29.0, 27.8, 30.1]
+&gt;&gt;&gt; readings.remove(29.0); readings.pop()       # remove a value; remove the last item
+30.1
+&gt;&gt;&gt; sorted(readings), max(readings), sum(readings) / len(readings)
+([26.9, 27.8, 28.5], 28.5, 27.733333333333334)</pre>
+<h3>3.5.4 Tuples</h3>
+<p>A tuple is an <b>ordered, immutable</b> sequence written in parentheses. Tuples are used for fixed data such as coordinates or a (sensor, value) pair, and can be used as dictionary keys.</p>
+<pre>&gt;&gt;&gt; location = (12.97, 77.59)
+&gt;&gt;&gt; lat, lon = location          # tuple unpacking
+&gt;&gt;&gt; location[0], len(location)
+(12.97, 2)</pre>
+<h3>3.5.5 Dictionaries</h3>
+<p>A dictionary is a <b>mapping of keys to values</b>, written in curly braces. Keys must be unique and immutable. Dictionaries map naturally to JSON, which is why they are used everywhere in IoT code.</p>
+<pre>&gt;&gt;&gt; node = {"id": "node1", "temp": 28.5, "humidity": 61}
+&gt;&gt;&gt; node["temp"], node.get("pressure", "n/a")
+(28.5, 'n/a')
+&gt;&gt;&gt; node["pressure"] = 1008.2; del node["humidity"]
+&gt;&gt;&gt; node.keys(), node.values()
+(dict_keys(['id', 'temp', 'pressure']), dict_values(['node1', 28.5, 1008.2]))
+&gt;&gt;&gt; for k, v in node.items(): print(k, v)</pre>
+<h3>3.5.6 Type conversions</h3>
+<pre>&gt;&gt;&gt; int("42"), float("3.14"), str(100), int(3.99)
+(42, 3.14, '100', 3)
+&gt;&gt;&gt; list("abc"), tuple([1, 2]), set([1, 1, 2]), dict([("a", 1)])
+(['a', 'b', 'c'], (1, 2), {1, 2}, {'a': 1})
+&gt;&gt;&gt; hex(255), oct(8), bin(5), ord("A"), chr(66)
+('0xff', '0o10', '0b101', 65, 'B')</pre>
+<div class="tw"><table><thead><tr><th>Type</th><th>Mutable?</th><th>Ordered?</th><th>Example</th></tr></thead><tbody><tr><td>int, float, complex</td><td>No</td><td>n/a</td><td>5, 2.5, 2+3j</td></tr><tr><td>str</td><td>No</td><td>Yes</td><td>"sensor"</td></tr><tr><td>list</td><td>Yes</td><td>Yes</td><td>[1, 2, 3]</td></tr><tr><td>tuple</td><td>No</td><td>Yes</td><td>(12.9, 77.5)</td></tr><tr><td>dict</td><td>Yes</td><td>Yes (insertion order, Python 3.7+)</td><td>{"temp": 28}</td></tr><tr><td>set</td><td>Yes</td><td>No</td><td>{1, 2, 3}</td></tr></tbody></table></div>
+<h2 id="s6">3.6 Control Flow</h2>
+<h3>3.6.1 if statement</h3>
+<pre>temp = 31
+if temp &gt; 35:
+    print("Very hot: switch on AC")
+elif temp &gt; 28:
+    print("Warm: switch on fan")
+else:
+    print("Normal")</pre>
+<h3>3.6.2 for and while loops, range</h3>
+<pre>for i in range(0, 5):              # 0 1 2 3 4
+    print(i)
+for sensor in ["temp", "humidity", "light"]:
+    print("reading", sensor)
+
+count = 0
+while count &lt; 3:                    # repeats while the condition is true
+    print("polling sensor", count)
+    count += 1</pre>
+<h3>3.6.3 break, continue and pass</h3>
+<ul><li><code>break</code> ends the loop immediately.</li><li><code>continue</code> skips the rest of the current iteration and goes to the next one.</li><li><code>pass</code> does nothing; it is used where a statement is required syntactically.</li></ul>
+<pre>for value in [25, -999, 27, 80, 26]:
+    if value == -999:
+        continue                    # skip a bad reading
+    if value &gt; 70:
+        print("sensor fault, stopping")
+        break
+    print("valid:", value)</pre>
+<h2 id="s7">3.7 Functions</h2>
+<p>A function is a block of code that performs a specific task and runs only when called. Functions are defined with <code>def</code>, can take <b>parameters</b>, can have <b>default</b> values, can be called with <b>keyword arguments</b>, and can accept a <b>variable number</b> of arguments (<code>*args</code>, <code>**kwargs</code>). They return values with <code>return</code>.</p>
+<pre>def average(values):
+    """Return the average of a list of readings."""
+    return sum(values) / len(values)
+
+def alert(msg, level="INFO", *tags, **extra):
+    print(level, msg, tags, extra)
+
+print(average([28, 30, 29]))                   # 29.0
+alert("Door opened")                           # uses the default level
+alert("Smoke!", "CRITICAL", "kitchen", "floor1", node="n7")</pre>
+<p>Python also supports small anonymous functions with <code>lambda</code>: <code>square = lambda x: x * x</code>.</p>
+<h2 id="s8">3.8 Modules</h2>
+<p>A <b>module</b> is a Python file (<code>.py</code>) that contains definitions (functions, classes, variables) that can be reused in other programs with <code>import</code>. Modules help organise large programs into separate files.</p>
+<pre># file: sensorutils.py
+def c_to_f(c):
+    return c * 9 / 5 + 32
+
+# file: main.py
+import sensorutils
+from sensorutils import c_to_f
+print(sensorutils.c_to_f(30), c_to_f(25))      # 86.0 77.0</pre>
+<p>Python has many built-in modules: <code>math</code>, <code>random</code>, <code>time</code>, <code>datetime</code>, <code>os</code>, <code>sys</code>, <code>json</code>, <code>socket</code> and so on. <code>dir(module)</code> lists what a module contains.</p>
+<h2 id="s9">3.9 Packages</h2>
+<p>A <b>package</b> is a directory of Python modules that contains an <code>__init__.py</code> file (which may be empty). Packages organise related modules hierarchically and are imported with dotted names.</p>
+<pre>skylab/                      # package
+    __init__.py
+    sensors/                 # sub-package
+        __init__.py
+        dht.py
+        light.py
+    cloud/
+        __init__.py
+        upload.py
+
+from skylab.sensors import dht
+from skylab.cloud.upload import send_reading</pre>
+<h2 id="s10">3.10 File Handling</h2>
+<p>Python can read and write files with the built-in <code>open()</code> function. The <b>mode</b> says how the file is opened: <code>'r'</code> read (default), <code>'w'</code> write (overwrites), <code>'a'</code> append, <code>'b'</code> binary, <code>'+'</code> read and write. Using <code>with</code> closes the file automatically.</p>
+<pre># write sensor readings to a log file
+with open("readings.txt", "a") as f:
+    f.write("2026-12-16 10:00, 28.5\n")
+
+# read the whole file, line by line, or a few bytes
+with open("readings.txt", "r") as f:
+    content = f.read()
+with open("readings.txt") as f:
+    for line in f:
+        print(line.strip())
+f = open("readings.txt"); print(f.read(10)); print(f.tell()); f.seek(0); f.close()</pre>
+<h2 id="s11">3.11 Date/Time Operations</h2>
+<p>The <code>time</code> and <code>datetime</code> modules provide functions for working with dates and times, which are needed for timestamping sensor readings and scheduling tasks.</p>
+<pre>import time
+from datetime import datetime, timedelta
+
+print(time.time())                          # seconds since the epoch
+time.sleep(2)                               # pause for 2 seconds
+now = datetime.now()
+print(now.strftime("%Y-%m-%d %H:%M:%S"))    # 2026-12-16 10:15:02
+print(now.year, now.month, now.day, now.hour)
+tomorrow = now + timedelta(days=1)
+t = datetime.strptime("16/12/2026 10:30", "%d/%m/%Y %H:%M")</pre>
+<h2 id="s12">3.12 Classes</h2>
+<p>Python is an <b>object-oriented</b> language. A <b>class</b> is a blueprint for creating <b>objects</b> (instances). Key ideas:</p>
+<ul><li><b>Class and instance:</b> a class defines the structure and behaviour; an instance is an object created from the class.</li><li><b>Constructor:</b> the special method <code>__init__()</code> runs when an object is created and initialises its attributes.</li><li><b>Class variables vs instance variables:</b> class variables are shared by all instances; instance variables are unique to each instance.</li><li><b>Methods:</b> functions defined in a class; the first parameter <code>self</code> refers to the instance.</li><li><b>Inheritance:</b> a child class inherits attributes and methods from a parent class and can <b>override</b> them.</li><li><b>Destructor:</b> <code>__del__()</code> runs when an object is destroyed.</li></ul>
+<pre>class Sensor:
+    count = 0                                   # class variable
+    def __init__(self, name, pin):
+        self.name = name                        # instance variables
+        self.pin = pin
+        Sensor.count += 1
+    def read(self):
+        return 0
+    def __str__(self):
+        return "%s on pin %d" % (self.name, self.pin)
+
+class TemperatureSensor(Sensor):                # inheritance
+    def read(self):                             # method overriding
+        return 28.5
+
+t = TemperatureSensor("DHT22", 4)
+print(t, t.read(), Sensor.count)                # DHT22 on pin 4  28.5  1</pre>
+<h2 id="s13">3.13 Python Packages of Interest for IoT</h2>
+<h3>3.13.1 JSON</h3>
+<p><b>JSON (JavaScript Object Notation)</b> is an easy-to-read and easy-to-write, lightweight <b>data-interchange format</b>. It is built on two structures: a collection of name-value pairs (like a Python dictionary) and an ordered list of values (like a Python list). JSON is the most common format for exchanging IoT data with web services. The <code>json</code> module encodes (<code>dumps</code>) and decodes (<code>loads</code>) JSON.</p>
+<pre>import json
+reading = {"node": "node1", "temp": 28.5, "tags": ["indoor", "lab"]}
+text = json.dumps(reading)               # dict -&gt; JSON string
+print(text)                              # {"node": "node1", "temp": 28.5, ...}
+data = json.loads(text)                  # JSON string -&gt; dict
+print(data["temp"])                      # 28.5</pre>
+<h3>3.13.2 XML</h3>
+<p><b>XML (Extensible Markup Language)</b> is a markup language for encoding documents in a format that is both human-readable and machine-readable. Python's <code>xml.dom.minidom</code> and <code>xml.etree.ElementTree</code> modules parse and build XML (NETCONF messages in Module 2 are XML).</p>
+<pre>import xml.etree.ElementTree as ET
+doc = ET.fromstring("&lt;node id='n1'&gt;&lt;temp&gt;28.5&lt;/temp&gt;&lt;hum&gt;61&lt;/hum&gt;&lt;/node&gt;")
+print(doc.attrib["id"], doc.find("temp").text)     # n1 28.5
+root = ET.Element("reading"); ET.SubElement(root, "temp").text = "29.0"
+print(ET.tostring(root))                           # b'&lt;reading&gt;&lt;temp&gt;29.0&lt;/temp&gt;&lt;/reading&gt;'</pre>
+<h3>3.13.3 HTTPLib and URLLib</h3>
+<p><b>HTTPLib</b> (<code>http.client</code> in Python 3) and <b>URLLib</b> (<code>urllib.request</code>, <code>urllib.parse</code>) are Python libraries used in <b>network/Internet programming</b>. They send HTTP requests to web services and read the responses, which is how an IoT device talks to REST APIs.</p>
+<pre>import http.client, urllib.request, urllib.parse
+
+conn = http.client.HTTPSConnection("api.example.com")
+conn.request("GET", "/nodes/node1/latest")
+resp = conn.getresponse(); print(resp.status, resp.read())
+
+params = urllib.parse.urlencode({"temp": 28.5, "node": "node1"}).encode()
+print(urllib.request.urlopen("https://api.example.com/readings", data=params).read())</pre>
+<h3>3.13.4 SMTPLib</h3>
+<p><b>SMTP (Simple Mail Transfer Protocol)</b> is a protocol that handles sending e-mail and routing e-mail between mail servers. The Python <code>smtplib</code> module provides an SMTP client session object that can be used to send e-mail. IoT systems use it to send <b>alerts</b> (for example, an intrusion or fire alert).</p>
+<pre>import smtplib
+from email.message import EmailMessage
+
+msg = EmailMessage()
+msg["Subject"] = "ALERT: high temperature at node1"
+msg["From"] = "iot-node@example.com"; msg["To"] = "owner@example.com"
+msg.set_content("Temperature is 52 C. Please check the server room.")
+
+with smtplib.SMTP("smtp.example.com", 587) as server:
+    server.starttls()                     # secure the connection
+    server.login("iot-node@example.com", "app-password")
+    server.send_message(msg)</pre>
+<h2 id="s14">Quick Revision</h2>
+<div class="bx panel"><ul><li>Need for a methodology: IoT designs involve many interacting components; a generic, product- and language-independent method reduces design, testing and maintenance effort.</li><li>Ten steps: purpose and requirements → process specification → domain model → information model → service specifications → IoT level → functional view → operational view → device and component integration → application development.</li><li>Domain model entities: physical entity, virtual entity, device, resource (on-device / network), service. Information model: attributes and relations of virtual entities.</li><li>Smart lighting: auto/manual modes; mode, state and controller services; Level-1; Raspberry Pi + LDR + relay; Django REST, MySQL.</li><li>Weather monitoring case study: temperature, pressure, humidity, light; multiple nodes; controller service sends readings to the cloud by REST; Level-6; Raspberry Pi with DHT22, BMP180, LDR.</li><li>Python: interpreted, interactive, multi-paradigm, portable, extendable, large libraries.</li><li>Data types: numbers, strings (immutable), lists (mutable), tuples (immutable), dictionaries (key-value), type conversions.</li><li>Control flow: if/elif/else, for, while, range, break, continue, pass. Functions: def, default, keyword, *args, **kwargs, lambda.</li><li>Modules = .py files; packages = folders with __init__.py. Files: open modes r, w, a, b, +; with statement. Date/time: time, datetime, strftime, timedelta.</li><li>Classes: __init__, self, class vs instance variables, inheritance, overriding.</li><li>IoT packages: json (dumps/loads), XML (ElementTree/minidom), http.client and urllib (REST calls), smtplib (e-mail alerts).</li></ul></div>
+<h2 id="s15">3.14 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>Why is a design methodology needed for IoT systems? List the steps of the IoT design methodology.</li><li>Explain the purpose and requirements specification and process specification steps with the smart lighting example.</li><li>Explain the domain model specification. Describe physical entity, virtual entity, device, resource and service.</li><li>Explain the information model and service specifications steps with an example.</li><li>Explain the functional view and operational view specifications for a home-automation system.</li><li>Apply the IoT design methodology to a weather monitoring system (case study).</li><li>Explain the characteristics of Python that make it suitable for IoT.</li><li>Explain Python data types and data structures (numbers, strings, lists, tuples, dictionaries) with examples.</li><li>Explain control flow statements in Python with examples.</li><li>Explain functions, modules and packages in Python with examples.</li><li>Explain file handling and date/time operations in Python.</li><li>Explain classes, constructors and inheritance in Python with a program.</li><li>Explain the Python packages of interest for IoT: JSON, XML, HTTPLib/URLLib and SMTPLib, with examples.</li></ol></div>

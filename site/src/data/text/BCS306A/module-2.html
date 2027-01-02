@@ -1,0 +1,410 @@
+<h2 id="s1">2.1 Class Fundamentals</h2>
+<p>A <b>class</b> is a new data type made by the programmer. It is a <b>template (blueprint)</b> for objects. An <b>object</b> is an <b>instance</b> of a class. A class is a logical idea; an object is a real thing with a place in memory.</p>
+<h3>2.1.1 The general form of a class</h3>
+<pre>class ClassName {
+    type instanceVariable1;              // data
+    type instanceVariable2;
+
+    type methodName(parameter-list) {    // code
+        // body of the method
+    }
+}</pre>
+<ul><li>The data are called <b>instance variables (fields)</b>, because every object has its own copy.</li><li>The code is in the <b>methods</b>. Variables and methods together are the <b>members</b> of the class.</li><li>The <b>dot operator</b> is used to reach a member: <code>object.variable</code>, <code>object.method(…)</code>.</li></ul>
+<h4>Program 1: A class with two objects</h4>
+<pre>class Box {
+    double width, height, depth;           // instance variables
+}
+class BoxDemo {
+    public static void main(String[] args) {
+        Box b1 = new Box();
+        Box b2 = new Box();
+        b1.width = 10; b1.height = 20; b1.depth = 15;
+        b2.width = 3;  b2.height = 6;  b2.depth = 9;
+        System.out.println("Volume of b1 = " + b1.width * b1.height * b1.depth);
+        System.out.println("Volume of b2 = " + b2.width * b2.height * b2.depth);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Volume of b1 = 3000.0
+Volume of b2 = 162.0</pre>
+<p>The change of b1 has no effect on b2. The compiler makes one class file for each class: Box.class and BoxDemo.class.</p>
+<h3>2.1.2 Declaring objects</h3>
+<p>An object is made in two steps, which are usually written together.</p>
+<pre>Box mybox;              // 1. a reference variable (no object yet)
+mybox = new Box();      // 2. new makes the object and gives its address
+Box b = new Box();      // both steps in one line</pre>
+<figure><svg viewBox="0 0 493.3 157.9" role="img" aria-label="Declaring a reference variable and creating the object" font-family="Verdana,DejaVu Sans,sans-serif"><text x="22.1" y="44.3" font-size="7.6" fill="#1d1d1f" font-weight="700">Box mybox;</text><path d="M137.4 49.8L194 49.8L194 29.6L137.4 29.6Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="159" y="42.4" font-size="7.4" fill="#1d1d1f">null</text><text x="153.9" y="26.1" font-size="7" fill="#1d1d1f">mybox</text><text x="212.2" y="44.3" font-size="7" fill="#1d1d1f">a reference variable, no object yet</text><text x="22.1" y="101" font-size="7.6" fill="#1d1d1f" font-weight="700">mybox = new Box();</text><path d="M137.4 106.4L194 106.4L194 86.2L137.4 86.2Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="151.2" y="99.1" font-size="7.4" fill="#1d1d1f">address</text><text x="153.9" y="82.8" font-size="7" fill="#1d1d1f">mybox</text><path d="M194 96.3L268.9 96.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M268.9 96.3L265.2 94.8L265.2 97.9Z" fill="#1f3a5f"/><path d="M270.9 88.2L376.1 88.2L376.1 72.1L270.9 72.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="302.7" y="82.7" font-size="7" fill="#1d1d1f" font-weight="700">Box object</text><path d="M270.9 104.4L376.1 104.4L376.1 88.2L270.9 88.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="313.9" y="98.9" font-size="7" fill="#1d1d1f">width</text><path d="M270.9 120.6L376.1 120.6L376.1 104.4L270.9 104.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="312.5" y="115" font-size="7" fill="#1d1d1f">height</text><path d="M270.9 136.8L376.1 136.8L376.1 120.6L270.9 120.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="313.5" y="131.2" font-size="7" fill="#1d1d1f">depth</text></svg><figcaption>Figure 2.1 Declaring a reference variable and creating the object</figcaption></figure>
+<ul><li><b>new</b> gets memory for the object while the program runs (<b>dynamic allocation</b>) and returns a <b>reference</b> to it.</li><li><b>Box( )</b> is a call of the <b>constructor</b>. If the class has no constructor, Java gives a default one.</li><li>If there is not enough memory, new gives an exception (error) at run time.</li><li>Primitive types (int, char, …) are not objects. They do not need new, and this makes them fast.</li></ul>
+<h3>2.1.3 Assigning object reference variables</h3>
+<pre>Box b1 = new Box();
+Box b2 = b1;            // no new object: both refer to the SAME object
+b2.width = 50;          // b1.width is now also 50
+b1 = null;              // b2 still refers to the object</pre>
+<figure><svg viewBox="0 0 493.3 121.5" role="img" aria-label="Two reference variables that refer to one object" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M26.1 49.8L82.8 49.8L82.8 29.6L26.1 29.6Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="40.4" y="42.3" font-size="7.2" fill="#1d1d1f">address</text><text x="49" y="26.1" font-size="7.8" fill="#1d1d1f" font-weight="700">b1</text><path d="M26.1 100.4L82.8 100.4L82.8 80.2L26.1 80.2Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="40.4" y="92.9" font-size="7.2" fill="#1d1d1f">address</text><text x="49" y="76.7" font-size="7.8" fill="#1d1d1f" font-weight="700">b2</text><path d="M82.8 39.7L161.7 57.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M161.7 57.9L158.4 55.6L157.7 58.6Z" fill="#1f3a5f"/><path d="M82.8 90.3L161.7 72.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M161.7 72.1L157.7 71.4L158.4 74.4Z" fill="#1f3a5f"/><path d="M162.7 47.8L265.9 47.8L265.9 31.6L162.7 31.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="185" y="42.2" font-size="7" fill="#1d1d1f" font-weight="700">one Box object</text><path d="M162.7 64L265.9 64L265.9 47.8L162.7 47.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="194.9" y="58.4" font-size="7" fill="#1d1d1f">width = 50</text><path d="M162.7 80.2L265.9 80.2L265.9 64L162.7 64Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="193.5" y="74.6" font-size="7" fill="#1d1d1f">height = 20</text><path d="M162.7 96.3L265.9 96.3L265.9 80.2L162.7 80.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="194.5" y="90.8" font-size="7" fill="#1d1d1f">depth = 15</text><text x="293.2" y="48.4" font-size="7.2" fill="#1d1d1f" font-weight="700">b2 = b1; copies only the address</text><text x="293.2" y="64.6" font-size="7.2" fill="#1d1d1f">b2.width = 50; is also seen with b1</text><text x="293.2" y="80.8" font-size="7.2" fill="#1d1d1f">b1 = null; does not remove the object</text></svg><figcaption>Figure 2.2 Two reference variables that refer to one object</figcaption></figure>
+<p><b>Remember:</b> an assignment of one reference variable to another copies only the reference, not the object.</p>
+<h2 id="s2">2.2 Introducing Methods</h2>
+<pre>type name(parameter-list) {
+    // body
+    return value;
+}</pre>
+<ul><li><b>type</b> is the type of the returned value. If nothing is returned, it is <b>void</b>.</li><li>A <b>parameter</b> is a variable in the definition of the method. An <b>argument</b> is the value given in the call.</li><li>Inside a method of the same class, the instance variables are used directly, without an object and the dot operator.</li></ul>
+<h4>Program 2: Methods with parameters and a return value</h4>
+<pre>class Box {
+    double width, height, depth;
+    void setDim(double w, double h, double d) {     // parameters
+        width = w; height = h; depth = d;
+    }
+    double volume() {                               // returns a value
+        return width * height * depth;
+    }
+}
+class MethodDemo {
+    public static void main(String[] args) {
+        Box b = new Box();
+        b.setDim(10, 20, 15);                       // arguments
+        double v = b.volume();
+        System.out.println("Volume = " + v);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Volume = 3000.0</pre>
+<h2 id="s3">2.3 Constructors</h2>
+<p>A <b>constructor</b> initializes an object at the moment when it is created.</p>
+<ul><li>It has the <b>same name as the class</b>.</li><li>It has <b>no return type</b>, not even void. Its implicit type is the class itself.</li><li>It is called automatically by new, before new returns.</li></ul>
+<div class="tw"><table><thead><tr><th>Type</th><th>Explanation</th><th>Example</th></tr></thead><tbody><tr><td>Default constructor</td><td>Given by Java if the class has no constructor; the fields get 0, false or null</td><td><code>Box b = new Box();</code></td></tr><tr><td>No-argument constructor</td><td>Written by the programmer, without parameters</td><td><code>Box() { width = 10; }</code></td></tr><tr><td>Parameterized constructor</td><td>Gets values for the fields</td><td><code>Box(double w, double h, double d)</code></td></tr></tbody></table></div>
+<p>As soon as the class has one constructor of its own, Java does <b>not</b> give the default constructor.</p>
+<h4>Program 3: Constructors</h4>
+<pre>class Box {
+    double width, height, depth;
+    Box() {                                        // no-argument constructor
+        width = height = depth = 1;
+    }
+    Box(double w, double h, double d) {            // parameterized constructor
+        width = w; height = h; depth = d;
+    }
+    double volume() { return width * height * depth; }
+}
+class ConsDemo {
+    public static void main(String[] args) {
+        Box unit = new Box();
+        Box big = new Box(10, 20, 15);
+        System.out.println("Unit box: " + unit.volume());
+        System.out.println("Big box : " + big.volume());
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Unit box: 1.0
+Big box : 3000.0</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>Constructor</th><th>Method</th></tr></thead><tbody><tr><td>Name</td><td>Same as the class</td><td>Any name</td></tr><tr><td>Return type</td><td>None</td><td>Must be given (or void)</td></tr><tr><td>Call</td><td>Automatic, by new</td><td>By the programmer, with the dot operator</td></tr><tr><td>Purpose</td><td>To initialize an object</td><td>To do some work</td></tr><tr><td>Inherited</td><td>No</td><td>Yes</td></tr></tbody></table></div>
+<h2 id="s4">2.4 The this Keyword</h2>
+<p><b>this</b> is a reference to the <b>current object</b>, the object for which the method was called. Its uses:</p>
+<ol><li><b>To solve name conflicts (instance variable hiding).</b> If a parameter has the same name as an instance variable, the parameter hides the variable. <code>this.width</code> is then the instance variable.</li><li><b>To call another constructor of the same class:</b> <code>this(…)</code>. It must be the first statement of the constructor.</li><li>To pass the current object to another method, or to return it: <code>return this;</code>.</li></ol>
+<pre>class Student {
+    String usn, name;
+    int marks;
+    Student(String usn, String name, int marks) {
+        this.usn = usn;                         // field = parameter
+        this.name = name;
+        this.marks = marks;
+    }
+    Student(String usn, String name) {
+        this(usn, name, 0);                     // calls the first constructor
+    }
+    Student addMarks(int m) {
+        marks += m;
+        return this;                            // the current object
+    }
+    void show() { System.out.println(usn + " " + name + " " + marks); }
+}
+class ThisDemo {
+    public static void main(String[] args) {
+        new Student("1VT24CS001", "Asha", 78).show();
+        Student s = new Student("1VT24CS002", "Ravi");
+        s.addMarks(30).addMarks(25).show();     // chain of calls
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>1VT24CS001 Asha 78
+1VT24CS002 Ravi 55</pre>
+<h2 id="s5">2.5 Garbage Collection</h2>
+<p>In C++ the programmer must free the memory with delete. Java does it automatically: <b>garbage collection</b>. When no reference to an object exists any more, the object is not needed, and its memory can be taken back.</p>
+<pre>Box b = new Box();
+b = null;                 // the object can now be collected
+b = new Box();
+b = new Box();            // the first of these two can be collected</pre>
+<ul><li>The collector runs <b>from time to time</b>, when memory is needed, not at a fixed moment. <code>System.gc()</code> is only a request.</li><li><b>Advantages:</b> no memory leaks by forgotten delete, no use of memory that is already freed.</li><li>The old method <b>finalize( )</b> was called before an object was removed. It is <b>deprecated</b> since JDK 9 and should not be used. Use AutoCloseable with try-with-resources to close files.</li></ul>
+<h4>Program 4: A stack class</h4>
+<p><b>Question.</b> Develop a stack class that holds a maximum of 10 integers, with suitable methods. Show the stack operations in main( ).</p>
+<pre>class Stack {
+    private final int[] stck = new int[10];
+    private int tos = -1;                          // top of stack
+    void push(int item) {
+        if (tos == 9) System.out.println("Stack is full: " + item + " not added");
+        else stck[++tos] = item;
+    }
+    int pop() {
+        if (tos &lt; 0) { System.out.println("Stack is empty"); return 0; }
+        return stck[tos--];
+    }
+    int peek() { return tos &lt; 0 ? 0 : stck[tos]; }
+    boolean isEmpty() { return tos &lt; 0; }
+    void display() {
+        System.out.print("Stack (top first):");
+        for (int i = tos; i &gt;= 0; i--) System.out.print(" " + stck[i]);
+        System.out.println();
+    }
+}
+class StackDemo {
+    public static void main(String[] args) {
+        Stack s = new Stack();
+        for (int i = 1; i &lt;= 11; i++) s.push(i * 10);    // the 11th does not fit
+        s.display();
+        System.out.println("Popped " + s.pop() + " and " + s.pop());
+        System.out.println("Top is now " + s.peek());
+        while (!s.isEmpty()) s.pop();
+        s.pop();                                         // underflow
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Stack is full: 110 not added
+Stack (top first): 100 90 80 70 60 50 40 30 20 10
+Popped 100 and 90
+Top is now 80
+Stack is empty</pre>
+<p>The array and tos are <b>private</b>, so a wrong index can never be set from outside. This is <b>encapsulation</b>.</p>
+<h2 id="s6">2.6 Overloading Methods</h2>
+<p>Two or more methods of one class can have the <b>same name</b>, if their <b>parameter lists are different</b> (in number, type or order of the parameters). This is <b>method overloading</b>, one way in which Java gives polymorphism (compile-time polymorphism).</p>
+<ul><li>The compiler chooses the method by the arguments of the call.</li><li>The <b>return type alone is not enough</b> to make two versions different.</li><li>If there is no exact match, Java uses <b>automatic type conversion</b>: a method for double can be called with an int.</li></ul>
+<h4>Program 5: Method overloading</h4>
+<pre>class Area {
+    double area(double r) { return Math.PI * r * r; }            // circle
+    double area(double l, double b) { return l * b; }            // rectangle
+    int area(int side) { return side * side; }                   // square
+    String area(String s) { return "no area for " + s; }
+}
+class OverDemo {
+    public static void main(String[] args) {
+        Area a = new Area();
+        System.out.println("Square    " + a.area(5));
+        System.out.printf("Circle    %.3f%n", a.area(5.0));
+        System.out.println("Rectangle " + a.area(4, 2.5));       // 4 becomes 4.0
+        System.out.println(a.area("a point"));
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Square    25
+Circle    78.540
+Rectangle 10.0
+no area for a point</pre>
+<p><b>Constructors can also be overloaded</b> (see Box and Student above). Then objects can be created in different ways.</p>
+<h3>2.6.1 Objects as parameters</h3>
+<p>An object can be given to a method or to a constructor. A common use is a constructor that makes a <b>copy</b> of another object.</p>
+<h4>Program 6: The class MyPoint</h4>
+<p><b>Question.</b> Develop the class MyPoint for a point with the coordinates x and y: two constructors, setXY( ), getXY( ), toString( ) and three overloaded distance( ) methods. Test all of them.</p>
+<pre>class MyPoint {
+    private int x, y;
+    MyPoint() { this(0, 0); }                            // the point (0, 0)
+    MyPoint(int x, int y) { this.x = x; this.y = y; }
+    void setXY(int x, int y) { this.x = x; this.y = y; }
+    int[] getXY() { return new int[]{x, y}; }
+    public String toString() { return "(" + x + ", " + y + ")"; }
+    double distance(int x, int y) {
+        int dx = this.x - x, dy = this.y - y;
+        return Math.sqrt(dx * dx + dy * dy);
+    }
+    double distance(MyPoint another) {                   // object as parameter
+        return distance(another.x, another.y);
+    }
+    double distance() { return distance(0, 0); }         // from the origin
+}
+class TestMyPoint {
+    public static void main(String[] args) {
+        MyPoint p = new MyPoint(), q = new MyPoint(3, 4);
+        System.out.println("p = " + p + ", q = " + q);
+        p.setXY(6, 8);
+        System.out.println("p is now (" + p.getXY()[0] + ", " + p.getXY()[1] + ")");
+        System.out.println("p to (6, 0)  : " + p.distance(6, 0));
+        System.out.println("p to q       : " + p.distance(q));
+        System.out.println("q to origin  : " + q.distance());
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>p = (0, 0), q = (3, 4)
+p is now (6, 8)
+p to (6, 0)  : 8.0
+p to q       : 5.0
+q to origin  : 5.0</pre>
+<h2 id="s7">2.7 Argument Passing</h2>
+<p>There are two general ways to pass an argument: <b>call-by-value</b> (the method gets a copy) and <b>call-by-reference</b> (the method gets the address of the argument).</p>
+<p><b>Java uses only call-by-value.</b> But the effect depends on what is copied:</p>
+<div class="tw"><table><thead><tr><th>Argument</th><th>What is copied</th><th>Effect</th></tr></thead><tbody><tr><td>Primitive type</td><td>The value</td><td>A change inside the method does <b>not</b> change the argument</td></tr><tr><td>Object</td><td>The reference (address)</td><td>The method works on the <b>same object</b>, so a change of its fields is seen outside</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 169.2" role="img" aria-label="Passing a primitive value and passing an object" font-family="Verdana,DejaVu Sans,sans-serif"><text x="88.4" y="28.8" font-size="7.8" fill="#1d1d1f" font-weight="700">Primitive type</text><path d="M40.3 62.6L96.9 62.6L96.9 42.3L40.3 42.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="56.1" y="55.2" font-size="7.4" fill="#1d1d1f">a = 15</text><path d="M96.9 52.4L141.4 52.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M141.4 52.4L137.8 50.9L137.8 54Z" fill="#1f3a5f"/><text x="111.2" y="50" font-size="6.8" fill="#1d1d1f">copy</text><path d="M141.4 62.6L198.1 62.6L198.1 42.3L141.4 42.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="158.4" y="55.2" font-size="7.4" fill="#1d1d1f">i = 15</text><path d="M169.8 62.6L169.8 78.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M169.8 78.7L171.3 75L168.2 75Z" fill="#1f3a5f"/><path d="M141.4 99L198.1 99L198.1 78.7L141.4 78.7Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="158.4" y="91.6" font-size="7.4" fill="#1d1d1f">i = 30</text><text x="46.6" y="93.5" font-size="7.2" fill="#1d1d1f" font-weight="700">a is still 15</text><text x="59.5" y="73.3" font-size="6.8" fill="#1d1d1f" font-style="italic">caller</text><text x="59.8" y="109.7" font-size="7" fill="#1d1d1f">the method changes only its copy</text><path d="M238.5 20.1L238.5 147.5" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="339.6" y="28.8" font-size="7.8" fill="#1d1d1f" font-weight="700">Object</text><path d="M253.7 62.6L304.3 62.6L304.3 42.3L253.7 42.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="276.7" y="55.2" font-size="7.4" fill="#1d1d1f">n</text><path d="M403.4 62.6L454 62.6L454 42.3L403.4 42.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="413.5" y="55.1" font-size="7.2" fill="#1d1d1f">n (copy)</text><path d="M293.2 62.6L327.6 86.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M327.6 86.8L325.4 83.4L323.6 86Z" fill="#1f3a5f"/><path d="M414.5 62.6L380.2 86.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M380.2 86.8L384.1 86L382.3 83.4Z" fill="#1f3a5f"/><path d="M315.4 104L392.3 104L392.3 87.8L315.4 87.8Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="331.3" y="98.5" font-size="7" fill="#1d1d1f" font-weight="700">Num object</text><path d="M315.4 120.2L392.3 120.2L392.3 104L315.4 104Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="342" y="114.6" font-size="7" fill="#1d1d1f">a = 30</text><path d="M315.4 136.4L392.3 136.4L392.3 120.2L315.4 120.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="341.9" y="130.8" font-size="7" fill="#1d1d1f">b = 10</text><text x="283.4" y="148.1" font-size="7" fill="#1d1d1f">both references lead to the same object</text><text x="269.8" y="73.3" font-size="6.8" fill="#1d1d1f" font-style="italic">caller</text><text x="417.7" y="73.3" font-size="6.8" fill="#1d1d1f" font-style="italic">method</text></svg><figcaption>Figure 2.3 Passing a primitive value and passing an object</figcaption></figure>
+<pre>class Num {
+    int a, b;
+    Num(int i, int j) { a = i; b = j; }
+}
+class PassDemo {
+    static void change(int i, int j) { i *= 2; j /= 2; }          // primitive
+    static void change(Num n) { n.a *= 2; n.b /= 2; }             // object
+    static void replace(Num n) { n = new Num(0, 0); }             // only the copy
+    public static void main(String[] args) {
+        int a = 15, b = 20;
+        change(a, b);
+        System.out.println("int   : " + a + " " + b);
+        Num n = new Num(15, 20);
+        change(n);
+        System.out.println("object: " + n.a + " " + n.b);
+        replace(n);
+        System.out.println("after replace: " + n.a + " " + n.b);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>int   : 15 20
+object: 30 10
+after replace: 30 10</pre>
+<h3>2.7.1 Returning objects</h3>
+<p>A method can return an object. The object lives as long as some reference to it exists, even when the method is over.</p>
+<pre>Box doubleSize() {                       // a method of Box
+    return new Box(width * 2, height * 2, depth * 2);
+}
+Box b2 = b1.doubleSize();</pre>
+<h2 id="s8">2.8 Recursion</h2>
+<p>A method that calls <b>itself</b> is <b>recursive</b>. Every call gets new local variables and parameters on the <b>stack</b>. There must be an if statement with a <b>base case</b> that returns without a new call. Without it the stack becomes full: <b>StackOverflowError</b>.</p>
+<figure><svg viewBox="0 0 493.3 122.1" role="img" aria-label="Recursive calls of fact(4)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M30.2 64L103 64L103 39.7L30.2 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="51.3" y="54.7" font-size="7.8" fill="#1d1d1f" font-weight="700">fact(4)</text><text x="45.9" y="101" font-size="7.4" fill="#1d1d1f">4 × 6 = 24</text><path d="M103 47.8L143.5 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M143.5 47.8L139.8 46.2L139.8 49.3Z" fill="#1f3a5f"/><path d="M143.5 56.9L103 56.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M103 56.9L106.7 58.4L106.7 55.3Z" fill="#c0392b"/><path d="M143.5 64L216.3 64L216.3 39.7L143.5 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="164.5" y="54.7" font-size="7.8" fill="#1d1d1f" font-weight="700">fact(3)</text><text x="161.6" y="101" font-size="7.4" fill="#1d1d1f">3 × 2 = 6</text><path d="M216.3 47.8L256.8 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M256.8 47.8L253.1 46.2L253.1 49.3Z" fill="#1f3a5f"/><path d="M256.8 56.9L216.3 56.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M216.3 56.9L220 58.4L220 55.3Z" fill="#c0392b"/><path d="M256.8 64L329.6 64L329.6 39.7L256.8 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="277.8" y="54.7" font-size="7.8" fill="#1d1d1f" font-weight="700">fact(2)</text><text x="274.8" y="101" font-size="7.4" fill="#1d1d1f">2 × 1 = 2</text><path d="M329.6 47.8L370 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M370 47.8L366.4 46.2L366.4 49.3Z" fill="#1f3a5f"/><path d="M370 56.9L329.6 56.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M329.6 56.9L333.3 58.4L333.3 55.3Z" fill="#c0392b"/><path d="M370 64L442.9 64L442.9 39.7L370 39.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="391.1" y="54.7" font-size="7.8" fill="#1d1d1f" font-weight="700">fact(1)</text><text x="389.4" y="101" font-size="7.4" fill="#1d1d1f">returns 1</text><text x="181" y="26.1" font-size="7.2" fill="#1d1d1f">calls go down to the base case</text><text x="203.8" y="84.8" font-size="7.2" fill="#1d1d1f">results come back</text></svg><figcaption>Figure 2.4 Recursive calls of fact(4)</figcaption></figure>
+<h4>Program 7: Factorial, Fibonacci and GCD</h4>
+<pre>class RecDemo {
+    static long fact(int n) {
+        if (n &lt;= 1) return 1;                    // base case
+        return n * fact(n - 1);
+    }
+    static int fib(int n) {                      // 0, 1, 1, 2, 3, 5, ...
+        return n &lt; 2 ? n : fib(n - 1) + fib(n - 2);
+    }
+    static int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }
+    public static void main(String[] args) {
+        System.out.println("5! = " + fact(5) + ", 20! = " + fact(20));
+        System.out.print("Fibonacci:");
+        for (int i = 0; i &lt; 10; i++) System.out.print(" " + fib(i));
+        System.out.println("\ngcd(48, 36) = " + gcd(48, 36));
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>5! = 120, 20! = 2432902008176640000
+Fibonacci: 0 1 1 2 3 5 8 13 21 34
+gcd(48, 36) = 12</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>Recursion</th><th>Iteration (loop)</th></tr></thead><tbody><tr><td>Repeats by</td><td>Calling itself</td><td>A loop</td></tr><tr><td>Ends with</td><td>Base case</td><td>Condition of the loop</td></tr><tr><td>Memory</td><td>New stack area for every call</td><td>Fixed</td></tr><tr><td>Speed</td><td>Slower, because of the calls</td><td>Faster</td></tr><tr><td>Code</td><td>Short and clear for trees, sorting (quicksort), puzzles</td><td>Better for simple repetition</td></tr></tbody></table></div>
+<h2 id="s9">2.9 Access Control</h2>
+<p>Encapsulation also gives <b>access control</b>: we decide which parts of the program can use a member. Java has three <b>access modifiers</b> and a default level.</p>
+<div class="tw"><table><thead><tr><th>Modifier</th><th>Same class</th><th>Same package</th><th>Subclass in another package</th><th>Everywhere</th></tr></thead><tbody><tr><td>private</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr><tr><td>(no modifier)</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>protected</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>public</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr></tbody></table></div>
+<p>Normally the data are private, and public methods control every change.</p>
+<h4>Program 8: The class Employee</h4>
+<p><b>Question.</b> The class Employee has an ID, a name and a salary. The method raiseSalary(percent) increases the salary by the given percentage. Develop the class and a main method.</p>
+<pre>class Employee {
+    private final int id;
+    private final String name;
+    private double salary;                             // hidden data
+    public Employee(int id, String name, double salary) {
+        this.id = id; this.name = name; this.salary = salary;
+    }
+    public void raiseSalary(double percent) {
+        if (percent &lt;= 0) System.out.println("Percentage must be positive");
+        else salary += salary * percent / 100;
+    }
+    public double getSalary() { return salary; }
+    public void show() { System.out.printf("%d %-6s %.2f%n", id, name, salary); }
+}
+class EmployeeDemo {
+    public static void main(String[] args) {
+        Employee e = new Employee(101, "Kavya", 40000);
+        e.show();
+        e.raiseSalary(10);
+        e.show();
+        e.raiseSalary(-5);
+        // e.salary = 90000;   error: salary has private access in Employee
+        System.out.println("Salary read by a method: " + e.getSalary());
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>101 Kavya  40000.00
+101 Kavya  44000.00
+Percentage must be positive
+Salary read by a method: 44000.0</pre>
+<h2 id="s10">2.10 Understanding static</h2>
+<p>Normally a member is used with an object. A member that is declared <b>static</b> belongs to the <b>class</b> and not to an object. It can be used before any object exists.</p>
+<ul><li><b>Static variable:</b> there is only <b>one copy</b>, shared by all the objects of the class.</li><li><b>Static method:</b> called as <code>ClassName.method()</code>. Rules: it can <b>directly call only other static methods</b> of its class, it can <b>directly use only static variables</b>, and it cannot use <b>this or super</b>.</li><li><b>Static block:</b> runs <b>once</b>, when the class is loaded. It initializes static variables.</li><li><b>main( )</b> is static, because it is called before any object exists.</li></ul>
+<figure><svg viewBox="0 0 493.3 158.5" role="img" aria-label="A static variable is shared by all the objects" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M165.7 55.9L317.4 55.9L317.4 31.6L165.7 31.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="206.1" y="46.7" font-size="8" fill="#1d1d1f" font-weight="700">static count = 3</text><text x="186.3" y="26.1" font-size="7.2" fill="#1d1d1f">class Counter: one copy for all</text><path d="M241.6 55.9L89.9 82.2" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M41.3 98.4L138.4 98.4L138.4 82.2L41.3 82.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="74.1" y="92.8" font-size="7" fill="#1d1d1f" font-weight="700">object a</text><path d="M41.3 114.5L138.4 114.5L138.4 98.4L41.3 98.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="79.2" y="109" font-size="7" fill="#1d1d1f">id = 1</text><path d="M241.6 55.9L241.6 82.2" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M193 98.4L290.1 98.4L290.1 82.2L193 82.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="225.7" y="92.8" font-size="7" fill="#1d1d1f" font-weight="700">object b</text><path d="M193 114.5L290.1 114.5L290.1 98.4L193 98.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="230.9" y="109" font-size="7" fill="#1d1d1f">id = 2</text><path d="M241.6 55.9L393.3 82.2" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M344.8 98.4L441.9 98.4L441.9 82.2L344.8 82.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="377.8" y="92.8" font-size="7" fill="#1d1d1f" font-weight="700">object c</text><path d="M344.8 114.5L441.9 114.5L441.9 98.4L344.8 98.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="382.6" y="109" font-size="7" fill="#1d1d1f">id = 3</text><text x="163.5" y="137.4" font-size="7.2" fill="#1d1d1f">every object has its own instance variables</text></svg><figcaption>Figure 2.5 A static variable is shared by all the objects</figcaption></figure>
+<h4>Program 9: Static members</h4>
+<pre>class Counter {
+    static int count;                       // one copy for the class
+    static final String COLLEGE;            // static constant
+    int id;                                 // one copy for every object
+    static {                                // runs once
+        COLLEGE = "VTU";
+        System.out.println("Static block: class is loaded");
+    }
+    Counter() { id = ++count; }
+    static void total() {                   // uses only static data
+        System.out.println(count + " objects of " + COLLEGE);
+    }
+}
+class StaticDemo {
+    public static void main(String[] args) {
+        Counter.total();                    // no object yet
+        Counter a = new Counter(), b = new Counter(), c = new Counter();
+        System.out.println("ids: " + a.id + " " + b.id + " " + c.id);
+        Counter.total();
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Static block: class is loaded
+0 objects of VTU
+ids: 1 2 3
+3 objects of VTU</pre>
+<h2 id="s11">2.11 Introducing final</h2>
+<p>A <b>final</b> variable is a <b>constant</b>: its value cannot be changed. It must get its value when it is declared, or (a field) in every constructor. By convention, constants are written in capital letters.</p>
+<pre>final int MAX = 100;
+MAX = 200;                       // ERROR
+void show(final int n) { }       // the parameter cannot be changed</pre>
+<p>A <b>final reference</b> always refers to the same object, but the fields of that object can be changed. Final is also used with methods (no overriding) and classes (no subclasses).</p>
+<h2 id="s12">2.12 Nested and Inner Classes</h2>
+<p>A class can be defined inside another class: a <b>nested class</b>. Its scope is the enclosing class.</p>
+<figure><svg viewBox="0 0 493.3 155.4" role="img" aria-label="Types of nested classes" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M185.9 40.3L297.2 40.3L297.2 20.1L185.9 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="209.2" y="33" font-size="7.8" fill="#1d1d1f" font-weight="700">Nested classes</text><path d="M241.6 40.3L105 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M39.3 74.7L170.8 74.7L170.8 54.5L39.3 54.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="66.3" y="67.3" font-size="7.4" fill="#1d1d1f" font-weight="700">Static nested class</text><text x="70.8" y="89.5" font-size="7" fill="#1d1d1f">declared with static</text><text x="60.9" y="100.6" font-size="7" fill="#1d1d1f">like a normal class inside</text><path d="M241.6 40.3L347.8 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M282 74.7L413.5 74.7L413.5 54.5L282 54.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="299.7" y="67.3" font-size="7.4" fill="#1d1d1f" font-weight="700">Inner class (not static)</text><text x="280.1" y="89.5" font-size="7" fill="#1d1d1f">belongs to an object of the outer class</text><text x="289.1" y="100.6" font-size="7" fill="#1d1d1f">uses its private members directly</text><path d="M347.8 103L287.1 115.1" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M241.6 134.4L332.6 134.4L332.6 116.2L241.6 116.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="268.4" y="127.8" font-size="7" fill="#1d1d1f">Local class</text><path d="M347.8 103L408.5 115.1" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M363 134.4L454 134.4L454 116.2L363 116.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="378.1" y="127.8" font-size="7" fill="#1d1d1f">Anonymous class</text></svg><figcaption>Figure 2.6 Types of nested classes</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Point</th><th>Static nested class</th><th>Inner class</th></tr></thead><tbody><tr><td>Keyword static</td><td>Yes</td><td>No</td></tr><tr><td>Members of the outer class</td><td>Only through an object of the outer class</td><td><b>All, also the private ones, directly</b></td></tr><tr><td>Object of the outer class</td><td>Not needed</td><td>Needed</td></tr><tr><td>Creation</td><td><code>new Outer.Nested()</code></td><td><code>outer.new Inner()</code></td></tr></tbody></table></div>
+<ul><li>The outer class <b>cannot</b> use the members of the inner class directly; it needs an object of the inner class.</li><li>An inner class can also be defined inside a method or a block (<b>local class</b>).</li><li>Inner classes are useful for event handling and for helper classes.</li></ul>
+<h4>Program 10: Outer and inner class</h4>
+<p><b>Question.</b> Create an outer class with a function display( ). Create a class Inner inside it with a function display( ). Call both functions in the main class.</p>
+<pre>class Outer {
+    private final int x = 100;
+    void display() {
+        System.out.println("display of Outer, x = " + x);
+    }
+    class Inner {                                   // inner class
+        int y = 10;
+        void display() {
+            System.out.println("display of Inner, x + y = " + (x + y));
+        }
+    }
+    static class Nested {                           // static nested class
+        void show() { System.out.println("show of the static nested class"); }
+    }
+}
+class InnerDemo {
+    public static void main(String[] args) {
+        Outer out = new Outer();
+        out.display();
+        Outer.Inner in = out.new Inner();           // needs an Outer object
+        in.display();
+        new Outer.Nested().show();                  // needs no Outer object
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>display of Outer, x = 100
+display of Inner, x + y = 110
+show of the static nested class</pre>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>Giving a constructor a return type. <code>void Box()</code> is a normal method, not a constructor.</li><li>Using <code>new Box()</code> after writing only a parameterized constructor. The default constructor does not exist any more.</li><li>Thinking that b2 = b1 makes a copy of the object. Only the reference is copied.</li><li>Overloading two methods only by the return type.</li><li>Using an instance variable or this in a static method.</li><li>Writing width = width in a constructor in place of this.width = width.</li><li>Leaving out the base case of a recursive method.</li></ul></div>
+<h2 id="s13">2.13 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>How many objects are made by Box a = new Box(); Box b = a; Box c = new Box();?</b> Two.</li><li><b>What is the value of an int field that is not initialized?</b> 0. A local variable has no default value.</li><li><b>Can a constructor be private?</b> Yes. Then objects can be made only inside the class (for example by a static method).</li><li><b>What does <code>static int n = 0;</code> with n++ in the constructor count?</b> The number of objects that were made.</li><li><b>f(n) = n + f(n − 1), f(0) = 0. What is f(4)?</b> 4 + 3 + 2 + 1 + 0 = 10.</li><li><b>Which method is called by show(5) if show(long) and show(double) exist?</b> show(long): the nearest wider type.</li><li><b>Which members can be used by any class of the same package?</b> Default, protected and public members.</li><li><b>How is an object of the inner class B of A made outside A?</b> <code>A.B b = a.new B();</code> with an object a of A.</li></ol></div>
+<h2 id="s14">Quick Revision</h2>
+<div class="bx panel"><ul><li>Class = template; object = instance. new gets the memory and calls the constructor.</li><li>Reference assignment copies the address, not the object.</li><li>Constructor: name of the class, no return type, called by new; default, no-argument, parameterized; can be overloaded.</li><li>this = current object; this.x = field; this(…) = another constructor.</li><li>Garbage collection frees objects without references. finalize( ) is deprecated.</li><li>Overloading: same name, different parameter lists; chosen by the compiler.</li><li>Java is always call-by-value; for an object the reference is copied.</li><li>Recursion needs a base case.</li><li>private &lt; default &lt; protected &lt; public.</li><li>static: one copy for the class; no this; static block runs once. final: constant.</li><li>Inner class uses all the members of the outer class; a static nested class does not.</li></ul></div>
+<h2 id="s15">2.14 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>Define class and object. Write the general form of a class, with an example.</li><li>Explain how objects are declared with new. What happens when one reference variable is assigned to another?</li><li>What are constructors? Explain the types of constructors, with examples. Compare a constructor and a method.</li><li>Explain the uses of the this keyword, with examples.</li><li>What is garbage collection? Write its advantages.</li><li>Write a Java program for stack operations, with a suitable class and methods.</li><li>What is method overloading? Write a program to overload a method area( ).</li><li>Explain call-by-value and call-by-reference. How are primitive types and objects passed in Java?</li><li>Define recursion. Write a recursive program to find the n-th Fibonacci number.</li><li>Explain the access modifiers of Java, with a table.</li><li>Explain static variables, static methods and static blocks, with a program.</li><li>Explain the use of final with variables.</li><li>Explain nested and inner classes, with a program.</li><li>Develop the class MyPoint with overloaded constructors and distance( ) methods.</li></ol></div>

@@ -1,0 +1,428 @@
+<h2 id="s1">1.1 Collections Overview</h2>
+<p>A <b>collection</b> is an object that holds a group of other objects, its <b>elements</b>. The <b>Collections Framework</b> is the set of interfaces, classes and algorithms in the package <b>java.util</b> that Java offers for storing and handling groups of objects.</p>
+<p>Before the framework, Java had only separate classes such as <code>Vector</code>, <code>Stack</code>, <code>Hashtable</code> and <code>Properties</code>. Each had its own style, and they could not easily be extended or combined. The framework was designed with these <b>goals</b>:</p>
+<ol><li><b>High performance:</b> the basic collections (dynamic arrays, linked lists, trees, hash tables) are very efficient, so programmers rarely have to write their own.</li><li><b>The same way of working:</b> different types of collections are used in a similar manner, and they work together.</li><li><b>Easy to extend:</b> a new collection can be made from the ready abstract classes such as <code>AbstractList</code>.</li><li><b>Arrays fit in:</b> there are ways to move between arrays and collections.</li></ol>
+<p>The framework has these parts:</p>
+<div class="tw"><table><thead><tr><th>Part</th><th>Meaning</th><th>Examples</th></tr></thead><tbody><tr><td><b>Interfaces</b></td><td>Say what a collection can do</td><td>Collection, List, Set, Queue, Map</td></tr><tr><td><b>Classes</b></td><td>Ready implementations</td><td>ArrayList, HashSet, TreeMap</td></tr><tr><td><b>Algorithms</b></td><td>Static methods that work on collections</td><td>Collections.sort(), Collections.max()</td></tr><tr><td><b>Iterators</b></td><td>One standard way to visit the elements one by one</td><td>Iterator, ListIterator, Spliterator</td></tr><tr><td><b>Maps</b></td><td>Store key and value pairs; not collections in the strict sense, but fully integrated</td><td>HashMap, TreeMap</td></tr></tbody></table></div>
+<p><b>Generics.</b> All collections are generic: the type of the elements is given in angle brackets, as in <code>ArrayList&lt;String&gt;</code>. The compiler then refuses wrong types, and no cast is needed when an element is taken out.</p>
+<p><b>Autoboxing.</b> A collection can store only references, not primitive values. Java changes an <code>int</code> into an <code>Integer</code> and back by itself, so <code>list.add(5)</code> works.</p>
+<p><b>The for-each loop</b> can go through every collection, because <code>Collection</code> extends the interface <code>Iterable</code>.</p>
+<h2 id="s2">1.2 The Collection Interfaces</h2>
+<figure><svg viewBox="0 0 493.3 222.7" role="img" aria-label="The collection interfaces and the main classes" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M213.3 38.3L280 38.3L280 20.1L213.3 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="231.2" y="31.6" font-size="6.8" fill="#1d1d1f" font-weight="700">Iterable</text><path d="M246.6 38.3L246.6 48.4" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M213.3 66.6L280 66.6L280 48.4L213.3 48.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="227.8" y="59.9" font-size="6.8" fill="#1d1d1f" font-weight="700">Collection</text><path d="M246.6 66.6L246.6 75.7" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M84.8 75.7L408.5 75.7" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M84.8 75.7L84.8 82.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M246.6 75.7L246.6 82.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M408.5 75.7L408.5 82.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M51.4 101L118.2 101L118.2 82.8L51.4 82.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="77.9" y="94.3" font-size="6.8" fill="#1d1d1f" font-weight="700">List</text><path d="M213.3 101L280 101L280 82.8L213.3 82.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="240.4" y="94.3" font-size="6.8" fill="#1d1d1f" font-weight="700">Set</text><path d="M375.1 101L441.9 101L441.9 82.8L375.1 82.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="396.2" y="94.3" font-size="6.8" fill="#1d1d1f" font-weight="700">Queue</text><path d="M246.6 101L246.6 111.1" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M213.3 129.3L280 129.3L280 111.1L213.3 111.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="227.8" y="122.6" font-size="6.8" fill="#1d1d1f" font-weight="700">SortedSet</text><path d="M246.6 129.3L246.6 139.4" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M208.2 157.6L285.1 157.6L285.1 139.4L208.2 139.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="221.4" y="151" font-size="6.8" fill="#1d1d1f" font-weight="700">NavigableSet</text><path d="M408.5 101L408.5 111.1" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M375.1 129.3L441.9 129.3L441.9 111.1L375.1 111.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="396.3" y="122.6" font-size="6.8" fill="#1d1d1f" font-weight="700">Deque</text><path d="M84.8 101L84.8 111.1" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M50.4 111.1L119.2 111.1" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M50.4 111.1L50.4 118.2" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M119.2 111.1L119.2 118.2" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M19.1 134.4L81.8 134.4L81.8 118.2L19.1 118.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="36.1" y="128.6" font-size="6.4" fill="#1d1d1f">ArrayList</text><path d="M87.8 134.4L150.5 134.4L150.5 118.2L87.8 118.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="103.1" y="128.6" font-size="6.4" fill="#1d1d1f">LinkedList</text><path d="M246.6 157.6L246.6 167.7" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M215.3 184.9L278 184.9L278 168.8L215.3 168.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="234.1" y="179.2" font-size="6.4" fill="#1d1d1f">TreeSet</text><path d="M213.3 91.9L200.1 91.9L200.1 152.6L193 152.6" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M139.4 160.7L192 160.7L192 144.5L139.4 144.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="152.3" y="154.9" font-size="6.4" fill="#1d1d1f">HashSet</text><path d="M165.7 160.7L165.7 168.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M130.3 184.9L197.1 184.9L197.1 168.8L130.3 168.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="139.8" y="179.2" font-size="6.4" fill="#1d1d1f">LinkedHashSet</text><path d="M408.5 129.3L408.5 148.5" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M377.1 164.7L439.8 164.7L439.8 148.5L377.1 148.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="389.4" y="158.9" font-size="6.4" fill="#1d1d1f">ArrayDeque</text><path d="M441.9 91.9L457 91.9L457 176.8L444.9 176.8" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M376.1 184.9L444.9 184.9L444.9 168.8L376.1 168.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="388.6" y="179.2" font-size="6.4" fill="#1d1d1f">PriorityQueue</text><path d="M37.3 201.6L51.4 201.6L51.4 192.5L37.3 192.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="55.5" y="199.7" font-size="6.4" fill="#1d1d1f">interface</text><path d="M104 201.6L118.2 201.6L118.2 192.5L104 192.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="122.2" y="199.7" font-size="6.4" fill="#1d1d1f">class</text><path d="M165.7 197.1L185.9 197.1" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="190" y="199.7" font-size="6.4" fill="#1d1d1f">implements</text><text x="266.9" y="199.7" font-size="6.4" fill="#1d1d1f" font-style="italic">(LinkedList also implements Deque)</text></svg><figcaption>Figure 1.1 The collection interfaces and the main classes</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Interface</th><th>What it describes</th></tr></thead><tbody><tr><td><b>Collection</b></td><td>Top of the hierarchy: works with groups of objects</td></tr><tr><td><b>List</b></td><td>A sequence: elements have positions, duplicates are allowed</td></tr><tr><td><b>Set</b></td><td>A group with <b>unique</b> elements</td></tr><tr><td><b>SortedSet</b></td><td>A set that is kept in sorted order</td></tr><tr><td><b>NavigableSet</b></td><td>A sorted set in which the closest matches can be found</td></tr><tr><td><b>Queue</b></td><td>Elements are normally removed only from the head</td></tr><tr><td><b>Deque</b></td><td>A double-ended queue: both ends can be used</td></tr></tbody></table></div>
+<p>Collections that can be changed are <b>modifiable</b>; the others are <b>unmodifiable</b>. If a program tries to change an unmodifiable collection, an <b>UnsupportedOperationException</b> is thrown. All the usual collection classes are modifiable.</p>
+<h3>1.2.1 The Collection interface</h3>
+<p><code>interface Collection&lt;E&gt;</code> declares the methods that every collection has. <code>E</code> is the type of the elements.</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Use</th></tr></thead><tbody><tr><td><code>boolean add(E obj)</code></td><td>Adds obj; false if it is already there and duplicates are not allowed</td></tr><tr><td><code>boolean addAll(Collection c)</code></td><td>Adds all elements of c (<b>union</b>)</td></tr><tr><td><code>boolean remove(Object obj)</code></td><td>Removes one occurrence of obj</td></tr><tr><td><code>boolean removeAll(Collection c)</code></td><td>Removes all elements of c (<b>difference</b>)</td></tr><tr><td><code>boolean retainAll(Collection c)</code></td><td>Keeps only the elements of c (<b>intersection</b>)</td></tr><tr><td><code>boolean removeIf(Predicate p)</code></td><td>Removes the elements for which the condition is true</td></tr><tr><td><code>boolean contains(Object obj)</code></td><td>True if obj is an element</td></tr><tr><td><code>int size()</code>, <code>boolean isEmpty()</code></td><td>Number of elements; is it empty?</td></tr><tr><td><code>void clear()</code></td><td>Removes all elements</td></tr><tr><td><code>Iterator&lt;E&gt; iterator()</code></td><td>Returns an iterator</td></tr><tr><td><code>Object[] toArray()</code>, <code>T[] toArray(T[] a)</code></td><td>Returns an array with the elements</td></tr><tr><td><code>Stream&lt;E&gt; stream()</code></td><td>Returns a stream that uses the collection as its source</td></tr></tbody></table></div>
+<p><b>Exceptions:</b> <code>UnsupportedOperationException</code> (the collection cannot be changed), <code>ClassCastException</code> (incompatible object), <code>NullPointerException</code> (null is not allowed), <code>IllegalArgumentException</code> (invalid argument), <code>IllegalStateException</code> (no room in a collection of fixed length).</p>
+<h3>1.2.2 The List interface</h3>
+<p>A <b>List</b> keeps its elements in a sequence. An element is inserted or read by its <b>position (index), which starts at 0</b>. It may contain duplicates.</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Use</th></tr></thead><tbody><tr><td><code>void add(int i, E obj)</code></td><td>Inserts at index i; the later elements move up</td></tr><tr><td><code>E get(int i)</code></td><td>Returns the element at index i</td></tr><tr><td><code>E set(int i, E obj)</code></td><td>Replaces the element at index i, returns the old one</td></tr><tr><td><code>E remove(int i)</code></td><td>Removes the element at index i; the later elements move down</td></tr><tr><td><code>int indexOf(Object obj)</code>, <code>lastIndexOf</code></td><td>First or last index of obj, or -1</td></tr><tr><td><code>List&lt;E&gt; subList(int a, int b)</code></td><td>A view of the elements a to b - 1</td></tr><tr><td><code>void sort(Comparator c)</code></td><td>Sorts the list with the comparator</td></tr><tr><td><code>void replaceAll(UnaryOperator op)</code></td><td>Replaces every element by the result of op</td></tr><tr><td><code>ListIterator&lt;E&gt; listIterator()</code></td><td>An iterator for both directions</td></tr><tr><td><code>static List&lt;E&gt; of(...)</code></td><td>Makes an unmodifiable list</td></tr></tbody></table></div>
+<p>A wrong index gives an <b>IndexOutOfBoundsException</b>.</p>
+<h3>1.2.3 The Set, SortedSet and NavigableSet interfaces</h3>
+<p><b>Set</b> adds no important methods of its own, but it changes the rule of <code>add()</code>: the method returns <b>false</b> if the element is already in the set.</p>
+<p><b>SortedSet</b> keeps the elements in ascending order: <code>first()</code>, <code>last()</code>, <code>headSet(end)</code> (elements less than end), <code>tailSet(start)</code> (elements from start on), <code>subSet(start, end)</code>. <code>first()</code> and <code>last()</code> throw a <b>NoSuchElementException</b> if the set is empty.</p>
+<p><b>NavigableSet</b> finds the closest matches:</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Returns</th></tr></thead><tbody><tr><td><code>lower(x)</code></td><td>The largest element <b>less than</b> x</td></tr><tr><td><code>floor(x)</code></td><td>The largest element <b>less than or equal to</b> x</td></tr><tr><td><code>ceiling(x)</code></td><td>The smallest element <b>greater than or equal to</b> x</td></tr><tr><td><code>higher(x)</code></td><td>The smallest element <b>greater than</b> x</td></tr><tr><td><code>pollFirst()</code>, <code>pollLast()</code></td><td>The first or last element, which is also removed</td></tr><tr><td><code>descendingSet()</code></td><td>The set in reverse order</td></tr></tbody></table></div>
+<p>If there is no such element, the result is <b>null</b>.</p>
+<div class="bx tip"><p class="bt">Example 1 (closest matches)</p><p>The TreeSet s contains 10, 25, 40, 55. Find s.lower(25), s.floor(30), s.ceiling(40), s.higher(55) and s.headSet(40).</p><p>lower(25) = <b>10</b>, floor(30) = <b>25</b>, ceiling(40) = <b>40</b>, higher(55) = <b>null</b>, headSet(40) = <b>[10, 25]</b> (40 itself is not included).</p></div>
+<h3>1.2.4 The Queue and Deque interfaces</h3>
+<p>A <b>Queue</b> is often a first-in, first-out list. Its methods come in pairs: one throws an exception on failure, the other returns a special value.</p>
+<div class="tw"><table><thead><tr><th>Task</th><th>Throws an exception</th><th>Returns null or false</th></tr></thead><tbody><tr><td>Insert</td><td><code>add(e)</code></td><td><code>offer(e)</code></td></tr><tr><td>Remove the head</td><td><code>remove()</code></td><td><code>poll()</code></td></tr><tr><td>Look at the head</td><td><code>element()</code></td><td><code>peek()</code></td></tr></tbody></table></div>
+<p>A <b>Deque</b> can be used at both ends: <code>addFirst</code>, <code>addLast</code>, <code>offerFirst</code>, <code>offerLast</code>, <code>getFirst</code>, <code>getLast</code>, <code>peekFirst</code>, <code>peekLast</code>, <code>removeFirst</code>, <code>removeLast</code>, <code>pollFirst</code>, <code>pollLast</code>. With <b><code>push(e)</code></b> and <b><code>pop()</code></b> it works as a <b>stack</b> (last in, first out). <code>descendingIterator()</code> goes from the last element to the first.</p>
+<h2 id="s3">1.3 The Collection Classes</h2>
+<div class="tw"><table><thead><tr><th>Class</th><th>Implements</th><th>Structure and order</th></tr></thead><tbody><tr><td><b>ArrayList</b></td><td>List</td><td>Dynamic array; insertion order</td></tr><tr><td><b>LinkedList</b></td><td>List, Deque</td><td>Doubly linked list; insertion order</td></tr><tr><td><b>HashSet</b></td><td>Set</td><td>Hash table; <b>no</b> guaranteed order</td></tr><tr><td><b>LinkedHashSet</b></td><td>Set</td><td>Hash table and linked list; insertion order</td></tr><tr><td><b>TreeSet</b></td><td>NavigableSet</td><td>Balanced tree; sorted order</td></tr><tr><td><b>PriorityQueue</b></td><td>Queue</td><td>Heap; the smallest element is at the head</td></tr><tr><td><b>ArrayDeque</b></td><td>Deque</td><td>Dynamic circular array</td></tr><tr><td><b>EnumSet</b></td><td>Set</td><td>For elements of an enum type</td></tr></tbody></table></div>
+<p>The abstract classes <code>AbstractCollection</code>, <code>AbstractList</code>, <code>AbstractSet</code>, <code>AbstractQueue</code> and <code>AbstractSequentialList</code> contain most of the work and are a starting point for own collections. The collection classes are <b>not synchronized</b>.</p>
+<h3>1.3.1 The ArrayList class</h3>
+<p>An ordinary array has a fixed length. An <b>ArrayList</b> is an array of references that <b>grows</b> when it is needed. Constructors:</p>
+<ul><li><code>ArrayList()</code> makes an empty list;</li><li><code>ArrayList(Collection c)</code> makes a list with the elements of c;</li><li><code>ArrayList(int capacity)</code> sets the initial <b>capacity</b>, the size of the array inside. It grows automatically.</li></ul>
+<figure><svg viewBox="0 0 493.3 130.2" role="img" aria-label="How an ArrayList grows and inserts" font-family="Verdana,DejaVu Sans,sans-serif"><text x="34.2" y="26.1" font-size="6.8" fill="#1d1d1f" font-weight="700">(a) add at the end: the array is full, a larger array is made and the elements are copied</text><path d="M44.3 51.8L70.6 51.8L70.6 35.6L44.3 35.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="55.1" y="46.3" font-size="7" fill="#1d1d1f">A</text><path d="M70.6 51.8L96.9 51.8L96.9 35.6L70.6 35.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="81.4" y="46.3" font-size="7" fill="#1d1d1f">B</text><path d="M96.9 51.8L123.2 51.8L123.2 35.6L96.9 35.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="107.6" y="46.3" font-size="7" fill="#1d1d1f">C</text><path d="M123.2 51.8L149.5 51.8L149.5 35.6L123.2 35.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="133.7" y="46.3" font-size="7" fill="#1d1d1f">D</text><text x="28.6" y="46.4" font-size="6.4" fill="#1d1d1f">old</text><path d="M155.6 43.7L192 43.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M192 43.7L188.3 42.2L188.3 45.3Z" fill="#1f3a5f"/><path d="M198.1 51.8L224.4 51.8L224.4 35.6L198.1 35.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="208.8" y="46.3" font-size="7" fill="#1d1d1f">A</text><path d="M224.4 51.8L250.7 51.8L250.7 35.6L224.4 35.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="235.1" y="46.3" font-size="7" fill="#1d1d1f">B</text><path d="M250.7 51.8L277 51.8L277 35.6L250.7 35.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="261.4" y="46.3" font-size="7" fill="#1d1d1f">C</text><path d="M277 51.8L303.3 51.8L303.3 35.6L277 35.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="287.4" y="46.3" font-size="7" fill="#1d1d1f">D</text><path d="M303.3 51.8L329.6 51.8L329.6 35.6L303.3 35.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="314.2" y="46.3" font-size="7" fill="#1d1d1f">E</text><path d="M329.6 51.8L355.9 51.8L355.9 35.6L329.6 35.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M355.9 51.8L382.2 51.8L382.2 35.6L355.9 35.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="388.2" y="46.4" font-size="6.4" fill="#1d1d1f" font-style="italic">size 5, capacity grows</text><text x="34.2" y="72.7" font-size="6.8" fill="#1d1d1f" font-weight="700">(b) add(1, X): the elements from index 1 on move one place to the right</text><path d="M44.3 100.4L70.6 100.4L70.6 84.2L44.3 84.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="55.1" y="94.8" font-size="7" fill="#1d1d1f">A</text><path d="M70.6 100.4L96.9 100.4L96.9 84.2L70.6 84.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="81.4" y="94.8" font-size="7" fill="#1d1d1f">B</text><path d="M96.9 100.4L123.2 100.4L123.2 84.2L96.9 84.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="107.6" y="94.8" font-size="7" fill="#1d1d1f">C</text><path d="M123.2 100.4L149.5 100.4L149.5 84.2L123.2 84.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="133.7" y="94.8" font-size="7" fill="#1d1d1f">D</text><path d="M155.6 92.3L192 92.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M192 92.3L188.3 90.7L188.3 93.8Z" fill="#1f3a5f"/><path d="M198.1 100.4L224.4 100.4L224.4 84.2L198.1 84.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="208.8" y="94.8" font-size="7" fill="#1d1d1f">A</text><path d="M224.4 100.4L250.7 100.4L250.7 84.2L224.4 84.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="235.1" y="94.8" font-size="7" fill="#1d1d1f">X</text><path d="M250.7 100.4L277 100.4L277 84.2L250.7 84.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="261.4" y="94.8" font-size="7" fill="#1d1d1f">B</text><path d="M277 100.4L303.3 100.4L303.3 84.2L277 84.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="287.7" y="94.8" font-size="7" fill="#1d1d1f">C</text><path d="M303.3 100.4L329.6 100.4L329.6 84.2L303.3 84.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="313.7" y="94.8" font-size="7" fill="#1d1d1f">D</text><path d="M329.6 100.4L355.9 100.4L355.9 84.2L329.6 84.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M355.9 100.4L382.2 100.4L382.2 84.2L355.9 84.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M237.5 79.1L263.8 82.2" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M263.8 82.2L260.4 80.2L260 83.3Z" fill="#c0392b"/><path d="M263.8 79.1L290.1 82.2" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M290.1 82.2L286.6 80.2L286.3 83.3Z" fill="#c0392b"/><path d="M290.1 79.1L316.4 82.2" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M316.4 82.2L312.9 80.2L312.6 83.3Z" fill="#c0392b"/><text x="209.3" y="109.1" font-size="6" fill="#1d1d1f">0</text><text x="235.6" y="109.1" font-size="6" fill="#1d1d1f">1</text><text x="261.9" y="109.1" font-size="6" fill="#1d1d1f">2</text><text x="288.2" y="109.1" font-size="6" fill="#1d1d1f">3</text><text x="314.5" y="109.1" font-size="6" fill="#1d1d1f">4</text><text x="340.8" y="109.1" font-size="6" fill="#1d1d1f">5</text><text x="367.1" y="109.1" font-size="6" fill="#1d1d1f">6</text><text x="175.7" y="109.1" font-size="6" fill="#1d1d1f">index</text></svg><figcaption>Figure 1.2 How an ArrayList grows and inserts</figcaption></figure>
+<p><code>ensureCapacity(n)</code> increases the capacity in one step, before many elements are added; <code>trimToSize()</code> reduces it to the present size.</p>
+<p><b>From a collection to an array.</b> <code>toArray()</code> is used to pass the data to a method that needs an array, to work faster in some operations, or to use older code. <code>toArray()</code> without an argument returns <code>Object[]</code>; <code>list.toArray(new String[0])</code> returns a <code>String[]</code>.</p>
+<p><b>Java program: add, remove, sort and toArray() (laboratory program)</b></p>
+<pre>import java.util.*;
+
+public class ListDemo {
+    public static void main(String[] args) {
+        ArrayList&lt;String&gt; city = new ArrayList&lt;&gt;();
+        city.add("Mysuru"); city.add("Belagavi"); city.add("Udupi");
+        city.add("Hassan"); city.add("Bidar");
+        city.add(1, "Ballari");                      // insert at index 1
+        System.out.println("List    " + city + "  size " + city.size());
+
+        city.remove("Udupi");                        // remove an object
+        city.remove(0);                              // remove by index
+        System.out.println("Removed " + city);
+
+        Collections.sort(city);                      // natural order
+        System.out.println("Sorted  " + city);
+        city.sort(Comparator.reverseOrder());
+        System.out.println("Reverse " + city);
+
+        String[] a = city.toArray(new String[0]);    // collection to array
+        int letters = 0;
+        for (String s : a) letters += s.length();
+        System.out.println("Array   " + a.length + " elements, " + letters + " letters");
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>List    [Mysuru, Ballari, Belagavi, Udupi, Hassan, Bidar]  size 6
+Removed [Ballari, Belagavi, Hassan, Bidar]
+Sorted  [Ballari, Belagavi, Bidar, Hassan]
+Reverse [Hassan, Bidar, Belagavi, Ballari]
+Array   4 elements, 26 letters</pre>
+<h3>1.3.2 The LinkedList class</h3>
+<p>A <b>LinkedList</b> consists of nodes. Each node has the data, a reference to the next node and a reference to the previous node.</p>
+<figure><svg viewBox="0 0 493.3 140.3" role="img" aria-label="Inserting 30 into a doubly linked list" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M57.5 56.9L71.7 56.9L71.7 38.7L57.5 38.7Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M71.7 56.9L98 56.9L98 38.7L71.7 38.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="79.7" y="50.4" font-size="7.2" fill="#1d1d1f" font-weight="700">10</text><path d="M98 56.9L112.1 56.9L112.1 38.7L98 38.7Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M178.9 56.9L193 56.9L193 38.7L178.9 38.7Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M193 56.9L219.3 56.9L219.3 38.7L193 38.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="201.1" y="50.4" font-size="7.2" fill="#1d1d1f" font-weight="700">20</text><path d="M219.3 56.9L233.5 56.9L233.5 38.7L219.3 38.7Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M381.2 56.9L395.3 56.9L395.3 38.7L381.2 38.7Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M395.3 56.9L421.6 56.9L421.6 38.7L395.3 38.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="403.4" y="50.4" font-size="7.2" fill="#1d1d1f" font-weight="700">40</text><path d="M421.6 56.9L435.8 56.9L435.8 38.7L421.6 38.7Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M280 103.4L294.2 103.4L294.2 85.2L280 85.2Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M294.2 103.4L320.5 103.4L320.5 85.2L294.2 85.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="302.2" y="96.9" font-size="7.2" fill="#1d1d1f" font-weight="700">30</text><path d="M320.5 103.4L334.6 103.4L334.6 85.2L320.5 85.2Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><path d="M105 43.7L178.9 43.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M178.9 43.7L175.2 42.2L175.2 45.3Z" fill="#1f3a5f"/><path d="M185.9 51.8L112.1 51.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M112.1 51.8L115.8 53.4L115.8 50.3Z" fill="#1f3a5f"/><text x="138.6" y="39.3" font-size="6.2" fill="#1d1d1f">next</text><text x="132.2" y="62.6" font-size="6.2" fill="#1d1d1f">previous</text><path d="M226.4 43.7L381.2 43.7" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M388.2 51.8L233.5 51.8" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="276.9" y="39.3" font-size="6.2" fill="#1d1d1f" font-style="italic">old links (removed)</text><path d="M228.4 55.9L280 90.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M280 90.3L277.8 86.9L276.1 89.5Z" fill="#c0392b"/><path d="M329.6 90.3L382.2 56.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M382.2 56.9L378.2 57.5L379.9 60.2Z" fill="#c0392b"/><path d="M285.1 98.4L206.2 98.4L206.2 66" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M206.2 64L206.2 57.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M206.2 57.9L204.6 61.6L207.7 61.6Z" fill="#c0392b"/><path d="M329.6 98.4L408.5 98.4L408.5 66" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M408.5 64L408.5 57.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M408.5 57.9L406.9 61.6L410 61.6Z" fill="#c0392b"/><text x="57" y="26.1" font-size="6.6" fill="#1d1d1f" font-weight="700">first</text><path d="M64.6 28.6L76.7 36.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M76.7 36.7L74.5 33.3L72.8 35.9Z" fill="#1f3a5f"/><text x="421.9" y="26.1" font-size="6.6" fill="#1d1d1f" font-weight="700">last</text><path d="M428.7 28.6L416.6 36.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M416.6 36.7L420.5 35.9L418.8 33.3Z" fill="#1f3a5f"/><text x="251.4" y="119.2" font-size="6.6" fill="#1d1d1f" font-style="italic">only four references change (red)</text></svg><figcaption>Figure 1.3 Inserting 30 into a doubly linked list</figcaption></figure>
+<p>Inserting or removing at the ends, or at the position of an iterator, is fast, because only references are changed. But <code>get(i)</code> is slow: the list must be followed node by node.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>ArrayList</th><th>LinkedList</th></tr></thead><tbody><tr><td>Structure</td><td>Dynamic array</td><td>Doubly linked nodes</td></tr><tr><td><code>get(i)</code>, <code>set(i)</code></td><td>Fast: O(1)</td><td>Slow: O(n)</td></tr><tr><td>Insert or remove at the front</td><td>Slow: all elements move, O(n)</td><td>Fast: O(1)</td></tr><tr><td>Add at the end</td><td>Fast (O(1) on average)</td><td>Fast: O(1)</td></tr><tr><td>Memory</td><td>Little</td><td>More: two references for each element</td></tr><tr><td>Also used as</td><td>List only</td><td>List, queue, stack</td></tr></tbody></table></div>
+<h3>1.3.3 HashSet and LinkedHashSet</h3>
+<p>A <b>HashSet</b> uses a <b>hash table</b>. The method <code>hashCode()</code> of the element gives a number, and this number selects the <b>bucket</b> in which the element is stored. So <code>add()</code>, <code>contains()</code>, <code>remove()</code> and <code>size()</code> take about the <b>same time even for large sets</b>.</p>
+<figure><svg viewBox="0 0 493.3 174.6" role="img" aria-label="A hash table with 8 buckets: elements of the same bucket are linked" font-family="Verdana,DejaVu Sans,sans-serif"><text x="61.2" y="26.1" font-size="6.8" fill="#1d1d1f" font-weight="700">element</text><text x="132" y="26.1" font-size="6.8" fill="#1d1d1f" font-weight="700">hash code gives the bucket</text><text x="280.3" y="26.1" font-size="6.8" fill="#1d1d1f" font-weight="700">bucket</text><text x="376.8" y="26.1" font-size="6.8" fill="#1d1d1f" font-weight="700">elements</text><path d="M278 47.3L308.3 47.3L308.3 32.1L278 32.1Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="291" y="42.1" font-size="6.8" fill="#1d1d1f">0</text><path d="M278 62.4L308.3 62.4L308.3 47.3L278 47.3Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="291" y="57.3" font-size="6.8" fill="#1d1d1f">1</text><path d="M278 77.6L308.3 77.6L308.3 62.4L278 62.4Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="291" y="72.5" font-size="6.8" fill="#1d1d1f">2</text><path d="M278 92.8L308.3 92.8L308.3 77.6L278 77.6Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="291" y="87.6" font-size="6.8" fill="#1d1d1f">3</text><path d="M278 108L308.3 108L308.3 92.8L278 92.8Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="291" y="102.8" font-size="6.8" fill="#1d1d1f">4</text><path d="M278 123.1L308.3 123.1L308.3 108L278 108Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="291" y="118" font-size="6.8" fill="#1d1d1f">5</text><path d="M278 138.3L308.3 138.3L308.3 123.1L278 123.1Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="291" y="133.2" font-size="6.8" fill="#1d1d1f">6</text><path d="M278 153.5L308.3 153.5L308.3 138.3L278 138.3Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="291" y="148.3" font-size="6.8" fill="#1d1d1f">7</text><path d="M54.5 55.9L99 55.9L99 39.7L54.5 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="69.7" y="50.4" font-size="7.2" fill="#1d1d1f" font-weight="700">cap</text><path d="M101 47.8L275 85.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M275 85.2L271.7 82.9L271 86Z" fill="#1f3a5f"/><path d="M54.5 78.1L99 78.1L99 61.9L54.5 61.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="69.2" y="72.7" font-size="7.2" fill="#1d1d1f" font-weight="700">pen</text><path d="M101 70L275 39.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M275 39.7L271.1 38.8L271.6 41.9Z" fill="#1f3a5f"/><path d="M54.5 100.4L99 100.4L99 84.2L54.5 84.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="68" y="94.9" font-size="7.2" fill="#1d1d1f" font-weight="700">map</text><path d="M101 92.3L275 115.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M275 115.6L271.5 113.5L271.1 116.6Z" fill="#1f3a5f"/><path d="M54.5 122.6L99 122.6L99 106.4L54.5 106.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="69.5" y="117.2" font-size="7.2" fill="#1d1d1f" font-weight="700">cup</text><path d="M101 114.5L275 145.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M275 145.9L271.6 143.7L271.1 146.8Z" fill="#1f3a5f"/><path d="M54.5 144.9L99 144.9L99 128.7L54.5 128.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="70.5" y="139.4" font-size="7.2" fill="#1d1d1f" font-weight="700">ink</text><path d="M101 136.8L275 145.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M275 145.9L271.4 144.1L271.2 147.3Z" fill="#1f3a5f"/><path d="M308.3 85.2L330.6 85.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M330.6 85.2L326.9 83.6L326.9 86.8Z" fill="#1f3a5f"/><path d="M330.6 91.8L367 91.8L367 78.6L330.6 78.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="342.9" y="87.6" font-size="6.8" fill="#1d1d1f">cap</text><path d="M308.3 39.7L330.6 39.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M330.6 39.7L326.9 38.1L326.9 41.2Z" fill="#1f3a5f"/><path d="M330.6 46.3L367 46.3L367 33.1L330.6 33.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="342.5" y="42.1" font-size="6.8" fill="#1d1d1f">pen</text><path d="M308.3 115.6L330.6 115.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M330.6 115.6L326.9 114L326.9 117.1Z" fill="#1f3a5f"/><path d="M330.6 122.1L367 122.1L367 109L330.6 109Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="341.3" y="118" font-size="6.8" fill="#1d1d1f">map</text><path d="M308.3 145.9L330.6 145.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M330.6 145.9L326.9 144.3L326.9 147.5Z" fill="#1f3a5f"/><path d="M330.6 152.5L367 152.5L367 139.3L330.6 139.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="342.8" y="148.3" font-size="6.8" fill="#1d1d1f">cup</text><path d="M367 145.9L389.3 145.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M389.3 145.9L385.6 144.3L385.6 147.5Z" fill="#1f3a5f"/><path d="M389.3 152.5L425.7 152.5L425.7 139.3L389.3 139.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="402.4" y="148.3" font-size="6.8" fill="#1d1d1f">ink</text></svg><figcaption>Figure 1.4 A hash table with 8 buckets: elements of the same bucket are linked</figcaption></figure>
+<ul><li><b>Capacity:</b> the number of buckets (default 16).</li><li><b>Fill ratio (load factor):</b> between 0.0 and 1.0 (default <b>0.75</b>). If the number of elements is greater than capacity × fill ratio, the table is enlarged.</li></ul>
+<div class="bx tip"><p class="bt">Example 2 (enlarging a hash set)</p><p>A HashSet is made with the default values. After how many elements is it enlarged for the first time? What is the limit when the capacity is 64?</p><p>16 × 0.75 = <b>12</b>, so it is enlarged when the 13th element is added. For 64 buckets: 64 × 0.75 = <b>48</b>.</p></div>
+<p>A HashSet does not keep any order. A <b>LinkedHashSet</b> also links its entries in a list, so an iterator returns the elements in the order in which they were <b>inserted</b>.</p>
+<h3>1.3.4 The TreeSet class</h3>
+<p>A <b>TreeSet</b> stores its elements in a balanced <b>search tree</b> in <b>ascending order</b>. Access is quite fast: O(log n). It is a good choice for large sorted data that must be found quickly.</p>
+<figure><svg viewBox="0 0 493.3 138.9" role="img" aria-label="A TreeSet is stored as a search tree" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M235.3 36.5L177 58.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M258 36.5L316.2 58.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M156.2 70.1L134.8 87.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M175.2 70.1L196.7 87.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M337.1 70.1L358.5 87.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="246.6" cy="32.2" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="241.4" y="34.8" font-size="7.4" fill="#1d1d1f" font-weight="700">40</text><circle cx="165.7" cy="62.6" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="160.5" y="65.2" font-size="7.4" fill="#1d1d1f" font-weight="700">25</text><circle cx="327.6" cy="62.6" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="322.3" y="65.2" font-size="7.4" fill="#1d1d1f" font-weight="700">55</text><circle cx="125.3" cy="94.9" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="120" y="97.5" font-size="7.4" fill="#1d1d1f" font-weight="700">10</text><circle cx="206.2" cy="94.9" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="200.9" y="97.5" font-size="7.4" fill="#1d1d1f" font-weight="700">30</text><circle cx="368" cy="94.9" r="12.1" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="362.8" y="97.5" font-size="7.4" fill="#1d1d1f" font-weight="700">70</text><text x="34.2" y="34.8" font-size="6.6" fill="#1d1d1f" font-style="italic">smaller: left</text><text x="418.8" y="34.8" font-size="6.6" fill="#1d1d1f" font-style="italic">larger: right</text><text x="161.4" y="117.8" font-size="6.8" fill="#1d1d1f">in order (left, node, right): 10, 25, 30, 40, 55, 70</text></svg><figcaption>Figure 1.5 A TreeSet is stored as a search tree</figcaption></figure>
+<p>The elements must be <b>comparable</b> (the class implements <code>Comparable</code>, as String and Integer do), or a comparator must be given to the constructor: <code>TreeSet(Comparator c)</code>.</p>
+<h3>1.3.5 PriorityQueue, ArrayDeque and EnumSet</h3>
+<ul><li><b>PriorityQueue:</b> the head is always the element with the highest priority; without a comparator this is the <b>smallest</b> element. The elements must be taken with <code>poll()</code>; an iterator does <b>not</b> give them in sorted order.</li><li><b>ArrayDeque:</b> a dynamic array for both ends, without a capacity limit. It is the recommended class for a <b>stack</b> or a queue. <code>null</code> is not allowed.</li><li><b>EnumSet:</b> a very compact set for enum constants. It has no constructors, only methods such as <code>EnumSet.of(...)</code>, <code>allOf(...)</code>, <code>noneOf(...)</code>, <code>range(...)</code>.</li></ul>
+<p><b>Java program: sets, queues and stacks</b></p>
+<pre>import java.util.*;
+
+public class SetQueueDemo {
+    public static void main(String[] args) {
+        String[] in = {"pen", "ink", "map", "pen", "cap", "ink", "box"};
+        List&lt;String&gt; data = Arrays.asList(in);
+
+        System.out.println("HashSet       size " + new HashSet&lt;&gt;(data).size());
+        System.out.println("LinkedHashSet " + new LinkedHashSet&lt;&gt;(data));
+        TreeSet&lt;String&gt; t = new TreeSet&lt;&gt;(data);
+        System.out.println("TreeSet       " + t);
+        System.out.println("  first " + t.first() + ", ceiling(d) " + t.ceiling("d")
+                + ", headSet(ink) " + t.headSet("ink"));
+
+        LinkedList&lt;Integer&gt; list = new LinkedList&lt;&gt;(List.of(20, 30, 40));
+        list.addFirst(10); list.addLast(50); list.removeFirst();
+        System.out.println("LinkedList    " + list);
+
+        PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;(List.of(42, 7, 19, 3));
+        System.out.print("PriorityQueue ");
+        while (!pq.isEmpty()) System.out.print(pq.poll() + " ");
+
+        ArrayDeque&lt;String&gt; stack = new ArrayDeque&lt;&gt;();
+        for (String s : new String[]{"A", "B", "C"}) stack.push(s);
+        System.out.print("\nArrayDeque    ");
+        while (!stack.isEmpty()) System.out.print(stack.pop() + " ");
+        System.out.println();
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>HashSet       size 5
+LinkedHashSet [pen, ink, map, cap, box]
+TreeSet       [box, cap, ink, map, pen]
+  first box, ceiling(d) ink, headSet(ink) [box, cap]
+LinkedList    [20, 30, 40, 50]
+PriorityQueue 3 7 19 42
+ArrayDeque    C B A</pre>
+<h2 id="s4">1.4 Accessing a Collection via an Iterator</h2>
+<p>An <b>iterator</b> is an object that goes through a collection and returns the elements one by one. Every collection has a method <b><code>iterator()</code></b>.</p>
+<div class="tw"><table><thead><tr><th>Iterator</th><th>ListIterator (only for lists)</th></tr></thead><tbody><tr><td><code>boolean hasNext()</code></td><td>also <code>boolean hasPrevious()</code></td></tr><tr><td><code>E next()</code></td><td>also <code>E previous()</code></td></tr><tr><td><code>void remove()</code></td><td><code>void remove()</code></td></tr><tr><td><code>void forEachRemaining(Consumer c)</code></td><td><code>void add(E obj)</code>, <code>void set(E obj)</code></td></tr><tr><td>One direction</td><td>Both directions; <code>nextIndex()</code>, <code>previousIndex()</code></td></tr></tbody></table></div>
+<p><b>Three steps:</b></p>
+<ol><li>Get an iterator to the start of the collection with <code>iterator()</code>.</li><li>Make a loop that runs as long as <code>hasNext()</code> returns true.</li><li>In the loop, get each element with <code>next()</code>.</li></ol>
+<figure><svg viewBox="0 0 493.3 126.1" role="img" aria-label="The cursor of an iterator stands between the elements" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M105 76.1L155.6 76.1L155.6 55.9L105 55.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="127.2" y="68.9" font-size="8" fill="#1d1d1f" font-weight="700">A</text><path d="M155.6 76.1L206.2 76.1L206.2 55.9L155.6 55.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="177.8" y="68.9" font-size="8" fill="#1d1d1f" font-weight="700">B</text><path d="M206.2 76.1L256.8 76.1L256.8 55.9L206.2 55.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="228.6" y="68.9" font-size="8" fill="#1d1d1f" font-weight="700">C</text><path d="M256.8 76.1L307.3 76.1L307.3 55.9L256.8 55.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="278.7" y="68.9" font-size="8" fill="#1d1d1f" font-weight="700">D</text><path d="M105 80.2L105 49.8" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="103" y="90.9" font-size="6.4" fill="#1d1d1f">0</text><path d="M155.6 80.2L155.6 49.8" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="153.6" y="90.9" font-size="6.4" fill="#1d1d1f">1</text><path d="M206.2 80.2L206.2 49.8" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="204.1" y="90.9" font-size="6.4" fill="#1d1d1f">2</text><path d="M256.8 80.2L256.8 49.8" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="254.7" y="90.9" font-size="6.4" fill="#1d1d1f">3</text><path d="M307.3 80.2L307.3 49.8" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="305.3" y="90.9" font-size="6.4" fill="#1d1d1f">4</text><path d="M105 29.6L105 47.8" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M105 47.8L106.6 44.1L103.5 44.1Z" fill="#c0392b"/><text x="97.3" y="26.1" font-size="6.6" fill="#1d1d1f">start</text><path d="M155.6 29.6L155.6 47.8" fill="none" stroke="#c8901a" stroke-width="1.3"/><path d="M155.6 47.8L157.2 44.1L154 44.1Z" fill="#c8901a"/><text x="136.3" y="26.1" font-size="6.6" fill="#1d1d1f">after next()</text><path d="M307.3 29.6L307.3 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M307.3 47.8L308.9 44.1L305.8 44.1Z" fill="#1f3a5f"/><text x="269.4" y="26.1" font-size="6.6" fill="#1d1d1f">end: hasNext() is false</text><path d="M165.7 102.4L206.2 102.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M206.2 102.4L202.5 100.8L202.5 104Z" fill="#1f3a5f"/><text x="210.2" y="105" font-size="6.6" fill="#1d1d1f">next() goes over one element and returns it</text></svg><figcaption>Figure 1.6 The cursor of an iterator stands between the elements</figcaption></figure>
+<ul><li><code>next()</code> without a further element throws a <b>NoSuchElementException</b>.</li><li><code>remove()</code> removes the element that was returned last. A call without a <code>next()</code> before it throws an <b>IllegalStateException</b>.</li><li>If the collection itself is changed during the loop, for example with <code>list.remove(x)</code>, the iterator throws a <b>ConcurrentModificationException</b>. So elements are removed with the iterator, or with <code>removeIf()</code>.</li></ul>
+<p><b>The for-each loop</b> is shorter: <code>for (int x : list) sum += x;</code>. It is enough if the elements are only read, in the forward direction. It cannot remove elements or go backwards.</p>
+<p><b>Spliterators</b> were added in JDK 8. They can also <b>split</b> the elements into parts for parallel processing (<code>trySplit()</code>). The method <b><code>tryAdvance(action)</code></b> joins <code>hasNext()</code> and <code>next()</code>: it performs the action on the next element and returns false if there is none. <code>forEachRemaining(action)</code> handles all the remaining elements.</p>
+<p><b>Java program: Iterator, ListIterator and Spliterator</b></p>
+<pre>import java.util.*;
+
+public class IterDemo {
+    public static void main(String[] args) {
+        ArrayList&lt;Integer&gt; m = new ArrayList&lt;&gt;(List.of(35, 72, 18, 90, 44));
+
+        Iterator&lt;Integer&gt; it = m.iterator();
+        while (it.hasNext())
+            if (it.next() &lt; 40) it.remove();         // safe removal
+        System.out.println("After Iterator " + m);
+
+        ListIterator&lt;Integer&gt; li = m.listIterator();
+        while (li.hasNext()) li.set(li.next() + 5);  // change the elements
+        System.out.print("Backwards ");
+        while (li.hasPrevious()) System.out.print(li.previous() + " ");
+
+        System.out.print("\nfor-each  ");
+        for (int x : m) System.out.print(x + " ");
+
+        System.out.print("\nSpliterator ");
+        Spliterator&lt;Integer&gt; sp = m.spliterator();
+        while (sp.tryAdvance(x -&gt; System.out.print(x + " ")));
+
+        try {
+            for (Integer x : m) if (x == 77) m.remove(x);
+        } catch (ConcurrentModificationException e) {
+            System.out.println("\nRemoval inside for-each: " + e.getClass().getSimpleName());
+        }
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>After Iterator [72, 90, 44]
+Backwards 49 95 77
+for-each  77 95 49
+Spliterator 77 95 49
+Removal inside for-each: ConcurrentModificationException</pre>
+<h2 id="s5">1.5 Storing User-Defined Classes in Collections</h2>
+<p>Collections can store objects of any class, including your own. The following points are important:</p>
+<ul><li><b><code>toString()</code></b> should be overridden, so that the objects can be printed.</li><li>For <b>HashSet</b> and as a key of a <b>HashMap</b>, both <b><code>equals()</code></b> and <b><code>hashCode()</code></b> must be overridden. <b>Equal objects must have equal hash codes.</b> Otherwise two equal students would be stored twice.</li><li>For <b>TreeSet</b>, <b>TreeMap</b> and sorting, the class must implement <b><code>Comparable</code></b>, or a <b>Comparator</b> must be given.</li></ul>
+<p><b>Java program: student objects in a LinkedList and a HashSet (laboratory program)</b></p>
+<pre>import java.util.*;
+
+class Student {
+    private final String usn, name;
+    private final double cgpa;
+    Student(String usn, String name, double cgpa) {
+        this.usn = usn; this.name = name; this.cgpa = cgpa;
+    }
+    String getName() { return name; }
+    double getCgpa() { return cgpa; }
+    @Override public boolean equals(Object o) {
+        return o instanceof Student s &amp;&amp; usn.equals(s.usn);
+    }
+    @Override public int hashCode() { return usn.hashCode(); }
+    @Override public String toString() { return usn + " " + name + " " + cgpa; }
+}
+
+public class StudentDemo {
+    public static void main(String[] args) {
+        LinkedList&lt;Student&gt; list = new LinkedList&lt;&gt;();
+        list.add(new Student("IS07", "Meena", 8.4));
+        list.add(new Student("IS02", "Arjun", 9.1));
+        list.add(new Student("IS11", "Farha", 8.4));
+        list.sort(Comparator.comparingDouble(Student::getCgpa).reversed()
+                            .thenComparing(Student::getName));
+        for (Student s : list) System.out.println(s);
+
+        Set&lt;Student&gt; set = new HashSet&lt;&gt;(list);
+        System.out.println("Duplicate added? " + set.add(new Student("IS07", "Meena", 8.4)));
+        System.out.println("Contains IS11?   " + set.contains(new Student("IS11", "", 0)));
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>IS02 Arjun 9.1
+IS11 Farha 8.4
+IS07 Meena 8.4
+Duplicate added? false
+Contains IS11?   true</pre>
+<p>The second student IS07 is a different object, but <code>equals()</code> returns true, so the set refuses it.</p>
+<h2 id="s6">1.6 The RandomAccess Interface</h2>
+<p><b>RandomAccess</b> contains <b>no methods</b>: it is a <b>marker interface</b>. A collection that implements it signals that it supports <b>efficient random access</b> to its elements by index. <code>ArrayList</code> and the legacy class <code>Vector</code> implement it; <code>LinkedList</code> does not.</p>
+<p>A program can test it at run time and choose the better method:</p>
+<pre>if (list instanceof RandomAccess)
+    for (int i = 0; i &lt; list.size(); i++) use(list.get(i));
+else
+    for (Object x : list) use(x);          // iterator: no search from the start</pre>
+<p>The following program shows the difference. It counts the steps that a linked list needs to reach every index, always from the nearer end.</p>
+<pre>import java.util.*;
+
+public class Cost {
+    // counts the steps that a linked list needs to reach an index (from the nearer end)
+    static long steps(int n) {
+        long s = 0;
+        for (int i = 0; i &lt; n; i++) s += Math.min(i, n - 1 - i);
+        return s;
+    }
+    public static void main(String[] args) {
+        System.out.println("     n   ArrayList get(i)   LinkedList get(i): steps for all elements");
+        for (int n : new int[]{100, 1000, 10000})
+            System.out.printf("%6d %18d %18d%n", n, n, steps(n));
+        List&lt;Integer&gt; a = new ArrayList&lt;&gt;(), b = new LinkedList&lt;&gt;();
+        System.out.println("ArrayList is RandomAccess? " + (a instanceof RandomAccess));
+        System.out.println("LinkedList is RandomAccess? " + (b instanceof RandomAccess));
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>     n   ArrayList get(i)   LinkedList get(i): steps for all elements
+   100                100               2450
+  1000               1000             249500
+ 10000              10000           24995000
+ArrayList is RandomAccess? true
+LinkedList is RandomAccess? false</pre>
+<h2 id="s7">1.7 Working with Maps</h2>
+<p>A <b>map</b> stores associations between <b>keys</b> and <b>values</b>. Both are objects. The <b>keys must be unique</b>; values may be repeated. With a key you can find its value.</p>
+<p>Maps do <b>not</b> implement <code>Iterable</code>, so a for-each loop cannot run over a map directly. But a map gives <b>collection views</b>, which can be used in a loop: <code>entrySet()</code>, <code>keySet()</code> and <code>values()</code>.</p>
+<h3>1.7.1 The map interfaces</h3>
+<figure><svg viewBox="0 0 493.3 153.4" role="img" aria-label="Map interfaces and classes; entries of a map" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M132.3 38.3L199.1 38.3L199.1 20.1L132.3 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="157.8" y="31.6" font-size="6.8" fill="#1d1d1f" font-weight="700">Map</text><path d="M165.7 38.3L165.7 47.4" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M74.7 47.4L256.8 47.4" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M74.7 47.4L74.7 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M256.8 47.4L256.8 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M41.3 71.7L108.1 71.7L108.1 55.5L41.3 55.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="60.1" y="65.9" font-size="6.4" fill="#1d1d1f">HashMap</text><path d="M74.7 71.7L74.7 85.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M38.3 102L111.1 102L111.1 85.8L38.3 85.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="49.6" y="96.2" font-size="6.4" fill="#1d1d1f">LinkedHashMap</text><path d="M223.4 72.7L290.1 72.7L290.1 54.5L223.4 54.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="236.3" y="66" font-size="6.8" fill="#1d1d1f" font-weight="700">SortedMap</text><path d="M256.8 72.7L256.8 84.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M218.3 103L295.2 103L295.2 84.8L218.3 84.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="229.9" y="96.3" font-size="6.8" fill="#1d1d1f" font-weight="700">NavigableMap</text><path d="M256.8 103L256.8 116.2" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M223.4 132.3L290.1 132.3L290.1 116.2L223.4 116.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="243" y="126.6" font-size="6.4" fill="#1d1d1f">TreeMap</text><path d="M344.8 63.1L391.3 63.1L391.3 47.9L344.8 47.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="359.9" y="57.9" font-size="6.8" fill="#1d1d1f">IS02</text><path d="M392.3 55.5L414.5 55.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M414.5 55.5L410.9 53.9L410.9 57Z" fill="#1f3a5f"/><path d="M415.6 63.1L462.1 63.1L462.1 47.9L415.6 47.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="429.6" y="57.9" font-size="6.8" fill="#1d1d1f">Arjun</text><path d="M344.8 83.3L391.3 83.3L391.3 68.1L344.8 68.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="359.9" y="78.1" font-size="6.8" fill="#1d1d1f">IS07</text><path d="M392.3 75.7L414.5 75.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M414.5 75.7L410.9 74.1L410.9 77.3Z" fill="#1f3a5f"/><path d="M415.6 83.3L462.1 83.3L462.1 68.1L415.6 68.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="427.7" y="78.1" font-size="6.8" fill="#1d1d1f">Meena</text><path d="M344.8 103.5L391.3 103.5L391.3 88.3L344.8 88.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="359.9" y="98.4" font-size="6.8" fill="#1d1d1f">IS11</text><path d="M392.3 95.9L414.5 95.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M414.5 95.9L410.9 94.4L410.9 97.5Z" fill="#1f3a5f"/><path d="M415.6 103.5L462.1 103.5L462.1 88.3L415.6 88.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="429.2" y="98.4" font-size="6.8" fill="#1d1d1f">Farha</text><text x="343.3" y="35.8" font-size="6.8" fill="#1d1d1f" font-weight="700">key (unique)</text><text x="428.5" y="35.8" font-size="6.8" fill="#1d1d1f" font-weight="700">value</text><text x="363.7" y="118.8" font-size="6.6" fill="#1d1d1f" font-style="italic">each line is a Map.Entry</text></svg><figcaption>Figure 1.7 Map interfaces and classes; entries of a map</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Interface</th><th>Description</th></tr></thead><tbody><tr><td><b>Map</b></td><td>Maps unique keys to values</td></tr><tr><td><b>Map.Entry</b></td><td>One entry (key and value); an inner interface of Map</td></tr><tr><td><b>SortedMap</b></td><td>The entries are in ascending order of the keys</td></tr><tr><td><b>NavigableMap</b></td><td>Finds the entries with the closest keys</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Method of Map</th><th>Use</th></tr></thead><tbody><tr><td><code>V put(K k, V v)</code></td><td>Stores the entry; returns the old value of the key, or null</td></tr><tr><td><code>V get(Object k)</code></td><td>Returns the value, or <b>null</b> if the key is not found</td></tr><tr><td><code>V getOrDefault(Object k, V d)</code></td><td>Returns the value, or d if the key is not found</td></tr><tr><td><code>boolean containsKey(k)</code>, <code>containsValue(v)</code></td><td>Is the key or the value there?</td></tr><tr><td><code>V remove(Object k)</code></td><td>Removes the entry</td></tr><tr><td><code>V putIfAbsent(K k, V v)</code></td><td>Stores the entry only if the key is not there</td></tr><tr><td><code>V merge(K k, V v, BiFunction f)</code></td><td>Stores v, or joins it with the old value</td></tr><tr><td><code>Set&lt;Map.Entry&lt;K,V&gt;&gt; entrySet()</code></td><td>The set of all entries</td></tr><tr><td><code>Set&lt;K&gt; keySet()</code>, <code>Collection&lt;V&gt; values()</code></td><td>The keys; the values</td></tr><tr><td><code>int size()</code>, <code>boolean isEmpty()</code>, <code>void clear()</code></td><td>As in Collection</td></tr></tbody></table></div>
+<p><b>SortedMap:</b> <code>firstKey()</code>, <code>lastKey()</code>, <code>headMap(end)</code>, <code>tailMap(start)</code>, <code>subMap(start, end)</code>. <b>NavigableMap:</b> <code>lowerKey</code>, <code>floorKey</code>, <code>ceilingKey</code>, <code>higherKey</code>, the same methods with <code>Entry</code>, and <code>pollFirstEntry()</code>. <b>Map.Entry:</b> <code>getKey()</code>, <code>getValue()</code>, <code>setValue(v)</code>.</p>
+<h3>1.7.2 The map classes</h3>
+<div class="tw"><table><thead><tr><th>Class</th><th>Structure and order</th></tr></thead><tbody><tr><td><b>HashMap</b></td><td>Hash table; no guaranteed order; one null key is allowed; get and put take constant time</td></tr><tr><td><b>TreeMap</b></td><td>Tree; sorted by key; O(log n)</td></tr><tr><td><b>LinkedHashMap</b></td><td>Hash table with a linked list; insertion order, or order of <b>last access</b></td></tr><tr><td><b>EnumMap</b></td><td>For keys of an enum type</td></tr><tr><td><b>WeakHashMap</b></td><td>An entry can be removed by the garbage collector if its key is no longer used elsewhere</td></tr><tr><td><b>IdentityHashMap</b></td><td>Compares the keys with == instead of equals()</td></tr></tbody></table></div>
+<p>If the third argument of the constructor <code>LinkedHashMap(capacity, fillRatio, true)</code> is <b>true</b>, the entries are in the order of the last access. The method <b><code>removeEldestEntry()</code></b> is called after each insertion; if it returns true, the oldest entry is removed. This makes a simple cache.</p>
+<p><b>Java program: counting words, sorted map and a small cache</b></p>
+<pre>import java.util.*;
+
+public class MapDemo {
+    public static void main(String[] args) {
+        String text = "to be or not to be that is the question";
+        Map&lt;String, Integer&gt; count = new HashMap&lt;&gt;();
+        for (String w : text.split(" ")) count.merge(w, 1, Integer::sum);
+        System.out.println("to = " + count.get("to") + ", java = " + count.get("java")
+                + ", default " + count.getOrDefault("java", 0));
+
+        TreeMap&lt;String, Integer&gt; t = new TreeMap&lt;&gt;(count);      // sorted by key
+        for (Map.Entry&lt;String, Integer&gt; e : t.entrySet())
+            System.out.print(e.getKey() + ":" + e.getValue() + " ");
+        System.out.println("\nfirst " + t.firstKey() + ", last " + t.lastKey()
+                + ", headMap(is) " + t.headMap("is"));
+
+        // access order: a small cache that forgets the least recently used entry
+        Map&lt;String, Integer&gt; lru = new LinkedHashMap&lt;&gt;(8, 0.75f, true) {
+            private static final long serialVersionUID = 1L;
+            @Override protected boolean removeEldestEntry(Map.Entry&lt;String, Integer&gt; e) {
+                return size() &gt; 3;
+            }
+        };
+        lru.put("A", 1); lru.put("B", 2); lru.put("C", 3);
+        lru.get("A"); lru.put("D", 4);
+        System.out.println("LRU cache " + lru.keySet());
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>to = 2, java = null, default 0
+be:2 is:1 not:1 or:1 question:1 that:1 the:1 to:2
+first be, last to, headMap(is) {be=2}
+LRU cache [C, A, D]</pre>
+<h2 id="s8">1.8 Comparators</h2>
+<p><code>TreeSet</code>, <code>TreeMap</code> and the sorting methods use the <b>natural order</b> (A before B, 1 before 2). A <b>Comparator</b> defines another order. It is a generic functional interface with the method:</p>
+<p><b>int compare(T a, T b)</b></p>
+<div class="tw"><table><thead><tr><th>Result</th><th>Meaning</th></tr></thead><tbody><tr><td><b>Negative</b></td><td>a comes before b</td></tr><tr><td><b>0</b></td><td>a and b are equal in this order</td></tr><tr><td><b>Positive</b></td><td>a comes after b</td></tr></tbody></table></div>
+<p>Useful methods since JDK 8: <code>reversed()</code>, <code>Comparator.reverseOrder()</code>, <code>Comparator.naturalOrder()</code>, <code>Comparator.comparing(key)</code>, <code>comparingInt</code>, <code>comparingDouble</code>, <code>thenComparing(...)</code> (second criterion if the first gives 0), <code>nullsFirst</code>, <code>nullsLast</code>. A comparator can be a class or a <b>lambda expression</b>, for example <code>(a, b) -&gt; b.compareTo(a)</code>.</p>
+<div class="tw"><table><thead><tr><th>Comparable</th><th>Comparator</th></tr></thead><tbody><tr><td><code>int compareTo(T o)</code></td><td><code>int compare(T a, T b)</code></td></tr><tr><td>Package java.lang</td><td>Package java.util</td></tr><tr><td>Written <b>inside</b> the class of the objects</td><td>Written in a <b>separate</b> class or as a lambda</td></tr><tr><td>One natural order</td><td>Any number of orders</td></tr><tr><td><code>Collections.sort(list)</code></td><td><code>Collections.sort(list, comparator)</code></td></tr></tbody></table></div>
+<p><b>Java program: random multiples of 2 and 5, sorted by the tens place (laboratory program)</b></p>
+<pre>import java.util.*;
+
+public class TensDemo {
+    static class TensComparator implements Comparator&lt;Integer&gt; {
+        @Override public int compare(Integer a, Integer b) {
+            return Integer.compare(a / 10 % 10, b / 10 % 10);
+        }
+    }
+    public static void main(String[] args) {
+        int low = 100, high = 999;
+        Random r = new Random(1);                   // fixed seed: same numbers each time
+        List&lt;Integer&gt; list = new ArrayList&lt;&gt;();
+        while (list.size() &lt; 8) {
+            int n = low + r.nextInt(high - low + 1);
+            if (n % 2 == 0 &amp;&amp; n % 5 == 0) list.add(n);
+        }
+        System.out.println("Numbers       " + list);
+        list.sort(new TensComparator());
+        System.out.println("By tens place " + list);
+        list.sort((a, b) -&gt; {                        // tens place, then the value
+            int c = Integer.compare(a / 10 % 10, b / 10 % 10);
+            return c != 0 ? c : a.compareTo(b);
+        });
+        System.out.println("Then by value " + list);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Numbers       [410, 400, 520, 960, 220, 200, 100, 910]
+By tens place [400, 200, 100, 410, 910, 520, 220, 960]
+Then by value [100, 200, 400, 410, 910, 220, 520, 960]</pre>
+<p>The first sort is <b>stable</b>: numbers with the same tens digit keep their old order. For example, 400, 200 and 100 all have the tens digit 0 and stay in the order of the list. The second sort also compares the values, so they become 100, 200, 400.</p>
+<div class="bx tip"><p class="bt">Example 3 (a comparator by hand)</p><p>Sort 47, 12, 95, 33 by the units digit. Which comparator is needed for the descending order of the units digit?</p><p>Units digits: 7, 2, 5, 3. Ascending: <b>12, 33, 95, 47</b>. Descending: <code>(a, b) -&gt; Integer.compare(b % 10, a % 10)</code>, which gives 47, 95, 33, 12.</p></div>
+<h2 id="s9">1.9 The Collection Algorithms</h2>
+<p>The class <b>Collections</b> (with an s) contains <b>static</b> methods that work on collections and maps.</p>
+<div class="tw"><table><thead><tr><th>Algorithm</th><th>Use</th></tr></thead><tbody><tr><td><code>sort(list)</code>, <code>sort(list, comp)</code></td><td>Sorts the list</td></tr><tr><td><code>binarySearch(list, value)</code></td><td>Index of the value in a <b>sorted</b> list, or a negative number</td></tr><tr><td><code>max(c)</code>, <code>min(c)</code></td><td>Largest and smallest element; also with a comparator</td></tr><tr><td><code>reverse(list)</code>, <code>shuffle(list)</code></td><td>Reverses the order; random order</td></tr><tr><td><code>rotate(list, n)</code></td><td>Moves every element n places to the right</td></tr><tr><td><code>swap(list, i, j)</code></td><td>Exchanges two elements</td></tr><tr><td><code>fill(list, x)</code>, <code>copy(to, from)</code></td><td>Sets all elements to x; copies a list</td></tr><tr><td><code>frequency(c, x)</code></td><td>Counts how often x occurs</td></tr><tr><td><code>disjoint(a, b)</code></td><td>True if a and b have no common element</td></tr><tr><td><code>nCopies(n, x)</code></td><td>An unmodifiable list with n copies of x</td></tr><tr><td><code>reverseOrder()</code></td><td>A comparator for the reverse order</td></tr><tr><td><code>synchronizedList(list)</code>, <code>synchronizedMap(m)</code></td><td>A <b>thread-safe</b> view</td></tr><tr><td><code>unmodifiableList(list)</code>, <code>unmodifiableSet(s)</code></td><td>A <b>read-only</b> view</td></tr><tr><td><code>checkedList(list, type)</code></td><td>A view that checks the type of each element at run time</td></tr><tr><td><code>emptyList()</code>, <code>EMPTY_LIST</code></td><td>An empty unmodifiable list</td></tr></tbody></table></div>
+<p>For a collection that is used by several threads, the program must also synchronize the loop with an iterator on the synchronized view.</p>
+<h2 id="s10">1.10 Arrays</h2>
+<p>The class <b>Arrays</b> has static methods for ordinary arrays. It is a bridge between collections and arrays.</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Use</th></tr></thead><tbody><tr><td><code>asList(a, b, ...)</code></td><td>A list of <b>fixed size</b> that is backed by the array</td></tr><tr><td><code>sort(a)</code>, <code>sort(a, from, to)</code></td><td>Sorts the array, or a part of it</td></tr><tr><td><code>parallelSort(a)</code></td><td>Sorts parts at the same time and joins them</td></tr><tr><td><code>binarySearch(a, x)</code></td><td>Index of x in a <b>sorted</b> array, or a negative number</td></tr><tr><td><code>copyOf(a, n)</code>, <code>copyOfRange(a, i, j)</code></td><td>A copy with n elements (zeros are added if necessary); a part</td></tr><tr><td><code>fill(a, x)</code></td><td>Sets all elements to x</td></tr><tr><td><code>equals(a, b)</code>, <code>deepEquals(a, b)</code></td><td>Same contents? <code>deepEquals</code> is for nested arrays</td></tr><tr><td><code>toString(a)</code>, <code>deepToString(a)</code></td><td>The array as text</td></tr><tr><td><code>setAll(a, f)</code></td><td>Element i becomes f(i)</td></tr><tr><td><code>stream(a)</code></td><td>A stream of the elements</td></tr></tbody></table></div>
+<p><b>Java program: algorithms for lists and arrays</b></p>
+<pre>import java.util.*;
+
+public class AlgoDemo {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; l = new ArrayList&lt;&gt;(List.of(12, 5, 30, 5, 21, 8));
+        System.out.println("max " + Collections.max(l) + ", min " + Collections.min(l)
+                + ", frequency of 5: " + Collections.frequency(l, 5));
+        Collections.sort(l);
+        System.out.println("sorted " + l + ", 21 is at " + Collections.binarySearch(l, 21));
+        Collections.reverse(l);  System.out.println("reversed " + l);
+        Collections.rotate(l, 2); System.out.println("rotated  " + l);
+        Collections.swap(l, 0, 5); System.out.println("swapped  " + l);
+        try { Collections.unmodifiableList(l).add(1); }
+        catch (UnsupportedOperationException e) { System.out.println("read-only list: add fails"); }
+
+        int[] a = {9, 4, 7, 1};
+        int[] b = Arrays.copyOf(a, 6);               // two zeros are added
+        Arrays.fill(b, 4, 6, 3);
+        System.out.println("copy " + Arrays.toString(b));
+        Arrays.sort(b);
+        System.out.println("sort " + Arrays.toString(b) + ", 7 is at " + Arrays.binarySearch(b, 7));
+        System.out.println("equal? " + Arrays.equals(a, b)
+                + ", sum " + Arrays.stream(b).sum());
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>max 30, min 5, frequency of 5: 2
+sorted [5, 5, 8, 12, 21, 30], 21 is at 4
+reversed [30, 21, 12, 8, 5, 5]
+rotated  [5, 5, 30, 21, 12, 8]
+swapped  [8, 5, 30, 21, 12, 5]
+read-only list: add fails
+copy [9, 4, 7, 1, 3, 3]
+sort [1, 3, 3, 4, 7, 9], 7 is at 4
+equal? false, sum 27</pre>
+<div class="bx tip"><p class="bt">Example 4 (binary search)</p><p>The sorted list is 4, 9, 15, 22, 31. What do Collections.binarySearch(list, 22) and binarySearch(list, 10) return?</p><p>22 is at index <b>3</b>. The value 10 is missing; it would be inserted at index 2, and the result is -(2) - 1 = <b>-3</b>.</p></div>
+<h2 id="s11">1.11 The Legacy Classes and Interfaces</h2>
+<p>The first versions of java.util had some classes and one interface for groups of objects. They were changed so that they fit into the framework, and they still work. All legacy classes are <b>synchronized</b>; the newer collection classes are not.</p>
+<div class="tw"><table><thead><tr><th>Legacy type</th><th>Description</th><th>Replacement</th></tr></thead><tbody><tr><td><b>Enumeration</b></td><td>Interface: <code>hasMoreElements()</code>, <code>nextElement()</code></td><td>Iterator</td></tr><tr><td><b>Vector</b></td><td>Dynamic array, synchronized</td><td>ArrayList</td></tr><tr><td><b>Stack</b></td><td>Subclass of Vector, last in first out</td><td>ArrayDeque</td></tr><tr><td><b>Dictionary</b></td><td>Abstract class for key and value pairs</td><td>Map</td></tr><tr><td><b>Hashtable</b></td><td>Hash table of keys and values, synchronized; no null key or value</td><td>HashMap</td></tr><tr><td><b>Properties</b></td><td>Subclass of Hashtable; keys and values are strings</td><td>(still used)</td></tr></tbody></table></div>
+<p><b>Vector</b> has an initial capacity and an <b>increment</b>: <code>Vector(int size, int incr)</code>. When it is full, the capacity grows by the increment; without an increment it is <b>doubled</b>. Old methods: <code>addElement</code>, <code>elementAt</code>, <code>removeElement</code>, <code>firstElement</code>, <code>capacity</code>, <code>elements()</code>.</p>
+<p><b>Stack</b> adds <code>push(e)</code>, <code>pop()</code>, <code>peek()</code>, <code>empty()</code> and <code>search(e)</code> (1 for the top element, -1 if it is not found). <code>pop()</code> on an empty stack throws an <b>EmptyStackException</b>.</p>
+<p><b>Properties</b> is used for settings. <code>getProperty(key, default)</code> returns the default if the key is missing. The settings can be written to a file with <b><code>store()</code></b> and read again with <b><code>load()</code></b>.</p>
+<p><b>Java program: Vector, Enumeration, Stack and Properties</b></p>
+<pre>import java.util.*;
+
+public class LegacyDemo {
+    public static void main(String[] args) {
+        Vector&lt;Integer&gt; v = new Vector&lt;&gt;(3, 2);      // capacity 3, increment 2
+        for (int i = 1; i &lt;= 4; i++) v.addElement(i * i);
+        System.out.println("Vector " + v + " capacity " + v.capacity());
+        Enumeration&lt;Integer&gt; e = v.elements();
+        int sum = 0;
+        while (e.hasMoreElements()) sum += e.nextElement();
+        System.out.println("Sum with Enumeration " + sum);
+
+        Stack&lt;Character&gt; st = new Stack&lt;&gt;();         // check the brackets
+        for (String s : new String[]{"{[()]}", "{[(])}"}) {
+            boolean ok = true; st.clear();
+            for (char c : s.toCharArray()) {
+                if ("([{".indexOf(c) &gt;= 0) st.push(c);
+                else if (st.empty() || "([{".indexOf(st.pop()) != ")]}".indexOf(c)) ok = false;
+            }
+            System.out.println(s + " " + (ok &amp;&amp; st.empty() ? "balanced" : "not balanced"));
+        }
+        Properties p = new Properties();
+        p.setProperty("college", "VTU");
+        System.out.println(p.getProperty("college") + ", " + p.getProperty("sem", "not set"));
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Vector [1, 4, 9, 16] capacity 5
+Sum with Enumeration 30
+{[()]} balanced
+{[(])} not balanced
+VTU, not set</pre>
+<div class="tw"><table><thead><tr><th>ArrayList</th><th>Vector</th></tr></thead><tbody><tr><td>Not synchronized, faster</td><td>Synchronized, slower</td></tr><tr><td>Grows by about one half</td><td>Is doubled, or grows by the increment</td></tr><tr><td>Iterator, ListIterator</td><td>Also Enumeration</td></tr><tr><td>Collection class from the start</td><td>Legacy class</td></tr></tbody></table></div>
+<h2 id="s12">1.12 Parting Thoughts on Collections</h2>
+<p>The framework gives powerful, tested solutions for the most common programming tasks. Collections are not only for large jobs such as company databases, mailing lists or inventory systems. They also help in small ones: a <b>TreeMap</b> is ideal for the folder structure of files, and a <b>TreeSet</b> for project data. Think of a collection whenever you store and look up groups of objects.</p>
+<p><b>How to choose a collection:</b></p>
+<div class="bx panel"><p><b>Position is important, duplicates allowed:</b> ArrayList (many reads), LinkedList (many changes at the ends).</p><p><b>No duplicates:</b> HashSet (fast), LinkedHashSet (insertion order), TreeSet (sorted).</p><p><b>Look up by key:</b> HashMap (fast), LinkedHashMap (insertion order), TreeMap (sorted).</p><p><b>Work in turn:</b> ArrayDeque (stack, queue), PriorityQueue (smallest first).</p></div>
+<h2 id="s13">1.13 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>Which package contains the Collections Framework?</b> java.util.</li><li><b>Is Map a subinterface of Collection?</b> No. It is a separate hierarchy.</li><li><b>What does add() of a Set return for a duplicate?</b> false.</li><li><b>Difference between poll() and remove() of an empty queue?</b> poll() returns null; remove() throws a NoSuchElementException.</li><li><b>Which class gives sorted unique elements?</b> TreeSet.</li><li><b>Which methods must be overridden for keys of a HashMap?</b> equals() and hashCode().</li><li><b>What is a marker interface?</b> An interface without methods, such as RandomAccess.</li><li><b>When is a ConcurrentModificationException thrown?</b> If the collection is changed directly while an iterator is used.</li><li><b>A HashSet has 32 buckets and the fill ratio 0.75. When is it enlarged?</b> With more than 24 elements.</li><li><b>Difference between Collection and Collections?</b> Collection is an interface; Collections is a class with static algorithms.</li></ol></div>
+<h2 id="s14">Quick Revision</h2>
+<div class="bx panel"><ul><li>Framework: interfaces, classes, algorithms, iterators, maps. All are generic.</li><li>List: positions and duplicates. Set: unique. Queue: from the head. Deque: both ends.</li><li>ArrayList: dynamic array, fast get. LinkedList: fast at the ends.</li><li>HashSet: hashing, no order. LinkedHashSet: insertion order. TreeSet: sorted tree.</li><li>Iterator: hasNext, next, remove. ListIterator: also backwards, add, set. Spliterator: tryAdvance, trySplit.</li><li>Own classes: toString, equals, hashCode, Comparable or a Comparator.</li><li>Map: unique keys. HashMap, LinkedHashMap, TreeMap. Views: entrySet, keySet, values.</li><li>Comparator: compare(a, b) negative, zero, positive; reversed, thenComparing.</li><li>Collections: sort, binarySearch, max, reverse, synchronizedList, unmodifiableList. Arrays: asList, sort, copyOf, fill.</li><li>Legacy: Enumeration, Vector, Stack, Dictionary, Hashtable, Properties (synchronized).</li></ul></div>
+<h2 id="s15">1.14 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>What is the Collections Framework? Explain its goals and its parts.</li><li>Explain the collection interfaces with a diagram of the hierarchy.</li><li>List and explain the methods of the Collection interface.</li><li>Explain the ArrayList class with a program for adding, removing and sorting elements and for toArray().</li><li>Compare ArrayList and LinkedList.</li><li>Explain HashSet, LinkedHashSet and TreeSet with examples.</li><li>What is an iterator? Explain Iterator and ListIterator with a program.</li><li>Write a program to store objects of a user-defined class in a collection.</li><li>Explain the map interfaces and the map classes. Write a program that counts the words of a text.</li><li>What is a comparator? Write a program that sorts random numbers by the tens place.</li><li>Compare Comparable and Comparator.</li><li>Explain any eight collection algorithms.</li><li>Explain the methods of the Arrays class.</li><li>Explain the legacy classes Vector, Stack, Hashtable and Properties.</li><li>Write short notes on: RandomAccess interface, Spliterator, PriorityQueue.</li></ol></div>

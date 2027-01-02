@@ -8,7 +8,7 @@ const links = [
   { href: '/notes/', label: 'Notes' },
   { href: '/simp-questions/', label: 'SIMP Questions' },
   { href: '/2022/', label: 'Branches' },
-  { href: '/projects/', label: 'Projects' },
+  ...(SITE.projectsPage ? [{ href: '/projects/', label: 'Projects' }] : []),
   { href: '/calculator/', label: 'Calculator' },
   { href: '/updates/', label: 'Updates' },
   { href: '/results/', label: 'Results' }

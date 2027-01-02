@@ -1,0 +1,1721 @@
+<h2 id="module-1">Module 1: Overview of Java, Data Types, Operators and Control Statements</h2>
+<h3 id="m1-q1" class="sq"><span class="no">Q1</span><span><span class="topic">The Three Principles of OOP</span> Explain the three principles of object-oriented programming, with a program.</span></h3>
+<p class="ans">Answer</p>
+<figure><svg viewBox="0 0 493.3 95.2" role="img" aria-label="The three principles of object-oriented programming" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="147.1" height="67.2" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="87.5" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Encapsulation</text><text x="87.5" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">data and methods in one class</text><text x="87.5" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">private data, public methods</text><text x="87.5" y="62" font-size="6.9" fill="#1d1d1f" text-anchor="middle">example: a bank account changes only</text><text x="87.5" y="71.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">by deposit and withdraw</text><rect x="173.1" y="14" width="147.1" height="67.2" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Inheritance</text><text x="246.6" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">a subclass gets the members of its</text><text x="246.6" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">superclass</text><text x="246.6" y="62" font-size="6.9" fill="#1d1d1f" text-anchor="middle">keyword extends</text><text x="246.6" y="71.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">example: Dog extends Animal</text><rect x="332.2" y="14" width="147.1" height="67.2" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="405.7" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Polymorphism</text><text x="405.7" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">one name, many forms</text><text x="405.7" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">overloading and overriding</text><text x="405.7" y="62" font-size="6.9" fill="#1d1d1f" text-anchor="middle">example: area( ) of a circle and of a</text><text x="405.7" y="71.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">square</text></svg><figcaption>Figure 1 The three principles of object-oriented programming</figcaption></figure>
+<p><b>1. Encapsulation</b> binds code and the data it works on, and keeps both safe from misuse from outside. It is like a capsule or a protective wrapper. In Java the base of encapsulation is the <b>class</b>. Variables are made <b>private</b>, and the outside code can use them only through <b>public</b> methods.</p>
+<p><b>2. Inheritance</b> is the process by which one object gets the properties of another object. It supports hierarchical classification: a labrador is a dog, a dog is a mammal, a mammal is an animal. Without it, every object would have to define all its characteristics again. With it, a class defines only what makes it special.</p>
+<p><b>3. Polymorphism</b> ("many forms") lets one interface be used for a general class of actions: <b>"one interface, multiple methods"</b>. Example: three stacks for integers, floating-point values and characters can all use the same names push( ) and pop( ). The compiler or the JVM chooses the right method.</p>
+<p><b>Together:</b> encapsulation lets us change the inside of a class without breaking the code that uses it. Inheritance lets us reuse tested code. Polymorphism gives clean and readable code.</p>
+<h4>Program for the three principles</h4>
+<pre>class Animal {                                   // encapsulation
+    private final String name;                   // hidden data
+    Animal(String name) { this.name = name; }
+    public String getName() { return name; }
+    public String sound() { return "some sound"; }
+}
+class Dog extends Animal {                       // inheritance
+    Dog(String name) { super(name); }
+    @Override public String sound() { return "bow bow"; }
+}
+class Cat extends Animal {
+    Cat(String name) { super(name); }
+    @Override public String sound() { return "meow"; }
+}
+class Zoo {
+    public static void main(String[] args) {
+        Animal[] list = { new Dog("Tommy"), new Cat("Kitty") };
+        for (Animal a : list)                    // polymorphism: one call, two results
+            System.out.println(a.getName() + " says " + a.sound());
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Tommy says bow bow
+Kitty says meow</pre>
+<h3 id="m1-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Bytecode and the Features of Java</span> What is bytecode? How does it make Java portable and secure? List the features of Java.</span></h3>
+<p class="ans">Answer</p>
+<p><b>Java</b> was developed by James Gosling and his team at Sun Microsystems. The work started in 1991 under the name <b>Oak</b>, for programs inside consumer devices. In 1995 it was renamed Java and became popular with the World Wide Web. It is now owned by Oracle.</p>
+<p>A Java compiler does not produce machine code. It produces <b>bytecode</b>, a set of instructions for the <b>Java Virtual Machine (JVM)</b>. Every kind of computer has its own JVM, so the same .class file runs everywhere: <b>"write once, run anywhere"</b>.</p>
+<figure><svg viewBox="0 0 493.3 153" role="img" aria-label="One bytecode file runs on every machine that has a JVM" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M22.1 75.7L103 75.7L103 41.3L22.1 41.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="32.6" y="61.2" font-size="7.6" fill="#1d1d1f" font-weight="700">Welcome.java</text><text x="41.5" y="89.5" font-size="7" fill="#1d1d1f">source code</text><path d="M103 58.5L139.4 58.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M139.4 58.5L135.7 56.9L135.7 60.1Z" fill="#1f3a5f"/><text x="111.9" y="55.1" font-size="7" fill="#1d1d1f">javac</text><path d="M140.4 75.7L227.4 75.7L227.4 41.3L140.4 41.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="152.5" y="61.2" font-size="7.6" fill="#1d1d1f" font-weight="700">Welcome.class</text><text x="149.2" y="89.5" font-size="7" fill="#1d1d1f">bytecode, the same</text><text x="152" y="98.6" font-size="7" fill="#1d1d1f">for every machine</text><path d="M227.4 58.5L279 32.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M279 32.2L275 32.5L276.4 35.3Z" fill="#1f3a5f"/><path d="M280 44.3L367 44.3L367 20.1L280 20.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="291.9" y="34.9" font-size="7.4" fill="#1d1d1f">JVM for Windows</text><path d="M367 32.2L394.3 32.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M394.3 32.2L390.6 30.6L390.6 33.8Z" fill="#1f3a5f"/><path d="M395.3 44.3L462.1 44.3L462.1 20.1L395.3 20.1Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="405.1" y="34.6" font-size="6.8" fill="#1d1d1f">machine code</text><path d="M227.4 58.5L279 66.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M279 66.6L275.6 64.5L275.1 67.6Z" fill="#1f3a5f"/><path d="M280 78.7L367 78.7L367 54.5L280 54.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="298.5" y="69.3" font-size="7.4" fill="#1d1d1f">JVM for Linux</text><path d="M367 66.6L394.3 66.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M394.3 66.6L390.6 65L390.6 68.2Z" fill="#1f3a5f"/><path d="M395.3 78.7L462.1 78.7L462.1 54.5L395.3 54.5Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="405.1" y="69" font-size="6.8" fill="#1d1d1f">machine code</text><path d="M227.4 58.5L279 101" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M279 101L277.2 97.4L275.2 99.8Z" fill="#1f3a5f"/><path d="M280 113.1L367 113.1L367 88.8L280 88.8Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="301.2" y="103.7" font-size="7.4" fill="#1d1d1f">JVM for Mac</text><path d="M367 101L394.3 101" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M394.3 101L390.6 99.4L390.6 102.5Z" fill="#1f3a5f"/><path d="M395.3 113.1L462.1 113.1L462.1 88.8L395.3 88.8Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="405.1" y="103.4" font-size="6.8" fill="#1d1d1f">machine code</text><text x="173.1" y="131.9" font-size="7" fill="#1d1d1f">verify the bytecode, interpret it, and use the JIT compiler for the parts used often</text></svg><figcaption>Figure 2 One bytecode file runs on every machine that has a JVM</figcaption></figure>
+<ul><li><b>JVM:</b> loads the class file, checks (verifies) the bytecode and executes it. Its <b>just-in-time (JIT) compiler</b> changes the parts that are used often into machine code, so the program runs fast.</li><li><b>JRE:</b> the JVM together with the class libraries. It is enough to run programs.</li><li><b>JDK:</b> the JRE together with the tools for developers (javac, java, javadoc, jar).</li></ul>
+<h4>Java buzzwords (features)</h4>
+<div class="tw"><table><thead><tr><th>Feature</th><th>Meaning</th></tr></thead><tbody><tr><td>Simple</td><td>Syntax close to C and C++, but no pointers, no operator overloading, no manual freeing of memory</td></tr><tr><td>Object-oriented</td><td>Nearly everything is an object; code and data stay inside classes</td></tr><tr><td>Robust</td><td>Strong type checking, exception handling, automatic garbage collection</td></tr><tr><td>Secure</td><td>Bytecode is verified; a program stays inside the JVM</td></tr><tr><td>Multithreaded</td><td>One program can do many things at the same time</td></tr><tr><td>Architecture-neutral and portable</td><td>Bytecode and the sizes of the data types are the same on every machine</td></tr><tr><td>High performance</td><td>JIT compiler</td></tr><tr><td>Distributed</td><td>Library classes for networks (TCP/IP, HTTP)</td></tr><tr><td>Dynamic</td><td>Classes are loaded when they are needed</td></tr></tbody></table></div>
+<h3 id="m1-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Lexical Issues</span> Explain the lexical issues of Java.</span></h3>
+<p class="ans">Answer</p>
+<p>A Java program is a collection of the following elements (<b>tokens</b> and spaces).</p>
+<p><b>1. Whitespace.</b> Java is a <b>free-form</b> language: no special indentation is needed. There must be at least one whitespace character (space, tab or new line) between two tokens that are not already separated by an operator or a separator.</p>
+<p><b>2. Identifiers.</b> They are the names of classes, methods and variables. Rules:</p>
+<ul><li>letters, digits, the underscore _ and the dollar sign $ may be used;</li><li>an identifier <b>must not begin with a digit</b>;</li><li>Java is <b>case-sensitive</b>: total and Total are two names;</li><li>a keyword cannot be used. A single underscore alone is not allowed (from JDK 9).</li></ul>
+<div class="tw"><table><thead><tr><th>Valid</th><th>Not valid</th><th>Reason</th></tr></thead><tbody><tr><td>avgTemp</td><td>2count</td><td>Begins with a digit</td></tr><tr><td>a4, count_2</td><td>high-temp</td><td>The minus sign is not allowed</td></tr><tr><td>$test</td><td>Not/ok</td><td>The slash is not allowed</td></tr><tr><td>thisIsOk</td><td>class</td><td>Keyword</td></tr></tbody></table></div>
+<p><b>3. Literals.</b> A constant value written in the program: 100 (integer), 98.6 (floating point), 'X' (character), "This is a test" (string), true (boolean).</p>
+<p><b>4. Comments.</b> Three types:</p>
+<pre>// single-line comment: up to the end of the line
+
+/* multiline comment:
+   everything up to the closing mark is ignored */
+
+/** documentation comment: the tool javadoc makes
+    an HTML page from it */</pre>
+<h4>5. Separators</h4>
+<div class="tw"><table><thead><tr><th>Symbol</th><th>Name</th><th>Purpose</th></tr></thead><tbody><tr><td>( )</td><td>Parentheses</td><td>Parameter lists, order of evaluation, conditions, casts</td></tr><tr><td>{ }</td><td>Braces</td><td>Blocks, classes, methods, values of an array</td></tr><tr><td>[ ]</td><td>Brackets</td><td>Array types and array elements</td></tr><tr><td>;</td><td>Semicolon</td><td>Ends a statement</td></tr><tr><td>,</td><td>Comma</td><td>Separates variables in a declaration; joins statements in a for</td></tr><tr><td>.</td><td>Period</td><td>Separates package names; selects a variable or a method of an object</td></tr><tr><td>::</td><td>Colons</td><td>Reference to a method or a constructor</td></tr><tr><td>...</td><td>Ellipsis</td><td>Variable number of parameters</td></tr><tr><td>@</td><td>At sign</td><td>Begins an annotation</td></tr></tbody></table></div>
+<p><b>6. Keywords.</b> They are reserved words with a fixed meaning. Examples by group:</p>
+<div class="tw"><table><thead><tr><th>Group</th><th>Keywords</th></tr></thead><tbody><tr><td>Data types</td><td>byte, short, int, long, float, double, char, boolean, void</td></tr><tr><td>Control</td><td>if, else, switch, case, default, for, while, do, break, continue, return</td></tr><tr><td>Classes and objects</td><td>class, interface, enum, extends, implements, new, this, super, instanceof</td></tr><tr><td>Access and properties</td><td>public, protected, private, static, final, abstract, synchronized, volatile, transient, native</td></tr><tr><td>Exceptions</td><td>try, catch, finally, throw, throws, assert</td></tr><tr><td>Packages</td><td>package, import</td></tr><tr><td>Reserved, but not used</td><td>const, goto</td></tr></tbody></table></div>
+<p><b>true, false and null</b> are also reserved. Words such as var, record, sealed and yield are <b>context-sensitive</b> keywords: they have a special meaning only at some places.</p>
+<h3 id="m1-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Data Types of Java</span> Explain the primitive data types of Java, with their sizes and ranges.</span></h3>
+<p class="ans">Answer</p>
+<figure><svg viewBox="0 0 493.3 150" role="img" aria-label="The eight primitive types (sizes in bits)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M185.9 40.3L297.2 40.3L297.2 20.1L185.9 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="208.5" y="33" font-size="7.8" fill="#1d1d1f" font-weight="700">Primitive types</text><path d="M241.6 40.3L76.7 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M30.2 74.7L123.2 74.7L123.2 54.5L30.2 54.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="58.8" y="67.3" font-size="7.4" fill="#1d1d1f" font-weight="700">Integers</text><text x="65.2" y="89.5" font-size="7.2" fill="#1d1d1f">byte 8</text><text x="61.6" y="102.6" font-size="7.2" fill="#1d1d1f">short 16</text><text x="66.2" y="115.8" font-size="7.2" fill="#1d1d1f">int 32</text><text x="63.2" y="128.9" font-size="7.2" fill="#1d1d1f">long 64</text><path d="M241.6 40.3L192 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M145.5 74.7L238.5 74.7L238.5 54.5L145.5 54.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="163.2" y="67.3" font-size="7.4" fill="#1d1d1f" font-weight="700">Floating point</text><text x="178.2" y="89.5" font-size="7.2" fill="#1d1d1f">float 32</text><text x="174.1" y="102.6" font-size="7.2" fill="#1d1d1f">double 64</text><path d="M241.6 40.3L303.3 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M256.8 74.7L349.8 74.7L349.8 54.5L256.8 54.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="280.8" y="67.3" font-size="7.4" fill="#1d1d1f" font-weight="700">Characters</text><text x="289.6" y="89.5" font-size="7.2" fill="#1d1d1f">char 16</text><path d="M241.6 40.3L406.4 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M359.9 74.7L453 74.7L453 54.5L359.9 54.5Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="387.5" y="67.3" font-size="7.4" fill="#1d1d1f" font-weight="700">Booleans</text><text x="392.3" y="89.5" font-size="7.2" fill="#1d1d1f">boolean</text></svg><figcaption>Figure 3 The eight primitive types (sizes in bits)</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Type</th><th>Size in bits</th><th>Range</th><th>Default value of a field</th></tr></thead><tbody><tr><td>byte</td><td>8</td><td>−128 to 127</td><td>0</td></tr><tr><td>short</td><td>16</td><td>−32,768 to 32,767</td><td>0</td></tr><tr><td>int</td><td>32</td><td>−2,147,483,648 to 2,147,483,647</td><td>0</td></tr><tr><td>long</td><td>64</td><td>−2<sup>63</sup> to 2<sup>63</sup> − 1 (about ±9.2 × 10<sup>18</sup>)</td><td>0L</td></tr><tr><td>float</td><td>32</td><td>about 1.4 × 10<sup>−45</sup> to 3.4 × 10<sup>38</sup></td><td>0.0f</td></tr><tr><td>double</td><td>64</td><td>about 4.9 × 10<sup>−324</sup> to 1.8 × 10<sup>308</sup></td><td>0.0</td></tr><tr><td>char</td><td>16</td><td>0 to 65,535 (Unicode)</td><td>'\u0000'</td></tr><tr><td>boolean</td><td>JVM decides</td><td>true, false</td><td>false</td></tr></tbody></table></div>
+<ul><li><b>Integers:</b> all are <b>signed</b>. Java has no unsigned int. An int is used for most whole numbers, a long for very large ones (population, distance in metres, time in milliseconds).</li><li><b>Floating-point types:</b> double has about 15 digits and is used for scientific work; all mathematical functions such as sqrt( ) return double. float has about 7 digits.</li><li><b>Characters:</b> Java uses <b>Unicode</b>, so a char is 16 bits wide. It can also be used in arithmetic: 'A' + 1 is 66, the code of 'B'.</li><li><b>Booleans:</b> the type of every comparison and every condition. In Java 1 and 0 are <b>not</b> used for true and false.</li></ul>
+<h4>Literals</h4>
+<div class="tw"><table><thead><tr><th>Kind</th><th>Examples</th></tr></thead><tbody><tr><td>Decimal, octal, hexadecimal, binary</td><td>42, 052, 0x2A, 0b101010 (all four are 42)</td></tr><tr><td>long and float</td><td>9876543210L, 3.5F</td></tr><tr><td>With underscores</td><td>12_34_567</td></tr><tr><td>Scientific</td><td>6.022E23, 314159E−05</td></tr><tr><td>Escape sequences</td><td>'\n' new line, '\t' tab, '\\' backslash, '\'' quote, '\"' double quote, '\u0041' = 'A'</td></tr></tbody></table></div>
+<h3 id="m1-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Type Conversion, Casting and Promotion</span> Explain type conversion and casting. Write the rules of automatic type promotion, with an example.</span></h3>
+<p class="ans">Answer</p>
+<h4>Automatic (widening) conversion</h4>
+<p>Java converts one type into another automatically if</p>
+<ol><li>the two types are <b>compatible</b>, and</li><li>the destination type is <b>larger</b> than the source type.</li></ol>
+<figure><svg viewBox="0 0 493.3 122.5" role="img" aria-label="Widening is automatic, narrowing needs a cast" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M20.1 60.9L68.6 60.9L68.6 38.7L20.1 38.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="35" y="52.5" font-size="7.6" fill="#1d1d1f" font-weight="700">byte</text><path d="M94.9 60.9L143.5 60.9L143.5 38.7L94.9 38.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="108" y="52.5" font-size="7.6" fill="#1d1d1f" font-weight="700">short</text><path d="M169.8 60.9L218.3 60.9L218.3 38.7L169.8 38.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="188.3" y="52.5" font-size="7.6" fill="#1d1d1f" font-weight="700">int</text><path d="M244.6 60.9L293.2 60.9L293.2 38.7L244.6 38.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="259.6" y="52.5" font-size="7.6" fill="#1d1d1f" font-weight="700">long</text><path d="M319.5 60.9L368 60.9L368 38.7L319.5 38.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="334" y="52.5" font-size="7.6" fill="#1d1d1f" font-weight="700">float</text><path d="M402.4 60.9L451 60.9L451 38.7L402.4 38.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="412.2" y="52.5" font-size="7.6" fill="#1d1d1f" font-weight="700">double</text><path d="M68.6 49.8L94.9 49.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M94.9 49.8L91.2 48.2L91.2 51.4Z" fill="#1f3a5f"/><path d="M143.5 49.8L169.8 49.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M169.8 49.8L166.1 48.2L166.1 51.4Z" fill="#1f3a5f"/><path d="M218.3 49.8L244.6 49.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M244.6 49.8L240.9 48.2L240.9 51.4Z" fill="#1f3a5f"/><path d="M293.2 49.8L319.5 49.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M319.5 49.8L315.8 48.2L315.8 51.4Z" fill="#1f3a5f"/><path d="M368 49.8L402.4 49.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M402.4 49.8L398.7 48.2L398.7 51.4Z" fill="#1f3a5f"/><path d="M94.9 101.4L143.5 101.4L143.5 79.1L94.9 79.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="109.8" y="93" font-size="7.6" fill="#1d1d1f" font-weight="700">char</text><path d="M143.5 86.2L181.9 61.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M181.9 61.9L178 62.6L179.6 65.2Z" fill="#1f3a5f"/><text x="144.1" y="26.1" font-size="7.2" fill="#1d1d1f">automatic (widening) conversion: from left to right</text><path d="M426.7 76.1L268.9 76.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M268.9 76.1L272.6 77.7L272.6 74.5Z" fill="#c0392b"/><text x="303.3" y="92.9" font-size="7.2" fill="#1d1d1f">cast needed (narrowing)</text></svg><figcaption>Figure 4 Widening is automatic, narrowing needs a cast</figcaption></figure>
+<p>Numeric types are compatible with each other. They are not compatible with boolean, and there is no automatic conversion from a numeric type to char.</p>
+<h4>Casting (narrowing conversion)</h4>
+<p>To put a larger type into a smaller one, an explicit <b>cast</b> is needed:</p>
+<h4>(target-type) value</h4>
+<ul><li><b>double to int:</b> the fraction is lost (<b>truncation</b>): (int) 323.142 is 323.</li><li><b>int to byte:</b> if the value is outside the range, it is reduced <b>modulo 256</b>: (byte) 257 is 1.</li></ul>
+<h4>Program: Casting</h4>
+<pre>class CastDemo {
+    public static void main(String[] args) {
+        int i = 257;
+        double d = 323.142;
+        byte b = (byte) i;
+        System.out.println("int 257 to byte       = " + b);       // 257 - 256
+        int j = (int) d;
+        System.out.println("double 323.142 to int = " + j);       // fraction is lost
+        b = (byte) d;
+        System.out.println("323.142 to byte       = " + b);       // 323 - 256
+        System.out.println("(char) 66             = " + (char) 66);
+    }
+}</pre>
+<h4>Output</h4>
+<pre>int 257 to byte       = 1
+double 323.142 to int = 323
+323.142 to byte       = 67
+(char) 66             = B</pre>
+<h4>Automatic type promotion in expressions</h4>
+<p>In an expression, the values are promoted before the calculation:</p>
+<ol><li>All <b>byte, short and char</b> values are promoted to <b>int</b>.</li><li>If one operand is <b>long</b>, the whole expression becomes long.</li><li>If one operand is <b>float</b>, it becomes float. If one operand is <b>double</b>, it becomes double.</li></ol>
+<pre>byte b = 50;
+b = b * 2;              // ERROR: b * 2 is an int and cannot be stored in a byte
+b = (byte)(b * 2);      // correct: 100</pre>
+<h4>Program: Promotion</h4>
+<pre>class Promote {
+    public static void main(String[] args) {
+        byte b = 42;
+        char c = 'a';
+        short s = 1024;
+        int i = 50000;
+        float f = 5.67f;
+        double d = .1234;
+        double result = (f * b) + (i / c) - (d * s);
+        // float + int - double : the result is double
+        System.out.println((f * b) + " + " + (i / c) + " - " + (d * s));
+        System.out.println("result = " + result);
+    }
+}</pre>
+<h4>Output</h4>
+<pre>238.14 + 515 - 126.3616
+result = 626.7784146484375</pre>
+<p>f × b is float. i / c is int (50000/97 = 515). float + int is float. d × s is double. float − double is <b>double</b>.</p>
+<h3 id="m1-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Arrays and Matrix Addition</span> What is an array? How are one-dimensional and two-dimensional arrays declared? Write a program to add two matrices of order N.</span></h3>
+<p class="ans">Answer</p>
+<p>An <b>array</b> is a group of variables of the same type with one common name. An element is reached by its <b>index</b>, which starts from <b>0</b>.</p>
+<p>Two steps are needed: declare the variable, and get memory with <b>new</b>.</p>
+<pre>int[] marks;                    // declaration (also: int marks[];)
+marks = new int[5];             // memory for 5 elements, all 0
+int[] days = {31, 28, 31, 30};  // array initializer: size 4, no new</pre>
+<figure><svg viewBox="0 0 493.3 89.7" role="img" aria-label="The variable refers to the array; the index starts from 0" font-family="Verdana,DejaVu Sans,sans-serif"><text x="24.7" y="26.1" font-size="7.8" fill="#1d1d1f" font-weight="700">marks</text><path d="M18 53.9L58.5 53.9L58.5 33.6L18 33.6Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="33.3" y="46.4" font-size="7.2" fill="#1d1d1f">ref</text><path d="M58.5 43.7L113.1 43.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M113.1 43.7L109.4 42.2L109.4 45.3Z" fill="#1f3a5f"/><path d="M113.1 55.9L161.7 55.9L161.7 31.6L113.1 31.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="132.3" y="46.7" font-size="8" fill="#1d1d1f">56</text><text x="121.6" y="68.6" font-size="6.8" fill="#1d1d1f">marks[0]</text><text x="124.8" y="26.1" font-size="6.8" fill="#1d1d1f">index 0</text><path d="M161.7 55.9L210.2 55.9L210.2 31.6L161.7 31.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="180.9" y="46.7" font-size="8" fill="#1d1d1f">72</text><text x="170.1" y="68.6" font-size="6.8" fill="#1d1d1f">marks[1]</text><text x="173.4" y="26.1" font-size="6.8" fill="#1d1d1f">index 1</text><path d="M210.2 55.9L258.8 55.9L258.8 31.6L210.2 31.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="232" y="46.7" font-size="8" fill="#1d1d1f">0</text><text x="218.7" y="68.6" font-size="6.8" fill="#1d1d1f">marks[2]</text><text x="221.9" y="26.1" font-size="6.8" fill="#1d1d1f">index 2</text><path d="M258.8 55.9L307.3 55.9L307.3 31.6L258.8 31.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="278" y="46.7" font-size="8" fill="#1d1d1f">91</text><text x="267.2" y="68.6" font-size="6.8" fill="#1d1d1f">marks[3]</text><text x="270.5" y="26.1" font-size="6.8" fill="#1d1d1f">index 3</text><path d="M307.3 55.9L355.9 55.9L355.9 31.6L307.3 31.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="326.5" y="46.7" font-size="8" fill="#1d1d1f">65</text><text x="315.8" y="68.6" font-size="6.8" fill="#1d1d1f">marks[4]</text><text x="319" y="26.1" font-size="6.8" fill="#1d1d1f">index 4</text><text x="389" y="42.3" font-size="7.2" fill="#1d1d1f">marks.length = 5</text><text x="395.4" y="54.5" font-size="7.2" fill="#1d1d1f">last index = 4</text></svg><figcaption>Figure 5 The variable refers to the array; the index starts from 0</figcaption></figure>
+<ul><li><code>days.length</code> gives the number of elements.</li><li>Java checks every index while the program runs. An index outside the range gives an <b>ArrayIndexOutOfBoundsException</b>.</li><li>The elements made by new are set to 0, false or null.</li></ul>
+<h4>Two-dimensional arrays</h4>
+<p>In Java a two-dimensional array is an <b>array of arrays</b>. <code>int[][] m = new int[4][5];</code> has 4 rows and 5 columns. Only the first (leftmost) size must be given; the rows can have <b>different lengths</b> (an irregular or ragged array).</p>
+<figure><svg viewBox="0 0 493.3 146.7" role="img" aria-label="A two-dimensional array is an array of arrays" font-family="Verdana,DejaVu Sans,sans-serif"><text x="40.5" y="26.1" font-size="8" fill="#1d1d1f" font-weight="700">t</text><path d="M22.1 52.8L62.6 52.8L62.6 30.6L22.1 30.6Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="35.5" y="44.2" font-size="7" fill="#1d1d1f">t[0]</text><path d="M62.6 41.7L107.1 41.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M107.1 41.7L103.4 40.2L103.4 43.3Z" fill="#1f3a5f"/><path d="M109.1 51.8L149.5 51.8L149.5 31.6L109.1 31.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="126.9" y="44.4" font-size="7.6" fill="#1d1d1f">0</text><path d="M22.1 77.1L62.6 77.1L62.6 54.9L22.1 54.9Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="35.5" y="68.5" font-size="7" fill="#1d1d1f">t[1]</text><path d="M62.6 66L107.1 66" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M107.1 66L103.4 64.4L103.4 67.5Z" fill="#1f3a5f"/><path d="M109.1 76.1L149.5 76.1L149.5 55.9L109.1 55.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="126.9" y="68.7" font-size="7.6" fill="#1d1d1f">1</text><path d="M149.5 76.1L190 76.1L190 55.9L149.5 55.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="167.4" y="68.7" font-size="7.6" fill="#1d1d1f">2</text><path d="M22.1 101.4L62.6 101.4L62.6 79.1L22.1 79.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="35.5" y="92.8" font-size="7" fill="#1d1d1f">t[2]</text><path d="M62.6 90.3L107.1 90.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M107.1 90.3L103.4 88.7L103.4 91.8Z" fill="#1f3a5f"/><path d="M109.1 100.4L149.5 100.4L149.5 80.2L109.1 80.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="126.9" y="93" font-size="7.6" fill="#1d1d1f">3</text><path d="M149.5 100.4L190 100.4L190 80.2L149.5 80.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="167.4" y="93" font-size="7.6" fill="#1d1d1f">4</text><path d="M190 100.4L230.5 100.4L230.5 80.2L190 80.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="207.8" y="93" font-size="7.6" fill="#1d1d1f">5</text><path d="M22.1 125.7L62.6 125.7L62.6 103.4L22.1 103.4Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="35.5" y="117.1" font-size="7" fill="#1d1d1f">t[3]</text><path d="M62.6 114.5L107.1 114.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M107.1 114.5L103.4 113L103.4 116.1Z" fill="#1f3a5f"/><path d="M109.1 124.7L149.5 124.7L149.5 104.4L109.1 104.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="126.9" y="117.3" font-size="7.6" fill="#1d1d1f">6</text><path d="M149.5 124.7L190 124.7L190 104.4L149.5 104.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="167.4" y="117.3" font-size="7.6" fill="#1d1d1f">7</text><path d="M190 124.7L230.5 124.7L230.5 104.4L190 104.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="207.8" y="117.3" font-size="7.6" fill="#1d1d1f">8</text><path d="M230.5 124.7L270.9 124.7L270.9 104.4L230.5 104.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="248.3" y="117.3" font-size="7.6" fill="#1d1d1f">9</text><text x="317.4" y="54.5" font-size="7.6" fill="#1d1d1f" font-weight="700">int[][] t = new int[4][];</text><text x="317.4" y="70.6" font-size="7" fill="#1d1d1f">only the number of rows is fixed</text><text x="317.4" y="90.9" font-size="7.6" fill="#1d1d1f" font-weight="700">t[i] = new int[i + 1];</text><text x="317.4" y="107.1" font-size="7" fill="#1d1d1f">each row has its own length</text></svg><figcaption>Figure 6 A two-dimensional array is an array of arrays</figcaption></figure>
+<pre>class Ragged {
+    public static void main(String[] args) {
+        int[][] t = new int[4][];                // only the number of rows
+        int k = 0;
+        for (int i = 0; i &lt; 4; i++) {
+            t[i] = new int[i + 1];               // row i has i + 1 columns
+            for (int j = 0; j &lt; t[i].length; j++) t[i][j] = k++;
+        }
+        for (int[] row : t) {
+            for (int x : row) System.out.print(x + " ");
+            System.out.println();
+        }
+    }
+}</pre>
+<h4>Output</h4>
+<pre>0
+1 2
+3 4 5
+6 7 8 9</pre>
+<h4>Program: addition of two matrices</h4>
+<pre>class MatrixAdd {
+    static void show(String title, int[][] m) {
+        System.out.println(title);
+        for (int[] row : m) {
+            for (int x : row) System.out.printf("%4d", x);
+            System.out.println();
+        }
+    }
+    public static void main(String[] args) {
+        if (args.length != 1) {
+            System.out.println("Usage: java MatrixAdd N");
+            return;
+        }
+        int n = Integer.parseInt(args[0]);
+        int[][] a = new int[n][n], b = new int[n][n], c = new int[n][n];
+        for (int i = 0; i &lt; n; i++)
+            for (int j = 0; j &lt; n; j++) {
+                a[i][j] = i + j;
+                b[i][j] = i * j + 1;
+                c[i][j] = a[i][j] + b[i][j];     // the addition
+            }
+        show("Matrix A", a);
+        show("Matrix B", b);
+        show("A + B", c);
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Matrix A
+   0   1   2
+   1   2   3
+   2   3   4
+Matrix B
+   1   1   1
+   1   2   3
+   1   3   5
+A + B
+   1   2   3
+   2   4   6
+   3   6   9</pre>
+<p>Run with <code>java MatrixAdd 3</code>. To read the elements from the keyboard, use a Scanner: <code>Scanner in = new Scanner(System.in); a[i][j] = in.nextInt();</code>.</p>
+<h3 id="m1-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Operators of Java</span> Explain the arithmetic, logical, shift and ternary operators of Java, with examples.</span></h3>
+<p class="ans">Answer</p>
+<h4>Arithmetic operators</h4>
+<div class="tw"><table><thead><tr><th>Operator</th><th>Meaning</th><th>Example (a = 17, b = 5)</th></tr></thead><tbody><tr><td>+ − *</td><td>Addition, subtraction, multiplication</td><td>22, 12, 85</td></tr><tr><td>/</td><td>Division; for integers the fraction is dropped</td><td>17 / 5 = 3, 17 / 5.0 = 3.4</td></tr><tr><td>%</td><td>Modulus (remainder), also for floating point</td><td>17 % 5 = 2, 42.25 % 10 = 2.25</td></tr><tr><td><code>++ --</code></td><td>Increment, decrement</td><td>a++ makes a = 18</td></tr><tr><td>+= −= *= /= %=</td><td>Compound assignment</td><td>a += 4 means a = a + 4</td></tr></tbody></table></div>
+<p><b>Prefix and postfix:</b> <code>y = ++x;</code> first adds 1 and then gives the value. <code>y = x++;</code> first gives the old value and then adds 1. A compound assignment also makes the cast: <code>byte b = 10; b += 5;</code> is allowed.</p>
+<h4>Boolean logical operators</h4>
+<div class="tw"><table><thead><tr><th>Operator</th><th>Name</th><th>True when</th></tr></thead><tbody><tr><td>&amp;</td><td>Logical AND</td><td>Both are true (both sides are always evaluated)</td></tr><tr><td><code>|</code></td><td>Logical OR</td><td>At least one is true (both sides are always evaluated)</td></tr><tr><td>^</td><td>Logical XOR</td><td>The two are different</td></tr><tr><td>!</td><td>NOT</td><td>The operand is false</td></tr><tr><td>&amp;&amp;</td><td>Short-circuit AND</td><td>Both are true; the right side is skipped if the left is false</td></tr><tr><td><code>||</code></td><td>Short-circuit OR</td><td>At least one is true; the right side is skipped if the left is true</td></tr></tbody></table></div>
+<p><b>Use of the short circuit:</b> <code>if (d != 0 &amp;&amp; n / d &gt; 10)</code> is safe. When d is 0, the division is not done. With a single &amp; the program would stop with an ArithmeticException.</p>
+<h4>Shift operators</h4>
+<p>These operators work on the bits of integers. They are also asked in examinations.</p>
+<div class="tw"><table><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>&amp; <code>|</code> ^ ~</td><td>AND, OR, XOR, complement of bits</td><td>42 &amp; 15 = 10, 42 ^ 15 = 37, ~42 = −43</td></tr><tr><td>&lt;&lt;</td><td>Left shift: each step multiplies by 2</td><td>13 &lt;&lt; 2 = 52</td></tr><tr><td>&gt;&gt;</td><td>Right shift with the sign bit: each step divides by 2</td><td>−8 &gt;&gt; 1 = −4</td></tr><tr><td>&gt;&gt;&gt;</td><td>Right shift with zeros (unsigned)</td><td>−1 &gt;&gt;&gt; 24 = 255</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 143.4" role="img" aria-label="Left shift and right shift" font-family="Verdana,DejaVu Sans,sans-serif"><text x="22.1" y="34.3" font-size="7.6" fill="#1d1d1f" font-weight="700">13</text><path d="M68.1 37.3L85.3 37.3L85.3 20.1L68.1 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="74.4" y="31.4" font-size="7.4" fill="#1d1d1f">0</text><path d="M85.3 37.3L102.5 37.3L102.5 20.1L85.3 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="91.6" y="31.4" font-size="7.4" fill="#1d1d1f">0</text><path d="M102.5 37.3L119.7 37.3L119.7 20.1L102.5 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="108.7" y="31.4" font-size="7.4" fill="#1d1d1f">0</text><path d="M119.7 37.3L136.9 37.3L136.9 20.1L119.7 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="125.9" y="31.4" font-size="7.4" fill="#1d1d1f">0</text><path d="M136.9 37.3L154.1 37.3L154.1 20.1L136.9 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="143.1" y="31.4" font-size="7.4" fill="#1d1d1f">1</text><path d="M154.1 37.3L171.3 37.3L171.3 20.1L154.1 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="160.3" y="31.4" font-size="7.4" fill="#1d1d1f">1</text><path d="M171.3 37.3L188.5 37.3L188.5 20.1L171.3 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="177.5" y="31.4" font-size="7.4" fill="#1d1d1f">0</text><path d="M188.5 37.3L205.7 37.3L205.7 20.1L188.5 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="194.7" y="31.4" font-size="7.4" fill="#1d1d1f">1</text><text x="22.1" y="64.7" font-size="7.6" fill="#1d1d1f" font-weight="700">13 &lt;&lt; 2</text><path d="M68.1 67.6L85.3 67.6L85.3 50.4L68.1 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="74.4" y="61.7" font-size="7.4" fill="#1d1d1f">0</text><path d="M85.3 67.6L102.5 67.6L102.5 50.4L85.3 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="91.6" y="61.7" font-size="7.4" fill="#1d1d1f">0</text><path d="M102.5 67.6L119.7 67.6L119.7 50.4L102.5 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="108.7" y="61.7" font-size="7.4" fill="#1d1d1f">1</text><path d="M119.7 67.6L136.9 67.6L136.9 50.4L119.7 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="125.9" y="61.7" font-size="7.4" fill="#1d1d1f">1</text><path d="M136.9 67.6L154.1 67.6L154.1 50.4L136.9 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="143.1" y="61.7" font-size="7.4" fill="#1d1d1f">0</text><path d="M154.1 67.6L171.3 67.6L171.3 50.4L154.1 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="160.3" y="61.7" font-size="7.4" fill="#1d1d1f">1</text><path d="M171.3 67.6L188.5 67.6L188.5 50.4L171.3 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="177.5" y="61.7" font-size="7.4" fill="#1d1d1f">0</text><path d="M188.5 67.6L205.7 67.6L205.7 50.4L188.5 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="194.7" y="61.7" font-size="7.4" fill="#1d1d1f">0</text><text x="222.4" y="64.7" font-size="7" fill="#1d1d1f">= 52, zeros enter from the right</text><text x="22.1" y="95" font-size="7.6" fill="#1d1d1f" font-weight="700">-8 &gt;&gt; 1</text><path d="M68.1 98L85.3 98L85.3 80.8L68.1 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="74.4" y="92.1" font-size="7.4" fill="#1d1d1f">1</text><path d="M85.3 98L102.5 98L102.5 80.8L85.3 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="91.6" y="92.1" font-size="7.4" fill="#1d1d1f">1</text><path d="M102.5 98L119.7 98L119.7 80.8L102.5 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="108.7" y="92.1" font-size="7.4" fill="#1d1d1f">1</text><path d="M119.7 98L136.9 98L136.9 80.8L119.7 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="125.9" y="92.1" font-size="7.4" fill="#1d1d1f">1</text><path d="M136.9 98L154.1 98L154.1 80.8L136.9 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="143.1" y="92.1" font-size="7.4" fill="#1d1d1f">1</text><path d="M154.1 98L171.3 98L171.3 80.8L154.1 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="160.3" y="92.1" font-size="7.4" fill="#1d1d1f">1</text><path d="M171.3 98L188.5 98L188.5 80.8L171.3 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="177.5" y="92.1" font-size="7.4" fill="#1d1d1f">0</text><path d="M188.5 98L205.7 98L205.7 80.8L188.5 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="194.7" y="92.1" font-size="7.4" fill="#1d1d1f">0</text><text x="222.4" y="95" font-size="7" fill="#1d1d1f">= -4, the sign bit is copied</text><text x="222.4" y="34.3" font-size="7" fill="#1d1d1f">(only the last 8 of the 32 bits are shown)</text><text x="22.1" y="122.3" font-size="7" fill="#1d1d1f">&gt;&gt;&gt; fills with zeros from the left, so the result of a negative number becomes positive</text></svg><figcaption>Figure 7 Left shift and right shift</figcaption></figure>
+<h4>The assignment operator and the ? operator</h4>
+<p><b>var = expression;</b> An assignment also has a value, so a chain is possible: <code>x = y = z = 100;</code>.</p>
+<p>The <b>ternary operator</b> is a short form of if-else:</p>
+<h4>expression1 ? expression2 : expression3</h4>
+<p>If expression1 (a boolean) is true, expression2 is evaluated, otherwise expression3. Both must give values of compatible types.</p>
+<pre>ratio = (d == 0) ? 0 : n / d;
+String r = (marks &gt;= 40) ? "Pass" : "Fail";</pre>
+<h3 id="m1-q8" class="sq"><span class="no">Q8</span><span><span class="topic">if and switch</span> Explain the selection statements of Java, with a program.</span></h3>
+<p class="ans">Answer</p>
+<h4>The if statement</h4>
+<pre>if (condition) statement1;
+else statement2;</pre>
+<ul><li><b>Nested if:</b> an else belongs to the <b>nearest</b> if in the same block that has no else.</li><li><b>if-else-if ladder:</b> the conditions are tested from the top. The first one that is true is executed, and the rest is skipped. The last else is the default.</li></ul>
+<h4>The traditional switch</h4>
+<pre>switch (expression) {
+    case value1:
+        statements
+        break;
+    case value2:
+        statements
+        break;
+    default:
+        statements
+}</pre>
+<figure><svg viewBox="0 0 493.3 157.5" role="img" aria-label="Flow of a switch statement" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M42.3 42.3L127.3 42.3L127.3 20.1L42.3 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="62.2" y="33.9" font-size="7.4" fill="#1d1d1f" font-weight="700">expression</text><path d="M42.3 71.7L127.3 71.7L127.3 51.4L42.3 51.4Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="70.9" y="64.3" font-size="7.4" fill="#1d1d1f">case 1?</text><path d="M127.3 61.5L179.9 61.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M179.9 61.5L176.2 60L176.2 63.1Z" fill="#1f3a5f"/><path d="M179.9 71.7L277 71.7L277 51.4L179.9 51.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="204" y="64.3" font-size="7.4" fill="#1d1d1f">statements 1</text><text x="147.8" y="58.6" font-size="6.8" fill="#1d1d1f">yes</text><path d="M277 61.5L323.5 61.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M323.5 61.5L319.8 60L319.8 63.1Z" fill="#1f3a5f"/><text x="290.6" y="58.6" font-size="6.8" fill="#1d1d1f">break</text><path d="M84.8 71.7L84.8 83.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M84.8 83.8L86.4 80.1L83.2 80.1Z" fill="#1f3a5f"/><text x="90.9" y="82.4" font-size="6.8" fill="#1d1d1f">no</text><path d="M42.3 104L127.3 104L127.3 83.8L42.3 83.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="70.9" y="96.6" font-size="7.4" fill="#1d1d1f">case 2?</text><path d="M127.3 93.9L179.9 93.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M179.9 93.9L176.2 92.3L176.2 95.5Z" fill="#1f3a5f"/><path d="M179.9 104L277 104L277 83.8L179.9 83.8Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="204" y="96.6" font-size="7.4" fill="#1d1d1f">statements 2</text><text x="147.8" y="91" font-size="6.8" fill="#1d1d1f">yes</text><path d="M277 93.9L323.5 93.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M323.5 93.9L319.8 92.3L319.8 95.5Z" fill="#1f3a5f"/><text x="290.6" y="91" font-size="6.8" fill="#1d1d1f">break</text><path d="M84.8 104L84.8 116.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M84.8 116.2L86.4 112.5L83.2 112.5Z" fill="#1f3a5f"/><text x="90.9" y="114.7" font-size="6.8" fill="#1d1d1f">no</text><path d="M42.3 136.4L127.3 136.4L127.3 116.2L42.3 116.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="72" y="129" font-size="7.4" fill="#1d1d1f">default</text><path d="M127.3 126.3L179.9 126.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M179.9 126.3L176.2 124.7L176.2 127.8Z" fill="#1f3a5f"/><path d="M179.9 136.4L277 136.4L277 116.2L179.9 116.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="204" y="129" font-size="7.4" fill="#1d1d1f">statements 3</text><path d="M277 126.3L323.5 126.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M323.5 126.3L319.8 124.7L319.8 127.8Z" fill="#1f3a5f"/><path d="M84.8 42.3L84.8 51.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M84.8 51.4L86.4 47.7L83.2 47.7Z" fill="#1f3a5f"/><path d="M323.5 61.5L323.5 126.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M323.5 93.9L361.9 93.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M361.9 93.9L358.3 92.3L358.3 95.5Z" fill="#1f3a5f"/><path d="M361.9 105L463.1 105L463.1 82.8L361.9 82.8Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="384.2" y="96.6" font-size="7.4" fill="#1d1d1f">next statement</text><path d="M238.5 71.7L238.5 75.7" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M238.5 71.7L238.5 83.8" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M238.5 83.8L240.1 80.1L237 80.1Z" fill="#c0392b"/><text x="244.6" y="82.9" font-size="6.6" fill="#1d1d1f">no break: fall through</text></svg><figcaption>Figure 8 Flow of a switch statement</figcaption></figure>
+<ul><li>The expression may be byte, short, int, char, a <b>String</b> or an <b>enum</b>. Each case value must be a constant, and no value may be repeated.</li><li>Without <b>break</b>, execution <b>falls through</b> into the next case. Several cases can share the same statements in this way.</li><li>switch tests only <b>equality</b>; an if can test any boolean expression. A switch is usually faster than a long ladder.</li><li>A switch can be nested in another switch.</li></ul>
+<h4>Program: Ladder and switch</h4>
+<pre>class Season {
+    public static void main(String[] args) {
+        int month = 4, marks = 72;
+        String s;
+        switch (month) {
+            case 12: case 1: case 2:  s = "Winter"; break;
+            case 3: case 4: case 5:   s = "Summer"; break;
+            case 6: case 7: case 8: case 9: s = "Monsoon"; break;
+            case 10: case 11:         s = "Autumn"; break;
+            default:                  s = "Wrong month";
+        }
+        System.out.println("Month " + month + ": " + s);
+
+        String g;
+        if (marks &gt;= 90) g = "O";
+        else if (marks &gt;= 80) g = "A+";
+        else if (marks &gt;= 70) g = "A";
+        else if (marks &gt;= 40) g = "B or C";
+        else g = "F";
+        System.out.println("Grade " + g);
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Month 4: Summer
+Grade A</pre>
+<h3 id="m1-q9" class="sq"><span class="no">Q9</span><span><span class="topic">Loops and Jump Statements</span> Explain the iteration statements of Java with the for-each loop, and the jump statements break, continue and return.</span></h3>
+<p class="ans">Answer</p>
+<div class="tw"><table><thead><tr><th>Loop</th><th>Condition is tested</th><th>Minimum passes</th><th>Use</th></tr></thead><tbody><tr><td>while</td><td>Before the body</td><td>0</td><td>Number of passes is not known</td></tr><tr><td>do-while</td><td>After the body</td><td>1</td><td>Menus, reading input</td></tr><tr><td>for</td><td>Before the body</td><td>0</td><td>Number of passes is known</td></tr><tr><td>for-each</td><td>For every element</td><td>0</td><td>Reading all the elements of an array or a collection</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 196.3" role="img" aria-label="The three basic loops" font-family="Verdana,DejaVu Sans,sans-serif"><text x="62.8" y="26.1" font-size="7.8" fill="#1d1d1f" font-weight="700">while</text><path d="M74.7 33.6L74.7 64" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M74.7 64L76.2 60.3L73.1 60.3Z" fill="#1f3a5f"/><path d="M43.3 79.1L74.7 64L106 79.1L74.7 94.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="59.2" y="84.4" font-size="6.8" fill="#1d1d1f">condition</text><path d="M74.7 94.3L74.7 108.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M74.7 108.5L76.2 104.8L73.1 104.8Z" fill="#1f3a5f"/><text x="79.7" y="107.1" font-size="6.6" fill="#1d1d1f">true</text><path d="M43.3 126.7L106 126.7L106 108.5L43.3 108.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="66.1" y="120.1" font-size="7" fill="#1d1d1f">body</text><path d="M43.3 117.6L30.2 117.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M30.2 117.6L30.2 79.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M30.2 79.1L43.3 79.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M43.3 79.1L39.6 77.6L39.6 80.7Z" fill="#1f3a5f"/><path d="M106 79.1L121.2 79.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M121.2 79.1L121.2 167.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M121.2 167.1L121.2 175.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M121.2 175.2L122.8 171.5L119.7 171.5Z" fill="#1f3a5f"/><text x="109.1" y="76.7" font-size="6.6" fill="#1d1d1f">false</text><text x="371.9" y="26.1" font-size="7.8" fill="#1d1d1f" font-weight="700">for</text><path d="M346.8 51.8L409.5 51.8L409.5 35.6L346.8 35.6Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="357.6" y="46.2" font-size="6.8" fill="#1d1d1f">initialization</text><path d="M378.1 51.8L378.1 64" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M378.1 64L379.7 60.3L376.6 60.3Z" fill="#1f3a5f"/><path d="M346.8 79.1L378.1 64L409.5 79.1L378.1 94.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="362.6" y="84.4" font-size="6.8" fill="#1d1d1f">condition</text><path d="M378.1 94.3L378.1 108.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M378.1 108.5L379.7 104.8L376.6 104.8Z" fill="#1f3a5f"/><text x="383.2" y="107.1" font-size="6.6" fill="#1d1d1f">true</text><path d="M346.8 126.7L409.5 126.7L409.5 108.5L346.8 108.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="369.6" y="120.1" font-size="7" fill="#1d1d1f">body</text><path d="M378.1 126.7L378.1 138.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M378.1 138.8L379.7 135.1L376.6 135.1Z" fill="#1f3a5f"/><path d="M346.8 155L409.5 155L409.5 138.8L346.8 138.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="363.8" y="149.3" font-size="6.8" fill="#1d1d1f">iteration</text><path d="M346.8 146.9L333.6 146.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M333.6 146.9L333.6 79.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M333.6 79.1L346.8 79.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M346.8 79.1L343.1 77.6L343.1 80.7Z" fill="#1f3a5f"/><path d="M409.5 79.1L424.7 79.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M424.7 79.1L424.7 167.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M424.7 167.1L424.7 175.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M424.7 175.2L426.2 171.5L423.1 171.5Z" fill="#1f3a5f"/><text x="412.5" y="76.7" font-size="6.6" fill="#1d1d1f">false</text><text x="205.3" y="26.1" font-size="7.8" fill="#1d1d1f" font-weight="700">do-while</text><path d="M224.4 33.6L224.4 49.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M224.4 49.8L225.9 46.1L222.8 46.1Z" fill="#1f3a5f"/><path d="M193 68L255.7 68L255.7 49.8L193 49.8Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="215.8" y="61.4" font-size="7" fill="#1d1d1f">body</text><path d="M224.4 68L224.4 84.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M224.4 84.2L225.9 80.5L222.8 80.5Z" fill="#1f3a5f"/><path d="M193 99.4L224.4 84.2L255.7 99.4L224.4 114.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="208.9" y="104.6" font-size="6.8" fill="#1d1d1f">condition</text><path d="M193 99.4L179.9 99.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M179.9 99.4L179.9 58.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M179.9 58.9L193 58.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M193 58.9L189.3 57.4L189.3 60.5Z" fill="#1f3a5f"/><text x="176.5" y="96.9" font-size="6.6" fill="#1d1d1f">true</text><path d="M224.4 114.5L224.4 175.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M224.4 175.2L225.9 171.5L222.8 171.5Z" fill="#1f3a5f"/><text x="229.4" y="131.3" font-size="6.6" fill="#1d1d1f">false</text></svg><figcaption>Figure 9 The three basic loops</figcaption></figure>
+<pre>while (condition) { body }
+do { body } while (condition);
+for (initialization; condition; iteration) { body }
+for (type var : collection) { body }</pre>
+<ul><li><b>Variations of for:</b> the control variable can be declared in the loop; several variables can be joined with commas: <code>for (a = 1, b = 4; a &lt; b; a++, b--)</code>; any of the three parts may be empty: <code>for ( ; ; )</code> is an endless loop.</li><li>A <b>nested loop</b> is a loop inside the body of another loop.</li></ul>
+<h4>The for-each loop</h4>
+<p>The <b>for-each</b> form goes through a collection from start to end, without an index.</p>
+<h4>for (type itr-var : collection) statement</h4>
+<ul><li>In each pass, the next element is <b>copied</b> into the iteration variable. A change of this variable does <b>not</b> change the array.</li><li>It works for multidimensional arrays: the outer variable is then a one-dimensional array.</li><li>break can be used to stop early.</li></ul>
+<p><b>Type inference in a for loop:</b> <code>for (var x = 2.5; x &lt; 100; x = x * 2)</code> and <code>for (var v : nums)</code> are allowed from JDK 10.</p>
+<h4>Jump statements</h4>
+<h4>break</h4>
+<p>It has three uses:</p>
+<ol><li>It ends a case in a switch.</li><li>It leaves a loop at once. In nested loops only the <b>inner</b> loop is left.</li><li><b>Labelled break:</b> <code>break label;</code> leaves the labelled block, and with it all the loops inside. It is a civilized form of goto.</li></ol>
+<h4>continue</h4>
+<p><code>continue;</code> skips the rest of the body and starts the next pass. In while and do-while the control goes to the condition, in for it goes to the iteration part. <code>continue label;</code> continues the labelled outer loop.</p>
+<h4>return</h4>
+<p><code>return;</code> or <code>return value;</code> leaves the current method and goes back to the caller. Code directly after a return gives the error "unreachable code".</p>
+<h4>Program: Jump statements</h4>
+<pre>class Jumps {
+    static int find(int[] a, int key) {
+        for (int i = 0; i &lt; a.length; i++)
+            if (a[i] == key) return i;              // leaves the method
+        return -1;
+    }
+    public static void main(String[] args) {
+        for (int i = 1; i &lt;= 10; i++) {
+            if (i % 2 == 0) continue;               // skip the even numbers
+            if (i &gt; 7) break;                       // stop the loop
+            System.out.print(i + " ");
+        }
+        System.out.println();
+
+        outer:
+        for (int i = 1; i &lt;= 3; i++) {
+            for (int j = 1; j &lt;= 3; j++) {
+                if (i * j == 4) break outer;        // leaves both loops
+                System.out.print(i * j + " ");
+            }
+        }
+        System.out.println("\nIndex of 30: " + find(new int[]{10, 20, 30}, 30));
+    }
+}</pre>
+<h4>Output</h4>
+<pre>1 3 5 7
+1 2 3 2
+Index of 30: 2</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>break</th><th>continue</th></tr></thead><tbody><tr><td>Effect</td><td>Ends the loop</td><td>Ends only the present pass</td></tr><tr><td>Control goes to</td><td>The statement after the loop</td><td>The next pass</td></tr><tr><td>Used in</td><td>Loops, switch, labelled blocks</td><td>Loops only</td></tr></tbody></table></div>
+<h2 id="module-2">Module 2: Classes, Objects, Constructors and Methods</h2>
+<h3 id="m2-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Classes and Objects</span> Define class and object. Explain how objects are declared and how references are assigned. What is garbage collection?</span></h3>
+<p class="ans">Answer</p>
+<p>A <b>class</b> is a new data type made by the programmer. It is a <b>template (blueprint)</b> for objects. An <b>object</b> is an <b>instance</b> of a class. A class is a logical idea; an object is a real thing with a place in memory.</p>
+<pre>class ClassName {
+    type instanceVariable1;              // data
+    type instanceVariable2;
+
+    type methodName(parameter-list) {    // code
+        // body of the method
+    }
+}</pre>
+<ul><li>The data are called <b>instance variables (fields)</b>, because every object has its own copy.</li><li>The code is in the <b>methods</b>. Variables and methods together are the <b>members</b> of the class.</li><li>The <b>dot operator</b> is used to reach a member: <code>object.variable</code>, <code>object.method(…)</code>.</li></ul>
+<h4>Declaring objects</h4>
+<p>An object is made in two steps, which are usually written together.</p>
+<pre>Box mybox;              // 1. a reference variable (no object yet)
+mybox = new Box();      // 2. new makes the object and gives its address
+Box b = new Box();      // both steps in one line</pre>
+<figure><svg viewBox="0 0 493.3 157.9" role="img" aria-label="Declaring a reference variable and creating the object" font-family="Verdana,DejaVu Sans,sans-serif"><text x="22.1" y="44.3" font-size="7.6" fill="#1d1d1f" font-weight="700">Box mybox;</text><path d="M137.4 49.8L194 49.8L194 29.6L137.4 29.6Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="159" y="42.4" font-size="7.4" fill="#1d1d1f">null</text><text x="153.9" y="26.1" font-size="7" fill="#1d1d1f">mybox</text><text x="212.2" y="44.3" font-size="7" fill="#1d1d1f">a reference variable, no object yet</text><text x="22.1" y="101" font-size="7.6" fill="#1d1d1f" font-weight="700">mybox = new Box();</text><path d="M137.4 106.4L194 106.4L194 86.2L137.4 86.2Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="151.2" y="99.1" font-size="7.4" fill="#1d1d1f">address</text><text x="153.9" y="82.8" font-size="7" fill="#1d1d1f">mybox</text><path d="M194 96.3L268.9 96.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M268.9 96.3L265.2 94.8L265.2 97.9Z" fill="#1f3a5f"/><path d="M270.9 88.2L376.1 88.2L376.1 72.1L270.9 72.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="302.7" y="82.7" font-size="7" fill="#1d1d1f" font-weight="700">Box object</text><path d="M270.9 104.4L376.1 104.4L376.1 88.2L270.9 88.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="313.9" y="98.9" font-size="7" fill="#1d1d1f">width</text><path d="M270.9 120.6L376.1 120.6L376.1 104.4L270.9 104.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="312.5" y="115" font-size="7" fill="#1d1d1f">height</text><path d="M270.9 136.8L376.1 136.8L376.1 120.6L270.9 120.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="313.5" y="131.2" font-size="7" fill="#1d1d1f">depth</text></svg><figcaption>Figure 10 Declaring a reference variable and creating the object</figcaption></figure>
+<ul><li><b>new</b> gets memory for the object while the program runs (<b>dynamic allocation</b>) and returns a <b>reference</b> to it.</li><li><b>Box( )</b> is a call of the <b>constructor</b>. If the class has no constructor, Java gives a default one.</li><li>If there is not enough memory, new gives an exception (error) at run time.</li><li>Primitive types (int, char, …) are not objects. They do not need new, and this makes them fast.</li></ul>
+<h4>Assigning object reference variables</h4>
+<pre>Box b1 = new Box();
+Box b2 = b1;            // no new object: both refer to the SAME object
+b2.width = 50;          // b1.width is now also 50
+b1 = null;              // b2 still refers to the object</pre>
+<figure><svg viewBox="0 0 493.3 121.5" role="img" aria-label="Two reference variables that refer to one object" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M26.1 49.8L82.8 49.8L82.8 29.6L26.1 29.6Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="40.4" y="42.3" font-size="7.2" fill="#1d1d1f">address</text><text x="49" y="26.1" font-size="7.8" fill="#1d1d1f" font-weight="700">b1</text><path d="M26.1 100.4L82.8 100.4L82.8 80.2L26.1 80.2Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="40.4" y="92.9" font-size="7.2" fill="#1d1d1f">address</text><text x="49" y="76.7" font-size="7.8" fill="#1d1d1f" font-weight="700">b2</text><path d="M82.8 39.7L161.7 57.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M161.7 57.9L158.4 55.6L157.7 58.6Z" fill="#1f3a5f"/><path d="M82.8 90.3L161.7 72.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M161.7 72.1L157.7 71.4L158.4 74.4Z" fill="#1f3a5f"/><path d="M162.7 47.8L265.9 47.8L265.9 31.6L162.7 31.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="185" y="42.2" font-size="7" fill="#1d1d1f" font-weight="700">one Box object</text><path d="M162.7 64L265.9 64L265.9 47.8L162.7 47.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="194.9" y="58.4" font-size="7" fill="#1d1d1f">width = 50</text><path d="M162.7 80.2L265.9 80.2L265.9 64L162.7 64Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="193.5" y="74.6" font-size="7" fill="#1d1d1f">height = 20</text><path d="M162.7 96.3L265.9 96.3L265.9 80.2L162.7 80.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="194.5" y="90.8" font-size="7" fill="#1d1d1f">depth = 15</text><text x="293.2" y="48.4" font-size="7.2" fill="#1d1d1f" font-weight="700">b2 = b1; copies only the address</text><text x="293.2" y="64.6" font-size="7.2" fill="#1d1d1f">b2.width = 50; is also seen with b1</text><text x="293.2" y="80.8" font-size="7.2" fill="#1d1d1f">b1 = null; does not remove the object</text></svg><figcaption>Figure 11 Two reference variables that refer to one object</figcaption></figure>
+<p><b>Remember:</b> an assignment of one reference variable to another copies only the reference, not the object.</p>
+<h4>Garbage collection</h4>
+<p>In C++ the programmer must free the memory with delete. Java does it automatically: <b>garbage collection</b>. When no reference to an object exists any more, the object is not needed, and its memory can be taken back.</p>
+<pre>Box b = new Box();
+b = null;                 // the object can now be collected
+b = new Box();
+b = new Box();            // the first of these two can be collected</pre>
+<ul><li>The collector runs <b>from time to time</b>, when memory is needed, not at a fixed moment. <code>System.gc()</code> is only a request.</li><li><b>Advantages:</b> no memory leaks by forgotten delete, no use of memory that is already freed.</li><li>The old method <b>finalize( )</b> was called before an object was removed. It is <b>deprecated</b> since JDK 9 and should not be used. Use AutoCloseable with try-with-resources to close files.</li></ul>
+<h3 id="m2-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Constructors and the this Keyword</span> What is a constructor? Explain its types, with a program. Write the uses of the keyword this.</span></h3>
+<p class="ans">Answer</p>
+<p>A <b>constructor</b> initializes an object at the moment when it is created.</p>
+<ul><li>It has the <b>same name as the class</b>.</li><li>It has <b>no return type</b>, not even void. Its implicit type is the class itself.</li><li>It is called automatically by new, before new returns.</li></ul>
+<div class="tw"><table><thead><tr><th>Type</th><th>Explanation</th><th>Example</th></tr></thead><tbody><tr><td>Default constructor</td><td>Given by Java if the class has no constructor; the fields get 0, false or null</td><td><code>Box b = new Box();</code></td></tr><tr><td>No-argument constructor</td><td>Written by the programmer, without parameters</td><td><code>Box() { width = 10; }</code></td></tr><tr><td>Parameterized constructor</td><td>Gets values for the fields</td><td><code>Box(double w, double h, double d)</code></td></tr></tbody></table></div>
+<p>As soon as the class has one constructor of its own, Java does <b>not</b> give the default constructor.</p>
+<h4>Program for constructors</h4>
+<pre>class Box {
+    double width, height, depth;
+    Box() {                                        // no-argument constructor
+        width = height = depth = 1;
+    }
+    Box(double w, double h, double d) {            // parameterized constructor
+        width = w; height = h; depth = d;
+    }
+    double volume() { return width * height * depth; }
+}
+class ConsDemo {
+    public static void main(String[] args) {
+        Box unit = new Box();
+        Box big = new Box(10, 20, 15);
+        System.out.println("Unit box: " + unit.volume());
+        System.out.println("Big box : " + big.volume());
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Unit box: 1.0
+Big box : 3000.0</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>Constructor</th><th>Method</th></tr></thead><tbody><tr><td>Name</td><td>Same as the class</td><td>Any name</td></tr><tr><td>Return type</td><td>None</td><td>Must be given (or void)</td></tr><tr><td>Call</td><td>Automatic, by new</td><td>By the programmer, with the dot operator</td></tr><tr><td>Purpose</td><td>To initialize an object</td><td>To do some work</td></tr><tr><td>Inherited</td><td>No</td><td>Yes</td></tr></tbody></table></div>
+<h4>The keyword this</h4>
+<p><b>this</b> is a reference to the <b>current object</b>, the object for which the method was called. Its uses:</p>
+<ol><li><b>To solve name conflicts (instance variable hiding).</b> If a parameter has the same name as an instance variable, the parameter hides the variable. <code>this.width</code> is then the instance variable.</li><li><b>To call another constructor of the same class:</b> <code>this(…)</code>. It must be the first statement of the constructor.</li><li>To pass the current object to another method, or to return it: <code>return this;</code>.</li></ol>
+<pre>class Student {
+    String usn, name;
+    int marks;
+    Student(String usn, String name, int marks) {
+        this.usn = usn;                         // field = parameter
+        this.name = name;
+        this.marks = marks;
+    }
+    Student(String usn, String name) {
+        this(usn, name, 0);                     // calls the first constructor
+    }
+    Student addMarks(int m) {
+        marks += m;
+        return this;                            // the current object
+    }
+    void show() { System.out.println(usn + " " + name + " " + marks); }
+}
+class ThisDemo {
+    public static void main(String[] args) {
+        new Student("1VT24CS001", "Asha", 78).show();
+        Student s = new Student("1VT24CS002", "Ravi");
+        s.addMarks(30).addMarks(25).show();     // chain of calls
+    }
+}</pre>
+<h4>Output</h4>
+<pre>1VT24CS001 Asha 78
+1VT24CS002 Ravi 55</pre>
+<h3 id="m2-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Program for N Student Objects</span> Create a class Student with USN, name, branch and phone. Write a Java program to create N Student objects and print their details.</span></h3>
+<p class="ans">Answer</p>
+<p>An array can hold references to objects. First the array is made with new, then <b>every object</b> is made with new. Before that, each element is null.</p>
+<pre>Student[] s = new Student[n];           // n references, all null
+s[0] = new Student(…);                  // the first object</pre>
+<pre>import java.util.Scanner;
+class Student {
+    private final String usn, name, branch, phone;
+    Student(String usn, String name, String branch, String phone) {
+        this.usn = usn; this.name = name; this.branch = branch; this.phone = phone;
+    }
+    void show() { System.out.printf("%-12s%-8s%-8s%s%n", usn, name, branch, phone); }
+}
+class StudentDemo {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int n = in.nextInt();                          // number of students
+        Student[] s = new Student[n];                  // array of references
+        for (int i = 0; i &lt; n; i++)
+            s[i] = new Student(in.next(), in.next(), in.next(), in.next());
+        System.out.printf("%-12s%-8s%-8s%s%n", "USN", "Name", "Branch", "Phone");
+        for (Student x : s) x.show();
+        in.close();
+    }
+}</pre>
+<h4>Output</h4>
+<pre>USN         Name    Branch  Phone
+1VT25CS001  Asha    CSE     9000000001
+1VT25IS014  Ravi    ISE     9000000002
+1VT25EC020  Meena   ECE     9000000003</pre>
+<p>The input was 3 and then one line for each student, for example <code>1VT25CS001 Asha CSE 9000000001</code>.</p>
+<h3 id="m2-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Stack Program</span> Write a Java program for a stack that holds a maximum of 10 integers, with suitable methods.</span></h3>
+<p class="ans">Answer</p>
+<pre>class Stack {
+    private final int[] stck = new int[10];
+    private int tos = -1;                          // top of stack
+    void push(int item) {
+        if (tos == 9) System.out.println("Stack is full: " + item + " not added");
+        else stck[++tos] = item;
+    }
+    int pop() {
+        if (tos &lt; 0) { System.out.println("Stack is empty"); return 0; }
+        return stck[tos--];
+    }
+    int peek() { return tos &lt; 0 ? 0 : stck[tos]; }
+    boolean isEmpty() { return tos &lt; 0; }
+    void display() {
+        System.out.print("Stack (top first):");
+        for (int i = tos; i &gt;= 0; i--) System.out.print(" " + stck[i]);
+        System.out.println();
+    }
+}
+class StackDemo {
+    public static void main(String[] args) {
+        Stack s = new Stack();
+        for (int i = 1; i &lt;= 11; i++) s.push(i * 10);    // the 11th does not fit
+        s.display();
+        System.out.println("Popped " + s.pop() + " and " + s.pop());
+        System.out.println("Top is now " + s.peek());
+        while (!s.isEmpty()) s.pop();
+        s.pop();                                         // underflow
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Stack is full: 110 not added
+Stack (top first): 100 90 80 70 60 50 40 30 20 10
+Popped 100 and 90
+Top is now 80
+Stack is empty</pre>
+<p>The array and tos are <b>private</b>, so a wrong index can never be set from outside. This is <b>encapsulation</b>.</p>
+<h3 id="m2-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Method Overloading</span> What is method overloading? Explain with a program. Can constructors be overloaded?</span></h3>
+<p class="ans">Answer</p>
+<p>Two or more methods of one class can have the <b>same name</b>, if their <b>parameter lists are different</b> (in number, type or order of the parameters). This is <b>method overloading</b>, one way in which Java gives polymorphism (compile-time polymorphism).</p>
+<ul><li>The compiler chooses the method by the arguments of the call.</li><li>The <b>return type alone is not enough</b> to make two versions different.</li><li>If there is no exact match, Java uses <b>automatic type conversion</b>: a method for double can be called with an int.</li></ul>
+<h4>Program for method overloading</h4>
+<pre>class Area {
+    double area(double r) { return Math.PI * r * r; }            // circle
+    double area(double l, double b) { return l * b; }            // rectangle
+    int area(int side) { return side * side; }                   // square
+    String area(String s) { return "no area for " + s; }
+}
+class OverDemo {
+    public static void main(String[] args) {
+        Area a = new Area();
+        System.out.println("Square    " + a.area(5));
+        System.out.printf("Circle    %.3f%n", a.area(5.0));
+        System.out.println("Rectangle " + a.area(4, 2.5));       // 4 becomes 4.0
+        System.out.println(a.area("a point"));
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Square    25
+Circle    78.540
+Rectangle 10.0
+no area for a point</pre>
+<p><b>Constructors can also be overloaded</b> . Then objects can be created in different ways.</p>
+<h3 id="m2-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Argument Passing</span> Explain call-by-value and call-by-reference. How are primitive types and objects passed in Java?</span></h3>
+<p class="ans">Answer</p>
+<p>There are two general ways to pass an argument: <b>call-by-value</b> (the method gets a copy) and <b>call-by-reference</b> (the method gets the address of the argument).</p>
+<p><b>Java uses only call-by-value.</b> But the effect depends on what is copied:</p>
+<div class="tw"><table><thead><tr><th>Argument</th><th>What is copied</th><th>Effect</th></tr></thead><tbody><tr><td>Primitive type</td><td>The value</td><td>A change inside the method does <b>not</b> change the argument</td></tr><tr><td>Object</td><td>The reference (address)</td><td>The method works on the <b>same object</b>, so a change of its fields is seen outside</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 169.2" role="img" aria-label="Passing a primitive value and passing an object" font-family="Verdana,DejaVu Sans,sans-serif"><text x="88.4" y="28.8" font-size="7.8" fill="#1d1d1f" font-weight="700">Primitive type</text><path d="M40.3 62.6L96.9 62.6L96.9 42.3L40.3 42.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="56.1" y="55.2" font-size="7.4" fill="#1d1d1f">a = 15</text><path d="M96.9 52.4L141.4 52.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M141.4 52.4L137.8 50.9L137.8 54Z" fill="#1f3a5f"/><text x="111.2" y="50" font-size="6.8" fill="#1d1d1f">copy</text><path d="M141.4 62.6L198.1 62.6L198.1 42.3L141.4 42.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="158.4" y="55.2" font-size="7.4" fill="#1d1d1f">i = 15</text><path d="M169.8 62.6L169.8 78.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M169.8 78.7L171.3 75L168.2 75Z" fill="#1f3a5f"/><path d="M141.4 99L198.1 99L198.1 78.7L141.4 78.7Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="158.4" y="91.6" font-size="7.4" fill="#1d1d1f">i = 30</text><text x="46.6" y="93.5" font-size="7.2" fill="#1d1d1f" font-weight="700">a is still 15</text><text x="59.5" y="73.3" font-size="6.8" fill="#1d1d1f" font-style="italic">caller</text><text x="59.8" y="109.7" font-size="7" fill="#1d1d1f">the method changes only its copy</text><path d="M238.5 20.1L238.5 147.5" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="339.6" y="28.8" font-size="7.8" fill="#1d1d1f" font-weight="700">Object</text><path d="M253.7 62.6L304.3 62.6L304.3 42.3L253.7 42.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="276.7" y="55.2" font-size="7.4" fill="#1d1d1f">n</text><path d="M403.4 62.6L454 62.6L454 42.3L403.4 42.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="413.5" y="55.1" font-size="7.2" fill="#1d1d1f">n (copy)</text><path d="M293.2 62.6L327.6 86.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M327.6 86.8L325.4 83.4L323.6 86Z" fill="#1f3a5f"/><path d="M414.5 62.6L380.2 86.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M380.2 86.8L384.1 86L382.3 83.4Z" fill="#1f3a5f"/><path d="M315.4 104L392.3 104L392.3 87.8L315.4 87.8Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="331.3" y="98.5" font-size="7" fill="#1d1d1f" font-weight="700">Num object</text><path d="M315.4 120.2L392.3 120.2L392.3 104L315.4 104Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="342" y="114.6" font-size="7" fill="#1d1d1f">a = 30</text><path d="M315.4 136.4L392.3 136.4L392.3 120.2L315.4 120.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="341.9" y="130.8" font-size="7" fill="#1d1d1f">b = 10</text><text x="283.4" y="148.1" font-size="7" fill="#1d1d1f">both references lead to the same object</text><text x="269.8" y="73.3" font-size="6.8" fill="#1d1d1f" font-style="italic">caller</text><text x="417.7" y="73.3" font-size="6.8" fill="#1d1d1f" font-style="italic">method</text></svg><figcaption>Figure 12 Passing a primitive value and passing an object</figcaption></figure>
+<pre>class Num {
+    int a, b;
+    Num(int i, int j) { a = i; b = j; }
+}
+class PassDemo {
+    static void change(int i, int j) { i *= 2; j /= 2; }          // primitive
+    static void change(Num n) { n.a *= 2; n.b /= 2; }             // object
+    static void replace(Num n) { n = new Num(0, 0); }             // only the copy
+    public static void main(String[] args) {
+        int a = 15, b = 20;
+        change(a, b);
+        System.out.println("int   : " + a + " " + b);
+        Num n = new Num(15, 20);
+        change(n);
+        System.out.println("object: " + n.a + " " + n.b);
+        replace(n);
+        System.out.println("after replace: " + n.a + " " + n.b);
+    }
+}</pre>
+<h4>Output</h4>
+<pre>int   : 15 20
+object: 30 10
+after replace: 30 10</pre>
+<h3 id="m2-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Recursion</span> What is recursion? Write recursive programs for the factorial, the Fibonacci numbers and the GCD.</span></h3>
+<p class="ans">Answer</p>
+<p>A method that calls <b>itself</b> is <b>recursive</b>. Every call gets new local variables and parameters on the <b>stack</b>. There must be an if statement with a <b>base case</b> that returns without a new call. Without it the stack becomes full: <b>StackOverflowError</b>.</p>
+<figure><svg viewBox="0 0 493.3 122.1" role="img" aria-label="Recursive calls of fact(4)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M30.2 64L103 64L103 39.7L30.2 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="51.3" y="54.7" font-size="7.8" fill="#1d1d1f" font-weight="700">fact(4)</text><text x="45.9" y="101" font-size="7.4" fill="#1d1d1f">4 × 6 = 24</text><path d="M103 47.8L143.5 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M143.5 47.8L139.8 46.2L139.8 49.3Z" fill="#1f3a5f"/><path d="M143.5 56.9L103 56.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M103 56.9L106.7 58.4L106.7 55.3Z" fill="#c0392b"/><path d="M143.5 64L216.3 64L216.3 39.7L143.5 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="164.5" y="54.7" font-size="7.8" fill="#1d1d1f" font-weight="700">fact(3)</text><text x="161.6" y="101" font-size="7.4" fill="#1d1d1f">3 × 2 = 6</text><path d="M216.3 47.8L256.8 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M256.8 47.8L253.1 46.2L253.1 49.3Z" fill="#1f3a5f"/><path d="M256.8 56.9L216.3 56.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M216.3 56.9L220 58.4L220 55.3Z" fill="#c0392b"/><path d="M256.8 64L329.6 64L329.6 39.7L256.8 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="277.8" y="54.7" font-size="7.8" fill="#1d1d1f" font-weight="700">fact(2)</text><text x="274.8" y="101" font-size="7.4" fill="#1d1d1f">2 × 1 = 2</text><path d="M329.6 47.8L370 47.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M370 47.8L366.4 46.2L366.4 49.3Z" fill="#1f3a5f"/><path d="M370 56.9L329.6 56.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M329.6 56.9L333.3 58.4L333.3 55.3Z" fill="#c0392b"/><path d="M370 64L442.9 64L442.9 39.7L370 39.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="391.1" y="54.7" font-size="7.8" fill="#1d1d1f" font-weight="700">fact(1)</text><text x="389.4" y="101" font-size="7.4" fill="#1d1d1f">returns 1</text><text x="181" y="26.1" font-size="7.2" fill="#1d1d1f">calls go down to the base case</text><text x="203.8" y="84.8" font-size="7.2" fill="#1d1d1f">results come back</text></svg><figcaption>Figure 13 Recursive calls of fact(4)</figcaption></figure>
+<h4>Program for recursion</h4>
+<pre>class RecDemo {
+    static long fact(int n) {
+        if (n &lt;= 1) return 1;                    // base case
+        return n * fact(n - 1);
+    }
+    static int fib(int n) {                      // 0, 1, 1, 2, 3, 5, ...
+        return n &lt; 2 ? n : fib(n - 1) + fib(n - 2);
+    }
+    static int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }
+    public static void main(String[] args) {
+        System.out.println("5! = " + fact(5) + ", 20! = " + fact(20));
+        System.out.print("Fibonacci:");
+        for (int i = 0; i &lt; 10; i++) System.out.print(" " + fib(i));
+        System.out.println("\ngcd(48, 36) = " + gcd(48, 36));
+    }
+}</pre>
+<h4>Output</h4>
+<pre>5! = 120, 20! = 2432902008176640000
+Fibonacci: 0 1 1 2 3 5 8 13 21 34
+gcd(48, 36) = 12</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>Recursion</th><th>Iteration (loop)</th></tr></thead><tbody><tr><td>Repeats by</td><td>Calling itself</td><td>A loop</td></tr><tr><td>Ends with</td><td>Base case</td><td>Condition of the loop</td></tr><tr><td>Memory</td><td>New stack area for every call</td><td>Fixed</td></tr><tr><td>Speed</td><td>Slower, because of the calls</td><td>Faster</td></tr><tr><td>Code</td><td>Short and clear for trees, sorting (quicksort), puzzles</td><td>Better for simple repetition</td></tr></tbody></table></div>
+<h3 id="m2-q8" class="sq"><span class="no">Q8</span><span><span class="topic">Access Modifiers</span> Explain the access modifiers of Java. Write the class Employee with the method raiseSalary( ).</span></h3>
+<p class="ans">Answer</p>
+<p>Encapsulation also gives <b>access control</b>: we decide which parts of the program can use a member. Java has three <b>access modifiers</b> and a default level.</p>
+<div class="tw"><table><thead><tr><th>Modifier</th><th>Same class</th><th>Same package</th><th>Subclass in another package</th><th>Everywhere</th></tr></thead><tbody><tr><td>private</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr><tr><td>(no modifier)</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>protected</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>public</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr></tbody></table></div>
+<p>Normally the data are private, and public methods control every change.</p>
+<h4>Program: the class Employee</h4>
+<pre>class Employee {
+    private final int id;
+    private final String name;
+    private double salary;                             // hidden data
+    public Employee(int id, String name, double salary) {
+        this.id = id; this.name = name; this.salary = salary;
+    }
+    public void raiseSalary(double percent) {
+        if (percent &lt;= 0) System.out.println("Percentage must be positive");
+        else salary += salary * percent / 100;
+    }
+    public double getSalary() { return salary; }
+    public void show() { System.out.printf("%d %-6s %.2f%n", id, name, salary); }
+}
+class EmployeeDemo {
+    public static void main(String[] args) {
+        Employee e = new Employee(101, "Kavya", 40000);
+        e.show();
+        e.raiseSalary(10);
+        e.show();
+        e.raiseSalary(-5);
+        // e.salary = 90000;   error: salary has private access in Employee
+        System.out.println("Salary read by a method: " + e.getSalary());
+    }
+}</pre>
+<h4>Output</h4>
+<pre>101 Kavya  40000.00
+101 Kavya  44000.00
+Percentage must be positive
+Salary read by a method: 44000.0</pre>
+<h3 id="m2-q9" class="sq"><span class="no">Q9</span><span><span class="topic">static and final</span> Explain static variables, static methods and static blocks, with a program. What is the use of final?</span></h3>
+<p class="ans">Answer</p>
+<p>Normally a member is used with an object. A member that is declared <b>static</b> belongs to the <b>class</b> and not to an object. It can be used before any object exists.</p>
+<ul><li><b>Static variable:</b> there is only <b>one copy</b>, shared by all the objects of the class.</li><li><b>Static method:</b> called as <code>ClassName.method()</code>. Rules: it can <b>directly call only other static methods</b> of its class, it can <b>directly use only static variables</b>, and it cannot use <b>this or super</b>.</li><li><b>Static block:</b> runs <b>once</b>, when the class is loaded. It initializes static variables.</li><li><b>main( )</b> is static, because it is called before any object exists.</li></ul>
+<figure><svg viewBox="0 0 493.3 158.5" role="img" aria-label="A static variable is shared by all the objects" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M165.7 55.9L317.4 55.9L317.4 31.6L165.7 31.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="206.1" y="46.7" font-size="8" fill="#1d1d1f" font-weight="700">static count = 3</text><text x="186.3" y="26.1" font-size="7.2" fill="#1d1d1f">class Counter: one copy for all</text><path d="M241.6 55.9L89.9 82.2" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M41.3 98.4L138.4 98.4L138.4 82.2L41.3 82.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="74.1" y="92.8" font-size="7" fill="#1d1d1f" font-weight="700">object a</text><path d="M41.3 114.5L138.4 114.5L138.4 98.4L41.3 98.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="79.2" y="109" font-size="7" fill="#1d1d1f">id = 1</text><path d="M241.6 55.9L241.6 82.2" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M193 98.4L290.1 98.4L290.1 82.2L193 82.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="225.7" y="92.8" font-size="7" fill="#1d1d1f" font-weight="700">object b</text><path d="M193 114.5L290.1 114.5L290.1 98.4L193 98.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="230.9" y="109" font-size="7" fill="#1d1d1f">id = 2</text><path d="M241.6 55.9L393.3 82.2" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M344.8 98.4L441.9 98.4L441.9 82.2L344.8 82.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="377.8" y="92.8" font-size="7" fill="#1d1d1f" font-weight="700">object c</text><path d="M344.8 114.5L441.9 114.5L441.9 98.4L344.8 98.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="382.6" y="109" font-size="7" fill="#1d1d1f">id = 3</text><text x="163.5" y="137.4" font-size="7.2" fill="#1d1d1f">every object has its own instance variables</text></svg><figcaption>Figure 14 A static variable is shared by all the objects</figcaption></figure>
+<h4>Program for static members</h4>
+<pre>class Counter {
+    static int count;                       // one copy for the class
+    static final String COLLEGE;            // static constant
+    int id;                                 // one copy for every object
+    static {                                // runs once
+        COLLEGE = "VTU";
+        System.out.println("Static block: class is loaded");
+    }
+    Counter() { id = ++count; }
+    static void total() {                   // uses only static data
+        System.out.println(count + " objects of " + COLLEGE);
+    }
+}
+class StaticDemo {
+    public static void main(String[] args) {
+        Counter.total();                    // no object yet
+        Counter a = new Counter(), b = new Counter(), c = new Counter();
+        System.out.println("ids: " + a.id + " " + b.id + " " + c.id);
+        Counter.total();
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Static block: class is loaded
+0 objects of VTU
+ids: 1 2 3
+3 objects of VTU</pre>
+<h4>The keyword final</h4>
+<p>A <b>final</b> variable is a <b>constant</b>: its value cannot be changed. It must get its value when it is declared, or (a field) in every constructor. By convention, constants are written in capital letters.</p>
+<pre>final int MAX = 100;
+MAX = 200;                       // ERROR
+void show(final int n) { }       // the parameter cannot be changed</pre>
+<p>A <b>final reference</b> always refers to the same object, but the fields of that object can be changed. Final is also used with methods (no overriding) and classes (no subclasses).</p>
+<h3 id="m2-q10" class="sq"><span class="no">Q10</span><span><span class="topic">Nested and Inner Classes</span> Explain nested and inner classes, with a program.</span></h3>
+<p class="ans">Answer</p>
+<p>A class can be defined inside another class: a <b>nested class</b>. Its scope is the enclosing class.</p>
+<figure><svg viewBox="0 0 493.3 155.4" role="img" aria-label="Types of nested classes" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M185.9 40.3L297.2 40.3L297.2 20.1L185.9 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="209.2" y="33" font-size="7.8" fill="#1d1d1f" font-weight="700">Nested classes</text><path d="M241.6 40.3L105 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M39.3 74.7L170.8 74.7L170.8 54.5L39.3 54.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="66.3" y="67.3" font-size="7.4" fill="#1d1d1f" font-weight="700">Static nested class</text><text x="70.8" y="89.5" font-size="7" fill="#1d1d1f">declared with static</text><text x="60.9" y="100.6" font-size="7" fill="#1d1d1f">like a normal class inside</text><path d="M241.6 40.3L347.8 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M282 74.7L413.5 74.7L413.5 54.5L282 54.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="299.7" y="67.3" font-size="7.4" fill="#1d1d1f" font-weight="700">Inner class (not static)</text><text x="280.1" y="89.5" font-size="7" fill="#1d1d1f">belongs to an object of the outer class</text><text x="289.1" y="100.6" font-size="7" fill="#1d1d1f">uses its private members directly</text><path d="M347.8 103L287.1 115.1" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M241.6 134.4L332.6 134.4L332.6 116.2L241.6 116.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="268.4" y="127.8" font-size="7" fill="#1d1d1f">Local class</text><path d="M347.8 103L408.5 115.1" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M363 134.4L454 134.4L454 116.2L363 116.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="378.1" y="127.8" font-size="7" fill="#1d1d1f">Anonymous class</text></svg><figcaption>Figure 15 Types of nested classes</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Point</th><th>Static nested class</th><th>Inner class</th></tr></thead><tbody><tr><td>Keyword static</td><td>Yes</td><td>No</td></tr><tr><td>Members of the outer class</td><td>Only through an object of the outer class</td><td><b>All, also the private ones, directly</b></td></tr><tr><td>Object of the outer class</td><td>Not needed</td><td>Needed</td></tr><tr><td>Creation</td><td><code>new Outer.Nested()</code></td><td><code>outer.new Inner()</code></td></tr></tbody></table></div>
+<ul><li>The outer class <b>cannot</b> use the members of the inner class directly; it needs an object of the inner class.</li><li>An inner class can also be defined inside a method or a block (<b>local class</b>).</li><li>Inner classes are useful for event handling and for helper classes.</li></ul>
+<h4>Program: outer and inner class</h4>
+<pre>class Outer {
+    private final int x = 100;
+    void display() {
+        System.out.println("display of Outer, x = " + x);
+    }
+    class Inner {                                   // inner class
+        int y = 10;
+        void display() {
+            System.out.println("display of Inner, x + y = " + (x + y));
+        }
+    }
+    static class Nested {                           // static nested class
+        void show() { System.out.println("show of the static nested class"); }
+    }
+}
+class InnerDemo {
+    public static void main(String[] args) {
+        Outer out = new Outer();
+        out.display();
+        Outer.Inner in = out.new Inner();           // needs an Outer object
+        in.display();
+        new Outer.Nested().show();                  // needs no Outer object
+    }
+}</pre>
+<h4>Output</h4>
+<pre>display of Outer, x = 100
+display of Inner, x + y = 110
+show of the static nested class</pre>
+<h2 id="module-3">Module 3: Inheritance, Packages and Interfaces</h2>
+<h3 id="m3-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Inheritance and super</span> What is inheritance? Explain it with a program. Write the uses of super.</span></h3>
+<p class="ans">Answer</p>
+<p><b>Inheritance</b> lets a new class take over the fields and methods of an existing class. The existing class is the <b>superclass</b>, the new class is the <b>subclass</b>. The subclass adds only what is special.</p>
+<pre>class Subclass extends Superclass {
+    // new fields and methods
+}</pre>
+<ul><li>A class can extend only <b>one</b> superclass. Java has <b>no multiple inheritance of classes</b>.</li><li>A subclass can be the superclass of another class (a hierarchy of any depth).</li><li>No class can be a superclass of itself.</li><li><b>private</b> members of the superclass exist in the object, but the subclass <b>cannot use them directly</b>. It needs the public or protected methods of the superclass.</li></ul>
+<figure><svg viewBox="0 0 493.3 161.9" role="img" aria-label="Types of inheritance" font-family="Verdana,DejaVu Sans,sans-serif"><text x="37.2" y="26.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Single</text><path d="M32.2 59.9L68.6 59.9L68.6 39.7L32.2 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="47.5" y="52.5" font-size="7.4" fill="#1d1d1f" font-weight="700">A</text><path d="M32.2 106.4L68.6 106.4L68.6 86.2L32.2 86.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="47.6" y="99.1" font-size="7.4" fill="#1d1d1f" font-weight="700">B</text><path d="M50.4 86.2L50.4 68" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M50.4 59.9L46.2 68L54.7 68Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="106.5" y="26.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Multilevel</text><path d="M109.1 59.9L145.5 59.9L145.5 39.7L109.1 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="124.4" y="52.5" font-size="7.4" fill="#1d1d1f" font-weight="700">A</text><path d="M109.1 100.4L145.5 100.4L145.5 80.2L109.1 80.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="124.5" y="93" font-size="7.4" fill="#1d1d1f" font-weight="700">B</text><path d="M109.1 140.8L145.5 140.8L145.5 120.6L109.1 120.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="124.6" y="133.5" font-size="7.4" fill="#1d1d1f" font-weight="700">C</text><path d="M127.3 80.2L127.3 68" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M127.3 59.9L123 68L131.5 68Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M127.3 120.6L127.3 108.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M127.3 100.4L123 108.5L131.5 108.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="204.8" y="26.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Hierarchical</text><path d="M212.2 59.9L248.7 59.9L248.7 39.7L212.2 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="227.6" y="52.5" font-size="7.4" fill="#1d1d1f" font-weight="700">A</text><path d="M177.9 106.4L210.2 106.4L210.2 86.2L177.9 86.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="191.2" y="99.1" font-size="7.4" fill="#1d1d1f" font-weight="700">B</text><path d="M214.3 106.4L246.6 106.4L246.6 86.2L214.3 86.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="227.8" y="99.1" font-size="7.4" fill="#1d1d1f" font-weight="700">C</text><path d="M250.7 106.4L283.1 106.4L283.1 86.2L250.7 86.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="263.8" y="99.1" font-size="7.4" fill="#1d1d1f" font-weight="700">D</text><path d="M194 86.2L218.3 65.2" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M224.4 59.9L215.5 62L221 68.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M230.5 86.2L230.5 68" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M230.5 59.9L226.2 68L234.7 68Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M266.9 86.2L242.6 65.2" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M236.5 59.9L239.9 68.4L245.4 62Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="338.1" y="26.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Multiple (only interfaces)</text><path d="M330.6 60.9L385.2 60.9L385.2 38.7L330.6 38.7Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="339.4" y="52.2" font-size="6.8" fill="#1d1d1f">interface A</text><path d="M399.4 60.9L454 60.9L454 38.7L399.4 38.7Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="408.2" y="52.2" font-size="6.8" fill="#1d1d1f">interface B</text><path d="M372.1 106.4L412.5 106.4L412.5 86.2L372.1 86.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="389.6" y="99.1" font-size="7.4" fill="#1d1d1f" font-weight="700">C</text><path d="M384.2 86.2L367.3 67" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M361.9 60.9L364.1 69.8L370.4 64.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M400.4 86.2L417.3 67" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M422.6 60.9L414.1 64.2L420.5 69.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="349.8" y="121.2" font-size="7" fill="#1d1d1f">class C implements A, B</text><text x="194.6" y="121.2" font-size="7" fill="#1d1d1f">B, C and D extend A</text><text x="29.3" y="121.2" font-size="7" fill="#1d1d1f">B extends A</text></svg><figcaption>Figure 16 Types of inheritance</figcaption></figure>
+<p><b>Advantages:</b> tested code is used again, changes are made at one place, and overriding becomes possible (run-time polymorphism).</p>
+<h4>Program for single inheritance</h4>
+<pre>class Box {
+    private double width, height, depth;          // private: not seen in BoxWeight
+    Box(double w, double h, double d) { width = w; height = h; depth = d; }
+    double volume() { return width * height * depth; }
+}
+class BoxWeight extends Box {
+    double weight;                                // the new field
+    BoxWeight(double w, double h, double d, double m) {
+        super(w, h, d);                           // calls the constructor of Box
+        weight = m;
+    }
+}
+class InheritDemo {
+    public static void main(String[] args) {
+        BoxWeight b = new BoxWeight(10, 20, 15, 34.3);
+        System.out.println("Volume = " + b.volume());     // inherited method
+        System.out.println("Weight = " + b.weight);
+        Box ref = b;                              // superclass variable, subclass object
+        System.out.println("Volume by ref = " + ref.volume());
+        // ref.weight   error: Box has no field weight
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Volume = 3000.0
+Weight = 34.3
+Volume by ref = 3000.0</pre>
+<p><b>A superclass variable can refer to a subclass object.</b> The <b>type of the variable</b> decides which members can be used, not the type of the object. So <code>ref.weight</code> is an error.</p>
+<h4>The keyword super</h4>
+<p>The keyword <b>super</b> has two uses.</p>
+<div class="tw"><table><thead><tr><th>Form</th><th>Use</th></tr></thead><tbody><tr><td><code>super(arguments);</code></td><td>Calls a constructor of the superclass. It must be the <b>first statement</b> in the constructor of the subclass.</td></tr><tr><td><code>super.member</code></td><td>Uses a field or method of the superclass that is hidden by a member with the same name in the subclass.</td></tr></tbody></table></div>
+<pre>class A {
+    int i = 1;
+    void show() { System.out.println("show of A, i = " + i); }
+}
+class B extends A {
+    int i;                                 // hides the i of A
+    B(int a, int b) {
+        super.i = a;                       // i of A
+        i = b;                             // i of B
+    }
+    void show() {
+        super.show();                      // method of A
+        System.out.println("show of B, i = " + i + ", super.i = " + super.i);
+    }
+}
+class SuperDemo {
+    public static void main(String[] args) {
+        new B(10, 20).show();
+    }
+}</pre>
+<h4>Output</h4>
+<pre>show of A, i = 10
+show of B, i = 20, super.i = 10</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>this</th><th>super</th></tr></thead><tbody><tr><td>Refers to</td><td>The current object</td><td>The superclass part of the current object</td></tr><tr><td><code>this( )</code> / <code>super( )</code></td><td>Another constructor of the same class</td><td>A constructor of the superclass</td></tr><tr><td>Common use</td><td>Field hidden by a parameter</td><td>Member hidden by the subclass</td></tr></tbody></table></div>
+<p>Only one of this( ) and super( ) can be written in a constructor, because each must be the first statement. In a static method neither can be used.</p>
+<h3 id="m3-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Multilevel Inheritance and Constructor Order</span> Explain multilevel inheritance. In which order are the constructors executed? Write a program.</span></h3>
+<p class="ans">Answer</p>
+<p>In a <b>multilevel hierarchy</b> C extends B, and B extends A. C has all the members of A and B.</p>
+<p><b>Order of execution:</b> the constructors are executed <b>from the superclass to the subclass</b>, because the superclass knows nothing about the subclass and must be ready first. If super( ) is not written, Java calls the constructor of the superclass without parameters. If that does not exist, there is a compile error.</p>
+<h4>Program</h4>
+<pre>class Person {
+    String name;
+    Person(String name) {
+        this.name = name;
+        System.out.println("1. constructor of Person");
+    }
+}
+class Student extends Person {
+    String usn;
+    Student(String name, String usn) {
+        super(name);
+        this.usn = usn;
+        System.out.println("2. constructor of Student");
+    }
+}
+class Result extends Student {
+    int marks;
+    Result(String name, String usn, int marks) {
+        super(name, usn);
+        this.marks = marks;
+        System.out.println("3. constructor of Result");
+    }
+    void show() {
+        String r = marks &gt;= 40 ? "Pass" : "Fail";
+        System.out.println(usn + " " + name + " " + marks + " " + r);
+    }
+}
+class MultiDemo {
+    public static void main(String[] args) {
+        Result r = new Result("Asha", "1VT24CS001", 82);
+        r.show();                              // uses the members of all three levels
+    }
+}</pre>
+<h4>Output</h4>
+<pre>1. constructor of Person
+2. constructor of Student
+3. constructor of Result
+1VT24CS001 Asha 82 Pass</pre>
+<h3 id="m3-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Overriding and Overloading</span> What is method overriding? Compare overloading and overriding.</span></h3>
+<p class="ans">Answer</p>
+<p>If a subclass has a method with the <b>same name and the same parameter list</b> as a method of the superclass, the method of the subclass <b>overrides</b> the other one. A call with a subclass object runs the version of the subclass. The old version is reached with <code>super.method()</code>.</p>
+<h4>Rules</h4>
+<ul><li>Same name, same parameters, same return type (or a subclass of it).</li><li>The access level cannot be made smaller: a public method must stay public.</li><li>private, static and final methods are not overridden.</li><li>The annotation <b>@Override</b> asks the compiler to check that a method is really overridden.</li></ul>
+<div class="tw"><table><thead><tr><th>Point</th><th>Overloading</th><th>Overriding</th></tr></thead><tbody><tr><td>Parameter lists</td><td>Different</td><td>Same</td></tr><tr><td>Classes</td><td>In one class (or a subclass)</td><td>In the superclass and the subclass</td></tr><tr><td>Decided</td><td>At <b>compile time</b>, by the arguments</td><td>At <b>run time</b>, by the object</td></tr><tr><td>Return type</td><td>May differ</td><td>Same, or a subclass</td></tr><tr><td>Polymorphism</td><td>Compile-time (static)</td><td>Run-time (dynamic)</td></tr><tr><td>Inheritance needed</td><td>No</td><td>Yes</td></tr></tbody></table></div>
+<h3 id="m3-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Dynamic Method Dispatch</span> What is dynamic method dispatch? Show run-time polymorphism with the class Shape and its methods draw( ) and erase( ).</span></h3>
+<p class="ans">Answer</p>
+<p><b>Dynamic method dispatch</b> is the mechanism by which a call to an overridden method is decided <b>at run time</b>, not at compile time. It is how Java gives <b>run-time polymorphism</b>.</p>
+<ol><li>A superclass variable can refer to an object of any subclass.</li><li>When an overridden method is called with this variable, Java looks at the <b>type of the object</b>, not at the type of the variable.</li><li>So the same call can run different methods: "one interface, multiple methods".</li></ol>
+<figure><svg viewBox="0 0 493.3 160.1" role="img" aria-label="Dynamic method dispatch" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M41.3 83.8L128.3 83.8L128.3 59.5L41.3 59.5Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="63.8" y="74.5" font-size="7.8" fill="#1d1d1f" font-weight="700">Shape ref</text><text x="63.2" y="52" font-size="7" fill="#1d1d1f">one variable</text><path d="M128.3 71.7L188 31.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M188 31.2L184 32L185.8 34.6Z" fill="#1f3a5f"/><path d="M189 42.3L276 42.3L276 20.1L189 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="209.4" y="33.9" font-size="7.4" fill="#1d1d1f">Circle object</text><path d="M277 31.2L317.4 31.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M317.4 31.2L313.8 29.6L313.8 32.8Z" fill="#1f3a5f"/><path d="M318.5 42.3L449.9 42.3L449.9 20.1L318.5 20.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="353.9" y="33.9" font-size="7.4" fill="#1d1d1f">draw( ) of Circle</text><path d="M128.3 71.7L188 71.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M188 71.7L184.3 70.1L184.3 73.2Z" fill="#1f3a5f"/><path d="M189 82.8L276 82.8L276 60.5L189 60.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="204.8" y="74.4" font-size="7.4" fill="#1d1d1f">Triangle object</text><path d="M277 71.7L317.4 71.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M317.4 71.7L313.8 70.1L313.8 73.2Z" fill="#1f3a5f"/><path d="M318.5 82.8L449.9 82.8L449.9 60.5L318.5 60.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="349.3" y="74.4" font-size="7.4" fill="#1d1d1f">draw( ) of Triangle</text><path d="M128.3 71.7L188 112.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M188 112.1L185.8 108.8L184 111.3Z" fill="#1f3a5f"/><path d="M189 123.2L276 123.2L276 101L189 101Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="206.6" y="114.8" font-size="7.4" fill="#1d1d1f">Square object</text><path d="M277 112.1L317.4 112.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M317.4 112.1L313.8 110.6L313.8 113.7Z" fill="#1f3a5f"/><path d="M318.5 123.2L449.9 123.2L449.9 101L318.5 101Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="351.1" y="114.8" font-size="7.4" fill="#1d1d1f">draw( ) of Square</text><text x="200.4" y="139" font-size="7" fill="#1d1d1f">the object decides</text><text x="347.2" y="139" font-size="7" fill="#1d1d1f">the version that runs</text><text x="60.3" y="96.5" font-size="7.4" fill="#1d1d1f" font-weight="700">ref.draw( );</text></svg><figcaption>Figure 17 Dynamic method dispatch</figcaption></figure>
+<h4>Program: the class Shape</h4>
+<pre>class Shape {
+    void draw()  { System.out.println("Drawing a shape"); }
+    void erase() { System.out.println("Erasing a shape"); }
+}
+class Circle extends Shape {
+    @Override void draw()  { System.out.println("Drawing a circle"); }
+    @Override void erase() { System.out.println("Erasing a circle"); }
+}
+class Triangle extends Shape {
+    @Override void draw()  { System.out.println("Drawing a triangle"); }
+    @Override void erase() { System.out.println("Erasing a triangle"); }
+}
+class Square extends Shape {
+    @Override void draw()  { System.out.println("Drawing a square"); }
+    @Override void erase() { System.out.println("Erasing a square"); }
+}
+class ShapeDemo {
+    public static void main(String[] args) {
+        Shape[] s = { new Circle(), new Triangle(), new Square() };
+        for (Shape ref : s) {          // one variable, three kinds of objects
+            ref.draw();                // decided at run time
+            ref.erase();
+        }
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Drawing a circle
+Erasing a circle
+Drawing a triangle
+Erasing a triangle
+Drawing a square
+Erasing a square</pre>
+<p><b>Why overridden methods?</b> The superclass fixes the common interface. Each subclass gives its own version. Old code that uses a Shape variable also works with new subclasses without any change.</p>
+<h3 id="m3-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Abstract Classes</span> What is an abstract class? Write a program with an abstract class Shape and the subclasses Circle and Triangle.</span></h3>
+<p class="ans">Answer</p>
+<p>Sometimes the superclass can only give the form of a method, but no useful body. What is the area of a "shape"? Such a method is declared <b>abstract</b>.</p>
+<pre>abstract type name(parameter-list);       // no body</pre>
+<ul><li>A class with an abstract method must be declared <b>abstract</b>.</li><li><b>No object</b> of an abstract class can be made with new. A reference variable of its type is allowed.</li><li>A subclass must implement <b>all</b> the abstract methods, or it is abstract too.</li><li>An abstract class can also have fields, constructors and <b>normal methods</b>.</li><li>Constructors and static methods cannot be abstract. <code>abstract final</code> is not possible.</li></ul>
+<h4>Program: abstract class Shape</h4>
+<pre>abstract class Shape {
+    private final String name;
+    Shape(String name) { this.name = name; }
+    abstract double calculateArea();
+    abstract double calculatePerimeter();
+    void show() {                                   // a normal method
+        System.out.printf("%-8s area = %.2f, perimeter = %.2f%n",
+                name, calculateArea(), calculatePerimeter());
+    }
+}
+class Circle extends Shape {
+    private final double r;
+    Circle(double r) { super("Circle"); this.r = r; }
+    double calculateArea() { return Math.PI * r * r; }
+    double calculatePerimeter() { return 2 * Math.PI * r; }
+}
+class Triangle extends Shape {
+    private final double a, b, c;
+    Triangle(double a, double b, double c) {
+        super("Triangle"); this.a = a; this.b = b; this.c = c;
+    }
+    double calculateArea() {                        // Heron's formula
+        double s = (a + b + c) / 2;
+        return Math.sqrt(s * (s - a) * (s - b) * (s - c));
+    }
+    double calculatePerimeter() { return a + b + c; }
+}
+class AbstractDemo {
+    public static void main(String[] args) {
+        // Shape s = new Shape("x");   error: Shape is abstract
+        Shape[] list = { new Circle(5), new Triangle(3, 4, 5) };
+        for (Shape s : list) s.show();
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Circle   area = 78.54, perimeter = 31.42
+Triangle area = 6.00, perimeter = 12.00</pre>
+<h3 id="m3-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Packages</span> What is a package? Write the steps to create and import your own package, with a program.</span></h3>
+<p class="ans">Answer</p>
+<p>A <b>package</b> is a group of related classes and interfaces with one name. It has two purposes:</p>
+<ul><li><b>Naming:</b> two classes with the same name can exist in two different packages (no name collision).</li><li><b>Visibility control:</b> classes and members can be hidden from code outside the package.</li></ul>
+<h4>Defining a package</h4>
+<p>The first statement of the file names the package:</p>
+<pre>package pkg;                       // one package
+package pkg1.pkg2.pkg3;            // a hierarchy of packages</pre>
+<ul><li>Without a package statement, the classes are in the <b>default package</b> (only good for small programs).</li><li>The files of the package mypack must be in a <b>folder</b> with exactly the name mypack. For a.b.c the folder is a/b/c.</li><li>Many files can belong to the same package.</li></ul>
+<h4>Importing a package</h4>
+<p>The import statements are written after the package statement and before the classes.</p>
+<pre>import java.util.Date;             // one class
+import java.util.*;                // all the classes of the package</pre>
+<ul><li>Without import, the full name is needed: <code>java.util.Date d = new java.util.Date();</code></li><li><b>java.lang</b> is imported automatically (String, System, Math, Integer, Thread …).</li><li>The form with * does not include the sub-packages. It has no effect on the size or speed of the program.</li><li>Only the <b>public</b> classes and members of an imported package can be used.</li></ul>
+<h4>Program: own package mypack</h4>
+<pre>// file: mypack/Balance.java
+package mypack;
+public class Balance {                          // public: used outside the package
+    private final String name;
+    protected double bal;
+    public Balance(String name, double bal) { this.name = name; this.bal = bal; }
+    public void show() {
+        System.out.println((bal &lt; 0 ? "--&gt; " : "    ") + name + ": Rs " + bal);
+    }
+}
+// file: BankDemo.java
+import mypack.Balance;
+class Savings extends Balance {                 // subclass in another package
+    Savings(String n, double b) { super(n, b); }
+    void addInterest(double rate) { bal += bal * rate / 100; }   // protected: allowed
+}
+class BankDemo {
+    public static void main(String[] args) {
+        Balance a = new Balance("Asha", 1200.5);
+        Balance b = new Balance("Ravi", -50);
+        a.show(); b.show();
+        Savings s = new Savings("Meena", 1000);
+        s.addInterest(5);
+        s.show();
+    }
+}</pre>
+<h4>Output</h4>
+<pre>    Asha: Rs 1200.5
+--&gt; Ravi: Rs -50.0
+    Meena: Rs 1050.0</pre>
+<h3 id="m3-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Access Protection and CLASSPATH</span> Explain the access protection of packages, with a table. How does Java find packages?</span></h3>
+<p class="ans">Answer</p>
+<p>A class can be <b>public</b> (used everywhere) or without modifier (used only in its own package). For the members there are four categories:</p>
+<figure><svg viewBox="0 0 493.3 162.5" role="img" aria-label="Members of a class that are visible in two packages" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M20.1 141.4L230.5 141.4L230.5 20.1L20.1 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M256.8 141.4L463.1 141.4L463.1 20.1L256.8 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="100.3" y="34.8" font-size="7.8" fill="#1d1d1f" font-weight="700">package p1</text><text x="334.9" y="34.8" font-size="7.8" fill="#1d1d1f" font-weight="700">package p2</text><path d="M28.2 103L121.2 103L121.2 46.4L28.2 46.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="47.2" y="68.5" font-size="7" fill="#1d1d1f">class Protection</text><text x="60.9" y="77.2" font-size="7" fill="#1d1d1f">n, n_pri</text><text x="50.9" y="85.9" font-size="7" fill="#1d1d1f">n_pro, n_pub</text><path d="M139.4 70.6L220.3 70.6L220.3 46.4L139.4 46.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="152.1" y="56.6" font-size="6.8" fill="#1d1d1f">Derived extends</text><text x="162.7" y="65.3" font-size="6.8" fill="#1d1d1f">Protection</text><path d="M139.4 107.1L220.3 107.1L220.3 86.8L139.4 86.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="155.4" y="99.5" font-size="7" fill="#1d1d1f">SamePackage</text><path d="M266.9 80.8L351.8 80.8L351.8 56.5L266.9 56.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="275.4" y="66.7" font-size="6.8" fill="#1d1d1f">Protection2 extends</text><text x="286.6" y="75.4" font-size="6.8" fill="#1d1d1f">p1.Protection</text><path d="M380.2 78.7L453 78.7L453 58.5L380.2 58.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="392.2" y="71.1" font-size="7" fill="#1d1d1f">OtherPackage</text><text x="151.4" y="119.8" font-size="7" fill="#1d1d1f">n, n_pro, n_pub</text><text x="285.6" y="95.5" font-size="7" fill="#1d1d1f">n_pro, n_pub</text><text x="405.5" y="91.5" font-size="7" fill="#1d1d1f">n_pub</text><text x="62.4" y="119.8" font-size="7" fill="#1d1d1f">all four</text><text x="303.6" y="129.9" font-size="7" fill="#1d1d1f" font-style="italic">members that can be used here</text><text x="69" y="136" font-size="7" fill="#1d1d1f" font-style="italic">members that can be used here</text></svg><figcaption>Figure 18 Members of a class that are visible in two packages</figcaption></figure>
+<p>In the figure, the class Protection has four variables: n (no modifier), n_pri (private), n_pro (protected) and n_pub (public).</p>
+<div class="tw"><table><thead><tr><th>Where is the code?</th><th>private</th><th>no modifier</th><th>protected</th><th>public</th></tr></thead><tbody><tr><td>Same class</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Same package, subclass</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Same package, not a subclass</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Different package, subclass</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td></tr><tr><td>Different package, not a subclass</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr></tbody></table></div>
+<h4>Finding packages</h4>
+<p>The Java run-time system looks for packages in three ways:</p>
+<ol><li>from the <b>current working directory</b> (mypack must be a folder below it);</li><li>in the paths of the environment variable <b>CLASSPATH</b>;</li><li>in the path given with the option <b>-classpath</b> (or -cp) of java and javac.</li></ol>
+<pre>javac mypack/Balance.java          compile
+java mypack.Balance                run from the folder above mypack</pre>
+<h3 id="m3-q8" class="sq"><span class="no">Q8</span><span><span class="topic">Interfaces</span> What is an interface? How is it defined and implemented? Explain with the interface Resizable. Compare it with an abstract class.</span></h3>
+<p class="ans">Answer</p>
+<p>An <b>interface</b> says <b>what</b> a class must do, but not <b>how</b>. It is like an abstract class with abstract methods only. Any number of classes can implement an interface, and one class can implement <b>any number of interfaces</b>.</p>
+<pre>access interface Name {
+    type FINAL_VARIABLE = value;              // public, static and final
+    returntype method1(parameter-list);       // public and abstract
+}
+
+class ClassName extends Superclass implements Interface1, Interface2 {
+    // public bodies of all the methods
+}</pre>
+<ul><li>The methods of an interface are automatically <b>public</b>. In the class they must be written with <b>public</b>.</li><li>The variables are automatically <b>public static final</b>, so they need a value.</li><li>An interface has no constructor and no instance variables; no object of it can be made.</li><li>A class that does not implement all the methods must be declared <b>abstract</b>.</li><li>An interface can be declared inside a class or another interface (<b>nested interface</b>).</li></ul>
+<h4>Program: the interface Resizable</h4>
+<pre>interface Resizable {
+    void resizeWidth(int width);
+    void resizeHeight(int height);
+}
+class Rectangle implements Resizable {
+    private int width, height;
+    Rectangle(int width, int height) { this.width = width; this.height = height; }
+    public void resizeWidth(int width) { this.width = width; }      // public is needed
+    public void resizeHeight(int height) { this.height = height; }
+    void show() {
+        System.out.println(width + " x " + height + ", area " + width * height);
+    }
+}
+class ResizeDemo {
+    public static void main(String[] args) {
+        Rectangle r = new Rectangle(10, 5);
+        r.show();
+        Resizable ref = r;                 // interface reference
+        ref.resizeWidth(20);
+        ref.resizeHeight(8);
+        r.show();
+    }
+}</pre>
+<h4>Output</h4>
+<pre>10 x 5, area 50
+20 x 8, area 160</pre>
+<p><b>Interface references:</b> a variable of an interface type can refer to an object of every class that implements the interface. The method is found <b>at run time</b>, as with overriding. Only the methods of the interface can be called with it.</p>
+<h4>Abstract class and interface</h4>
+<div class="tw"><table><thead><tr><th>Point</th><th>Abstract class</th><th>Interface</th></tr></thead><tbody><tr><td>Keyword</td><td>abstract class, extends</td><td>interface, implements</td></tr><tr><td>Number</td><td>A class extends only one</td><td>A class implements many</td></tr><tr><td>Variables</td><td>Any kind; has state</td><td>Only public static final</td></tr><tr><td>Constructor</td><td>Yes</td><td>No</td></tr><tr><td>Methods</td><td>Abstract and normal, any access</td><td>Abstract, default, static, private</td></tr><tr><td>Access of members</td><td>Any</td><td>public (private only for helper methods)</td></tr><tr><td>Use</td><td>Closely related classes with common data</td><td>A common ability of different classes</td></tr></tbody></table></div>
+<h3 id="m3-q9" class="sq"><span class="no">Q9</span><span><span class="topic">Multiple Inheritance with Interfaces</span> How does Java support multiple inheritance? Explain with a program. How can interfaces be extended?</span></h3>
+<p class="ans">Answer</p>
+<p>A class cannot extend two classes, but it can <b>implement two interfaces</b>. In this way Java supports multiple inheritance of type.</p>
+<figure><svg viewBox="0 0 493.3 135.2" role="img" aria-label="One superclass and two interfaces" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M39.3 44.3L150.5 44.3L150.5 20.1L39.3 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="66.3" y="34.9" font-size="7.6" fill="#1d1d1f" font-weight="700">class Student</text><path d="M185.9 44.3L297.2 44.3L297.2 20.1L185.9 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="209.5" y="34.9" font-size="7.6" fill="#1d1d1f" font-weight="700">interface Exam</text><path d="M332.6 44.3L443.9 44.3L443.9 20.1L332.6 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="354.1" y="34.9" font-size="7.6" fill="#1d1d1f" font-weight="700">interface Sports</text><path d="M165.7 114.1L317.4 114.1L317.4 87.8L165.7 87.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="214.9" y="103.9" font-size="8" fill="#1d1d1f" font-weight="700">class Result</text><path d="M196.1 87.8L110.3 47.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M103 44.3L108.6 51.6L112.1 43.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M241.6 87.8L241.6 52.4" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M241.6 44.3L237.3 52.4L245.8 52.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 87.8L372.9 47.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M380.2 44.3L371 43.9L374.6 51.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="105" y="73.3" font-size="7.2" fill="#1d1d1f">extends</text><text x="247.8" y="67.2" font-size="7.2" fill="#1d1d1f">implements</text><text x="342.9" y="73.3" font-size="7.2" fill="#1d1d1f">implements</text></svg><figcaption>Figure 19 One superclass and two interfaces</figcaption></figure>
+<h4>Program</h4>
+<pre>interface Exam {
+    int PASS = 40;                         // constant: public static final
+    int getMarks();
+}
+interface Sports { int getPoints(); }
+class Student {
+    final String name;
+    Student(String name) { this.name = name; }
+}
+class Result extends Student implements Exam, Sports {
+    private final int marks, points;
+    Result(String n, int m, int p) { super(n); marks = m; points = p; }
+    public int getMarks() { return marks; }
+    public int getPoints() { return points; }
+    void show() {
+        System.out.println(name + ": total " + (getMarks() + getPoints())
+                + (getMarks() &gt;= PASS ? ", pass" : ", fail"));
+    }
+}
+class MultipleDemo {
+    public static void main(String[] args) {
+        new Result("Ravi", 65, 10).show();
+        new Result("Meena", 35, 20).show();
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Ravi: total 75, pass
+Meena: total 55, fail</pre>
+<h4>Extending interfaces</h4>
+<p>An interface can extend one <b>or more</b> interfaces. A class that implements the last one must give bodies for the methods of all of them.</p>
+<pre>interface A { void meth1(); void meth2(); }
+interface B extends A { void meth3(); }
+class MyClass implements B {
+    public void meth1() { }    public void meth2() { }    public void meth3() { }
+}</pre>
+<h3 id="m3-q10" class="sq"><span class="no">Q10</span><span><span class="topic">Default, Static and Private Interface Methods</span> Explain the default, static and private methods of interfaces, with a program.</span></h3>
+<p class="ans">Answer</p>
+<div class="tw"><table><thead><tr><th>Kind</th><th>From</th><th>Keyword</th><th>Body</th><th>Called by</th></tr></thead><tbody><tr><td>Abstract</td><td>Start</td><td>(none)</td><td>No</td><td>Object of the class</td></tr><tr><td><b>Default</b></td><td>JDK 8</td><td>default</td><td>Yes</td><td>Object of the class; may be overridden</td></tr><tr><td><b>Static</b></td><td>JDK 8</td><td>static</td><td>Yes</td><td><code>InterfaceName.method()</code>; <b>not inherited</b></td></tr><tr><td><b>Private</b></td><td>JDK 9</td><td>private</td><td>Yes</td><td>Only default (or private) methods of the same interface</td></tr></tbody></table></div>
+<p><b>Why default methods?</b> If a new abstract method is added to an interface, all the old classes that implement it stop compiling. A default method has a body, so the old classes still work.</p>
+<p><b>Why private methods?</b> Two default methods can share common code without showing it outside.</p>
+<h4>Program</h4>
+<pre>interface Greeting {
+    String getName();                                     // abstract
+    default void hello() { print("Hello"); }              // default
+    default void bye() { print("Goodbye"); }
+    private void print(String word) {                     // private: common code
+        System.out.println(word + ", " + getName());
+    }
+    static String version() { return "version 1"; }       // static
+}
+class Guest implements Greeting {
+    public String getName() { return "guest"; }
+}
+class Friend implements Greeting {
+    public String getName() { return "Kiran"; }
+    @Override public void hello() { System.out.println("Hi " + getName() + "!"); }
+}
+class DefaultDemo {
+    public static void main(String[] args) {
+        Greeting g = new Guest();
+        g.hello(); g.bye();
+        g = new Friend();
+        g.hello(); g.bye();
+        System.out.println(Greeting.version());           // name of the interface
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Hello, guest
+Goodbye, guest
+Hi Kiran!
+Goodbye, Kiran
+version 1</pre>
+<h4>Two default methods with the same name</h4>
+<ul><li>A method of the <b>class</b> has priority over a default method of the interface.</li><li>If a class implements two interfaces with the same default method, it <b>must override</b> the method; otherwise there is a compile error.</li><li>If one interface extends the other, the version of the <b>extending</b> interface is used.</li><li>One of the versions is called with <code>InterfaceName.super.method()</code>.</li></ul>
+<pre>interface Alpha { default void reset() { System.out.println("reset of Alpha"); } }
+interface Beta { default void reset() { System.out.println("reset of Beta"); } }
+class Both implements Alpha, Beta {
+    public void reset() {                     // must be written
+        Alpha.super.reset();
+        Beta.super.reset();
+    }
+}
+class ConflictDemo {
+    public static void main(String[] args) { new Both().reset(); }
+}</pre>
+<h4>Output</h4>
+<pre>reset of Alpha
+reset of Beta</pre>
+<h2 id="module-4">Module 4: Exceptions and Multithreading</h2>
+<h3 id="m4-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Exception Handling</span> What is an exception? Explain the exception handling of Java with try and catch.</span></h3>
+<p class="ans">Answer</p>
+<p>An <b>exception</b> is an abnormal condition that happens while the program runs, for example a division by zero, a wrong array index or a missing file. In Java an exception is an <b>object</b> that describes the error. Without handling, the program stops.</p>
+<p>Five keywords are used:</p>
+<div class="tw"><table><thead><tr><th>Keyword</th><th>Purpose</th></tr></thead><tbody><tr><td>try</td><td>The block with the statements that are watched</td></tr><tr><td>catch</td><td>The block that handles an exception of a given type</td></tr><tr><td>throw</td><td>Throws an exception by hand</td></tr><tr><td>throws</td><td>Lists the exceptions that a method may pass to its caller</td></tr><tr><td>finally</td><td>The block that is always executed at the end</td></tr></tbody></table></div>
+<pre>try {
+    // code that may cause an error
+} catch (ExceptionType1 e) {
+    // handler for ExceptionType1
+} catch (ExceptionType2 e) {
+    // handler for ExceptionType2
+} finally {
+    // always executed
+}</pre>
+<p><b>Advantages:</b> the error code is separate from the normal code, the program does not stop suddenly, and an error can be handled at a suitable place up the chain of calls.</p>
+<h4>Using try and catch</h4>
+<p>Our own handler has two advantages: we can <b>correct the error</b>, and the program <b>does not end</b>.</p>
+<ul><li>When an exception is thrown in the try block, the rest of this block is <b>skipped</b> and the catch block runs. The control never returns to the try block.</li><li>After the catch, the program continues with the next statement.</li><li>try and catch form a unit; the braces are necessary.</li></ul>
+<pre>class TryDemo {
+    public static void main(String[] args) {
+        int[] d = {4, 0, 5};
+        for (int x : d) {
+            try {
+                int r = 100 / x;
+                System.out.println("100 / " + x + " = " + r);   // skipped on an error
+            } catch (ArithmeticException e) {
+                System.out.println("Handled: " + e);
+            }
+        }
+        System.out.println("The program goes on");
+    }
+}</pre>
+<h4>Output</h4>
+<pre>100 / 4 = 25
+Handled: java.lang.ArithmeticException: / by zero
+100 / 5 = 20
+The program goes on</pre>
+<p><code>println(e)</code> uses toString( ) of the exception: the type and the message. <code>e.getMessage()</code> gives only the message, <code>e.printStackTrace()</code> the complete trace.</p>
+<h3 id="m4-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Exception Types and Built-in Exceptions</span> Draw the hierarchy of the exception types. List the checked and unchecked exceptions of Java. What is an uncaught exception?</span></h3>
+<p class="ans">Answer</p>
+<p>All exception types are subclasses of <b>Throwable</b>.</p>
+<figure><svg viewBox="0 0 493.3 203.6" role="img" aria-label="Hierarchy of the exception types" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M196.1 40.3L287.1 40.3L287.1 20.1L196.1 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="218.5" y="33" font-size="7.8" fill="#1d1d1f" font-weight="700">Throwable</text><path d="M79.7 76.7L170.8 76.7L170.8 56.5L79.7 56.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="103.8" y="69.4" font-size="7.8" fill="#1d1d1f" font-weight="700">Exception</text><path d="M332.6 76.7L423.6 76.7L423.6 56.5L332.6 56.5Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="367" y="69.4" font-size="7.8" fill="#1d1d1f" font-weight="700">Error</text><path d="M135.4 56.5L222.5 41.6" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M230.5 40.3L221.8 37.5L223.2 45.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M368 56.5L262.7 41.4" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M254.7 40.3L262.1 45.7L263.3 37.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M24.1 117.2L129.3 117.2L129.3 96.9L24.1 96.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="38.9" y="109.8" font-size="7.4" fill="#1d1d1f" font-weight="700">RuntimeException</text><path d="M155.6 123.2L277 123.2L277 90.9L155.6 90.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="195" y="105.2" font-size="7" fill="#1d1d1f">IOException</text><text x="169.1" y="113.9" font-size="7" fill="#1d1d1f">ClassNotFoundException …</text><path d="M80.8 96.9L112 80.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M119.2 76.7L110.1 76.7L114 84.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M210.2 90.9L141.3 78.1" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M133.4 76.7L140.5 82.4L142.1 74Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M17 173.8L136.4 173.8L136.4 129.3L17 129.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="41.6" y="145.4" font-size="7" fill="#1d1d1f">ArithmeticException</text><text x="40.5" y="154.1" font-size="7" fill="#1d1d1f">NullPointerException</text><text x="39.3" y="162.8" font-size="7" fill="#1d1d1f">IndexOutOfBounds …</text><path d="M76.7 129.3L76.7 125.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M76.7 117.2L72.5 125.3L81 125.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M314.4 127.3L441.9 127.3L441.9 94.9L314.4 94.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="344" y="109.3" font-size="7" fill="#1d1d1f">StackOverflowError</text><text x="344.8" y="118" font-size="7" fill="#1d1d1f">OutOfMemoryError</text><path d="M378.1 94.9L378.1 84.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M378.1 76.7L373.9 84.8L382.4 84.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="54.5" y="182.5" font-size="7.4" fill="#1d1d1f" font-weight="700">unchecked</text><text x="199.3" y="136" font-size="7.4" fill="#1d1d1f" font-weight="700">checked</text><text x="328.5" y="140" font-size="7.4" fill="#1d1d1f" font-weight="700">unchecked, not handled</text></svg><figcaption>Figure 20 Hierarchy of the exception types</figcaption></figure>
+<ul><li><b>Exception:</b> conditions that a program should catch. Own exceptions are made from it.</li><li><b>RuntimeException:</b> a subclass of Exception for programming errors. They are <b>unchecked</b>.</li><li><b>Error:</b> problems of the run-time environment (StackOverflowError, OutOfMemoryError). A program normally does not handle them.</li></ul>
+<h4>Built-in exceptions</h4>
+<p>They are defined in java.lang. <b>Unchecked</b> exceptions need no throws; the compiler does not check them. <b>Checked</b> exceptions must be caught or declared.</p>
+<div class="tw"><table><thead><tr><th>Unchecked (RuntimeException)</th><th>Meaning</th></tr></thead><tbody><tr><td>ArithmeticException</td><td>Integer division by zero</td></tr><tr><td>ArrayIndexOutOfBoundsException</td><td>Wrong array index</td></tr><tr><td>ArrayStoreException</td><td>Wrong type stored in an array</td></tr><tr><td>ClassCastException</td><td>Cast that is not allowed</td></tr><tr><td>IllegalArgumentException</td><td>Wrong argument for a method</td></tr><tr><td>NegativeArraySizeException</td><td>Array with a negative size</td></tr><tr><td>NullPointerException</td><td>Use of a null reference</td></tr><tr><td>NumberFormatException</td><td>Text that is not a number</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Checked</th><th>Meaning</th></tr></thead><tbody><tr><td>ClassNotFoundException</td><td>Class is not found</td></tr><tr><td>CloneNotSupportedException</td><td>clone( ) without the interface Cloneable</td></tr><tr><td>IllegalAccessException</td><td>Access to a class is denied</td></tr><tr><td>InstantiationException</td><td>Object of an abstract class or an interface</td></tr><tr><td>InterruptedException</td><td>A thread was interrupted by another thread</td></tr><tr><td>NoSuchFieldException, NoSuchMethodException</td><td>Field or method does not exist</td></tr></tbody></table></div>
+<h4>Uncaught exceptions</h4>
+<p>If no handler is found, the <b>default handler</b> of the JVM prints the type, the message and the <b>stack trace</b> (the methods that were active), and ends the program.</p>
+<pre>class Uncaught {
+    static int divide(int a) { return 42 / a; }
+    public static void main(String[] args) {
+        System.out.println("before");
+        System.out.println(divide(0));
+        System.out.println("after");            // never printed
+    }
+}</pre>
+<h4>Output</h4>
+<pre>before
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+    at Uncaught.divide(Uncaught.java:2)
+    at Uncaught.main(Uncaught.java:5)</pre>
+<p>The trace shows that the error was in divide( ), which was called by main( ).</p>
+<h3 id="m4-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Multiple catch Clauses</span> Explain multiple catch clauses, with a program.</span></h3>
+<p class="ans">Answer</p>
+<p>One try block can have several catch clauses. They are checked <b>in order</b>, and only the <b>first one that matches</b> is executed.</p>
+<p><b>Rule:</b> a subclass must come <b>before</b> its superclass. After <code>catch (Exception e)</code> a <code>catch (ArithmeticException e)</code> can never be reached, and this is a <b>compile error</b>.</p>
+<h4>Program</h4>
+<pre>class MultiCatch {
+    static void test(int k) {
+        int[] a = {10, 20, 30};
+        String s = (k == 3) ? null : "abc";
+        try {
+            if (k == 0) a[1] = a[0] / k;                 // ArithmeticException
+            if (k == 1) a[5] = 99;                       // wrong index
+            if (k == 2) a[0] = Integer.parseInt(s);      // not a number
+            System.out.println(s.length());              // null for k = 3
+        } catch (ArithmeticException e) {
+            System.out.println("Arithmetic: " + e.getMessage());
+        } catch (ArrayIndexOutOfBoundsException | NumberFormatException e) {
+            System.out.println("Index or format: " + e.getMessage());
+        } catch (Exception e) {                          // superclass at the end
+            System.out.println("Other: " + e.getClass().getName());
+        }
+    }
+    public static void main(String[] args) {
+        for (int k = 0; k &lt;= 4; k++) test(k);
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Arithmetic: / by zero
+Index or format: Index 5 out of bounds for length 3
+Index or format: For input string: "abc"
+Other: java.lang.NullPointerException
+3</pre>
+<p>With the symbol | one catch clause can handle several types (<b>multi-catch</b>, from JDK 7).</p>
+<h3 id="m4-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Nested try Statements</span> Explain nested try statements, with a program.</span></h3>
+<p class="ans">Answer</p>
+<p>A try can be inside another try, also by a call of a method that has its own try. If the <b>inner</b> try has no matching catch, the catch clauses of the <b>outer</b> try are checked. This goes on until a match is found or the default handler takes the exception.</p>
+<figure><svg viewBox="0 0 493.3 187.8" role="img" aria-label="Search for a handler in nested try statements" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M24.1 166.7L252.7 166.7L252.7 49.4L24.1 49.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="38.3" y="66.2" font-size="7.6" fill="#1d1d1f" font-weight="700">outer try</text><path d="M54.5 142.5L185.9 142.5L185.9 77.7L54.5 77.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="66.6" y="94.5" font-size="7.6" fill="#1d1d1f" font-weight="700">inner try</text><path d="M66.6 130.3L173.8 130.3L173.8 110.1L66.6 110.1Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="86.3" y="122.8" font-size="7.2" fill="#1d1d1f">exception happens</text><path d="M173.8 120.2L279 120.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M279 120.2L275.3 118.6L275.3 121.8Z" fill="#1f3a5f"/><path d="M280 131.3L391.3 131.3L391.3 109.1L280 109.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="297.1" y="122.8" font-size="7.2" fill="#1d1d1f">inner catch matches?</text><path d="M335.6 108.1L335.6 85.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M335.6 85.8L334.1 89.5L337.2 89.5Z" fill="#1f3a5f"/><text x="343.7" y="100.6" font-size="7" fill="#1d1d1f">no</text><path d="M280 84.8L391.3 84.8L391.3 62.6L280 62.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="296.7" y="76.3" font-size="7.2" fill="#1d1d1f">outer catch matches?</text><path d="M392.3 120.2L410.5 120.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M410.5 120.2L406.8 118.6L406.8 121.8Z" fill="#1f3a5f"/><path d="M413.5 131.3L460.1 131.3L460.1 109.1L413.5 109.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="422.5" y="122.8" font-size="7.2" fill="#1d1d1f">handled</text><text x="395.8" y="116.8" font-size="6.6" fill="#1d1d1f">yes</text><path d="M392.3 73.7L410.5 73.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M410.5 73.7L406.8 72.1L406.8 75.2Z" fill="#1f3a5f"/><text x="395.8" y="70.2" font-size="6.6" fill="#1d1d1f">yes</text><path d="M413.5 84.8L460.1 84.8L460.1 62.6L413.5 62.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="422.5" y="76.3" font-size="7.2" fill="#1d1d1f">handled</text><path d="M335.6 61.5L335.6 43.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M335.6 43.3L334.1 47L337.2 47Z" fill="#1f3a5f"/><text x="343.7" y="58.1" font-size="7" fill="#1d1d1f">no</text><path d="M280 42.3L391.3 42.3L391.3 20.1L280 20.1Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="308.3" y="33.8" font-size="7.2" fill="#1d1d1f">default handler</text></svg><figcaption>Figure 21 Search for a handler in nested try statements</figcaption></figure>
+<h4>Program</h4>
+<pre>class NestTry {
+    static void test(int a) {
+        try {                                             // outer try
+            int b = 42 / a;                               // error if a = 0
+            System.out.println("a = " + a + ", b = " + b);
+            try {                                         // inner try
+                if (a == 1) a = a / (a - a);              // division by zero
+                int[] c = {1};
+                c[42] = 99;                               // wrong index
+            } catch (ArrayIndexOutOfBoundsException e) {
+                System.out.println("  inner catch: " + e.getMessage());
+            }
+        } catch (ArithmeticException e) {
+            System.out.println("  outer catch: " + e.getMessage());
+        }
+    }
+    public static void main(String[] args) {
+        test(0); test(1); test(2);
+    }
+}</pre>
+<h4>Output</h4>
+<pre>  outer catch: / by zero
+a = 1, b = 42
+  outer catch: / by zero
+a = 2, b = 21
+  inner catch: Index 42 out of bounds for length 1</pre>
+<p>For a = 1 the inner try has no handler for the division by zero, so the outer one handles it.</p>
+<h3 id="m4-q5" class="sq"><span class="no">Q5</span><span><span class="topic">throw, throws and finally</span> Explain throw, throws and finally, with programs.</span></h3>
+<p class="ans">Answer</p>
+<h4>throw</h4>
+<p>With <b>throw</b> the program itself throws an exception. The object must be of type Throwable or a subclass.</p>
+<pre>throw new IllegalArgumentException("age must be positive");</pre>
+<p>The statements after throw are not executed. The nearest matching catch is used. An exception that was caught can be thrown again (<b>rethrow</b>): <code>catch (Exception e) { throw e; }</code>.</p>
+<pre>class ThrowDemo {
+    static void demo() {
+        try {
+            throw new NullPointerException("demo");
+        } catch (NullPointerException e) {
+            System.out.println("Caught inside demo");
+            throw e;                                  // rethrow
+        }
+    }
+    public static void main(String[] args) {
+        try { demo(); }
+        catch (NullPointerException e) { System.out.println("Caught again: " + e); }
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Caught inside demo
+Caught again: java.lang.NullPointerException: demo</pre>
+<h4>throws</h4>
+<p>If a method can cause an exception that it does not handle, it must say so with <b>throws</b>. This is needed for all exceptions <b>except</b> Error, RuntimeException and their subclasses. The caller then must handle the exception or declare it too.</p>
+<pre>type name(parameter-list) throws ExceptionType1, ExceptionType2 { … }</pre>
+<h4>Program: throw and throws with IllegalAccessException</h4>
+<pre>class ThrowsDemo {
+    static void check(int pin) throws IllegalAccessException {      // declared
+        System.out.println("Checking " + pin);
+        if (pin != 1234) throw new IllegalAccessException("wrong PIN");
+        System.out.println("Access allowed");
+    }
+    public static void main(String[] args) {
+        try {
+            check(1234);
+            check(9999);
+        } catch (IllegalAccessException e) {                        // handled
+            System.out.println("Caught: " + e.getMessage());
+        }
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Checking 1234
+Access allowed
+Checking 9999
+Caught: wrong PIN</pre>
+<h4>finally</h4>
+<p>The <b>finally</b> block is executed after try and catch <b>in every case</b>: with an exception or without, and also when the method is left with return. It is used to close files and connections.</p>
+<ul><li>Each try needs at least one catch <b>or</b> a finally.</li><li>finally is executed just before the method returns.</li></ul>
+<pre>class FinallyDemo {
+    static void a() {
+        try { System.out.println("in a"); throw new RuntimeException("demo"); }
+        finally { System.out.println("finally of a"); }
+    }
+    static int b() {
+        try { System.out.println("in b"); return 1; }
+        finally { System.out.println("finally of b"); }
+    }
+    static void c() {
+        try { System.out.println("in c"); }
+        finally { System.out.println("finally of c"); }
+    }
+    public static void main(String[] args) {
+        try { a(); } catch (Exception e) { System.out.println("caught " + e.getMessage()); }
+        b();
+        c();
+    }
+}</pre>
+<h4>Output</h4>
+<pre>in a
+finally of a
+caught demo
+in b
+finally of b
+in c
+finally of c</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>throw</th><th>throws</th></tr></thead><tbody><tr><td>Purpose</td><td>Throws an exception</td><td>Declares possible exceptions</td></tr><tr><td>Place</td><td>Inside a method</td><td>In the heading of a method</td></tr><tr><td>Followed by</td><td>One exception object</td><td>One or more class names</td></tr><tr><td>Example</td><td><code>throw new IOException();</code></td><td><code>void f() throws IOException</code></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Point</th><th>final</th><th>finally</th><th>finalize( )</th></tr></thead><tbody><tr><td>Is a</td><td>Keyword (modifier)</td><td>Block</td><td>Method of Object</td></tr><tr><td>Use</td><td>Constant, no overriding, no subclass</td><td>Code that is always executed after try</td><td>Called before garbage collection (deprecated)</td></tr></tbody></table></div>
+<h3 id="m4-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Own Exceptions and Chained Exceptions</span> How is an own exception created? Write a program with a custom exception for division by zero. What are chained exceptions?</span></h3>
+<p class="ans">Answer</p>
+<p>An own exception is a subclass of <b>Exception</b> (checked) or RuntimeException (unchecked). It needs no methods; it gets them from Throwable. Often the constructor passes a message with super( ), or toString( ) is overridden.</p>
+<div class="tw"><table><thead><tr><th>Method of Throwable</th><th>Purpose</th></tr></thead><tbody><tr><td><code>String getMessage()</code></td><td>The description</td></tr><tr><td><code>String toString()</code></td><td>Type and description</td></tr><tr><td><code>void printStackTrace()</code></td><td>Prints the stack trace</td></tr><tr><td><code>Throwable getCause()</code></td><td>The exception behind this one</td></tr></tbody></table></div>
+<h4>Program: custom exception</h4>
+<pre>class DivisionByZeroException extends Exception {
+    private static final long serialVersionUID = 1L;
+    DivisionByZeroException(String message) { super(message); }
+}
+class CustomDemo {
+    static double divide(int a, int b) throws DivisionByZeroException {
+        if (b == 0) throw new DivisionByZeroException(a + " cannot be divided by zero");
+        return (double) a / b;
+    }
+    public static void main(String[] args) {
+        int[][] pairs = { {10, 4}, {7, 0} };
+        for (int[] p : pairs) {
+            try {
+                System.out.println("Result = " + divide(p[0], p[1]));
+            } catch (DivisionByZeroException e) {
+                System.out.println("Error: " + e.getMessage());
+            } finally {
+                System.out.println("finally: pair " + p[0] + ", " + p[1] + " is done");
+            }
+        }
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Result = 2.5
+finally: pair 10, 4 is done
+Error: 7 cannot be divided by zero
+finally: pair 7, 0 is done</pre>
+<h4>Chained exceptions</h4>
+<p>A <b>chained exception</b> has a second exception as its <b>cause</b>. Example: a method throws an ArithmeticException, but the real cause is an error while a file was read. Both pieces of information are kept.</p>
+<ul><li>Constructors: <code>Throwable(Throwable cause)</code> and <code>Throwable(String message, Throwable cause)</code></li><li>Methods: <code>initCause(cause)</code> sets the cause (only once), <code>getCause()</code> returns it.</li></ul>
+<pre>class ChainDemo {
+    static void demo() {
+        NullPointerException e = new NullPointerException("top layer");
+        e.initCause(new ArithmeticException("real cause"));
+        throw e;
+    }
+    public static void main(String[] args) {
+        try {
+            demo();
+        } catch (NullPointerException e) {
+            System.out.println("Caught: " + e);
+            System.out.println("Original cause: " + e.getCause());
+        }
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Caught: java.lang.NullPointerException: top layer
+Original cause: java.lang.ArithmeticException: real cause</pre>
+<h3 id="m4-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Threads and the Java Thread Model</span> What is a thread? Compare it with a process. Explain the Java thread model and the main thread.</span></h3>
+<p class="ans">Answer</p>
+<p>A <b>thread</b> is one path of execution in a program. A <b>multithreaded</b> program has two or more parts that run at the same time.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Process-based multitasking</th><th>Thread-based multitasking</th></tr></thead><tbody><tr><td>Unit</td><td>Program (process)</td><td>Thread, a part of a program</td></tr><tr><td>Memory</td><td>Own address space</td><td>All threads share the memory of the process</td></tr><tr><td>Communication</td><td>Expensive</td><td>Cheap</td></tr><tr><td>Switching</td><td>Slow (heavyweight)</td><td>Fast (lightweight)</td></tr><tr><td>Example</td><td>Music player and editor at the same time</td><td>An editor prints and checks the spelling at the same time</td></tr></tbody></table></div>
+<p><b>Advantage:</b> while one thread waits (for the network, a file or the user), another one works. So the idle time of the CPU is small.</p>
+<h4>The Java thread model</h4>
+<ul><li><b>Single-threaded systems</b> use an <b>event loop with polling</b>: one event at a time. If one part waits, the complete program waits.</li><li>In Java only the <b>waiting thread</b> stops; the others continue.</li><li><b>Priorities:</b> each thread has a number that says how important it is. It is used when the system decides about a <b>context switch</b> (change from one thread to another).</li><li><b>Synchronization:</b> with a <b>monitor</b> only one thread at a time can be in the protected code.</li><li><b>Messaging:</b> threads talk to each other with wait( ), notify( ) and notifyAll( ).</li><li>The class <b>Thread</b> and the interface <b>Runnable</b> are the base of everything.</li></ul>
+<div class="tw"><table><thead><tr><th>Method of Thread</th><th>Purpose</th></tr></thead><tbody><tr><td><code>getName()</code>, <code>setName()</code></td><td>Name of the thread</td></tr><tr><td><code>getPriority()</code>, <code>setPriority()</code></td><td>Priority</td></tr><tr><td><code>isAlive()</code></td><td>Is the thread still running?</td></tr><tr><td><code>join()</code></td><td>Waits for the end of the thread</td></tr><tr><td><code>run()</code></td><td>The code of the thread (entry point)</td></tr><tr><td><code>sleep(ms)</code></td><td>Stops the thread for a time (static)</td></tr><tr><td><code>start()</code></td><td>Starts the thread; it calls run( )</td></tr><tr><td><code>currentThread()</code></td><td>The thread that is running now (static)</td></tr></tbody></table></div>
+<h4>The main thread</h4>
+<p>When a program starts, one thread runs at once: the <b>main thread</b>. The other threads are started from it, and often it must finish last.</p>
+<pre>class MainThread {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = Thread.currentThread();
+        System.out.println("Current thread: " + t);
+        t.setName("My Thread");
+        System.out.println("After the change: " + t);
+        for (int n = 3; n &gt; 0; n--) {
+            System.out.print(n + " ");
+            Thread.sleep(200);                 // 200 milliseconds
+        }
+        System.out.println("end");
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Current thread: Thread[main,5,main]
+After the change: Thread[My Thread,5,main]
+3 2 1 end</pre>
+<p>In <code>Thread[main,5,main]</code> the parts are the <b>name</b>, the <b>priority</b> (5 is normal) and the name of the <b>thread group</b>.</p>
+<h3 id="m4-q8" class="sq"><span class="no">Q8</span><span><span class="topic">Creating Threads</span> Explain the two ways to create a thread in Java, with programs.</span></h3>
+<p class="ans">Answer</p>
+<p>There are two ways: implement <b>Runnable</b> or extend <b>Thread</b>. In both cases the code is in run( ), and <b>start( )</b> starts the thread.</p>
+<h4>Implementing Runnable</h4>
+<ol><li>Write a class that implements Runnable and give it <code>public void run()</code>.</li><li>Make a Thread object: <code>Thread t = new Thread(runnableObject, "name");</code></li><li>Call <code>t.start();</code></li></ol>
+<h4>Program: Threads with Runnable and sleep</h4>
+<pre>class Task implements Runnable {
+    private final int wait;
+    Task(int wait) { this.wait = wait; }
+    public void run() {                              // code of the thread
+        String name = Thread.currentThread().getName();
+        try {
+            Thread.sleep(wait);
+            for (int i = 1; i &lt;= 2; i++) {
+                System.out.println(name + ": step " + i);
+                Thread.sleep(500);
+            }
+        } catch (InterruptedException e) {
+            System.out.println(name + " was interrupted");
+        }
+        System.out.println(name + " ends");
+    }
+}
+class RunnableDemo {
+    public static void main(String[] args) {
+        new Thread(new Task(0), "One").start();
+        new Thread(new Task(150), "Two").start();    // starts 150 ms later
+        new Thread(new Task(300), "Three").start();
+        System.out.println("main ends first");
+    }
+}</pre>
+<h4>Output</h4>
+<pre>main ends first
+One: step 1
+Two: step 1
+Three: step 1
+One: step 2
+Two: step 2
+Three: step 2
+One ends
+Two ends
+Three ends</pre>
+<p>The threads run at the same time, so their lines are mixed. Without the different waiting times the order could change from run to run.</p>
+<h4>Extending Thread</h4>
+<h4>Program: The class MyThread</h4>
+<pre>class MyThread extends Thread {
+    MyThread(String name) {
+        super(name);                       // constructor of Thread
+        start();                           // starts the new thread
+    }
+    @Override public void run() {
+        for (int i = 1; i &lt;= 3; i++) {
+            pause(100);
+            System.out.println("   " + getName() + ": " + i);
+            pause(300);
+        }
+    }
+    static void pause(int ms) {
+        try { Thread.sleep(ms); } catch (InterruptedException e) { return; }
+    }
+}
+class ExtendDemo {
+    public static void main(String[] args) {
+        new MyThread("child");
+        for (int i = 1; i &lt;= 3; i++) {
+            MyThread.pause(300);
+            System.out.println("main: " + i);
+            MyThread.pause(100);
+        }
+    }
+}</pre>
+<h4>Output</h4>
+<pre>   child: 1
+main: 1
+   child: 2
+main: 2
+   child: 3
+main: 3</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>implements Runnable</th><th>extends Thread</th></tr></thead><tbody><tr><td>Other superclass</td><td>Possible</td><td>Not possible (only one superclass)</td></tr><tr><td>Objects</td><td>One Runnable can be used by several threads</td><td>One object, one thread</td></tr><tr><td>Design</td><td>The task and the thread are separate</td><td>The class is itself a thread</td></tr><tr><td>Use</td><td>Normally preferred</td><td>Only if methods of Thread are changed</td></tr></tbody></table></div>
+<p><b>start( ) and run( ):</b> start( ) makes a new thread, which then executes run( ). A direct call of run( ) makes <b>no</b> new thread; it is a normal method call. start( ) can be called only <b>once</b> for a thread (otherwise IllegalThreadStateException).</p>
+<h3 id="m4-q9" class="sq"><span class="no">Q9</span><span><span class="topic">isAlive, join and Priorities</span> Explain isAlive( ), join( ) and thread priorities, with a program.</span></h3>
+<p class="ans">Answer</p>
+<ul><li><code>final boolean isAlive()</code> gives true while the thread is running.</li><li><code>final void join() throws InterruptedException</code> waits until the thread has ended. This is the normal way to let the main thread finish last.</li></ul>
+<h4>Program</h4>
+<pre>class Sum extends Thread {
+    private final int from, to;
+    long result;
+    Sum(int from, int to) { this.from = from; this.to = to; }
+    @Override public void run() {
+        try { Thread.sleep(200); } catch (InterruptedException e) { return; }
+        for (int i = from; i &lt;= to; i++) result += i;
+    }
+}
+class JoinDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Sum a = new Sum(1, 500), b = new Sum(501, 1000);
+        a.start(); b.start();
+        System.out.println("a alive: " + a.isAlive() + ", b alive: " + b.isAlive());
+        a.join(); b.join();                       // wait for both
+        System.out.println("a alive: " + a.isAlive() + ", b alive: " + b.isAlive());
+        System.out.println("Sum 1 to 1000 = " + (a.result + b.result));
+    }
+}</pre>
+<h4>Output</h4>
+<pre>a alive: true, b alive: true
+a alive: false, b alive: false
+Sum 1 to 1000 = 500500</pre>
+<p><b>Thread priorities.</b> A thread with a higher priority normally gets more CPU time.</p>
+<pre>final void setPriority(int level)      // 1 to 10
+final int getPriority()</pre>
+<p>Constants: <b>MIN_PRIORITY = 1, NORM_PRIORITY = 5, MAX_PRIORITY = 10</b>. The effect depends on the operating system, so a correct program must not depend on priorities. Use synchronization instead.</p>
+<h3 id="m4-q10" class="sq"><span class="no">Q10</span><span><span class="topic">States of a Thread</span> Explain the states of a thread, with a diagram and a program.</span></h3>
+<p class="ans">Answer</p>
+<p><code>Thread.State getState()</code> returns the present state of the thread.</p>
+<figure><svg viewBox="0 0 493.3 144.9" role="img" aria-label="States of a thread" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M30.2 44.3L94.9 44.3L94.9 20.1L30.2 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="52.2" y="35" font-size="7.8" fill="#1d1d1f" font-weight="700">NEW</text><path d="M160.7 44.3L251.7 44.3L251.7 20.1L160.7 20.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="182.2" y="35" font-size="7.8" fill="#1d1d1f" font-weight="700">RUNNABLE</text><path d="M360.9 44.3L452 44.3L452 20.1L360.9 20.1Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="377.4" y="35" font-size="7.8" fill="#1d1d1f" font-weight="700">TERMINATED</text><path d="M95.9 32.2L159.7 32.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M159.7 32.2L156 30.6L156 33.8Z" fill="#1f3a5f"/><text x="114.7" y="28.8" font-size="7" fill="#1d1d1f">start( )</text><path d="M252.7 32.2L359.9 32.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M359.9 32.2L356.2 30.6L356.2 33.8Z" fill="#1f3a5f"/><text x="286.4" y="28.8" font-size="7" fill="#1d1d1f">run( ) ends</text><path d="M36.3 113.1L129.3 113.1L129.3 88.8L36.3 88.8Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="62.8" y="103.7" font-size="7.6" fill="#1d1d1f" font-weight="700">BLOCKED</text><path d="M159.7 113.1L252.7 113.1L252.7 88.8L159.7 88.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="185.9" y="103.7" font-size="7.6" fill="#1d1d1f" font-weight="700">WAITING</text><path d="M291.1 113.1L404.4 113.1L404.4 88.8L291.1 88.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="310.8" y="103.7" font-size="7.6" fill="#1d1d1f" font-weight="700">TIMED_WAITING</text><path d="M173.8 45.4L92.9 87.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M92.9 87.8L96.9 87.5L95.4 84.7Z" fill="#1f3a5f"/><path d="M107.1 87.8L188 45.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M188 45.4L184 45.7L185.4 48.4Z" fill="#1f3a5f"/><path d="M201.1 45.4L201.1 87.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M201.1 87.8L202.7 84.2L199.6 84.2Z" fill="#1f3a5f"/><path d="M213.3 87.8L213.3 45.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M213.3 45.4L211.7 49L214.8 49Z" fill="#1f3a5f"/><path d="M228.4 45.4L327.6 87.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M327.6 87.8L324.8 85L323.6 87.8Z" fill="#1f3a5f"/><path d="M345.8 87.8L246.6 45.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M246.6 45.4L249.4 48.2L250.6 45.4Z" fill="#1f3a5f"/><text x="61.2" y="65.2" font-size="7" fill="#1d1d1f">wants a lock</text><text x="220.3" y="73.3" font-size="6.8" fill="#1d1d1f">wait( )</text><text x="319.5" y="65.2" font-size="7" fill="#1d1d1f">sleep(ms), wait(ms), join(ms)</text><text x="50.2" y="123.8" font-size="6.8" fill="#1d1d1f">gets the lock: back</text><text x="181.5" y="123.8" font-size="6.8" fill="#1d1d1f">notify( ): back</text><text x="316.8" y="123.8" font-size="6.8" fill="#1d1d1f">time is over: back</text></svg><figcaption>Figure 22 States of a thread</figcaption></figure>
+<div class="tw"><table><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody><tr><td>NEW</td><td>Created, but start( ) was not yet called</td></tr><tr><td>RUNNABLE</td><td>Running, or ready to run when it gets the CPU</td></tr><tr><td>BLOCKED</td><td>Waits for a monitor (lock)</td></tr><tr><td>WAITING</td><td>Waits without time limit: wait( ), join( )</td></tr><tr><td>TIMED_WAITING</td><td>Waits for a given time: sleep(ms), wait(ms), join(ms)</td></tr><tr><td>TERMINATED</td><td>run( ) has ended</td></tr></tbody></table></div>
+<pre>class StateDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = new Thread(() -&gt; {
+            try { Thread.sleep(300); } catch (InterruptedException e) { return; }
+        });
+        System.out.println("Before start : " + t.getState());
+        t.start();
+        Thread.sleep(100);
+        System.out.println("While asleep : " + t.getState());
+        t.join();
+        System.out.println("At the end   : " + t.getState());
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Before start : NEW
+While asleep : TIMED_WAITING
+At the end   : TERMINATED</pre>
+<p>The state can change directly after the call. So it is good for testing, not for synchronization.</p>
+<h2 id="module-5">Module 5: Enumerations, Type Wrappers and Generics</h2>
+<h3 id="m5-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Enumerations</span> What is an enumeration? Explain values( ) and valueOf( ). Show that an enumeration can have constructors, fields and methods.</span></h3>
+<p class="ans">Answer</p>
+<p>An <b>enumeration</b> is a list of named constants that defines a new type. It is made with the keyword <b>enum</b>.</p>
+<pre>enum Apple { JONATHAN, GOLDEN, RED, WINESAP }
+
+Apple ap = Apple.RED;             // no new is used
+if (ap == Apple.RED) …            // compare with ==
+switch (ap) { case RED: … }       // only the name, without Apple.</pre>
+<p>The constants are automatically <b>public, static and final</b>. A variable of the type can hold only these values, so wrong values are impossible.</p>
+<h4>values and valueOf</h4>
+<ul><li><code>static EnumType[] values()</code> gives an array of all the constants.</li><li><code>static EnumType valueOf(String str)</code> gives the constant with exactly this name; otherwise an IllegalArgumentException.</li></ul>
+<h4>Enumerations are class types</h4>
+<p>An enum can have <b>constructors, fields and methods</b>. The constructor is called once for each constant. Limits: an enum <b>cannot extend</b> a class, and it cannot be a superclass. Every enum is a subclass of <b>java.lang.Enum</b>, which gives:</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Result</th></tr></thead><tbody><tr><td><code>int ordinal()</code></td><td>Position in the list, from 0</td></tr><tr><td><code>int compareTo(e)</code></td><td>Negative, 0 or positive, by the position</td></tr><tr><td><code>boolean equals(Object o)</code></td><td>true for the same constant</td></tr></tbody></table></div>
+<h4>Program</h4>
+<pre>enum Department {
+    CSE("Computer Science", 120), ECE("Electronics", 90), MECH("Mechanical", 60);
+    private final String title;              // field of every constant
+    private final int seats;
+    Department(String title, int seats) {    // constructor
+        this.title = title; this.seats = seats;
+    }
+    String getTitle() { return title; }
+    int getSeats() { return seats; }
+}
+class EnumDemo {
+    public static void main(String[] args) {
+        for (Department d : Department.values())              // values()
+            System.out.println(d.ordinal() + " " + d + ": " + d.getTitle());
+        Department x = Department.valueOf("ECE");             // valueOf()
+        System.out.println("Seats in " + x + " = " + x.getSeats());
+        System.out.println("CSE before ECE: " + (Department.CSE.compareTo(x) &lt; 0));
+        switch (x) {
+            case CSE: System.out.println("Block A"); break;
+            case ECE: System.out.println("Block B"); break;
+            default:  System.out.println("Block C");
+        }
+        try {
+            Department.valueOf("CIVIL");
+        } catch (IllegalArgumentException e) {
+            System.out.println("CIVIL is not in the list");
+        }
+    }
+}</pre>
+<h4>Output</h4>
+<pre>0 CSE: Computer Science
+1 ECE: Electronics
+2 MECH: Mechanical
+Seats in ECE = 90
+CSE before ECE: true
+Block B
+CIVIL is not in the list</pre>
+<h3 id="m5-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Program for the Enumeration Department</span> Write a program with an enumeration Department. Accept a department name as input and display it with valueOf( ).</span></h3>
+<p class="ans">Answer</p>
+<pre>import java.util.Scanner;
+enum Department { CSE, ISE, ECE, MECH }
+class DeptDemo {
+    public static void main(String[] args) {
+        System.out.print("Departments:");
+        for (Department d : Department.values()) System.out.print(" " + d);
+        System.out.println();
+        Scanner in = new Scanner(System.in);
+        String name = in.next().toUpperCase();            // ise becomes ISE
+        try {
+            Department d = Department.valueOf(name);
+            System.out.println("Selected: " + d + ", position " + d.ordinal());
+        } catch (IllegalArgumentException e) {
+            System.out.println(name + " is not a department");
+        }
+        in.close();
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Departments: CSE ISE ECE MECH
+Selected: ISE, position 1</pre>
+<p>The input was ise. With the input CIVIL the program prints "CIVIL is not a department".</p>
+<h3 id="m5-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Type Wrappers</span> What are type wrappers? Explain the wrappers Character and Boolean and the numeric type wrappers.</span></h3>
+<p class="ans">Answer</p>
+<p>Primitive types are not objects. They cannot be passed by reference, and collections such as ArrayList can hold only objects. A <b>type wrapper</b> is a class that puts a primitive value into an object.</p>
+<div class="tw"><table><thead><tr><th>Primitive</th><th>Wrapper</th><th>Get the value</th></tr></thead><tbody><tr><td>char</td><td>Character</td><td><code>charValue()</code></td></tr><tr><td>boolean</td><td>Boolean</td><td><code>booleanValue()</code></td></tr><tr><td>byte, short</td><td>Byte, Short</td><td><code>byteValue()</code>, <code>shortValue()</code></td></tr><tr><td>int, long</td><td>Integer, Long</td><td><code>intValue()</code>, <code>longValue()</code></td></tr><tr><td>float, double</td><td>Float, Double</td><td><code>floatValue()</code>, <code>doubleValue()</code></td></tr></tbody></table></div>
+<ul><li><b>Boxing:</b> value into an object: <code>Integer iOb = Integer.valueOf(100);</code></li><li><b>Unboxing:</b> value out of the object: <code>int i = iOb.intValue();</code></li><li>The numeric wrappers are subclasses of the abstract class <b>Number</b>.</li><li>Text into a number: <code>Integer.parseInt("25")</code>, <code>Double.parseDouble("2.5")</code>. Number into text: <code>iOb.toString()</code>.</li><li>The constructors such as <code>new Integer(100)</code> are deprecated since JDK 9; valueOf( ) is used.</li></ul>
+<h4>Character and Boolean</h4>
+<pre>Character ch = Character.valueOf('a');    char c = ch.charValue();
+Boolean b = Boolean.valueOf("true");      boolean v = b.booleanValue();</pre>
+<ul><li><code>Boolean.valueOf(String)</code> gives true only for the text "true" (small or capital letters). Every other text gives false.</li><li>Useful static methods: <code>Character.isDigit(c)</code>, <code>Character.isLetter(c)</code>, <code>Character.toUpperCase(c)</code>.</li></ul>
+<h4>The numeric wrappers</h4>
+<p>All of them (Byte, Short, Integer, Long, Float, Double) are made with valueOf( ), from a value or from a text. Each has all the methods of <b>Number</b>: byteValue( ), shortValue( ), intValue( ), longValue( ), floatValue( ), doubleValue( ).</p>
+<div class="tw"><table><thead><tr><th>Statement</th><th>Result</th></tr></thead><tbody><tr><td><code>Integer.valueOf("42")</code></td><td>Integer object 42</td></tr><tr><td><code>Integer.parseInt("42")</code></td><td>int 42</td></tr><tr><td><code>Integer.toBinaryString(10)</code></td><td>"1010"</td></tr><tr><td><code>Integer.MAX_VALUE</code></td><td>2147483647</td></tr><tr><td><code>Double.valueOf("3.7").intValue()</code></td><td>3</td></tr><tr><td><code>Integer.valueOf("4x")</code></td><td>NumberFormatException</td></tr></tbody></table></div>
+<h3 id="m5-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Autoboxing and Auto-Unboxing</span> Explain autoboxing and auto-unboxing in methods, in expressions and with Boolean and Character values.</span></h3>
+<p class="ans">Answer</p>
+<p><b>Autoboxing</b> puts a primitive value into its wrapper object automatically, when an object is needed. <b>Auto-unboxing</b> takes the value out again, when a primitive value is needed. Both exist since JDK 5.</p>
+<pre>Integer iOb = 100;        // autobox:   Integer.valueOf(100)
+int i = iOb;              // auto-unbox: iOb.intValue()</pre>
+<p><b>Advantages:</b> shorter code, fewer errors, and primitive values can be used easily with collections and generics.</p>
+<h4>Autoboxing and methods</h4>
+<p>It also happens when an <b>argument</b> is passed to a method and when a method <b>returns</b> a value.</p>
+<pre>static int half(Integer v) { return v / 2; }    // v is unboxed
+Integer h = half(50);                           // 50 is boxed, the result is boxed</pre>
+<h4>Autoboxing in expressions</h4>
+<p>In an expression the objects are unboxed, the calculation is done, and the result is boxed again if necessary. Different numeric types can be mixed; the normal promotion rules are used.</p>
+<pre>Integer a = 100;
+a++;                        // unbox, add 1, box
+Integer b = a + a / 3;      // 101 + 33 = 134
+Double d = 98.6;
+d = d + a;                  // 199.6</pre>
+<p>An Integer can also control a <b>switch</b>: it is unboxed first.</p>
+<h4>Boolean and Character values</h4>
+<p>A Boolean is unboxed automatically in the condition of an if, a loop or the ? operator. A Character can be used like a char.</p>
+<pre>Boolean ok = true;
+if (ok) …                   // ok is unboxed
+Character ch = 'x';         // box a char
+char c = ch;                // unbox</pre>
+<h4>Warnings</h4>
+<ul><li><b>Errors by hand:</b> with hand-made unboxing a wrong method gives a wrong value: <code>Integer iOb = 1000; iOb.byteValue()</code> is −24. Auto-unboxing always takes the right type.</li><li><b>null:</b> unboxing of a null reference gives a <b>NullPointerException</b>.</li><li><b>Comparison:</b> == compares two wrapper references, not the values. Use equals( ).</li><li><b>Speed:</b> each boxing costs time and memory. Use wrappers only when an object is needed.</li></ul>
+<h3 id="m5-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Program for Total and Average with Wrappers</span> Read the marks of three subjects as strings, convert them into wrapper objects, and find the total and the average with autoboxing and unboxing.</span></h3>
+<p class="ans">Answer</p>
+<pre>import java.util.Scanner;
+class MarksDemo {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        Integer[] marks = new Integer[3];
+        for (int i = 0; i &lt; 3; i++) {
+            String text = in.next();                 // marks as a string
+            marks[i] = Integer.valueOf(text);        // string to wrapper object
+        }
+        Integer total = 0;
+        for (Integer m : marks) total += m;          // unbox, add, box
+        Double average = total / 3.0;                // the double is boxed
+        System.out.println("Marks   = " + marks[0] + ", " + marks[1] + ", " + marks[2]);
+        System.out.println("Total   = " + total);
+        System.out.printf("Average = %.2f%n", average);
+        in.close();
+    }
+}</pre>
+<h4>Output</h4>
+<pre>Marks   = 78, 85, 91
+Total   = 254
+Average = 84.67</pre>
+<h3 id="m5-q6" class="sq"><span class="no">Q6</span><span><span class="topic">A Simple Generic Class</span> What are generics? Explain a simple generic class, with a program. Why are primitive types not allowed?</span></h3>
+<p class="ans">Answer</p>
+<p><b>Generics</b> means <b>parameterized types</b>. A class, an interface or a method gets the type of its data as a <b>parameter</b>. One class then works safely with many types. Generics were added in JDK 5.</p>
+<figure><svg viewBox="0 0 493.3 164.5" role="img" aria-label="One generic class is used for many types" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M165.7 56.9L317.4 56.9L317.4 30.6L165.7 30.6Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="203.6" y="46.8" font-size="8.2" fill="#1d1d1f" font-weight="700">class Holder&lt;T&gt;</text><text x="211.3" y="26.1" font-size="7" fill="#1d1d1f">one generic class</text><path d="M185.9 56.9L84.8 88.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M84.8 88.2L88.8 88.6L87.9 85.7Z" fill="#1f3a5f"/><path d="M26.1 112.5L143.5 112.5L143.5 88.2L26.1 88.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="47.9" y="103.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Holder&lt;Integer&gt;</text><text x="63.9" y="125.3" font-size="7.2" fill="#1d1d1f">T is Integer</text><path d="M241.6 56.9L241.6 88.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M241.6 88.2L243.1 84.6L240 84.6Z" fill="#1f3a5f"/><path d="M182.9 112.5L300.2 112.5L300.2 88.2L182.9 88.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="207.8" y="103.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Holder&lt;String&gt;</text><text x="223" y="125.3" font-size="7.2" fill="#1d1d1f">T is String</text><path d="M297.2 56.9L398.4 88.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M398.4 88.2L395.3 85.7L394.4 88.6Z" fill="#1f3a5f"/><path d="M339.7 112.5L457 112.5L457 88.2L339.7 88.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="362.7" y="103.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Holder&lt;Double&gt;</text><text x="378.1" y="125.3" font-size="7.2" fill="#1d1d1f">T is Double</text><text x="154.8" y="143.5" font-size="7" fill="#1d1d1f">three different types, all checked by the compiler</text></svg><figcaption>Figure 23 One generic class is used for many types</figcaption></figure>
+<ul><li><code>class Holder&lt;T&gt;</code>: <b>T</b> is the <b>type parameter</b>, a placeholder for the real type. By convention it is one capital letter (T type, E element, K key, V value).</li><li><code>Holder&lt;Integer&gt;</code>: <b>Integer</b> is the <b>type argument</b>. In this object, T is Integer everywhere.</li><li>The compiler makes only <b>one</b> class Holder. It removes the type information and puts the necessary casts into the program. This is called <b>erasure</b>.</li></ul>
+<h4>Program</h4>
+<pre>class Holder&lt;T&gt; {                                 // T: type parameter
+    private final T value;
+    Holder(T value) { this.value = value; }
+    T getValue() { return value; }
+    void showType() {
+        System.out.println("T is " + value.getClass().getName());
+    }
+}
+class GenDemo {
+    public static void main(String[] args) {
+        Holder&lt;Integer&gt; a = new Holder&lt;Integer&gt;(88);      // 88 is autoboxed
+        a.showType();
+        int v = a.getValue();                             // no cast is needed
+        System.out.println("value = " + v);
+        Holder&lt;String&gt; b = new Holder&lt;String&gt;("Generics");
+        b.showType();
+        String s = b.getValue();
+        System.out.println("value = " + s + ", length " + s.length());
+        // a = b;   error: Holder&lt;String&gt; is not a Holder&lt;Integer&gt;
+    }
+}</pre>
+<h4>Output</h4>
+<pre>T is java.lang.Integer
+value = 88
+T is java.lang.String
+value = Generics, length 8</pre>
+<h4>Only reference types</h4>
+<p>The type argument must be a class or an interface. <b>Primitive types are not allowed:</b></p>
+<pre>Holder&lt;int&gt; x = new Holder&lt;int&gt;(53);              // ERROR
+Holder&lt;Integer&gt; y = new Holder&lt;Integer&gt;(53);      // correct: wrapper and autoboxing</pre>
+<h4>Different type arguments</h4>
+<p><code>Holder&lt;Integer&gt;</code> and <code>Holder&lt;String&gt;</code> are <b>different types</b>, although they come from the same class. So <code>a = b;</code> is a compile error. This is how generics prevent mistakes.</p>
+<h3 id="m5-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Generics and Type Safety</span> How do generics improve type safety? Compare a generic class with a class that uses Object.</span></h3>
+<p class="ans">Answer</p>
+<p>The same class can be written without generics, with <b>Object</b> as the type. Then there are two problems: a <b>cast</b> is needed to get the value back, and a wrong cast is found only <b>at run time</b>.</p>
+<h4>Program without generics</h4>
+<pre>class ObjHolder {
+    private final Object value;                   // any object
+    ObjHolder(Object value) { this.value = value; }
+    Object getValue() { return value; }
+}
+class NonGenDemo {
+    public static void main(String[] args) {
+        ObjHolder a = new ObjHolder(88);
+        ObjHolder b = new ObjHolder("Non-generic");
+        int v = (Integer) a.getValue();           // a cast is necessary
+        System.out.println("value = " + v);
+        a = b;                                    // compiles, but is a mistake
+        try {
+            v = (Integer) a.getValue();           // error only at run time
+        } catch (ClassCastException e) {
+            System.out.println("ClassCastException at run time");
+        }
+    }
+}</pre>
+<h4>Output</h4>
+<pre>value = 88
+ClassCastException at run time</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>With Object</th><th>With generics</th></tr></thead><tbody><tr><td>Cast</td><td>Needed by hand</td><td>Automatic</td></tr><tr><td>Wrong type is found</td><td>At <b>run time</b> (ClassCastException)</td><td>At <b>compile time</b></td></tr><tr><td>Type safety</td><td>No</td><td>Yes</td></tr><tr><td>Code is used again for many types</td><td>Yes</td><td>Yes</td></tr><tr><td>Reading</td><td>Type of the data is not visible</td><td>Type is visible: <code>Holder&lt;String&gt;</code></td></tr></tbody></table></div>
+<h3 id="m5-q8" class="sq"><span class="no">Q8</span><span><span class="topic">Generic Class with Two Type Parameters</span> Write a program for a generic class with two type parameters. Write the general form of a generic class.</span></h3>
+<p class="ans">Answer</p>
+<p>More than one type parameter can be given, separated by commas.</p>
+<h4>Program: the class Pair</h4>
+<pre>class Pair&lt;K, V&gt; {                                // two type parameters
+    private final K key;
+    private final V value;
+    Pair(K key, V value) { this.key = key; this.value = value; }
+    K getKey() { return key; }
+    V getValue() { return value; }
+    void showTypes() {
+        System.out.println(key.getClass().getSimpleName() + " and "
+                + value.getClass().getSimpleName());
+    }
+}
+class PairDemo {
+    public static void main(String[] args) {
+        Pair&lt;String, Integer&gt; p = new Pair&lt;String, Integer&gt;("Asha", 91);
+        p.showTypes();
+        System.out.println(p.getKey() + " has " + p.getValue() + " marks");
+        Pair&lt;Integer, Integer&gt; q = new Pair&lt;&gt;(3, 4);          // both may be equal
+        q.showTypes();
+        System.out.println("sum = " + (q.getKey() + q.getValue()));
+    }
+}</pre>
+<h4>Output</h4>
+<pre>String and Integer
+Asha has 91 marks
+Integer and Integer
+sum = 7</pre>
+<p>Two type arguments must be given: <code>Pair&lt;String, Integer&gt;</code>. They may be different or the same. If both are always the same, one type parameter is enough.</p>
+<h4>The general form</h4>
+<pre>class ClassName&lt;type-parameter-list&gt; {
+    // fields and methods that use the type parameters
+}
+
+ClassName&lt;type-argument-list&gt; variable =
+        new ClassName&lt;type-argument-list&gt;(constructor-arguments);</pre>
+<p><b>Diamond operator.</b> From JDK 7 the type arguments on the right side can be left out. The compiler finds them: <code>Pair&lt;Integer, String&gt; p = new Pair&lt;&gt;(1, "one");</code></p>
+<div class="tw"><table><thead><tr><th>Part</th><th>Example</th></tr></thead><tbody><tr><td>Type parameter list</td><td><code>&lt;T&gt;</code>, <code>&lt;K, V&gt;</code></td></tr><tr><td>Type argument list</td><td><code>&lt;Integer&gt;</code>, <code>&lt;String, Integer&gt;</code></td></tr><tr><td>Object creation</td><td><code>new Holder&lt;String&gt;("Hi")</code> or <code>new Holder&lt;&gt;("Hi")</code></td></tr></tbody></table></div>
+<p><b>What is not possible:</b> <code>new T()</code>, an array <code>new T[10]</code>, and a static field of the type T, because the real type is not known in the class at run time.</p>

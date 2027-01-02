@@ -1,0 +1,400 @@
+<h2 id="s1">4.1 Virtual Functions</h2>
+<p>C++ supports polymorphism in two ways:</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Compile-time polymorphism</th><th>Run-time polymorphism</th></tr></thead><tbody><tr><td>With</td><td>Overloaded functions and operators, templates</td><td>Inheritance and <b>virtual functions</b></td></tr><tr><td>The function is chosen</td><td>By the compiler</td><td>While the program runs</td></tr><tr><td>Speed</td><td>Faster</td><td>A little slower</td></tr><tr><td>Flexibility</td><td>Less</td><td>More</td></tr></tbody></table></div>
+<p>A <b>virtual function</b> is a member function that is declared with the keyword <b>virtual</b> in a base class and <b>redefined (overridden)</b> by a derived class. The base version defines the form of the interface; each redefinition implements the operation for its own class.</p>
+<p><b>What makes it special?</b> When it is called through a <b>base class pointer</b> (or reference), C++ decides <b>at run time</b> which version is called. The decision is based on the <b>type of the object that the pointer points to</b>, not on the type of the pointer.</p>
+<figure><svg viewBox="0 0 493.3 172.2" role="img" aria-label="A virtual function is chosen at run time" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M30.2 89.9L115.1 89.9L115.1 65.6L30.2 65.6Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="55.6" y="80.6" font-size="7.8" fill="#1d1d1f" font-weight="700">base *p</text><text x="46.2" y="106.7" font-size="7.6" fill="#1d1d1f" font-weight="700">p-&gt;vfunc( );</text><path d="M115.1 77.7L175.8 31.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M175.8 31.2L172 32.2L173.9 34.7Z" fill="#1f3a5f"/><path d="M177.9 42.3L262.8 42.3L262.8 20.1L177.9 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="194.8" y="33.8" font-size="7.2" fill="#1d1d1f">object of base</text><path d="M262.8 31.2L303.3 31.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M303.3 31.2L299.6 29.6L299.6 32.8Z" fill="#1f3a5f"/><path d="M305.3 42.3L442.9 42.3L442.9 20.1L305.3 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="344.5" y="33.9" font-size="7.4" fill="#1d1d1f">vfunc( ) of base</text><path d="M115.1 77.7L175.8 77.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M175.8 77.7L172.2 76.2L172.2 79.3Z" fill="#1f3a5f"/><path d="M177.9 88.8L262.8 88.8L262.8 66.6L177.9 66.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="187.5" y="80.4" font-size="7.2" fill="#1d1d1f">object of derived1</text><path d="M262.8 77.7L303.3 77.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M303.3 77.7L299.6 76.2L299.6 79.3Z" fill="#1f3a5f"/><path d="M305.3 88.8L442.9 88.8L442.9 66.6L305.3 66.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="337" y="80.5" font-size="7.4" fill="#1d1d1f">vfunc( ) of derived1</text><path d="M115.1 77.7L175.8 124.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M175.8 124.3L173.9 120.8L172 123.2Z" fill="#1f3a5f"/><path d="M177.9 135.4L262.8 135.4L262.8 113.1L177.9 113.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="187.5" y="126.9" font-size="7.2" fill="#1d1d1f">object of derived2</text><path d="M262.8 124.3L303.3 124.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M303.3 124.3L299.6 122.7L299.6 125.8Z" fill="#1f3a5f"/><path d="M305.3 135.4L442.9 135.4L442.9 113.1L305.3 113.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="337" y="127" font-size="7.4" fill="#1d1d1f">vfunc( ) of derived2</text><text x="169.2" y="151.2" font-size="7" fill="#1d1d1f">the object that p points to ...</text><text x="321.6" y="151.2" font-size="7" fill="#1d1d1f">... decides which version runs</text></svg><figcaption>Figure 4.1 A virtual function is chosen at run time</figcaption></figure>
+<h4>Program 1: A virtual function through a base pointer</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class base {
+public:
+    virtual void vfunc() { cout &lt;&lt; "This is vfunc() of base\n"; }
+    void normal() { cout &lt;&lt; "normal() of base\n"; }
+    virtual ~base() { }
+};
+class derived1 : public base {
+public:
+    void vfunc() override { cout &lt;&lt; "This is vfunc() of derived1\n"; }
+    void normal() { cout &lt;&lt; "normal() of derived1\n"; }
+};
+class derived2 : public base {
+public:
+    void vfunc() override { cout &lt;&lt; "This is vfunc() of derived2\n"; }
+};
+int main()
+{
+    base b, *p;
+    derived1 d1;
+    derived2 d2;
+    p = &amp;b;   p-&gt;vfunc();
+    p = &amp;d1;  p-&gt;vfunc();                   // derived1 version
+    p = &amp;d2;  p-&gt;vfunc();                   // derived2 version
+    p = &amp;d1;  p-&gt;normal();                  // not virtual: type of the pointer
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>This is vfunc() of base
+This is vfunc() of derived1
+This is vfunc() of derived2
+normal() of base</pre>
+<p><b>Rules for virtual functions:</b></p>
+<ol><li>The prototype in the derived class must be <b>exactly the same</b> (name, parameters, return type). If the parameters are different, the function is only overloaded, and the virtual nature is lost.</li><li>It must be a <b>non-static member</b> of a class. It cannot be a friend (but it can be a friend of another class).</li><li>A <b>constructor cannot be virtual</b>, a <b>destructor can</b>. A class with virtual functions should have a virtual destructor, so that <code>delete p;</code> calls the destructor of the derived class.</li><li>The word virtual is needed only in the base class. In modern C++ the word <b>override</b> in the derived class lets the compiler check rule 1.</li></ol>
+<div class="tw"><table><thead><tr><th>Point</th><th>Function overloading</th><th>Function overriding (virtual)</th></tr></thead><tbody><tr><td>Where</td><td>In one scope (class)</td><td>In a base and a derived class</td></tr><tr><td>Parameters</td><td>Must be different</td><td>Must be the same</td></tr><tr><td>Return type</td><td>Can be different</td><td>The same</td></tr><tr><td>Chosen</td><td>At compile time</td><td>At run time</td></tr><tr><td>Keyword</td><td>None</td><td>virtual</td></tr></tbody></table></div>
+<p><b>Calling through a base class reference.</b> A reference is an implicit pointer, so a virtual function called through a base class <b>reference</b> is also selected at run time. This is mostly used with function parameters:</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Animal {
+public:
+    virtual void sound() const { cout &lt;&lt; "Some sound\n"; }
+    virtual ~Animal() { }
+};
+class Dog : public Animal {
+public:
+    void sound() const override { cout &lt;&lt; "Bow wow\n"; }
+};
+class Cat : public Animal {
+public:
+    void sound() const override { cout &lt;&lt; "Meow\n"; }
+};
+void speak(const Animal &amp;a) { a.sound(); }      // base class reference
+
+int main()
+{
+    Animal a; Dog d; Cat c;
+    speak(a); speak(d); speak(c);
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Some sound
+Bow wow
+Meow</pre>
+<h2 id="s2">4.2 The Virtual Attribute is Inherited</h2>
+<p>If a virtual function is inherited, its virtual nature is inherited too. So a class that is derived from a derived class can override the function again, <b>no matter how many times</b> it has been inherited.</p>
+<h2 id="s3">4.3 Virtual Functions are Hierarchical</h2>
+<p>If a derived class does <b>not</b> override a virtual function, the function of the <b>first base class above it</b> in the order of derivation is used.</p>
+<h4>Program 2: Inherited and hierarchical</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class base {
+public:
+    virtual void f() { cout &lt;&lt; "f() of base\n"; }
+    virtual void g() { cout &lt;&lt; "g() of base\n"; }
+    virtual ~base() { }
+};
+class derived1 : public base {
+public:
+    void f() override { cout &lt;&lt; "f() of derived1\n"; }
+};
+class derived2 : public derived1 {              // derived from derived1
+public:
+    void g() override { cout &lt;&lt; "g() of derived2\n"; }   // f() is not overridden
+};
+int main()
+{
+    derived1 d1;
+    derived2 d2;
+    base *p = &amp;d1;
+    p-&gt;f(); p-&gt;g();                             // g() of base is used
+    p = &amp;d2;
+    p-&gt;f(); p-&gt;g();                             // f() of derived1 is used
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>f() of derived1
+g() of base
+f() of derived1
+g() of derived2</pre>
+<h2 id="s4">4.4 Pure Virtual Functions</h2>
+<p>Often the base class cannot give a meaningful definition of a virtual function, or we want <b>every</b> derived class to override it. Then a <b>pure virtual function</b> is used. It has <b>no definition</b> in the base class:</p>
+<pre>virtual type func-name(parameter-list) = 0;</pre>
+<p><b>Every derived class must supply its own definition.</b> Otherwise it is a compile-time error to create an object of it.</p>
+<p><b>Abstract class:</b> a class with at least one pure virtual function.</p>
+<ul><li><b>No objects</b> of an abstract class can be created.</li><li><b>Pointers and references</b> to it can be created. They are needed for run-time polymorphism.</li></ul>
+<h4>Program 3: Abstract class Shape</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Shape {                                   // abstract class
+protected:
+    double a, b;
+public:
+    Shape(double x, double y = 0) { a = x; b = y; }
+    virtual double area() const = 0;            // pure virtual functions
+    virtual const char *name() const = 0;
+    virtual ~Shape() { }
+};
+class Rectangle : public Shape {
+public:
+    Rectangle(double l, double w) : Shape(l, w) { }
+    double area() const override { return a * b; }
+    const char *name() const override { return "Rectangle"; }
+};
+class Triangle : public Shape {
+public:
+    Triangle(double base, double h) : Shape(base, h) { }
+    double area() const override { return a * b / 2; }
+    const char *name() const override { return "Triangle"; }
+};
+class Circle : public Shape {
+public:
+    Circle(double r) : Shape(r) { }
+    double area() const override { return 3.1416 * a * a; }
+    const char *name() const override { return "Circle"; }
+};
+int main()
+{
+    // Shape s(1);                              // error: abstract class
+    Shape *p[3] = { new Rectangle(6, 4), new Triangle(6, 4), new Circle(5) };
+    for (int i = 0; i &lt; 3; i++)
+        cout &lt;&lt; p[i]-&gt;name() &lt;&lt; ": area " &lt;&lt; p[i]-&gt;area() &lt;&lt; endl;
+    for (int i = 0; i &lt; 3; i++) delete p[i];
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Rectangle: area 24
+Triangle: area 12
+Circle: area 78.54</pre>
+<h2 id="s5">4.5 Using Virtual Functions</h2>
+<p>A central idea of OOP is <b>"one interface, multiple methods"</b>. A general class of actions has one constant interface, and each derived class defines its own operations.</p>
+<ul><li>The <b>base class</b> contains all the elements that the derived classes can use directly, and the virtual functions that the derived classes must define themselves.</li><li>The derived classes supply the special methods. Once a programmer knows the interface, all derived classes can be used in the same way.</li><li>It helps to write <b>class libraries</b>: the library provides the abstract base class, and users add their own derived classes. The code that uses the interface need <b>not be changed or compiled again</b>.</li></ul>
+<p><b>Example.</b> An abstract class <i>convert</i> holds a value val1 and the result val2. The pure virtual function compute( ) makes the conversion. To add a new conversion, only one new class is written:</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class convert {
+protected:
+    double val1, val2;                          // initial and converted value
+public:
+    convert(double i) { val1 = i; val2 = 0; }
+    double getinit() const { return val1; }
+    double getconv() const { return val2; }
+    virtual void compute() = 0;
+    virtual ~convert() { }
+};
+class km_to_miles : public convert {
+public:
+    km_to_miles(double i) : convert(i) { }
+    void compute() override { val2 = val1 / 1.609; }
+};
+class c_to_f : public convert {
+public:
+    c_to_f(double i) : convert(i) { }
+    void compute() override { val2 = val1 * 9 / 5 + 32; }
+};
+void run(convert &amp;c, const char *from, const char *to)
+{
+    c.compute();
+    cout &lt;&lt; c.getinit() &lt;&lt; from &lt;&lt; " = " &lt;&lt; c.getconv() &lt;&lt; to &lt;&lt; endl;
+}
+int main()
+{
+    km_to_miles k(42);
+    c_to_f t(37);
+    run(k, " km", " miles");
+    run(t, " C", " F");
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>42 km = 26.1032 miles
+37 C = 98.6 F</pre>
+<h2 id="s6">4.6 Early vs Late Binding</h2>
+<div class="tw"><table><thead><tr><th>Point</th><th>Early binding (static)</th><th>Late binding (dynamic)</th></tr></thead><tbody><tr><td>Meaning</td><td>All information for the call is known at <b>compile time</b>. Object and function call are bound then</td><td>The function call is resolved only at <b>run time</b></td></tr><tr><td>Examples</td><td>Normal function calls, overloaded functions and operators, templates, non-virtual members</td><td>Virtual functions called through a base pointer or reference</td></tr><tr><td>Advantage</td><td><b>Efficiency:</b> calls are very fast</td><td><b>Flexibility:</b> the program can respond to events that occur while it runs</td></tr><tr><td>Disadvantage</td><td>Less flexible</td><td>Slower, because the call is not resolved until run time</td></tr><tr><td>Mechanism</td><td>The address is written directly into the code</td><td>Virtual table (vtable): each class has a table with the addresses of its virtual functions, and each object has a pointer to it</td></tr></tbody></table></div>
+<h2 id="s7">4.7 Templates: Generic Functions</h2>
+<p>With <b>templates</b>, functions and classes can be written for <b>generic data</b>: the type of the data is a <b>parameter</b>. So one function or class works with several types, without writing a separate version for each of them.</p>
+<p>A <b>generic function</b> defines a general set of operations that can be applied to various types of data. The compiler generates the correct code for the type that is really used. In effect, a generic function <b>overloads itself automatically</b>.</p>
+<pre>template &lt;class Ttype&gt; ret-type func-name(parameter-list)
+{
+    // body of the function
+}</pre>
+<p><b>Ttype</b> is a placeholder for a data type. The compiler replaces it. Instead of the word class, <b>typename</b> can be used.</p>
+<h4>Program 4: Generic swap</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+template &lt;class X&gt; void swapargs(X &amp;a, X &amp;b)
+{
+    X temp = a;
+    a = b;
+    b = temp;
+}
+int main()
+{
+    int i = 10, j = 20;
+    double x = 10.1, y = 23.3;
+    char a = 'x', b = 'z';
+    swapargs(i, j);                             // integers
+    swapargs(x, y);                             // floating-point values
+    swapargs(a, b);                             // characters
+    cout &lt;&lt; i &lt;&lt; " " &lt;&lt; j &lt;&lt; endl;
+    cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; endl;
+    cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>20 10
+23.3 10.1
+z x</pre>
+<p><b>Terms:</b> a generic function is also called a <b>template function</b>. When the compiler creates a specific version of it, this version is a <b>specialization</b> or a <i>generated function</i>. The act is called <b>instantiating</b> the function.</p>
+<p>No other statement may stand between the template line and the start of the function definition.</p>
+<p><b>Further possibilities</b></p>
+<div class="tw"><table><thead><tr><th>Feature</th><th>Example</th></tr></thead><tbody><tr><td>Two generic types</td><td><code>template &lt;class T1, class T2&gt; void show(T1 x, T2 y)</code></td></tr><tr><td>Explicit overloading (<b>explicit specialization</b>)</td><td><code>template&lt;&gt; void swapargs&lt;int&gt;(int &amp;a, int &amp;b)</code>: a special version for int hides the generic one</td></tr><tr><td>Overloading the template itself</td><td>A second template with the same name but other parameters</td></tr><tr><td>Standard and generic parameters together</td><td><code>template &lt;class X&gt; void tab(X data, int width)</code></td></tr></tbody></table></div>
+<p><b>Restrictions:</b> a generic function must do the <b>same general action</b> for all versions; only the type of the data differs. Overloaded functions can do different things in each version.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Overloaded functions</th><th>Generic function</th></tr></thead><tbody><tr><td>Code</td><td>Written for each type</td><td>Written once</td></tr><tr><td>Actions</td><td>Can be different</td><td>Must be the same</td></tr><tr><td>Number of parameters</td><td>Can be different</td><td>The same</td></tr><tr><td>Versions made by</td><td>The programmer</td><td>The compiler, only for the types that are used</td></tr></tbody></table></div>
+<h2 id="s8">4.8 Applying Generic Functions</h2>
+<p>Generic functions are very useful for <b>algorithms</b> whose logic is the same for every type: sorting, searching, compacting an array, finding the maximum.</p>
+<h4>Program 5: A generic sort</h4>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+template &lt;class X&gt; void sortItems(X *items, int count)
+{
+    for (int a = 1; a &lt; count; a++)
+        for (int b = count - 1; b &gt;= a; b--)
+            if (items[b - 1] &gt; items[b]) {
+                X t = items[b - 1];
+                items[b - 1] = items[b];
+                items[b] = t;
+            }
+}
+template &lt;class X&gt; void show(const X *items, int count)
+{
+    for (int i = 0; i &lt; count; i++) cout &lt;&lt; items[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+}
+int main()
+{
+    int n[] = { 7, 5, 4, 3, 9, 8, 6 };
+    double d[] = { 4.3, 2.5, -0.9, 10.2, 3.0 };
+    string s[] = { "Mysuru", "Hubballi", "Ballari" };
+    sortItems(n, 7); show(n, 7);
+    sortItems(d, 5); show(d, 5);
+    sortItems(s, 3); show(s, 3);
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>3 4 5 6 7 8 9
+-0.9 2.5 3 4.3 10.2
+Ballari Hubballi Mysuru</pre>
+<p><b>Compacting an array:</b> a generic function can also delete the elements from start to end and move the remaining ones to the left:</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+template &lt;class X&gt; void compact(X *items, int count, int start, int end)
+{
+    for (int i = end + 1; i &lt; count; i++, start++) items[start] = items[i];
+    for (; start &lt; count; start++) items[start] = X();      // fill with zero values
+}
+int main()
+{
+    int a[7] = { 10, 11, 12, 13, 14, 15, 16 };
+    compact(a, 7, 2, 4);                        // delete 12, 13, 14
+    for (int i = 0; i &lt; 7; i++) cout &lt;&lt; a[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>10 11 15 16 0 0 0</pre>
+<h2 id="s9">4.9 Generic Classes</h2>
+<p>A <b>generic class</b> defines all the algorithms of the class, but the actual type of the data is given as a <b>parameter when objects are created</b>. It is useful if the class contains logic that can be generalized: a queue, a stack or a linked list works in the same way for every type of data.</p>
+<pre>template &lt;class Ttype&gt; class class-name {
+    ...
+};
+class-name &lt;type&gt; ob;                           // creating an object</pre>
+<p>Member functions of a generic class are automatically generic. If they are defined outside the class, they need the template line again: <code>template &lt;class T&gt; void stack&lt;T&gt;::push(T ob)</code>.</p>
+<figure><svg viewBox="0 0 493.3 154" role="img" aria-label="One generic class, a version for each type that is used" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M34.2 90.9L171.8 90.9L171.8 44.3L34.2 44.3Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="61.6" y="66" font-size="7.6" fill="#1d1d1f" font-weight="700">template &lt;class T&gt;</text><text x="64.9" y="74.7" font-size="7.6" fill="#1d1d1f" font-weight="700">class stack { ... };</text><text x="81.2" y="106.7" font-size="7" fill="#1d1d1f" font-style="italic">written once</text><path d="M171.8 67.6L228.4 31.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M228.4 31.2L224.5 31.9L226.2 34.5Z" fill="#1f3a5f"/><path d="M229.4 42.3L328.6 42.3L328.6 20.1L229.4 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="254.5" y="33.9" font-size="7.6" fill="#1d1d1f">stack&lt;char&gt;</text><path d="M328.6 31.2L364 31.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M364 31.2L360.3 29.6L360.3 32.8Z" fill="#1f3a5f"/><path d="M365 42.3L460.1 42.3L460.1 20.1L365 20.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="388.3" y="33.8" font-size="7.2" fill="#1d1d1f">char stck[10]</text><path d="M171.8 67.6L228.4 67.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M228.4 67.6L224.7 66.1L224.7 69.2Z" fill="#1f3a5f"/><path d="M229.4 78.7L328.6 78.7L328.6 56.5L229.4 56.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="250" y="70.3" font-size="7.6" fill="#1d1d1f">stack&lt;double&gt;</text><path d="M328.6 67.6L364 67.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M364 67.6L360.3 66.1L360.3 69.2Z" fill="#1f3a5f"/><path d="M365 78.7L460.1 78.7L460.1 56.5L365 56.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="384" y="70.2" font-size="7.2" fill="#1d1d1f">double stck[10]</text><path d="M171.8 67.6L228.4 104" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M228.4 104L226.2 100.7L224.5 103.3Z" fill="#1f3a5f"/><path d="M229.4 115.1L328.6 115.1L328.6 92.9L229.4 92.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="251.9" y="106.8" font-size="7.6" fill="#1d1d1f">stack&lt;string&gt;</text><path d="M328.6 104L364 104" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M364 104L360.3 102.5L360.3 105.6Z" fill="#1f3a5f"/><path d="M365 115.1L460.1 115.1L460.1 92.9L365 92.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="385.8" y="106.7" font-size="7.2" fill="#1d1d1f">string stck[10]</text><text x="240.6" y="132.9" font-size="7" fill="#1d1d1f" font-style="italic">made by the compiler</text></svg><figcaption>Figure 4.2 One generic class, a version for each type that is used</figcaption></figure>
+<h4>Program 6: A generic stack</h4>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+const int SIZE = 10;
+
+template &lt;class StackType&gt; class stack {
+    StackType stck[SIZE];
+    int tos;                                    // index of the top of the stack
+public:
+    stack() { tos = 0; }
+    void push(StackType ob);
+    StackType pop();
+    bool empty() const { return tos == 0; }
+};
+template &lt;class StackType&gt; void stack&lt;StackType&gt;::push(StackType ob)
+{
+    if (tos == SIZE) { cout &lt;&lt; "Stack is full\n"; return; }
+    stck[tos++] = ob;
+}
+template &lt;class StackType&gt; StackType stack&lt;StackType&gt;::pop()
+{
+    if (tos == 0) { cout &lt;&lt; "Stack is empty\n"; return StackType(); }
+    return stck[--tos];
+}
+int main()
+{
+    stack&lt;char&gt; s1;
+    stack&lt;double&gt; s2;
+    stack&lt;string&gt; s3;
+    s1.push('a'); s1.push('b');
+    s2.push(1.1); s2.push(2.2);
+    s3.push("first"); s3.push("last");
+    while (!s1.empty()) cout &lt;&lt; s1.pop() &lt;&lt; " ";
+    while (!s2.empty()) cout &lt;&lt; s2.pop() &lt;&lt; " ";
+    while (!s3.empty()) cout &lt;&lt; s3.pop() &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>b a 2.2 1.1 last first</pre>
+<h3>4.9.1 More about generic classes</h3>
+<div class="tw"><table><thead><tr><th>Feature</th><th>Form</th></tr></thead><tbody><tr><td>Two generic types</td><td><code>template &lt;class T1, class T2&gt; class myclass { ... };</code> and <code>myclass&lt;int, double&gt; ob(10, 0.23);</code></td></tr><tr><td>Non-type argument</td><td><code>template &lt;class T, int size&gt; class atype { ... };</code> and <code>atype&lt;int, 10&gt; a;</code>. Allowed: integers, pointers, references. The value must be a <b>constant</b></td></tr><tr><td>Default argument</td><td><code>template &lt;class T = int, int size = 10&gt; class atype</code> and <code>atype&lt;&gt; a;</code></td></tr><tr><td>Explicit specialization</td><td><code>template&lt;&gt; class myclass&lt;int&gt; { ... };</code>: a special version for int</td></tr></tbody></table></div>
+<h4>Program 7: Safe array with a non-type and a default argument</h4>
+<pre>#include &lt;iostream&gt;
+#include &lt;cstdlib&gt;
+using namespace std;
+
+template &lt;class T = int, int size = 5&gt; class atype {
+    T a[size];                                  // the size is a parameter
+public:
+    atype() { for (int i = 0; i &lt; size; i++) a[i] = T(); }
+    T &amp;operator[](int i)
+    {
+        if (i &lt; 0 || i &gt; size - 1) {
+            cout &lt;&lt; "Index value of " &lt;&lt; i &lt;&lt; " is out of bounds\n";
+            exit(0);
+        }
+        return a[i];
+    }
+};
+int main()
+{
+    atype&lt;double, 3&gt; d;
+    atype&lt;&gt; n;                                  // int and 5 are used
+    for (int i = 0; i &lt; 3; i++) d[i] = i * 1.5;
+    for (int i = 0; i &lt; 5; i++) n[i] = i * i;
+    for (int i = 0; i &lt; 3; i++) cout &lt;&lt; d[i] &lt;&lt; " ";
+    for (int i = 0; i &lt; 5; i++) cout &lt;&lt; n[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    n[12] = 7;                                  // found at run time
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>0 1.5 3 0 1 4 9 16
+Index value of 12 is out of bounds</pre>
+<h2 id="s10">4.10 The typename and export Keywords</h2>
+<p><b>typename</b> has two uses:</p>
+<ol><li>In a template declaration it can <b>replace the word class</b>: <code>template &lt;typename X&gt; void swapargs(X &amp;a, X &amp;b)</code>. Both words mean the same here.</li><li>It tells the compiler that a name inside a template is a <b>type name</b> and not an object: <code>typename X::Name someObject;</code>. X::Name is then treated as the name of a type.</li></ol>
+<p><b>export</b> can stand before a template declaration. It allows other files to use a template that is declared in a different file by giving only its declaration, without duplicating the whole definition.</p>
+<p><b>Note for today:</b> the use of export for templates was never supported by most compilers and was removed in C++11. Templates are written completely in header files.</p>
+<h2 id="s11">4.11 The Power of Templates</h2>
+<ul><li>Templates help to achieve one of the most difficult goals in programming: <b>reusable code</b>. A generic algorithm is written and tested once, and can be used for any type, also for types that are created later.</li><li>They save the time of writing separate versions, and there is only <b>one place</b> where an error must be corrected.</li><li>They are checked at compile time, so they are type-safe, unlike void pointers or macros.</li><li>The <b>Standard Template Library (STL)</b> is built on them: vector, list, map, and algorithms such as sort( ).</li></ul>
+<p><b>Disadvantages:</b> error messages can be long, and every new type makes new code, so the compiled program becomes larger.</p>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>Overriding a virtual function with other parameters. This is only overloading.</li><li>Calling a virtual function with an object and expecting run-time polymorphism. A base pointer or reference is needed.</li><li>Creating an object of an abstract class.</li><li>Forgetting to override a pure virtual function. The derived class is then also abstract.</li><li>Declaring a constructor as virtual.</li><li>Forgetting <code>&lt;type&gt;</code> when an object of a generic class is created.</li><li>Forgetting the template line before each member function that is defined outside a generic class.</li><li>Using a variable as a non-type argument. It must be a constant.</li></ul></div>
+<h2 id="s12">4.12 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>A base pointer points to a derived object. Which version of a non-virtual function is called?</b> The base version.</li><li><b>Which version of a virtual function?</b> The derived version.</li><li><b>Can a virtual function be static?</b> No.</li><li><b>What is the difference between a virtual and a pure virtual function?</b> The pure one has no definition in the base (= 0) and must be overridden.</li><li><b>Can a pointer to an abstract class be declared?</b> Yes.</li><li><b>Name two examples of early binding.</b> Normal function calls and overloaded functions.</li><li><b>How many versions does the compiler generate for swapargs(int), swapargs(int), swapargs(char)?</b> Two: for int and for char.</li><li><b>May the actions of a generic function differ for two types?</b> Not in the generic version; only with an explicit specialization.</li><li><b>Write the object creation for a generic stack of int.</b> <code>stack&lt;int&gt; s;</code></li><li><b>Which word can replace class in template &lt;class T&gt;?</b> typename.</li></ol></div>
+<h2 id="s13">Quick Revision</h2>
+<div class="bx panel"><ul><li>Virtual function: same prototype in base and derived; chosen at run time by the type of the object.</li><li>Needs a base pointer or a base reference. Constructor: never virtual. Destructor: can be.</li><li>The virtual attribute is inherited; the nearest version above is used if it is not overridden.</li><li>Pure virtual: <code>virtual void f() = 0;</code>. Class with it: abstract, no objects, only pointers.</li><li>Early binding: compile time, fast. Late binding: run time, flexible.</li><li>Template function: <code>template &lt;class X&gt; void f(X a)</code>. The compiler makes the versions.</li><li>Overloading: different actions; template: the same action for all types.</li><li>Generic class: <code>template &lt;class T&gt; class stack</code>, object <code>stack&lt;int&gt; s;</code>.</li><li>Non-type and default arguments; explicit specialization with <code>template&lt;&gt;</code>.</li><li>typename = class in a template; export: removed in C++11.</li></ul></div>
+<h2 id="s14">4.13 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>What is a virtual function? Explain run-time polymorphism with a program.</li><li>Write the rules for virtual functions. Compare overloading and overriding.</li><li>Explain with a program: the virtual attribute is inherited, and virtual functions are hierarchical.</li><li>What is a pure virtual function? What is an abstract class? Write a program with the class Shape.</li><li>How are virtual functions used? Explain "one interface, multiple methods".</li><li>Compare early and late binding.</li><li>What is a generic function? Write template functions to swap two values and to sort an array.</li><li>Compare overloaded functions and generic functions. Write the restrictions of generic functions.</li><li>What is a generic class? Write a program for a generic stack.</li><li>Explain generic classes with two types, with non-type arguments and with default arguments.</li><li>Explain the keywords typename and export. What is the power of templates?</li></ol></div>

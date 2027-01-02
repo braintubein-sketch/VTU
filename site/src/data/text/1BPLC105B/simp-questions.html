@@ -1,0 +1,1354 @@
+<h2 id="module-1">Module 1: The Way of the Program, Expressions, Iteration and Functions</h2>
+<h3 id="m1-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Python and How it Runs a Program</span> What is Python? List its features. Differentiate between high-level and low-level languages, and between immediate mode and script mode.</span></h3>
+<p class="ans">Answer</p>
+<p>Python is a <b>high-level</b>, <b>interpreted</b>, <b>general-purpose</b> programming language created by <b>Guido van Rossum</b> (first released in 1991). Other high-level languages are C, C++, Java and PHP.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>High-level language</th><th>Low-level language</th></tr></thead><tbody><tr><td>Form</td><td>Close to English and mathematics</td><td>Machine or assembly language</td></tr><tr><td>Writing and reading</td><td>Quick to write, short, easy to read</td><td>Slow to write, long, hard to read</td></tr><tr><td>Portability</td><td>Runs on different kinds of computers</td><td>Runs on one kind of processor only</td></tr><tr><td>Execution</td><td>Must first be translated (interpreter or compiler)</td><td>Machine code runs directly</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 76.8" role="img" aria-label="How Python runs a program" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="140.4" height="48.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="84.2" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Source code</text><text x="84.2" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">text you type</text><text x="84.2" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">prog.py</text><rect x="176.4" y="14" width="140.4" height="48.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Python interpreter</text><text x="246.6" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">translates to byte code and executes</text><text x="246.6" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">it</text><rect x="338.9" y="14" width="140.4" height="48.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="409.1" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Output</text><text x="409.1" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">result on the screen, or an error</text><text x="409.1" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">message</text><path d="M156.4 38.4L174.4 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M174.4 38.4L169.8 36.5L169.8 40.3Z" fill="#1f3a5f"/><path d="M318.9 38.4L336.9 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M336.9 38.4L332.2 36.5L332.2 40.3Z" fill="#1f3a5f"/></svg><figcaption>Figure 1 How Python runs a program</figcaption></figure>
+<p>There are two ways to use the interpreter:</p>
+<ul><li><b>Immediate (interactive) mode:</b> type an expression at the prompt <code>&gt;&gt;&gt;</code> and Python shows the result at once. Useful for trying out small pieces of code.</li><li><b>Script mode:</b> write the program in a file whose name ends with <code>.py</code> and run the whole file. Results are shown only if the program prints them.</li></ul>
+<pre>&gt;&gt;&gt; 2 + 3
+5
+&gt;&gt;&gt; print("Hello, VTU!")
+Hello, VTU!</pre>
+<p><b>Features of Python:</b> simple syntax, free and open source, portable, dynamically typed, object-oriented, with a large <b>standard library</b> and many third-party packages (NumPy, pandas, Django).</p>
+<h3 id="m1-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Debugging and Types of Errors</span> What is debugging? Explain syntax errors, runtime errors and semantic errors with examples.</span></h3>
+<p class="ans">Answer</p>
+<p>Programming errors are called <b>bugs</b>, and tracking them down and correcting them is <b>debugging</b>. Three kinds of errors can occur:</p>
+<div class="tw"><table><thead><tr><th>Error</th><th>When it is found</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Syntax error</td><td>Before the program runs</td><td>The rules about the structure of a program are broken; nothing is executed</td><td><code>print("Hi"</code> (bracket missing)</td></tr><tr><td>Runtime error (exception)</td><td>While the program is running</td><td>Something exceptional and bad happens; the program stops there</td><td><code>10 / 0</code>, using an undefined name</td></tr><tr><td>Semantic error</td><td>Never reported by Python</td><td>The program runs, but does the wrong thing: its meaning is wrong</td><td><code>a + b / 2</code> for an average</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example (find and correct the three errors)</p><p>A program must print the average of 10 and 20 (that is, 15).</p><div class="tw"><table><thead><tr><th>Version</th><th>What happens</th><th>Type of error</th></tr></thead><tbody><tr><td><code>print((10 + 20) / 2</code></td><td>SyntaxError: '(' was never closed</td><td>Syntax</td></tr><tr><td><code>print((10 + x) / 2)</code></td><td>NameError: name 'x' is not defined</td><td>Runtime</td></tr><tr><td><code>print(10 + 20 / 2)</code></td><td>Prints 20.0, not 15.0</td><td>Semantic</td></tr><tr><td><code>print((10 + 20) / 2)</code></td><td>Prints 15.0</td><td>Correct</td></tr></tbody></table></div></div>
+<p><b>Experimental debugging:</b> debugging is like <b>detective work</b> and like an <b>experimental science</b>. You are given clues (the error message and the output) and must infer what happened.</p>
+<ol><li>Form a <b>hypothesis</b> about what is going wrong.</li><li><b>Predict</b> the result of a change, make the change and <b>run the program again</b>.</li><li>If the prediction was right, you are one step closer to a working program; if not, form a new hypothesis.</li></ol>
+<p>So start with a program that does <b>something</b> and make <b>small modifications</b>, debugging them as you go: you then always have a working program.</p>
+<h3 id="m1-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Data Types, Variables and Keywords</span> Explain the basic data types of Python. State the rules for naming variables. What are keywords? Explain the type converter functions.</span></h3>
+<p class="ans">Answer</p>
+<h4>Values and data types</h4>
+<p>A <b>value</b> is one of the basic things a program works with, such as a letter or a number. Values belong to different <b>data types</b> (classes). The function <code>type()</code> tells the type of a value.</p>
+<div class="tw"><table><thead><tr><th>Type</th><th>Holds</th><th>Examples</th></tr></thead><tbody><tr><td><code>int</code></td><td>Whole numbers, of any size</td><td><code>17</code>, <code>-4</code>, <code>42000</code></td></tr><tr><td><code>float</code></td><td>Numbers with a decimal point</td><td><code>3.2</code>, <code>-0.5</code>, <code>1e3</code></td></tr><tr><td><code>str</code></td><td>Strings of characters</td><td><code>"Hello"</code>, <code>'VTU'</code>, <code>"17"</code></td></tr><tr><td><code>bool</code></td><td>Truth values</td><td><code>True</code>, <code>False</code></td></tr></tbody></table></div>
+<pre>&gt;&gt;&gt; type(17)
+&lt;class 'int'&gt;
+&gt;&gt;&gt; type("17")          # quotes make it a string
+&lt;class 'str'&gt;
+&gt;&gt;&gt; type(3.2)
+&lt;class 'float'&gt;
+&gt;&gt;&gt; print("""Triple quotes can
+... span several lines""")
+Triple quotes can
+span several lines
+&gt;&gt;&gt; 42,500              # commas make a tuple of two values, not one number
+(42, 500)</pre>
+<h4>Variables, names and keywords</h4>
+<p>A <b>variable</b> is a <b>name that refers to a value</b>. The <b>assignment statement</b> <code>name = value</code> creates it and gives it a value. The type of a variable is the type of the value it refers to <b>now</b>, so it may change.</p>
+<pre>&gt;&gt;&gt; message = "What's up?"
+&gt;&gt;&gt; n = 17
+&gt;&gt;&gt; n = "seventeen"     # the same name now refers to a string
+&gt;&gt;&gt; type(n)
+&lt;class 'str'&gt;</pre>
+<h4>Rules for variable names</h4>
+<ul><li>They may contain letters, digits and the underscore <code>_</code>, and <b>must begin with a letter or an underscore</b>.</li><li>They are <b>case-sensitive</b>: <code>Price</code> and <code>price</code> are different.</li><li>They cannot contain spaces or symbols such as <code>$</code>, <code>-</code> and <code>@</code>.</li><li>A <b>keyword</b> cannot be used as a name.</li></ul>
+<p><b>Keywords</b> define the language's rules and structure: <code>and as assert async await break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass raise return True try while with yield</code>.</p>
+<div class="bx tip"><p class="bt">Example (valid or invalid names?)</p><div class="tw"><table><thead><tr><th>Name</th><th>Valid?</th><th>Reason</th></tr></thead><tbody><tr><td><code>total_marks</code></td><td>Yes</td><td>Letters and underscore</td></tr><tr><td><code>_count2</code></td><td>Yes</td><td>May begin with an underscore</td></tr><tr><td><code>76trombones</code></td><td>No</td><td>Begins with a digit</td></tr><tr><td><code>more$</code></td><td>No</td><td>Illegal character <code>$</code></td></tr><tr><td><code>class</code></td><td>No</td><td>It is a keyword</td></tr><tr><td><code>roll-no</code></td><td>No</td><td><code>-</code> is the minus operator</td></tr></tbody></table></div></div>
+<p>Choose <b>meaningful names</b> (<code>average</code>, not <code>x1</code>). The computer does not understand them: they only help human readers.</p>
+<h4>Type converter functions</h4>
+<p>The functions <code>int()</code>, <code>float()</code> and <code>str()</code> <b>convert</b> their argument to that type (if possible). <code>int()</code> <b>truncates</b> towards zero; it does not round.</p>
+<pre>&gt;&gt;&gt; int(3.99), int(-3.99)
+(3, -3)
+&gt;&gt;&gt; int("2345")
+2345
+&gt;&gt;&gt; float("123.45"), float(17)
+(123.45, 17.0)
+&gt;&gt;&gt; str(17) + "5"
+'175'
+&gt;&gt;&gt; int("23 bottles")
+ValueError: invalid literal for int() with base 10: '23 bottles'</pre>
+<h3 id="m1-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Operators and Order of Operations</span> Explain the operators of Python and the order in which they are evaluated. Write a program to convert a given number of seconds into hours, minutes and seconds.</span></h3>
+<p class="ans">Answer</p>
+<p><b>Operators</b> are special tokens that represent computations; the values they work on are <b>operands</b>.</p>
+<div class="tw"><table><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td><code>+</code> <code>-</code> <code>*</code></td><td>Add, subtract, multiply</td><td><code>7 * 3</code></td><td>21</td></tr><tr><td><code>/</code></td><td>True division (always a float)</td><td><code>7 / 2</code></td><td>3.5</td></tr><tr><td><code>//</code></td><td>Floor division (rounds down)</td><td><code>7 // 2</code>, <code>-7 // 2</code></td><td>3, -4</td></tr><tr><td><code>%</code></td><td>Modulus (remainder)</td><td><code>7 % 3</code></td><td>1</td></tr><tr><td><code>**</code></td><td>Exponentiation (power)</td><td><code>2 ** 10</code></td><td>1024</td></tr><tr><td><code>==</code> <code>!=</code> <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td><td>Comparison (gives a bool)</td><td><code>5 &gt;= 3</code></td><td>True</td></tr><tr><td><code>and</code> <code>or</code> <code>not</code></td><td>Logical</td><td><code>5 &gt; 3 and 2 &gt; 4</code></td><td>False</td></tr></tbody></table></div>
+<h4>Order of operations</h4>
+<p>When more than one operator appears, the <b>rules of precedence (PEMDAS)</b> decide the order:</p>
+<ol><li><b>P</b>arentheses.</li><li><b>E</b>xponentiation <code>**</code> (evaluated <b>right to left</b>).</li><li><b>M</b>ultiplication and <b>D</b>ivision: <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code> (equal precedence, <b>left to right</b>).</li><li><b>A</b>ddition and <b>S</b>ubtraction (equal precedence, left to right).</li><li>Comparisons, then <code>not</code>, <code>and</code>, <code>or</code>.</li></ol>
+<div class="bx tip"><p class="bt">Example (evaluate step by step)</p><p><b>(a)</b> <code>2 + 3 * 4 ** 2 // 5 - 1</code> = 2 + 3 × 16 // 5 − 1 = 2 + 48 // 5 − 1 = 2 + 9 − 1 = <b>10</b></p><p><b>(b)</b> <code>2 ** 3 ** 2</code> = 2<sup>9</sup> = <b>512</b>, but <code>(2 ** 3) ** 2</code> = 8² = <b>64</b></p><p><b>(c)</b> <code>17 - 4 % 3 * 2</code> = 17 − 1 × 2 = <b>15</b></p><pre>&gt;&gt;&gt; 2 + 3 * 4 ** 2 // 5 - 1, 2 ** 3 ** 2, (2 ** 3) ** 2, 17 - 4 % 3 * 2
+(10, 512, 64, 15)</pre></div>
+<h4>Program: seconds to hours, minutes and seconds</h4>
+<p>The modulus operator <code>%</code> gives the remainder, so it is used to find what is left after taking out the full hours and the full minutes.</p>
+<pre>total = int(input("Total seconds: "))
+hours = total // 3600
+left = total % 3600
+minutes = left // 60
+seconds = left % 60
+print("Hrs =", hours, " mins =", minutes, " secs =", seconds)</pre>
+<h4>Output</h4>
+<pre>Total seconds: 7684
+Hrs = 2  mins = 8  secs = 4</pre>
+<p>Check: 2 × 3600 + 8 × 60 + 4 = 7200 + 480 + 4 = <b>7684</b>.</p>
+<h3 id="m1-q5" class="sq"><span class="no">Q5</span><span><span class="topic">The for and while Loops</span> Explain the for loop and the while loop with examples, and compare them. Write a program to print the Fibonacci sequence of length N.</span></h3>
+<p class="ans">Answer</p>
+<h4>The for loop</h4>
+<p><code>for variable in sequence:</code> runs its <b>body</b> once for <b>each item</b>. The loop variable refers to the next item every time.</p>
+<pre>for friend in ["Joe", "Zoe", "Brad"]:
+    print("Hi", friend + ", please come to my party!")
+print("Invitations sent")</pre>
+<h4>Output</h4>
+<pre>Hi Joe, please come to my party!
+Hi Zoe, please come to my party!
+Hi Brad, please come to my party!
+Invitations sent</pre>
+<p><b>range</b> produces the integers for a counting loop: <code>range(5)</code> gives 0, 1, 2, 3, 4; <code>range(1, 6)</code> gives 1 to 5; <code>range(10, 0, -2)</code> gives 10, 8, 6, 4, 2. <b>The stop value is never included.</b></p>
+<div class="bx tip"><p class="bt">Example (Lab program 2a: Fibonacci sequence of length N)</p><p>Each term is the sum of the two terms before it.</p><pre>n = int(input("Length of the sequence: "))
+a, b = 0, 1
+for i in range(n):
+    print(a, end=" ")
+    a, b = b, a + b
+print()</pre><p><b>Output:</b></p><pre>Length of the sequence: 10
+0 1 1 2 3 5 8 13 21 34</pre></div>
+<h4>The while loop</h4>
+<p><code>while condition:</code> repeats its body <b>as long as the condition is true</b>.</p>
+<ol><li>Evaluate the condition: <code>True</code> or <code>False</code>.</li><li>If it is false, leave the loop and continue with the next statement after it.</li><li>If it is true, execute the body and go back to step 1.</li></ol>
+<pre>n = int(input("n = "))
+total, i = 0, 1
+while i &lt;= n:
+    total = total + i
+    i = i + 1           # without this line the loop never ends
+print("Sum of the first", n, "integers =", total)</pre>
+<h4>Output</h4>
+<pre>n = 6
+Sum of the first 6 integers = 21</pre>
+<p>The body must change a variable so that the condition finally becomes false; otherwise we get an <b>infinite loop</b>.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th><code>for</code> loop</th><th><code>while</code> loop</th></tr></thead><tbody><tr><td>Kind</td><td><b>Definite</b> iteration: the number of repetitions is known at the start</td><td><b>Indefinite</b> iteration: repeat until something happens</td></tr><tr><td>Loop variable</td><td>Set automatically from the sequence</td><td>Must be initialised and updated by the programmer</td></tr><tr><td>Infinite loop</td><td>Not possible with a finite sequence</td><td>Possible, if the condition never becomes false</td></tr><tr><td>Typical use</td><td>Every item of a list, counting</td><td>Reading until the user types a particular value, Collatz sequence</td></tr></tbody></table></div>
+<h3 id="m1-q6" class="sq"><span class="no">Q6</span><span><span class="topic">The break and continue Statements</span> Explain the break and continue statements with a neat diagram and examples.</span></h3>
+<p class="ans">Answer</p>
+<ul><li><b>break</b> leaves the <b>innermost loop immediately</b>; execution continues after the loop.</li><li><b>continue</b> skips the <b>rest of the body for this iteration</b> only; the loop goes on with the next item.</li></ul>
+<pre>print("break:   ", end=" ")
+for i in [12, 16, 17, 24, 29]:
+    if i % 2 == 1:              # odd number: leave the loop
+        break
+    print(i, end=" ")
+print("done")
+print("continue:", end=" ")
+for i in [12, 16, 17, 24, 29, 30]:
+    if i % 2 == 1:              # odd number: skip it
+        continue
+    print(i, end=" ")
+print("done")</pre>
+<h4>Output</h4>
+<pre>break:    12 16 done
+continue: 12 16 24 30 done</pre>
+<figure><svg viewBox="0 0 493.3 179.7" role="img" aria-label="Effect of break and continue inside a loop" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M34.2 52.4L125.3 52.4L125.3 28.2L34.2 28.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="52.2" y="43.3" font-size="7" fill="#1d1d1f">next item / test</text><path d="M79.7 52.4L79.7 72.7" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M79.7 72.7L81.3 69L78.2 69Z" fill="#1d1d1f"/><path d="M34.2 96.9L125.3 96.9L125.3 72.7L34.2 72.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="67.9" y="87.8" font-size="7" fill="#1d1d1f">break?</text><path d="M79.7 96.9L79.7 117.2" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M79.7 117.2L81.3 113.5L78.2 113.5Z" fill="#1d1d1f"/><path d="M34.2 141.4L125.3 141.4L125.3 117.2L34.2 117.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="51.7" y="132.3" font-size="7" fill="#1d1d1f">rest of the body</text><path d="M125.3 84.8L185.9 84.8L185.9 153.6" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M185.9 152.6L185.9 157.6" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M185.9 157.6L187.5 153.9L184.4 153.9Z" fill="#c0392b"/><text x="190" y="105" font-size="6.6" fill="#1d1d1f">yes: leave the loop</text><text x="155.6" y="165.7" font-size="6.6" fill="#1d1d1f">statement after the loop</text><path d="M34.2 129.3L20.1 129.3L20.1 40.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M20.1 40.3L34.2 40.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M34.2 40.3L30.5 38.7L30.5 41.9Z" fill="#1d1d1f"/><text x="67.7" y="21.1" font-size="7.5" fill="#1d1d1f" font-weight="700">break</text><path d="M287.1 52.4L378.1 52.4L378.1 28.2L287.1 28.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="305.1" y="43.3" font-size="7" fill="#1d1d1f">next item / test</text><path d="M332.6 52.4L332.6 72.7" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M332.6 72.7L334.2 69L331.1 69Z" fill="#1d1d1f"/><path d="M287.1 96.9L378.1 96.9L378.1 72.7L287.1 72.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="315.7" y="87.8" font-size="7" fill="#1d1d1f">continue?</text><path d="M332.6 96.9L332.6 117.2" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M332.6 117.2L334.2 113.5L331.1 113.5Z" fill="#1d1d1f"/><path d="M287.1 141.4L378.1 141.4L378.1 117.2L287.1 117.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="304.5" y="132.3" font-size="7" fill="#1d1d1f">rest of the body</text><path d="M378.1 84.8L410.5 84.8L410.5 40.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M410.5 40.3L378.1 40.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M378.1 40.3L381.8 41.9L381.8 38.7Z" fill="#c0392b"/><text x="414.5" y="66.6" font-size="6.6" fill="#1d1d1f">yes: skip the rest</text><path d="M287.1 129.3L272.9 129.3L272.9 40.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M272.9 40.3L287.1 40.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 40.3L283.4 38.7L283.4 41.9Z" fill="#1d1d1f"/><text x="314.3" y="21.1" font-size="7.5" fill="#1d1d1f" font-weight="700">continue</text></svg><figcaption>Figure 2 Effect of break and continue inside a loop</figcaption></figure>
+<div class="bx tip"><p class="bt">Example (guess until correct: a loop that ends in the middle)</p><pre>secret = 37
+tries = 0
+while True:                     # ends only by break
+    guess = int(input("Guess: "))
+    tries += 1
+    if guess == secret:
+        break
+    print("Too high" if guess &gt; secret else "Too low")
+print("Correct in", tries, "tries")</pre><p><b>Output:</b></p><pre>Guess: 50
+Too high
+Guess: 25
+Too low
+Guess: 37
+Correct in 3 tries</pre></div>
+<h3 id="m1-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Functions, Arguments and Return Values</span> What is a function? Explain parameters, arguments and return values. Write a function to find the final amount with compound interest.</span></h3>
+<p class="ans">Answer</p>
+<p>A <b>function</b> is a <b>named sequence of statements</b> that belong together. It helps to divide a program into parts, avoid repeating code, and test each part separately.</p>
+<pre>def name(parameters):        # header: keyword def, name, parameters, colon
+    """docstring"""          # optional description
+    statements               # indented body
+    return expression        # optional: the value given back to the caller</pre>
+<ul><li><b>Parameters</b> are the names in the definition; <b>arguments</b> are the values supplied in the <b>call</b>. Each argument is assigned to the matching parameter.</li><li><code>return</code> <b>ends the function immediately</b> and gives its value back. A function that returns a value is <b>fruitful</b>; without <code>return</code> a function returns <code>None</code> (<b>void</b>).</li><li>Variables created inside a function are <b>local</b>: they exist only while the function is running.</li></ul>
+<div class="bx tip"><p class="bt">Example (compound interest)</p><p>A = P(1 + r/n)<sup>nt</sup>, with P = 10 000, r = 8% compounded monthly (n = 12) for 5 years.</p><pre>def final_amount(p, r, n, t):
+    """Amount after t years; interest is compounded n times a year."""
+    a = p * (1 + r / n) ** (n * t)
+    return a
+
+print("Amount =", round(final_amount(10000, 0.08, 12, 5), 2))</pre><p><b>Output:</b></p><pre>Amount = 14898.46</pre><p>Here <code>p, r, n, t</code> are the parameters and <code>10000, 0.08, 12, 5</code> the arguments.</p></div>
+<figure><svg viewBox="0 0 493.3 76.8" role="img" aria-label="Flow of execution in a function call" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="99.8" height="48.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="63.9" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Call</text><text x="63.9" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">final_amount(10000,</text><text x="63.9" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">0.08, 12, 5)</text><rect x="135.8" y="14" width="99.8" height="48.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="185.7" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Assign</text><text x="185.7" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">arguments are copied to</text><text x="185.7" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">p, r, n, t</text><rect x="257.6" y="14" width="99.8" height="48.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="307.5" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Execute</text><text x="307.5" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">the body runs with its</text><text x="307.5" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">local variables</text><rect x="379.5" y="14" width="99.8" height="48.8" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="429.4" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Return</text><text x="429.4" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">the value replaces the</text><text x="429.4" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">call in the expression</text><path d="M115.8 38.4L133.8 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M133.8 38.4L129.2 36.5L129.2 40.3Z" fill="#1f3a5f"/><path d="M237.6 38.4L255.6 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M255.6 38.4L251 36.5L251 40.3Z" fill="#1f3a5f"/><path d="M359.5 38.4L377.5 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M377.5 38.4L372.9 36.5L372.9 40.3Z" fill="#1f3a5f"/></svg><figcaption>Figure 3 Flow of execution in a function call</figcaption></figure>
+<h2 id="module-2">Module 2: Strings, Tuples and Lists</h2>
+<h3 id="m2-q1" class="sq"><span class="no">Q1</span><span><span class="topic">String Indexing and Slicing</span> Explain indexing, negative indices and slicing of strings with examples. What is meant by "strings are immutable"?</span></h3>
+<p class="ans">Answer</p>
+<h4>Indexing and length</h4>
+<p>The <b>indexing operator</b> <code>[ ]</code> selects one character. The <b>index</b> starts at <b>0</b>. Negative indices count from the end: <code>-1</code> is the last character. <code>len()</code> gives the number of characters.</p>
+<figure><svg viewBox="0 0 493.3 121.1" role="img" aria-label="Indices and a slice of the string &quot;PYTHON&quot;" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M125.3 66.6L165.7 66.6L165.7 40.3L125.3 40.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M165.7 66.6L206.2 66.6L206.2 40.3L165.7 40.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M206.2 66.6L246.6 66.6L246.6 40.3L206.2 40.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M246.6 66.6L287.1 66.6L287.1 40.3L246.6 40.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 66.6L327.6 66.6L327.6 40.3L287.1 40.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M327.6 66.6L368 66.6L368 40.3L327.6 40.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="141.5" y="57.5" font-size="11" fill="#1d1d1f" font-weight="700">P</text><text x="181.9" y="57.5" font-size="11" fill="#1d1d1f" font-weight="700">Y</text><text x="222.7" y="57.5" font-size="11" fill="#1d1d1f" font-weight="700">T</text><text x="262.3" y="57.5" font-size="11" fill="#1d1d1f" font-weight="700">H</text><text x="302.7" y="57.5" font-size="11" fill="#1d1d1f" font-weight="700">O</text><text x="343.1" y="57.5" font-size="11" fill="#1d1d1f" font-weight="700">N</text><text x="96.1" y="34.2" font-size="7" fill="#1d1d1f">index</text><text x="143.1" y="34.2" font-size="7.5" fill="#1d1d1f">0</text><text x="183.6" y="34.2" font-size="7.5" fill="#1d1d1f">1</text><text x="224" y="34.2" font-size="7.5" fill="#1d1d1f">2</text><text x="264.5" y="34.2" font-size="7.5" fill="#1d1d1f">3</text><text x="304.9" y="34.2" font-size="7.5" fill="#1d1d1f">4</text><text x="345.4" y="34.2" font-size="7.5" fill="#1d1d1f">5</text><text x="63.5" y="77.7" font-size="7" fill="#1d1d1f">negative index</text><text x="141.4" y="77.7" font-size="7.5" fill="#1d1d1f">-6</text><text x="181.9" y="77.7" font-size="7.5" fill="#1d1d1f">-5</text><text x="222.3" y="77.7" font-size="7.5" fill="#1d1d1f">-4</text><text x="262.8" y="77.7" font-size="7.5" fill="#1d1d1f">-3</text><text x="303.2" y="77.7" font-size="7.5" fill="#1d1d1f">-2</text><text x="343.7" y="77.7" font-size="7.5" fill="#1d1d1f">-1</text><path d="M165.7 84.8L165.7 90.9L287.1 90.9L287.1 84.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><text x="191.9" y="103" font-size="7.5" fill="#1d1d1f">slice [1:4] is 'YTH'</text></svg><figcaption>Figure 4 Indices and a slice of the string "PYTHON"</figcaption></figure>
+<pre>&gt;&gt;&gt; s = "PYTHON"
+&gt;&gt;&gt; s[0], s[5], s[-1], s[-2]
+('P', 'N', 'N', 'O')
+&gt;&gt;&gt; len(s)
+6
+&gt;&gt;&gt; s[len(s) - 1]           # the last character
+'N'
+&gt;&gt;&gt; s[6]
+IndexError: string index out of range</pre>
+<h4>Slices</h4>
+<p>A <b>slice</b> <code>s[n:m]</code> is the part from index n <b>up to but not including</b> index m. If n is omitted, the slice starts at the beginning; if m is omitted, it goes to the end. A third number is the <b>step</b>.</p>
+<pre>&gt;&gt;&gt; s = "Pirates of the Caribbean"
+&gt;&gt;&gt; s[0:7], s[11:14], s[15:]
+('Pirates', 'the', 'Caribbean')
+&gt;&gt;&gt; s[:7], s[:]
+('Pirates', 'Pirates of the Caribbean')
+&gt;&gt;&gt; s[::2]                  # every second character
+'Prtso h aiba'
+&gt;&gt;&gt; "VTU"[::-1]             # step -1 reverses a string
+'UTV'
+&gt;&gt;&gt; s[5:100]                # a slice may go past the end without an error
+'es of the Caribbean'</pre>
+<div class="bx tip"><p class="bt">Example (palindrome test)</p><pre>def is_palindrome(word):
+    word = word.lower()
+    return word == word[::-1]
+
+w = input("Word: ")
+print(w, "is a palindrome" if is_palindrome(w) else "is not a palindrome")</pre><p><b>Output:</b></p><pre>Word: Malayalam
+Malayalam is a palindrome</pre></div>
+<h4>Strings are immutable</h4>
+<p>An existing string <b>cannot be changed</b>. To "change" it, create a new string.</p>
+<pre>&gt;&gt;&gt; greeting = "Hello, world!"
+&gt;&gt;&gt; greeting[0] = "J"
+TypeError: 'str' object does not support item assignment
+&gt;&gt;&gt; new = "J" + greeting[1:]
+&gt;&gt;&gt; new
+'Jello, world!'</pre>
+<h3 id="m2-q2" class="sq"><span class="no">Q2</span><span><span class="topic">String Methods</span> Explain the commonly used string methods, including split, join, find and format, with examples.</span></h3>
+<p class="ans">Answer</p>
+<p>A string is an <b>object</b>, and it has its own <b>methods</b>: functions attached to it, called with the <b>dot notation</b> <code>string.method()</code>. The original string is not changed; a method returns a <b>new</b> string.</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Result</th><th>Example</th><th>Value</th></tr></thead><tbody><tr><td><code>upper()</code>, <code>lower()</code></td><td>All letters in upper or lower case</td><td><code>"Vtu".upper()</code></td><td>'VTU'</td></tr><tr><td><code>capitalize()</code>, <code>title()</code></td><td>First letter, or first letter of each word, in upper case</td><td><code>"data base".title()</code></td><td>'Data Base'</td></tr><tr><td><code>swapcase()</code></td><td>Cases exchanged</td><td><code>"PyThon".swapcase()</code></td><td>'pYtHON'</td></tr><tr><td><code>strip()</code></td><td>Spaces removed from both ends</td><td><code>"  hi ".strip()</code></td><td>'hi'</td></tr><tr><td><code>replace(a, b)</code></td><td>Every a replaced by b</td><td><code>"banana".replace("a", "o")</code></td><td>'bonono'</td></tr><tr><td><code>count(s)</code></td><td>Number of occurrences of s</td><td><code>"banana".count("an")</code></td><td>2</td></tr><tr><td><code>startswith(s)</code>, <code>endswith(s)</code></td><td>True or False</td><td><code>"a.py".endswith(".py")</code></td><td>True</td></tr><tr><td><code>isdigit()</code>, <code>isalpha()</code></td><td>Are all characters digits, or letters?</td><td><code>"2025".isdigit()</code></td><td>True</td></tr><tr><td><code>center(w)</code>, <code>ljust(w)</code>, <code>rjust(w)</code></td><td>Padded with spaces to width w</td><td><code>"ab".rjust(5)</code></td><td>'   ab'</td></tr></tbody></table></div>
+<h4>The find method</h4>
+<p><code>s.find(sub, start, end)</code> gives the index at which the <b>substring</b> first occurs. It returns <code>-1</code> if the substring is absent. <code>s.index(sub)</code> is similar but raises a <code>ValueError</code>.</p>
+<pre>&gt;&gt;&gt; "banana".find("nan"), "banana".find("na", 3), "banana".find("z")
+(2, 4, -1)</pre>
+<h4>The split and join methods</h4>
+<p><code>split()</code> breaks a string into a <b>list of words</b> at white space, or at a given <b>delimiter</b>. <code>join</code> is its inverse: <code>glue.join(list)</code>.</p>
+<pre>&gt;&gt;&gt; "Well I never did".split()
+['Well', 'I', 'never', 'did']
+&gt;&gt;&gt; "12/08/2025".split("/")
+['12', '08', '2025']
+&gt;&gt;&gt; "-".join(["12", "08", "2025"])
+'12-08-2025'</pre>
+<h4>The format method</h4>
+<p><code>format</code> replaces the <b>placeholders</b> <code>{ }</code> of a template string by its arguments. A number inside the braces is the index of the argument; after a colon comes the <b>format specification</b>.</p>
+<div class="tw"><table><thead><tr><th>Specification</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td><code>&lt;</code>, <code>&gt;</code>, <code>^</code> with a width</td><td>Left, right or centre alignment</td><td><code>"{0:&gt;6}".format("ab")</code></td><td>'    ab'</td></tr><tr><td><code>.2f</code></td><td>Float with 2 decimals</td><td><code>"{0:.2f}".format(3.14159)</code></td><td>'3.14'</td></tr><tr><td><code>d</code>, <code>b</code>, <code>x</code></td><td>Decimal, binary, hexadecimal integer</td><td><code>"{0:b} {0:x}".format(26)</code></td><td>'11010 1a'</td></tr><tr><td><code>,</code></td><td>Thousands separator</td><td><code>"{0:,}".format(1234567)</code></td><td>'1,234,567'</td></tr></tbody></table></div>
+<pre>&gt;&gt;&gt; "His name is {0} and he is {1} years old.".format("Arthur", 25)
+'His name is Arthur and he is 25 years old.'
+&gt;&gt;&gt; name, marks = "Asha", 91.456
+&gt;&gt;&gt; f"{name} scored {marks:.1f}"            # an f-string: the modern short form
+'Asha scored 91.5'</pre>
+<h3 id="m2-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Find Function with Optional Parameters</span> What are optional parameters? Write a function that finds a character in a string using optional parameters. Explain the in and not in operators with a program to remove the vowels of a string.</span></h3>
+<p class="ans">Answer</p>
+<h4>Find and count functions</h4>
+<p>Our own <code>find</code> returns the index of the first occurrence of a character, or <code>-1</code>. It is an example of a <b>eureka (short-circuit) traversal</b>: it returns as soon as it finds what it is looking for.</p>
+<p>An <b>optional parameter</b> has a <b>default value</b> in the header, used when the call does not supply that argument.</p>
+<div class="bx tip"><p class="bt">Example 1 (find and count functions)</p><pre>def find(strng, ch, start=0, end=None):
+    """Index of ch in strng[start:end], or -1."""
+    ix = start
+    if end is None:
+        end = len(strng)
+    while ix &lt; end:
+        if strng[ix] == ch:
+            return ix
+        ix += 1
+    return -1
+
+def count_letter(strng, ch):
+    count = 0
+    for c in strng:
+        if c == ch:
+            count += 1
+    return count
+
+print(find("Compsci", "p"), find("Compsci", "x"))
+print(find("banana", "a", 2), find("banana", "a", 2, 3))
+print(count_letter("banana", "a"))</pre><p><b>Output:</b></p><pre>3 -1
+3 -1
+3</pre><p>The second line starts the search at index 2: "a" is found at 3; in the range 2 to 3 (exclusive) it does not occur.</p></div>
+<h4>The in and not in operators</h4>
+<p><code>in</code> tests whether one string is a <b>substring</b> of another; <code>not in</code> is the opposite. The empty string is a substring of every string.</p>
+<div class="bx tip"><p class="bt">Example 2 (remove the vowels)</p><pre>def remove_vowels(phrase):
+    result = ""
+    for ch in phrase:
+        if ch not in "aeiouAEIOU":
+            result += ch
+    return result
+
+print("apple" in "pineapple", "x" in "pineapple")
+print(remove_vowels("Operating Systems"))</pre><p><b>Output:</b></p><pre>True False
+prtng Systms</pre></div>
+<h3 id="m2-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Tuples</span> What is a tuple? Explain tuple assignment and tuples as return values. Write a program to find the mean, variance and standard deviation of N numbers.</span></h3>
+<p class="ans">Answer</p>
+<p>A <b>tuple</b> is a <b>comma-separated sequence of values</b>, usually enclosed in parentheses. It groups related data into a <b>single compound value</b> (a record). Tuples support the same sequence operations as strings (index, slice, <code>len</code>, <code>in</code>, <code>+</code>, <code>*</code>) and are <b>immutable</b>.</p>
+<pre>&gt;&gt;&gt; julia = ("Julia", "Roberts", 1967, "Duplicity", 2009)
+&gt;&gt;&gt; julia[2], len(julia), julia[:2]
+(1967, 5, ('Julia', 'Roberts'))
+&gt;&gt;&gt; julia[0] = "X"
+TypeError: 'tuple' object does not support item assignment
+&gt;&gt;&gt; julia = julia[:3] + ("Eat Pray Love", 2010) + julia[5:]     # build a new tuple
+&gt;&gt;&gt; julia
+('Julia', 'Roberts', 1967, 'Eat Pray Love', 2010)
+&gt;&gt;&gt; type((5)), type((5,))       # a one-element tuple needs the comma
+(&lt;class 'int'&gt;, &lt;class 'tuple'&gt;)</pre>
+<h4>Tuple assignment</h4>
+<p>A tuple of variables on the left of an assignment receives the values of the tuple on the right (<b>tuple unpacking</b>). The number of variables must equal the number of values. All the expressions on the right are evaluated first, so two variables can be <b>swapped in one line</b>.</p>
+<pre>&gt;&gt;&gt; bob = ("Bob", 19, "CS")     # packing
+&gt;&gt;&gt; name, age, branch = bob     # unpacking
+&gt;&gt;&gt; name, branch
+('Bob', 'CS')
+&gt;&gt;&gt; a, b = 5, 9
+&gt;&gt;&gt; a, b = b, a                 # swap without a temporary variable
+&gt;&gt;&gt; a, b
+(9, 5)
+&gt;&gt;&gt; x, y = 1, 2, 3
+ValueError: too many values to unpack (expected 2)</pre>
+<h4>Tuples as return values</h4>
+<p>A function returns only one value, but that value can be a <b>tuple</b>, so it effectively returns several results.</p>
+<div class="bx tip"><p class="bt">Example (Lab program 3a: mean, variance and standard deviation)</p><p>Variance is the mean of the squared deviations: Σ(x − mean)²/N; the standard deviation is its square root.</p><pre>def statistics(data):
+    n = len(data)
+    mean = sum(data) / n
+    variance = sum([(x - mean) ** 2 for x in data]) / n
+    return mean, variance, variance ** 0.5
+
+n = int(input("How many numbers? "))
+values = []
+for i in range(n):
+    values.append(float(input("Number: ")))
+m, v, sd = statistics(values)
+print("Mean = {0:.2f}, variance = {1:.2f}, standard deviation = {2:.4f}".format(m, v, sd))</pre><p><b>Output:</b></p><pre>How many numbers? 5
+Number: 4
+Number: 8
+Number: 6
+Number: 5
+Number: 7
+Mean = 6.00, variance = 2.00, standard deviation = 1.4142</pre><p>Check: mean = 30/5 = 6; squared deviations 4 + 4 + 0 + 1 + 1 = 10; variance = 10/5 = <b>2</b>; √2 = <b>1.4142</b>.</p></div>
+<h3 id="m2-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Lists and List Methods</span> What is a list? Explain the list methods with examples. Write a program to insert, remove, append, find the length, pop and clear the elements of a list.</span></h3>
+<p class="ans">Answer</p>
+<p>A <b>list</b> is an <b>ordered collection of values</b>, enclosed in square brackets. Its values (<b>elements</b> or items) may be of different types, and may be lists (<b>nested list</b>). <code>[]</code> is the <b>empty list</b>.</p>
+<pre>&gt;&gt;&gt; marks = [78, 65, 91]
+&gt;&gt;&gt; mixed = ["hello", 2.0, 5, [10, 20]]
+&gt;&gt;&gt; marks[0], marks[-1], mixed[3][1]    # indexing works as for strings
+(78, 91, 20)
+&gt;&gt;&gt; len(marks), len(mixed)              # the nested list counts as one element
+(3, 4)
+&gt;&gt;&gt; 91 in marks, 20 in mixed            # membership looks at the top level only
+(True, False)
+&gt;&gt;&gt; marks[1.0]
+TypeError: list indices must be integers or slices, not float</pre>
+<h4>List methods</h4>
+<div class="tw"><table><thead><tr><th>Method</th><th>Effect on <code>a = [5, 27, 3, 12]</code></th><th>Result</th></tr></thead><tbody><tr><td><code>a.append(9)</code></td><td>Adds one element at the end</td><td>[5, 27, 3, 12, 9]</td></tr><tr><td><code>a.insert(1, 7)</code></td><td>Inserts 7 at index 1</td><td>[5, 7, 27, 3, 12]</td></tr><tr><td><code>a.extend([1, 2])</code></td><td>Adds all the elements of another list</td><td>[5, 27, 3, 12, 1, 2]</td></tr><tr><td><code>a.remove(27)</code></td><td>Removes the first 27 (ValueError if absent)</td><td>[5, 3, 12]</td></tr><tr><td><code>a.pop()</code>, <code>a.pop(0)</code></td><td>Removes and <b>returns</b> the last element, or the one at index 0</td><td>returns 12, or 5</td></tr><tr><td><code>a.index(3)</code>, <code>a.count(3)</code></td><td>Position, and number of occurrences</td><td>2, and 1</td></tr><tr><td><code>a.sort()</code>, <code>a.reverse()</code></td><td>Sorts, or reverses, <b>in place</b>; returns None</td><td>[3, 5, 12, 27]; [12, 3, 27, 5]</td></tr><tr><td><code>a.clear()</code></td><td>Removes all the elements</td><td>[]</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example (Lab program 2b: operations on a list)</p><pre>nums = [10, 20, 30, 40]
+nums.insert(2, 25)
+print("After inserting 25 at index 2:", nums)
+nums.remove(40)
+print("After removing 40:            ", nums)
+nums.append(50)
+print("After appending 50:           ", nums)
+print("Length of the list:           ", len(nums))
+print("Popped element:               ", nums.pop())
+nums.clear()
+print("After clearing:               ", nums)</pre><p><b>Output:</b></p><pre>After inserting 25 at index 2: [10, 20, 25, 30, 40]
+After removing 40:             [10, 20, 25, 30]
+After appending 50:            [10, 20, 25, 30, 50]
+Length of the list:            5
+Popped element:                50
+After clearing:                []</pre></div>
+<p>A common mistake is <code>a = a.sort()</code>: the method returns <code>None</code>, so the list is lost. Use <code>a.sort()</code> alone, or <code>b = sorted(a)</code> for a sorted copy.</p>
+<h3 id="m2-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Aliasing, Cloning and List Parameters</span> Differentiate between aliasing and cloning of lists with state diagrams. What happens when a list is passed to a function?</span></h3>
+<p class="ans">Answer</p>
+<p>A variable holds a <b>reference</b> to an object. <code>is</code> tests whether two names refer to the <b>same object</b>; <code>==</code> tests whether the objects have <b>equal values</b>.</p>
+<ul><li><b>Aliasing:</b> after <code>b = a</code> both names refer to one list. A change through one name is seen through the other.</li><li><b>Cloning:</b> <code>b = a[:]</code> (or <code>a.copy()</code>, <code>list(a)</code>) makes a new list with the same elements, so the original is safe.</li></ul>
+<figure><svg viewBox="0 0 493.3 121.1" role="img" aria-label="State diagrams: aliasing (left) and cloning (right)" font-family="Verdana,DejaVu Sans,sans-serif"><text x="39" y="44.3" font-size="10" fill="#1d1d1f" font-weight="700">a</text><text x="38.8" y="78.7" font-size="10" fill="#1d1d1f" font-weight="700">b</text><path d="M52.4 40.3L103 52.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M103 52.4L99.8 50.1L99.1 53.1Z" fill="#1f3a5f"/><path d="M52.4 74.7L103 62.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M103 62.6L99.1 61.9L99.8 64.9Z" fill="#1f3a5f"/><path d="M105 70.6L137.4 70.6L137.4 46.4L105 46.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M137.4 70.6L169.8 70.6L169.8 46.4L137.4 46.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M169.8 70.6L202.1 70.6L202.1 46.4L169.8 46.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="115.5" y="62.6" font-size="9" fill="#1d1d1f">81</text><text x="147.9" y="62.6" font-size="9" fill="#1d1d1f">82</text><text x="180.2" y="62.6" font-size="9" fill="#1d1d1f">83</text><text x="71.6" y="103" font-size="7.5" fill="#1d1d1f">b = a : one list, two names</text><text x="281.7" y="44.3" font-size="10" fill="#1d1d1f" font-weight="700">a</text><text x="281.6" y="82.8" font-size="10" fill="#1d1d1f" font-weight="700">b</text><path d="M295.2 40.3L345.8 40.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M345.8 40.3L342.1 38.7L342.1 41.9Z" fill="#1f3a5f"/><path d="M295.2 78.7L345.8 78.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M345.8 78.7L342.1 77.2L342.1 80.3Z" fill="#1f3a5f"/><path d="M347.8 52.4L380.2 52.4L380.2 28.2L347.8 28.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M380.2 52.4L412.5 52.4L412.5 28.2L380.2 28.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M412.5 52.4L444.9 52.4L444.9 28.2L412.5 28.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="358.2" y="44.3" font-size="9" fill="#1d1d1f">81</text><text x="390.6" y="44.3" font-size="9" fill="#1d1d1f">82</text><text x="423" y="44.3" font-size="9" fill="#1d1d1f">83</text><path d="M347.8 90.9L380.2 90.9L380.2 66.6L347.8 66.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M380.2 90.9L412.5 90.9L412.5 66.6L380.2 66.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M412.5 90.9L444.9 90.9L444.9 66.6L412.5 66.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="358.2" y="82.8" font-size="9" fill="#1d1d1f">81</text><text x="390.6" y="82.8" font-size="9" fill="#1d1d1f">82</text><text x="423" y="82.8" font-size="9" fill="#1d1d1f">83</text><text x="313" y="103" font-size="7.5" fill="#1d1d1f">b = a[:] : two separate lists</text></svg><figcaption>Figure 5 State diagrams: aliasing (left) and cloning (right)</figcaption></figure>
+<pre>&gt;&gt;&gt; a = [81, 82, 83]
+&gt;&gt;&gt; b = a                   # alias
+&gt;&gt;&gt; c = a[:]                # clone
+&gt;&gt;&gt; a is b, a is c, a == c
+(True, False, True)
+&gt;&gt;&gt; b[0] = 5
+&gt;&gt;&gt; a, c
+([5, 82, 83], [81, 82, 83])</pre>
+<p>A slice makes a <b>shallow copy</b>: nested lists inside it are still shared.</p>
+<h4>List parameters</h4>
+<p><code>for item in a_list:</code> visits every element. To <b>change</b> the elements, use the index, from <code>range(len(a_list))</code> or <code>enumerate</code>.</p>
+<p>Passing a list as an argument passes a <b>reference</b>, not a copy. The parameter is an <b>alias</b>, so a change made inside the function is seen by the caller.</p>
+<pre>def double_stuff(a_list):
+    """Overwrite each element of a_list with double its value."""
+    for idx, val in enumerate(a_list):
+        a_list[idx] = 2 * val
+
+things = [2, 5, 9]
+double_stuff(things)
+print(things)</pre>
+<h4>Output</h4>
+<pre>[4, 10, 18]</pre>
+<h3 id="m2-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Pure Functions, Modifiers and Bubble Sort</span> Differentiate between pure functions and modifiers with a program. Write a program to read the marks of six subjects and arrange them from highest to lowest by bubble sort.</span></h3>
+<p class="ans">Answer</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Pure function</th><th>Modifier</th></tr></thead><tbody><tr><td>Effect on arguments</td><td>None: no side effects</td><td>Changes the list passed to it</td></tr><tr><td>Result</td><td>Returns a new list</td><td>Usually returns None</td></tr><tr><td>Merit</td><td>Easier to understand, less error-prone</td><td>Saves memory when the list is large</td></tr><tr><td>Built-in example</td><td><code>sorted(a)</code></td><td><code>a.sort()</code></td></tr></tbody></table></div>
+<p><b>Functions that produce lists</b> follow one pattern: start with an empty list, append each new element in a loop, and return the list.</p>
+<div class="bx tip"><p class="bt">Example 1 (pure version, and the list-producing pattern)</p><pre>def doubled(a_list):                    # pure function
+    new_list = []
+    for value in a_list:
+        new_list.append(2 * value)
+    return new_list
+
+def primes_up_to(n):                    # produces a list
+    result = []
+    for k in range(2, n + 1):
+        if all(k % p != 0 for p in result):
+            result.append(k)
+    return result
+
+things = [2, 5, 9]
+print(doubled(things), things)          # things is unchanged
+print(primes_up_to(30))</pre><p><b>Output:</b></p><pre>[4, 10, 18] [2, 5, 9]
+[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</pre></div>
+<div class="bx tip"><p class="bt">Example 2 (Lab program 5: marks from highest to lowest by bubble sort)</p><p>Adjacent marks are exchanged when they are in the wrong order. After each pass the smallest remaining mark is at the end.</p><pre>marks = []
+for i in range(6):
+    marks.append(int(input("Marks in subject {0}: ".format(i + 1))))
+n = len(marks)
+for p in range(n - 1):
+    for j in range(n - 1 - p):
+        if marks[j] &lt; marks[j + 1]:
+            marks[j], marks[j + 1] = marks[j + 1], marks[j]
+print("Highest to lowest:", marks)
+print("Total =", sum(marks), " Average = {0:.2f}".format(sum(marks) / n))</pre><p><b>Output:</b></p><pre>Marks in subject 1: 67
+Marks in subject 2: 89
+Marks in subject 3: 45
+Marks in subject 4: 92
+Marks in subject 5: 78
+Marks in subject 6: 56
+Highest to lowest: [92, 89, 78, 67, 56, 45]
+Total = 427  Average = 71.17</pre><p>Comparisons: 5 + 4 + 3 + 2 + 1 = <b>15</b> for six marks.</p></div>
+<h2 id="module-3">Module 3: Dictionaries, NumPy and Files</h2>
+<h3 id="m3-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Dictionaries and their Methods</span> What is a dictionary? Explain the dictionary operations and methods with examples. Write a program to count the letters of a string.</span></h3>
+<p class="ans">Answer</p>
+<p>Strings, lists and tuples are <b>sequences</b>: their items are found by an integer index. A <b>dictionary</b> is Python's built-in <b>mapping type</b>: it maps <b>keys</b> to <b>values</b>. Each item is a <b>key-value pair</b>, written <code>key: value</code> inside braces <code>{ }</code>.</p>
+<ul><li><b>Keys</b> must be <b>unique</b> and of an <b>immutable</b> type: strings, numbers, or tuples of these. A list cannot be a key.</li><li><b>Values</b> may be of any type and may be repeated.</li><li>A value is looked up <b>by its key</b>, not by a position. Python uses a fast technique called <b>hashing</b>, so lookup is quick even in a large dictionary.</li><li>Since Python 3.7 a dictionary keeps the order in which the keys were inserted.</li></ul>
+<figure><svg viewBox="0 0 493.3 145.3" role="img" aria-label="A dictionary maps keys to values" font-family="Verdana,DejaVu Sans,sans-serif"><text x="155.4" y="26.1" font-size="8" fill="#1d1d1f" font-weight="700">keys</text><text x="313" y="26.1" font-size="8" fill="#1d1d1f" font-weight="700">values</text><path d="M125.3 56.5L206.2 56.5L206.2 36.3L125.3 36.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M125.3 86.8L206.2 86.8L206.2 66.6L125.3 66.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M125.3 117.2L206.2 117.2L206.2 96.9L125.3 96.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 56.5L368 56.5L368 36.3L287.1 36.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 86.8L368 86.8L368 66.6L287.1 66.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 117.2L368 117.2L368 96.9L287.1 96.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="150.6" y="49.4" font-size="8" fill="#1d1d1f">'apples'</text><text x="146.7" y="79.7" font-size="8" fill="#1d1d1f">'bananas'</text><text x="147.5" y="110.1" font-size="8" fill="#1d1d1f">'oranges'</text><text x="319.9" y="49.4" font-size="8" fill="#1d1d1f">430</text><text x="319.9" y="79.7" font-size="8" fill="#1d1d1f">312</text><text x="319.9" y="110.1" font-size="8" fill="#1d1d1f">525</text><path d="M206.2 46.4L287.1 46.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M287.1 46.4L283.4 44.8L283.4 47.9Z" fill="#1f3a5f"/><path d="M206.2 76.7L287.1 76.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M287.1 76.7L283.4 75.2L283.4 78.3Z" fill="#1f3a5f"/><path d="M206.2 107.1L287.1 107.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M287.1 107.1L283.4 105.5L283.4 108.6Z" fill="#1f3a5f"/></svg><figcaption>Figure 6 A dictionary maps keys to values</figcaption></figure>
+<h4>Dictionary operations</h4>
+<pre>&gt;&gt;&gt; stock = {"apples": 430, "bananas": 312, "oranges": 525}
+&gt;&gt;&gt; stock["bananas"]                # look up a value by its key
+312
+&gt;&gt;&gt; stock["pears"] = 217            # add a new pair
+&gt;&gt;&gt; stock["apples"] -= 30           # change the value of an existing key
+&gt;&gt;&gt; del stock["oranges"]            # remove a pair
+&gt;&gt;&gt; stock, len(stock)
+({'apples': 400, 'bananas': 312, 'pears': 217}, 3)
+&gt;&gt;&gt; "pears" in stock, 217 in stock  # in tests the keys, not the values
+(True, False)
+&gt;&gt;&gt; stock["grapes"]
+KeyError: 'grapes'</pre>
+<p>A dictionary can be built from an empty one, <code>d = {}</code>, by adding pairs, or from a list of pairs: <code>dict([("one", 1), ("two", 2)])</code>.</p>
+<h4>Dictionary methods</h4>
+<div class="tw"><table><thead><tr><th>Method</th><th>Result for <code>d = {"one": 1, "two": 2}</code></th></tr></thead><tbody><tr><td><code>d.keys()</code></td><td>A view of the keys: one, two</td></tr><tr><td><code>d.values()</code></td><td>A view of the values: 1, 2</td></tr><tr><td><code>d.items()</code></td><td>A view of the pairs: ('one', 1), ('two', 2)</td></tr><tr><td><code>d.get("two")</code>, <code>d.get("six")</code></td><td>2; None (no error for a missing key)</td></tr><tr><td><code>d.get("six", 0)</code></td><td>0, the default given as the second argument</td></tr><tr><td><code>d.update({"six": 6})</code></td><td>Adds or replaces pairs from another dictionary</td></tr><tr><td><code>d.pop("one")</code></td><td>Removes the key and returns its value, 1</td></tr><tr><td><code>d.copy()</code></td><td>A new dictionary with the same pairs</td></tr><tr><td><code>d.clear()</code></td><td>Removes all the pairs</td></tr></tbody></table></div>
+<pre>&gt;&gt;&gt; english = {"three": "tres", "one": "uno", "two": "dos"}
+&gt;&gt;&gt; for key in english:             # iterates over the keys
+...     print(key, "-&gt;", english[key])
+three -&gt; tres
+one -&gt; uno
+two -&gt; dos
+&gt;&gt;&gt; for k, v in english.items():
+...     print(k, v, end="; ")
+three tres; one uno; two dos;
+&gt;&gt;&gt; list(english.keys()), sorted(english)
+(['three', 'one', 'two'], ['one', 'three', 'two'])
+&gt;&gt;&gt; english.get("four", "not found")
+'not found'</pre>
+<div class="bx tip"><p class="bt">Example (counting letters: the frequency table)</p><p><code>get(ch, 0)</code> supplies 0 the first time a letter is met, so no special case is needed.</p><pre>counts = {}
+for ch in "Mississippi":
+    counts[ch] = counts.get(ch, 0) + 1
+print(counts)
+items = list(counts.items())
+items.sort()                    # upper case comes first
+print(items)</pre><p><b>Output:</b></p><pre>{'M': 1, 'i': 4, 's': 4, 'p': 2}
+[('M', 1), ('i', 4), ('p', 2), ('s', 4)]</pre></div>
+<h3 id="m3-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Most Frequent Words of a File</span> Write a program to print the 10 most frequently appearing words of a text file. Explain aliasing and copying of dictionaries.</span></h3>
+<p class="ans">Answer</p>
+<h4>Program</h4>
+<p>The file <code>poem.txt</code>:</p>
+<pre>the cat and the dog and the bird saw the sun
+a cat and a dog ran to the sun and the bird sang
+sun and rain and the wind and a cat</pre>
+<pre>import string
+
+counts = {}
+with open("poem.txt") as f:
+    for line in f:
+        for word in line.lower().split():
+            word = word.strip(string.punctuation)
+            if word:
+                counts[word] = counts.get(word, 0) + 1
+
+pairs = sorted(counts.items(), key=lambda p: p[1], reverse=True)
+print(len(counts), "distinct words")
+for word, n in pairs[:10]:
+    print("{0:&lt;8}{1}".format(word, n))</pre>
+<h4>Output</h4>
+<pre>13 distinct words
+the     7
+and     7
+cat     3
+sun     3
+a       3
+dog     2
+bird    2
+saw     1
+ran     1
+to      1</pre>
+<p>The dictionary holds each distinct word with its frequency; the pairs are sorted by frequency in <b>reverse order</b>, and the slice <code>[:10]</code> takes the first ten.</p>
+<h4>Aliasing and copying</h4>
+<p>Dictionaries are <b>mutable</b>, so aliasing must be watched. After <code>alias = opposites</code>, both names refer to the same dictionary. The method <code>copy()</code> makes a new (shallow) copy.</p>
+<pre>&gt;&gt;&gt; opposites = {"up": "down", "right": "wrong", "yes": "no"}
+&gt;&gt;&gt; alias = opposites
+&gt;&gt;&gt; copy = opposites.copy()
+&gt;&gt;&gt; alias["right"] = "left"
+&gt;&gt;&gt; opposites["right"], copy["right"]
+('left', 'wrong')
+&gt;&gt;&gt; alias is opposites, copy is opposites
+(True, False)</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>List</th><th>Dictionary</th></tr></thead><tbody><tr><td>Access</td><td>By position: <code>a[0]</code></td><td>By key: <code>d["name"]</code></td></tr><tr><td>Written as</td><td><code>[10, 20]</code></td><td><code>{"x": 10, "y": 20}</code></td></tr><tr><td>Index or key</td><td>Integers 0, 1, 2, ...</td><td>Any immutable value, unique</td></tr><tr><td>Searching for an item</td><td>Looks at the elements one by one</td><td>Direct lookup by hashing (fast)</td></tr><tr><td>Use</td><td>Ordered collection of similar items</td><td>Records, counting, look-up tables</td></tr></tbody></table></div>
+<h3 id="m3-q3" class="sq"><span class="no">Q3</span><span><span class="topic">NumPy Arrays and Shape</span> What is NumPy? Differentiate between a Python list and a NumPy array. Explain the shape and reshaping of arrays, and operations along an axis.</span></h3>
+<p class="ans">Answer</p>
+<p><b>NumPy</b> (Numerical Python) is a widely used <b>third-party library</b> for scientific computing. Its main object is the <b>ndarray</b>, an n-dimensional <b>array</b> of values. Install it with <code>pip install numpy</code> and import it by its usual short name:</p>
+<pre>import numpy as np</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>Python list</th><th>NumPy array</th></tr></thead><tbody><tr><td>Element types</td><td>May be mixed</td><td>All of <b>one type</b> (dtype)</td></tr><tr><td>Size</td><td>Can grow and shrink</td><td>Fixed when created</td></tr><tr><td><code>a + b</code></td><td>Joins the lists</td><td>Adds <b>element by element</b></td></tr><tr><td><code>a * 2</code></td><td>Repeats the list</td><td>Doubles every element</td></tr><tr><td>Speed and memory</td><td>Slower; more memory</td><td>Fast compiled code; compact storage</td></tr></tbody></table></div>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; a = np.array([1, 2, 3, 4])
+&gt;&gt;&gt; print([1, 2, 3, 4] * 2)
+[1, 2, 3, 4, 1, 2, 3, 4]
+&gt;&gt;&gt; print(a * 2, a + 10, a ** 2)
+[2 4 6 8] [11 12 13 14] [ 1  4  9 16]
+&gt;&gt;&gt; print(a + np.array([10, 20, 30, 40]))
+[11 22 33 44]
+&gt;&gt;&gt; print(a.sum(), a.mean(), a.max(), a.std())
+10 2.5 4 1.118033988749895</pre>
+<p>Whole-array operations without explicit loops are called <b>vectorised</b> operations.</p>
+<h4>Other ways to create arrays</h4>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; print(np.zeros(3), np.ones(2), np.arange(0, 10, 2))
+[0. 0. 0.] [1. 1.] [0 2 4 6 8]
+&gt;&gt;&gt; print(np.linspace(0, 1, 5))         # 5 equally spaced values, both ends included
+[0.   0.25 0.5  0.75 1.  ]
+&gt;&gt;&gt; print(np.zeros((2, 3)))
+[[0. 0. 0.]
+ [0. 0. 0.]]</pre>
+<h4>Shape</h4>
+<p><code>shape</code> is a <b>tuple with the length of the array along each dimension (axis)</b>. <code>ndim</code> is the number of dimensions and <code>size</code> the total number of elements. <code>reshape</code> gives the same elements a new shape: the <b>product of the dimensions must stay equal to the size</b>.</p>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; a = np.array([[1, 2, 3], [4, 5, 6]])
+&gt;&gt;&gt; print(a.shape, a.ndim, a.size)      # 2 rows, 3 columns
+(2, 3) 2 6
+&gt;&gt;&gt; b = np.arange(12).reshape(3, 4)
+&gt;&gt;&gt; print(b)
+[[ 0  1  2  3]
+ [ 4  5  6  7]
+ [ 8  9 10 11]]
+&gt;&gt;&gt; print(b.reshape(2, -1).shape)       # -1: NumPy works out this length
+(2, 6)
+&gt;&gt;&gt; print(a.T)                          # transpose
+[[1 4]
+ [2 5]
+ [3 6]]
+&gt;&gt;&gt; np.arange(12).reshape(5, 2)
+ValueError: cannot reshape array of size 12 into shape (5,2)</pre>
+<figure><svg viewBox="0 0 493.3 133.2" role="img" aria-label="Axes of a 2-D array of shape (3, 4)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M165.7 56.5L206.2 56.5L206.2 36.3L165.7 36.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M206.2 56.5L246.6 56.5L246.6 36.3L206.2 36.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M246.6 56.5L287.1 56.5L287.1 36.3L246.6 36.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 56.5L327.6 56.5L327.6 36.3L287.1 36.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M165.7 76.7L206.2 76.7L206.2 56.5L165.7 56.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M206.2 76.7L246.6 76.7L246.6 56.5L206.2 56.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M246.6 76.7L287.1 76.7L287.1 56.5L246.6 56.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 76.7L327.6 76.7L327.6 56.5L287.1 56.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M165.7 96.9L206.2 96.9L206.2 76.7L165.7 76.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M206.2 96.9L246.6 96.9L246.6 76.7L206.2 76.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M246.6 96.9L287.1 96.9L287.1 76.7L246.6 76.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 96.9L327.6 96.9L327.6 76.7L287.1 76.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="183.4" y="49.4" font-size="8" fill="#1d1d1f">0</text><text x="223.9" y="49.4" font-size="8" fill="#1d1d1f">1</text><text x="264.3" y="49.4" font-size="8" fill="#1d1d1f">2</text><text x="304.8" y="49.4" font-size="8" fill="#1d1d1f">3</text><text x="183.4" y="69.6" font-size="8" fill="#1d1d1f">4</text><text x="223.9" y="69.6" font-size="8" fill="#1d1d1f">5</text><text x="264.3" y="69.6" font-size="8" fill="#1d1d1f">6</text><text x="304.8" y="69.6" font-size="8" fill="#1d1d1f">7</text><text x="183.4" y="89.9" font-size="8" fill="#1d1d1f">8</text><text x="223.9" y="89.9" font-size="8" fill="#1d1d1f">9</text><text x="261.8" y="89.9" font-size="8" fill="#1d1d1f">10</text><text x="302.2" y="89.9" font-size="8" fill="#1d1d1f">11</text><path d="M165.7 26.1L327.6 26.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M327.6 26.1L323.9 24.6L323.9 27.7Z" fill="#1f3a5f"/><text x="212.2" y="22.1" font-size="7" fill="#1d1d1f">axis 1 (columns): 4</text><path d="M155.6 36.3L155.6 96.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M155.6 96.9L157.2 93.3L154 93.3Z" fill="#1f3a5f"/><text x="93.2" y="69.6" font-size="7" fill="#1d1d1f">axis 0 (rows): 3</text><text x="347.8" y="69.6" font-size="7.5" fill="#1d1d1f">b[1, 2] is 6</text><text x="112" y="113.1" font-size="7" fill="#1d1d1f">b.sum(axis=0) adds down the columns; b.sum(axis=1) adds along the rows</text></svg><figcaption>Figure 7 Axes of a 2-D array of shape (3, 4)</figcaption></figure>
+<div class="bx tip"><p class="bt">Example (marks matrix: totals and averages along an axis)</p><p>Rows are students and columns are subjects.</p><pre>import numpy as np
+marks = np.array([[78, 85, 90],
+                  [62, 70, 65],
+                  [91, 88, 95]])
+print("Total of each student:  ", marks.sum(axis=1))
+print("Average of each subject:", marks.mean(axis=0).round(2))
+print("Highest mark:", marks.max(), "in row", marks.max(axis=1).argmax())</pre><p><b>Output:</b></p><pre>Total of each student:   [253 197 274]
+Average of each subject: [77.   81.   83.33]
+Highest mark: 95 in row 2</pre><p>Check: 78 + 85 + 90 = 253; (78 + 62 + 91)/3 = 77.</p></div>
+<h3 id="m3-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Slicing and Masking of Arrays</span> Explain the slicing and masking of NumPy arrays with examples.</span></h3>
+<p class="ans">Answer</p>
+<h4>Slicing</h4>
+<p>One index or slice is given <b>for each axis</b>, separated by commas: <code>a[rows, columns]</code>. A lone <code>:</code> selects everything along that axis.</p>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; b = np.arange(12).reshape(3, 4)
+&gt;&gt;&gt; print(b[1, 2], b[0], b[:, 1])       # an element, a row, a column
+6 [0 1 2 3] [1 5 9]
+&gt;&gt;&gt; print(b[:2, 1:3])                   # rows 0 and 1, columns 1 and 2
+[[1 2]
+ [5 6]]
+&gt;&gt;&gt; print(b[::-1, 0])                   # first column from bottom to top
+[8 4 0]</pre>
+<p><b>Important:</b> a slice of a NumPy array is a <b>view</b>, not a copy: changing the slice changes the original array. Use <code>.copy()</code> for an independent array. (A slice of a Python list is a copy.)</p>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; a = np.arange(5)
+&gt;&gt;&gt; v = a[1:4]
+&gt;&gt;&gt; v[0] = 99
+&gt;&gt;&gt; print(a)                            # a has changed too
+[ 0 99  2  3  4]
+&gt;&gt;&gt; c = a[1:4].copy()
+&gt;&gt;&gt; c[0] = 0
+&gt;&gt;&gt; print(a)                            # not changed by c
+[ 0 99  2  3  4]</pre>
+<h4>Masking</h4>
+<p>A comparison with an array gives a <b>Boolean array</b> (<b>mask</b>) of the same shape. Used as an index, it <b>selects the elements where the mask is True</b>. Combine conditions with <code>&amp;</code> (and), <code>|</code> (or), <code>~</code> (not), each condition in parentheses.</p>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; t = np.array([31, 28, 35, 40, 26, 33])
+&gt;&gt;&gt; mask = t &gt; 30
+&gt;&gt;&gt; print(mask)
+[ True False  True  True False  True]
+&gt;&gt;&gt; print(t[mask], mask.sum())          # selected elements and how many
+[31 35 40 33] 4
+&gt;&gt;&gt; print(t[(t &gt; 27) &amp; (t &lt; 34)])
+[31 28 33]
+&gt;&gt;&gt; t[t &gt; 34] = 34                      # assign through a mask
+&gt;&gt;&gt; print(t)
+[31 28 34 34 26 33]</pre>
+<h3 id="m3-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Broadcasting and dtype</span> What is broadcasting? State its rule and explain it with examples. What is dtype?</span></h3>
+<p class="ans">Answer</p>
+<p><b>Broadcasting</b> lets NumPy combine arrays of <b>different shapes</b>: the smaller array is stretched, without actually copying it, to match the larger one.</p>
+<p><b>Rule:</b> compare the shapes from the <b>last dimension backwards</b>. Two dimensions are compatible if they are <b>equal</b>, or if <b>one of them is 1</b> (or missing). Otherwise a <code>ValueError</code> is raised.</p>
+<div class="tw"><table><thead><tr><th>Shape of a</th><th>Shape of b</th><th>Result</th></tr></thead><tbody><tr><td>(3, 4)</td><td>scalar</td><td>(3, 4)</td></tr><tr><td>(3, 4)</td><td>(4,)</td><td>(3, 4): b is used for every row</td></tr><tr><td>(3, 4)</td><td>(3, 1)</td><td>(3, 4): b is used for every column</td></tr><tr><td>(3, 1)</td><td>(4,)</td><td>(3, 4): both are stretched</td></tr><tr><td>(3, 4)</td><td>(3,)</td><td>Error: 4 and 3 do not match</td></tr></tbody></table></div>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; b = np.arange(12).reshape(3, 4)
+&gt;&gt;&gt; print(b + np.array([100, 200, 300, 400]))
+[[100 201 302 403]
+ [104 205 306 407]
+ [108 209 310 411]]
+&gt;&gt;&gt; print(b * np.array([[1], [10], [100]]))
+[[   0    1    2    3]
+ [  40   50   60   70]
+ [ 800  900 1000 1100]]
+&gt;&gt;&gt; b + np.array([1, 2, 3])
+ValueError: operands could not be broadcast together with shapes (3,4) (3,)</pre>
+<div class="bx tip"><p class="bt">Example (multiplication table by broadcasting)</p><pre>import numpy as np
+n = np.arange(1, 6)
+print(n.reshape(5, 1) * n)</pre><p><b>Output:</b></p><pre>[[ 1  2  3  4  5]
+ [ 2  4  6  8 10]
+ [ 3  6  9 12 15]
+ [ 4  8 12 16 20]
+ [ 5 10 15 20 25]]</pre><p>Shapes (5, 1) and (5,) broadcast to (5, 5): the 25 products are formed without writing a loop.</p></div>
+<h4>dtype</h4>
+<p>Every element of an array has the same data type, its <b>dtype</b>. NumPy chooses it from the values, or we give it. <code>astype</code> converts an array to another type.</p>
+<div class="tw"><table><thead><tr><th>dtype</th><th>Meaning</th><th>Range or precision</th></tr></thead><tbody><tr><td><code>int8</code>, <code>int16</code>, <code>int32</code>, <code>int64</code></td><td>Signed integers of 8 to 64 bits</td><td>int8: −128 to 127</td></tr><tr><td><code>uint8</code></td><td>Unsigned 8-bit integer (used for images)</td><td>0 to 255</td></tr><tr><td><code>float32</code>, <code>float64</code></td><td>Floating-point numbers</td><td>About 7 and 16 significant digits</td></tr><tr><td><code>bool</code></td><td>True or False</td><td>Result of a comparison</td></tr></tbody></table></div>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; print(np.array([1, 2, 3.5]).dtype)              # one float makes all of them floats
+float64
+&gt;&gt;&gt; x = np.array([1.7, 2.2, 3.9])
+&gt;&gt;&gt; print(x.astype(int))                            # truncates
+[1 2 3]
+&gt;&gt;&gt; small = np.array([120, 125], dtype=np.int8)
+&gt;&gt;&gt; print(small + small)                            # overflow: the sums do not fit in 8 bits
+[-16  -6]
+&gt;&gt;&gt; print(np.zeros(1000, dtype=np.int8).nbytes, np.zeros(1000, dtype=np.float64).nbytes)
+1000 8000</pre>
+<p>Check of the overflow: 240 − 256 = −16 and 250 − 256 = −6.</p>
+<h3 id="m3-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Writing and Reading Files</span> Explain the file opening modes. How is a file written and read line by line? Why is the with statement preferred?</span></h3>
+<p class="ans">Answer</p>
+<p>While a program runs, its data is in <b>RAM</b>, which is <b>volatile</b>: it is lost when the program ends or the power fails. To keep data, write it to a <b>file</b> on <b>non-volatile storage</b> (disk, SSD, USB drive). Working with a file is like working with a <b>notebook</b>: it must be <b>opened</b>, it can be <b>read or written</b>, and it must be <b>closed</b>.</p>
+<p><code>open(name, mode)</code> returns a <b>file handle</b>, the object through which the program works with the file.</p>
+<figure><svg viewBox="0 0 493.3 76.8" role="img" aria-label="Working with a file through a handle" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="140.4" height="48.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="84.2" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Open</text><text x="84.2" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">f = open("test.txt", "w")</text><rect x="176.4" y="14" width="140.4" height="48.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Read or write</text><text x="246.6" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">f.read(), f.readline(), f.write(s)</text><rect x="338.9" y="14" width="140.4" height="48.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="409.1" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Close</text><text x="409.1" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">f.close() saves the data and frees the</text><text x="409.1" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">file</text><path d="M156.4 38.4L174.4 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M174.4 38.4L169.8 36.5L169.8 40.3Z" fill="#1f3a5f"/><path d="M318.9 38.4L336.9 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M336.9 38.4L332.2 36.5L332.2 40.3Z" fill="#1f3a5f"/></svg><figcaption>Figure 8 Working with a file through a handle</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Mode</th><th>Meaning</th><th>If the file does not exist</th><th>If it exists</th></tr></thead><tbody><tr><td><code>"r"</code></td><td>Read (default)</td><td>FileNotFoundError</td><td>Reads from the beginning</td></tr><tr><td><code>"w"</code></td><td>Write</td><td>Creates it</td><td><b>Erases the old contents</b></td></tr><tr><td><code>"a"</code></td><td>Append</td><td>Creates it</td><td>Adds at the end</td></tr><tr><td><code>"x"</code></td><td>Create</td><td>Creates it</td><td>FileExistsError</td></tr><tr><td><code>"r+"</code></td><td>Read and write</td><td>FileNotFoundError</td><td>Keeps the contents</td></tr><tr><td><code>"rb"</code>, <code>"wb"</code></td><td>Read or write <b>binary</b> (bytes)</td><td>As for r and w</td><td>As for r and w</td></tr></tbody></table></div>
+<h4>Writing a file</h4>
+<pre>f = open("test.txt", "w")
+f.write("My first file written from Python\n")
+f.write("---------------------------------\n")
+f.write("Hello, world!\n")
+f.close()</pre>
+<p><code>write</code> takes <b>one string</b> and does <b>not add a newline</b>: <code>"\n"</code> must be written explicitly. Numbers must be converted with <code>str()</code> or <code>format</code>. Until the file is closed, some data may still be waiting in memory (the <b>buffer</b>).</p>
+<p><b>The with statement</b> closes the file automatically, even if an error occurs, and is the recommended form:</p>
+<pre>with open("test.txt", "a") as f:
+    f.write("A line added at the end\n")</pre>
+<h4>Reading a file line by line</h4>
+<p><code>readline()</code> returns the next line <b>including its newline character</b>, and an <b>empty string at the end of the file</b>. A <code>for</code> loop over the handle is shorter.</p>
+<div class="bx tip"><p class="bt">Example (two ways to read line by line)</p><pre>f = open("test.txt", "r")
+while True:
+    line = f.readline()
+    if len(line) == 0:              # end of file
+        break
+    print(line, end="")             # the line already ends with \n
+f.close()
+
+print("== with a for loop")
+with open("test.txt") as f:
+    for number, line in enumerate(f, start=1):
+        print(number, line.strip())</pre><p><b>Output:</b></p><pre>My first file written from Python
+---------------------------------
+Hello, world!
+A line added at the end
+== with a for loop
+1 My first file written from Python
+2 ---------------------------------
+3 Hello, world!
+4 A line added at the end</pre></div>
+<p>Only one line is in memory at a time, so even a very large file can be processed.</p>
+<h3 id="m3-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Reading Methods and Sorting a File</span> Differentiate between read, readline and readlines. Write a program to sort the contents of a text file and write them into another file.</span></h3>
+<p class="ans">Answer</p>
+<h4>Reading the whole file at once</h4>
+<p><code>read()</code> returns the <b>complete contents as one string</b>. Use it when the line structure does not matter.</p>
+<pre>with open("test.txt") as f:
+    content = f.read()
+print("Lines:", content.count("\n"))
+print("Words:", len(content.split()))
+print("Characters:", len(content))</pre>
+<h4>Output</h4>
+<pre>Lines: 4
+Words: 15
+Characters: 106</pre>
+<div class="tw"><table><thead><tr><th>Method</th><th>Returns</th><th>Use when</th></tr></thead><tbody><tr><td><code>f.read()</code></td><td>One string with everything</td><td>The file is small; lines do not matter</td></tr><tr><td><code>f.read(n)</code></td><td>The next n characters (or bytes)</td><td>Reading in blocks</td></tr><tr><td><code>f.readline()</code></td><td>One line, or <code>""</code> at the end</td><td>Lines are handled one at a time</td></tr><tr><td><code>f.readlines()</code></td><td>A list of lines</td><td>All the lines are needed, as in sorting</td></tr><tr><td><code>for line in f:</code></td><td>One line in each iteration</td><td>Most programs</td></tr></tbody></table></div>
+<h4>Sorting the contents of a file</h4>
+<p><code>readlines()</code> reads the <b>remaining lines into a list of strings</b>. This is useful when all the lines are needed together, for example to <b>sort</b> them.</p>
+<div class="bx tip"><p class="bt">Example (Lab program 6: sort the contents of a text file)</p><p>The input file <code>names.txt</code> has a blank line in it:</p><pre>Ravi 73
+Asha 88
+
+Meera 94
+Bina 81</pre><pre>with open("names.txt") as infile:
+    lines = infile.readlines()
+
+names = []
+for line in lines:
+    line = line.strip()
+    if len(line) &gt; 0:               # skip blank lines
+        names.append(line)
+names.sort()
+
+with open("sorted.txt", "w") as outfile:
+    for line in names:
+        outfile.write(line + "\n")
+
+print(len(lines), "lines read,", len(names), "lines written")
+print(open("sorted.txt").read(), end="")</pre><p><b>Output:</b></p><pre>5 lines read, 4 lines written
+Asha 88
+Bina 81
+Meera 94
+Ravi 73</pre></div>
+<h2 id="module-4">Module 4: Modules, Mutability and Object Oriented Programming</h2>
+<h3 id="m4-q1" class="sq"><span class="no">Q1</span><span><span class="topic">The random Module</span> What is a module? Explain the functions of the random module. Write a program to generate a list of n different random numbers.</span></h3>
+<p class="ans">Answer</p>
+<p>A <b>module</b> is a <b>file containing Python definitions and statements, intended for use in other Python programs</b>. Many modules come with Python as part of the <b>standard library</b> (<code>random</code>, <code>time</code>, <code>math</code>, <code>os</code>, <code>string</code>). A module is made available with the <code>import</code> statement, and <code>help(module)</code> shows its documentation.</p>
+<figure><svg viewBox="0 0 493.3 76.8" role="img" aria-label="Where modules come from" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="147.1" height="48.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="87.5" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Standard library</text><text x="87.5" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">comes with Python</text><text x="87.5" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">math, random, time, os, csv</text><rect x="173.1" y="14" width="147.1" height="48.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Third-party packages</text><text x="246.6" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">installed with pip</text><text x="246.6" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">numpy, pandas, requests</text><rect x="332.2" y="14" width="147.1" height="48.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="405.7" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Our own modules</text><text x="405.7" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">any .py file that we write and import</text></svg><figcaption>Figure 9 Where modules come from</figcaption></figure>
+<p><b>Why use modules?</b> They let us reuse code, divide a large program into manageable files, and avoid clashes between names.</p>
+<h4>Random numbers</h4>
+<p>Random numbers are used in games, simulations, shuffling cards, sampling and encryption. The <code>random</code> module works with a <b>generator</b> object.</p>
+<div class="tw"><table><thead><tr><th>Function</th><th>Result</th></tr></thead><tbody><tr><td><code>random.random()</code></td><td>A float in [0.0, 1.0): 1.0 is not included</td></tr><tr><td><code>random.randrange(a, b)</code></td><td>An integer from a to b − 1</td></tr><tr><td><code>random.randint(a, b)</code></td><td>An integer from a to b, <b>both included</b></td></tr><tr><td><code>random.choice(seq)</code></td><td>One element of a sequence</td></tr><tr><td><code>random.shuffle(a_list)</code></td><td>Rearranges a list in place; returns None</td></tr><tr><td><code>random.sample(seq, k)</code></td><td>A list of k different elements</td></tr></tbody></table></div>
+<pre>import random
+
+rng = random.Random(7)              # a generator with the seed 7
+dice = [rng.randrange(1, 7) for i in range(10)]
+print("Ten throws:", dice)
+cards = list(range(1, 11))
+rng.shuffle(cards)
+print("Shuffled:  ", cards)
+print("Percentage:", round(rng.random() * 100, 2))</pre>
+<h4>Output</h4>
+<pre>Ten throws: [3, 2, 4, 6, 1, 1, 5, 1, 3, 5]
+Shuffled:   [2, 3, 6, 5, 8, 7, 10, 4, 9, 1]
+Percentage: 9.07</pre>
+<p><b>Repeatability:</b> computer random numbers come from a <b>deterministic algorithm</b>, so they are called <b>pseudo-random</b>. Each generator starts from a <b>seed</b>. The same seed gives the <b>same sequence</b> every time, which is useful for testing. Without a seed, the system's own source of randomness (or the clock) is used and every run is different.</p>
+<div class="bx tip"><p class="bt">Example (a list of different random numbers)</p><p>Pick k different numbers from lower to upper − 1. This version rejects duplicates.</p><pre>import random
+
+def make_random_ints_no_dups(num, lower, upper, rng):
+    """List of num different integers, each in range(lower, upper)."""
+    result = []
+    while len(result) &lt; num:
+        candidate = rng.randrange(lower, upper)
+        if candidate not in result:
+            result.append(candidate)
+    return result
+
+rng = random.Random(3)
+print(make_random_ints_no_dups(5, 1, 50, rng))
+print(rng.sample(range(1, 50), 5))      # the library does it in one call</pre><p><b>Output:</b></p><pre>[16, 38, 35, 9, 24]
+[39, 31, 41, 38, 5]</pre><p>If num is greater than upper − lower, the loop <b>never ends</b>: there are not enough different numbers.</p></div>
+<h3 id="m4-q2" class="sq"><span class="no">Q2</span><span><span class="topic">The time and math Modules</span> Explain the time module and the math module with examples.</span></h3>
+<p class="ans">Answer</p>
+<h4>The time module</h4>
+<p><code>time.perf_counter()</code> returns a reading, in seconds, of a high-resolution clock. The <b>difference between two readings</b> is the time taken by the code between them. (Older books use <code>time.clock()</code>, which was removed in Python 3.8.)</p>
+<div class="bx tip"><p class="bt">Example (compare our own sum with the built-in sum)</p><pre>import time
+
+def my_sum(xs):
+    total = 0
+    for v in xs:
+        total += v
+    return total
+
+data = range(5000000)
+t0 = time.perf_counter()
+r1 = my_sum(data)
+t1 = time.perf_counter()
+r2 = sum(data)
+t2 = time.perf_counter()
+print("my_sum: {0} in {1:.3f} s".format(r1, t1 - t0))
+print("sum:    {0} in {1:.3f} s".format(r2, t2 - t1))</pre><p><b>Sample output</b> (the times differ from computer to computer):</p><pre>my_sum: 12499997500000 in 0.683 s
+sum:    12499997500000 in 0.435 s</pre><p>Both results agree. The built-in function is faster because its loop is compiled code.</p></div>
+<p>Other functions: <code>time.sleep(2)</code> pauses for 2 seconds, <code>time.time()</code> gives the seconds since 1 January 1970, and <code>time.strftime("%d-%m-%Y")</code> gives today's date as a string.</p>
+<h4>The math module</h4>
+<p>It contains the usual mathematical functions and the constants <code>pi</code> and <code>e</code>. <b>Angles are in radians</b>: 180° = π radians.</p>
+<div class="tw"><table><thead><tr><th>Function</th><th>Meaning</th><th>Example</th><th>Value</th></tr></thead><tbody><tr><td><code>math.sqrt(x)</code></td><td>Square root</td><td><code>math.sqrt(2)</code></td><td>1.41421356...</td></tr><tr><td><code>math.radians(d)</code>, <code>math.degrees(r)</code></td><td>Degrees to radians, and back</td><td><code>math.degrees(math.pi)</code></td><td>180.0</td></tr><tr><td><code>math.sin(x)</code>, <code>cos</code>, <code>tan</code></td><td>Trigonometric functions</td><td><code>math.sin(math.pi / 2)</code></td><td>1.0</td></tr><tr><td><code>math.asin(x)</code></td><td>Inverse sine, in radians</td><td><code>math.asin(1.0) * 2</code></td><td>3.14159265...</td></tr><tr><td><code>math.floor(x)</code>, <code>math.ceil(x)</code></td><td>Round down, round up</td><td><code>math.ceil(4.1)</code></td><td>5</td></tr><tr><td><code>math.factorial(n)</code>, <code>math.gcd(a, b)</code></td><td>n!, greatest common divisor</td><td><code>math.gcd(60, 24)</code></td><td>12</td></tr><tr><td><code>math.log(x)</code>, <code>math.log10(x)</code></td><td>Logarithm to base e, base 10</td><td><code>math.log10(1000)</code></td><td>3.0</td></tr></tbody></table></div>
+<pre>&gt;&gt;&gt; import math
+&gt;&gt;&gt; math.sin(math.radians(30))          # not exactly 0.5: floats are approximate
+0.49999999999999994
+&gt;&gt;&gt; round(math.sin(math.radians(30)), 6)
+0.5
+&gt;&gt;&gt; math.hypot(3, 4)                    # length of the hypotenuse
+5.0</pre>
+<p>These are <b>pure functions</b>: the result depends only on the arguments, so no object like a random generator is needed.</p>
+<h3 id="m4-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Creating and Importing Modules</span> How are user-defined modules created and used? Explain the use of <code>__name__</code>. Explain the three variants of the import statement.</span></h3>
+<p class="ans">Answer</p>
+<h4>Creating our own module</h4>
+<p>Save the definitions in a file whose name ends in <code>.py</code>. The file name without <code>.py</code> is the <b>module name</b>, and it must be a legal identifier.</p>
+<div class="bx tip"><p class="bt">Example (a module of sequence tools)</p><p>File <code>seqtools.py</code>:</p><pre>"""Tools for working with sequences."""
+
+def remove_at(pos, seq):
+    """A copy of seq without the element at index pos."""
+    return seq[:pos] + seq[pos + 1:]
+
+if __name__ == "__main__":
+    print("Testing:", remove_at(1, "abc"))</pre><p>A program in the same folder uses it (the <code>.py</code> is not written in the import):</p><pre>import seqtools
+
+print(seqtools.remove_at(4, "A string!"))
+print(seqtools.remove_at(0, [10, 20, 30]))
+print(seqtools.__name__)</pre><p><b>Output:</b></p><pre>A sting!
+[20, 30]
+seqtools</pre></div>
+<p><b>The test <code>if __name__ == "__main__":</code></b> Every module has a variable <code>__name__</code>. It is <code>"__main__"</code> when the file is <b>run directly</b>, and the module's name when it is <b>imported</b>. So the test code above runs only when <code>seqtools.py</code> itself is run, not when it is imported.</p>
+<h4>Three import statement variants</h4>
+<div class="tw"><table><thead><tr><th>Statement</th><th>Names brought in</th><th>How they are used</th><th>Remarks</th></tr></thead><tbody><tr><td><code>import math</code></td><td>Only <code>math</code></td><td><code>math.sqrt(9)</code></td><td>Clear; no clashes</td></tr><tr><td><code>import math as m</code></td><td>Only <code>m</code></td><td><code>m.sqrt(9)</code></td><td>A shorter alias, as in <code>import numpy as np</code></td></tr><tr><td><code>from math import sqrt, pi</code></td><td>Only the listed names</td><td><code>sqrt(9)</code></td><td>Convenient; may replace names of our own</td></tr><tr><td><code>from math import *</code></td><td>All the public names</td><td><code>sqrt(9)</code></td><td>Pollutes the namespace; avoid, except for quick tests</td></tr></tbody></table></div>
+<pre>&gt;&gt;&gt; import math
+&gt;&gt;&gt; from math import cos, pi
+&gt;&gt;&gt; import math as m
+&gt;&gt;&gt; cos(pi), math.cos(math.pi), m.cos(m.pi)
+(-1.0, -1.0, -1.0)</pre>
+<p>An import placed inside a function brings the name only into that function's <b>local</b> namespace.</p>
+<h3 id="m4-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Namespaces, Scope and Lookup Rules</span> What is a namespace? Explain the scope and lookup rules of Python with a program.</span></h3>
+<p class="ans">Answer</p>
+<h4>Namespaces</h4>
+<p>A <b>namespace</b> is a <b>collection of identifiers that belong to a module, a function or a class</b>. The same name can be used in different namespaces without a clash. For example, two team members can both define <code>question</code> in their own modules.</p>
+<div class="bx tip"><p class="bt">Example 1 (same names in two modules and a function)</p><p>File <code>module1.py</code>:</p><pre>question = "What is the meaning of life?"
+answer = 42</pre><p>File <code>module2.py</code>:</p><pre>question = "What is your quest?"
+answer = "To seek the holy grail."</pre><p>The main program:</p><pre>import module1
+import module2
+
+def f():
+    answer = 7              # local to f: a third, separate name
+    return answer
+
+print(module1.answer)
+print(module2.answer)
+print(f())</pre><p><b>Output:</b></p><pre>42
+To seek the holy grail.
+7</pre></div>
+<p>Python takes the module's name from its <b>file name</b>: one file, one module, one namespace. Keep the ideas apart: a file is on disk, a module is an object in memory, and a namespace is about names.</p>
+<h4>Scope and lookup rules</h4>
+<p>The <b>scope</b> of an identifier is the region of the program code in which it can be accessed directly.</p>
+<ul><li><b>Local scope:</b> names made inside a function (including its parameters). Each call has its own namespace.</li><li><b>Global scope:</b> names made in the current module, outside every function.</li><li><b>Built-in scope:</b> names defined by Python itself, such as <code>range</code>, <code>min</code> and <code>len</code>, usable everywhere.</li></ul>
+<p><b>Lookup rule:</b> Python searches the <b>innermost scope first</b>: local, then global, then built-in. (For a function inside another function, the <b>enclosing</b> scope is searched after the local one: the <b>LEGB</b> rule.) If the name is not found, a <code>NameError</code> is raised.</p>
+<figure><svg viewBox="0 0 493.3 76.8" role="img" aria-label="Order in which a name is looked up" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="99.8" height="48.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="63.9" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Local</text><text x="63.9" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">names inside the function</text><text x="63.9" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">that is running</text><rect x="135.8" y="14" width="99.8" height="48.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="185.7" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Enclosing</text><text x="185.7" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">names of the outer</text><text x="185.7" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">function, if any</text><rect x="257.6" y="14" width="99.8" height="48.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="307.5" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Global</text><text x="307.5" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">names of the current</text><text x="307.5" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">module</text><rect x="379.5" y="14" width="99.8" height="48.8" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="429.4" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Built-in</text><text x="429.4" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">range, len, print, ...</text><path d="M115.8 38.4L133.8 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M133.8 38.4L129.2 36.5L129.2 40.3Z" fill="#1f3a5f"/><path d="M237.6 38.4L255.6 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M255.6 38.4L251 36.5L251 40.3Z" fill="#1f3a5f"/><path d="M359.5 38.4L377.5 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M377.5 38.4L372.9 36.5L372.9 40.3Z" fill="#1f3a5f"/></svg><figcaption>Figure 10 Order in which a name is looked up</figcaption></figure>
+<div class="bx tip"><p class="bt">Example 2 (which variable is used?)</p><pre>n = 10
+m = 3
+
+def f(n):
+    m = 7                   # local m hides the global m
+    return 2 * n + m
+
+print(f(5), n, m)
+
+count = 0
+def click():
+    global count            # allow the function to assign the global name
+    count += 1
+
+click(); click()
+print("count =", count)</pre><p><b>Output:</b></p><pre>17 10 3
+count = 2</pre><p>In <code>f(5)</code>, n is 5 and m is 7, both local: 2 × 5 + 7 = <b>17</b>. The global n and m are still 10 and 3.</p></div>
+<p>Without the <code>global</code> statement, <code>count += 1</code> would raise an <code>UnboundLocalError</code>, because an assignment makes <code>count</code> local to the function. Hiding a built-in name (for example, <code>list = [1, 2]</code>) is legal but a bad idea: <code>list()</code> can then no longer be called.</p>
+<h3 id="m4-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Mutable and Immutable Objects</span> Differentiate between mutable and immutable objects. Explain the effect of aliasing on them with a program.</span></h3>
+<p class="ans">Answer</p>
+<div class="tw"><table><thead><tr><th>Kind</th><th>Types</th><th>Can the object change after creation?</th></tr></thead><tbody><tr><td><b>Immutable</b></td><td>int, float, bool, str, tuple</td><td>No. An "update" makes a new object and the name refers to it</td></tr><tr><td><b>Mutable</b></td><td>list, dict, set, ndarray, most class instances</td><td>Yes, through assignment to an element or a method such as <code>append</code></td></tr></tbody></table></div>
+<p>When two names refer to the same <b>mutable</b> object (<b>aliasing</b>), a change through one is visible through the other. For <b>immutable</b> objects aliasing does no harm, because the object cannot change.</p>
+<div class="bx tip"><p class="bt">Example (aliasing compared)</p><pre>a = "abc"
+b = a
+b = b + "d"                 # a new string; a is not affected
+print(a, b, a is b)
+
+p = [1, 2, 3]
+q = p
+q += [4]                    # changes the list that both names share
+print(p, q, p is q)
+
+def add_item(item, box=None):
+    if box is None:         # safe: a new list for every call
+        box = []
+    box.append(item)
+    return box
+print(add_item(1), add_item(2))</pre><p><b>Output:</b></p><pre>abc abcd False
+[1, 2, 3, 4] [1, 2, 3, 4] True
+[1] [2]</pre><p>If the header were <code>def add_item(item, box=[])</code>, the same list would be used in every call, and the second result would be <code>[1, 2]</code>.</p></div>
+<p><b>Common traps:</b> using one mutable default value for all calls; <code>row = [0] * 3; grid = [row] * 3</code>, which makes three aliases of a single row; and changing a list while looping over it. Clone the list first in such cases.</p>
+<h3 id="m4-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Classes, Objects and Methods</span> Define class, object, attribute and method. Explain <code>__init__</code> and self. Write a class Point with a method for the distance from the origin.</span></h3>
+<p class="ans">Answer</p>
+<p>A <b>class</b> defines a <b>new data type</b>: it is like a <b>factory or a blueprint</b> for making objects. An object made from a class is an <b>instance</b> of that class, and making it is called <b>instantiation</b>.</p>
+<p>A point in a plane has two numbers, x and y, that belong together:</p>
+<pre>class Point:
+    """Represents and manipulates x, y coordinates."""
+    def __init__(self):
+        """Create a new point at the origin."""
+        self.x = 0
+        self.y = 0
+
+p = Point()                 # instantiate two objects of type Point
+q = Point()
+print(p.x, p.y, q.x, q.y)
+print(type(p).__name__, p is q)</pre>
+<h4>Output</h4>
+<pre>0 0 0 0
+Point False</pre>
+<ul><li><code>class Point:</code> is the header; the methods are indented under it. By convention, class names begin with a <b>capital letter</b>.</li><li>The <b>initialiser method</b> <code>__init__</code> is called automatically whenever a new instance is created. It gives the object its initial state.</li><li>The first parameter, <b>self</b>, refers to the object being created or used. Python supplies it, so it is not written in the call.</li></ul>
+<figure><svg viewBox="0 0 493.3 92" role="img" aria-label="A class is a factory for objects" font-family="Verdana,DejaVu Sans,sans-serif"><text x="73" y="22" font-size="7.4" fill="#1f3a5f" font-weight="700" text-anchor="middle">Blueprint</text><text x="420.3" y="22" font-size="7.4" fill="#1f3a5f" font-weight="700" text-anchor="middle">Instances</text><rect x="171.6" y="34.2" width="150" height="37.6" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="49.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Instantiation</text><text x="246.6" y="62.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">Point( ) calls __init__</text><rect x="14" y="42" width="118" height="22" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="73" y="55.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">class Point</text><path d="M133 53L169.6 53" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M169.6 53L166 51.4L166 54.6Z" fill="#1f3a5f"/><rect x="361.3" y="28" width="118" height="22" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="420.3" y="41.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">p with x = 0 and y = 0</text><rect x="361.3" y="56" width="118" height="22" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="420.3" y="69.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">q with x = 0 and y = 0</text><path d="M323.6 53L359.3 39" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M359.3 39L355.3 38.9L356.4 41.8Z" fill="#1f3a5f"/><path d="M323.6 53L359.3 67" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M359.3 67L356.4 64.2L355.3 67.1Z" fill="#1f3a5f"/></svg><figcaption>Figure 11 A class is a factory for objects</figcaption></figure>
+<h4>Attributes</h4>
+<p>The named data items of an object are its <b>attributes</b> (instance variables). They are read and changed with the <b>dot notation</b> <code>object.attribute</code>. Each instance has its <b>own</b> attributes.</p>
+<pre>&gt;&gt;&gt; class Point:
+...     def __init__(self, x=0, y=0):
+...         self.x = x
+...         self.y = y
+&gt;&gt;&gt; p = Point(4, 2)             # arguments go to the initialiser
+&gt;&gt;&gt; q = Point(6, 3)
+&gt;&gt;&gt; r = Point()                 # default values are used
+&gt;&gt;&gt; p.x = 9                     # changes only p
+&gt;&gt;&gt; (p.x, p.y), (q.x, q.y), (r.x, r.y)
+((9, 2), (6, 3), (0, 0))
+&gt;&gt;&gt; p.z
+AttributeError: 'Point' object has no attribute 'z'</pre>
+<figure><svg viewBox="0 0 493.3 106.9" role="img" aria-label="State diagram after the statements above" font-family="Verdana,DejaVu Sans,sans-serif"><text x="51" y="58.5" font-size="10" fill="#1d1d1f" font-weight="700">p</text><path d="M64.6 54.5L99 54.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M99 54.5L95.3 52.9L95.3 56Z" fill="#1f3a5f"/><path d="M101 78.7L165.7 78.7L165.7 30.2L101 30.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="121.7" y="47.4" font-size="8.5" fill="#1d1d1f">x = 9</text><text x="121.7" y="67.6" font-size="8.5" fill="#1d1d1f">y = 2</text><text x="196.6" y="58.5" font-size="10" fill="#1d1d1f" font-weight="700">q</text><path d="M210.2 54.5L244.6 54.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M244.6 54.5L240.9 52.9L240.9 56Z" fill="#1f3a5f"/><path d="M246.6 78.7L311.4 78.7L311.4 30.2L246.6 30.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="267.3" y="47.4" font-size="8.5" fill="#1d1d1f">x = 6</text><text x="267.3" y="67.6" font-size="8.5" fill="#1d1d1f">y = 3</text><text x="343.3" y="58.5" font-size="10" fill="#1d1d1f" font-weight="700">r</text><path d="M355.9 54.5L390.3 54.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M390.3 54.5L386.6 52.9L386.6 56Z" fill="#1f3a5f"/><path d="M392.3 78.7L457 78.7L457 30.2L392.3 30.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="413" y="47.4" font-size="8.5" fill="#1d1d1f">x = 0</text><text x="413" y="67.6" font-size="8.5" fill="#1d1d1f">y = 0</text><text x="124.6" y="25.1" font-size="7" fill="#1d1d1f" font-style="italic">Point</text><text x="270.2" y="25.1" font-size="7" fill="#1d1d1f" font-style="italic">Point</text><text x="415.9" y="25.1" font-size="7" fill="#1d1d1f" font-style="italic">Point</text></svg><figcaption>Figure 12 State diagram after the statements above</figcaption></figure>
+<h4>Adding methods to the class</h4>
+<p>A <b>method</b> is a function defined inside a class and called on an instance: <code>instance.method(arguments)</code>. Its first parameter is always <code>self</code>. The call <code>p.distance_from_origin()</code> means the same as <code>Point.distance_from_origin(p)</code>.</p>
+<p><b>Advantage over a plain tuple (4, 2):</b> the class groups the sensible operations with the data, and gives them clear names.</p>
+<div class="bx tip"><p class="bt">Example (distance from the origin)</p><pre>class Point:
+    def __init__(self, x=0, y=0):
+        self.x = x
+        self.y = y
+
+    def distance_from_origin(self):
+        """Distance of this point from (0, 0)."""
+        return (self.x ** 2 + self.y ** 2) ** 0.5
+
+p = Point(3, 4)
+print(p.distance_from_origin())
+print(Point(5, 12).distance_from_origin())
+print(Point().distance_from_origin())</pre><p><b>Output:</b></p><pre>5.0
+13.0
+0.0</pre><p>Check: √(9 + 16) = 5 and √(25 + 144) = 13.</p></div>
+<div class="tw"><table><thead><tr><th>Point</th><th>Function</th><th>Method</th></tr></thead><tbody><tr><td>Defined</td><td>Anywhere, usually at module level</td><td>Inside a class</td></tr><tr><td>Called</td><td><code>f(x)</code></td><td><code>obj.m(x)</code></td></tr><tr><td>First parameter</td><td>Any</td><td><code>self</code>, the object itself</td></tr><tr><td>Works on</td><td>The data passed to it</td><td>The state of its own object</td></tr></tbody></table></div>
+<h3 id="m4-q7" class="sq"><span class="no">Q7</span><span><span class="topic">The <code>__str__</code> Method and Returning Objects</span> Explain how an object is converted to a string, and how objects are passed to and returned from functions. Write a program for the midpoint of two points and a class for a bank account.</span></h3>
+<p class="ans">Answer</p>
+<h4>Instances as arguments and parameters</h4>
+<p>An object can be <b>passed to a function</b> like any other value. Only a <b>reference</b> is passed, so the parameter is an <b>alias</b> of the caller's object.</p>
+<h4>Converting an instance to a string</h4>
+<p>Printing an object of our own class shows something like <code>&lt;__main__.Point object at 0x01F9AA10&gt;</code>, which is not helpful. Define the special method <code>__str__</code>, which <b>returns</b> a string. <code>print(p)</code> and <code>str(p)</code> then use it automatically.</p>
+<div class="bx tip"><p class="bt">Example 1 (print points properly)</p><pre>class Point:
+    def __init__(self, x=0, y=0):
+        self.x, self.y = x, y
+
+    def __str__(self):
+        return "({0}, {1})".format(self.x, self.y)
+
+def print_point(pt):                # an instance as a parameter
+    print("The point is", pt)
+
+def move_right(pt, dx):             # changes the caller's object
+    pt.x += dx
+
+p = Point(3, 4)
+print_point(p)
+move_right(p, 10)
+print(p, "as text:", "p = " + str(p))</pre><p><b>Output:</b></p><pre>The point is (3, 4)
+(13, 4) as text: p = (13, 4)</pre></div>
+<p><code>__str__</code> must <b>return</b> the string, not print it. A related method, <code>__repr__</code>, gives the form shown in immediate mode.</p>
+<h4>Instances as return values</h4>
+<p>Functions and methods can <b>return new instances</b>.</p>
+<div class="bx tip"><p class="bt">Example 2 (midpoint of two points)</p><pre>class Point:
+    def __init__(self, x=0, y=0):
+        self.x, self.y = x, y
+
+    def __str__(self):
+        return "({0}, {1})".format(self.x, self.y)
+
+    def halfway(self, target):
+        """A new point halfway between this point and target."""
+        mx = (self.x + target.x) / 2
+        my = (self.y + target.y) / 2
+        return Point(mx, my)
+
+    def distance(self, other):
+        return ((self.x - other.x) ** 2 + (self.y - other.y) ** 2) ** 0.5
+
+p = Point(3, 4)
+q = Point(5, 12)
+r = p.halfway(q)
+print("Midpoint:", r)
+print("Distances:", round(p.distance(r), 3), round(r.distance(q), 3))
+print(Point(3, 4).halfway(Point(5, 12)))    # calls can be composed</pre><p><b>Output:</b></p><pre>Midpoint: (4.0, 8.0)
+Distances: 4.123 4.123
+(4.0, 8.0)</pre><p>Midpoint = ((3 + 5)/2, (4 + 12)/2) = <b>(4, 8)</b>, and it is equally far from both points.</p></div>
+<div class="bx tip"><p class="bt">Example 3 (a class for a bank account)</p><pre>class Account:
+    bank = "Campus Bank"                    # class attribute: shared by all
+
+    def __init__(self, holder, balance=0):
+        self.holder = holder                # instance attributes
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+
+    def withdraw(self, amount):
+        if amount &gt; self.balance:
+            print("Insufficient balance")
+        else:
+            self.balance -= amount
+
+    def __str__(self):
+        return "{0}: Rs. {1:.2f}".format(self.holder, self.balance)
+
+a = Account("Asha", 500)
+b = Account("Ravi")
+a.deposit(250)
+a.withdraw(1000)
+b.deposit(100)
+print(a, "|", b, "|", Account.bank)</pre><p><b>Output:</b></p><pre>Insufficient balance
+Asha: Rs. 750.00 | Ravi: Rs. 100.00 | Campus Bank</pre></div>
+<div class="tw"><table><thead><tr><th>OOP term</th><th>Meaning</th></tr></thead><tbody><tr><td>Class</td><td>A user-defined type; a template for objects</td></tr><tr><td>Object, instance</td><td>One thing made from a class, with its own state</td></tr><tr><td>Instantiate</td><td>To create an instance, as in <code>Point(3, 4)</code></td></tr><tr><td>Attribute</td><td>A named data item of an object</td></tr><tr><td>Method</td><td>A function defined in a class and called on an instance</td></tr><tr><td>Initialiser</td><td><code>__init__</code>, which sets the starting state</td></tr><tr><td><code>self</code></td><td>The instance on which the method was called</td></tr></tbody></table></div>
+<h2 id="module-5">Module 5: Objects, Inheritance, Polymorphism and Exceptions</h2>
+<h3 id="m5-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Objects are Mutable</span> "Objects are mutable." Justify with a Rectangle class that can grow and move. Draw the state diagram.</span></h3>
+<p class="ans">Answer</p>
+<p>The <b>state</b> of an object is the set of values of its attributes. An object can be changed by <b>assigning to its attributes</b>, directly or, better, through its <b>methods</b>.</p>
+<p>An attribute may itself be an object. Here a rectangle has a corner, which is a <code>Point</code>, together with a width and a height:</p>
+<div class="bx tip"><p class="bt">Example (a rectangle that can grow and move)</p><p>File <code>shapes.py</code>:</p><pre>class Point:
+    def __init__(self, x=0, y=0):
+        self.x, self.y = x, y
+
+    def __str__(self):
+        return "({0}, {1})".format(self.x, self.y)
+
+class Rectangle:
+    """A rectangle with its corner at a Point."""
+    def __init__(self, posn, w, h):
+        self.corner = posn          # an object inside an object
+        self.width = w
+        self.height = h
+
+    def __str__(self):
+        return "({0}, {1}, {2})".format(self.corner, self.width, self.height)
+
+    def grow(self, dw, dh):
+        self.width += dw
+        self.height += dh
+
+    def move(self, dx, dy):
+        self.corner.x += dx
+        self.corner.y += dy</pre><p>A program that uses it:</p><pre>from shapes import Point, Rectangle
+
+box = Rectangle(Point(0, 0), 100, 200)
+print("box:         ", box)
+box.width += 50                     # change an attribute directly
+box.grow(25, -10)                   # change the state through methods
+box.move(5, 7)
+print("changed box: ", box)</pre><p><b>Output:</b></p><pre>box:          ((0, 0), 100, 200)
+changed box:  ((5, 7), 175, 190)</pre><p>Width = 100 + 50 + 25 = <b>175</b>, height = 200 − 10 = <b>190</b>, corner = <b>(5, 7)</b>.</p></div>
+<figure><svg viewBox="0 0 493.3 121.1" role="img" aria-label="State diagram of the first box: one object refers to another" font-family="Verdana,DejaVu Sans,sans-serif"><text x="64.4" y="58.5" font-size="10" fill="#1d1d1f" font-weight="700">box</text><path d="M92.9 54.5L133.4 54.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M133.4 54.5L129.7 52.9L129.7 56Z" fill="#1f3a5f"/><path d="M135.4 92.9L246.6 92.9L246.6 28.2L135.4 28.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="173.7" y="23.1" font-size="7" fill="#1d1d1f" font-style="italic">Rectangle</text><text x="145.5" y="46.4" font-size="8.5" fill="#1d1d1f">corner</text><text x="145.5" y="65.6" font-size="8.5" fill="#1d1d1f">width = 100</text><text x="145.5" y="84.8" font-size="8.5" fill="#1d1d1f">height = 200</text><path d="M185.9 43.3L315.4 43.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M315.4 43.3L311.7 41.8L311.7 44.9Z" fill="#1f3a5f"/><path d="M317.4 70.6L398.4 70.6L398.4 28.2L317.4 28.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="349.1" y="23.1" font-size="7" fill="#1d1d1f" font-style="italic">Point</text><text x="346.2" y="46.4" font-size="8.5" fill="#1d1d1f">x = 0</text><text x="346.2" y="63.6" font-size="8.5" fill="#1d1d1f">y = 0</text></svg><figcaption>Figure 13 State diagram of the first box: one object refers to another</figcaption></figure>
+<h3 id="m5-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Sameness, Shallow Copy and Deep Copy</span> Differentiate between shallow equality and deep equality, and between shallow copy and deep copy, with programs.</span></h3>
+<p class="ans">Answer</p>
+<p>The programs use this file <code>shapes.py</code>:</p>
+<pre>class Point:
+    def __init__(self, x=0, y=0):
+        self.x, self.y = x, y
+
+class Rectangle:
+    def __init__(self, posn, w, h):
+        self.corner, self.width, self.height = posn, w, h
+
+    def __str__(self):
+        return "(({0}, {1}), {2}, {3})".format(self.corner.x, self.corner.y, self.width, self.height)
+
+    def grow(self, dw, dh):
+        self.width += dw
+        self.height += dh
+
+    def move(self, dx, dy):
+        self.corner.x += dx
+        self.corner.y += dy</pre>
+<h4>Sameness</h4>
+<p>"The same" has two meanings, for objects as in ordinary speech ("we have the same car"):</p>
+<div class="tw"><table><thead><tr><th>Test</th><th>Name</th><th>True when</th></tr></thead><tbody><tr><td><code>a is b</code></td><td><b>Shallow equality</b> (identity)</td><td>Both names refer to the <b>same object</b></td></tr><tr><td>A comparison of the contents</td><td><b>Deep equality</b></td><td>The objects may be different, but their <b>contents are equal</b></td></tr></tbody></table></div>
+<p>For an object of our own class, <code>==</code> means the same as <code>is</code> <b>unless we define</b> the method <code>__eq__</code>. For lists, <code>==</code> compares the contents.</p>
+<div class="bx tip"><p class="bt">Example 1 (two kinds of sameness)</p><pre>from shapes import Point
+
+def same_coordinates(p1, p2):           # deep equality for points
+    return p1.x == p2.x and p1.y == p2.y
+
+p1 = Point(3, 4)
+p2 = Point(3, 4)
+p3 = p1                                 # an alias
+print(p1 is p2, p1 is p3)
+print(p1 == p2)                         # Point has no __eq__: like is
+print(same_coordinates(p1, p2))
+print([3, 4] == [3, 4], [3, 4] is [3, 4])</pre><p><b>Output:</b></p><pre>False True
+False
+True
+True False</pre></div>
+<h4>Copying</h4>
+<p>Aliasing can make a program hard to follow, because a change made in one place may have an effect in another. <b>Copying</b> an object avoids this. The module <code>copy</code> can duplicate any object.</p>
+<ul><li><b>Shallow copy</b>, <code>copy.copy(obj)</code>: a new object, but the objects <b>inside</b> it are <b>shared</b> with the original.</li><li><b>Deep copy</b>, <code>copy.deepcopy(obj)</code>: copies the object <b>and every object that it refers to</b>. The two are completely separate.</li></ul>
+<figure><svg viewBox="0 0 493.3 151.4" role="img" aria-label="Shallow copy (left) and deep copy (right) of a rectangle b1" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M34.2 60.5L111.1 60.5L111.1 32.2L34.2 32.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M34.2 119.2L111.1 119.2L111.1 90.9L34.2 90.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M165.7 89.9L230.5 89.9L230.5 61.5L165.7 61.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="46.4" y="50.4" font-size="7.5" fill="#1d1d1f">b1: Rectangle</text><text x="46.4" y="109.1" font-size="7.5" fill="#1d1d1f">b2: Rectangle</text><text x="188" y="79.7" font-size="8" fill="#1d1d1f">Point</text><path d="M111.1 46.4L165.7 68.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M165.7 68.6L162.9 65.8L161.7 68.7Z" fill="#1f3a5f"/><path d="M111.1 105L165.7 82.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M165.7 82.8L161.7 82.7L162.9 85.6Z" fill="#1f3a5f"/><text x="65.5" y="133.4" font-size="7.5" fill="#1d1d1f">copy.copy(b1): the corner is shared</text><path d="M277 60.5L353.9 60.5L353.9 32.2L277 32.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M277 119.2L353.9 119.2L353.9 90.9L277 90.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M402.4 60.5L459 60.5L459 32.2L402.4 32.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M402.4 119.2L459 119.2L459 90.9L402.4 90.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="289.2" y="50.4" font-size="7.5" fill="#1d1d1f">b1: Rectangle</text><text x="289.2" y="109.1" font-size="7.5" fill="#1d1d1f">b2: Rectangle</text><text x="420.7" y="50.4" font-size="8" fill="#1d1d1f">Point</text><text x="420.7" y="109.1" font-size="8" fill="#1d1d1f">Point</text><path d="M353.9 46.4L402.4 46.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M402.4 46.4L398.7 44.8L398.7 47.9Z" fill="#1f3a5f"/><path d="M353.9 105L402.4 105" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M402.4 105L398.7 103.5L398.7 106.6Z" fill="#1f3a5f"/><text x="296.2" y="133.4" font-size="7.5" fill="#1d1d1f">copy.deepcopy(b1): nothing is shared</text></svg><figcaption>Figure 14 Shallow copy (left) and deep copy (right) of a rectangle b1</figcaption></figure>
+<div class="bx tip"><p class="bt">Example 2 (the danger of a shallow copy)</p><pre>import copy
+from shapes import Point, Rectangle
+
+b1 = Rectangle(Point(0, 0), 100, 200)
+b2 = copy.copy(b1)                      # shallow
+b3 = copy.deepcopy(b1)                  # deep
+print(b1 is b2, b1.corner is b2.corner, b1.corner is b3.corner)
+
+b1.grow(10, 10)                         # width and height are not shared
+b1.move(5, 5)                           # the corner is shared with b2
+print("b1 =", b1)
+print("b2 =", b2)
+print("b3 =", b3)</pre><p><b>Output:</b></p><pre>False True False
+b1 = ((5, 5), 110, 210)
+b2 = ((5, 5), 100, 200)
+b3 = ((0, 0), 100, 200)</pre><p><code>grow</code> did not affect b2, but <code>move</code> did, because b1 and b2 have the same corner object. b3 is not affected at all.</p></div>
+<h3 id="m5-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Pure Functions, Modifiers and Generalization</span> Explain pure functions, modifiers and generalization with a class for the time of day.</span></h3>
+<p class="ans">Answer</p>
+<h4>Pure functions</h4>
+<p>A <b>pure function</b> does not change any of the objects passed to it and has <b>no side effects</b> (such as printing or asking for input). It creates a <b>new object</b> and returns it.</p>
+<pre>def add_time(t1, t2):                       # first version (prototype)
+    h = t1.hours + t2.hours
+    m = t1.minutes + t2.minutes
+    s = t1.seconds + t2.seconds
+    return MyTime(h, m, s)</pre>
+<p>For 9:14:30 + 3:35:00 it correctly gives 12:49:30. But for 9:50:40 + 1:20:35 it gives <b>10:70:75</b>, which is not a proper time: extra seconds must be <b>carried</b> into the minutes and extra minutes into the hours. Correcting this with several <code>if</code> statements works, but the function becomes long.</p>
+<h4>Modifiers</h4>
+<p>A <b>modifier</b> changes the object it is given. For example, <code>t.increment(500)</code> adds 500 seconds to the time <code>t</code> itself. It is most natural to write a modifier as a <b>method</b>.</p>
+<p>A first version adds the seconds and then uses <code>if self.seconds &gt;= 60</code> to carry over. This fails when 500 seconds are added, because one carry is not enough: <code>while</code> loops are needed, or the better idea that follows.</p>
+<p><b>Which style is better?</b> Anything that can be done with modifiers can also be done with pure functions (<b>functional programming style</b>). Programs with pure functions are quicker to develop and less error-prone; modifiers are convenient, and sometimes more efficient. Prefer pure functions, and use modifiers only when there is a clear advantage.</p>
+<h4>Generalization</h4>
+<p><b>Insight:</b> a time is really a <b>three-digit number in base 60</b>. The seconds are the ones, the minutes the 60s and the hours the 3600s. So convert the time to seconds, do ordinary arithmetic, and convert back.</p>
+<figure><svg viewBox="0 0 493.3 76.8" role="img" aria-label="Generalization: do the arithmetic in seconds" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="99.8" height="48.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="63.9" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">MyTime</text><text x="63.9" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">hours, minutes, seconds</text><rect x="135.8" y="14" width="99.8" height="48.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="185.7" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">to_seconds( )</text><text x="185.7" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">h × 3600 + m × 60 + s</text><rect x="257.6" y="14" width="99.8" height="48.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="307.5" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Arithmetic</text><text x="307.5" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">add, subtract or compare</text><text x="307.5" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">two integers</text><rect x="379.5" y="14" width="99.8" height="48.8" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="429.4" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">MyTime(0, 0, total)</text><text x="429.4" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">the initialiser splits the</text><text x="429.4" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">total</text><path d="M115.8 38.4L133.8 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M133.8 38.4L129.2 36.5L129.2 40.3Z" fill="#1f3a5f"/><path d="M237.6 38.4L255.6 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M255.6 38.4L251 36.5L251 40.3Z" fill="#1f3a5f"/><path d="M359.5 38.4L377.5 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M377.5 38.4L372.9 36.5L372.9 40.3Z" fill="#1f3a5f"/></svg><figcaption>Figure 15 Generalization: do the arithmetic in seconds</figcaption></figure>
+<p>The initialiser below accepts any number of seconds or minutes and <b>normalises</b> it. All the other methods become short, and are correct for every case. Sometimes making a problem <b>more general</b> makes it <b>easier</b>, as there are fewer special cases and fewer chances of error.</p>
+<div class="bx tip"><p class="bt">Example (the general MyTime class)</p><p>File <code>mytime.py</code>:</p><pre>class MyTime:
+    def __init__(self, hrs=0, mins=0, secs=0):
+        """The values may be any size; they are normalised."""
+        total = hrs * 3600 + mins * 60 + secs
+        self.hours = total // 3600
+        left = total % 3600
+        self.minutes = left // 60
+        self.seconds = left % 60
+
+    def __str__(self):
+        return "{0}:{1:02d}:{2:02d}".format(self.hours, self.minutes, self.seconds)
+
+    def to_seconds(self):
+        return self.hours * 3600 + self.minutes * 60 + self.seconds
+
+    def increment(self, secs):                  # modifier
+        t = MyTime(0, 0, self.to_seconds() + secs)
+        self.hours, self.minutes, self.seconds = t.hours, t.minutes, t.seconds
+
+    def after(self, other):                     # is this time later?
+        return self.to_seconds() &gt; other.to_seconds()
+
+    def __add__(self, other):                   # operator +
+        return MyTime(0, 0, self.to_seconds() + other.to_seconds())
+
+    def __sub__(self, other):                   # operator -
+        return MyTime(0, 0, self.to_seconds() - other.to_seconds())
+
+    def __eq__(self, other):                    # operator ==
+        return self.to_seconds() == other.to_seconds()
+
+    def __gt__(self, other):                    # operator &gt;
+        return self.to_seconds() &gt; other.to_seconds()</pre><p>A program that uses it:</p><pre>from mytime import MyTime
+
+def add_time(t1, t2):                           # pure function
+    return MyTime(0, 0, t1.to_seconds() + t2.to_seconds())
+
+start = MyTime(9, 50, 40)
+duration = MyTime(1, 20, 35)
+print(add_time(start, duration))
+start.increment(500)                            # modifier: start changes
+print(start, "| after 9:00:00?", start.after(MyTime(9, 0, 0)))</pre><p><b>Output:</b></p><pre>11:11:15
+9:59:00 | after 9:00:00? True</pre><p>Check: 9:50:40 is 35 440 s and 1:20:35 is 4835 s; the sum 40 275 s = 11 × 3600 + 11 × 60 + 15 = <b>11:11:15</b>.</p></div>
+<p>The method <code>after</code> compares the object on which it is called (<code>self</code>) with its argument, so <code>t1.after(t2)</code> reads almost like English.</p>
+<h3 id="m5-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Operator Overloading</span> What is operator overloading? List the special methods. Write a class Complex and a program to add N complex numbers.</span></h3>
+<p class="ans">Answer</p>
+<p><b>Operator overloading</b> gives the usual operators, such as <code>+</code> and <code>&lt;</code>, a meaning for objects of <b>our own class</b>. We define <b>special methods</b> whose names begin and end with two underscores. Python calls them when it meets the operator: <code>t1 + t2</code> is really <code>t1.__add__(t2)</code>.</p>
+<div class="tw"><table><thead><tr><th>Operator</th><th>Method</th><th>Operator</th><th>Method</th></tr></thead><tbody><tr><td><code>a + b</code></td><td><code>__add__</code></td><td><code>a == b</code></td><td><code>__eq__</code></td></tr><tr><td><code>a - b</code></td><td><code>__sub__</code></td><td><code>a &lt; b</code></td><td><code>__lt__</code></td></tr><tr><td><code>a * b</code></td><td><code>__mul__</code></td><td><code>a &gt; b</code></td><td><code>__gt__</code></td></tr><tr><td><code>2 * b</code> (left operand has no suitable method)</td><td><code>__rmul__</code></td><td><code>len(a)</code></td><td><code>__len__</code></td></tr><tr><td><code>a / b</code></td><td><code>__truediv__</code></td><td><code>str(a)</code>, <code>print(a)</code></td><td><code>__str__</code></td></tr></tbody></table></div>
+<h4>Program: the sum of N complex numbers</h4>
+<pre>class Complex:
+    def __init__(self, real=0, imag=0):
+        self.real = real
+        self.imag = imag
+
+    def __add__(self, other):
+        return Complex(self.real + other.real, self.imag + other.imag)
+
+    def __str__(self):
+        return "{0} {1} {2}i".format(self.real, "+" if self.imag &gt;= 0 else "-", abs(self.imag))
+
+n = int(input("How many complex numbers (N &gt;= 2)? "))
+total = Complex()
+for i in range(n):
+    r, im = input("Real and imaginary parts: ").split()
+    c = Complex(int(r), int(im))
+    print("   read", c)
+    total = total + c                       # calls __add__
+print("Sum =", total)</pre>
+<h4>Output</h4>
+<pre>How many complex numbers (N &gt;= 2)? 3
+Real and imaginary parts: 3 2
+   read 3 + 2i
+Real and imaginary parts: 1 -5
+   read 1 - 5i
+Real and imaginary parts: 4 6
+   read 4 + 6i
+Sum = 8 + 3i</pre>
+<p>Check: 3 + 1 + 4 = 8 and 2 − 5 + 6 = 3.</p>
+<h3 id="m5-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Inheritance</span> What is inheritance? Explain method overriding and <code>super()</code> with a program and a class diagram.</span></h3>
+<p class="ans">Answer</p>
+<p><b>Inheritance</b> is the ability to define a <b>new class that is a modified version of an existing class</b>. The existing class is the <b>parent (base, super) class</b>; the new class is the <b>child (derived, sub) class</b>. The child <b>inherits all the attributes and methods</b> of its parent, and may</p>
+<ul><li><b>add</b> new attributes and methods;</li><li><b>override</b> a method, by defining one with the same name.</li></ul>
+<p>The syntax is <code>class Child(Parent):</code>. The call <code>super().__init__(...)</code> runs the parent's initialiser. Inheritance expresses an <b>"is a"</b> relationship: a student is a person.</p>
+<figure><svg viewBox="0 0 493.3 157.5" role="img" aria-label="Student and Teacher inherit from Person" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M175.8 64.6L317.4 64.6L317.4 20.1L175.8 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="229.1" y="33.2" font-size="9" fill="#1d1d1f" font-weight="700">Person</text><text x="226.6" y="46.4" font-size="7.5" fill="#1d1d1f">name, age</text><text x="208.9" y="58.5" font-size="7.5" fill="#1d1d1f">greet( ), describe( )</text><path d="M64.6 135.4L216.3 135.4L216.3 92.9L64.6 92.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="98.2" y="105" font-size="9" fill="#1d1d1f" font-weight="700">Student(Person)</text><text x="115" y="117.2" font-size="7.5" fill="#1d1d1f">+ usn, marks</text><text x="78.7" y="129.3" font-size="7" fill="#1d1d1f">+ average( ), overrides describe( )</text><path d="M277 135.4L428.7 135.4L428.7 92.9L277 92.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="310.3" y="105" font-size="9" fill="#1d1d1f" font-weight="700">Teacher(Person)</text><text x="334.8" y="117.2" font-size="7.5" fill="#1d1d1f">+ subject</text><text x="316.3" y="129.3" font-size="7" fill="#1d1d1f">overrides describe( )</text><path d="M140.4 92.9L216.3 64.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M216.3 64.6L212.3 64.4L213.4 67.3Z" fill="#1f3a5f"/><path d="M352.8 92.9L277 64.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M277 64.6L279.9 67.3L281 64.4Z" fill="#1f3a5f"/><text x="327.6" y="44.3" font-size="7" fill="#1d1d1f">parent (base) class</text><text x="438.8" y="117.2" font-size="7" fill="#1d1d1f">children</text></svg><figcaption>Figure 16 Student and Teacher inherit from Person</figcaption></figure>
+<div class="bx tip"><p class="bt">Example (single inheritance with overriding)</p><p>File <code>people.py</code>:</p><pre>class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def greet(self):
+        return "Hello, I am " + self.name
+
+    def describe(self):
+        return "{0}, {1} years".format(self.name, self.age)
+
+class Student(Person):                      # Student inherits from Person
+    def __init__(self, name, age, usn, marks):
+        super().__init__(name, age)         # initialise the Person part
+        self.usn = usn
+        self.marks = marks
+
+    def average(self):                      # a new method
+        return sum(self.marks) / len(self.marks)
+
+    def describe(self):                     # overrides Person.describe
+        return super().describe() + ", USN " + self.usn
+
+class Teacher(Person):
+    def __init__(self, name, age, subject):
+        super().__init__(name, age)
+        self.subject = subject
+
+    def describe(self):
+        return super().describe() + ", teaches " + self.subject</pre><p>A program that uses it:</p><pre>from people import Person, Student, Teacher
+
+s = Student("Asha", 19, "1VT25CS001", [78, 85, 92])
+print(s.greet())                            # inherited from Person
+print(s.describe())                         # the overriding version
+print("Average:", s.average())
+print(isinstance(s, Student), isinstance(s, Person), issubclass(Teacher, Person))</pre><p><b>Output:</b></p><pre>Hello, I am Asha
+Asha, 19 years, USN 1VT25CS001
+Average: 85.0
+True True True</pre></div>
+<p><b>How a method is found:</b> Python looks first in the class of the object, then in its parent, then in the parent's parent. The first method found with that name is used.</p>
+<div class="tw"><table><thead><tr><th>Merits</th><th>Points to watch</th></tr></thead><tbody><tr><td>Code is reused without changing the parent</td><td>It may be hard to see where a method is defined</td></tr><tr><td>Follows the natural structure of many problems</td><td>A change in the parent affects every child</td></tr><tr><td>Common behaviour is written and tested once</td><td>Use it only for a real "is a" relationship</td></tr></tbody></table></div>
+<h3 id="m5-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Polymorphism</span> What is polymorphism? Explain it with a function that works on many types and with method overriding.</span></h3>
+<p class="ans">Answer</p>
+<p>A <b>polymorphic</b> function can operate on arguments of <b>more than one type</b>. If all the operations in the function body can be applied to a type, then the function can be applied to that type (<b>duck typing</b>). Many built-in operations are polymorphic: <code>+</code> adds numbers and joins strings; <code>len</code> works for strings, lists and dictionaries.</p>
+<div class="bx tip"><p class="bt">Example (one function, many types)</p><pre>class Point:
+    def __init__(self, x=0, y=0):
+        self.x, self.y = x, y
+    def __str__(self):
+        return "({0}, {1})".format(self.x, self.y)
+    def __add__(self, other):
+        return Point(self.x + other.x, self.y + other.y)
+    def __rmul__(self, k):
+        return Point(k * self.x, k * self.y)
+    def reverse(self):
+        self.x, self.y = self.y, self.x
+
+def mul_add(k, y, z):                   # needs only * and +
+    return k * y + z
+
+def front_and_back(front):              # needs only a reverse method
+    import copy
+    back = copy.copy(front)
+    back.reverse()
+    print(str(front) + str(back))
+
+print(mul_add(3, 2, 1))                 # numbers
+print(mul_add(2, "ab", "c"))            # strings
+print(mul_add(2, Point(3, 4), Point(5, 7)))
+front_and_back([1, 2, 3, 4])            # a list has a reverse method
+front_and_back(Point(3, 4))             # and so has our Point</pre><p><b>Output:</b></p><pre>7
+ababc
+(11, 15)
+[1, 2, 3, 4][4, 3, 2, 1]
+(3, 4)(4, 3)</pre><p>2 × (3, 4) + (5, 7) = <b>(11, 15)</b>.</p></div>
+<p><b>Polymorphism through inheritance:</b> suppose that the class <code>Person</code> (in <code>people.py</code>) has a method <code>describe</code>, and that its child classes <code>Student</code> and <code>Teacher</code> override it. The same call <code>p.describe()</code> runs a different method for each kind of object.</p>
+<pre>from people import Person, Student, Teacher
+
+group = [Person("Kiran", 40), Student("Asha", 19, "1VT25CS001", [78, 85, 92]),
+         Teacher("Meena", 35, "Python")]
+for p in group:
+    print(p.describe())</pre>
+<h4>Output</h4>
+<pre>Kiran, 40 years
+Asha, 19 years, USN 1VT25CS001
+Meena, 35 years, teaches Python</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>Operator overloading</th><th>Method overriding</th></tr></thead><tbody><tr><td>Meaning</td><td>An operator gets a meaning for our class</td><td>A child replaces a method of its parent</td></tr><tr><td>Needs inheritance?</td><td>No</td><td>Yes</td></tr><tr><td>Written as</td><td><code>__add__</code>, <code>__eq__</code>, ...</td><td>A method with the same name in the child class</td></tr></tbody></table></div>
+<h3 id="m5-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Exception Handling</span> What are exceptions? Explain try, except, else and finally. How is an exception raised? Write the function DivExp with an assertion for a &gt; 0 and an exception for b = 0.</span></h3>
+<p class="ans">Answer</p>
+<p>An <b>exception</b> is a <b>runtime error</b>. When it occurs, Python creates an <b>exception object</b>; if the program does not handle it, the program <b>stops</b> and prints a <b>traceback</b>. The last line of the traceback gives the type of the exception and a message.</p>
+<div class="tw"><table><thead><tr><th>Exception</th><th>Raised when</th><th>Example</th></tr></thead><tbody><tr><td><code>ZeroDivisionError</code></td><td>Division by zero</td><td><code>55 / 0</code></td></tr><tr><td><code>IndexError</code></td><td>An index is out of range</td><td><code>[1, 2][5]</code></td></tr><tr><td><code>KeyError</code></td><td>A key is not in the dictionary</td><td><code>{"a": 1}["b"]</code></td></tr><tr><td><code>ValueError</code></td><td>Right type, unsuitable value</td><td><code>int("abc")</code></td></tr><tr><td><code>TypeError</code></td><td>Wrong type of operand</td><td><code>"a" + 1</code></td></tr><tr><td><code>NameError</code></td><td>The name is not defined</td><td><code>print(xyz)</code></td></tr><tr><td><code>AttributeError</code></td><td>The object has no such attribute</td><td><code>(1, 2).append(3)</code></td></tr><tr><td><code>FileNotFoundError</code></td><td>The file does not exist</td><td><code>open("no.txt")</code></td></tr><tr><td><code>AssertionError</code></td><td>The condition of an <code>assert</code> is false</td><td><code>assert 1 &gt; 2</code></td></tr></tbody></table></div>
+<h4>Catching exceptions</h4>
+<p>To handle an exception, put the risky statements in a <b>try</b> block and the action to be taken in an <b>except</b> block.</p>
+<pre>try:
+    statements that may raise an exception
+except ValueError:
+    runs only if a ValueError occurred in the try block
+except (KeyError, IndexError) as e:
+    one block for several types; e is the exception object
+else:
+    runs only if there was no exception                  (optional)
+finally:
+    always runs, with or without an exception            (optional)</pre>
+<figure><svg viewBox="0 0 493.3 179.7" role="img" aria-label="Flow of a try statement" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M185.9 42.3L307.3 42.3L307.3 20.1L185.9 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="226.9" y="34.2" font-size="8" fill="#1d1d1f" font-weight="700">try block</text><path d="M216.3 42.3L125.3 64.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M125.3 64.6L129.2 65.2L128.5 62.2Z" fill="#1f3a5f"/><path d="M277 42.3L368 64.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M368 64.6L364.8 62.2L364.1 65.2Z" fill="#1f3a5f"/><text x="90.4" y="52.4" font-size="7" fill="#1d1d1f">exception raised</text><text x="355.6" y="52.4" font-size="7" fill="#1d1d1f">no exception</text><path d="M54.5 90.9L196.1 90.9L196.1 66.6L54.5 66.6Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="80.1" y="81.8" font-size="8" fill="#1d1d1f">matching except block</text><path d="M297.2 90.9L438.8 90.9L438.8 66.6L297.2 66.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="348.2" y="81.8" font-size="8" fill="#1d1d1f">else block</text><path d="M125.3 90.9L216.3 113.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M216.3 113.1L213.1 110.7L212.3 113.8Z" fill="#1f3a5f"/><path d="M368 90.9L277 113.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M277 113.1L280.9 113.8L280.2 110.7Z" fill="#1f3a5f"/><path d="M175.8 137.4L317.4 137.4L317.4 115.1L175.8 115.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="193.8" y="129.3" font-size="8" fill="#1d1d1f">finally block (always runs)</text><path d="M246.6 137.4L246.6 151.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M246.6 151.6L248.2 147.9L245.1 147.9Z" fill="#1f3a5f"/><text x="209.7" y="161.7" font-size="7.5" fill="#1d1d1f">rest of the program</text></svg><figcaption>Figure 17 Flow of a try statement</figcaption></figure>
+<p>If no <code>except</code> clause matches, the <code>finally</code> block runs and the exception is then passed on to the <b>caller</b> of the function, and so on up the <b>chain of calls</b>, until it is handled or the program stops.</p>
+<div class="bx tip"><p class="bt">Example 1 (ask again until the input is right)</p><pre>def read_divisor():
+    while True:
+        try:
+            n = int(input("Divide 100 by: "))
+            answer = 100 / n
+        except ValueError:
+            print("   Please type a whole number")
+        except ZeroDivisionError as e:
+            print("   Not possible:", e)
+        else:
+            return answer               # no exception occurred
+
+print("Answer =", read_divisor())</pre><p><b>Output:</b></p><pre>Divide 100 by: ten
+   Please type a whole number
+Divide 100 by: 0
+   Not possible: division by zero
+Divide 100 by: 8
+Answer = 12.5</pre></div>
+<h4>Raising our own exceptions</h4>
+<p>When a function finds a condition that it cannot handle, it can <b>raise</b> an exception itself. The statement is <code>raise ExceptionType("message")</code>. The function stops at once, and the caller may catch the exception.</p>
+<p><b>Exceptions of our own type</b> are classes that inherit from <code>Exception</code>, for example <code>class InsufficientBalance(Exception): pass</code>. They are raised and caught in the same way.</p>
+<p><b>The assert statement:</b> <code>assert condition, "message"</code> raises an <code>AssertionError</code> if the condition is false. It checks assumptions while a program is being developed.</p>
+<div class="bx tip"><p class="bt">Example 2 (Lab program 7: function DivExp)</p><p>DivExp takes a and b and returns c = a/b. It has an assertion for a &gt; 0 and raises an exception when b = 0.</p><pre>def DivExp(a, b):
+    assert a &gt; 0, "a must be greater than 0"
+    if b == 0:
+        raise ZeroDivisionError("b must not be 0")
+    return a / b
+
+for text in ("10 4", "-3 5", "7 0", "x 2"):
+    try:
+        a, b = [int(v) for v in text.split()]
+        print("a, b =", text, " c =", DivExp(a, b))
+    except AssertionError as e:
+        print("a, b =", text, " Assertion failed:", e)
+    except ZeroDivisionError as e:
+        print("a, b =", text, " Division error:", e)
+    except ValueError:
+        print("a, b =", text, " Not integers")</pre><p><b>Output:</b></p><pre>a, b = 10 4  c = 2.5
+a, b = -3 5  Assertion failed: a must be greater than 0
+a, b = 7 0  Division error: b must not be 0
+a, b = x 2  Not integers</pre><p>The pairs are written in the program here; in the laboratory read them with <code>input()</code>.</p></div>
+<div class="tw"><table><thead><tr><th>Point</th><th><code>raise</code></th><th><code>assert</code></th></tr></thead><tbody><tr><td>Purpose</td><td>Report a problem to the caller</td><td>Check an assumption while testing</td></tr><tr><td>Exception</td><td>Any type we choose</td><td>Always AssertionError</td></tr><tr><td>Can be switched off?</td><td>No</td><td>Yes, with the option <code>python -O</code></td></tr></tbody></table></div>
+<p><b>Good practice:</b> catch only the exceptions you expect, and name their types; keep the <code>try</code> block short; never use a bare <code>except:</code> that hides every error; put a clear message in each exception you raise.</p>

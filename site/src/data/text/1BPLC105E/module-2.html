@@ -1,0 +1,509 @@
+<h2 id="s1">2.1 Operators in C</h2>
+<p>An <b>operator</b> is a symbol that tells the computer to perform an operation on data. The data are called <b>operands</b>. An <b>expression</b> is a combination of operands and operators that gives one value.</p>
+<div class="tw"><table><thead><tr><th>Operators</th><th>Symbols</th><th>Example with a = 14, b = 4</th></tr></thead><tbody><tr><td>Arithmetic</td><td><code>+ - * / %</code></td><td><code>a / b</code> is 3, <code>a % b</code> is 2</td></tr><tr><td>Relational</td><td><code>&lt; &lt;= &gt; &gt;= == !=</code></td><td><code>a &gt; b</code> is 1 (true)</td></tr><tr><td>Logical</td><td><code>&amp;&amp; (and), || (or), ! (not)</code></td><td><code>a &gt; 10 &amp;&amp; b &gt; 10</code> is 0</td></tr><tr><td>Assignment</td><td><code>= += -= *= /= %=</code></td><td><code>a += b</code> means <code>a = a + b</code></td></tr><tr><td>Increment, decrement</td><td><code>++ --</code></td><td><code>a++</code> makes a = 15</td></tr><tr><td>Conditional</td><td><code>? :</code></td><td><code>a &gt; b ? a : b</code> is 14</td></tr></tbody></table></div>
+<ul><li><b>Arithmetic:</b> division of two integers gives an integer; the fraction is dropped. <code>%</code> gives the remainder and works only on integers.</li><li><b>Relational:</b> compares two values. The result is 1 for true and 0 for false.</li><li><b>Logical:</b> joins two or more conditions. <code>&amp;&amp;</code> is true only if both are true, <code>||</code> is true if at least one is true, and <code>!</code> changes true into false.</li><li><b>Assignment:</b> gives the value of the right side to the variable on the left. The short forms save writing the variable twice.</li><li><b>Increment and decrement:</b> <code>++</code> adds 1 and <code>--</code> subtracts 1. In <code>y = ++m</code> (prefix) m is changed first and then used. In <code>y = m++</code> (postfix) m is used first and then changed.</li><li><b>Conditional (ternary):</b> <code>exp1 ? exp2 : exp3</code>. If exp1 is true, the value is exp2, otherwise exp3.</li></ul>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a = 14, b = 4, m = 5, y;
+    printf("a / b = %d, a %% b = %d\n", a / b, a % b);
+    printf("a &gt; b gives %d, a == b gives %d\n", a &gt; b, a == b);
+    printf("(a &gt; 10 &amp;&amp; b &gt; 10) gives %d\n", a &gt; 10 &amp;&amp; b &gt; 10);
+    y = ++m;
+    printf("After y = ++m: y = %d, m = %d\n", y, m);
+    y = m++;
+    printf("After y = m++: y = %d, m = %d\n", y, m);
+    printf("Larger = %d\n", a &gt; b ? a : b);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>a / b = 3, a % b = 2
+a &gt; b gives 1, a == b gives 0
+(a &gt; 10 &amp;&amp; b &gt; 10) gives 0
+After y = ++m: y = 6, m = 6
+After y = m++: y = 6, m = 7
+Larger = 14</pre>
+<h3>2.1.1 Arithmetic operators</h3>
+<ul><li><b>Integer arithmetic:</b> both operands are integers, and the result is an integer. <code>17 / 5</code> is 3.</li><li><b>Real arithmetic:</b> both operands are real numbers. <code>17.0 / 5.0</code> is 3.4.</li><li><b>Mixed arithmetic:</b> one operand is real, so the result is real. <code>17 / 5.0</code> is 3.4.</li><li>The sign of the remainder is the sign of the <b>first</b> operand: <code>-17 % 5</code> is −2 and <code>17 % -5</code> is 2.</li><li><code>%</code> cannot be used with float or double.</li></ul>
+<div class="bx tip"><p class="bt">Example 1 (Change seconds into hours, minutes and seconds)</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int total, h, m, s;
+    printf("Enter the time in seconds: ");
+    scanf("%d", &amp;total);
+    h = total / 3600;             /* whole hours */
+    m = total % 3600 / 60;        /* whole minutes in the rest */
+    s = total % 60;               /* seconds left */
+    printf("%d h %d min %d s\n", h, m, s);
+    return 0;
+}</pre><p><b>Output</b></p><pre>Enter the time in seconds: 7384
+2 h 3 min 4 s</pre><p>Check: 2 × 3600 + 3 × 60 + 4 = 7200 + 180 + 4 = <b>7384</b>.</p></div>
+<h3>2.1.2 Relational and logical operators</h3>
+<p>The result of a relational or a logical expression is 1 (true) or 0 (false). C takes <b>every value except 0</b> as true.</p>
+<div class="tw"><table><thead><tr><th>a</th><th>b</th><th><code>a &amp;&amp; b</code></th><th><code>a || b</code></th><th><code>!a</code></th></tr></thead><tbody><tr><td>True</td><td>True</td><td>1</td><td>1</td><td>0</td></tr><tr><td>True</td><td>False</td><td>0</td><td>1</td><td>0</td></tr><tr><td>False</td><td>True</td><td>0</td><td>1</td><td>1</td></tr><tr><td>False</td><td>False</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p><b>Short-circuit evaluation:</b> the right side is looked at only when it is needed. In <code>b != 0 &amp;&amp; a / b &gt; 2</code>, if b is 0 the first part is false, so the division is not done and there is no error.</p>
+<p>A test such as 10 ≤ x ≤ 20 must be written as <code>x &gt;= 10 &amp;&amp; x &lt;= 20</code>.</p>
+<h3>2.1.3 Assignment, increment and decrement</h3>
+<div class="tw"><table><thead><tr><th>Short form</th><th>Same as</th><th>Result for x = 10</th></tr></thead><tbody><tr><td><code>x += 5;</code></td><td><code>x = x + 5;</code></td><td>15</td></tr><tr><td><code>x -= 5;</code></td><td><code>x = x - 5;</code></td><td>5</td></tr><tr><td><code>x *= 3;</code></td><td><code>x = x * 3;</code></td><td>30</td></tr><tr><td><code>x /= 4;</code></td><td><code>x = x / 4;</code></td><td>2</td></tr><tr><td><code>x %= 4;</code></td><td><code>x = x % 4;</code></td><td>2</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Statement, with m = 5</th><th>y</th><th>m after it</th><th>Kind</th></tr></thead><tbody><tr><td><code>y = ++m;</code></td><td>6</td><td>6</td><td>Prefix: change, then use</td></tr><tr><td><code>y = m++;</code></td><td>5</td><td>6</td><td>Postfix: use, then change</td></tr><tr><td><code>y = --m;</code></td><td>4</td><td>4</td><td>Prefix</td></tr><tr><td><code>y = m--;</code></td><td>5</td><td>4</td><td>Postfix</td></tr></tbody></table></div>
+<p>Do not use <code>++</code> or <code>--</code> twice on the same variable in one expression, as in <code>y = m++ + ++m;</code>. The language does not fix its value.</p>
+<h2 id="s2">2.2 Precedence of Operators</h2>
+<p>When an expression has more than one operator, <b>precedence</b> decides which operator is applied first. When two operators have the same precedence, <b>associativity</b> (left to right or right to left) decides the order.</p>
+<div class="tw"><table><thead><tr><th>Rank</th><th>Operators</th><th>Associativity</th></tr></thead><tbody><tr><td>1</td><td><code>( )</code>, <code>[ ]</code></td><td>Left to right</td></tr><tr><td>2</td><td><code>++</code>, <code>--</code>, <code>!</code>, unary <code>-</code></td><td>Right to left</td></tr><tr><td>3</td><td><code>*</code>, <code>/</code>, <code>%</code></td><td>Left to right</td></tr><tr><td>4</td><td><code>+</code>, <code>-</code></td><td>Left to right</td></tr><tr><td>5</td><td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td><td>Left to right</td></tr><tr><td>6</td><td><code>==</code>, <code>!=</code></td><td>Left to right</td></tr><tr><td>7</td><td><code>&amp;&amp;</code></td><td>Left to right</td></tr><tr><td>8</td><td><code>||</code></td><td>Left to right</td></tr><tr><td>9</td><td><code>? :</code></td><td>Right to left</td></tr><tr><td>10</td><td><code>=</code>, <code>+=</code>, <code>-=</code> and others</td><td>Right to left</td></tr></tbody></table></div>
+<p>An arithmetic expression without brackets is evaluated in <b>two passes</b> from left to right: first <code>*</code>, <code>/</code> and <code>%</code>, then <code>+</code> and <code>−</code>. Brackets are evaluated first, beginning with the innermost pair.</p>
+<p><b>Evaluation of x</b></p>
+<p>x = 20 − 24/3 + 5 × 2 − 1</p>
+<ul><li>First pass: 24/3 = 8, so x = 20 − 8 + 5 × 2 − 1</li><li>5 × 2 = 10, so x = 20 − 8 + 10 − 1</li><li>Second pass: 20 − 8 = 12, 12 + 10 = 22, 22 − 1 = 21</li></ul>
+<p><b>x = 21</b></p>
+<p><b>Evaluation of y</b></p>
+<p>y = 20 − 24/(3 + 5) × (2 − 1)</p>
+<ul><li>Brackets: 3 + 5 = 8 and 2 − 1 = 1, so y = 20 − 24/8 × 1</li><li>24/8 = 3, and 3 × 1 = 3, so y = 20 − 3</li></ul>
+<p><b>y = 17</b></p>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a = 20, b = 24, c = 5, x, y;
+    x = a - b / 3 + c * 2 - 1;
+    y = a - b / (3 + c) * (2 - 1);
+    printf("x = %d, y = %d\n", x, y);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>x = 21, y = 17</pre>
+<h3>2.2.1 Type conversion in expressions</h3>
+<p>When an operator has operands of different types, the compiler changes the lower type into the higher type. This is <b>implicit</b> conversion. The order is char, int, float, double.</p>
+<p>The programmer can also ask for a change of type. This is <b>explicit</b> conversion, or a <b>cast</b>: <code>(type) expression</code>.</p>
+<div class="tw"><table><thead><tr><th>Expression</th><th>Value</th><th>Reason</th></tr></thead><tbody><tr><td><code>7 / 2</code></td><td>3</td><td>Integer division</td></tr><tr><td><code>7 / 2.0</code></td><td>3.5</td><td>7 is changed into 7.0</td></tr><tr><td><code>(float)7 / 2</code></td><td>3.5</td><td>The cast is done before the division</td></tr><tr><td><code>(float)(7 / 2)</code></td><td>3.0</td><td>The division is done first</td></tr><tr><td><code>7 / 2 * 2</code></td><td>6</td><td>From left to right: 3 × 2</td></tr><tr><td><code>(int)7.8 + 1</code></td><td>8</td><td>7.8 becomes 7</td></tr></tbody></table></div>
+<p><b>Algebraic expressions in C</b></p>
+<div class="tw"><table><thead><tr><th>Algebra</th><th>In C</th></tr></thead><tbody><tr><td>ab/c</td><td><code>a * b / c</code></td></tr><tr><td>(a + b)(a − b)</td><td><code>(a + b) * (a - b)</code></td></tr><tr><td>3x² + 2x + 1</td><td><code>3 * x * x + 2 * x + 1</code></td></tr><tr><td>(x + y)/(x − y)</td><td><code>(x + y) / (x - y)</code></td></tr><tr><td>√(b² − 4ac)</td><td><code>sqrt(b * b - 4 * a * c)</code></td></tr><tr><td>xⁿ</td><td><code>pow(x, n)</code></td></tr></tbody></table></div>
+<p>The functions <code>sqrt</code>, <code>pow</code>, <code>fabs</code>, <code>sin</code>, <code>cos</code>, <code>exp</code> and <code>log</code> need the header file <code>math.h</code>.</p>
+<h2 id="s3">2.3 Decision Making with the if Statement</h2>
+<p>Decision-making statements change the order of execution, depending on a condition.</p>
+<figure><svg viewBox="0 0 493.3 328" role="img" aria-label="Flowcharts of the four forms of the if statement" font-family="Verdana,DejaVu Sans,sans-serif"><text x="123.4" y="24.4" font-size="7.6" fill="#1d1d1f" font-weight="700">Simple if</text><path d="M124.7 31.4L124.7 41" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M124.7 41L126.3 37.3L123.2 37.3Z" fill="#1f3a5f"/><path d="M90.8 55.8L124.7 69.7L158.7 55.8L124.7 41.9Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="114.6" y="58.1" font-size="7.2" fill="#1d1d1f">test ?</text><path d="M124.7 69.7L124.7 86.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M124.7 86.3L126.3 82.6L123.2 82.6Z" fill="#1f3a5f"/><text x="105.8" y="79.3" font-size="6.8" fill="#1d1d1f">True</text><path d="M90.8 103.3L158.7 103.3L158.7 86.7L90.8 86.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="95.3" y="97.3" font-size="7.2" fill="#1d1d1f">statement-block</text><path d="M124.7 103.3L124.7 126.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M124.7 126.3L126.3 122.7L123.2 122.7Z" fill="#1f3a5f"/><path d="M158.7 55.8L187.4 55.8L187.4 114.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M187.4 114.1L125.6 114.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M125.6 114.1L129.3 115.7L129.3 112.6Z" fill="#1f3a5f"/><text x="162.2" y="52.3" font-size="6.8" fill="#1d1d1f">False</text><path d="M90.8 143.3L158.7 143.3L158.7 126.8L90.8 126.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="102.6" y="137.3" font-size="7.2" fill="#1d1d1f">statement-x</text><text x="320.4" y="24.4" font-size="7.6" fill="#1d1d1f" font-weight="700">if-else</text><path d="M333.7 31.4L333.7 41" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M333.7 41L335.3 37.3L332.2 37.3Z" fill="#1f3a5f"/><path d="M299.8 55.8L333.7 69.7L367.7 55.8L333.7 41.9Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="323.6" y="58.1" font-size="7.2" fill="#1d1d1f">test ?</text><path d="M299.8 55.8L285 55.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M285 55.8L285 86.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M285 86.3L286.5 82.6L283.4 82.6Z" fill="#1f3a5f"/><text x="283.4" y="51.4" font-size="6.8" fill="#1d1d1f">True</text><path d="M367.7 55.8L382.5 55.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M382.5 55.8L382.5 86.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M382.5 86.3L384 82.6L380.9 82.6Z" fill="#1f3a5f"/><text x="368.6" y="51.4" font-size="6.8" fill="#1d1d1f">False</text><path d="M252.7 103.3L317.2 103.3L317.2 86.7L252.7 86.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="266.5" y="97.3" font-size="7.2" fill="#1d1d1f">true-block</text><path d="M350.3 103.3L414.7 103.3L414.7 86.7L350.3 86.7Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="363" y="97.3" font-size="7.2" fill="#1d1d1f">false-block</text><path d="M285 103.3L285 114.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M382.5 103.3L382.5 114.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M285 114.1L382.5 114.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M333.7 114.1L333.7 126.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M333.7 126.3L335.3 122.7L332.2 122.7Z" fill="#1f3a5f"/><path d="M299.8 143.3L367.7 143.3L367.7 126.8L299.8 126.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="311.6" y="137.3" font-size="7.2" fill="#1d1d1f">statement-x</text><text x="110.9" y="169" font-size="7.6" fill="#1d1d1f" font-weight="700">Nested if-else</text><path d="M159.6 176L159.6 185.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M159.6 185.6L161.1 181.9L158 181.9Z" fill="#1f3a5f"/><path d="M130.8 199.5L159.6 212.5L188.3 199.5L159.6 186.4Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="145.9" y="201.8" font-size="7.2" fill="#1d1d1f">test 1 ?</text><path d="M130.8 199.5L100.3 199.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M100.3 199.5L100.3 215.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M100.3 215.2L101.9 211.5L98.8 211.5Z" fill="#1f3a5f"/><text x="112.8" y="195.1" font-size="6.8" fill="#1d1d1f">True</text><path d="M188.3 199.5L213.5 199.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M213.5 199.5L213.5 254.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M213.5 254.3L215.1 250.7L212 250.7Z" fill="#1f3a5f"/><text x="190" y="195.1" font-size="6.8" fill="#1d1d1f">False</text><path d="M72.5 228.2L100.3 241.3L128.2 228.2L100.3 215.2Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="86.7" y="230.5" font-size="7.2" fill="#1d1d1f">test 2 ?</text><path d="M72.5 228.2L63.8 228.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M63.8 228.2L63.8 254.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M63.8 254.3L65.3 250.7L62.2 250.7Z" fill="#1f3a5f"/><text x="57" y="223" font-size="6.8" fill="#1d1d1f">True</text><path d="M128.2 228.2L140.4 228.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M140.4 228.2L140.4 254.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M140.4 254.3L142 250.7L138.8 250.7Z" fill="#1f3a5f"/><text x="129.9" y="223.9" font-size="6.8" fill="#1d1d1f">False</text><path d="M47.2 271.3L97.7 271.3L97.7 254.8L47.2 254.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="51.4" y="265.1" font-size="6.8" fill="#1d1d1f">statement-1</text><path d="M115.1 271.3L165.7 271.3L165.7 254.8L115.1 254.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="119.3" y="265.1" font-size="6.8" fill="#1d1d1f">statement-2</text><path d="M181.3 271.3L231.8 271.3L231.8 254.8L181.3 254.8Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="185.5" y="265.1" font-size="6.8" fill="#1d1d1f">statement-3</text><path d="M72.5 271.3L72.5 280.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M140.4 271.3L140.4 280.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M206.6 271.3L206.6 280.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M72.5 280.5L206.6 280.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M140.4 280.5L140.4 290.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M140.4 290.9L142 287.2L138.8 287.2Z" fill="#1f3a5f"/><path d="M109.9 307.9L170.9 307.9L170.9 291.4L109.9 291.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="118.3" y="301.9" font-size="7.2" fill="#1d1d1f">statement-x</text><text x="328.2" y="169" font-size="7.6" fill="#1d1d1f" font-weight="700">else-if ladder</text><path d="M309.3 176L309.3 185.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M309.3 185.6L310.9 181.9L307.8 181.9Z" fill="#1f3a5f"/><path d="M272.8 198.6L309.3 210.8L345.9 198.6L309.3 186.4Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="287.4" y="200.7" font-size="6.8" fill="#1d1d1f">condition 1 ?</text><path d="M345.9 198.6L366.8 198.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M366.8 198.6L363.1 197.1L363.1 200.2Z" fill="#1f3a5f"/><text x="346.8" y="195.1" font-size="6.8" fill="#1d1d1f">True</text><path d="M366.8 206.5L419.1 206.5L419.1 190.8L366.8 190.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="371.9" y="200.7" font-size="6.8" fill="#1d1d1f">statement-1</text><path d="M419.1 198.6L427.8 198.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M309.3 210.8L309.3 222.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M309.3 222.1L310.9 218.4L307.8 218.4Z" fill="#1f3a5f"/><text x="288.4" y="217.8" font-size="6.8" fill="#1d1d1f">False</text><path d="M272.8 234.3L309.3 246.5L345.9 234.3L309.3 222.1Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="287.4" y="236.4" font-size="6.8" fill="#1d1d1f">condition 2 ?</text><path d="M345.9 234.3L366.8 234.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M366.8 234.3L363.1 232.8L363.1 235.9Z" fill="#1f3a5f"/><text x="346.8" y="230.8" font-size="6.8" fill="#1d1d1f">True</text><path d="M366.8 242.2L419.1 242.2L419.1 226.5L366.8 226.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="371.9" y="236.4" font-size="6.8" fill="#1d1d1f">statement-2</text><path d="M419.1 234.3L427.8 234.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M309.3 246.5L309.3 257.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M309.3 257.8L310.9 254.1L307.8 254.1Z" fill="#1f3a5f"/><text x="288.4" y="253.5" font-size="6.8" fill="#1d1d1f">False</text><path d="M274.5 273.5L344.2 273.5L344.2 257.8L274.5 257.8Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="278.6" y="267.8" font-size="6.8" fill="#1d1d1f">default-statement</text><path d="M309.3 273.5L309.3 290.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M309.3 290.9L310.9 287.2L307.8 287.2Z" fill="#1f3a5f"/><path d="M278.9 307.9L339.8 307.9L339.8 291.4L278.9 291.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="287.2" y="301.9" font-size="7.2" fill="#1d1d1f">statement-x</text><path d="M427.8 198.6L427.8 282.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M427.8 282.2L310.2 282.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M310.2 282.2L313.9 283.8L313.9 280.7Z" fill="#1f3a5f"/></svg><figcaption>Figure 2.1 Flowcharts of the four forms of the if statement</figcaption></figure>
+<p><b>1. Simple if</b></p>
+<pre>if (test expression)
+{
+    statement-block;
+}
+statement-x;</pre>
+<p>The block is executed only if the test is true. Then control goes to statement-x.</p>
+<p><b>2. if-else</b></p>
+<pre>if (test expression)
+    true-block;
+else
+    false-block;</pre>
+<p>Exactly one of the two blocks is executed.</p>
+<p><b>3. Nested if-else</b></p>
+<p>One if-else is written inside another. The inner test is made only when the outer test has been decided. An <code>else</code> always belongs to the nearest <code>if</code> that has no <code>else</code>.</p>
+<pre>if (test 1)
+{
+    if (test 2)
+        statement-1;
+    else
+        statement-2;
+}
+else
+    statement-3;</pre>
+<p><b>4. else-if ladder</b></p>
+<p>It chooses one out of many blocks. The conditions are tested from the top. As soon as one is true, its statement is executed and the rest of the ladder is skipped. The last <code>else</code> is the default.</p>
+<pre>if (condition 1)
+    statement-1;
+else if (condition 2)
+    statement-2;
+else
+    default-statement;</pre>
+<p><b>Lab program 5: senior citizen (60 years and above)</b></p>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int age;
+    char gender;
+    printf("Enter age and gender (M/F): ");
+    scanf("%d %c", &amp;age, &amp;gender);
+    if (age &gt;= 60)
+    {
+        if (gender == 'M' || gender == 'm')
+            printf("Senior citizen (male)\n");
+        else
+            printf("Senior citizen (female)\n");
+    }
+    else
+        printf("Not a senior citizen\n");
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter age and gender (M/F): 64 F
+Senior citizen (female)</pre>
+<p>Check: 64 ≥ 60 is true, and the gender is not M, so the else part of the inner if is executed.</p>
+<div class="bx tip"><p class="bt">Example 2 (Leap year)</p><p>A year is a leap year if it can be divided by 4 but not by 100, or if it can be divided by 400.</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int year;
+    printf("Enter the year: ");
+    scanf("%d", &amp;year);
+    if ((year % 4 == 0 &amp;&amp; year % 100 != 0) || year % 400 == 0)
+        printf("%d is a leap year\n", year);
+    else
+        printf("%d is not a leap year\n", year);
+    return 0;
+}</pre><p><b>Output</b></p><pre>Enter the year: 2028
+2028 is a leap year</pre><p>2000 is a leap year, because it can be divided by 400. 2100 is not, because it can be divided by 100 but not by 400.</p></div>
+<div class="bx tip"><p class="bt">Example 3 (Electricity bill with an else-if ladder)</p><p>The first 100 units cost Rs 4 each, the next 100 cost Rs 6 each, and the units above 200 cost Rs 8 each.</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int units;
+    float bill;
+    printf("Units used: ");
+    scanf("%d", &amp;units);
+    if (units &lt;= 100)
+        bill = units * 4.0;
+    else if (units &lt;= 200)
+        bill = 400 + (units - 100) * 6.0;
+    else
+        bill = 1000 + (units - 200) * 8.0;
+    printf("Bill = Rs %.2f\n", bill);
+    return 0;
+}</pre><p><b>Output</b></p><pre>Units used: 230
+Bill = Rs 1240.00</pre><p>Check: 100 × 4 + 100 × 6 + 30 × 8 = 400 + 600 + 240 = <b>1240</b>.</p></div>
+<h2 id="s4">2.4 Roots of a Quadratic Equation</h2>
+<p>The roots depend on the <b>discriminant</b> d = b² − 4ac:</p>
+<div class="tw"><table><thead><tr><th>Value of d</th><th>Nature of the roots</th><th>Roots</th></tr></thead><tbody><tr><td>d &gt; 0</td><td>Real and different</td><td>(−b + √d)/2a and (−b − √d)/2a</td></tr><tr><td>d = 0</td><td>Real and equal</td><td>−b/2a</td></tr><tr><td>d &lt; 0</td><td>Complex</td><td>−b/2a ± i√(−d)/2a</td></tr></tbody></table></div>
+<p><b>Algorithm</b></p>
+<ol><li>Start. Read a, b and c.</li><li>If a = 0, print "Not a quadratic equation" and stop.</li><li>Find d = b² − 4ac.</li><li>If d &gt; 0, find and print the two different roots.</li><li>Else if d = 0, find and print the equal roots.</li><li>Else find the real part and the imaginary part, and print the complex roots.</li><li>Stop.</li></ol>
+<p><b>Lab program 2: roots of a quadratic equation</b></p>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main()
+{
+    float a, b, c, d, r1, r2;
+    printf("Enter a, b and c: ");
+    scanf("%f %f %f", &amp;a, &amp;b, &amp;c);
+    if (a == 0)
+    {
+        printf("Not a quadratic equation\n");
+        return 0;
+    }
+    d = b * b - 4 * a * c;
+    if (d &gt; 0)
+    {
+        r1 = (-b + sqrt(d)) / (2 * a);
+        r2 = (-b - sqrt(d)) / (2 * a);
+        printf("Real and different: %.2f and %.2f\n", r1, r2);
+    }
+    else if (d == 0)
+        printf("Real and equal: %.2f\n", -b / (2 * a));
+    else
+    {
+        r1 = -b / (2 * a);
+        r2 = sqrt(-d) / (2 * a);
+        printf("Complex: %.2f + i%.2f and %.2f - i%.2f\n", r1, r2, r1, r2);
+    }
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter a, b and c: 1 -5 6
+Real and different: 3.00 and 2.00</pre>
+<p>Check: d = 25 − 24 = 1, so the roots are (5 + 1)/2 = <b>3</b> and (5 − 1)/2 = <b>2</b>.</p>
+<p>For the input 1 2 1 the output is <code>Real and equal: -1.00</code>. For 1 2 5 it is <code>Complex: -1.00 + i2.00 and -1.00 - i2.00</code>.</p>
+<h2 id="s5">2.5 The switch Statement</h2>
+<p>The <b>switch</b> statement is a multiway decision statement. It compares the value of an expression with a list of <b>case</b> values and executes the matching block.</p>
+<pre>switch (expression)
+{
+    case value-1: block-1; break;
+    case value-2: block-2; break;
+    ...
+    default:      default-block; break;
+}
+statement-x;</pre>
+<figure><svg viewBox="0 0 493.3 176.7" role="img" aria-label="Flow of control in a switch statement" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M185.9 40.3L307.3 40.3L307.3 20.1L185.9 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="205.1" y="32.9" font-size="7.4" fill="#1d1d1f" font-weight="700">switch (expression)</text><path d="M246.6 40.3L246.6 54.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M105 54.5L388.2 54.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M105 54.5L105 82.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M105 82.8L106.6 79.1L103.5 79.1Z" fill="#1f3a5f"/><text x="109.1" y="70.6" font-size="6.8" fill="#1d1d1f">= value-1</text><path d="M58.5 103L151.6 103L151.6 82.8L58.5 82.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="91.7" y="95.5" font-size="7.2" fill="#1d1d1f">block-1</text><path d="M105 103L105 121.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="109.1" y="114.1" font-size="6.8" fill="#1d1d1f" font-style="italic">break</text><path d="M246.6 54.5L246.6 82.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M246.6 82.8L248.2 79.1L245.1 79.1Z" fill="#1f3a5f"/><text x="250.7" y="70.6" font-size="6.8" fill="#1d1d1f">= value-2</text><path d="M200.1 103L293.2 103L293.2 82.8L200.1 82.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="233.3" y="95.5" font-size="7.2" fill="#1d1d1f">block-2</text><path d="M246.6 103L246.6 121.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="250.7" y="114.1" font-size="6.8" fill="#1d1d1f" font-style="italic">break</text><path d="M388.2 54.5L388.2 82.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M388.2 82.8L389.8 79.1L386.7 79.1Z" fill="#1f3a5f"/><text x="392.3" y="70.6" font-size="6.8" fill="#1d1d1f">no match</text><path d="M341.7 103L434.8 103L434.8 82.8L341.7 82.8Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="364.7" y="95.5" font-size="7.2" fill="#1d1d1f">default-block</text><path d="M388.2 103L388.2 121.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="392.3" y="114.1" font-size="6.8" fill="#1d1d1f" font-style="italic">break</text><path d="M105 121.2L388.2 121.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M246.6 121.2L246.6 135.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M246.6 135.4L248.2 131.7L245.1 131.7Z" fill="#1f3a5f"/><path d="M200.1 155.6L293.2 155.6L293.2 135.4L200.1 135.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="224.5" y="148.1" font-size="7.2" fill="#1d1d1f">statement-x</text></svg><figcaption>Figure 2.2 Flow of control in a switch statement</figcaption></figure>
+<p><b>Rules</b></p>
+<ul><li>The expression must be an <b>integer or character</b>.</li><li>Case values must be constants, and no two of them may be the same.</li><li>Each case label ends with a colon.</li><li><b>break</b> takes control out of the switch. Without it, the blocks of the following cases are also executed (fall-through).</li><li><b>default</b> is optional. It is executed when no case matches.</li></ul>
+<p><b>Program: simple calculator</b></p>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    float a, b;
+    char op;
+    printf("Enter an expression (such as 6 * 7): ");
+    scanf("%f %c %f", &amp;a, &amp;op, &amp;b);
+    switch (op)
+    {
+        case '+': printf("Result = %.2f\n", a + b); break;
+        case '-': printf("Result = %.2f\n", a - b); break;
+        case '*': printf("Result = %.2f\n", a * b); break;
+        case '/': if (b == 0)
+                      printf("Division by zero\n");
+                  else
+                      printf("Result = %.2f\n", a / b);
+                  break;
+        default:  printf("Invalid operator\n");
+    }
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter an expression (such as 6 * 7): 15 / 4
+Result = 3.75</pre>
+<div class="bx tip"><p class="bt">Example 4 (Many cases with the same block)</p><p>Several case labels can share one block. This is a good use of fall-through.</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    char ch;
+    printf("Enter a letter: ");
+    scanf("%c", &amp;ch);
+    switch (ch)
+    {
+        case 'a': case 'A':
+        case 'e': case 'E':
+        case 'i': case 'I':
+        case 'o': case 'O':
+        case 'u': case 'U':
+            printf("%c is a vowel\n", ch);
+            break;
+        default:
+            printf("%c is not a vowel\n", ch);
+    }
+    return 0;
+}</pre><p><b>Output</b></p><pre>Enter a letter: e
+e is a vowel</pre></div>
+<div class="tw"><table><thead><tr><th>Point</th><th>else-if ladder</th><th>switch</th></tr></thead><tbody><tr><td>Tests</td><td>Any condition: <code>x &gt; 10 &amp;&amp; y &lt; 5</code></td><td>Only equality with constants</td></tr><tr><td>Type</td><td>Any type</td><td>Integer or character only</td></tr><tr><td>Order</td><td>Conditions are tested one by one</td><td>Control jumps to the matching case</td></tr><tr><td>break</td><td>Not needed</td><td>Needed after each block</td></tr><tr><td>Best use</td><td>Ranges of values</td><td>Menus and codes</td></tr></tbody></table></div>
+<h2 id="s6">2.6 The ?: Operator</h2>
+<p>The conditional operator is a short form of a two-way decision.</p>
+<pre>if (a &gt; b)
+    large = a;
+else
+    large = b;
+
+large = (a &gt; b) ? a : b;       /* the same in one line */</pre>
+<div class="bx tip"><p class="bt">Example 5 (Largest of three numbers with the ?: operator)</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a, b, c, large;
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &amp;a, &amp;b, &amp;c);
+    large = (a &gt; b) ? a : b;
+    large = (c &gt; large) ? c : large;
+    printf("Largest = %d\n", large);
+    return 0;
+}</pre><p><b>Output</b></p><pre>Enter three numbers: 23 57 41
+Largest = 57</pre></div>
+<h2 id="s7">2.7 Loops: while, do-while and for</h2>
+<p>A <b>loop</b> executes a group of statements again and again until a condition becomes false. Every loop needs the initial value of the control variable, a test, and an update of the control variable.</p>
+<figure><svg viewBox="0 0 493.3 212.1" role="img" aria-label="Flowcharts of the three loops" font-family="Verdana,DejaVu Sans,sans-serif"><text x="72.6" y="26.1" font-size="8" fill="#1d1d1f" font-weight="700">while</text><path d="M46.4 55.5L123.2 55.5L123.2 37.3L46.4 37.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="63.1" y="49" font-size="7.2" fill="#1d1d1f">initialization</text><path d="M84.8 55.5L84.8 79.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M84.8 79.7L86.4 76.1L83.2 76.1Z" fill="#1f3a5f"/><path d="M46.4 95.9L84.8 112.1L123.2 95.9L84.8 79.7Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="74.7" y="98.6" font-size="7.2" fill="#1d1d1f">test ?</text><path d="M84.8 112.1L84.8 131.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M84.8 131.3L86.4 127.6L83.2 127.6Z" fill="#1f3a5f"/><text x="88.8" y="124.3" font-size="6.8" fill="#1d1d1f">True</text><path d="M46.4 151.6L123.2 151.6L123.2 131.3L46.4 131.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="68.1" y="139.7" font-size="7.2" fill="#1d1d1f">body and</text><text x="72.3" y="148.4" font-size="7.2" fill="#1d1d1f">update</text><path d="M46.4 141.4L32.2 141.4L32.2 67.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M32.2 67.6L83.8 67.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M83.8 67.6L80.1 66.1L80.1 69.2Z" fill="#1f3a5f"/><path d="M123.2 95.9L139.4 95.9L139.4 181.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M139.4 181.9L124.3 181.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M124.3 181.9L127.9 183.5L127.9 180.3Z" fill="#1f3a5f"/><text x="125.3" y="90.9" font-size="6.8" fill="#1d1d1f">False</text><path d="M46.4 191L123.2 191L123.2 172.8L46.4 172.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="57.2" y="184.5" font-size="7.2" fill="#1d1d1f">next statement</text><text x="223" y="26.1" font-size="8" fill="#1d1d1f" font-weight="700">do-while</text><path d="M204.2 55.5L281 55.5L281 37.3L204.2 37.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="220.9" y="49" font-size="7.2" fill="#1d1d1f">initialization</text><path d="M242.6 55.5L242.6 79.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M242.6 79.7L244.1 76.1L241 76.1Z" fill="#1f3a5f"/><path d="M204.2 102L281 102L281 79.7L204.2 79.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="225.8" y="89.2" font-size="7.2" fill="#1d1d1f">body and</text><text x="230.1" y="97.9" font-size="7.2" fill="#1d1d1f">update</text><path d="M242.6 102L242.6 118.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M242.6 118.2L244.1 114.5L241 114.5Z" fill="#1f3a5f"/><path d="M204.2 134.4L242.6 150.5L281 134.4L242.6 118.2Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="232.5" y="137" font-size="7.2" fill="#1d1d1f">test ?</text><path d="M204.2 134.4L190 134.4L190 67.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M190 67.6L241.6 67.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M241.6 67.6L237.9 66.1L237.9 69.2Z" fill="#1f3a5f"/><text x="171.5" y="123.2" font-size="6.8" fill="#1d1d1f">True</text><path d="M242.6 150.5L242.6 172.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M242.6 172.3L244.1 168.6L241 168.6Z" fill="#1f3a5f"/><text x="246.6" y="162.7" font-size="6.8" fill="#1d1d1f">False</text><path d="M204.2 191L281 191L281 172.8L204.2 172.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="215" y="184.5" font-size="7.2" fill="#1d1d1f">next statement</text><text x="391.9" y="26.1" font-size="8" fill="#1d1d1f" font-weight="700">for</text><path d="M359.9 55.5L436.8 55.5L436.8 37.3L359.9 37.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="376.6" y="49" font-size="7.2" fill="#1d1d1f">initialization</text><path d="M398.4 55.5L398.4 73.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M398.4 73.7L399.9 70L396.8 70Z" fill="#1f3a5f"/><path d="M359.9 88.8L398.4 104L436.8 88.8L398.4 73.7Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="388.3" y="91.5" font-size="7.2" fill="#1d1d1f">test ?</text><path d="M398.4 104L398.4 118.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M398.4 118.2L399.9 114.5L396.8 114.5Z" fill="#1f3a5f"/><text x="402.4" y="114.1" font-size="6.8" fill="#1d1d1f">True</text><path d="M359.9 135.9L436.8 135.9L436.8 118.7L359.9 118.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="389.6" y="129.9" font-size="7.2" fill="#1d1d1f">body</text><path d="M398.4 135.9L398.4 145" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M398.4 145L399.9 141.3L396.8 141.3Z" fill="#1f3a5f"/><path d="M359.9 162.2L436.8 162.2L436.8 145L359.9 145Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="380.2" y="156.2" font-size="7.2" fill="#1d1d1f">increment</text><path d="M359.9 153.6L345.8 153.6L345.8 64.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M345.8 64.6L397.3 64.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M397.3 64.6L393.7 63L393.7 66.1Z" fill="#1f3a5f"/><path d="M436.8 88.8L455 88.8L455 181.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M455 181.9L437.8 181.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M437.8 181.9L441.5 183.5L441.5 180.3Z" fill="#1f3a5f"/><text x="438.8" y="83.8" font-size="6.8" fill="#1d1d1f">False</text><path d="M359.9 191L436.8 191L436.8 172.8L359.9 172.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="370.8" y="184.5" font-size="7.2" fill="#1d1d1f">next statement</text></svg><figcaption>Figure 2.3 Flowcharts of the three loops</figcaption></figure>
+<p><b>1. while (entry-controlled)</b></p>
+<pre>initialization;
+while (test condition)
+{
+    body of the loop;       /* includes the update */
+}</pre>
+<p>The test is made <b>before</b> the body. If it is false at the start, the body is not executed at all.</p>
+<p><b>2. do-while (exit-controlled)</b></p>
+<pre>initialization;
+do
+{
+    body of the loop;
+} while (test condition);</pre>
+<p>The test is made <b>after</b> the body, so the body is executed <b>at least once</b>. Note the semicolon after the condition.</p>
+<p><b>3. for (entry-controlled)</b></p>
+<pre>for (initialization; test condition; increment)
+{
+    body of the loop;
+}</pre>
+<p>All three parts are in one line. It is used when the number of repetitions is known.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>while</th><th>do-while</th><th>for</th></tr></thead><tbody><tr><td>Test</td><td>Before the body</td><td>After the body</td><td>Before the body</td></tr><tr><td>Least number of executions</td><td>0</td><td>1</td><td>0</td></tr><tr><td>Use</td><td>Repetitions not known</td><td>Body needed at least once (menus)</td><td>Repetitions known</td></tr></tbody></table></div>
+<p><b>Lab program 12: sum of the digits</b></p>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n, digit, sum = 0;
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+    while (n &gt; 0)
+    {
+        digit = n % 10;          /* last digit */
+        sum = sum + digit;
+        n = n / 10;              /* remove the last digit */
+    }
+    printf("Sum of the digits = %d\n", sum);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter a number: 4725
+Sum of the digits = 18</pre>
+<p>Check: 5 + 2 + 7 + 4 = <b>18</b>.</p>
+<p><b>Trace for n = 4725</b></p>
+<div class="tw"><table><thead><tr><th>Repetition</th><th>digit = n % 10</th><th>sum</th><th>n = n / 10</th></tr></thead><tbody><tr><td>1</td><td>5</td><td>5</td><td>472</td></tr><tr><td>2</td><td>2</td><td>7</td><td>47</td></tr><tr><td>3</td><td>7</td><td>14</td><td>4</td></tr><tr><td>4</td><td>4</td><td>18</td><td>0: the loop ends</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example 6 (Reverse of a number and palindrome)</p><p>A number is a palindrome if it is equal to its reverse.</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n, old, rev = 0;
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+    old = n;                        /* n will be changed by the loop */
+    do
+    {
+        rev = rev * 10 + n % 10;    /* put the last digit at the end of rev */
+        n = n / 10;
+    } while (n &gt; 0);
+    printf("Reverse = %d\n", rev);
+    if (rev == old)
+        printf("%d is a palindrome\n", old);
+    else
+        printf("%d is not a palindrome\n", old);
+    return 0;
+}</pre><p><b>Output</b></p><pre>Enter a number: 2772
+Reverse = 2772
+2772 is a palindrome</pre></div>
+<h3>2.7.1 More about the for loop</h3>
+<div class="tw"><table><thead><tr><th>Loop</th><th>Effect</th></tr></thead><tbody><tr><td><code>for (i = 10; i &gt; 0; i -= 2)</code></td><td>i is 10, 8, 6, 4, 2</td></tr><tr><td><code>for (i = 0, j = 5; i &lt; j; i++, j--)</code></td><td>Two variables: (0, 5), (1, 4), (2, 3)</td></tr><tr><td><code>for ( ; n &gt; 0; n = n / 10)</code></td><td>The first part is empty, because n already has a value</td></tr><tr><td><code>for ( ; ; )</code></td><td>No test: an infinite loop. It needs a <code>break</code></td></tr><tr><td><code>for (i = 0; i &lt; 5; i++);</code></td><td>The semicolon makes the body empty. It is usually a mistake</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example 7 (Fibonacci numbers)</p><p>The first two numbers are 0 and 1. Every other number is the sum of the two numbers before it.</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n, i, a = 0, b = 1, next;
+    printf("How many numbers? ");
+    scanf("%d", &amp;n);
+    for (i = 1; i &lt;= n; i++)
+    {
+        printf("%d ", a);
+        next = a + b;
+        a = b;
+        b = next;
+    }
+    printf("\n");
+    return 0;
+}</pre><p><b>Output</b></p><pre>How many numbers? 10
+0 1 1 2 3 5 8 13 21 34</pre></div>
+<h3>2.7.2 Nested loops</h3>
+<p>A loop can have another loop in its body. For <b>every</b> repetition of the outer loop, the inner loop runs from its beginning to its end. If the outer loop runs m times and the inner loop n times, the inner body is executed m × n times.</p>
+<div class="bx tip"><p class="bt">Example 8 (Multiplication table with nested loops)</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int i, j;
+    for (i = 1; i &lt;= 4; i++)            /* rows */
+    {
+        for (j = 1; j &lt;= 6; j++)        /* columns */
+            printf("%4d", i * j);
+        printf("\n");                   /* end of the row */
+    }
+    return 0;
+}</pre><p><b>Output</b></p><pre>   1   2   3   4   5   6
+   2   4   6   8  10  12
+   3   6   9  12  15  18
+   4   8  12  16  20  24</pre><p>The inner body is executed 4 × 6 = <b>24</b> times.</p></div>
+<h2 id="s8">2.8 Jumps in Loops</h2>
+<ul><li><b>break:</b> takes control out of the innermost loop (or switch) at once. Execution continues with the statement after the loop.</li><li><b>continue:</b> skips the rest of the body for the present repetition. The loop then goes on with the next repetition.</li><li><b>goto:</b> transfers control to a <b>label</b> in the same function. Too many goto statements make a program hard to follow, so it is best avoided. Its one good use is to come out of deeply nested loops.</li></ul>
+<pre>goto label;
+...
+label: statement;</pre>
+<p><b>Difference between break and continue</b></p>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int i;
+    for (i = 1; i &lt;= 6; i++)
+    {
+        if (i == 4)
+            break;               /* leaves the loop */
+        printf("%d ", i);
+    }
+    printf("\n");
+    for (i = 1; i &lt;= 6; i++)
+    {
+        if (i == 4)
+            continue;            /* skips only 4 */
+        printf("%d ", i);
+    }
+    printf("\n");
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>1 2 3
+1 2 3 5 6</pre>
+<h3>2.8.1 The goto statement</h3>
+<figure><svg viewBox="0 0 493.3 126.5" role="img" aria-label="Forward and backward jumps with goto" font-family="Verdana,DejaVu Sans,sans-serif"><text x="94.5" y="26.1" font-size="7.8" fill="#1d1d1f" font-weight="700">Forward jump</text><path d="M62.6 52.8L188 52.8L188 34.6L62.6 34.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="106.4" y="46.4" font-size="7.2" fill="#1d1d1f">goto next;</text><path d="M62.6 79.1L188 79.1L188 60.9L62.6 60.9Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="86.6" y="72.7" font-size="7.2" fill="#1d1d1f">statements (skipped)</text><path d="M62.6 105.4L188 105.4L188 87.2L62.6 87.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="94.4" y="99" font-size="7.2" fill="#1d1d1f">next: statement;</text><path d="M188 43.7L212.2 43.7L212.2 96.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M212.2 96.3L189 96.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M189 96.3L192.7 97.9L192.7 94.8Z" fill="#1f3a5f"/><text x="313.7" y="26.1" font-size="7.8" fill="#1d1d1f" font-weight="700">Backward jump</text><path d="M285.1 52.8L410.5 52.8L410.5 34.6L285.1 34.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="315.1" y="46.4" font-size="7.2" fill="#1d1d1f">again: statement;</text><path d="M285.1 79.1L410.5 79.1L410.5 60.9L285.1 60.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="307" y="72.7" font-size="7.2" fill="#1d1d1f">statements (repeated)</text><path d="M285.1 105.4L410.5 105.4L410.5 87.2L285.1 87.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="327" y="99" font-size="7.2" fill="#1d1d1f">goto again;</text><path d="M410.5 96.3L434.8 96.3L434.8 43.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M434.8 43.7L411.5 43.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M411.5 43.7L415.2 45.3L415.2 42.2Z" fill="#1f3a5f"/></svg><figcaption>Figure 2.4 Forward and backward jumps with goto</figcaption></figure>
+<ul><li>In a <b>forward jump</b> the label is below the goto. The statements between them are skipped.</li><li>In a <b>backward jump</b> the label is above the goto. The statements between them are repeated, so a loop is formed.</li></ul>
+<div class="bx tip"><p class="bt">Example 9 (A loop made with goto)</p><pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int i = 1, sum = 0;
+again:
+    sum = sum + i * i;
+    i++;
+    if (i &lt;= 5)
+        goto again;                     /* backward jump */
+    printf("Sum of the squares of 1 to 5 = %d\n", sum);
+    return 0;
+}</pre><p><b>Output</b></p><pre>Sum of the squares of 1 to 5 = 55</pre><p>Check: 1 + 4 + 9 + 16 + 25 = <b>55</b>. The same work is done more clearly with a for loop.</p></div>
+<h3>2.8.2 Prime number and Floyd's triangle</h3>
+<p><b>Lab program 3: prime number</b></p>
+<p>A prime number has no divisor other than 1 and itself. It is enough to test the divisors up to √n.</p>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n, i, prime = 1;
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+    if (n &lt; 2)
+        prime = 0;
+    for (i = 2; i * i &lt;= n; i++)
+    {
+        if (n % i == 0)
+        {
+            prime = 0;
+            break;               /* one divisor is enough */
+        }
+    }
+    if (prime)
+        printf("%d is a prime number\n", n);
+    else
+        printf("%d is not a prime number\n", n);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter a number: 29
+29 is a prime number</pre>
+<p><b>Lab program 6: Floyd's triangle (nested loops)</b></p>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int rows, i, j, k = 1;
+    printf("Enter the number of rows: ");
+    scanf("%d", &amp;rows);
+    for (i = 1; i &lt;= rows; i++)          /* one repetition for each row */
+    {
+        for (j = 1; j &lt;= i; j++)         /* row i has i numbers */
+            printf("%3d", k++);
+        printf("\n");
+    }
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter the number of rows: 4
+  1
+  2  3
+  4  5  6
+  7  8  9 10</pre>
+<p>Row i has i numbers, so the inner loop runs up to i. For 4 rows, 1 + 2 + 3 + 4 = <b>10</b> numbers are printed.</p>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>Writing <code>=</code> in place of <code>==</code> in a condition. <code>if (a = 5)</code> stores 5 in a and is always true.</li><li>Writing a semicolon after <code>if (...)</code>, <code>for (...)</code> or <code>while (...)</code>.</li><li>Leaving out <code>break</code> in a switch, so that the next case is also executed.</li><li>Writing <code>10 &lt;= x &lt;= 20</code>. It must be <code>x &gt;= 10 &amp;&amp; x &lt;= 20</code>.</li><li>Forgetting to change the control variable in a while loop. The loop never ends.</li><li>Leaving out the braces when the body has more than one statement.</li></ul></div>
+<h2 id="s9">2.9 Practice (with answers)</h2>
+<div class="bx panel"><ol><li>Find the value of <code>20 - 15 / 4 * 2 + 9 % 4</code>. (<b>20 − 6 + 1 = 15</b>)</li><li>Find a and b after <code>a = 5; b = a++ + 3;</code>. (<b>a = 6, b = 8</b>)</li><li>What is the value of <code>(float)9 / 2</code>, and of <code>9 / 2</code>? (<b>4.5 and 4</b>)</li><li>What is the value of <code>5 &gt; 3 &amp;&amp; 2 &gt; 4 || !0</code>? (<b>1</b>)</li><li>How many times is the body of <code>for (i = 2; i &lt;= 20; i += 3)</code> executed? (<b>7</b>)</li><li>What does <code>for (i = 1; i &lt;= 5; i++) if (i % 2 == 0) continue; else printf("%d ", i);</code> print? (<b>1 3 5</b>)</li><li>Find the sum of the digits of 9081. (<b>18</b>)</li><li>Find the nature of the roots of x² − 6x + 9 = 0. (<b>Real and equal, 3 and 3</b>)</li></ol></div>
+<h2 id="s10">Quick Revision</h2>
+<div class="bx panel"><ul><li><b>Integer division</b> drops the fraction; <code>%</code> gives the remainder.</li><li><b>Order:</b> brackets; <code>++ -- !</code>; <code>* / %</code>; <code>+ -</code>; relational; <code>== !=</code>; <code>&amp;&amp;</code>; <code>||</code>; <code>?:</code>; assignment.</li><li><b>Prefix</b> changes first and then uses; <b>postfix</b> uses first and then changes.</li><li>An <code>else</code> belongs to the nearest <code>if</code> that has no else.</li><li><b>switch</b> works with integers and characters, and needs <code>break</code>.</li><li><b>while</b> and <b>for</b> test first; <b>do-while</b> runs at least once.</li><li><b>break</b> leaves the loop; <b>continue</b> goes to the next repetition; <b>goto</b> jumps to a label.</li><li><b>Quadratic:</b> d = b² − 4ac decides real and different, real and equal, or complex roots.</li><li><b>Prime test:</b> divide by 2, 3, … up to √n.</li></ul></div>
+<h2 id="s11">2.10 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>Explain the types of operators in C with examples.</li><li>Explain the precedence and associativity of operators. Evaluate a given expression.</li><li>Explain the increment and decrement operators. What is the difference between prefix and postfix?</li><li>Explain the forms of the if statement with syntax, flowcharts and examples.</li><li>Explain the switch statement with syntax and a program.</li><li>Differentiate between the else-if ladder and the switch statement.</li><li>Explain the conditional operator. Write a program for the largest of three numbers using it.</li><li>Explain while, do-while and for loops with flowcharts, and compare them.</li><li>Differentiate between break and continue with a program.</li><li>Write a C program to find the roots of a quadratic equation.</li><li>Write a C program to check whether a number is prime.</li><li>Write a C program to find the sum of the digits of a number.</li><li>Write a C program to generate Floyd's triangle.</li><li>Write a C program to classify a person as a senior citizen, given the age and the gender.</li></ol></div>

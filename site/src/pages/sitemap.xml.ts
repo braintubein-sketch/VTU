@@ -7,7 +7,7 @@ import { getAllNotes, noteUrl } from '../lib/notes';
 
 export const GET: APIRoute = async () => {
   const notes = await getAllNotes();
-  const urls: string[] = ['/', '/notes/', '/simp-questions/', '/subjects/', '/projects/', '/calculator/', '/updates/', '/results/', '/community/', '/blog/', '/about/', '/contact/', '/contribute/', '/faq/', '/privacy-policy/', '/terms/', '/disclaimer/'];
+  const urls: string[] = ['/', '/notes/', '/simp-questions/', '/subjects/', ...(SITE.projectsPage ? ['/projects/'] : []), '/calculator/', '/updates/', '/results/', '/community/', '/blog/', '/about/', '/contact/', '/contribute/', '/faq/', '/privacy-policy/', '/terms/', '/disclaimer/'];
   for (const s of SCHEMES) {
     urls.push(`/${s.id}/`);
     for (const b of branches) {

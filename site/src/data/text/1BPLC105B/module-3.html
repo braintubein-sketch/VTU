@@ -1,0 +1,390 @@
+<h2 id="s1">3.1 Dictionaries</h2>
+<p>Strings, lists and tuples are <b>sequences</b>: their items are found by an integer index. A <b>dictionary</b> is Python's built-in <b>mapping type</b>: it maps <b>keys</b> to <b>values</b>. Each item is a <b>key-value pair</b>, written <code>key: value</code> inside braces <code>{ }</code>.</p>
+<ul><li><b>Keys</b> must be <b>unique</b> and of an <b>immutable</b> type: strings, numbers, or tuples of these. A list cannot be a key.</li><li><b>Values</b> may be of any type and may be repeated.</li><li>A value is looked up <b>by its key</b>, not by a position. Python uses a fast technique called <b>hashing</b>, so lookup is quick even in a large dictionary.</li><li>Since Python 3.7 a dictionary keeps the order in which the keys were inserted.</li></ul>
+<figure><svg viewBox="0 0 493.3 145.3" role="img" aria-label="A dictionary maps keys to values" font-family="Verdana,DejaVu Sans,sans-serif"><text x="155.4" y="26.1" font-size="8" fill="#1d1d1f" font-weight="700">keys</text><text x="313" y="26.1" font-size="8" fill="#1d1d1f" font-weight="700">values</text><path d="M125.3 56.5L206.2 56.5L206.2 36.3L125.3 36.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M125.3 86.8L206.2 86.8L206.2 66.6L125.3 66.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M125.3 117.2L206.2 117.2L206.2 96.9L125.3 96.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 56.5L368 56.5L368 36.3L287.1 36.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 86.8L368 86.8L368 66.6L287.1 66.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 117.2L368 117.2L368 96.9L287.1 96.9Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="150.6" y="49.4" font-size="8" fill="#1d1d1f">'apples'</text><text x="146.7" y="79.7" font-size="8" fill="#1d1d1f">'bananas'</text><text x="147.5" y="110.1" font-size="8" fill="#1d1d1f">'oranges'</text><text x="319.9" y="49.4" font-size="8" fill="#1d1d1f">430</text><text x="319.9" y="79.7" font-size="8" fill="#1d1d1f">312</text><text x="319.9" y="110.1" font-size="8" fill="#1d1d1f">525</text><path d="M206.2 46.4L287.1 46.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M287.1 46.4L283.4 44.8L283.4 47.9Z" fill="#1f3a5f"/><path d="M206.2 76.7L287.1 76.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M287.1 76.7L283.4 75.2L283.4 78.3Z" fill="#1f3a5f"/><path d="M206.2 107.1L287.1 107.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M287.1 107.1L283.4 105.5L283.4 108.6Z" fill="#1f3a5f"/></svg><figcaption>Figure 3.1 A dictionary maps keys to values</figcaption></figure>
+<h3>3.1.1 Dictionary operations</h3>
+<pre>&gt;&gt;&gt; stock = {"apples": 430, "bananas": 312, "oranges": 525}
+&gt;&gt;&gt; stock["bananas"]                # look up a value by its key
+312
+&gt;&gt;&gt; stock["pears"] = 217            # add a new pair
+&gt;&gt;&gt; stock["apples"] -= 30           # change the value of an existing key
+&gt;&gt;&gt; del stock["oranges"]            # remove a pair
+&gt;&gt;&gt; stock, len(stock)
+({'apples': 400, 'bananas': 312, 'pears': 217}, 3)
+&gt;&gt;&gt; "pears" in stock, 217 in stock  # in tests the keys, not the values
+(True, False)
+&gt;&gt;&gt; stock["grapes"]
+KeyError: 'grapes'</pre>
+<p>A dictionary can be built from an empty one, <code>d = {}</code>, by adding pairs, or from a list of pairs: <code>dict([("one", 1), ("two", 2)])</code>.</p>
+<h3>3.1.2 Dictionary methods</h3>
+<div class="tw"><table><thead><tr><th>Method</th><th>Result for <code>d = {"one": 1, "two": 2}</code></th></tr></thead><tbody><tr><td><code>d.keys()</code></td><td>A view of the keys: one, two</td></tr><tr><td><code>d.values()</code></td><td>A view of the values: 1, 2</td></tr><tr><td><code>d.items()</code></td><td>A view of the pairs: ('one', 1), ('two', 2)</td></tr><tr><td><code>d.get("two")</code>, <code>d.get("six")</code></td><td>2; None (no error for a missing key)</td></tr><tr><td><code>d.get("six", 0)</code></td><td>0, the default given as the second argument</td></tr><tr><td><code>d.update({"six": 6})</code></td><td>Adds or replaces pairs from another dictionary</td></tr><tr><td><code>d.pop("one")</code></td><td>Removes the key and returns its value, 1</td></tr><tr><td><code>d.copy()</code></td><td>A new dictionary with the same pairs</td></tr><tr><td><code>d.clear()</code></td><td>Removes all the pairs</td></tr></tbody></table></div>
+<pre>&gt;&gt;&gt; english = {"three": "tres", "one": "uno", "two": "dos"}
+&gt;&gt;&gt; for key in english:             # iterates over the keys
+...     print(key, "-&gt;", english[key])
+three -&gt; tres
+one -&gt; uno
+two -&gt; dos
+&gt;&gt;&gt; for k, v in english.items():
+...     print(k, v, end="; ")
+three tres; one uno; two dos;
+&gt;&gt;&gt; list(english.keys()), sorted(english)
+(['three', 'one', 'two'], ['one', 'three', 'two'])
+&gt;&gt;&gt; english.get("four", "not found")
+'not found'</pre>
+<div class="bx tip"><p class="bt">Example 1 (counting letters: the frequency table)</p><p><code>get(ch, 0)</code> supplies 0 the first time a letter is met, so no special case is needed.</p><pre>counts = {}
+for ch in "Mississippi":
+    counts[ch] = counts.get(ch, 0) + 1
+print(counts)
+items = list(counts.items())
+items.sort()                    # upper case comes first
+print(items)</pre><p><b>Output:</b></p><pre>{'M': 1, 'i': 4, 's': 4, 'p': 2}
+[('M', 1), ('i', 4), ('p', 2), ('s', 4)]</pre></div>
+<div class="bx tip"><p class="bt">Example 2 (Lab program 4: the 10 most frequent words of a text file)</p><p>The file <code>poem.txt</code>:</p><pre>the cat and the dog and the bird saw the sun
+a cat and a dog ran to the sun and the bird sang
+sun and rain and the wind and a cat</pre><pre>import string
+
+counts = {}
+with open("poem.txt") as f:
+    for line in f:
+        for word in line.lower().split():
+            word = word.strip(string.punctuation)
+            if word:
+                counts[word] = counts.get(word, 0) + 1
+
+pairs = sorted(counts.items(), key=lambda p: p[1], reverse=True)
+print(len(counts), "distinct words")
+for word, n in pairs[:10]:
+    print("{0:&lt;8}{1}".format(word, n))</pre><p><b>Output:</b></p><pre>13 distinct words
+the     7
+and     7
+cat     3
+sun     3
+a       3
+dog     2
+bird    2
+saw     1
+ran     1
+to      1</pre><p>The dictionary holds each distinct word with its frequency; the pairs are sorted by frequency in <b>reverse order</b>, and the slice <code>[:10]</code> takes the first ten.</p></div>
+<h3>3.1.3 Aliasing and copying</h3>
+<p>Dictionaries are <b>mutable</b>, so aliasing must be watched. After <code>alias = opposites</code>, both names refer to the same dictionary. The method <code>copy()</code> makes a new (shallow) copy.</p>
+<pre>&gt;&gt;&gt; opposites = {"up": "down", "right": "wrong", "yes": "no"}
+&gt;&gt;&gt; alias = opposites
+&gt;&gt;&gt; copy = opposites.copy()
+&gt;&gt;&gt; alias["right"] = "left"
+&gt;&gt;&gt; opposites["right"], copy["right"]
+('left', 'wrong')
+&gt;&gt;&gt; alias is opposites, copy is opposites
+(True, False)</pre>
+<div class="bx tip"><p class="bt">Example 3 (sparse matrix as a dictionary)</p><p>A matrix with mostly zeros is stored better as a dictionary whose keys are (row, column) tuples: only the non-zero elements are kept.</p><pre>matrix = {(0, 3): 1, (2, 1): 2, (4, 3): 3}
+for r in range(5):
+    print([matrix.get((r, c), 0) for c in range(5)])</pre><p><b>Output:</b></p><pre>[0, 0, 0, 1, 0]
+[0, 0, 0, 0, 0]
+[0, 2, 0, 0, 0]
+[0, 0, 0, 0, 0]
+[0, 0, 0, 3, 0]</pre><p>Three pairs are stored instead of 25 numbers.</p></div>
+<div class="bx tip"><p class="bt">Example 4 (memoisation: remembering computed values)</p><p>The recursive Fibonacci function repeats the same calls many times. A dictionary of known values (<b>memo</b>) avoids this.</p><pre>already = {0: 0, 1: 1}
+def fib(n):
+    if n not in already:
+        already[n] = fib(n - 1) + fib(n - 2)
+    return already[n]
+print(fib(40), "using", len(already), "stored values")</pre><p><b>Output:</b></p><pre>102334155 using 41 stored values</pre></div>
+<div class="tw"><table><thead><tr><th>Point</th><th>List</th><th>Dictionary</th></tr></thead><tbody><tr><td>Access</td><td>By position: <code>a[0]</code></td><td>By key: <code>d["name"]</code></td></tr><tr><td>Written as</td><td><code>[10, 20]</code></td><td><code>{"x": 10, "y": 20}</code></td></tr><tr><td>Index or key</td><td>Integers 0, 1, 2, ...</td><td>Any immutable value, unique</td></tr><tr><td>Searching for an item</td><td>Looks at the elements one by one</td><td>Direct lookup by hashing (fast)</td></tr><tr><td>Use</td><td>Ordered collection of similar items</td><td>Records, counting, look-up tables</td></tr></tbody></table></div>
+<h2 id="s2">3.2 NumPy</h2>
+<h3>3.2.1 About</h3>
+<p><b>NumPy</b> (Numerical Python) is a widely used <b>third-party library</b> for scientific computing. Its main object is the <b>ndarray</b>, an n-dimensional <b>array</b> of values. Install it with <code>pip install numpy</code> and import it by its usual short name:</p>
+<pre>import numpy as np</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>Python list</th><th>NumPy array</th></tr></thead><tbody><tr><td>Element types</td><td>May be mixed</td><td>All of <b>one type</b> (dtype)</td></tr><tr><td>Size</td><td>Can grow and shrink</td><td>Fixed when created</td></tr><tr><td><code>a + b</code></td><td>Joins the lists</td><td>Adds <b>element by element</b></td></tr><tr><td><code>a * 2</code></td><td>Repeats the list</td><td>Doubles every element</td></tr><tr><td>Speed and memory</td><td>Slower; more memory</td><td>Fast compiled code; compact storage</td></tr></tbody></table></div>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; a = np.array([1, 2, 3, 4])
+&gt;&gt;&gt; print([1, 2, 3, 4] * 2)
+[1, 2, 3, 4, 1, 2, 3, 4]
+&gt;&gt;&gt; print(a * 2, a + 10, a ** 2)
+[2 4 6 8] [11 12 13 14] [ 1  4  9 16]
+&gt;&gt;&gt; print(a + np.array([10, 20, 30, 40]))
+[11 22 33 44]
+&gt;&gt;&gt; print(a.sum(), a.mean(), a.max(), a.std())
+10 2.5 4 1.118033988749895</pre>
+<p>Whole-array operations without explicit loops are called <b>vectorised</b> operations.</p>
+<p><b>Other ways to create arrays:</b></p>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; print(np.zeros(3), np.ones(2), np.arange(0, 10, 2))
+[0. 0. 0.] [1. 1.] [0 2 4 6 8]
+&gt;&gt;&gt; print(np.linspace(0, 1, 5))         # 5 equally spaced values, both ends included
+[0.   0.25 0.5  0.75 1.  ]
+&gt;&gt;&gt; print(np.zeros((2, 3)))
+[[0. 0. 0.]
+ [0. 0. 0.]]</pre>
+<h3>3.2.2 Shape</h3>
+<p><code>shape</code> is a <b>tuple with the length of the array along each dimension (axis)</b>. <code>ndim</code> is the number of dimensions and <code>size</code> the total number of elements. <code>reshape</code> gives the same elements a new shape: the <b>product of the dimensions must stay equal to the size</b>.</p>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; a = np.array([[1, 2, 3], [4, 5, 6]])
+&gt;&gt;&gt; print(a.shape, a.ndim, a.size)      # 2 rows, 3 columns
+(2, 3) 2 6
+&gt;&gt;&gt; b = np.arange(12).reshape(3, 4)
+&gt;&gt;&gt; print(b)
+[[ 0  1  2  3]
+ [ 4  5  6  7]
+ [ 8  9 10 11]]
+&gt;&gt;&gt; print(b.reshape(2, -1).shape)       # -1: NumPy works out this length
+(2, 6)
+&gt;&gt;&gt; print(a.T)                          # transpose
+[[1 4]
+ [2 5]
+ [3 6]]
+&gt;&gt;&gt; np.arange(12).reshape(5, 2)
+ValueError: cannot reshape array of size 12 into shape (5,2)</pre>
+<figure><svg viewBox="0 0 493.3 133.2" role="img" aria-label="Axes of a 2-D array of shape (3, 4)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M165.7 56.5L206.2 56.5L206.2 36.3L165.7 36.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M206.2 56.5L246.6 56.5L246.6 36.3L206.2 36.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M246.6 56.5L287.1 56.5L287.1 36.3L246.6 36.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 56.5L327.6 56.5L327.6 36.3L287.1 36.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M165.7 76.7L206.2 76.7L206.2 56.5L165.7 56.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M206.2 76.7L246.6 76.7L246.6 56.5L206.2 56.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M246.6 76.7L287.1 76.7L287.1 56.5L246.6 56.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 76.7L327.6 76.7L327.6 56.5L287.1 56.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M165.7 96.9L206.2 96.9L206.2 76.7L165.7 76.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M206.2 96.9L246.6 96.9L246.6 76.7L206.2 76.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M246.6 96.9L287.1 96.9L287.1 76.7L246.6 76.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 96.9L327.6 96.9L327.6 76.7L287.1 76.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="183.4" y="49.4" font-size="8" fill="#1d1d1f">0</text><text x="223.9" y="49.4" font-size="8" fill="#1d1d1f">1</text><text x="264.3" y="49.4" font-size="8" fill="#1d1d1f">2</text><text x="304.8" y="49.4" font-size="8" fill="#1d1d1f">3</text><text x="183.4" y="69.6" font-size="8" fill="#1d1d1f">4</text><text x="223.9" y="69.6" font-size="8" fill="#1d1d1f">5</text><text x="264.3" y="69.6" font-size="8" fill="#1d1d1f">6</text><text x="304.8" y="69.6" font-size="8" fill="#1d1d1f">7</text><text x="183.4" y="89.9" font-size="8" fill="#1d1d1f">8</text><text x="223.9" y="89.9" font-size="8" fill="#1d1d1f">9</text><text x="261.8" y="89.9" font-size="8" fill="#1d1d1f">10</text><text x="302.2" y="89.9" font-size="8" fill="#1d1d1f">11</text><path d="M165.7 26.1L327.6 26.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M327.6 26.1L323.9 24.6L323.9 27.7Z" fill="#1f3a5f"/><text x="212.2" y="22.1" font-size="7" fill="#1d1d1f">axis 1 (columns): 4</text><path d="M155.6 36.3L155.6 96.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M155.6 96.9L157.2 93.3L154 93.3Z" fill="#1f3a5f"/><text x="93.2" y="69.6" font-size="7" fill="#1d1d1f">axis 0 (rows): 3</text><text x="347.8" y="69.6" font-size="7.5" fill="#1d1d1f">b[1, 2] is 6</text><text x="112" y="113.1" font-size="7" fill="#1d1d1f">b.sum(axis=0) adds down the columns; b.sum(axis=1) adds along the rows</text></svg><figcaption>Figure 3.2 Axes of a 2-D array of shape (3, 4)</figcaption></figure>
+<div class="bx tip"><p class="bt">Example 5 (marks matrix: totals and averages along an axis)</p><p>Rows are students and columns are subjects.</p><pre>import numpy as np
+marks = np.array([[78, 85, 90],
+                  [62, 70, 65],
+                  [91, 88, 95]])
+print("Total of each student:  ", marks.sum(axis=1))
+print("Average of each subject:", marks.mean(axis=0).round(2))
+print("Highest mark:", marks.max(), "in row", marks.max(axis=1).argmax())</pre><p><b>Output:</b></p><pre>Total of each student:   [253 197 274]
+Average of each subject: [77.   81.   83.33]
+Highest mark: 95 in row 2</pre><p>Check: 78 + 85 + 90 = 253; (78 + 62 + 91)/3 = 77.</p></div>
+<h3>3.2.3 Slicing</h3>
+<p>One index or slice is given <b>for each axis</b>, separated by commas: <code>a[rows, columns]</code>. A lone <code>:</code> selects everything along that axis.</p>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; b = np.arange(12).reshape(3, 4)
+&gt;&gt;&gt; print(b[1, 2], b[0], b[:, 1])       # an element, a row, a column
+6 [0 1 2 3] [1 5 9]
+&gt;&gt;&gt; print(b[:2, 1:3])                   # rows 0 and 1, columns 1 and 2
+[[1 2]
+ [5 6]]
+&gt;&gt;&gt; print(b[::-1, 0])                   # first column from bottom to top
+[8 4 0]</pre>
+<p><b>Important:</b> a slice of a NumPy array is a <b>view</b>, not a copy: changing the slice changes the original array. Use <code>.copy()</code> for an independent array. (A slice of a Python list is a copy.)</p>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; a = np.arange(5)
+&gt;&gt;&gt; v = a[1:4]
+&gt;&gt;&gt; v[0] = 99
+&gt;&gt;&gt; print(a)                            # a has changed too
+[ 0 99  2  3  4]
+&gt;&gt;&gt; c = a[1:4].copy()
+&gt;&gt;&gt; c[0] = 0
+&gt;&gt;&gt; print(a)                            # not changed by c
+[ 0 99  2  3  4]</pre>
+<h3>3.2.4 Masking</h3>
+<p>A comparison with an array gives a <b>Boolean array</b> (<b>mask</b>) of the same shape. Used as an index, it <b>selects the elements where the mask is True</b>. Combine conditions with <code>&amp;</code> (and), <code>|</code> (or), <code>~</code> (not), each condition in parentheses.</p>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; t = np.array([31, 28, 35, 40, 26, 33])
+&gt;&gt;&gt; mask = t &gt; 30
+&gt;&gt;&gt; print(mask)
+[ True False  True  True False  True]
+&gt;&gt;&gt; print(t[mask], mask.sum())          # selected elements and how many
+[31 35 40 33] 4
+&gt;&gt;&gt; print(t[(t &gt; 27) &amp; (t &lt; 34)])
+[31 28 33]
+&gt;&gt;&gt; t[t &gt; 34] = 34                      # assign through a mask
+&gt;&gt;&gt; print(t)
+[31 28 34 34 26 33]</pre>
+<h3>3.2.5 Broadcasting</h3>
+<p><b>Broadcasting</b> lets NumPy combine arrays of <b>different shapes</b>: the smaller array is stretched, without actually copying it, to match the larger one.</p>
+<p><b>Rule:</b> compare the shapes from the <b>last dimension backwards</b>. Two dimensions are compatible if they are <b>equal</b>, or if <b>one of them is 1</b> (or missing). Otherwise a <code>ValueError</code> is raised.</p>
+<div class="tw"><table><thead><tr><th>Shape of a</th><th>Shape of b</th><th>Result</th></tr></thead><tbody><tr><td>(3, 4)</td><td>scalar</td><td>(3, 4)</td></tr><tr><td>(3, 4)</td><td>(4,)</td><td>(3, 4): b is used for every row</td></tr><tr><td>(3, 4)</td><td>(3, 1)</td><td>(3, 4): b is used for every column</td></tr><tr><td>(3, 1)</td><td>(4,)</td><td>(3, 4): both are stretched</td></tr><tr><td>(3, 4)</td><td>(3,)</td><td>Error: 4 and 3 do not match</td></tr></tbody></table></div>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; b = np.arange(12).reshape(3, 4)
+&gt;&gt;&gt; print(b + np.array([100, 200, 300, 400]))
+[[100 201 302 403]
+ [104 205 306 407]
+ [108 209 310 411]]
+&gt;&gt;&gt; print(b * np.array([[1], [10], [100]]))
+[[   0    1    2    3]
+ [  40   50   60   70]
+ [ 800  900 1000 1100]]
+&gt;&gt;&gt; b + np.array([1, 2, 3])
+ValueError: operands could not be broadcast together with shapes (3,4) (3,)</pre>
+<div class="bx tip"><p class="bt">Example 6 (multiplication table by broadcasting)</p><pre>import numpy as np
+n = np.arange(1, 6)
+print(n.reshape(5, 1) * n)</pre><p><b>Output:</b></p><pre>[[ 1  2  3  4  5]
+ [ 2  4  6  8 10]
+ [ 3  6  9 12 15]
+ [ 4  8 12 16 20]
+ [ 5 10 15 20 25]]</pre><p>Shapes (5, 1) and (5,) broadcast to (5, 5): the 25 products are formed without writing a loop.</p></div>
+<h3>3.2.6 dtype</h3>
+<p>Every element of an array has the same data type, its <b>dtype</b>. NumPy chooses it from the values, or we give it. <code>astype</code> converts an array to another type.</p>
+<div class="tw"><table><thead><tr><th>dtype</th><th>Meaning</th><th>Range or precision</th></tr></thead><tbody><tr><td><code>int8</code>, <code>int16</code>, <code>int32</code>, <code>int64</code></td><td>Signed integers of 8 to 64 bits</td><td>int8: −128 to 127</td></tr><tr><td><code>uint8</code></td><td>Unsigned 8-bit integer (used for images)</td><td>0 to 255</td></tr><tr><td><code>float32</code>, <code>float64</code></td><td>Floating-point numbers</td><td>About 7 and 16 significant digits</td></tr><tr><td><code>bool</code></td><td>True or False</td><td>Result of a comparison</td></tr></tbody></table></div>
+<pre>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; print(np.array([1, 2, 3.5]).dtype)              # one float makes all of them floats
+float64
+&gt;&gt;&gt; x = np.array([1.7, 2.2, 3.9])
+&gt;&gt;&gt; print(x.astype(int))                            # truncates
+[1 2 3]
+&gt;&gt;&gt; small = np.array([120, 125], dtype=np.int8)
+&gt;&gt;&gt; print(small + small)                            # overflow: the sums do not fit in 8 bits
+[-16  -6]
+&gt;&gt;&gt; print(np.zeros(1000, dtype=np.int8).nbytes, np.zeros(1000, dtype=np.float64).nbytes)
+1000 8000</pre>
+<p>Check of the overflow: 240 − 256 = −16 and 250 − 256 = −6.</p>
+<h2 id="s3">3.3 Files</h2>
+<h3>3.3.1 About files</h3>
+<p>While a program runs, its data is in <b>RAM</b>, which is <b>volatile</b>: it is lost when the program ends or the power fails. To keep data, write it to a <b>file</b> on <b>non-volatile storage</b> (disk, SSD, USB drive). Working with a file is like working with a <b>notebook</b>: it must be <b>opened</b>, it can be <b>read or written</b>, and it must be <b>closed</b>.</p>
+<p><code>open(name, mode)</code> returns a <b>file handle</b>, the object through which the program works with the file.</p>
+<figure><svg viewBox="0 0 493.3 76.8" role="img" aria-label="Working with a file through a handle" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="140.4" height="48.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="84.2" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Open</text><text x="84.2" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">f = open("test.txt", "w")</text><rect x="176.4" y="14" width="140.4" height="48.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Read or write</text><text x="246.6" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">f.read(), f.readline(), f.write(s)</text><rect x="338.9" y="14" width="140.4" height="48.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="409.1" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Close</text><text x="409.1" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">f.close() saves the data and frees the</text><text x="409.1" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">file</text><path d="M156.4 38.4L174.4 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M174.4 38.4L169.8 36.5L169.8 40.3Z" fill="#1f3a5f"/><path d="M318.9 38.4L336.9 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M336.9 38.4L332.2 36.5L332.2 40.3Z" fill="#1f3a5f"/></svg><figcaption>Figure 3.3 Working with a file through a handle</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Mode</th><th>Meaning</th><th>If the file does not exist</th><th>If it exists</th></tr></thead><tbody><tr><td><code>"r"</code></td><td>Read (default)</td><td>FileNotFoundError</td><td>Reads from the beginning</td></tr><tr><td><code>"w"</code></td><td>Write</td><td>Creates it</td><td><b>Erases the old contents</b></td></tr><tr><td><code>"a"</code></td><td>Append</td><td>Creates it</td><td>Adds at the end</td></tr><tr><td><code>"x"</code></td><td>Create</td><td>Creates it</td><td>FileExistsError</td></tr><tr><td><code>"r+"</code></td><td>Read and write</td><td>FileNotFoundError</td><td>Keeps the contents</td></tr><tr><td><code>"rb"</code>, <code>"wb"</code></td><td>Read or write <b>binary</b> (bytes)</td><td>As for r and w</td><td>As for r and w</td></tr></tbody></table></div>
+<h3>3.3.2 Writing our first file</h3>
+<pre>f = open("test.txt", "w")
+f.write("My first file written from Python\n")
+f.write("---------------------------------\n")
+f.write("Hello, world!\n")
+f.close()</pre>
+<p><code>write</code> takes <b>one string</b> and does <b>not add a newline</b>: <code>"\n"</code> must be written explicitly. Numbers must be converted with <code>str()</code> or <code>format</code>. Until the file is closed, some data may still be waiting in memory (the <b>buffer</b>).</p>
+<p><b>The with statement</b> closes the file automatically, even if an error occurs, and is the recommended form:</p>
+<pre>with open("test.txt", "a") as f:
+    f.write("A line added at the end\n")</pre>
+<h3>3.3.3 Reading a file line-at-a-time</h3>
+<p><code>readline()</code> returns the next line <b>including its newline character</b>, and an <b>empty string at the end of the file</b>. A <code>for</code> loop over the handle is shorter.</p>
+<div class="bx tip"><p class="bt">Example 7 (two ways to read line by line)</p><pre>f = open("test.txt", "r")
+while True:
+    line = f.readline()
+    if len(line) == 0:              # end of file
+        break
+    print(line, end="")             # the line already ends with \n
+f.close()
+
+print("== with a for loop")
+with open("test.txt") as f:
+    for number, line in enumerate(f, start=1):
+        print(number, line.strip())</pre><p><b>Output:</b></p><pre>My first file written from Python
+---------------------------------
+Hello, world!
+A line added at the end
+== with a for loop
+1 My first file written from Python
+2 ---------------------------------
+3 Hello, world!
+4 A line added at the end</pre></div>
+<p>Only one line is in memory at a time, so even a very large file can be processed.</p>
+<h3>3.3.4 Turning a file into a list of lines</h3>
+<p><code>readlines()</code> reads the <b>remaining lines into a list of strings</b>. This is useful when all the lines are needed together, for example to <b>sort</b> them.</p>
+<div class="bx tip"><p class="bt">Example 8 (Lab program 6: sort the contents of a text file)</p><p>The input file <code>names.txt</code> has a blank line in it:</p><pre>Ravi 73
+Asha 88
+
+Meera 94
+Bina 81</pre><pre>with open("names.txt") as infile:
+    lines = infile.readlines()
+
+names = []
+for line in lines:
+    line = line.strip()
+    if len(line) &gt; 0:               # skip blank lines
+        names.append(line)
+names.sort()
+
+with open("sorted.txt", "w") as outfile:
+    for line in names:
+        outfile.write(line + "\n")
+
+print(len(lines), "lines read,", len(names), "lines written")
+print(open("sorted.txt").read(), end="")</pre><p><b>Output:</b></p><pre>5 lines read, 4 lines written
+Asha 88
+Bina 81
+Meera 94
+Ravi 73</pre></div>
+<h3>3.3.5 Reading the whole file at once</h3>
+<p><code>read()</code> returns the <b>complete contents as one string</b>. Use it when the line structure does not matter.</p>
+<div class="bx tip"><p class="bt">Example 9 (count the lines, words and characters)</p><pre>with open("test.txt") as f:
+    content = f.read()
+print("Lines:", content.count("\n"))
+print("Words:", len(content.split()))
+print("Characters:", len(content))</pre><p><b>Output:</b></p><pre>Lines: 4
+Words: 15
+Characters: 106</pre></div>
+<div class="tw"><table><thead><tr><th>Method</th><th>Returns</th><th>Use when</th></tr></thead><tbody><tr><td><code>f.read()</code></td><td>One string with everything</td><td>The file is small; lines do not matter</td></tr><tr><td><code>f.read(n)</code></td><td>The next n characters (or bytes)</td><td>Reading in blocks</td></tr><tr><td><code>f.readline()</code></td><td>One line, or <code>""</code> at the end</td><td>Lines are handled one at a time</td></tr><tr><td><code>f.readlines()</code></td><td>A list of lines</td><td>All the lines are needed, as in sorting</td></tr><tr><td><code>for line in f:</code></td><td>One line in each iteration</td><td>Most programs</td></tr></tbody></table></div>
+<p><b>A filter</b> is a program that reads one file line by line and writes some of the lines (perhaps changed) to another:</p>
+<pre>def filter_comments(oldfile, newfile):
+    """Copy oldfile to newfile, leaving out lines that begin with #."""
+    with open(oldfile) as infile, open(newfile, "w") as outfile:
+        for text in infile:
+            if not text.startswith("#"):
+                outfile.write(text)
+
+with open("data.txt", "w") as f:
+    f.write("# marks\n45\n# next\n50\n")
+filter_comments("data.txt", "clean.txt")
+print(open("clean.txt").read(), end="")</pre>
+<p><b>Output:</b></p>
+<pre>45
+50</pre>
+<div class="bx tip"><p class="bt">Example 10 (Lab program 10: data summary of a CSV file)</p><p>A <b>CSV</b> file holds comma-separated values; its first line gives the column names. <code>csv.DictReader</code> turns every other line into a dictionary.</p><p>The file <code>weather.csv</code>:</p><pre>city,temp,rain
+Belagavi,24.5,12
+Bengaluru,26,8
+Mysuru,27.5,5
+Kalaburagi,33,0</pre><pre>import csv
+
+with open("weather.csv") as f:
+    rows = list(csv.DictReader(f))
+print(len(rows), "rows; first row:", rows[0])
+
+while True:
+    column = input("Column (or quit): ")
+    if column == "quit":
+        break
+    if column not in rows[0]:
+        print("No such column")
+        continue
+    values = [float(r[column]) for r in rows]
+    print("max =", max(values), " min =", min(values),
+          " average =", sum(values) / len(values))</pre><p><b>Output:</b></p><pre>4 rows; first row: {'city': 'Belagavi', 'temp': '24.5', 'rain': '12'}
+Column (or quit): temp
+max = 33.0  min = 24.5  average = 27.75
+Column (or quit): rain
+max = 12.0  min = 0.0  average = 6.25
+Column (or quit): quit</pre><p>Check: (24.5 + 26 + 27.5 + 33)/4 = 111/4 = <b>27.75</b>.</p></div>
+<h3>3.3.6 Working with binary files</h3>
+<p>Files that hold photographs, music, videos or programs are <b>binary files</b>: they are not organised into lines, and are read and written as <b>bytes</b>. Add <code>"b"</code> to the mode.</p>
+<div class="bx tip"><p class="bt">Example 11 (copy any file in blocks)</p><pre>def copy_file(source, target):
+    with open(source, "rb") as f, open(target, "wb") as g:
+        while True:
+            buf = f.read(1024)      # up to 1024 bytes at a time
+            if len(buf) == 0:
+                break
+            g.write(buf)
+
+with open("photo.bin", "wb") as f:  # a test file of 3000 bytes
+    f.write(bytes([65, 0, 255]) * 1000)
+copy_file("photo.bin", "copy.bin")
+a, b = open("photo.bin", "rb").read(), open("copy.bin", "rb").read()
+print(len(b), "bytes copied; identical:", a == b)
+print(b[:4], list(b[:4]))</pre><p><b>Output:</b></p><pre>3000 bytes copied; identical: True
+b'A\x00\xffA' [65, 0, 255, 65]</pre><p>The loop reads blocks of 1024, 1024 and 952 bytes, then an empty one.</p></div>
+<h3>3.3.7 Directories</h3>
+<p>Files on a disk are organised in <b>directories (folders)</b>, which may contain files and other directories. A <b>path</b> tells how to reach a file:</p>
+<ul><li><b>Absolute path:</b> from the root, as in <code>C:\temp\words.txt</code> (Windows) or <code>/home/asha/words.txt</code> (Linux).</li><li><b>Relative path:</b> from the current directory, as in <code>data/words.txt</code>.</li></ul>
+<p>In a Python string write a Windows path as <code>"C:/temp/words.txt"</code>, <code>"C:\\temp\\words.txt"</code> or <code>r"C:\temp\words.txt"</code>, because <code>\t</code> inside a normal string means a tab.</p>
+<div class="tw"><table><thead><tr><th>Function (module <code>os</code>)</th><th>Purpose</th></tr></thead><tbody><tr><td><code>os.getcwd()</code>, <code>os.chdir(p)</code></td><td>Show, or change, the current directory</td></tr><tr><td><code>os.listdir(p)</code></td><td>List of the names in directory p</td></tr><tr><td><code>os.mkdir(p)</code>, <code>os.makedirs(p)</code></td><td>Create a directory (with its parents)</td></tr><tr><td><code>os.path.join(a, b)</code></td><td>Join parts of a path with the correct separator</td></tr><tr><td><code>os.path.exists(p)</code>, <code>isfile(p)</code>, <code>isdir(p)</code></td><td>Tests that return True or False</td></tr><tr><td><code>os.path.splitext(n)</code></td><td>Split a name into (root, extension)</td></tr><tr><td><code>os.rename(a, b)</code>, <code>os.remove(p)</code></td><td>Rename, or delete, a file</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example 12 (Lab program 12: contents of a folder, recursively)</p><pre>import os
+
+def show(path, level=0):
+    for name in sorted(os.listdir(path)):
+        full = os.path.join(path, name)
+        if os.path.isdir(full):
+            print("    " * level + name, "[folder]")
+            show(full, level + 1)           # recursive call for a sub-folder
+        else:
+            kind = os.path.splitext(name)[1] or "no extension"
+            print("    " * level + name, "[file, type " + kind + "]")
+
+show("college")</pre><p><b>Output:</b></p><pre>lab [folder]
+    prog1.py [file, type .py]
+notes [folder]
+    unit1.pdf [file, type .pdf]
+    unit2.pdf [file, type .pdf]
+readme.txt [file, type .txt]</pre></div>
+<h3>3.3.8 Fetching something from the Web</h3>
+<p>The standard library can fetch a resource from the Web and save it as a file, or read it like a file.</p>
+<pre>import urllib.request
+
+url = "https://www.ietf.org/rfc/rfc793.txt"
+urllib.request.urlretrieve(url, "rfc793.txt")       # save it to disk
+
+with urllib.request.urlopen(url) as page:           # or read it directly
+    text = page.read().decode("utf-8")
+print(len(text), "characters;", len(text.split("\n")), "lines")</pre>
+<ul><li>The resource must exist and an Internet connection is needed; otherwise a <code>URLError</code> is raised.</li><li>The data arrives as <b>bytes</b>, so <code>decode</code> is used to turn it into text.</li><li>The third-party module <code>requests</code> is simpler: <code>requests.get(url).text</code>.</li><li>Check that you have <b>permission</b> to use what you download.</li></ul>
+<div class="bx panel"><p><b>Practice (with answers):</b></p><ol><li>What does <code>{"a": 1, "b": 2}.get("c", 5)</code> return? Answer: 5.</li><li>Why can a list not be a dictionary key? Answer: it is mutable, so it cannot be hashed.</li><li>What is the shape of <code>np.zeros((4, 2)).T</code>? Answer: (2, 4).</li><li>What is <code>np.array([5, 8, 2])[np.array([5, 8, 2]) &gt; 4]</code>? Answer: the array [5 8].</li><li>Can arrays of shapes (2, 3) and (2, 1) be added? Answer: yes; the result has shape (2, 3).</li><li>What does <code>readline()</code> return at the end of a file? Answer: the empty string.</li><li>Which mode adds to a file without erasing it? Answer: "a".</li></ol></div>
+<h2 id="s4">Quick Revision</h2>
+<div class="bx panel"><ul><li>Dictionary: unique immutable keys mapped to values; <code>d[k]</code> raises KeyError if absent, <code>d.get(k, default)</code> does not.</li><li>keys, values, items, get, update, pop, copy; <code>in</code> tests the keys.</li><li><code>b = d</code> is an alias; <code>d.copy()</code> is a separate dictionary.</li><li>ndarray: one dtype, fixed size, vectorised; <code>shape</code>, <code>ndim</code>, <code>size</code>, <code>reshape</code>, <code>T</code>.</li><li><code>a[rows, columns]</code>; a NumPy slice is a view; mask with a Boolean array.</li><li>Broadcasting: compare shapes from the right; dimensions must be equal or 1.</li><li>open, read or write, close; <code>with</code> closes automatically; "w" erases, "a" appends.</li><li>read: one string; readline: one line; readlines: a list; binary mode "b" uses bytes.</li><li>os: getcwd, listdir, path.join, path.isdir; urllib.request fetches from the Web.</li></ul></div>
+<h2 id="s5">3.4 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>What is a dictionary? Explain dictionary operations with examples.</li><li>Explain any six dictionary methods with examples.</li><li>Explain aliasing and copying of dictionaries.</li><li>Write a program to print the 10 most frequent words in a text file.</li><li>Differentiate between a Python list and a NumPy array.</li><li>Explain shape, reshaping and slicing of NumPy arrays with examples.</li><li>What is masking? Select all the elements between two limits from an array.</li><li>State the broadcasting rule and explain it with examples.</li><li>Explain the file opening modes. Why is the <code>with</code> statement preferred?</li><li>Differentiate between <code>read()</code>, <code>readline()</code> and <code>readlines()</code>.</li><li>Write a program to sort the contents of a text file into another file.</li><li>Write a program to display the contents of a folder recursively.</li><li>How are binary files copied? How is a file fetched from the Web?</li></ol></div>

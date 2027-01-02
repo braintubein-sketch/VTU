@@ -1,0 +1,957 @@
+<h2 id="module-1">Module 1: Calculus (Partial Differentiation)</h2>
+<h3 id="m1-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Partial derivatives</span> Define the partial derivatives of z = f(x, y) and give their geometrical meaning. If u = x<sup>3</sup> + y<sup>3</sup> − 3axy, find all first and second order partial derivatives and verify that u<sub>xy</sub> = u<sub>yx</sub>.</span></h3>
+<p class="ans">Answer</p>
+<p>Let z = f(x, y). The <b>partial derivative of z with respect to x</b> is the ordinary derivative of z with respect to x, treating y as a <b>constant</b>:</p>
+<p><b>∂z/∂x = lim (h → 0) [f(x + h, y) − f(x, y)] / h</b></p>
+<p>Similarly, the partial derivative with respect to y treats x as a constant:</p>
+<p><b>∂z/∂y = lim (k → 0) [f(x, y + k) − f(x, y)] / k</b></p>
+<p>Other notations: ∂z/∂x = f<sub>x</sub> = z<sub>x</sub> = ∂f/∂x, and ∂z/∂y = f<sub>y</sub> = z<sub>y</sub>.</p>
+<p><b>Geometrical meaning:</b> ∂z/∂x at a point is the <b>slope of the curve</b> cut on the surface z = f(x, y) by the plane y = constant, that is, the rate of change of z in the x-direction. ∂z/∂y is the slope in the y-direction.</p>
+<h4>Higher-order partial derivatives</h4>
+<p>Partial derivatives of ∂z/∂x and ∂z/∂y are the second-order partial derivatives:</p>
+<div class="tw"><table><thead><tr><th>Notation</th><th>Meaning</th></tr></thead><tbody><tr><td>∂<sup>2</sup>z/∂x<sup>2</sup> = f<sub>xx</sub></td><td>Differentiate ∂z/∂x again with respect to x</td></tr><tr><td>∂<sup>2</sup>z/∂y<sup>2</sup> = f<sub>yy</sub></td><td>Differentiate ∂z/∂y again with respect to y</td></tr><tr><td>∂<sup>2</sup>z/∂x∂y = f<sub>yx</sub></td><td>Differentiate ∂z/∂y with respect to x</td></tr><tr><td>∂<sup>2</sup>z/∂y∂x = f<sub>xy</sub></td><td>Differentiate ∂z/∂x with respect to y</td></tr></tbody></table></div>
+<p>If f and its partial derivatives are <b>continuous</b>, the mixed partial derivatives are equal: <b>∂<sup>2</sup>z/∂x∂y = ∂<sup>2</sup>z/∂y∂x</b> (Schwarz's / Clairaut's theorem). This is a useful check in problems.</p>
+<p>An equation of the form u<sub>xx</sub> + u<sub>yy</sub> = 0 is <b>Laplace's equation</b>, and functions that satisfy it are called <b>harmonic functions</b>. They describe steady-state temperature, electrostatic potential and ideal fluid flow.</p>
+<p><b>u = x<sup>3</sup> + y<sup>3</sup> − 3axy</b></p>
+<p>u<sub>x</sub> = 3x<sup>2</sup> − 3ay,   u<sub>y</sub> = 3y<sup>2</sup> − 3ax</p>
+<p>u<sub>xx</sub> = 6x,   u<sub>yy</sub> = 6y</p>
+<p>u<sub>xy</sub> = ∂/∂y (3x<sup>2</sup> − 3ay) = −3a,   u<sub>yx</sub> = ∂/∂x (3y<sup>2</sup> − 3ax) = −3a.   Hence u<sub>xy</sub> = u<sub>yx</sub>.</p>
+<h3 id="m1-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Laplace’s equation in two variables</span> Show that u<sub>xx</sub> + u<sub>yy</sub> = 0 for (a) u = log(x<sup>2</sup> + y<sup>2</sup>), (b) u = e<sup>x</sup>(x cos y − y sin y).</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<p>u<sub>x</sub> = 2x / (x<sup>2</sup> + y<sup>2</sup>)</p>
+<p>u<sub>xx</sub> = [2(x<sup>2</sup> + y<sup>2</sup>) − 2x · 2x] / (x<sup>2</sup> + y<sup>2</sup>)<sup>2</sup> = 2(y<sup>2</sup> − x<sup>2</sup>) / (x<sup>2</sup> + y<sup>2</sup>)<sup>2</sup></p>
+<p>By symmetry (interchange x and y): u<sub>yy</sub> = 2(x<sup>2</sup> − y<sup>2</sup>) / (x<sup>2</sup> + y<sup>2</sup>)<sup>2</sup></p>
+<p>Adding: u<sub>xx</sub> + u<sub>yy</sub> = [2(y<sup>2</sup> − x<sup>2</sup>) + 2(x<sup>2</sup> − y<sup>2</sup>)] / (x<sup>2</sup> + y<sup>2</sup>)<sup>2</sup> = 0.</p>
+<p><b>(b)</b></p>
+<p>u<sub>x</sub> = e<sup>x</sup>(x cos y − y sin y) + e<sup>x</sup> cos y = e<sup>x</sup>(x cos y − y sin y + cos y)</p>
+<p>u<sub>xx</sub> = e<sup>x</sup>(x cos y − y sin y + cos y) + e<sup>x</sup> cos y = e<sup>x</sup>(x cos y − y sin y + 2 cos y)</p>
+<p>u<sub>y</sub> = e<sup>x</sup>(−x sin y − sin y − y cos y)</p>
+<p>u<sub>yy</sub> = e<sup>x</sup>(−x cos y − cos y − cos y + y sin y) = e<sup>x</sup>(−x cos y − 2 cos y + y sin y)</p>
+<p>Adding: u<sub>xx</sub> + u<sub>yy</sub> = e<sup>x</sup>[x cos y − y sin y + 2 cos y − x cos y − 2 cos y + y sin y] = 0.</p>
+<h3 id="m1-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Laplace’s equation in three variables, and z = x<sup>y</sup></span> (a) If u = (x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>)<sup>−1/2</sup>, show that u<sub>xx</sub> + u<sub>yy</sub> + u<sub>zz</sub> = 0. (b) If z = x<sup>y</sup>, show that ∂<sup>2</sup>z/∂x∂y = ∂<sup>2</sup>z/∂y∂x.</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<p>Let r<sup>2</sup> = x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>, so u = r<sup>−1</sup> and ∂r/∂x = x/r.</p>
+<p>u<sub>x</sub> = −r<sup>−2</sup> · (x/r) = −x r<sup>−3</sup></p>
+<p>u<sub>xx</sub> = −r<sup>−3</sup> + 3x r<sup>−4</sup> · (x/r) = −r<sup>−3</sup> + 3x<sup>2</sup> r<sup>−5</sup></p>
+<p>Similarly u<sub>yy</sub> = −r<sup>−3</sup> + 3y<sup>2</sup> r<sup>−5</sup> and u<sub>zz</sub> = −r<sup>−3</sup> + 3z<sup>2</sup> r<sup>−5</sup>.</p>
+<p>Adding: −3r<sup>−3</sup> + 3(x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>) r<sup>−5</sup> = −3r<sup>−3</sup> + 3r<sup>2</sup> r<sup>−5</sup> = 0.</p>
+<p><b>(b)</b></p>
+<p>z<sub>x</sub> = y x<sup>y−1</sup>,   z<sub>y</sub> = x<sup>y</sup> log x</p>
+<p>z<sub>xy</sub> = ∂/∂y (y x<sup>y−1</sup>) = x<sup>y−1</sup> + y x<sup>y−1</sup> log x</p>
+<p>z<sub>yx</sub> = ∂/∂x (x<sup>y</sup> log x) = y x<sup>y−1</sup> log x + x<sup>y</sup> (1/x) = y x<sup>y−1</sup> log x + x<sup>y−1</sup></p>
+<p>Hence z<sub>xy</sub> = z<sub>yx</sub>.</p>
+<h3 id="m1-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Total differential, errors</span> Define the total differential. (a) The sides of a rectangle are 4 cm and 3 cm, each with a possible error of 0.01 cm. Find the error in the area. (b) T = 2π√(l/g): find the maximum percentage error in T for errors of 2% in l and 1% in g.</span></h3>
+<p class="ans">Answer</p>
+<p>If u = f(x, y), a small change dx in x and dy in y produces a change in u given by the <b>total differential</b>:</p>
+<p><b>du = (∂u/∂x) dx + (∂u/∂y) dy</b></p>
+<p>For a function of three variables u = f(x, y, z): du = u<sub>x</sub> dx + u<sub>y</sub> dy + u<sub>z</sub> dz. The total differential is used to estimate <b>errors and approximations</b>: if x and y are measured with small errors δx and δy, the error in u is approximately δu ≈ u<sub>x</sub> δx + u<sub>y</sub> δy.</p>
+<p><b>(a)</b></p>
+<p>A = xy, so δA ≈ (∂A/∂x) δx + (∂A/∂y) δy = y δx + x δy</p>
+<p>δA ≈ 3(0.01) + 4(0.01) = 0.07 sq. cm</p>
+<p>Percentage error = (δA/A) × 100 = (0.07/12) × 100 ≈ <b>0.58%</b></p>
+<p><b>(b)</b></p>
+<p>log T = log 2π + (1/2) log l − (1/2) log g</p>
+<p>Differentiating: δT/T = (1/2)(δl/l) − (1/2)(δg/g)</p>
+<p>Maximum error (errors adding up): (δT/T) × 100 = (1/2)(2) + (1/2)(1) = <b>1.5%</b></p>
+<h3 id="m1-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Total derivative</span> Define the total derivative. If u = x<sup>2</sup> + y<sup>2</sup> with x = at<sup>2</sup> and y = 2at, find du/dt and verify the result.</span></h3>
+<p class="ans">Answer</p>
+<p>If u = f(x, y) where x = φ(t) and y = ψ(t) are functions of a single variable t, then u is a function of t alone, and its <b>total derivative</b> is</p>
+<p><b>du/dt = (∂u/∂x)(dx/dt) + (∂u/∂y)(dy/dt)</b></p>
+<p>For u = f(x, y, z) with x, y, z functions of t: du/dt = u<sub>x</sub> (dx/dt) + u<sub>y</sub> (dy/dt) + u<sub>z</sub> (dz/dt).</p>
+<figure><svg viewBox="0 0 493.3 67.6" role="img" aria-label="Dependency diagram for the total derivative du/dt" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="140.4" height="39.6" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="84.2" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">u = f(x, y)</text><text x="84.2" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">depends on x and y</text><rect x="176.4" y="14" width="140.4" height="39.6" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">x = φ(t), y = ψ(t)</text><text x="246.6" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">both depend on t</text><rect x="338.9" y="14" width="140.4" height="39.6" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="409.1" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">t</text><text x="409.1" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">single independent variable</text><path d="M156.4 33.8L174.4 33.8" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M174.4 33.8L169.8 31.9L169.8 35.7Z" fill="#1f3a5f"/><path d="M318.9 33.8L336.9 33.8" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M336.9 33.8L332.2 31.9L332.2 35.7Z" fill="#1f3a5f"/></svg><figcaption>Figure 1 Dependency diagram for the total derivative du/dt</figcaption></figure>
+<h4>Example</h4>
+<p>∂u/∂x = 2x, ∂u/∂y = 2y, dx/dt = 2at, dy/dt = 2a</p>
+<p>du/dt = 2x(2at) + 2y(2a) = 2(at<sup>2</sup>)(2at) + 2(2at)(2a) = 4a<sup>2</sup>t<sup>3</sup> + 8a<sup>2</sup>t</p>
+<p>Check: u = a<sup>2</sup>t<sup>4</sup> + 4a<sup>2</sup>t<sup>2</sup>, so du/dt = 4a<sup>2</sup>t<sup>3</sup> + 8a<sup>2</sup>t.   Verified.</p>
+<h3 id="m1-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Implicit functions</span> Derive the formula for dy/dx of an implicit function. Find dy/dx for (a) x<sup>3</sup> + y<sup>3</sup> = 3axy, (b) x<sup>y</sup> + y<sup>x</sup> = c.</span></h3>
+<p class="ans">Answer</p>
+<p>If y is defined implicitly by f(x, y) = c (a constant), then df = f<sub>x</sub> dx + f<sub>y</sub> dy = 0, so</p>
+<p><b>dy/dx = − f<sub>x</sub> / f<sub>y</sub></b>   (provided f<sub>y</sub> ≠ 0)</p>
+<p><b>(a)</b></p>
+<p>f(x, y) = x<sup>3</sup> + y<sup>3</sup> − 3axy,   f<sub>x</sub> = 3x<sup>2</sup> − 3ay,   f<sub>y</sub> = 3y<sup>2</sup> − 3ax</p>
+<p>dy/dx = −(3x<sup>2</sup> − 3ay)/(3y<sup>2</sup> − 3ax) = (ay − x<sup>2</sup>)/(y<sup>2</sup> − ax)</p>
+<p><b>(b)</b></p>
+<p>f = x<sup>y</sup> + y<sup>x</sup> − c.   f<sub>x</sub> = y x<sup>y−1</sup> + y<sup>x</sup> log y,   f<sub>y</sub> = x<sup>y</sup> log x + x y<sup>x−1</sup></p>
+<p>dy/dx = −(y x<sup>y−1</sup> + y<sup>x</sup> log y) / (x<sup>y</sup> log x + x y<sup>x−1</sup>)</p>
+<h3 id="m1-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Composite functions</span> State the chain rule. (a) If u = f(x − y, y − z, z − x), show that u<sub>x</sub> + u<sub>y</sub> + u<sub>z</sub> = 0. (b) If u = f(2x − 3y, 3y − 4z, 4z − 2x), show that (1/2)u<sub>x</sub> + (1/3)u<sub>y</sub> + (1/4)u<sub>z</sub> = 0.</span></h3>
+<p class="ans">Answer</p>
+<p>If u = f(x, y) where x and y are themselves functions of two variables r and s, i.e. x = φ(r, s) and y = ψ(r, s), then u is a <b>composite function</b> of r and s. The <b>chain rule</b> gives</p>
+<p><b>∂u/∂r = (∂u/∂x)(∂x/∂r) + (∂u/∂y)(∂y/∂r)</b></p>
+<p><b>∂u/∂s = (∂u/∂x)(∂x/∂s) + (∂u/∂y)(∂y/∂s)</b></p>
+<figure><svg viewBox="0 0 493.3 92" role="img" aria-label="Chain rule for a composite function u = f(x, y), x = φ(r, s), y = ψ(r, s)" font-family="Verdana,DejaVu Sans,sans-serif"><text x="73" y="22" font-size="7.4" fill="#1f3a5f" font-weight="700" text-anchor="middle">Independent variables</text><text x="420.3" y="22" font-size="7.4" fill="#1f3a5f" font-weight="700" text-anchor="middle">Function</text><rect x="171.6" y="29.6" width="150" height="46.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="45" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Intermediate variables</text><text x="246.6" y="58.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">x depends on r and s</text><text x="246.6" y="67.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">y depends on r and s</text><rect x="14" y="28" width="118" height="22" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="73" y="41.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">r</text><rect x="14" y="56" width="118" height="22" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="73" y="69.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">s</text><path d="M133 39L169.6 53" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M169.6 53L166.8 50.2L165.6 53.1Z" fill="#1f3a5f"/><path d="M133 67L169.6 53" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M169.6 53L165.6 52.9L166.8 55.8Z" fill="#1f3a5f"/><rect x="361.3" y="42" width="118" height="22" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="420.3" y="55.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">u depends on x and y</text><path d="M323.6 53L359.3 53" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M359.3 53L355.6 51.4L355.6 54.6Z" fill="#1f3a5f"/></svg><figcaption>Figure 2 Chain rule for a composite function u = f(x, y), x = φ(r, s), y = ψ(r, s)</figcaption></figure>
+<p>To write the chain rule, follow <b>every path</b> from u down to the variable you are differentiating with respect to, multiply the derivatives along each path, and add the results.</p>
+<p><b>(a)</b></p>
+<p>Let p = x − y, q = y − z, r = z − x, so u = f(p, q, r).</p>
+<p>∂u/∂x = u<sub>p</sub>(1) + u<sub>q</sub>(0) + u<sub>r</sub>(−1) = u<sub>p</sub> − u<sub>r</sub></p>
+<p>∂u/∂y = u<sub>p</sub>(−1) + u<sub>q</sub>(1) + u<sub>r</sub>(0) = −u<sub>p</sub> + u<sub>q</sub></p>
+<p>∂u/∂z = u<sub>p</sub>(0) + u<sub>q</sub>(−1) + u<sub>r</sub>(1) = −u<sub>q</sub> + u<sub>r</sub></p>
+<p>Adding: ∂u/∂x + ∂u/∂y + ∂u/∂z = 0.</p>
+<p><b>(b)</b></p>
+<p>Let p = 2x − 3y, q = 3y − 4z, r = 4z − 2x.</p>
+<p>u<sub>x</sub> = 2u<sub>p</sub> − 2u<sub>r</sub>,   u<sub>y</sub> = −3u<sub>p</sub> + 3u<sub>q</sub>,   u<sub>z</sub> = −4u<sub>q</sub> + 4u<sub>r</sub></p>
+<p>(1/2)u<sub>x</sub> + (1/3)u<sub>y</sub> + (1/4)u<sub>z</sub> = (u<sub>p</sub> − u<sub>r</sub>) + (−u<sub>p</sub> + u<sub>q</sub>) + (−u<sub>q</sub> + u<sub>r</sub>) = 0.</p>
+<h3 id="m1-q8" class="sq"><span class="no">Q8</span><span><span class="topic">Change to polar coordinates</span> If z = f(x, y), x = r cos θ, y = r sin θ, show that (z<sub>x</sub>)<sup>2</sup> + (z<sub>y</sub>)<sup>2</sup> = (z<sub>r</sub>)<sup>2</sup> + (1/r<sup>2</sup>)(z<sub>θ</sub>)<sup>2</sup>.</span></h3>
+<p class="ans">Answer</p>
+<p>∂x/∂r = cos θ, ∂y/∂r = sin θ, ∂x/∂θ = −r sin θ, ∂y/∂θ = r cos θ</p>
+<p>z<sub>r</sub> = z<sub>x</sub> cos θ + z<sub>y</sub> sin θ</p>
+<p>z<sub>θ</sub> = −z<sub>x</sub> r sin θ + z<sub>y</sub> r cos θ, so (1/r) z<sub>θ</sub> = −z<sub>x</sub> sin θ + z<sub>y</sub> cos θ</p>
+<p>Squaring and adding: (z<sub>r</sub>)<sup>2</sup> + (1/r<sup>2</sup>)(z<sub>θ</sub>)<sup>2</sup> = z<sub>x</sub><sup>2</sup>(cos<sup>2</sup>θ + sin<sup>2</sup>θ) + z<sub>y</sub><sup>2</sup>(sin<sup>2</sup>θ + cos<sup>2</sup>θ) + 2z<sub>x</sub>z<sub>y</sub>(sin θ cos θ − sin θ cos θ)</p>
+<p>= (z<sub>x</sub>)<sup>2</sup> + (z<sub>y</sub>)<sup>2</sup>.</p>
+<h3 id="m1-q9" class="sq"><span class="no">Q9</span><span><span class="topic">u = f(r)</span> If u = f(r) with r<sup>2</sup> = x<sup>2</sup> + y<sup>2</sup>, show that u<sub>xx</sub> + u<sub>yy</sub> = f″(r) + (1/r) f′(r).</span></h3>
+<p class="ans">Answer</p>
+<p>From r<sup>2</sup> = x<sup>2</sup> + y<sup>2</sup>: ∂r/∂x = x/r, ∂r/∂y = y/r.</p>
+<p>u<sub>x</sub> = f'(r) (x/r)</p>
+<p>u<sub>xx</sub> = f''(r)(x/r)<sup>2</sup> + f'(r) · ∂/∂x(x/r) = f''(r) x<sup>2</sup>/r<sup>2</sup> + f'(r)(r − x · x/r)/r<sup>2</sup> = f''(r) x<sup>2</sup>/r<sup>2</sup> + f'(r) y<sup>2</sup>/r<sup>3</sup></p>
+<p>Similarly u<sub>yy</sub> = f''(r) y<sup>2</sup>/r<sup>2</sup> + f'(r) x<sup>2</sup>/r<sup>3</sup></p>
+<p>Adding: u<sub>xx</sub> + u<sub>yy</sub> = f''(r)(x<sup>2</sup> + y<sup>2</sup>)/r<sup>2</sup> + f'(r)(x<sup>2</sup> + y<sup>2</sup>)/r<sup>3</sup> = f''(r) + (1/r) f'(r).</p>
+<h3 id="m1-q10" class="sq"><span class="no">Q10</span><span><span class="topic">Jacobian and its properties</span> Define the Jacobian and write its properties. Find ∂(u, v)/∂(x, y) for u = x<sup>2</sup> − 2y<sup>2</sup>, v = xy.</span></h3>
+<p class="ans">Answer</p>
+<p>If u and v are functions of two independent variables x and y, the <b>Jacobian</b> of u, v with respect to x, y is the determinant</p>
+<div class="fx"><b>J = ∂(u, v)/∂(x, y) = <table class="mt det"><tbody><tr><td>u<sub>x</sub></td><td>u<sub>y</sub></td></tr><tr><td>v<sub>x</sub></td><td>v<sub>y</sub></td></tr></tbody></table> = u<sub>x</sub>v<sub>y</sub> − u<sub>y</sub>v<sub>x</sub></b></div>
+<p>For three functions u, v, w of x, y, z, the Jacobian ∂(u, v, w)/∂(x, y, z) is the 3 × 3 determinant whose rows are (u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub>), (v<sub>x</sub>, v<sub>y</sub>, v<sub>z</sub>) and (w<sub>x</sub>, w<sub>y</sub>, w<sub>z</sub>).</p>
+<div class="fx">∂(u, v, w)/∂(x, y, z) = <table class="mt det"><tbody><tr><td>u<sub>x</sub></td><td>u<sub>y</sub></td><td>u<sub>z</sub></td></tr><tr><td>v<sub>x</sub></td><td>v<sub>y</sub></td><td>v<sub>z</sub></td></tr><tr><td>w<sub>x</sub></td><td>w<sub>y</sub></td><td>w<sub>z</sub></td></tr></tbody></table></div>
+<p>The Jacobian measures how a transformation <b>stretches or shrinks areas (or volumes)</b> locally. It is used when changing variables in double and triple integrals, for example dx dy = |J| dr dθ in polar coordinates.</p>
+<h4>Properties</h4>
+<div class="tw"><table><thead><tr><th>Property</th><th>Statement</th></tr></thead><tbody><tr><td>Inverse</td><td>If J = ∂(u, v)/∂(x, y) and J' = ∂(x, y)/∂(u, v), then <b>J · J' = 1</b></td></tr><tr><td>Chain rule</td><td>If u, v are functions of r, s and r, s are functions of x, y, then <b>∂(u, v)/∂(x, y) = ∂(u, v)/∂(r, s) · ∂(r, s)/∂(x, y)</b></td></tr><tr><td>Functional dependence</td><td>If u and v are functionally dependent (a relation F(u, v) = 0 exists), then <b>∂(u, v)/∂(x, y) = 0</b>, and conversely</td></tr></tbody></table></div>
+<p><b>u = x<sup>2</sup> − 2y<sup>2</sup>, v = xy</b></p>
+<p>u<sub>x</sub> = 2x, u<sub>y</sub> = −4y, v<sub>x</sub> = y, v<sub>y</sub> = x</p>
+<p>J = (2x)(x) − (−4y)(y) = 2x<sup>2</sup> + 4y<sup>2</sup></p>
+<h3 id="m1-q11" class="sq"><span class="no">Q11</span><span><span class="topic">Jacobians of polar and spherical coordinates</span> (a) For x = r cos θ, y = r sin θ find ∂(x, y)/∂(r, θ) and ∂(r, θ)/∂(x, y). (b) For x = r sin θ cos φ, y = r sin θ sin φ, z = r cos θ show that ∂(x, y, z)/∂(r, θ, φ) = r<sup>2</sup> sin θ.</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<p>x<sub>r</sub> = cos θ, x<sub>θ</sub> = −r sin θ, y<sub>r</sub> = sin θ, y<sub>θ</sub> = r cos θ</p>
+<p>∂(x, y)/∂(r, θ) = cos θ · r cos θ − (−r sin θ)(sin θ) = r(cos<sup>2</sup>θ + sin<sup>2</sup>θ) = r</p>
+<p>By the inverse property, ∂(r, θ)/∂(x, y) = 1/r.</p>
+<p><b>(b)</b></p>
+<div class="fx">J = <table class="mt det"><tbody><tr><td>sin θ cos φ</td><td>r cos θ cos φ</td><td>−r sin θ sin φ</td></tr><tr><td>sin θ sin φ</td><td>r cos θ sin φ</td><td>r sin θ cos φ</td></tr><tr><td>cos θ</td><td>−r sin θ</td><td>0</td></tr></tbody></table></div>
+<p>Expanding along the third row:</p>
+<p>cos θ [r<sup>2</sup> sin θ cos θ cos<sup>2</sup>φ + r<sup>2</sup> sin θ cos θ sin<sup>2</sup>φ] + r sin θ [r sin<sup>2</sup>θ cos<sup>2</sup>φ + r sin<sup>2</sup>θ sin<sup>2</sup>φ]</p>
+<p>= r<sup>2</sup> sin θ cos<sup>2</sup>θ + r<sup>2</sup> sin<sup>3</sup>θ = r<sup>2</sup> sin θ (cos<sup>2</sup>θ + sin<sup>2</sup>θ) = r<sup>2</sup> sin θ.</p>
+<h3 id="m1-q12" class="sq"><span class="no">Q12</span><span><span class="topic">J J′ = 1 and functional dependence</span> (a) If x = u(1 − v), y = uv, find J and J′ and verify that J J′ = 1. (b) Show that u = (x + y)/(1 − xy) and v = tan<sup>−1</sup>x + tan<sup>−1</sup>y are functionally dependent and find the relation.</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<p>x<sub>u</sub> = 1 − v, x<sub>v</sub> = −u, y<sub>u</sub> = v, y<sub>v</sub> = u ⇒ J = (1 − v)u − (−u)(v) = u</p>
+<p>Solving: x + y = u ⇒ u = x + y and v = y/(x + y).</p>
+<p>u<sub>x</sub> = 1, u<sub>y</sub> = 1, v<sub>x</sub> = −y/(x + y)<sup>2</sup>, v<sub>y</sub> = x/(x + y)<sup>2</sup></p>
+<p>J' = (1)(x/(x + y)<sup>2</sup>) − (1)(−y/(x + y)<sup>2</sup>) = 1/(x + y) = 1/u</p>
+<p>Hence JJ' = u · (1/u) = 1.</p>
+<p><b>(b)</b></p>
+<p>u<sub>x</sub> = [(1 − xy) + y(x + y)]/(1 − xy)<sup>2</sup> = (1 + y<sup>2</sup>)/(1 − xy)<sup>2</sup>,   u<sub>y</sub> = (1 + x<sup>2</sup>)/(1 − xy)<sup>2</sup></p>
+<p>v<sub>x</sub> = 1/(1 + x<sup>2</sup>),   v<sub>y</sub> = 1/(1 + y<sup>2</sup>)</p>
+<p>J = u<sub>x</sub>v<sub>y</sub> − u<sub>y</sub>v<sub>x</sub> = 1/(1 − xy)<sup>2</sup> − 1/(1 − xy)<sup>2</sup> = 0, so u and v are functionally dependent.</p>
+<p>Relation: tan v = tan(tan<sup>−1</sup>x + tan<sup>−1</sup>y) = (x + y)/(1 − xy) = u, i.e. <b>u = tan v</b>.</p>
+<h3 id="m1-q13" class="sq"><span class="no">Q13</span><span><span class="topic">Taylor’s series</span> State Taylor’s series for two variables. Expand x<sup>2</sup>y + 3y − 2 in powers of (x − 1) and (y + 2).</span></h3>
+<p class="ans">Answer</p>
+<p>If f(x, y) and all its partial derivatives up to the required order are continuous in a neighbourhood of the point (a, b), then</p>
+<p><b>f(a + h, b + k) = f(a, b) + [h f<sub>x</sub> + k f<sub>y</sub>] + (1/2!)[h<sup>2</sup> f<sub>xx</sub> + 2hk f<sub>xy</sub> + k<sup>2</sup> f<sub>yy</sub>] + (1/3!)[h<sup>3</sup> f<sub>xxx</sub> + 3h<sup>2</sup>k f<sub>xxy</sub> + 3hk<sup>2</sup> f<sub>xyy</sub> + k<sup>3</sup> f<sub>yyy</sub>] + ...</b></p>
+<p>where all derivatives are evaluated at (a, b). Putting a + h = x and b + k = y (so h = x − a, k = y − b), the <b>Taylor series of f(x, y) about (a, b)</b> is</p>
+<p><b>f(x, y) = f(a, b) + [(x − a) f<sub>x</sub> + (y − b) f<sub>y</sub>] + (1/2!)[(x − a)<sup>2</sup> f<sub>xx</sub> + 2(x − a)(y − b) f<sub>xy</sub> + (y − b)<sup>2</sup> f<sub>yy</sub>] + ...</b></p>
+<h4>Example</h4>
+<p>Here (a, b) = (1, −2). f(1, −2) = (1)(−2) + 3(−2) − 2 = −10</p>
+<p>f<sub>x</sub> = 2xy → −4;   f<sub>y</sub> = x<sup>2</sup> + 3 → 4</p>
+<p>f<sub>xx</sub> = 2y → −4;   f<sub>xy</sub> = 2x → 2;   f<sub>yy</sub> = 0</p>
+<p>f<sub>xxy</sub> = 2; all other third-order derivatives are 0; fourth and higher are 0.</p>
+<p>f(x, y) = −10 + [−4(x − 1) + 4(y + 2)] + (1/2)[−4(x − 1)<sup>2</sup> + 2·2(x − 1)(y + 2)] + (1/6)[3·2(x − 1)<sup>2</sup>(y + 2)]</p>
+<p>= −10 − 4(x − 1) + 4(y + 2) − 2(x − 1)<sup>2</sup> + 2(x − 1)(y + 2) + (x − 1)<sup>2</sup>(y + 2)</p>
+<p>Check at (2, 0): f = 4·0 + 0 − 2 = −2; series: −10 − 4 + 8 − 2 + 4 + 2 = −2.   Correct.</p>
+<h3 id="m1-q14" class="sq"><span class="no">Q14</span><span><span class="topic">Maclaurin’s series</span> State Maclaurin’s series for two variables. Expand up to terms of the third degree: (a) e<sup>x</sup> log(1 + y), (b) e<sup>x</sup> sin y.</span></h3>
+<p class="ans">Answer</p>
+<p>Taking the point (a, b) = (0, 0) gives <b>Maclaurin's series</b>:</p>
+<p><b>f(x, y) = f(0, 0) + [x f<sub>x</sub> + y f<sub>y</sub>] + (1/2!)[x<sup>2</sup> f<sub>xx</sub> + 2xy f<sub>xy</sub> + y<sup>2</sup> f<sub>yy</sub>] + (1/3!)[x<sup>3</sup> f<sub>xxx</sub> + 3x<sup>2</sup>y f<sub>xxy</sub> + 3xy<sup>2</sup> f<sub>xyy</sub> + y<sup>3</sup> f<sub>yyy</sub>] + ...</b></p>
+<p>with derivatives evaluated at (0, 0). These expansions give <b>polynomial approximations</b> of a function near a point, used in error analysis, numerical methods and optimisation.</p>
+<p><b>(a)</b></p>
+<p>f(0, 0) = 0;  f<sub>x</sub> = e<sup>x</sup> log(1 + y) → 0;  f<sub>y</sub> = e<sup>x</sup>/(1 + y) → 1</p>
+<p>f<sub>xx</sub> = e<sup>x</sup> log(1 + y) → 0;  f<sub>xy</sub> = e<sup>x</sup>/(1 + y) → 1;  f<sub>yy</sub> = −e<sup>x</sup>/(1 + y)<sup>2</sup> → −1</p>
+<p>f<sub>xxx</sub> → 0;  f<sub>xxy</sub> = e<sup>x</sup>/(1 + y) → 1;  f<sub>xyy</sub> = −e<sup>x</sup>/(1 + y)<sup>2</sup> → −1;  f<sub>yyy</sub> = 2e<sup>x</sup>/(1 + y)<sup>3</sup> → 2</p>
+<p>f(x, y) = y + (1/2)[2xy − y<sup>2</sup>] + (1/6)[3x<sup>2</sup>y − 3xy<sup>2</sup> + 2y<sup>3</sup>] + ...</p>
+<p>= <b>y + xy − y<sup>2</sup>/2 + x<sup>2</sup>y/2 − xy<sup>2</sup>/2 + y<sup>3</sup>/3 + ...</b></p>
+<p><b>(b)</b></p>
+<p>f(0, 0) = 0; f<sub>x</sub> = e<sup>x</sup> sin y → 0; f<sub>y</sub> = e<sup>x</sup> cos y → 1</p>
+<p>f<sub>xx</sub> → 0; f<sub>xy</sub> = e<sup>x</sup> cos y → 1; f<sub>yy</sub> = −e<sup>x</sup> sin y → 0</p>
+<p>f<sub>xxx</sub> → 0; f<sub>xxy</sub> = e<sup>x</sup> cos y → 1; f<sub>xyy</sub> = −e<sup>x</sup> sin y → 0; f<sub>yyy</sub> = −e<sup>x</sup> cos y → −1</p>
+<p>e<sup>x</sup> sin y = y + (1/2)(2xy) + (1/6)(3x<sup>2</sup>y − y<sup>3</sup>) + ... = <b>y + xy + x<sup>2</sup>y/2 − y<sup>3</sup>/6 + ...</b></p>
+<p>(Check: (1 + x + x<sup>2</sup>/2)(y − y<sup>3</sup>/6) gives the same terms up to degree 3.)</p>
+<h3 id="m1-q15" class="sq"><span class="no">Q15</span><span><span class="topic">Maxima and minima: conditions</span> Write the necessary and sufficient conditions for the maxima and minima of f(x, y). Find the extreme values of x<sup>3</sup> + y<sup>3</sup> − 3xy.</span></h3>
+<p class="ans">Answer</p>
+<p>A function f(x, y) has a <b>maximum</b> at (a, b) if f(a, b) &gt; f(a + h, b + k) for all small positive or negative values of h and k; that is, f(a, b) is greater than the values of f at all nearby points. It has a <b>minimum</b> at (a, b) if f(a, b) &lt; f(a + h, b + k) for all small h, k. Maximum and minimum values together are called <b>extreme values</b> (extrema).</p>
+<p>A point where f<sub>x</sub> = 0 and f<sub>y</sub> = 0 is called a <b>stationary point</b> (or critical point). Every extreme value occurs at a stationary point, but a stationary point need not be an extreme point: it may be a <b>saddle point</b>, where f increases in some directions and decreases in others (like the middle of a horse's saddle).</p>
+<h4>Conditions</h4>
+<ul><li><b>Necessary conditions:</b> f<sub>x</sub> = 0 and f<sub>y</sub> = 0 at (a, b).</li><li><b>Sufficient conditions:</b> let r = f<sub>xx</sub>, s = f<sub>xy</sub>, t = f<sub>yy</sub>, evaluated at the stationary point (a, b). Then:</li></ul>
+<div class="tw"><table><thead><tr><th>Condition at (a, b)</th><th>Conclusion</th></tr></thead><tbody><tr><td>rt − s<sup>2</sup> &gt; 0 and r &lt; 0</td><td>f has a <b>maximum</b> at (a, b)</td></tr><tr><td>rt − s<sup>2</sup> &gt; 0 and r &gt; 0</td><td>f has a <b>minimum</b> at (a, b)</td></tr><tr><td>rt − s<sup>2</sup> &lt; 0</td><td>(a, b) is a <b>saddle point</b> (no extreme value)</td></tr><tr><td>rt − s<sup>2</sup> = 0</td><td><b>Doubtful</b>: further investigation is needed</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 87.2" role="img" aria-label="Working rule to find maxima and minima of f(x, y)" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="75.5" height="59.2" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="51.7" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">1. Find f_x</text><text x="51.7" y="40.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">and f_y</text><text x="51.7" y="54" font-size="6.9" fill="#1d1d1f" text-anchor="middle">first partial</text><text x="51.7" y="63.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">derivatives</text><rect x="111.5" y="14" width="75.5" height="59.2" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="149.2" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">2. Solve f_x =</text><text x="149.2" y="40.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">0, f_y = 0</text><text x="149.2" y="54" font-size="6.9" fill="#1d1d1f" text-anchor="middle">gives stationary</text><text x="149.2" y="63.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">points</text><rect x="208.9" y="14" width="75.5" height="59.2" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="35.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">3. Find r, s, t</text><text x="246.6" y="48.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">r = f_xx, s = f_xy,</text><text x="246.6" y="58" font-size="6.9" fill="#1d1d1f" text-anchor="middle">t = f_yy</text><rect x="306.4" y="14" width="75.5" height="59.2" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="344.1" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">4. Test rt − s²</text><text x="344.1" y="40.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">at each point</text><text x="344.1" y="54" font-size="6.9" fill="#1d1d1f" text-anchor="middle">sign of rt − s² and</text><text x="344.1" y="63.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">r</text><rect x="403.8" y="14" width="75.5" height="59.2" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="441.5" y="31" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">5. Conclude</text><text x="441.5" y="44.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">max, min or</text><text x="441.5" y="53.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">saddle</text><text x="441.5" y="62.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">find the value</text><path d="M91.5 43.6L109.5 43.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M109.5 43.6L104.8 41.7L104.8 45.5Z" fill="#1f3a5f"/><path d="M188.9 43.6L206.9 43.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M206.9 43.6L202.3 41.7L202.3 45.5Z" fill="#1f3a5f"/><path d="M286.4 43.6L304.4 43.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M304.4 43.6L299.8 41.7L299.8 45.5Z" fill="#1f3a5f"/><path d="M383.8 43.6L401.8 43.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M401.8 43.6L397.2 41.7L397.2 45.5Z" fill="#1f3a5f"/></svg><figcaption>Figure 3 Working rule to find maxima and minima of f(x, y)</figcaption></figure>
+<h4>Example</h4>
+<p>f<sub>x</sub> = 3x<sup>2</sup> − 3y = 0 ⇒ y = x<sup>2</sup>;   f<sub>y</sub> = 3y<sup>2</sup> − 3x = 0 ⇒ x = y<sup>2</sup></p>
+<p>Substituting: x = x<sup>4</sup> ⇒ x(x<sup>3</sup> − 1) = 0 ⇒ x = 0 or x = 1. Stationary points: (0, 0) and (1, 1).</p>
+<p>r = f<sub>xx</sub> = 6x,   s = f<sub>xy</sub> = −3,   t = f<sub>yy</sub> = 6y</p>
+<p>At (0, 0): rt − s<sup>2</sup> = 0 − 9 = −9 &lt; 0 ⇒ saddle point.</p>
+<p>At (1, 1): rt − s<sup>2</sup> = 36 − 9 = 27 &gt; 0 and r = 6 &gt; 0 ⇒ <b>minimum</b>. Minimum value f(1, 1) = 1 + 1 − 3 = <b>−1</b>.</p>
+<h3 id="m1-q16" class="sq"><span class="no">Q16</span><span><span class="topic">Maxima and minima: solved problems</span> (a) Find the extreme values of x<sup>3</sup> + 3xy<sup>2</sup> − 15x<sup>2</sup> − 15y<sup>2</sup> + 72x. (b) Find the maximum value of xy(a − x − y), a &gt; 0.</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<p>f<sub>x</sub> = 3x<sup>2</sup> + 3y<sup>2</sup> − 30x + 72 = 0 ⇒ x<sup>2</sup> + y<sup>2</sup> − 10x + 24 = 0 ... (1)</p>
+<p>f<sub>y</sub> = 6xy − 30y = 0 ⇒ 6y(x − 5) = 0 ⇒ y = 0 or x = 5</p>
+<p>If y = 0: x<sup>2</sup> − 10x + 24 = 0 ⇒ x = 4, 6.   If x = 5: 25 + y<sup>2</sup> − 50 + 24 = 0 ⇒ y<sup>2</sup> = 1 ⇒ y = ±1.</p>
+<p>Stationary points: (4, 0), (6, 0), (5, 1), (5, −1).</p>
+<p>r = 6x − 30,   s = 6y,   t = 6x − 30</p>
+<p>(4, 0): r = −6, s = 0, t = −6, rt − s<sup>2</sup> = 36 &gt; 0, r &lt; 0 ⇒ <b>maximum</b>, f(4, 0) = 64 − 240 + 288 = <b>112</b></p>
+<p>(6, 0): r = 6, s = 0, t = 6, rt − s<sup>2</sup> = 36 &gt; 0, r &gt; 0 ⇒ <b>minimum</b>, f(6, 0) = 216 − 540 + 432 = <b>108</b></p>
+<p>(5, ±1): r = 0, s = ±6, t = 0, rt − s<sup>2</sup> = −36 &lt; 0 ⇒ saddle points.</p>
+<p><b>(b)</b></p>
+<p>f = axy − x<sup>2</sup>y − xy<sup>2</sup></p>
+<p>f<sub>x</sub> = ay − 2xy − y<sup>2</sup> = y(a − 2x − y) = 0,   f<sub>y</sub> = ax − x<sup>2</sup> − 2xy = x(a − x − 2y) = 0</p>
+<p>Stationary points: (0, 0), (0, a), (a, 0) and, solving a − 2x − y = 0 and a − x − 2y = 0, (a/3, a/3).</p>
+<p>r = −2y,   s = a − 2x − 2y,   t = −2x</p>
+<p>(0, 0): rt − s<sup>2</sup> = −a<sup>2</sup> &lt; 0 ⇒ saddle. (0, a) and (a, 0): rt − s<sup>2</sup> = −a<sup>2</sup> &lt; 0 ⇒ saddle.</p>
+<p>(a/3, a/3): r = −2a/3, s = −a/3, t = −2a/3; rt − s<sup>2</sup> = 4a<sup>2</sup>/9 − a<sup>2</sup>/9 = a<sup>2</sup>/3 &gt; 0 and r &lt; 0 ⇒ <b>maximum</b></p>
+<p>Maximum value f(a/3, a/3) = (a/3)(a/3)(a − 2a/3) = <b>a<sup>3</sup>/27</b></p>
+<h3 id="m1-q17" class="sq"><span class="no">Q17</span><span><span class="topic">Box with the smallest surface</span> A rectangular box, open at the top, has a volume of 32 cubic units. Find its dimensions so that the surface area is a minimum.</span></h3>
+<p class="ans">Answer</p>
+<p>Let the length, breadth and height be x, y, z. Volume xyz = 32 ⇒ z = 32/(xy).</p>
+<p>Surface area S = xy + 2yz + 2zx = xy + 64/x + 64/y</p>
+<p>S<sub>x</sub> = y − 64/x<sup>2</sup> = 0 and S<sub>y</sub> = x − 64/y<sup>2</sup> = 0 ⇒ x<sup>2</sup>y = 64 and xy<sup>2</sup> = 64 ⇒ x = y = 4, and z = 32/16 = 2.</p>
+<p>r = S<sub>xx</sub> = 128/x<sup>3</sup> = 2,   s = S<sub>xy</sub> = 1,   t = S<sub>yy</sub> = 128/y<sup>3</sup> = 2</p>
+<p>rt − s<sup>2</sup> = 4 − 1 = 3 &gt; 0 and r &gt; 0 ⇒ minimum.</p>
+<p>Dimensions: <b>4 × 4 × 2</b>, minimum surface area S = 16 + 16 + 16 = <b>48 square units</b>.</p>
+<h2 id="module-2">Module 2: Vector Calculus</h2>
+<h3 id="m2-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Scalar and vector fields, gradient</span> Define scalar and vector fields and the operator ∇. Define the gradient and give its physical meaning. Find the unit normal to x<sup>2</sup>y + 2xz = 4 at (2, −2, 3).</span></h3>
+<p class="ans">Answer</p>
+<p><b>Scalar point function (scalar field):</b> if to each point (x, y, z) of a region R there corresponds a <b>scalar</b> φ(x, y, z), then φ is called a scalar point function and the region is a <b>scalar field</b>. Examples: the temperature at each point of a room, the pressure in the atmosphere, the potential φ = x<sup>2</sup>y + z.</p>
+<p><b>Vector point function (vector field):</b> if to each point (x, y, z) of a region there corresponds a <b>vector</b> F(x, y, z), then F is a vector point function and the region is a <b>vector field</b>. Examples: the velocity of a flowing fluid at each point, the gravitational or electric field, F = x<sup>2</sup> i + yz j + xy k.</p>
+<p>A vector field in three dimensions is written F = F<sub>1</sub> i + F<sub>2</sub> j + F<sub>3</sub> k, where F<sub>1</sub>, F<sub>2</sub>, F<sub>3</sub> are scalar functions of x, y, z and i, j, k are the unit vectors along the coordinate axes. (Here F, i, j, k, a and n denote vectors.)</p>
+<h4>The operator ∇</h4>
+<p>The operator <b>∇ (del or nabla)</b> is defined as</p>
+<p><b>∇ = i ∂/∂x + j ∂/∂y + k ∂/∂z</b></p>
+<p>It acts on scalar and vector fields in three ways, giving the <b>gradient</b>, <b>divergence</b> and <b>curl</b>:</p>
+<div class="tw"><table><thead><tr><th>Operation</th><th>Acts on</th><th>Result</th><th>Formula</th></tr></thead><tbody><tr><td>Gradient ∇φ</td><td>Scalar field φ</td><td>Vector</td><td>(∂φ/∂x) i + (∂φ/∂y) j + (∂φ/∂z) k</td></tr><tr><td>Divergence ∇ · F</td><td>Vector field F</td><td>Scalar</td><td>∂F<sub>1</sub>/∂x + ∂F<sub>2</sub>/∂y + ∂F<sub>3</sub>/∂z</td></tr><tr><td>Curl ∇ × F</td><td>Vector field F</td><td>Vector</td><td>determinant of (i, j, k ; ∂/∂x, ∂/∂y, ∂/∂z ; F<sub>1</sub>, F<sub>2</sub>, F<sub>3</sub>)</td></tr></tbody></table></div>
+<h4>Gradient</h4>
+<p>The <b>gradient</b> of a scalar field φ(x, y, z) is the vector</p>
+<p><b>grad φ = ∇φ = (∂φ/∂x) i + (∂φ/∂y) j + (∂φ/∂z) k</b></p>
+<h4>Physical interpretation</h4>
+<ul><li>∇φ points in the direction in which φ <b>increases most rapidly</b>, and its magnitude |∇φ| is the <b>maximum rate of increase</b> of φ.</li><li>∇φ is <b>normal (perpendicular) to the level surface</b> φ(x, y, z) = c through the point. So the <b>unit normal</b> to a surface φ = c is <b>n = ∇φ / |∇φ|</b>.</li><li>Example: if φ is temperature, heat flows in the direction of −∇φ (from hot to cold).</li></ul>
+<p><b>Unit normal.</b> Let φ = x<sup>2</sup>y + 2xz − 4.</p>
+<p>∇φ = (2xy + 2z) i + x<sup>2</sup> j + 2x k</p>
+<p>At (2, −2, 3): ∇φ = (−8 + 6) i + 4 j + 4 k = −2i + 4j + 4k</p>
+<div class="fx">|∇φ| = √(4 + 16 + 16) = √36 = 6</div>
+<p>n = ∇φ/|∇φ| = (−2i + 4j + 4k)/6 = <b>(−i + 2j + 2k)/3</b></p>
+<h3 id="m2-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Directional derivative</span> Define the directional derivative. Find it for (a) φ = x<sup>2</sup>yz + 4xz<sup>2</sup> at (1, −2, −1) in the direction of 2i − j − 2k, (b) φ = xy + yz + zx at (1, 2, 0) in the direction of i + 2j + 2k.</span></h3>
+<p class="ans">Answer</p>
+<p>The <b>directional derivative</b> of φ at a point in the direction of a vector a is the rate of change of φ in that direction:</p>
+<p><b>D<sub>a</sub>φ = ∇φ · (a / |a|)</b></p>
+<p>It is greatest in the direction of ∇φ, and the <b>maximum directional derivative = |∇φ|</b>.</p>
+<figure><svg viewBox="0 0 493.3 76.8" role="img" aria-label="Meaning of the gradient" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="147.1" height="48.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="87.5" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Direction</text><text x="87.5" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">grad φ points where φ increases</text><text x="87.5" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">fastest</text><rect x="173.1" y="14" width="147.1" height="48.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Magnitude</text><text x="246.6" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">length of grad φ = maximum rate of</text><text x="246.6" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">increase</text><rect x="332.2" y="14" width="147.1" height="48.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="405.7" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Normal</text><text x="405.7" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">grad φ is perpendicular to the level</text><text x="405.7" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">surface φ = c</text></svg><figcaption>Figure 4 Meaning of the gradient</figcaption></figure>
+<p><b>(a)</b></p>
+<p>∇φ = (2xyz + 4z<sup>2</sup>) i + x<sup>2</sup>z j + (x<sup>2</sup>y + 8xz) k</p>
+<p>At (1, −2, −1): ∇φ = (4 + 4) i + (−1) j + (−2 − 8) k = 8i − j − 10k</p>
+<p>Unit vector: a/|a| = (2i − j − 2k)/√(4 + 1 + 4) = (2i − j − 2k)/3</p>
+<p>D = (8)(2/3) + (−1)(−1/3) + (−10)(−2/3) = (16 + 1 + 20)/3 = <b>37/3</b></p>
+<p><b>(b)</b></p>
+<p>∇φ = (y + z) i + (x + z) j + (x + y) k = 2i + j + 3k at (1, 2, 0)</p>
+<p>Unit vector: (i + 2j + 2k)/3</p>
+<p>D = (2 + 2 + 6)/3 = <b>10/3</b></p>
+<h3 id="m2-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Greatest directional derivative and angle between surfaces</span> (a) Find the greatest directional derivative of φ = x<sup>2</sup>yz<sup>3</sup> at (2, 1, −1). (b) Find the angle between the surfaces x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup> = 9 and z = x<sup>2</sup> + y<sup>2</sup> − 3 at (2, −1, 2).</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<p>∇φ = 2xyz<sup>3</sup> i + x<sup>2</sup>z<sup>3</sup> j + 3x<sup>2</sup>yz<sup>2</sup> k</p>
+<p>At (2, 1, −1): ∇φ = −4i − 4j + 12k</p>
+<p>Greatest value = |∇φ| = √(16 + 16 + 144) = √176 = <b>4√11</b>, in the direction of −4i − 4j + 12k.</p>
+<p><b>(b)</b></p>
+<p>The angle between surfaces is the angle between their normals.</p>
+<p>φ<sub>1</sub> = x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup> − 9: ∇φ<sub>1</sub> = 2x i + 2y j + 2z k = 4i − 2j + 4k, |∇φ<sub>1</sub>| = 6</p>
+<p>φ<sub>2</sub> = x<sup>2</sup> + y<sup>2</sup> − z − 3: ∇φ<sub>2</sub> = 2x i + 2y j − k = 4i − 2j − k, |∇φ<sub>2</sub>| = √21</p>
+<p>cos θ = (∇φ<sub>1</sub> · ∇φ<sub>2</sub>)/(|∇φ<sub>1</sub>| |∇φ<sub>2</sub>|) = (16 + 4 − 4)/(6√21) = 8/(3√21)</p>
+<p>θ = <b>cos<sup>−1</sup>(8/(3√21))</b></p>
+<h3 id="m2-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Divergence and curl</span> Define the divergence and the curl of a vector field and give their physical meaning. Show that curl v = 2ω for a rigid body that rotates about the z-axis.</span></h3>
+<p class="ans">Answer</p>
+<h4>Divergence</h4>
+<p>The <b>divergence</b> of a vector field F = F<sub>1</sub> i + F<sub>2</sub> j + F<sub>3</sub> k is the scalar</p>
+<p><b>div F = ∇ · F = ∂F<sub>1</sub>/∂x + ∂F<sub>2</sub>/∂y + ∂F<sub>3</sub>/∂z</b></p>
+<p><b>Physical interpretation:</b> if F is the velocity of a fluid, div F at a point is the <b>net rate of outflow of fluid per unit volume</b> at that point. div F &gt; 0 means the point is a <b>source</b> (fluid flows out), div F &lt; 0 means a <b>sink</b>. If div F = 0 everywhere, as much fluid flows in as out: the fluid is <b>incompressible</b>.</p>
+<h4>Curl</h4>
+<p>The <b>curl</b> of F is the vector</p>
+<p><b>curl F = ∇ × F = (∂F<sub>3</sub>/∂y − ∂F<sub>2</sub>/∂z) i − (∂F<sub>3</sub>/∂x − ∂F<sub>1</sub>/∂z) j + (∂F<sub>2</sub>/∂x − ∂F<sub>1</sub>/∂y) k</b></p>
+<p>which is easiest to compute as the determinant:</p>
+<div class="fx">curl F = <table class="mt det"><tbody><tr><td>i</td><td>j</td><td>k</td></tr><tr><td>∂/∂x</td><td>∂/∂y</td><td>∂/∂z</td></tr><tr><td>F<sub>1</sub></td><td>F<sub>2</sub></td><td>F<sub>3</sub></td></tr></tbody></table></div>
+<p><b>Physical interpretation:</b> curl F measures the <b>rotation</b> (circulation per unit area) of the field at a point. For a rigid body rotating with angular velocity ω, the velocity field v = ω × r has <b>curl v = 2ω</b>, so the curl is twice the angular velocity. If curl F = 0, the field has no rotation: it is <b>irrotational</b>.</p>
+<p><b>Rotating body.</b> The body rotates with the constant angular velocity ω k. The velocity of the point r = x i + y j + z k is v = ω k × r = −ωy i + ωx j.</p>
+<p>div v = ∂(−ωy)/∂x + ∂(ωx)/∂y + 0 = 0 (no compression)</p>
+<p>curl v = i(0 − 0) − j(0 − 0) + k(ω − (−ω)) = <b>2ω k</b>, which is twice the angular velocity.</p>
+<h3 id="m2-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Divergence and curl: solved problems</span> Find div F and curl F for (a) F = xy<sup>2</sup> i + 2x<sup>2</sup>yz j − 3yz<sup>2</sup> k at (1, −1, 1), (b) F = x<sup>2</sup>y i + y<sup>2</sup>z j + z<sup>2</sup>x k.</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<p>div F = ∂(xy<sup>2</sup>)/∂x + ∂(2x<sup>2</sup>yz)/∂y + ∂(−3yz<sup>2</sup>)/∂z = y<sup>2</sup> + 2x<sup>2</sup>z − 6yz</p>
+<p>At (1, −1, 1): div F = 1 + 2 + 6 = <b>9</b></p>
+<p>curl F = i[∂(−3yz<sup>2</sup>)/∂y − ∂(2x<sup>2</sup>yz)/∂z] − j[∂(−3yz<sup>2</sup>)/∂x − ∂(xy<sup>2</sup>)/∂z] + k[∂(2x<sup>2</sup>yz)/∂x − ∂(xy<sup>2</sup>)/∂y]</p>
+<p>= (−3z<sup>2</sup> − 2x<sup>2</sup>y) i − (0 − 0) j + (4xyz − 2xy) k</p>
+<p>At (1, −1, 1): curl F = (−3 + 2) i + (−4 + 2) k = <b>−i − 2k</b></p>
+<p><b>(b)</b></p>
+<p>div F = 2xy + 2yz + 2zx</p>
+<p>curl F = i(∂(z<sup>2</sup>x)/∂y − ∂(y<sup>2</sup>z)/∂z) − j(∂(z<sup>2</sup>x)/∂x − ∂(x<sup>2</sup>y)/∂z) + k(∂(y<sup>2</sup>z)/∂x − ∂(x<sup>2</sup>y)/∂y)</p>
+<p>= (0 − y<sup>2</sup>) i − (z<sup>2</sup> − 0) j + (0 − x<sup>2</sup>) k = <b>−y<sup>2</sup> i − z<sup>2</sup> j − x<sup>2</sup> k</b></p>
+<h3 id="m2-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Solenoidal and irrotational fields</span> Define solenoidal and irrotational fields. (a) Find p if F = (x + 3y) i + (y − 2z) j + (x + pz) k is solenoidal. (b) Find a, b, c if F = (x + 2y + az) i + (bx − 3y − z) j + (4x + cy + 2z) k is irrotational.</span></h3>
+<p class="ans">Answer</p>
+<div class="tw"><table><thead><tr><th>Field</th><th>Condition</th><th>Meaning</th></tr></thead><tbody><tr><td>Solenoidal</td><td>div F = 0</td><td>No sources or sinks; flow of an incompressible fluid; magnetic field B</td></tr><tr><td>Irrotational</td><td>curl F = 0</td><td>No rotation; F is the gradient of a scalar: F = ∇φ</td></tr><tr><td>Scalar potential</td><td>F = ∇φ</td><td>φ is called the scalar potential of the irrotational field F</td></tr></tbody></table></div>
+<p>Useful identities: <b>curl (grad φ) = 0</b> (every gradient field is irrotational) and <b>div (curl F) = 0</b> (every curl field is solenoidal).</p>
+<p><b>(a)</b></p>
+<p>div F = 1 + 1 + p = 0 ⇒ <b>p = −2</b></p>
+<p><b>(b)</b></p>
+<p>curl F = i[∂(4x + cy + 2z)/∂y − ∂(bx − 3y − z)/∂z] − j[∂(4x + cy + 2z)/∂x − ∂(x + 2y + az)/∂z] + k[∂(bx − 3y − z)/∂x − ∂(x + 2y + az)/∂y]</p>
+<p>= (c + 1) i − (4 − a) j + (b − 2) k = 0</p>
+<p>⇒ <b>a = 4, b = 2, c = −1</b></p>
+<h3 id="m2-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Scalar potential</span> Show that F = (2xy + z<sup>3</sup>) i + x<sup>2</sup> j + 3xz<sup>2</sup> k is irrotational and find its scalar potential.</span></h3>
+<p class="ans">Answer</p>
+<p>curl F = i(0 − 0) − j(3z<sup>2</sup> − 3z<sup>2</sup>) + k(2x − 2x) = 0, so F is irrotational.</p>
+<p>Let F = ∇φ: ∂φ/∂x = 2xy + z<sup>3</sup>, ∂φ/∂y = x<sup>2</sup>, ∂φ/∂z = 3xz<sup>2</sup>.</p>
+<p>Integrating the first w.r.t. x: φ = x<sup>2</sup>y + xz<sup>3</sup> + f(y, z).</p>
+<p>Then ∂φ/∂y = x<sup>2</sup> + f<sub>y</sub> = x<sup>2</sup> ⇒ f<sub>y</sub> = 0, and ∂φ/∂z = 3xz<sup>2</sup> + f<sub>z</sub> = 3xz<sup>2</sup> ⇒ f<sub>z</sub> = 0, so f is a constant.</p>
+<p><b>φ = x<sup>2</sup>y + xz<sup>3</sup> + c</b></p>
+<h3 id="m2-q8" class="sq"><span class="no">Q8</span><span><span class="topic">Solenoidal and irrotational at the same time</span> Show that F = (y<sup>2</sup> − z<sup>2</sup> + 3yz − 2x) i + (3xz + 2xy) j + (3xy − 2xz + 2z) k is both solenoidal and irrotational.</span></h3>
+<p class="ans">Answer</p>
+<p>div F = −2 + 2x + (−2x + 2) = 0 ⇒ solenoidal.</p>
+<p>curl F: i-component ∂F<sub>3</sub>/∂y − ∂F<sub>2</sub>/∂z = 3x − 3x = 0; j-component −(∂F<sub>3</sub>/∂x − ∂F<sub>1</sub>/∂z) = −[(3y − 2z) − (−2z + 3y)] = 0; k-component ∂F<sub>2</sub>/∂x − ∂F<sub>1</sub>/∂y = (3z + 2y) − (2y + 3z) = 0</p>
+<p>curl F = 0 ⇒ irrotational.</p>
+<h3 id="m2-q9" class="sq"><span class="no">Q9</span><span><span class="topic">Vector identities</span> Define the Laplacian. Write the vector identities. Prove that curl(grad φ) = 0 and div(curl F) = 0.</span></h3>
+<p class="ans">Answer</p>
+<p>The <b>Laplacian</b> of a scalar field φ is div (grad φ):</p>
+<p><b>∇<sup>2</sup>φ = ∇ · ∇φ = ∂<sup>2</sup>φ/∂x<sup>2</sup> + ∂<sup>2</sup>φ/∂y<sup>2</sup> + ∂<sup>2</sup>φ/∂z<sup>2</sup></b></p>
+<p>φ is <b>harmonic</b> if ∇<sup>2</sup>φ = 0 (Laplace's equation). Some standard identities (φ a scalar field, F a vector field):</p>
+<div class="tw"><table><thead><tr><th>Identity</th><th>Meaning</th></tr></thead><tbody><tr><td>∇ · (φF) = φ(∇ · F) + F · ∇φ</td><td>Divergence of a scalar times a vector</td></tr><tr><td>∇ × (φF) = φ(∇ × F) + ∇φ × F</td><td>Curl of a scalar times a vector</td></tr><tr><td>∇ × (∇φ) = 0</td><td>Curl of a gradient is zero</td></tr><tr><td>∇ · (∇ × F) = 0</td><td>Divergence of a curl is zero</td></tr><tr><td>∇ · (∇φ) = ∇<sup>2</sup>φ</td><td>Divergence of a gradient is the Laplacian</td></tr></tbody></table></div>
+<p><b>Proof of curl(grad φ) = 0</b></p>
+<div class="fx">curl(grad φ) = <table class="mt det"><tbody><tr><td>i</td><td>j</td><td>k</td></tr><tr><td>∂/∂x</td><td>∂/∂y</td><td>∂/∂z</td></tr><tr><td>φ<sub>x</sub></td><td>φ<sub>y</sub></td><td>φ<sub>z</sub></td></tr></tbody></table> = (φ<sub>zy</sub> − φ<sub>yz</sub>) i − (φ<sub>zx</sub> − φ<sub>xz</sub>) j + (φ<sub>yx</sub> − φ<sub>xy</sub>) k = 0</div>
+<p>The mixed partial derivatives are equal, so every component is 0.</p>
+<p><b>Proof of div(curl F) = 0</b></p>
+<p>curl F = (∂F<sub>3</sub>/∂y − ∂F<sub>2</sub>/∂z) i − (∂F<sub>3</sub>/∂x − ∂F<sub>1</sub>/∂z) j + (∂F<sub>2</sub>/∂x − ∂F<sub>1</sub>/∂y) k</p>
+<p>div(curl F) = (∂<sup>2</sup>F<sub>3</sub>/∂x∂y − ∂<sup>2</sup>F<sub>2</sub>/∂x∂z) − (∂<sup>2</sup>F<sub>3</sub>/∂y∂x − ∂<sup>2</sup>F<sub>1</sub>/∂y∂z) + (∂<sup>2</sup>F<sub>2</sub>/∂z∂x − ∂<sup>2</sup>F<sub>1</sub>/∂z∂y)</p>
+<p>The six terms cancel in pairs, because the order of differentiation does not matter. So div(curl F) = 0.</p>
+<h3 id="m2-q10" class="sq"><span class="no">Q10</span><span><span class="topic">Results with r<sup>n</sup></span> If r = x i + y j + z k and r = √(x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>), show that (a) ∇(r<sup>n</sup>) = n r<sup>n−2</sup> r, (b) div(r<sup>n</sup> r) = (n + 3) r<sup>n</sup> and curl(r<sup>n</sup> r) = 0, (c) ∇<sup>2</sup>(r<sup>n</sup>) = n(n + 1) r<sup>n−2</sup>.</span></h3>
+<p class="ans">Answer</p>
+<p>From r<sup>2</sup> = x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>: ∂r/∂x = x/r, ∂r/∂y = y/r, ∂r/∂z = z/r.</p>
+<p><b>(a)</b></p>
+<p>∂(r<sup>n</sup>)/∂x = n r<sup>n−1</sup> (x/r) = n r<sup>n−2</sup> x, and similarly for y and z.</p>
+<p>∇(r<sup>n</sup>) = n r<sup>n−2</sup>(x i + y j + z k) = <b>n r<sup>n−2</sup> r</b></p>
+<p><b>(b)</b></p>
+<p>Using ∇ · (φF) = φ(∇ · F) + F · ∇φ with φ = r<sup>n</sup>, F = r:</p>
+<p>∇ · r = 1 + 1 + 1 = 3 and ∇r<sup>n</sup> = n r<sup>n−2</sup> r, so r · ∇r<sup>n</sup> = n r<sup>n−2</sup>(r · r) = n r<sup>n−2</sup> r<sup>2</sup> = n r<sup>n</sup></p>
+<p>div(r<sup>n</sup> r) = 3r<sup>n</sup> + n r<sup>n</sup> = <b>(n + 3) r<sup>n</sup></b></p>
+<p>Using ∇ × (φF) = φ(∇ × r) + ∇φ × r: ∇ × r = 0 and ∇r<sup>n</sup> × r = n r<sup>n−2</sup>(r × r) = 0, so <b>curl(r<sup>n</sup> r) = 0</b>.</p>
+<p><b>(c)</b></p>
+<p>∇<sup>2</sup>(r<sup>n</sup>) = ∇ · ∇(r<sup>n</sup>) = ∇ · (n r<sup>n−2</sup> r) = n (n − 2 + 3) r<sup>n−2</sup> (by part (b) with n − 2 in place of n)</p>
+<p>= <b>n(n + 1) r<sup>n−2</sup></b></p>
+<p>For n = −1: ∇<sup>2</sup>(1/r) = (−1)(0) r<sup>−3</sup> = 0, so 1/r satisfies Laplace's equation (it is harmonic).</p>
+<h3 id="m2-q11" class="sq"><span class="no">Q11</span><span><span class="topic">Polar coordinates</span> Explain polar coordinates and their relation to cartesian coordinates. Convert r = 2a cos θ and r<sup>2</sup> = a<sup>2</sup> cos 2θ to cartesian form.</span></h3>
+<p class="ans">Answer</p>
+<p>A point P in a plane can be located by its distance r from a fixed point O (the <b>pole</b>) and the angle θ that OP makes with a fixed line (the <b>initial line</b>, usually the positive x-axis). (r, θ) are the <b>polar coordinates</b> of P. The relations with cartesian coordinates (x, y) are:</p>
+<div class="tw"><table><thead><tr><th>Polar → Cartesian</th><th>Cartesian → Polar</th></tr></thead><tbody><tr><td>x = r cos θ</td><td>r = √(x<sup>2</sup> + y<sup>2</sup>)</td></tr><tr><td>y = r sin θ</td><td>θ = tan<sup>−1</sup>(y/x) (with the quadrant chosen from the signs of x and y)</td></tr></tbody></table></div>
+<p><b>Example:</b> the point with cartesian coordinates (1, √3) has r = √(1 + 3) = 2 and θ = tan<sup>−1</sup>(√3) = π/3, so its polar coordinates are (2, π/3). The point (r, θ) = (4, π/6) has x = 4 cos(π/6) = 2√3 and y = 4 sin(π/6) = 2.</p>
+<h4>Conversion</h4>
+<p>r = 2a cos θ ⇒ r<sup>2</sup> = 2a (r cos θ) ⇒ <b>x<sup>2</sup> + y<sup>2</sup> = 2ax</b> (a circle through the origin, centre (a, 0)).</p>
+<p>r<sup>2</sup> = a<sup>2</sup> cos 2θ = a<sup>2</sup>(cos<sup>2</sup>θ − sin<sup>2</sup>θ) ⇒ r<sup>4</sup> = a<sup>2</sup>(r<sup>2</sup>cos<sup>2</sup>θ − r<sup>2</sup>sin<sup>2</sup>θ) ⇒ <b>(x<sup>2</sup> + y<sup>2</sup>)<sup>2</sup> = a<sup>2</sup>(x<sup>2</sup> − y<sup>2</sup>)</b> (lemniscate).</p>
+<h3 id="m2-q12" class="sq"><span class="no">Q12</span><span><span class="topic">Angle between radius vector and tangent</span> Prove with the usual notation that tan ψ = r dθ/dr. Write the equations of the important polar curves.</span></h3>
+<p class="ans">Answer</p>
+<p><b>Proof.</b> Let P(r, θ) be a point of the curve r = f(θ), and let the tangent at P make the angle α with the initial line. ψ is the angle between OP and the tangent, so α = θ + ψ and</p>
+<p>tan α = (tan θ + tan ψ)/(1 − tan θ tan ψ) ... (1)</p>
+<p>With x = r cos θ, y = r sin θ and r′ = dr/dθ the slope of the tangent is</p>
+<p>tan α = dy/dx = (dy/dθ)/(dx/dθ) = (r′ sin θ + r cos θ)/(r′ cos θ − r sin θ)</p>
+<p>Divide the numerator and the denominator by r′ cos θ:</p>
+<p>tan α = (tan θ + r/r′)/(1 − (r/r′) tan θ) ... (2)</p>
+<p>Comparing (1) and (2): <b>tan ψ = r/r′ = r (dθ/dr)</b></p>
+<h4>Polar curves</h4>
+<p>An equation r = f(θ) describes a <b>polar curve</b>. Many curves have much simpler equations in polar form than in cartesian form:</p>
+<div class="tw"><table><thead><tr><th>Curve</th><th>Polar equation</th><th>Cartesian form / remark</th></tr></thead><tbody><tr><td>Circle centred at the pole</td><td>r = a</td><td>x<sup>2</sup> + y<sup>2</sup> = a<sup>2</sup></td></tr><tr><td>Circle through the pole</td><td>r = 2a cos θ</td><td>x<sup>2</sup> + y<sup>2</sup> = 2ax</td></tr><tr><td>Cardioid</td><td>r = a(1 + cos θ) or r = a(1 − cos θ)</td><td>heart-shaped, symmetric about the initial line</td></tr><tr><td>Lemniscate of Bernoulli</td><td>r<sup>2</sup> = a<sup>2</sup> cos 2θ</td><td>(x<sup>2</sup> + y<sup>2</sup>)<sup>2</sup> = a<sup>2</sup>(x<sup>2</sup> − y<sup>2</sup>)</td></tr><tr><td>Rose (four petals)</td><td>r = a cos 2θ</td><td>petals at θ = 0, π/2, π, 3π/2</td></tr><tr><td>Spiral of Archimedes</td><td>r = aθ</td><td>r increases uniformly with θ</td></tr><tr><td>Straight line</td><td>r cos θ = p</td><td>x = p</td></tr></tbody></table></div>
+<p><b>Angle between the radius vector and the tangent:</b> if ψ is the angle between the radius vector OP and the tangent to the polar curve r = f(θ) at P, then</p>
+<p><b>tan ψ = r (dθ/dr)</b></p>
+<h3 id="m2-q13" class="sq"><span class="no">Q13</span><span><span class="topic">Cardioids</span> (a) Find ψ for the cardioid r = a(1 − cos θ). (b) Show that the cardioids r = a(1 + cos θ) and r = b(1 − cos θ) cut each other at right angles.</span></h3>
+<p class="ans">Answer</p>
+<p>Here tan ψ = r (dθ/dr).</p>
+<p><b>(a)</b></p>
+<p>dr/dθ = a sin θ</p>
+<p>tan ψ = r (dθ/dr) = a(1 − cos θ)/(a sin θ) = 2 sin<sup>2</sup>(θ/2) / (2 sin(θ/2) cos(θ/2)) = tan(θ/2)</p>
+<p>⇒ <b>ψ = θ/2</b></p>
+<p><b>(b)</b></p>
+<p>For r = a(1 + cos θ): dr/dθ = −a sin θ</p>
+<p>tan ψ<sub>1</sub> = r (dθ/dr) = a(1 + cos θ)/(−a sin θ) = −(2cos<sup>2</sup>(θ/2))/(2 sin(θ/2) cos(θ/2)) = −cot(θ/2) = tan(π/2 + θ/2) ⇒ ψ<sub>1</sub> = π/2 + θ/2</p>
+<p>For r = b(1 − cos θ): ψ<sub>2</sub> = θ/2 from part (a)</p>
+<p>Angle between the curves = |ψ<sub>1</sub> − ψ<sub>2</sub>| = <b>π/2</b>, so they intersect orthogonally.</p>
+<h3 id="m2-q14" class="sq"><span class="no">Q14</span><span><span class="topic">Orthogonal curvilinear coordinates</span> Explain curvilinear coordinates: scale factors, base vectors, orthogonality, arc length and volume element.</span></h3>
+<p class="ans">Answer</p>
+<p>Cartesian coordinates (x, y, z) are not always the most convenient. For problems with <b>cylindrical</b> symmetry (pipes, wires) or <b>spherical</b> symmetry (planets, atoms, antennas) we use <b>curvilinear coordinates</b> (u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub>), related to x, y, z by</p>
+<p><b>x = x(u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub>),  y = y(u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub>),  z = z(u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub>)</b></p>
+<p>with a unique inverse u<sub>i</sub> = u<sub>i</sub>(x, y, z). The surfaces u<sub>1</sub> = c<sub>1</sub>, u<sub>2</sub> = c<sub>2</sub>, u<sub>3</sub> = c<sub>3</sub> are the <b>coordinate surfaces</b>, and their intersections are the <b>coordinate curves</b>.</p>
+<p>Let r = x i + y j + z k be the position vector of a point. Then:</p>
+<ul><li><b>Tangent vectors</b> to the coordinate curves: ∂r/∂u<sub>1</sub>, ∂r/∂u<sub>2</sub>, ∂r/∂u<sub>3</sub>.</li><li><b>Scale factors:</b> h<sub>1</sub> = |∂r/∂u<sub>1</sub>|, h<sub>2</sub> = |∂r/∂u<sub>2</sub>|, h<sub>3</sub> = |∂r/∂u<sub>3</sub>|. They convert a change du<sub>i</sub> in a coordinate into an actual distance h<sub>i</sub> du<sub>i</sub>.</li><li><b>Unit base vectors:</b> e<sub>1</sub> = (1/h<sub>1</sub>) ∂r/∂u<sub>1</sub>, e<sub>2</sub> = (1/h<sub>2</sub>) ∂r/∂u<sub>2</sub>, e<sub>3</sub> = (1/h<sub>3</sub>) ∂r/∂u<sub>3</sub>.</li><li><b>Orthogonality:</b> the system is <b>orthogonal</b> if the base vectors are mutually perpendicular: e<sub>1</sub> · e<sub>2</sub> = e<sub>2</sub> · e<sub>3</sub> = e<sub>3</sub> · e<sub>1</sub> = 0.</li><li><b>Arc length:</b> ds<sup>2</sup> = h<sub>1</sub><sup>2</sup> du<sub>1</sub><sup>2</sup> + h<sub>2</sub><sup>2</sup> du<sub>2</sub><sup>2</sup> + h<sub>3</sub><sup>2</sup> du<sub>3</sub><sup>2</sup>.</li><li><b>Volume element:</b> dV = h<sub>1</sub> h<sub>2</sub> h<sub>3</sub> du<sub>1</sub> du<sub>2</sub> du<sub>3</sub> (h<sub>1</sub>h<sub>2</sub>h<sub>3</sub> equals the Jacobian ∂(x, y, z)/∂(u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub>)).</li><li><b>Gradient:</b> ∇f = (1/h<sub>1</sub>)(∂f/∂u<sub>1</sub>) e<sub>1</sub> + (1/h<sub>2</sub>)(∂f/∂u<sub>2</sub>) e<sub>2</sub> + (1/h<sub>3</sub>)(∂f/∂u<sub>3</sub>) e<sub>3</sub>.</li></ul>
+<figure><svg viewBox="0 0 493.3 87.2" role="img" aria-label="From coordinates to scale factors and base vectors" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="75.5" height="59.2" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="51.7" y="35.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Coordinates</text><text x="51.7" y="48.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">x, y, z in terms of</text><text x="51.7" y="58" font-size="6.9" fill="#1d1d1f" text-anchor="middle">u1, u2, u3</text><rect x="111.5" y="14" width="75.5" height="59.2" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="149.2" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Tangent</text><text x="149.2" y="40.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">vectors</text><text x="149.2" y="54" font-size="6.9" fill="#1d1d1f" text-anchor="middle">∂r/∂u1, ∂r/∂u2,</text><text x="149.2" y="63.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">∂r/∂u3</text><rect x="208.9" y="14" width="75.5" height="59.2" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="35.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Scale factors</text><text x="246.6" y="48.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">h_i = length of</text><text x="246.6" y="58" font-size="6.9" fill="#1d1d1f" text-anchor="middle">∂r/∂u_i</text><rect x="306.4" y="14" width="75.5" height="59.2" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="344.1" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Unit base</text><text x="344.1" y="40.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">vectors</text><text x="344.1" y="54" font-size="6.9" fill="#1d1d1f" text-anchor="middle">e_i = (1/h_i)</text><text x="344.1" y="63.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">∂r/∂u_i</text><rect x="403.8" y="14" width="75.5" height="59.2" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="441.5" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Check</text><text x="441.5" y="40.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">orthogonality</text><text x="441.5" y="54" font-size="6.9" fill="#1d1d1f" text-anchor="middle">e_i · e_j = 0 for i</text><text x="441.5" y="63.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">≠ j</text><path d="M91.5 43.6L109.5 43.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M109.5 43.6L104.8 41.7L104.8 45.5Z" fill="#1f3a5f"/><path d="M188.9 43.6L206.9 43.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M206.9 43.6L202.3 41.7L202.3 45.5Z" fill="#1f3a5f"/><path d="M286.4 43.6L304.4 43.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M304.4 43.6L299.8 41.7L299.8 45.5Z" fill="#1f3a5f"/><path d="M383.8 43.6L401.8 43.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M401.8 43.6L397.2 41.7L397.2 45.5Z" fill="#1f3a5f"/></svg><figcaption>Figure 5 From coordinates to scale factors and base vectors</figcaption></figure>
+<h3 id="m2-q15" class="sq"><span class="no">Q15</span><span><span class="topic">Cylindrical polar coordinates</span> Find the scale factors and the unit base vectors of cylindrical polar coordinates. Show that the system is orthogonal.</span></h3>
+<p class="ans">Answer</p>
+<p><b>x = ρ cos φ,  y = ρ sin φ,  z = z</b>,  where ρ ≥ 0, 0 ≤ φ &lt; 2π.</p>
+<p>r = ρ cos φ i + ρ sin φ j + z k</p>
+<ul><li>∂r/∂ρ = cos φ i + sin φ j ⇒ h<sub>ρ</sub> = 1</li><li>∂r/∂φ = −ρ sin φ i + ρ cos φ j ⇒ h<sub>φ</sub> = ρ</li><li>∂r/∂z = k ⇒ h<sub>z</sub> = 1</li></ul>
+<p><b>Scale factors: h<sub>ρ</sub> = 1, h<sub>φ</sub> = ρ, h<sub>z</sub> = 1.</b> Unit base vectors:</p>
+<p><b>e<sub>ρ</sub> = cos φ i + sin φ j,  e<sub>φ</sub> = −sin φ i + cos φ j,  e<sub>z</sub> = k</b></p>
+<p><b>Orthogonality:</b> e<sub>ρ</sub> · e<sub>φ</sub> = −cos φ sin φ + sin φ cos φ = 0, e<sub>ρ</sub> · e<sub>z</sub> = 0, e<sub>φ</sub> · e<sub>z</sub> = 0. So cylindrical coordinates are <b>orthogonal</b>.</p>
+<p>ds<sup>2</sup> = dρ<sup>2</sup> + ρ<sup>2</sup> dφ<sup>2</sup> + dz<sup>2</sup>,   dV = ρ dρ dφ dz</p>
+<h3 id="m2-q16" class="sq"><span class="no">Q16</span><span><span class="topic">Spherical polar coordinates</span> Find the scale factors and the unit base vectors of spherical polar coordinates. Show that the system is orthogonal.</span></h3>
+<p class="ans">Answer</p>
+<p><b>x = r sin θ cos φ,  y = r sin θ sin φ,  z = r cos θ</b>,  where r ≥ 0, 0 ≤ θ ≤ π, 0 ≤ φ &lt; 2π.</p>
+<ul><li>∂r/∂r = sin θ cos φ i + sin θ sin φ j + cos θ k ⇒ h<sub>r</sub> = 1</li><li>∂r/∂θ = r cos θ cos φ i + r cos θ sin φ j − r sin θ k ⇒ h<sub>θ</sub> = r</li><li>∂r/∂φ = −r sin θ sin φ i + r sin θ cos φ j ⇒ h<sub>φ</sub> = r sin θ</li></ul>
+<p><b>Scale factors: h<sub>r</sub> = 1, h<sub>θ</sub> = r, h<sub>φ</sub> = r sin θ.</b> Unit base vectors:</p>
+<p><b>e<sub>r</sub> = sin θ cos φ i + sin θ sin φ j + cos θ k</b> <b>e<sub>θ</sub> = cos θ cos φ i + cos θ sin φ j − sin θ k</b> <b>e<sub>φ</sub> = −sin φ i + cos φ j</b></p>
+<p><b>Orthogonality:</b> e<sub>r</sub> · e<sub>θ</sub> = sin θ cos θ cos<sup>2</sup>φ + sin θ cos θ sin<sup>2</sup>φ − sin θ cos θ = 0; e<sub>r</sub> · e<sub>φ</sub> = −sin θ cos φ sin φ + sin θ sin φ cos φ = 0; e<sub>θ</sub> · e<sub>φ</sub> = −cos θ cos φ sin φ + cos θ sin φ cos φ = 0. So spherical coordinates are <b>orthogonal</b>.</p>
+<p>ds<sup>2</sup> = dr<sup>2</sup> + r<sup>2</sup> dθ<sup>2</sup> + r<sup>2</sup> sin<sup>2</sup>θ dφ<sup>2</sup>,   dV = r<sup>2</sup> sin θ dr dθ dφ</p>
+<div class="tw"><table><thead><tr><th>Quantity</th><th>Cartesian (x, y, z)</th><th>Cylindrical (ρ, φ, z)</th><th>Spherical (r, θ, φ)</th></tr></thead><tbody><tr><td>Scale factors</td><td>1, 1, 1</td><td>1, ρ, 1</td><td>1, r, r sin θ</td></tr><tr><td>Volume element dV</td><td>dx dy dz</td><td>ρ dρ dφ dz</td><td>r<sup>2</sup> sin θ dr dθ dφ</td></tr><tr><td>Arc length ds<sup>2</sup></td><td>dx<sup>2</sup> + dy<sup>2</sup> + dz<sup>2</sup></td><td>dρ<sup>2</sup> + ρ<sup>2</sup>dφ<sup>2</sup> + dz<sup>2</sup></td><td>dr<sup>2</sup> + r<sup>2</sup>dθ<sup>2</sup> + r<sup>2</sup>sin<sup>2</sup>θ dφ<sup>2</sup></td></tr><tr><td>Typical use</td><td>Boxes, plates</td><td>Pipes, cables, cylinders</td><td>Spheres, planets, radiation</td></tr></tbody></table></div>
+<h3 id="m2-q17" class="sq"><span class="no">Q17</span><span><span class="topic">Transformation between the systems</span> Write the transformation formulas. (a) Express (1, 1, √2) in cylindrical and spherical coordinates. (b) Convert the cylindrical point (2, π/3, 1) and the spherical point (4, π/2, π) to cartesian coordinates. (c) Express F = y i − x j in cylindrical coordinates.</span></h3>
+<p class="ans">Answer</p>
+<div class="tw"><table><thead><tr><th>From cartesian (x, y, z)</th><th>Formula</th></tr></thead><tbody><tr><td>To cylindrical</td><td>ρ = √(x<sup>2</sup> + y<sup>2</sup>),  φ = tan<sup>−1</sup>(y/x),  z = z</td></tr><tr><td>To spherical</td><td>r = √(x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>),  θ = cos<sup>−1</sup>(z/r),  φ = tan<sup>−1</sup>(y/x)</td></tr></tbody></table></div>
+<p>The base vectors transform as well. For cylindrical coordinates, solving e<sub>ρ</sub> and e<sub>φ</sub> for i and j gives <b>i = cos φ e<sub>ρ</sub> − sin φ e<sub>φ</sub></b> and <b>j = sin φ e<sub>ρ</sub> + cos φ e<sub>φ</sub></b>.</p>
+<p><b>(a)</b></p>
+<p>Cylindrical: ρ = √(1 + 1) = √2, φ = tan<sup>−1</sup>(1/1) = π/4, z = √2 ⇒ (√2, π/4, √2)</p>
+<p>Spherical: r = √(1 + 1 + 2) = 2, θ = cos<sup>−1</sup>(√2/2) = π/4, φ = π/4 ⇒ (2, π/4, π/4)</p>
+<p><b>(b)</b></p>
+<p>Cylindrical: x = 2 cos(π/3) = 1, y = 2 sin(π/3) = √3, z = 1 ⇒ (1, √3, 1)</p>
+<p>Spherical: x = 4 sin(π/2) cos π = −4, y = 4 sin(π/2) sin π = 0, z = 4 cos(π/2) = 0 ⇒ (−4, 0, 0)</p>
+<p><b>(c)</b></p>
+<p>x = ρ cos φ, y = ρ sin φ, i = cos φ e<sub>ρ</sub> − sin φ e<sub>φ</sub>, j = sin φ e<sub>ρ</sub> + cos φ e<sub>φ</sub></p>
+<p>F = ρ sin φ (cos φ e<sub>ρ</sub> − sin φ e<sub>φ</sub>) − ρ cos φ (sin φ e<sub>ρ</sub> + cos φ e<sub>φ</sub>)</p>
+<p>= ρ(sin φ cos φ − cos φ sin φ) e<sub>ρ</sub> − ρ(sin<sup>2</sup>φ + cos<sup>2</sup>φ) e<sub>φ</sub> = <b>−ρ e<sub>φ</sub></b></p>
+<p>(a rotation about the z-axis, clockwise when seen from above)</p>
+<h2 id="module-3">Module 3: Linear Equations, Eigenvalues and Eigenvectors</h2>
+<h3 id="m3-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Echelon form and rank</span> What are elementary row transformations? Define the echelon form and the rank of a matrix. Find the rank of the matrix with the rows (1, 2, 3, 2), (2, 3, 5, 1), (1, 3, 4, 5).</span></h3>
+<p class="ans">Answer</p>
+<p>A system of linear equations is handled through its <b>matrix</b>. Three <b>elementary row operations</b> (transformations) can be applied to a matrix without changing the solution set of the system it represents:</p>
+<div class="tw"><table><thead><tr><th>Operation</th><th>Notation</th><th>Example</th></tr></thead><tbody><tr><td>Interchange two rows</td><td>R<sub>i</sub> ↔ R<sub>j</sub></td><td>R<sub>1</sub> ↔ R<sub>2</sub></td></tr><tr><td>Multiply a row by a non-zero constant k</td><td>R<sub>i</sub> → k R<sub>i</sub></td><td>R<sub>2</sub> → (1/2) R<sub>2</sub></td></tr><tr><td>Add a multiple of one row to another</td><td>R<sub>i</sub> → R<sub>i</sub> + k R<sub>j</sub></td><td>R<sub>3</sub> → R<sub>3</sub> − 3R<sub>1</sub></td></tr></tbody></table></div>
+<p>Two matrices are <b>row equivalent</b> (A ~ B) if one can be obtained from the other by elementary row operations. Row-equivalent matrices have the <b>same rank</b>, and row-equivalent augmented matrices represent systems with the <b>same solutions</b>.</p>
+<h4>Echelon form</h4>
+<p>A matrix is in <b>row echelon form</b> if:</p>
+<ul><li>All <b>zero rows</b> (if any) are at the bottom.</li><li>The first non-zero entry of each non-zero row (the <b>leading entry</b> or <b>pivot</b>) lies to the <b>right</b> of the leading entry of the row above it.</li><li>All entries <b>below</b> a leading entry are zero.</li></ul>
+<p>If, in addition, every leading entry is 1 and it is the <b>only</b> non-zero entry in its column, the matrix is in <b>reduced row echelon form</b> (used in the Gauss-Jordan method).</p>
+<h4>Rank</h4>
+<p>The <b>rank</b> of a matrix A, written ρ(A) or r(A), is the <b>maximum number of linearly independent rows</b> (equivalently columns). Equivalently, it is the order of the largest non-zero minor of A. In practice: <b>reduce A to echelon form; the rank is the number of non-zero rows.</b></p>
+<p>Properties: ρ(A) ≤ min(m, n) for an m × n matrix; ρ(A) = ρ(A<sup>T</sup>); a square matrix of order n is non-singular if and only if ρ(A) = n; the rank of the null matrix is 0.</p>
+<h4>Example</h4>
+<p>R<sub>2</sub> → R<sub>2</sub> − 2R<sub>1</sub>: (0, −1, −1, −3);   R<sub>3</sub> → R<sub>3</sub> − R<sub>1</sub>: (0, 1, 1, 3)</p>
+<p>R<sub>3</sub> → R<sub>3</sub> + R<sub>2</sub>: (0, 0, 0, 0)</p>
+<p>Echelon form has 2 non-zero rows ⇒ <b>ρ(A) = 2</b>.</p>
+<div class="fx"><table class="mt"><tbody><tr><td>1</td><td>2</td><td>3</td><td>2</td></tr><tr><td>2</td><td>3</td><td>5</td><td>1</td></tr><tr><td>1</td><td>3</td><td>4</td><td>5</td></tr></tbody></table> ~ <table class="mt"><tbody><tr><td>1</td><td>2</td><td>3</td><td>2</td></tr><tr><td>0</td><td>−1</td><td>−1</td><td>−3</td></tr><tr><td>0</td><td>1</td><td>1</td><td>3</td></tr></tbody></table> ~ <table class="mt"><tbody><tr><td>1</td><td>2</td><td>3</td><td>2</td></tr><tr><td>0</td><td>−1</td><td>−1</td><td>−3</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<h3 id="m3-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Rank: solved problems</span> (a) Find the rank of the matrix with the rows (2, 3, −1, −1), (1, −1, −2, −4), (3, 1, 3, −2), (6, 3, 0, −7). (b) For which k has the matrix with the rows (1, 1, 1), (1, 2, 3), (2, 3, k) the rank 2?</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<div class="fx">A = <table class="mt"><tbody><tr><td>2</td><td>3</td><td>−1</td><td>−1</td></tr><tr><td>1</td><td>−1</td><td>−2</td><td>−4</td></tr><tr><td>3</td><td>1</td><td>3</td><td>−2</td></tr><tr><td>6</td><td>3</td><td>0</td><td>−7</td></tr></tbody></table>.</div>
+<p>R<sub>1</sub> ↔ R<sub>2</sub>: rows (1, −1, −2, −4), (2, 3, −1, −1), (3, 1, 3, −2), (6, 3, 0, −7)</p>
+<p>R<sub>2</sub> → R<sub>2</sub> − 2R<sub>1</sub>: (0, 5, 3, 7);   R<sub>3</sub> → R<sub>3</sub> − 3R<sub>1</sub>: (0, 4, 9, 10);   R<sub>4</sub> → R<sub>4</sub> − 6R<sub>1</sub>: (0, 9, 12, 17)</p>
+<p>R<sub>4</sub> → R<sub>4</sub> − R<sub>2</sub> − R<sub>3</sub>: (0, 0, 0, 0)</p>
+<p>R<sub>3</sub> → 5R<sub>3</sub> − 4R<sub>2</sub>: (0, 0, 33, 22)</p>
+<p>Echelon form has 3 non-zero rows ⇒ <b>ρ(A) = 3</b>.</p>
+<p><b>(b)</b></p>
+<div class="fx">A = <table class="mt"><tbody><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>2</td><td>3</td><td>k</td></tr></tbody></table></div>
+<p>R<sub>2</sub> → R<sub>2</sub> − R<sub>1</sub>: (0, 1, 2);  R<sub>3</sub> → R<sub>3</sub> − 2R<sub>1</sub>: (0, 1, k − 2);  R<sub>3</sub> → R<sub>3</sub> − R<sub>2</sub>: (0, 0, k − 4)</p>
+<p>The third row is zero only when k = 4. So <b>ρ(A) = 2 if k = 4</b>, and ρ(A) = 3 otherwise.</p>
+<h3 id="m3-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Consistency of a system</span> State the conditions for the consistency of AX = B. For which a and b has the system x + 2y + 3z = 6, x + 3y + 5z = 9, 2x + 5y + az = b (i) no solution, (ii) a unique solution, (iii) infinitely many solutions?</span></h3>
+<p class="ans">Answer</p>
+<p>A system of m equations in n unknowns can be written as <b>AX = B</b>, where A is the coefficient matrix, X the column of unknowns and B the column of constants. The <b>augmented matrix</b> is [A : B]. The system is <b>consistent</b> if it has at least one solution and <b>inconsistent</b> if it has none.</p>
+<h4>Rouché-Capelli test (rank test)</h4>
+<div class="tw"><table><thead><tr><th>Condition</th><th>Nature of solution</th></tr></thead><tbody><tr><td>ρ(A) ≠ ρ([A : B])</td><td><b>Inconsistent</b>: no solution</td></tr><tr><td>ρ(A) = ρ([A : B]) = n (number of unknowns)</td><td><b>Consistent, unique solution</b></td></tr><tr><td>ρ(A) = ρ([A : B]) = r &lt; n</td><td><b>Consistent, infinitely many solutions</b>, with (n − r) free parameters</td></tr></tbody></table></div>
+<p>For a <b>homogeneous</b> system AX = 0 (always consistent, since X = 0 is a solution): if ρ(A) = n there is only the <b>trivial solution</b> X = 0; if ρ(A) &lt; n there are infinitely many <b>non-trivial solutions</b>.</p>
+<figure><svg viewBox="0 0 493.3 87.2" role="img" aria-label="Deciding the nature of solutions of AX = B" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="75.5" height="59.2" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="51.7" y="40.2" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Form [A : B]</text><text x="51.7" y="53.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">augmented matrix</text><rect x="111.5" y="14" width="75.5" height="59.2" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="149.2" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Reduce to</text><text x="149.2" y="40.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">echelon form</text><text x="149.2" y="54" font-size="6.9" fill="#1d1d1f" text-anchor="middle">elementary row</text><text x="149.2" y="63.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">operations</text><rect x="208.9" y="14" width="75.5" height="59.2" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Compare</text><text x="246.6" y="40.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">ranks</text><text x="246.6" y="54" font-size="6.9" fill="#1d1d1f" text-anchor="middle">rank of A and of</text><text x="246.6" y="63.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">[A : B]</text><rect x="306.4" y="14" width="75.5" height="59.2" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="344.1" y="35.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Decide</text><text x="344.1" y="48.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">none / unique /</text><text x="344.1" y="58" font-size="6.9" fill="#1d1d1f" text-anchor="middle">infinitely many</text><rect x="403.8" y="14" width="75.5" height="59.2" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="441.5" y="40.2" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Solve</text><text x="441.5" y="53.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">back substitution</text><path d="M91.5 43.6L109.5 43.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M109.5 43.6L104.8 41.7L104.8 45.5Z" fill="#1f3a5f"/><path d="M188.9 43.6L206.9 43.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M206.9 43.6L202.3 41.7L202.3 45.5Z" fill="#1f3a5f"/><path d="M286.4 43.6L304.4 43.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M304.4 43.6L299.8 41.7L299.8 45.5Z" fill="#1f3a5f"/><path d="M383.8 43.6L401.8 43.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M401.8 43.6L397.2 41.7L397.2 45.5Z" fill="#1f3a5f"/></svg><figcaption>Figure 6 Deciding the nature of solutions of AX = B</figcaption></figure>
+<h4>Example</h4>
+<div class="fx">[A : B] = <table class="mt"><tbody><tr><td>1</td><td>2</td><td>3</td><td class="l">6</td></tr><tr><td>1</td><td>3</td><td>5</td><td class="l">9</td></tr><tr><td>2</td><td>5</td><td>a</td><td class="l">b</td></tr></tbody></table></div>
+<p>R<sub>2</sub> → R<sub>2</sub> − R<sub>1</sub>: (0, 1, 2 | 3);   R<sub>3</sub> → R<sub>3</sub> − 2R<sub>1</sub>: (0, 1, a − 6 | b − 12)</p>
+<p>R<sub>3</sub> → R<sub>3</sub> − R<sub>2</sub>: (0, 0, a − 8 | b − 15)</p>
+<p>(i) No solution: a = 8 and b ≠ 15 (then ρ(A) = 2, ρ([A : B]) = 3).</p>
+<p>(ii) Unique solution: a ≠ 8 (then ρ(A) = ρ([A : B]) = 3), for any b.</p>
+<p>(iii) Infinitely many solutions: a = 8 and b = 15 (ρ(A) = ρ([A : B]) = 2 &lt; 3).</p>
+<h3 id="m3-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Homogeneous systems</span> Solve (a) x + 2y + 3z = 0, 3x + 4y + 4z = 0, 7x + 10y + 12z = 0, (b) x + 2y − z = 0, 2x + y + z = 0, x − y + 2z = 0.</span></h3>
+<p class="ans">Answer</p>
+<p>AX = 0 always has the solution X = 0. It has other solutions only if the rank of A is less than the number of unknowns.</p>
+<p>(a) Solve x + 2y + 3z = 0, 3x + 4y + 4z = 0, 7x + 10y + 12z = 0.</p>
+<div class="fx">|A| = 1(48 − 40) − 2(36 − 28) + 3(30 − 28) = 8 − 16 + 6 = −2 ≠ 0 ⇒ ρ(A) = 3 = n ⇒ only the <b>trivial solution</b> x = y = z = 0.</div>
+<p>(b) Solve x + 2y − z = 0, 2x + y + z = 0, x − y + 2z = 0.</p>
+<p>R<sub>2</sub> → R<sub>2</sub> − 2R<sub>1</sub>: (0, −3, 3);  R<sub>3</sub> → R<sub>3</sub> − R<sub>1</sub>: (0, −3, 3);  R<sub>3</sub> → R<sub>3</sub> − R<sub>2</sub>: (0, 0, 0)</p>
+<p>ρ(A) = 2 &lt; 3 ⇒ non-trivial solutions with 1 free parameter. From −3y + 3z = 0: y = z; then x = −2y + z = −z.</p>
+<p><b>Solution: (x, y, z) = k(−1, 1, 1)</b>, k any real number. Check in equation 3: −1 − 1 + 2 = 0.</p>
+<h3 id="m3-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Test for consistency: solved problems</span> Test for consistency and solve: (a) x + y + z = 6, x + 2y + 3z = 14, x + 4y + 7z = 30, (b) x + y + z = 1, x + 2y + 3z = 2, 2x + 3y + 4z = 4.</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<p>R<sub>2</sub> → R<sub>2</sub> − R<sub>1</sub>: (0, 1, 2 : 8);  R<sub>3</sub> → R<sub>3</sub> − R<sub>1</sub>: (0, 3, 6 : 24);  R<sub>3</sub> → R<sub>3</sub> − 3R<sub>2</sub>: (0, 0, 0 : 0)</p>
+<p>ρ(A) = ρ([A : B]) = 2 &lt; 3 ⇒ consistent with infinitely many solutions (one free parameter).</p>
+<p>Let z = k: y = 8 − 2k, x = 6 − y − z = k − 2.</p>
+<p><b>Solution: (x, y, z) = (k − 2, 8 − 2k, k)</b>.  Check in equation 3: (k − 2) + 4(8 − 2k) + 7k = 30.</p>
+<p><b>(b)</b></p>
+<p>R<sub>3</sub> → R<sub>3</sub> − R<sub>1</sub> − R<sub>2</sub>: (0, 0, 0 : 1), i.e. 0 = 1.</p>
+<p>ρ(A) = 2 but ρ([A : B]) = 3 ⇒ <b>inconsistent</b>, no solution.</p>
+<h3 id="m3-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Gauss elimination method</span> Explain the Gauss elimination method. Solve (a) 2x + y + 4z = 12, 4x + 11y − z = 33, 8x − 3y + 2z = 20, (b) x + y + z = 6, x − y + 2z = 5, 3x + y + z = 8.</span></h3>
+<p class="ans">Answer</p>
+<p>In the <b>Gauss elimination method</b>, the augmented matrix [A : B] is reduced to an <b>upper triangular (echelon) form</b> using elementary row operations, and the unknowns are found by <b>back substitution</b>, starting from the last equation.</p>
+<p><b>(a)</b></p>
+<div class="fx">[A : B] = <table class="mt"><tbody><tr><td>2</td><td>1</td><td>4</td><td class="l">12</td></tr><tr><td>4</td><td>11</td><td>−1</td><td class="l">33</td></tr><tr><td>8</td><td>−3</td><td>2</td><td class="l">20</td></tr></tbody></table></div>
+<p>R<sub>2</sub> → R<sub>2</sub> − 2R<sub>1</sub>: (0, 9, −9 | 9);   R<sub>3</sub> → R<sub>3</sub> − 4R<sub>1</sub>: (0, −7, −14 | −28)</p>
+<p>R<sub>3</sub> → R<sub>3</sub> + (7/9)R<sub>2</sub>: (0, 0, −21 | −21)</p>
+<p>Back substitution: −21z = −21 ⇒ z = 1;  9y − 9z = 9 ⇒ y = 2;  2x + y + 4z = 12 ⇒ 2x = 6 ⇒ x = 3</p>
+<p><b>Solution: x = 3, y = 2, z = 1.</b>   Check in equation 3: 24 − 6 + 2 = 20.</p>
+<p><b>(b)</b></p>
+<p>R<sub>2</sub> → R<sub>2</sub> − R<sub>1</sub>: (0, −2, 1 | −1);   R<sub>3</sub> → R<sub>3</sub> − 3R<sub>1</sub>: (0, −2, −2 | −10)</p>
+<p>R<sub>3</sub> → R<sub>3</sub> − R<sub>2</sub>: (0, 0, −3 | −9) ⇒ z = 3</p>
+<p>−2y + z = −1 ⇒ y = 2;   x + y + z = 6 ⇒ x = 1</p>
+<p><b>Solution: x = 1, y = 2, z = 3.</b>   ρ(A) = ρ([A : B]) = 3 = n, so the solution is unique.</p>
+<h3 id="m3-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Gauss–Jordan method</span> Explain the Gauss–Jordan method and compare it with Gauss elimination. Solve x + y + z = 9, 2x + y − z = 0, 2x + 5y + 7z = 52.</span></h3>
+<p class="ans">Answer</p>
+<p>The <b>Gauss-Jordan method</b> continues the elimination until the coefficient matrix becomes the <b>identity matrix</b> (reduced row echelon form): zeros are created <b>both below and above</b> each pivot, and each pivot is made 1. The solution can then be read off directly; no back substitution is needed. Gauss-Jordan is also used to find the <b>inverse</b> of a matrix: [A | I] is reduced to [I | A<sup>−1</sup>].</p>
+<div class="tw"><table><thead><tr><th>Feature</th><th>Gauss elimination</th><th>Gauss-Jordan</th></tr></thead><tbody><tr><td>Final form of A</td><td>Upper triangular (echelon)</td><td>Identity (reduced echelon)</td></tr><tr><td>Zeros created</td><td>Below the pivots only</td><td>Below and above the pivots</td></tr><tr><td>Finding the unknowns</td><td>Back substitution</td><td>Read directly</td></tr><tr><td>Operations needed</td><td>Fewer (about n<sup>3</sup>/3)</td><td>More (about n<sup>3</sup>/2)</td></tr><tr><td>Extra use</td><td>Rank, consistency</td><td>Inverse of a matrix</td></tr></tbody></table></div>
+<h4>Example</h4>
+<div class="fx">[A : B] = <table class="mt"><tbody><tr><td>1</td><td>1</td><td>1</td><td class="l">9</td></tr><tr><td>2</td><td>1</td><td>−1</td><td class="l">0</td></tr><tr><td>2</td><td>5</td><td>7</td><td class="l">52</td></tr></tbody></table></div>
+<p>R<sub>2</sub> → R<sub>2</sub> − 2R<sub>1</sub>: (0, −1, −3 | −18);   R<sub>3</sub> → R<sub>3</sub> − 2R<sub>1</sub>: (0, 3, 5 | 34)</p>
+<p>R<sub>2</sub> → −R<sub>2</sub>: (0, 1, 3 | 18)</p>
+<p>R<sub>1</sub> → R<sub>1</sub> − R<sub>2</sub>: (1, 0, −2 | −9);   R<sub>3</sub> → R<sub>3</sub> − 3R<sub>2</sub>: (0, 0, −4 | −20)</p>
+<p>R<sub>3</sub> → R<sub>3</sub>/(−4): (0, 0, 1 | 5)</p>
+<p>R<sub>1</sub> → R<sub>1</sub> + 2R<sub>3</sub>: (1, 0, 0 | 1);   R<sub>2</sub> → R<sub>2</sub> − 3R<sub>3</sub>: (0, 1, 0 | 3)</p>
+<p>[I | X] ⇒ <b>x = 1, y = 3, z = 5.</b></p>
+<div class="fx"><table class="mt"><tbody><tr><td>1</td><td>1</td><td>1</td><td class="l">9</td></tr><tr><td>2</td><td>1</td><td>−1</td><td class="l">0</td></tr><tr><td>2</td><td>5</td><td>7</td><td class="l">52</td></tr></tbody></table> ~ <table class="mt"><tbody><tr><td>1</td><td>1</td><td>1</td><td class="l">9</td></tr><tr><td>0</td><td>−1</td><td>−3</td><td class="l">−18</td></tr><tr><td>0</td><td>3</td><td>5</td><td class="l">34</td></tr></tbody></table> ~ <table class="mt"><tbody><tr><td>1</td><td>0</td><td>−2</td><td class="l">−9</td></tr><tr><td>0</td><td>1</td><td>3</td><td class="l">18</td></tr><tr><td>0</td><td>0</td><td>−4</td><td class="l">−20</td></tr></tbody></table> ~ <table class="mt"><tbody><tr><td>1</td><td>0</td><td>0</td><td class="l">1</td></tr><tr><td>0</td><td>1</td><td>0</td><td class="l">3</td></tr><tr><td>0</td><td>0</td><td>1</td><td class="l">5</td></tr></tbody></table></div>
+<h3 id="m3-q8" class="sq"><span class="no">Q8</span><span><span class="topic">Inverse by the Gauss–Jordan method</span> Find the inverse of the matrix with the rows (1, 2, 0), (0, 1, 0), (2, 0, 1) by the Gauss–Jordan method.</span></h3>
+<p class="ans">Answer</p>
+<p>Reduce [A : I] with row operations to [I : A<sup>−1</sup>].</p>
+<div class="fx">Start with [A : I] = <table class="mt"><tbody><tr><td>1</td><td>2</td><td>0</td><td class="l">1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td class="l">0</td><td>1</td><td>0</td></tr><tr><td>2</td><td>0</td><td>1</td><td class="l">0</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p>R<sub>3</sub> → R<sub>3</sub> − 2R<sub>1</sub>: (0, −4, 1 : −2, 0, 1)</p>
+<p>R<sub>3</sub> → R<sub>3</sub> + 4R<sub>2</sub>: (0, 0, 1 : −2, 4, 1)</p>
+<p>R<sub>1</sub> → R<sub>1</sub> − 2R<sub>2</sub>: (1, 0, 0 : 1, −2, 0)</p>
+<div class="fx">Now [I : A<sup>−1</sup>], so <b>A<sup>−1</sup> = <table class="mt"><tbody><tr><td>1</td><td>−2</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>−2</td><td>4</td><td>1</td></tr></tbody></table></b>.</div>
+<p>Check: first row of A times the columns of A<sup>−1</sup>: (1)(1) + (2)(0) + 0 = 1, (1)(−2) + (2)(1) + 0 = 0, 0 + 0 + 0 = 0.</p>
+<h3 id="m3-q9" class="sq"><span class="no">Q9</span><span><span class="topic">Traffic flow</span> Explain how a traffic network leads to linear equations. Four one-way streets form a loop A → B → C → D → A. Find the unknown flows.</span></h3>
+<p class="ans">Answer</p>
+<p>In a network of one-way streets, the traffic at each intersection (node) must satisfy <b>conservation of flow</b>: <b>the number of vehicles entering an intersection equals the number leaving it</b> (per hour). This gives one linear equation per intersection, and the system is solved by Gauss elimination.</p>
+<p><b>Example.</b> Four one-way streets form a loop through intersections A → B → C → D → A, with unknown flows x<sub>1</sub> (A to B), x<sub>2</sub> (B to C), x<sub>3</sub> (C to D) and x<sub>4</sub> (D to A) vehicles per hour. The external flows are: at A, 500 enter and 300 leave; at B, 200 enter and 400 leave; at C, 300 enter and 200 leave; at D, 300 enter and 400 leave.</p>
+<figure><svg viewBox="0 0 493.3 76.8" role="img" aria-label="Traffic network of the example (flows in vehicles per hour)" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="99.8" height="48.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="63.9" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">1. Intersection A</text><text x="63.9" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">in: x4 + 500</text><text x="63.9" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">out: x1 + 300</text><rect x="135.8" y="14" width="99.8" height="48.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="185.7" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">2. Intersection B</text><text x="185.7" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">in: x1 + 200</text><text x="185.7" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">out: x2 + 400</text><rect x="257.6" y="14" width="99.8" height="48.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="307.5" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">3. Intersection C</text><text x="307.5" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">in: x2 + 300</text><text x="307.5" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">out: x3 + 200</text><rect x="379.5" y="14" width="99.8" height="48.8" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="429.4" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">4. Intersection D</text><text x="429.4" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">in: x3 + 300</text><text x="429.4" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">out: x4 + 400</text><path d="M115.8 38.4L133.8 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M133.8 38.4L129.2 36.5L129.2 40.3Z" fill="#1f3a5f"/><path d="M237.6 38.4L255.6 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M255.6 38.4L251 36.5L251 40.3Z" fill="#1f3a5f"/><path d="M359.5 38.4L377.5 38.4" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M377.5 38.4L372.9 36.5L372.9 40.3Z" fill="#1f3a5f"/></svg><figcaption>Figure 7 Traffic network of the example (flows in vehicles per hour)</figcaption></figure>
+<div class="bx tip"><p class="bt">Solution</p><p>A: x<sub>4</sub> + 500 = x<sub>1</sub> + 300 ⇒ x<sub>1</sub> − x<sub>4</sub> = 200</p><p>B: x<sub>1</sub> + 200 = x<sub>2</sub> + 400 ⇒ x<sub>1</sub> − x<sub>2</sub> = 200</p><p>C: x<sub>2</sub> + 300 = x<sub>3</sub> + 200 ⇒ x<sub>2</sub> − x<sub>3</sub> = −100</p><p>D: x<sub>3</sub> + 300 = x<sub>4</sub> + 400 ⇒ x<sub>3</sub> − x<sub>4</sub> = 100</p><p>Row-reducing the augmented matrix, the first equation equals the sum of the other three, so ρ(A) = ρ([A : B]) = 3 &lt; 4: infinitely many solutions with one free variable.</p><p>Let x<sub>4</sub> = t. Then x<sub>1</sub> = 200 + t, x<sub>2</sub> = x<sub>1</sub> − 200 = t, x<sub>3</sub> = x<sub>2</sub> + 100 = 100 + t.</p><p><b>General solution: (x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub>, x<sub>4</sub>) = (200 + t, t, 100 + t, t), t ≥ 0.</b></p><p>Interpretation: flows cannot be negative, so t ≥ 0. If the street D → A is closed for repairs (t = 0), the flows must be x<sub>1</sub> = 200, x<sub>2</sub> = 0, x<sub>3</sub> = 100. Total external inflow (1300) equals total outflow (1300), which is why the system is consistent.</p></div>
+<h3 id="m3-q10" class="sq"><span class="no">Q10</span><span><span class="topic">Traffic flow: a loop with three crossings</span> Three one-way streets form a loop A → B → C → A with the flows x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub>. At A 300 vehicles per hour enter and 100 leave, at B 100 enter and 250 leave, at C 200 enter and 250 leave. Find the flows.</span></h3>
+<p class="ans">Answer</p>
+<p>At every crossing: flow in = flow out.</p>
+<p>A: x<sub>3</sub> + 300 = x<sub>1</sub> + 100 ⇒ x<sub>1</sub> − x<sub>3</sub> = 200</p>
+<p>B: x<sub>1</sub> + 100 = x<sub>2</sub> + 250 ⇒ x<sub>1</sub> − x<sub>2</sub> = 150</p>
+<p>C: x<sub>2</sub> + 200 = x<sub>3</sub> + 250 ⇒ x<sub>2</sub> − x<sub>3</sub> = 50</p>
+<p>The third equation is (first) − (second): rank 2 &lt; 3, one free parameter. Let x<sub>3</sub> = t ≥ 0.</p>
+<p><b>x<sub>1</sub> = 200 + t, x<sub>2</sub> = 50 + t, x<sub>3</sub> = t.</b> The smallest possible flows (t = 0) are x<sub>1</sub> = 200, x<sub>2</sub> = 50, x<sub>3</sub> = 0.</p>
+<p>The same method (a linear equation at every node) is used for <b>electrical circuits</b> (Kirchhoff's current law) and for pipe networks.</p>
+<h3 id="m3-q11" class="sq"><span class="no">Q11</span><span><span class="topic">Eigenvalues and eigenvectors</span> Define eigenvalue, eigenvector and characteristic equation. Write the properties of eigenvalues.</span></h3>
+<p class="ans">Answer</p>
+<p>Let A be a square matrix of order n. A number λ is an <b>eigenvalue</b> (characteristic root) of A if there is a <b>non-zero</b> column vector X such that</p>
+<p><b>AX = λX</b></p>
+<p>X is then called an <b>eigenvector</b> (characteristic vector) corresponding to λ. Geometrically, A only <b>stretches or shrinks</b> X by the factor λ without changing its direction (it may reverse it if λ &lt; 0).</p>
+<p>AX = λX ⇔ (A − λI)X = 0. This homogeneous system has a non-zero solution only if</p>
+<p><b>|A − λI| = 0</b>   (the <b>characteristic equation</b>)</p>
+<p>The determinant |A − λI| is a polynomial of degree n in λ (the <b>characteristic polynomial</b>), whose roots are the eigenvalues. For a 3 × 3 matrix the characteristic equation is</p>
+<p><b>λ<sup>3</sup> − (trace A) λ<sup>2</sup> + (sum of the principal minors of order 2) λ − |A| = 0</b></p>
+<figure><svg viewBox="0 0 493.3 78" role="img" aria-label="Steps to find eigenvalues and eigenvectors" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="99.8" height="50" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="63.9" y="31" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Form A − λI</text><text x="63.9" y="44.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">subtract λ on the</text><text x="63.9" y="53.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">diagonal</text><rect x="135.8" y="14" width="99.8" height="50" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="185.7" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Solve det(A − λI) =</text><text x="185.7" y="40.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">0</text><text x="185.7" y="54" font-size="6.9" fill="#1d1d1f" text-anchor="middle">roots are the eigenvalues</text><rect x="257.6" y="14" width="99.8" height="50" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="307.5" y="35.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">For each λ</text><text x="307.5" y="48.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">solve (A − λI)X = 0</text><rect x="379.5" y="14" width="99.8" height="50" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="429.4" y="35.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Eigenvector</text><text x="429.4" y="48.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">any non-zero solution X</text><path d="M115.8 39L133.8 39" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M133.8 39L129.2 37.1L129.2 40.9Z" fill="#1f3a5f"/><path d="M237.6 39L255.6 39" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M255.6 39L251 37.1L251 40.9Z" fill="#1f3a5f"/><path d="M359.5 39L377.5 39" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M377.5 39L372.9 37.1L372.9 40.9Z" fill="#1f3a5f"/></svg><figcaption>Figure 8 Steps to find eigenvalues and eigenvectors</figcaption></figure>
+<h4>Properties</h4>
+<div class="tw"><table><thead><tr><th>Property</th><th>Statement</th></tr></thead><tbody><tr><td>Sum</td><td>Sum of eigenvalues = trace of A (sum of diagonal elements)</td></tr><tr><td>Product</td><td>Product of eigenvalues = det A; so A is singular if and only if 0 is an eigenvalue</td></tr><tr><td>Triangular / diagonal matrix</td><td>Eigenvalues are the diagonal elements</td></tr><tr><td>Transpose</td><td>A and A<sup>T</sup> have the same eigenvalues</td></tr><tr><td>Inverse</td><td>If λ is an eigenvalue of A, then 1/λ is an eigenvalue of A<sup>−1</sup> (same eigenvector)</td></tr><tr><td>Powers and multiples</td><td>λ<sup>k</sup> is an eigenvalue of A<sup>k</sup>; kλ is an eigenvalue of kA</td></tr><tr><td>Symmetric matrix</td><td>Eigenvalues are real; eigenvectors for distinct eigenvalues are orthogonal</td></tr><tr><td>Distinct eigenvalues</td><td>Eigenvectors corresponding to distinct eigenvalues are linearly independent</td></tr></tbody></table></div>
+<p><b>Example:</b> if the eigenvalues of A are 2, 3, 4, then trace A = 9, |A| = 24, the eigenvalues of A<sup>−1</sup> are 1/2, 1/3, 1/4, those of A<sup>2</sup> are 4, 9, 16 and those of 3A are 6, 9, 12.</p>
+<h3 id="m3-q12" class="sq"><span class="no">Q12</span><span><span class="topic">Eigenvalues of small matrices</span> Find the eigenvalues and eigenvectors of the matrices with the rows (a) (2, 2), (1, 3), (b) (2, 0, 1), (0, 2, 0), (1, 0, 2).</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<div class="fx">|A − λI| = (2 − λ)(3 − λ) − 2 = λ<sup>2</sup> − 5λ + 4 = 0 ⇒ (λ − 1)(λ − 4) = 0 ⇒ <b>λ = 1, 4</b></div>
+<div class="fx">λ = 1: (A − I)X = 0 ⇒ <table class="mt"><tbody><tr><td>1</td><td>2</td></tr><tr><td>1</td><td>2</td></tr></tbody></table>X = 0 ⇒ x + 2y = 0 ⇒ X<sub>1</sub> = (2, −1)<sup>T</sup></div>
+<div class="fx">λ = 4: (A − 4I)X = 0 ⇒ <table class="mt"><tbody><tr><td>−2</td><td>2</td></tr><tr><td>1</td><td>−1</td></tr></tbody></table>X = 0 ⇒ x = y ⇒ X<sub>2</sub> = (1, 1)<sup>T</sup></div>
+<p>Check: sum 1 + 4 = 5 = trace; product 1 × 4 = 4 = |A| = 6 − 2.</p>
+<p><b>(b)</b></p>
+<div class="fx">|A − λI| = (2 − λ)[(2 − λ)<sup>2</sup> − 1] = (2 − λ)(1 − λ)(3 − λ) = 0 ⇒ <b>λ = 1, 2, 3</b></div>
+<p>Eigenvectors: λ = 1: (1, 0, −1)<sup>T</sup>;  λ = 2: (0, 1, 0)<sup>T</sup>;  λ = 3: (1, 0, 1)<sup>T</sup>.</p>
+<h3 id="m3-q13" class="sq"><span class="no">Q13</span><span><span class="topic">Eigenvalues of a 3 × 3 matrix</span> Find the eigenvalues and eigenvectors of the matrix A with the rows (8, −6, 2), (−6, 7, −4), (2, −4, 3).</span></h3>
+<p class="ans">Answer</p>
+<p>trace A = 18; principal minors: (7)(3) − 16 = 5, (8)(3) − 4 = 20, (8)(7) − 36 = 20, sum = 45; |A| = 0.</p>
+<p>Characteristic equation: λ<sup>3</sup> − 18λ<sup>2</sup> + 45λ − 0 = 0 ⇒ λ(λ − 3)(λ − 15) = 0 ⇒ <b>λ = 0, 3, 15</b></p>
+<p>λ = 0: solve 8x − 6y + 2z = 0, −6x + 7y − 4z = 0 ⇒ by cross-multiplication x : y : z = (24 − 14) : (−12 + 32) : (56 − 36) = 10 : 20 : 20 ⇒ X<sub>1</sub> = (1, 2, 2)<sup>T</sup></p>
+<div class="fx">λ = 3: A − 3I = <table class="mt"><tbody><tr><td>5</td><td>−6</td><td>2</td></tr><tr><td>−6</td><td>4</td><td>−4</td></tr><tr><td>2</td><td>−4</td><td>0</td></tr></tbody></table>; rows 1 and 3 give x : y : z = (0 + 8) : (4 − 0) : (−20 + 12) = 8 : 4 : −8 ⇒ X<sub>2</sub> = (2, 1, −2)<sup>T</sup></div>
+<div class="fx">λ = 15: A − 15I = <table class="mt"><tbody><tr><td>−7</td><td>−6</td><td>2</td></tr><tr><td>−6</td><td>−8</td><td>−4</td></tr><tr><td>2</td><td>−4</td><td>−12</td></tr></tbody></table>; rows 1 and 2 give x : y : z = (24 + 16) : (−12 − 28) : (56 − 36) = 40 : −40 : 20 ⇒ X<sub>3</sub> = (2, −2, 1)<sup>T</sup></div>
+<p>Check: A X<sub>2</sub> = (16 − 6 − 4, −12 + 7 + 8, 4 − 4 − 6) = (6, 3, −6) = 3X<sub>2</sub>.</p>
+<h3 id="m3-q14" class="sq"><span class="no">Q14</span><span><span class="topic">Diagonalization</span> Explain diagonalization, the modal matrix and the spectral matrix. Diagonalize the matrix A with the rows (2, 2), (1, 3) and find A<sup>n</sup>.</span></h3>
+<p class="ans">Answer</p>
+<p>A square matrix A of order n is <b>diagonalizable</b> if there is a non-singular matrix P such that <b>P<sup>−1</sup>AP = D</b>, a diagonal matrix. This is possible <b>if and only if A has n linearly independent eigenvectors</b> (always true when the n eigenvalues are distinct, and for every real symmetric matrix).</p>
+<ul><li>The matrix <b>P whose columns are the eigenvectors</b> of A is called the <b>modal matrix</b>.</li><li><b>D = diag(λ<sub>1</sub>, λ<sub>2</sub>, ..., λ<sub>n</sub>)</b> is the <b>spectral matrix</b>, with the eigenvalues in the same order as the eigenvectors in P.</li><li>A<sup>2</sup> = PD<sup>2</sup>P<sup>−1</sup>, and in general <b>A<sup>k</sup> = PD<sup>k</sup>P<sup>−1</sup></b>, which makes high powers of A easy to compute (D<sup>k</sup> just raises each diagonal entry to the power k).</li><li>For a <b>symmetric</b> matrix, the normalised eigenvectors form an <b>orthogonal</b> matrix N, so N<sup>−1</sup> = N<sup>T</sup> and N<sup>T</sup>AN = D (orthogonal transformation).</li></ul>
+<p><b>Example.</b> The eigenvalues of A are 1 and 4.</p>
+<p>The eigenvectors: λ = 1, 4 with X<sub>1</sub> = (2, −1)<sup>T</sup>, X<sub>2</sub> = (1, 1)<sup>T</sup>.</p>
+<div class="fx">Modal matrix P = <table class="mt"><tbody><tr><td>2</td><td>1</td></tr><tr><td>−1</td><td>1</td></tr></tbody></table>, |P| = 2 + 1 = 3, P<sup>−1</sup> = (1/3)<table class="mt"><tbody><tr><td>1</td><td>−1</td></tr><tr><td>1</td><td>2</td></tr></tbody></table></div>
+<p>P<sup>−1</sup>AP = D = diag(1, 4)</p>
+<div class="fx">A<sup>n</sup> = P D<sup>n</sup> P<sup>−1</sup> = <table class="mt"><tbody><tr><td>2</td><td>4<sup>n</sup></td></tr><tr><td>−1</td><td>4<sup>n</sup></td></tr></tbody></table> · (1/3)<table class="mt"><tbody><tr><td>1</td><td>−1</td></tr><tr><td>1</td><td>2</td></tr></tbody></table></div>
+<div class="fx"><b>A<sup>n</sup> = (1/3) <table class="mt"><tbody><tr><td>2 + 4<sup>n</sup></td><td>−2 + 2·4<sup>n</sup></td></tr><tr><td>−1 + 4<sup>n</sup></td><td>1 + 2·4<sup>n</sup></td></tr></tbody></table></b></div>
+<div class="fx">Check n = 1: (1/3)<table class="mt"><tbody><tr><td>6</td><td>6</td></tr><tr><td>3</td><td>9</td></tr></tbody></table> = <table class="mt"><tbody><tr><td>2</td><td>2</td></tr><tr><td>1</td><td>3</td></tr></tbody></table> = A.</div>
+<h3 id="m3-q15" class="sq"><span class="no">Q15</span><span><span class="topic">Diagonalization by an orthogonal transformation</span> Diagonalize the matrix A with the rows (8, −6, 2), (−6, 7, −4), (2, −4, 3) by an orthogonal transformation.</span></h3>
+<p class="ans">Answer</p>
+<p>The eigenvalues come from λ<sup>3</sup> − 18λ<sup>2</sup> + 45λ = 0.</p>
+<p>Eigenvalues and eigenvectors: λ = 0, 3, 15 with X<sub>1</sub> = (1, 2, 2), X<sub>2</sub> = (2, 1, −2), X<sub>3</sub> = (2, −2, 1).</p>
+<p>These are mutually orthogonal: X<sub>1</sub>·X<sub>2</sub> = 2 + 2 − 4 = 0, X<sub>1</sub>·X<sub>3</sub> = 2 − 4 + 2 = 0, X<sub>2</sub>·X<sub>3</sub> = 4 − 2 − 2 = 0.</p>
+<div class="fx">Each has length 3, so the normalised modal matrix is N = (1/3)<table class="mt"><tbody><tr><td>1</td><td>2</td><td>2</td></tr><tr><td>2</td><td>1</td><td>−2</td></tr><tr><td>2</td><td>−2</td><td>1</td></tr></tbody></table> (columns X<sub>1</sub>/3, X<sub>2</sub>/3, X<sub>3</sub>/3).</div>
+<p>N is orthogonal (N<sup>−1</sup> = N<sup>T</sup>), and <b>N<sup>T</sup>AN = diag(0, 3, 15)</b>.</p>
+<h3 id="m3-q16" class="sq"><span class="no">Q16</span><span><span class="topic">Symmetric matrix: all steps</span> Find the eigenvalues and eigenvectors of the matrix A with the rows (1, 1, 3), (1, 5, 1), (3, 1, 1) and diagonalize it by an orthogonal transformation.</span></h3>
+<p class="ans">Answer</p>
+<p>trace A = 7; principal minors: (5 − 1) + (1 − 9) + (5 − 1) = 4 − 8 + 4 = 0; |A| = 1(5 − 1) − 1(1 − 3) + 3(1 − 15) = −36</p>
+<p>Characteristic equation: λ<sup>3</sup> − 7λ<sup>2</sup> + 0λ + 36 = 0. λ = −2 satisfies it (−8 − 28 + 36 = 0); dividing, λ<sup>2</sup> − 9λ + 18 = 0 ⇒ λ = 3, 6.</p>
+<p><b>Eigenvalues: −2, 3, 6.</b></p>
+<div class="fx">λ = −2: A + 2I = <table class="mt"><tbody><tr><td>3</td><td>1</td><td>3</td></tr><tr><td>1</td><td>7</td><td>1</td></tr><tr><td>3</td><td>1</td><td>3</td></tr></tbody></table> ⇒ cross-multiplying rows 1 and 2: (1 − 21, 3 − 3, 21 − 1) ∝ (−1, 0, 1)</div>
+<div class="fx">λ = 3: A − 3I = <table class="mt"><tbody><tr><td>−2</td><td>1</td><td>3</td></tr><tr><td>1</td><td>2</td><td>1</td></tr><tr><td>3</td><td>1</td><td>−2</td></tr></tbody></table> ⇒ rows 1 and 2: (1 − 6, 3 + 2, −4 − 1) ∝ (1, −1, 1)</div>
+<div class="fx">λ = 6: A − 6I = <table class="mt"><tbody><tr><td>−5</td><td>1</td><td>3</td></tr><tr><td>1</td><td>−1</td><td>1</td></tr><tr><td>3</td><td>1</td><td>−5</td></tr></tbody></table> ⇒ rows 1 and 2: (1 + 3, 3 + 5, 5 − 1) ∝ (1, 2, 1)</div>
+<p>Check: A(1, 2, 1)<sup>T</sup> = (6, 12, 6)<sup>T</sup> = 6(1, 2, 1)<sup>T</sup>. The eigenvectors are mutually orthogonal (A is symmetric).</p>
+<div class="fx">Normalising: N = <table class="mt"><tbody><tr><td>−1/√2</td><td>1/√3</td><td>1/√6</td></tr><tr><td>0</td><td>−1/√3</td><td>2/√6</td></tr><tr><td>1/√2</td><td>1/√3</td><td>1/√6</td></tr></tbody></table>, and <b>N<sup>T</sup>AN = diag(−2, 3, 6)</b>.</div>
+<h3 id="m3-q17" class="sq"><span class="no">Q17</span><span><span class="topic">Is the matrix diagonalizable?</span> Decide whether the matrices with these rows are diagonalizable: (a) (2, 1, 1), (1, 2, 1), (0, 0, 1), (b) (1, 1), (0, 1).</span></h3>
+<p class="ans">Answer</p>
+<p>A matrix of order n is diagonalizable if it has n linearly independent eigenvectors.</p>
+<p><b>(a)</b></p>
+<div class="fx">|A − λI| = (1 − λ)[(2 − λ)<sup>2</sup> − 1] = (1 − λ)(1 − λ)(3 − λ) ⇒ <b>λ = 1, 1, 3</b></div>
+<div class="fx">λ = 1: A − I = <table class="mt"><tbody><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>0</td><td>0</td></tr></tbody></table> ⇒ x + y + z = 0: two independent eigenvectors (1, −1, 0) and (1, 0, −1).</div>
+<div class="fx">λ = 3: A − 3I = <table class="mt"><tbody><tr><td>−1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>−1</td><td>1</td></tr><tr><td>0</td><td>0</td><td>−2</td></tr></tbody></table> ⇒ z = 0, x = y ⇒ (1, 1, 0).</div>
+<div class="fx">Three independent eigenvectors exist, so A <b>is diagonalizable</b>: P = <table class="mt"><tbody><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>−1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>−1</td><td>0</td></tr></tbody></table>, P<sup>−1</sup>AP = diag(1, 1, 3).</div>
+<p><b>(b)</b></p>
+<div class="fx">A is triangular, so λ = 1, 1. A − I = <table class="mt"><tbody><tr><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td></tr></tbody></table> ⇒ y = 0, so every eigenvector is a multiple of (1, 0).</div>
+<p>Only <b>one</b> independent eigenvector exists for a 2 × 2 matrix, so A is <b>not diagonalizable</b>.</p>
+<h2 id="module-4">Module 4: Vector Spaces</h2>
+<h3 id="m4-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Vector space</span> Define a vector space and write its axioms. Give examples and non-examples.</span></h3>
+<p class="ans">Answer</p>
+<p>Let K be a field of scalars (for us, the real numbers R). A non-empty set V is called a <b>vector space over K</b> if two operations are defined on it:</p>
+<ul><li><b>Vector addition:</b> for any u, v in V, the sum u + v is in V.</li><li><b>Scalar multiplication:</b> for any u in V and any scalar k in K, the product ku is in V.</li></ul>
+<p>and the following <b>axioms</b> hold for all u, v, w in V and all scalars a, b in K:</p>
+<div class="tw"><table><thead><tr><th>Axiom</th><th>Statement</th></tr></thead><tbody><tr><td>[A1] Associativity of addition</td><td>(u + v) + w = u + (v + w)</td></tr><tr><td>[A2] Zero vector</td><td>There is a vector 0 in V with u + 0 = u for every u</td></tr><tr><td>[A3] Negatives</td><td>For each u there is a vector −u in V with u + (−u) = 0</td></tr><tr><td>[A4] Commutativity of addition</td><td>u + v = v + u</td></tr><tr><td>[M1] Distributivity over vector addition</td><td>k(u + v) = ku + kv</td></tr><tr><td>[M2] Distributivity over scalar addition</td><td>(a + b)u = au + bu</td></tr><tr><td>[M3] Associativity of scalar multiplication</td><td>(ab)u = a(bu)</td></tr><tr><td>[M4] Unit scalar</td><td>1u = u</td></tr></tbody></table></div>
+<p>The elements of V are called <b>vectors</b>, even when they are polynomials, matrices or functions. Consequences of the axioms: k0 = 0, 0u = 0, (−1)u = −u, and if ku = 0 then k = 0 or u = 0.</p>
+<h4>Examples</h4>
+<figure><svg viewBox="0 0 493.3 137.6" role="img" aria-label="Standard examples of vector spaces" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="147.1" height="48.8" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="87.5" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Space of n-tuples</text><text x="87.5" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">(a1, ..., an)</text><text x="87.5" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">componentwise operations</text><rect x="173.1" y="14" width="147.1" height="48.8" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Polynomial space</text><text x="246.6" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">polynomials of degree at most n</text><rect x="332.2" y="14" width="147.1" height="48.8" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="405.7" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Matrix space</text><text x="405.7" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">all m × n real matrices</text><rect x="14" y="74.8" width="147.1" height="48.8" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="87.5" y="91.2" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Function space F(X)</text><text x="87.5" y="104.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">all real functions on a set X</text><text x="87.5" y="113.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">(f + g)(x) = f(x) + g(x)</text><rect x="173.1" y="74.8" width="147.1" height="48.8" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="95.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Space C[a, b]</text><text x="246.6" y="109" font-size="6.9" fill="#1d1d1f" text-anchor="middle">continuous functions on [a, b]</text><rect x="332.2" y="74.8" width="147.1" height="48.8" rx="4" fill="#ededed" stroke="#1f3a5f" stroke-width="0.8"/><text x="405.7" y="91.2" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Zero space {0}</text><text x="405.7" y="104.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">the vector space with only the zero</text><text x="405.7" y="113.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">vector</text></svg><figcaption>Figure 9 Standard examples of vector spaces</figcaption></figure>
+<ul><li><b>R<sup>n</sup>:</b> the set of all n-tuples u = (a<sub>1</sub>, a<sub>2</sub>, ..., a<sub>n</sub>) of real numbers, with u + v = (a<sub>1</sub> + b<sub>1</sub>, ..., a<sub>n</sub> + b<sub>n</sub>) and ku = (ka<sub>1</sub>, ..., ka<sub>n</sub>). The zero vector is (0, 0, ..., 0).</li><li><b>P<sub>n</sub>(t):</b> all polynomials a<sub>0</sub> + a<sub>1</sub>t + ... + a<sub>n</sub>t<sup>n</sup> of degree at most n, with the usual addition of polynomials and multiplication by constants. The zero vector is the zero polynomial.</li><li><b>M<sub>m,n</sub>:</b> all m × n matrices with matrix addition and scalar multiplication. The zero vector is the zero matrix.</li><li><b>F(X):</b> all functions from a set X to R, with (f + g)(x) = f(x) + g(x) and (kf)(x) = k f(x). The zero vector is the function that is 0 everywhere.</li></ul>
+<h4>Non-examples</h4>
+<ul><li>V = {(x, y) : x ≥ 0} with the usual operations is <b>not</b> a vector space: (1, 0) is in V but (−1)(1, 0) = (−1, 0) is not (closure under scalar multiplication fails).</li><li>The set of polynomials of degree <b>exactly</b> n is <b>not</b> a vector space: (t<sup>n</sup> + 1) + (−t<sup>n</sup>) = 1 has degree 0, and there is no zero polynomial of degree n.</li></ul>
+<h3 id="m4-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Subspaces</span> Define a subspace and write the test. Show that W = {(a, b, c) : a + b + c = 0} is a subspace of R<sup>3</sup>. Show that the intersection of two subspaces is a subspace.</span></h3>
+<p class="ans">Answer</p>
+<p>A non-empty subset W of a vector space V is a <b>subspace</b> of V if W is itself a vector space under the same operations of V.</p>
+<p><b>Subspace test.</b> W is a subspace of V if and only if:</p>
+<ol><li>The zero vector 0 belongs to W.</li><li>For every u, v in W, <b>u + v is in W</b> (closed under addition).</li><li>For every u in W and every scalar k, <b>ku is in W</b> (closed under scalar multiplication).</li></ol>
+<p>Conditions 2 and 3 can be combined: <b>au + bv ∈ W for all u, v ∈ W and all scalars a, b.</b></p>
+<figure><svg viewBox="0 0 493.3 87.2" role="img" aria-label="Testing whether W is a subspace" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="99.8" height="59.2" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="63.9" y="35.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Contains 0?</text><text x="63.9" y="48.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">if not, W is not a</text><text x="63.9" y="58" font-size="6.9" fill="#1d1d1f" text-anchor="middle">subspace</text><rect x="135.8" y="14" width="99.8" height="59.2" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="185.7" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Closed under</text><text x="185.7" y="40.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">addition?</text><text x="185.7" y="54" font-size="6.9" fill="#1d1d1f" text-anchor="middle">u, v in W gives u + v in</text><text x="185.7" y="63.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">W</text><rect x="257.6" y="14" width="99.8" height="59.2" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="307.5" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Closed under</text><text x="307.5" y="45.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">scalars?</text><text x="307.5" y="58.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">ku in W for every k</text><rect x="379.5" y="14" width="99.8" height="59.2" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="429.4" y="40.2" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Subspace</text><text x="429.4" y="53.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">all three hold</text><path d="M115.8 43.6L133.8 43.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M133.8 43.6L129.2 41.7L129.2 45.5Z" fill="#1f3a5f"/><path d="M237.6 43.6L255.6 43.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M255.6 43.6L251 41.7L251 45.5Z" fill="#1f3a5f"/><path d="M359.5 43.6L377.5 43.6" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M377.5 43.6L372.9 41.7L372.9 45.5Z" fill="#1f3a5f"/></svg><figcaption>Figure 10 Testing whether W is a subspace</figcaption></figure>
+<p><b>Theorem.</b> The intersection of two subspaces U and W of V is a subspace of V. <i>Proof:</i> 0 ∈ U and 0 ∈ W, so 0 ∈ U ∩ W. If u, v ∈ U ∩ W, then au + bv ∈ U (U is a subspace) and au + bv ∈ W (W is a subspace), so au + bv ∈ U ∩ W. (The union is usually not a subspace: the x-axis and the y-axis in R<sup>2</sup> are subspaces, but (1, 0) + (0, 1) = (1, 1) lies on neither.)</p>
+<p><b>W = {(a, b, c) : a + b + c = 0}</b></p>
+<p>(i) 0 = (0, 0, 0): 0 + 0 + 0 = 0, so 0 ∈ W.</p>
+<p>(ii) If u = (a, b, c), v = (a', b', c') ∈ W, then a + b + c = 0 and a' + b' + c' = 0, so u + v = (a + a', b + b', c + c') has sum (a + b + c) + (a' + b' + c') = 0. Hence u + v ∈ W.</p>
+<p>(iii) ku = (ka, kb, kc) has sum k(a + b + c) = 0, so ku ∈ W.</p>
+<p>Hence W is a subspace (a plane through the origin).</p>
+<h3 id="m4-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Which sets are subspaces?</span> Examine: (a) a + b + c = 1, a ≥ 0 and a<sup>2</sup> = b<sup>2</sup> in R<sup>3</sup>, (b) the solutions of AX = 0 and of AX = B, and the symmetric matrices, (c) the polynomials of P<sub>2</sub>(t) with p(1) = 0.</span></h3>
+<p class="ans">Answer</p>
+<h4>(a) Not subspaces</h4>
+<ol><li>W = {(a, b, c) : a + b + c = 1} is not a subspace: 0 + 0 + 0 ≠ 1, so 0 ∉ W.</li></ol>
+<ol><li>W = {(a, b, c) : a ≥ 0} is not a subspace: (1, 0, 0) ∈ W but (−1)(1, 0, 0) = (−1, 0, 0) ∉ W.</li></ol>
+<ol><li>W = {(a, b, c) : a<sup>2</sup> = b<sup>2</sup>} is not a subspace: (1, 1, 0) and (1, −1, 0) are in W, but their sum (2, 0, 0) has a<sup>2</sup> = 4 ≠ 0 = b<sup>2</sup>.</li></ol>
+<h4>(b) Solution sets and symmetric matrices</h4>
+<ol><li>The <b>solution set of a homogeneous system</b> AX = 0 in n unknowns is a subspace of R<sup>n</sup> (the <b>null space</b> of A): A0 = 0, and if AU = 0 and AV = 0 then A(aU + bV) = aAU + bAV = 0.</li></ol>
+<ol><li>The solution set of a non-homogeneous system AX = B (B ≠ 0) is <b>not</b> a subspace, since A0 = 0 ≠ B.</li></ol>
+<ol><li>The set of <b>symmetric</b> n × n matrices is a subspace of M<sub>n,n</sub>: (A + B)<sup>T</sup> = A + B and (kA)<sup>T</sup> = kA when A<sup>T</sup> = A and B<sup>T</sup> = B.</li></ol>
+<p><b>(c) Polynomials with p(1) = 0</b></p>
+<p>W = {p ∈ P<sub>2</sub>(t) : p(1) = 0} is a subspace of P<sub>2</sub>(t): the zero polynomial has p(1) = 0, and if p(1) = q(1) = 0 then (ap + bq)(1) = 0.</p>
+<p>Writing p = a + bt + ct<sup>2</sup> with a + b + c = 0: p = b(t − 1) + c(t<sup>2</sup> − 1), so W = span{t − 1, t<sup>2</sup> − 1} and dim W = 2.</p>
+<h3 id="m4-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Linear combinations</span> Define a linear combination. (a) Write (1, −2, 5) as a linear combination of (1, 1, 1), (1, 2, 3), (2, −1, 1). (b) Is (2, −5, 3) a linear combination of (1, −3, 2), (2, −4, −1), (1, −5, 7)?</span></h3>
+<p class="ans">Answer</p>
+<p>A vector v in V is a <b>linear combination</b> of the vectors u<sub>1</sub>, u<sub>2</sub>, ..., u<sub>m</sub> in V if there are scalars a<sub>1</sub>, a<sub>2</sub>, ..., a<sub>m</sub> such that</p>
+<p><b>v = a<sub>1</sub>u<sub>1</sub> + a<sub>2</sub>u<sub>2</sub> + ... + a<sub>m</sub>u<sub>m</sub></b></p>
+<p>To decide whether v is a linear combination, write this vector equation as a <b>system of linear equations</b> in the unknowns a<sub>i</sub> and check whether it is consistent.</p>
+<p><b>(a)</b></p>
+<p>Set v = xu<sub>1</sub> + yu<sub>2</sub> + zu<sub>3</sub>: x + y + 2z = 1, x + 2y − z = −2, x + 3y + z = 5.</p>
+<p>Eq.2 − Eq.1: y − 3z = −3;  Eq.3 − Eq.1: 2y − z = 4</p>
+<p>From the first, y = 3z − 3; substituting, 2(3z − 3) − z = 4 ⇒ z = 2, y = 3, and x = 1 − 3 − 4 = −6.</p>
+<p><b>v = −6u<sub>1</sub> + 3u<sub>2</sub> + 2u<sub>3</sub>.</b>   Check: (−6 + 3 + 4, −6 + 6 − 2, −6 + 9 + 2) = (1, −2, 5).</p>
+<p><b>(b)</b></p>
+<p>x + 2y + z = 2, −3x − 4y − 5z = −5, 2x − y + 7z = 3</p>
+<p>Eq.2 + 3 Eq.1: 2y − 2z = 1 ⇒ y − z = 1/2;   Eq.3 − 2 Eq.1: −5y + 5z = −1 ⇒ y − z = 1/5</p>
+<p>These contradict each other, so the system is inconsistent: <b>v is not a linear combination</b> of u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub>.</p>
+<h3 id="m4-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Linear span</span> Define the linear span. Show that (1, 1, 1), (1, 1, 0), (1, 0, 0) span R<sup>3</sup>.</span></h3>
+<p class="ans">Answer</p>
+<p>The <b>span</b> of a set S = {u<sub>1</sub>, ..., u<sub>m</sub>}, written <b>span(S)</b>, is the set of <b>all linear combinations</b> of the vectors of S. span(S) is always a <b>subspace</b> of V (the smallest subspace containing S). We say S <b>spans</b> (generates) V if span(S) = V, i.e. every vector of V is a linear combination of the vectors of S.</p>
+<h4>Examples</h4>
+<ul><li>e<sub>1</sub> = (1, 0, 0), e<sub>2</sub> = (0, 1, 0), e<sub>3</sub> = (0, 0, 1) span R<sup>3</sup>: (a, b, c) = ae<sub>1</sub> + be<sub>2</sub> + ce<sub>3</sub>.</li><li>1, t, t<sup>2</sup> span P<sub>2</sub>(t): every polynomial a + bt + ct<sup>2</sup> is a combination of them.</li><li>The span of a single non-zero vector in R<sup>3</sup> is a <b>line</b> through the origin; the span of two non-parallel vectors is a <b>plane</b> through the origin.</li></ul>
+<h4>Example</h4>
+<p>We need scalars x, y, z with (a, b, c) = x(1, 1, 1) + y(1, 1, 0) + z(1, 0, 0), i.e.</p>
+<p>x + y + z = a, x + y = b, x = c ⇒ x = c, y = b − c, z = a − b.</p>
+<p>Since a solution exists for every (a, b, c): <b>(a, b, c) = c u<sub>1</sub> + (b − c) u<sub>2</sub> + (a − b) u<sub>3</sub></b>, so the vectors span R<sup>3</sup>.</p>
+<h3 id="m4-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Linear dependence and independence</span> Define linearly dependent and independent vectors. Test (a) (1, 1, 0), (1, 3, 2), (4, 9, 5), (b) (1, 2, 1), (2, 1, 0), (1, −1, 2), (c) 1 + t, t + t<sup>2</sup>, 1 + 2t + t<sup>2</sup>.</span></h3>
+<p class="ans">Answer</p>
+<p>Vectors v<sub>1</sub>, v<sub>2</sub>, ..., v<sub>m</sub> are <b>linearly dependent</b> if there are scalars a<sub>1</sub>, ..., a<sub>m</sub>, <b>not all zero</b>, such that</p>
+<p><b>a<sub>1</sub>v<sub>1</sub> + a<sub>2</sub>v<sub>2</sub> + ... + a<sub>m</sub>v<sub>m</sub> = 0</b></p>
+<p>Otherwise (the only solution is a<sub>1</sub> = ... = a<sub>m</sub> = 0) they are <b>linearly independent</b>.</p>
+<div class="tw"><table><thead><tr><th>Fact</th><th>Consequence</th></tr></thead><tbody><tr><td>A set containing the zero vector</td><td>is always linearly dependent</td></tr><tr><td>Two vectors</td><td>are dependent if and only if one is a multiple of the other</td></tr><tr><td>More than n vectors in R<sup>n</sup></td><td>are always linearly dependent</td></tr><tr><td>n vectors in R<sup>n</sup></td><td>are independent if and only if the determinant of the matrix they form is non-zero</td></tr><tr><td>Vectors as rows of a matrix</td><td>are independent if and only if the rank equals the number of vectors</td></tr><tr><td>Non-zero rows of an echelon matrix</td><td>are linearly independent</td></tr></tbody></table></div>
+<p><b>(a)</b></p>
+<div class="fx"><table class="mt det"><tbody><tr><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>3</td><td>2</td></tr><tr><td>4</td><td>9</td><td>5</td></tr></tbody></table> = 1(15 − 18) − 1(5 − 8) + 0 = −3 + 3 = 0 ⇒ <b>dependent</b>.</div>
+<p>Solve au + bv + cw = 0: a + b + 4c = 0, a + 3b + 9c = 0, 2b + 5c = 0.</p>
+<p>b = −5c/2, a = −b − 4c = −3c/2. Taking c = −2: a = 3, b = 5.</p>
+<p><b>Relation: 3u + 5v − 2w = 0.</b>   Check: (3 + 5 − 8, 3 + 15 − 18, 0 + 10 − 10) = (0, 0, 0).</p>
+<p><b>(b)</b></p>
+<div class="fx"><table class="mt det"><tbody><tr><td>1</td><td>2</td><td>1</td></tr><tr><td>2</td><td>1</td><td>0</td></tr><tr><td>1</td><td>−1</td><td>2</td></tr></tbody></table> = 1(2 − 0) − 2(4 − 0) + 1(−2 − 1) = 2 − 8 − 3 = −9 ≠ 0 ⇒ <b>independent</b>.</div>
+<p><b>(c)</b></p>
+<p>p<sub>1</sub> + p<sub>2</sub> = 1 + 2t + t<sup>2</sup> = p<sub>3</sub>, so <b>p<sub>1</sub> + p<sub>2</sub> − p<sub>3</sub> = 0</b>: they are <b>dependent</b> (and span only a 2-dimensional subspace).</p>
+<h3 id="m4-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Basis and dimension</span> Define basis and dimension and write the main theorems. Show that (1, 1, 1), (1, 2, 3), (2, −1, 1) form a basis of R<sup>3</sup>.</span></h3>
+<p class="ans">Answer</p>
+<p>A set S = {u<sub>1</sub>, ..., u<sub>n</sub>} is a <b>basis</b> of V if (i) S is <b>linearly independent</b> and (ii) S <b>spans</b> V. Every basis of V has the <b>same number</b> of vectors; this number is the <b>dimension</b> of V, written <b>dim V</b>.</p>
+<div class="tw"><table><thead><tr><th>Vector space</th><th>Standard basis</th><th>Dimension</th></tr></thead><tbody><tr><td>R<sup>n</sup></td><td>e<sub>1</sub> = (1, 0, ..., 0), ..., e<sub>n</sub> = (0, ..., 0, 1)</td><td>n</td></tr><tr><td>P<sub>n</sub>(t)</td><td>1, t, t<sup>2</sup>, ..., t<sup>n</sup></td><td>n + 1</td></tr><tr><td>M<sub>2,2</sub></td><td>E<sub>11</sub>, E<sub>12</sub>, E<sub>21</sub>, E<sub>22</sub> (a single 1, rest 0)</td><td>4</td></tr><tr><td>M<sub>m,n</sub></td><td>the mn matrices E<sub>ij</sub></td><td>mn</td></tr><tr><td>{0}</td><td>empty set</td><td>0</td></tr></tbody></table></div>
+<p><b>Key theorems</b> (V of dimension n): any n + 1 or more vectors are dependent; any n linearly independent vectors form a basis; any n vectors that span V form a basis; any independent set can be extended to a basis; every subspace W has dim W ≤ n.</p>
+<h4>Example</h4>
+<div class="fx"><table class="mt det"><tbody><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>2</td><td>−1</td><td>1</td></tr></tbody></table> = 1(2 + 3) − 1(1 − 6) + 1(−1 − 4) = 5 + 5 − 5 = 5 ≠ 0</div>
+<p>The three vectors are independent, and 3 independent vectors in the 3-dimensional space R<sup>3</sup> form a <b>basis</b>.</p>
+<h3 id="m4-q8" class="sq"><span class="no">Q8</span><span><span class="topic">Basis of a subspace</span> Find a basis and the dimension of (a) W = {(a, b, c) : a + b + c = 0}, (b) the subspace of R<sup>4</sup> spanned by (1, 2, −1, 3), (2, 4, 1, −2), (3, 6, 3, −7). (c) Extend (1, 1, 1), (1, 2, 3) to a basis of R<sup>3</sup>.</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<p>a = −b − c, so (a, b, c) = (−b − c, b, c) = b(−1, 1, 0) + c(−1, 0, 1).</p>
+<p>(−1, 1, 0) and (−1, 0, 1) span W and are not multiples of each other (independent).</p>
+<p><b>Basis {(−1, 1, 0), (−1, 0, 1)}, dim W = 2</b> (a plane through the origin).</p>
+<p><b>(b)</b></p>
+<p>Rows of a matrix: R<sub>2</sub> → R<sub>2</sub> − 2R<sub>1</sub>: (0, 0, 3, −8);  R<sub>3</sub> → R<sub>3</sub> − 3R<sub>1</sub>: (0, 0, 6, −16)</p>
+<p>R<sub>3</sub> → R<sub>3</sub> − 2R<sub>2</sub>: (0, 0, 0, 0)</p>
+<p><b>Basis {(1, 2, −1, 3), (0, 0, 3, −8)}, dimension 2.</b></p>
+<p><b>(c)</b></p>
+<p>The two vectors are independent (not multiples). Try adding e<sub>1</sub> = (1, 0, 0):</p>
+<div class="fx"><table class="mt det"><tbody><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>1</td><td>0</td><td>0</td></tr></tbody></table> = 1(0 − 0) − 1(0 − 3) + 1(0 − 2) = 3 − 2 = 1 ≠ 0</div>
+<p>So <b>{(1, 1, 1), (1, 2, 3), (1, 0, 0)} is a basis</b> of R<sup>3</sup>.</p>
+<h3 id="m4-q9" class="sq"><span class="no">Q9</span><span><span class="topic">Row space, column space and null space</span> Define the row space, the column space and the null space. Find bases of them for the matrix A with the rows (1, 2, 0, −1), (2, 6, −3, −3), (3, 10, −6, −5), and the rank and the nullity.</span></h3>
+<p class="ans">Answer</p>
+<p>For an m × n matrix A:</p>
+<ul><li>The <b>row space</b> of A is the subspace of R<sup>n</sup> spanned by its rows.</li><li>The <b>column space</b> of A is the subspace of R<sup>m</sup> spanned by its columns.</li><li>The <b>null space</b> of A is the set of solutions of AX = 0 (a subspace of R<sup>n</sup>); its dimension is the <b>nullity</b> of A.</li></ul>
+<p><b>Results:</b> row-equivalent matrices have the <b>same row space</b>; the non-zero rows of an echelon form of A are a <b>basis of the row space</b>; the columns of A in the positions of the <b>pivot columns</b> of its echelon form are a <b>basis of the column space</b>; and</p>
+<p><b>dim(row space) = dim(column space) = rank of A</b>,   <b>rank A + nullity A = n</b> (number of columns).</p>
+<h4>Row space and column space of A</h4>
+<p>R<sub>2</sub> → R<sub>2</sub> − 2R<sub>1</sub>: (0, 2, −3, −1);  R<sub>3</sub> → R<sub>3</sub> − 3R<sub>1</sub>: (0, 4, −6, −2);  R<sub>3</sub> → R<sub>3</sub> − 2R<sub>2</sub>: (0, 0, 0, 0)</p>
+<p>Echelon form has pivots in columns 1 and 2. Rank = 2, nullity = 4 − 2 = 2.</p>
+<p><b>Row space basis:</b> (1, 2, 0, −1), (0, 2, −3, −1).</p>
+<p><b>Column space basis:</b> columns 1 and 2 of A: (1, 2, 3)<sup>T</sup>, (2, 6, 10)<sup>T</sup>.</p>
+<h4>Null space of A</h4>
+<p>Echelon form: x + 2y − w = 0 and 2y − 3z − w = 0 (unknowns x, y, z, w). Free variables z, w.</p>
+<p>y = (3z + w)/2, x = −2y + w = −3z.</p>
+<p>z = 2, w = 0: (−6, 3, 2, 0);  z = 0, w = 2: (0, 1, 0, 2)</p>
+<p><b>Null space basis: {(−6, 3, 2, 0), (0, 1, 0, 2)}, nullity 2.</b>  Rank 2 + nullity 2 = 4 columns.</p>
+<p>Check: A(−6, 3, 2, 0)<sup>T</sup> = (−6 + 6, −12 + 18 − 6, −18 + 30 − 12) = (0, 0, 0).</p>
+<h3 id="m4-q10" class="sq"><span class="no">Q10</span><span><span class="topic">Coordinate vector</span> Define the coordinate vector. Find it for (a) (4, −3, 2) relative to (1, 1, 1), (1, 1, 0), (1, 0, 0), (b) 2t<sup>2</sup> − 5t + 6 relative to 1, t − 1, (t − 1)<sup>2</sup>.</span></h3>
+<p class="ans">Answer</p>
+<p>If S = {u<sub>1</sub>, ..., u<sub>n</sub>} is a basis of V, every vector v in V can be written <b>uniquely</b> as v = a<sub>1</sub>u<sub>1</sub> + ... + a<sub>n</sub>u<sub>n</sub>. The scalars form the <b>coordinate vector of v relative to S</b>:</p>
+<p><b>[v]<sub>S</sub> = (a<sub>1</sub>, a<sub>2</sub>, ..., a<sub>n</sub>)</b></p>
+<p>The coordinates depend on the basis and on the <b>order</b> of its vectors. Relative to the standard basis of R<sup>n</sup>, the coordinate vector of v is v itself.</p>
+<p><b>(a)</b></p>
+<p>Solving for a general vector gives (a, b, c) = c u<sub>1</sub> + (b − c) u<sub>2</sub> + (a − b) u<sub>3</sub>, with a = 4, b = −3, c = 2:</p>
+<p><b>[v]<sub>S</sub> = (2, −5, 7)</b>.   Check: 2(1, 1, 1) − 5(1, 1, 0) + 7(1, 0, 0) = (4, −3, 2).</p>
+<p><b>(b)</b></p>
+<p>p = a + b(t − 1) + c(t − 1)<sup>2</sup> = ct<sup>2</sup> + (b − 2c)t + (a − b + c)</p>
+<p>Comparing coefficients: c = 2; b − 2c = −5 ⇒ b = −1; a − b + c = 6 ⇒ a = 3.</p>
+<p><b>[p] = (3, −1, 2)</b>.   Check: p(1) = 2 − 5 + 6 = 3 = a.</p>
+<h3 id="m4-q11" class="sq"><span class="no">Q11</span><span><span class="topic">Inner product</span> Define an inner product, norm, distance and angle. (a) Find the angle between (1, 1, 0) and (1, 0, 1). (b) In C[0, 1] find ⟨f, g⟩ and the norm of f for f = t, g = t<sup>2</sup>.</span></h3>
+<p class="ans">Answer</p>
+<p>An <b>inner product</b> on a real vector space V assigns to each pair u, v a real number ⟨u, v⟩ such that, for all u, v, w and scalars a, b:</p>
+<ul><li><b>Linearity:</b> ⟨au + bv, w⟩ = a⟨u, w⟩ + b⟨v, w⟩</li><li><b>Symmetry:</b> ⟨u, v⟩ = ⟨v, u⟩</li><li><b>Positivity:</b> ⟨u, u⟩ ≥ 0, and ⟨u, u⟩ = 0 only when u = 0</li></ul>
+<div class="tw"><table><thead><tr><th>Space</th><th>Standard inner product</th></tr></thead><tbody><tr><td>R<sup>n</sup></td><td>dot product u · v = a<sub>1</sub>b<sub>1</sub> + a<sub>2</sub>b<sub>2</sub> + ... + a<sub>n</sub>b<sub>n</sub></td></tr><tr><td>C[a, b] (continuous functions)</td><td>⟨f, g⟩ = ∫ f(t) g(t) dt from a to b</td></tr><tr><td>M<sub>m,n</sub></td><td>⟨A, B⟩ = trace(B<sup>T</sup>A) (sum of products of corresponding entries)</td></tr></tbody></table></div>
+<p>From an inner product we define the <b>norm (length)</b> ‖v‖ = √⟨v, v⟩, a <b>unit vector</b> (‖v‖ = 1; v/‖v‖ normalises v), the <b>distance</b> d(u, v) = ‖u − v‖, and the <b>angle</b> θ between non-zero vectors by <b>cos θ = ⟨u, v⟩ / (‖u‖ ‖v‖)</b>. This is valid because of the <b>Cauchy-Schwarz inequality</b> |⟨u, v⟩| ≤ ‖u‖ ‖v‖.</p>
+<p><b>(a)</b> Let u = (1, 1, 0), v = (1, 0, 1).</p>
+<p>u · v = 1 + 0 + 0 = 1,  ‖u‖ = ‖v‖ = √2</p>
+<p>cos θ = 1/(√2 · √2) = 1/2 ⇒ <b>θ = 60°</b></p>
+<p><b>(b)</b></p>
+<p>⟨f, g⟩ = ∫ t<sup>3</sup> dt = 1/4;   ‖f‖<sup>2</sup> = ∫ t<sup>2</sup> dt = 1/3 ⇒ ‖f‖ = 1/√3</p>
+<h3 id="m4-q12" class="sq"><span class="no">Q12</span><span><span class="topic">Inner product: solved problems</span> (a) Show that ⟨u, v⟩ = 2x<sub>1</sub>y<sub>1</sub> + 3x<sub>2</sub>y<sub>2</sub> is an inner product on R<sup>2</sup>. (b) For u = (1, 2, 2), v = (3, 0, 4) verify the Cauchy–Schwarz inequality and find the distance.</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<p>Linearity: ⟨au + bw, v⟩ = 2(ax<sub>1</sub> + bz<sub>1</sub>)y<sub>1</sub> + 3(ax<sub>2</sub> + bz<sub>2</sub>)y<sub>2</sub> = a⟨u, v⟩ + b⟨w, v⟩ (w = (z<sub>1</sub>, z<sub>2</sub>)).</p>
+<p>Symmetry: 2x<sub>1</sub>y<sub>1</sub> + 3x<sub>2</sub>y<sub>2</sub> = 2y<sub>1</sub>x<sub>1</sub> + 3y<sub>2</sub>x<sub>2</sub> = ⟨v, u⟩.</p>
+<p>Positivity: ⟨u, u⟩ = 2x<sub>1</sub><sup>2</sup> + 3x<sub>2</sub><sup>2</sup> ≥ 0, and it is 0 only when x<sub>1</sub> = x<sub>2</sub> = 0.</p>
+<p>Hence it is an inner product. (With it, ‖(1, 1)‖ = √5, not √2: the norm depends on the inner product.)</p>
+<p><b>(b)</b></p>
+<p>u · v = 3 + 0 + 8 = 11;  ‖u‖ = √(1 + 4 + 4) = 3;  ‖v‖ = √(9 + 0 + 16) = 5</p>
+<div class="fx">|u · v| = 11 ≤ ‖u‖ ‖v‖ = 15, so the inequality holds.</div>
+<p>d(u, v) = ‖u − v‖ = ‖(−2, 2, −2)‖ = √12 = <b>2√3</b></p>
+<h3 id="m4-q13" class="sq"><span class="no">Q13</span><span><span class="topic">Orthogonal sets and bases</span> Define orthogonal and orthonormal sets and write their properties. Show that (1, 1, 1), (1, −2, 1), (1, 0, −1) is an orthogonal basis of R<sup>3</sup> and write (1, 3, 5) in it.</span></h3>
+<p class="ans">Answer</p>
+<p>Vectors u and v are <b>orthogonal</b> if <b>⟨u, v⟩ = 0</b>. A set of vectors is <b>orthogonal</b> if every pair of distinct vectors in it is orthogonal, and <b>orthonormal</b> if, in addition, every vector has norm 1.</p>
+<ul><li>An orthogonal set of <b>non-zero</b> vectors is <b>linearly independent</b>.</li><li>If S = {u<sub>1</sub>, ..., u<sub>n</sub>} is an <b>orthogonal basis</b>, the coordinates of v are found without solving equations: <b>v = Σ (⟨v, u<sub>i</sub>⟩ / ⟨u<sub>i</sub>, u<sub>i</sub>⟩) u<sub>i</sub></b> (the Fourier coefficients).</li><li><b>Gram-Schmidt process:</b> turns any basis v<sub>1</sub>, v<sub>2</sub>, ... into an orthogonal basis: u<sub>1</sub> = v<sub>1</sub>, u<sub>2</sub> = v<sub>2</sub> − (⟨v<sub>2</sub>, u<sub>1</sub>⟩/⟨u<sub>1</sub>, u<sub>1</sub>⟩) u<sub>1</sub>, and so on; dividing each by its norm gives an orthonormal basis.</li></ul>
+<p><b>Example.</b> u<sub>1</sub> = (1, 1, 1), u<sub>2</sub> = (1, −2, 1), u<sub>3</sub> = (1, 0, −1), v = (1, 3, 5)</p>
+<p>Dot products: (1)(1) + (1)(−2) + (1)(1) = 0;  1 + 0 − 1 = 0;  1 + 0 − 1 = 0 ⇒ orthogonal, hence independent, hence a basis.</p>
+<p>a<sub>1</sub> = v · u<sub>1</sub>/u<sub>1</sub> · u<sub>1</sub> = (1 + 3 + 5)/3 = 3</p>
+<p>a<sub>2</sub> = v · u<sub>2</sub>/u<sub>2</sub> · u<sub>2</sub> = (1 − 6 + 5)/6 = 0</p>
+<p>a<sub>3</sub> = v · u<sub>3</sub>/u<sub>3</sub> · u<sub>3</sub> = (1 − 5)/2 = −2</p>
+<p><b>v = 3u<sub>1</sub> + 0u<sub>2</sub> − 2u<sub>3</sub></b>.   Check: 3(1, 1, 1) − 2(1, 0, −1) = (1, 3, 5).</p>
+<h3 id="m4-q14" class="sq"><span class="no">Q14</span><span><span class="topic">Gram–Schmidt process</span> Explain the Gram–Schmidt process. Find an orthonormal basis of R<sup>3</sup> from (1, 1, 0), (1, 0, 1), (0, 1, 1).</span></h3>
+<p class="ans">Answer</p>
+<p>Start with a basis v<sub>1</sub>, v<sub>2</sub>, v<sub>3</sub>. From each vector subtract its projections on the vectors that are already found:</p>
+<p>u<sub>1</sub> = v<sub>1</sub></p>
+<p>u<sub>2</sub> = v<sub>2</sub> − (⟨v<sub>2</sub>, u<sub>1</sub>⟩/⟨u<sub>1</sub>, u<sub>1</sub>⟩) u<sub>1</sub></p>
+<p>u<sub>3</sub> = v<sub>3</sub> − (⟨v<sub>3</sub>, u<sub>1</sub>⟩/⟨u<sub>1</sub>, u<sub>1</sub>⟩) u<sub>1</sub> − (⟨v<sub>3</sub>, u<sub>2</sub>⟩/⟨u<sub>2</sub>, u<sub>2</sub>⟩) u<sub>2</sub></p>
+<p>u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub> are orthogonal. Dividing each by its length gives an orthonormal basis.</p>
+<p><b>Example.</b> v<sub>1</sub> = (1, 1, 0), v<sub>2</sub> = (1, 0, 1), v<sub>3</sub> = (0, 1, 1)</p>
+<p>u<sub>1</sub> = v<sub>1</sub> = (1, 1, 0)</p>
+<p>u<sub>2</sub> = v<sub>2</sub> − (v<sub>2</sub>·u<sub>1</sub>/u<sub>1</sub>·u<sub>1</sub>) u<sub>1</sub> = (1, 0, 1) − (1/2)(1, 1, 0) = (1/2, −1/2, 1); scale by 2: u<sub>2</sub> = (1, −1, 2)</p>
+<p>u<sub>3</sub> = v<sub>3</sub> − (v<sub>3</sub>·u<sub>1</sub>/u<sub>1</sub>·u<sub>1</sub>) u<sub>1</sub> − (v<sub>3</sub>·u<sub>2</sub>/u<sub>2</sub>·u<sub>2</sub>) u<sub>2</sub> = (0, 1, 1) − (1/2)(1, 1, 0) − (1/6)(1, −1, 2)</p>
+<p>= (−1/2 − 1/6, 1 − 1/2 + 1/6, 1 − 1/3) = (−2/3, 2/3, 2/3); scale: u<sub>3</sub> = (−1, 1, 1)</p>
+<p>Check: u<sub>1</sub>·u<sub>2</sub> = 1 − 1 + 0 = 0, u<sub>1</sub>·u<sub>3</sub> = −1 + 1 + 0 = 0, u<sub>2</sub>·u<sub>3</sub> = −1 − 1 + 2 = 0.</p>
+<p><b>Orthonormal basis: (1, 1, 0)/√2, (1, −1, 2)/√6, (−1, 1, 1)/√3.</b></p>
+<h2 id="module-5">Module 5: Linear Transformation</h2>
+<h3 id="m5-q1" class="sq"><span class="no">Q1</span><span><span class="topic">Linear transformation</span> Define a linear transformation and write its first results. Give examples of linear and non-linear mappings.</span></h3>
+<p class="ans">Answer</p>
+<p>Let V and U be vector spaces over the same field K. A mapping <b>F : V → U</b> is called a <b>linear transformation</b> (linear mapping, or linear operator when U = V) if, for all vectors v, w in V and every scalar k:</p>
+<ol><li><b>F(v + w) = F(v) + F(w)</b>   (additivity)</li><li><b>F(kv) = k F(v)</b>   (homogeneity)</li></ol>
+<p>The two conditions can be combined into one: <b>F(av + bw) = aF(v) + bF(w)</b> for all scalars a, b. A linear transformation "preserves" the vector-space operations: it maps sums to sums and multiples to multiples.</p>
+<p><b>Immediate consequences:</b> F(0) = 0 (put k = 0 in condition 2), and F(−v) = −F(v). So if F(0) ≠ 0, F cannot be linear: this is a quick test.</p>
+<figure><svg viewBox="0 0 493.3 67.6" role="img" aria-label="A linear transformation preserves addition and scalar multiplication" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="99.8" height="39.6" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="63.9" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Vectors v, w in V</text><text x="63.9" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">domain</text><rect x="135.8" y="14" width="99.8" height="39.6" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="185.7" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Combine first</text><text x="185.7" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">av + bw</text><rect x="257.6" y="14" width="99.8" height="39.6" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="307.5" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Apply F</text><text x="307.5" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">F(av + bw)</text><rect x="379.5" y="14" width="99.8" height="39.6" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="429.4" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Equals</text><text x="429.4" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">aF(v) + bF(w) in U</text><path d="M115.8 33.8L133.8 33.8" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M133.8 33.8L129.2 31.9L129.2 35.7Z" fill="#1f3a5f"/><path d="M237.6 33.8L255.6 33.8" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M255.6 33.8L251 31.9L251 35.7Z" fill="#1f3a5f"/><path d="M359.5 33.8L377.5 33.8" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M377.5 33.8L372.9 31.9L372.9 35.7Z" fill="#1f3a5f"/></svg><figcaption>Figure 11 A linear transformation preserves addition and scalar multiplication</figcaption></figure>
+<h4>Examples</h4>
+<div class="tw"><table><thead><tr><th>Mapping</th><th>Rule</th><th>Linear?</th></tr></thead><tbody><tr><td>Matrix mapping</td><td>F<sub>A</sub>(X) = AX, for an m × n matrix A (R<sup>n</sup> → R<sup>m</sup>)</td><td>Yes: A(aX + bY) = aAX + bAY</td></tr><tr><td>Projection</td><td>F(x, y, z) = (x, y, 0)</td><td>Yes</td></tr><tr><td>Rotation by θ in R<sup>2</sup></td><td>F(x, y) = (x cos θ − y sin θ, x sin θ + y cos θ)</td><td>Yes</td></tr><tr><td>Derivative</td><td>D(f) = df/dt on polynomials</td><td>Yes: D(af + bg) = aD(f) + bD(g)</td></tr><tr><td>Integral</td><td>J(f) = ∫ f(t) dt from 0 to 1 (P<sub>n</sub>(t) → R)</td><td>Yes</td></tr><tr><td>Zero / identity</td><td>0(v) = 0;  I(v) = v</td><td>Yes</td></tr><tr><td>Translation</td><td>F(x, y) = (x + 1, y)</td><td><b>No</b>: F(0, 0) = (1, 0) ≠ 0</td></tr><tr><td>Squaring</td><td>G(x, y) = (x<sup>2</sup>, y)</td><td><b>No</b>: G(2(1, 0)) = (4, 0) ≠ 2G(1, 0) = (2, 0)</td></tr></tbody></table></div>
+<h3 id="m5-q2" class="sq"><span class="no">Q2</span><span><span class="topic">Is the mapping linear?</span> Test: (a) F(x, y) = (x + y, x), (b) F(x, y, z) = (x + y + z, 2x − 3y + 4z), (c) F(x, y) = (x + 1, y + 2), (d) G(x, y) = (xy, x).</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<p>Let v = (a, b), w = (a', b'). Then v + w = (a + a', b + b') and</p>
+<p>F(v + w) = (a + a' + b + b', a + a') = (a + b, a) + (a' + b', a') = F(v) + F(w).</p>
+<p>For a scalar k: F(kv) = F(ka, kb) = (ka + kb, ka) = k(a + b, a) = kF(v).</p>
+<p>Both conditions hold, so <b>F is linear</b>.</p>
+<p><b>(b)</b></p>
+<div class="fx">F(x, y, z) = <table class="mt"><tbody><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>−3</td><td>4</td></tr></tbody></table> (x, y, z)<sup>T</sup>, i.e. F(X) = AX with A = <table class="mt"><tbody><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>−3</td><td>4</td></tr></tbody></table>.</div>
+<p>Every matrix mapping is linear, so <b>F is linear</b>.</p>
+<h4>(c) and (d)</h4>
+<p>F(0, 0) = (1, 2) ≠ (0, 0), so F is not linear.</p>
+<p>G(1, 1) + G(1, 1) = (1, 1) + (1, 1) = (2, 2) but G(2, 2) = (4, 2) ≠ (2, 2), so G is not additive: not linear.</p>
+<h3 id="m5-q3" class="sq"><span class="no">Q3</span><span><span class="topic">Linear map from the images of a basis</span> Find the linear map (a) F: R<sup>2</sup> → R<sup>2</sup> with F(1, 2) = (2, 3), F(0, 1) = (1, 4), (b) F: R<sup>3</sup> → R<sup>2</sup> with F(1, 1, 1) = (1, 0), F(1, 1, 0) = (2, −1), F(1, 0, 0) = (4, 3).</span></h3>
+<p class="ans">Answer</p>
+<p>If {v<sub>1</sub>, ..., v<sub>n</sub>} is a basis of V and u<sub>1</sub>, ..., u<sub>n</sub> are any vectors in U, there is a <b>unique</b> linear map F with F(v<sub>i</sub>) = u<sub>i</sub>. To find it, write a general vector as a combination of the basis and use linearity.</p>
+<p><b>(a)</b></p>
+<p>Write (a, b) = x(1, 2) + y(0, 1) ⇒ x = a, y = b − 2a.</p>
+<p>F(a, b) = aF(1, 2) + (b − 2a)F(0, 1) = a(2, 3) + (b − 2a)(1, 4) = <b>(b, 4b − 5a)</b></p>
+<p>Check: F(1, 2) = (2, 8 − 5) = (2, 3) and F(0, 1) = (1, 4).</p>
+<p><b>(b)</b></p>
+<p>(a, b, c) = c(1, 1, 1) + (b − c)(1, 1, 0) + (a − b)(1, 0, 0).</p>
+<p>F(a, b, c) = c(1, 0) + (b − c)(2, −1) + (a − b)(4, 3) = <b>(4a − 2b − c, 3a − 4b + c)</b></p>
+<p>Check: F(1, 1, 1) = (4 − 2 − 1, 3 − 4 + 1) = (1, 0); F(1, 1, 0) = (2, −1); F(1, 0, 0) = (4, 3).</p>
+<h3 id="m5-q4" class="sq"><span class="no">Q4</span><span><span class="topic">Kernel and image</span> Define the kernel and the image. Show that they are subspaces. Show that F is one-to-one if and only if Ker F = {0}.</span></h3>
+<p class="ans">Answer</p>
+<p>For a linear map F : V → U:</p>
+<ul><li>The <b>kernel</b> (null space) of F is <b>Ker F = {v ∈ V : F(v) = 0}</b>. It is a subspace of V.</li><li>The <b>image</b> (range) of F is <b>Im F = {F(v) : v ∈ V}</b>. It is a subspace of U.</li><li>If v<sub>1</sub>, ..., v<sub>n</sub> span V, then F(v<sub>1</sub>), ..., F(v<sub>n</sub>) span Im F.</li><li>For a matrix mapping F(X) = AX: <b>Im F = column space of A</b> and <b>Ker F = solution space of AX = 0</b>.</li></ul>
+<figure><svg viewBox="0 0 493.3 92" role="img" aria-label="Kernel and image of F : V → U" font-family="Verdana,DejaVu Sans,sans-serif"><text x="73" y="22" font-size="7.4" fill="#1f3a5f" font-weight="700" text-anchor="middle">Domain V</text><text x="420.3" y="22" font-size="7.4" fill="#1f3a5f" font-weight="700" text-anchor="middle">Codomain U</text><rect x="171.6" y="34.2" width="150" height="37.6" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="49.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Linear map F</text><text x="246.6" y="62.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">F(av + bw) = aF(v) + bF(w)</text><rect x="14" y="28" width="118" height="22" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="73" y="41.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">Ker F (vectors sent to 0)</text><rect x="14" y="56" width="118" height="22" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="73" y="69.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">Other vectors of V</text><path d="M133 39L169.6 53" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M169.6 53L166.8 50.2L165.6 53.1Z" fill="#1f3a5f"/><path d="M133 67L169.6 53" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M169.6 53L165.6 52.9L166.8 55.8Z" fill="#1f3a5f"/><rect x="361.3" y="28" width="118" height="22" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="420.3" y="41.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">Zero vector 0</text><rect x="361.3" y="56" width="118" height="22" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="420.3" y="69.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">Im F (all outputs)</text><path d="M323.6 53L359.3 39" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M359.3 39L355.3 38.9L356.4 41.8Z" fill="#1f3a5f"/><path d="M323.6 53L359.3 67" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M359.3 67L356.4 64.2L355.3 67.1Z" fill="#1f3a5f"/></svg><figcaption>Figure 12 Kernel and image of F : V → U</figcaption></figure>
+<h4>Theorems</h4>
+<p><b>Theorem 1.</b> If F is linear, then F(0) = 0. <i>Proof:</i> F(0) = F(0 + 0) = F(0) + F(0). Adding −F(0) to both sides gives F(0) = 0.</p>
+<p><b>Theorem 2.</b> Ker F is a subspace of V. <i>Proof:</i> 0 ∈ Ker F since F(0) = 0. If v, w ∈ Ker F and a, b are scalars, then F(av + bw) = aF(v) + bF(w) = a0 + b0 = 0, so av + bw ∈ Ker F.</p>
+<p><b>Theorem 3.</b> Im F is a subspace of U. <i>Proof:</i> 0 = F(0) ∈ Im F. If u = F(v) and u' = F(w) are in Im F, then au + bu' = aF(v) + bF(w) = F(av + bw) ∈ Im F.</p>
+<p><b>Theorem 4.</b> F is one-to-one if and only if Ker F = {0}. <i>Proof:</i> If F is one-to-one and F(v) = 0 = F(0), then v = 0, so Ker F = {0}. Conversely, if Ker F = {0} and F(v) = F(w), then F(v − w) = F(v) − F(w) = 0, so v − w ∈ Ker F, i.e. v − w = 0 and v = w.</p>
+<h3 id="m5-q5" class="sq"><span class="no">Q5</span><span><span class="topic">Kernel and image: solved problems</span> Find the kernel and the image of (a) F(x, y, z) = (x, y, 0), (b) F(X) = AX for A with the rows (1, 2), (2, 4), (c) F(X) = AX for A with the rows (1, 2, 3), (2, 4, 6).</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<p>Ker F: (x, y, 0) = (0, 0, 0) ⇒ x = y = 0, z any ⇒ <b>Ker F = the z-axis = span{(0, 0, 1)}</b>, dimension 1.</p>
+<p>Im F = {(x, y, 0)} = <b>the xy-plane = span{(1, 0, 0), (0, 1, 0)}</b>, dimension 2.   (1 + 2 = 3 = dim R<sup>3</sup>.)</p>
+<p><b>(b)</b></p>
+<p>Ker F: x + 2y = 0 (the second equation is twice the first) ⇒ <b>Ker F = span{(−2, 1)}</b>, nullity 1.</p>
+<p>Im F = column space = span{(1, 2), (2, 4)} = <b>span{(1, 2)}</b>, rank 1.</p>
+<p><b>(c)</b></p>
+<p>Row 2 = 2 × row 1, so rank A = 1. Image = column space = <b>span{(1, 2)}</b>, dimension 1.</p>
+<p>Kernel: x + 2y + 3z = 0 ⇒ x = −2y − 3z ⇒ (x, y, z) = y(−2, 1, 0) + z(−3, 0, 1).</p>
+<p><b>Ker F = span{(−2, 1, 0), (−3, 0, 1)}</b>, nullity 2. Check: rank + nullity = 1 + 2 = 3.</p>
+<h3 id="m5-q6" class="sq"><span class="no">Q6</span><span><span class="topic">Algebra of linear transformations</span> Explain sum, multiple and composition of linear transformations. For F(x, y, z) = (2x, y + z) and G(x, y, z) = (x − z, y) find F + G and 3F − 2G.</span></h3>
+<p class="ans">Answer</p>
+<p>Linear maps can be added, multiplied by scalars and composed, and the results are again linear:</p>
+<div class="tw"><table><thead><tr><th>Operation</th><th>Definition</th><th>Result</th></tr></thead><tbody><tr><td>Sum</td><td>(F + G)(v) = F(v) + G(v)</td><td>linear map V → U</td></tr><tr><td>Scalar multiple</td><td>(kF)(v) = k F(v)</td><td>linear map V → U</td></tr><tr><td>Composition</td><td>(G ∘ F)(v) = G(F(v)), for F : V → U and G : U → W</td><td>linear map V → W</td></tr></tbody></table></div>
+<p>The set <b>Hom(V, U)</b> of all linear maps from V to U is itself a <b>vector space</b> under sum and scalar multiple; if dim V = m and dim U = n, then dim Hom(V, U) = mn. Composition obeys G ∘ (F + F') = G ∘ F + G ∘ F', (G + G') ∘ F = G ∘ F + G' ∘ F and k(G ∘ F) = (kG) ∘ F = G ∘ (kF). Composition is <b>not commutative</b> in general.</p>
+<h4>Example</h4>
+<p>(F + G)(x, y, z) = (2x + x − z, y + z + y) = <b>(3x − z, 2y + z)</b></p>
+<p>(3F − 2G)(x, y, z) = (6x − 2x + 2z, 3y + 3z − 2y) = <b>(4x + 2z, y + 3z)</b></p>
+<h3 id="m5-q7" class="sq"><span class="no">Q7</span><span><span class="topic">Composition</span> (a) For F(x, y, z) = (y, x + z) and G(s, t) = (2s, t − s) find G ∘ F. Is F ∘ G defined? (b) For F(x, y) = (x + y, y) and G(x, y) = (2x, x − y) find G ∘ F and F ∘ G and their matrices.</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<p>(G ∘ F)(x, y, z) = G(y, x + z) = (2y, x + z − y) = <b>(2y, x − y + z)</b></p>
+<p>F ∘ G is <b>not defined</b>: G produces vectors in R<sup>2</sup>, but F needs inputs from R<sup>3</sup>.</p>
+<p><b>(b)</b></p>
+<p>(G ∘ F)(x, y) = G(x + y, y) = (2x + 2y, (x + y) − y) = (2x + 2y, x)</p>
+<p>(F ∘ G)(x, y) = F(2x, x − y) = (2x + x − y, x − y) = (3x − y, x − y)</p>
+<div class="fx">G ∘ F ≠ F ∘ G. In matrix form, [F] = <table class="mt"><tbody><tr><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td></tr></tbody></table>, [G] = <table class="mt"><tbody><tr><td>2</td><td>0</td></tr><tr><td>1</td><td>−1</td></tr></tbody></table> and</div>
+<div class="fx">[G][F] = <table class="mt"><tbody><tr><td>2</td><td>2</td></tr><tr><td>1</td><td>0</td></tr></tbody></table> = [G ∘ F],   [F][G] = <table class="mt"><tbody><tr><td>3</td><td>−1</td></tr><tr><td>1</td><td>−1</td></tr></tbody></table> = [F ∘ G].</div>
+<h3 id="m5-q8" class="sq"><span class="no">Q8</span><span><span class="topic">Matrix of a linear transformation</span> Explain the matrix of a linear transformation relative to a basis. Find the matrix of T(x, y, z) = (x + 2y, 3y − z, x + z) relative to the standard basis.</span></h3>
+<p class="ans">Answer</p>
+<p>Let T : V → V be a linear operator and S = {u<sub>1</sub>, ..., u<sub>n</sub>} a basis of V. Write each image T(u<sub>j</sub>) as a combination of the basis vectors. The <b>matrix of T relative to S</b>, written <b>[T]<sub>S</sub></b>, is the matrix whose <b>j-th column is the coordinate vector [T(u<sub>j</sub>)]<sub>S</sub></b>. It satisfies</p>
+<p><b>[T]<sub>S</sub> [v]<sub>S</sub> = [T(v)]<sub>S</sub></b>   for every v in V</p>
+<p>so applying T is the same as multiplying coordinate vectors by the matrix. Relative to the <b>standard basis</b> of R<sup>n</sup>, the matrix of T is simply the matrix whose columns are T(e<sub>1</sub>), ..., T(e<sub>n</sub>). Under composition, matrices multiply: <b>[G ∘ F] = [G][F]</b>.</p>
+<figure><svg viewBox="0 0 493.3 78" role="img" aria-label="Steps to find the matrix of T relative to a basis S" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="99.8" height="50" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="63.9" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Apply T to each</text><text x="63.9" y="40.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">basis vector</text><text x="63.9" y="54" font-size="6.9" fill="#1d1d1f" text-anchor="middle">T(u1), ..., T(un)</text><rect x="135.8" y="14" width="99.8" height="50" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="185.7" y="31" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Find coordinates</text><text x="185.7" y="44.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">write each T(uj) in terms</text><text x="185.7" y="53.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">of S</text><rect x="257.6" y="14" width="99.8" height="50" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="307.5" y="31" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Place as columns</text><text x="307.5" y="44.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">j-th column = [T(uj)] in</text><text x="307.5" y="53.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">S</text><rect x="379.5" y="14" width="99.8" height="50" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="429.4" y="31" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Result</text><text x="429.4" y="44.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">the matrix of T relative to</text><text x="429.4" y="53.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">S</text><path d="M115.8 39L133.8 39" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M133.8 39L129.2 37.1L129.2 40.9Z" fill="#1f3a5f"/><path d="M237.6 39L255.6 39" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M255.6 39L251 37.1L251 40.9Z" fill="#1f3a5f"/><path d="M359.5 39L377.5 39" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M377.5 39L372.9 37.1L372.9 40.9Z" fill="#1f3a5f"/></svg><figcaption>Figure 13 Steps to find the matrix of T relative to a basis S</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Transformation of R<sup>2</sup></th><th>Matrix (standard basis)</th></tr></thead><tbody><tr><td>Rotation by θ anticlockwise</td><td>rows (cos θ, −sin θ), (sin θ, cos θ)</td></tr><tr><td>Reflection in the x-axis</td><td>rows (1, 0), (0, −1)</td></tr><tr><td>Reflection in the line y = x</td><td>rows (0, 1), (1, 0)</td></tr><tr><td>Scaling by factors a, b</td><td>rows (a, 0), (0, b)</td></tr><tr><td>Projection onto the x-axis</td><td>rows (1, 0), (0, 0)</td></tr></tbody></table></div>
+<h4>Example</h4>
+<p>T(e<sub>1</sub>) = T(1, 0, 0) = (1, 0, 1);  T(e<sub>2</sub>) = (2, 3, 0);  T(e<sub>3</sub>) = (0, −1, 1)</p>
+<div class="fx">These are the columns: <b>[T] = <table class="mt"><tbody><tr><td>1</td><td>2</td><td>0</td></tr><tr><td>0</td><td>3</td><td>−1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr></tbody></table></b>.</div>
+<h3 id="m5-q9" class="sq"><span class="no">Q9</span><span><span class="topic">Matrix relative to another basis</span> Find the matrix of (a) T(x, y) = (2x + 3y, 4x − 5y) relative to {(1, 2), (2, 5)}, (b) T(x, y) = (4x − 2y, 2x + y) relative to {(1, 1), (−1, 0)}, (c) D(p) = p′ on P<sub>2</sub>(t) relative to {1, t, t<sup>2</sup>}.</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<p>Coordinates of a general vector: (a, b) = x(1, 2) + y(2, 5) ⇒ x + 2y = a, 2x + 5y = b ⇒ y = b − 2a, x = 5a − 2b.</p>
+<p>T(u<sub>1</sub>) = (2 + 6, 4 − 10) = (8, −6) ⇒ coordinates (5·8 − 2·(−6), −6 − 2·8) = (52, −22)</p>
+<p>T(u<sub>2</sub>) = (4 + 15, 8 − 25) = (19, −17) ⇒ coordinates (95 + 34, −17 − 38) = (129, −55)</p>
+<div class="fx"><b>[T]<sub>S</sub> = <table class="mt"><tbody><tr><td>52</td><td>129</td></tr><tr><td>−22</td><td>−55</td></tr></tbody></table></b></div>
+<div class="fx">Check with the standard matrix A = <table class="mt"><tbody><tr><td>2</td><td>3</td></tr><tr><td>4</td><td>−5</td></tr></tbody></table> and P = <table class="mt"><tbody><tr><td>1</td><td>2</td></tr><tr><td>2</td><td>5</td></tr></tbody></table> (columns u<sub>1</sub>, u<sub>2</sub>): P<sup>−1</sup>AP = <table class="mt"><tbody><tr><td>5</td><td>−2</td></tr><tr><td>−2</td><td>1</td></tr></tbody></table><table class="mt"><tbody><tr><td>8</td><td>19</td></tr><tr><td>−6</td><td>−17</td></tr></tbody></table> = <table class="mt"><tbody><tr><td>52</td><td>129</td></tr><tr><td>−22</td><td>−55</td></tr></tbody></table>. Both matrices have trace −3 and determinant −22, as similar matrices must.</div>
+<p><b>(b)</b></p>
+<p>Coordinates: (a, b) = x(1, 1) + y(−1, 0) ⇒ x = b, y = b − a.</p>
+<p>T(1, 1) = (2, 3) ⇒ coordinates (3, 3 − 2) = (3, 1)</p>
+<p>T(−1, 0) = (−4, −2) ⇒ coordinates (−2, −2 + 4) = (−2, 2)</p>
+<div class="fx"><b>[T]<sub>S</sub> = <table class="mt"><tbody><tr><td>3</td><td>−2</td></tr><tr><td>1</td><td>2</td></tr></tbody></table></b>.  Standard matrix <table class="mt"><tbody><tr><td>4</td><td>−2</td></tr><tr><td>2</td><td>1</td></tr></tbody></table>: both have trace 5 and determinant 8.</div>
+<p><b>(c)</b></p>
+<p>D(1) = 0 = 0·1 + 0·t + 0·t<sup>2</sup>;  D(t) = 1 = 1·1 + 0·t + 0·t<sup>2</sup>;  D(t<sup>2</sup>) = 2t = 0·1 + 2·t + 0·t<sup>2</sup></p>
+<div class="fx"><b>[D] = <table class="mt"><tbody><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>2</td></tr><tr><td>0</td><td>0</td><td>0</td></tr></tbody></table></b>.  Check: for p = 3 + 4t + 5t<sup>2</sup>, [D](3, 4, 5)<sup>T</sup> = (4, 10, 0)<sup>T</sup>, i.e. p' = 4 + 10t.</div>
+<h3 id="m5-q10" class="sq"><span class="no">Q10</span><span><span class="topic">Change of basis and similar matrices</span> Explain the change of basis and similar matrices. For T(x, y) = (4x − 2y, 2x + y) and S = {(1, 1), (−1, 0)} verify [T]<sub>S</sub> = P<sup>−1</sup>AP and [T]<sub>S</sub>[v]<sub>S</sub> = [T(v)]<sub>S</sub> for v = (5, 3).</span></h3>
+<p class="ans">Answer</p>
+<p>Let S = {u<sub>1</sub>, ..., u<sub>n</sub>} be a basis of R<sup>n</sup> and let <b>P</b> be the matrix whose <b>columns are u<sub>1</sub>, ..., u<sub>n</sub></b> (the change-of-basis or transition matrix from the standard basis to S). Then:</p>
+<ul><li><b>[v] = P [v]<sub>S</sub></b>: standard coordinates from S-coordinates (and [v]<sub>S</sub> = P<sup>−1</sup>[v]).</li><li><b>[T]<sub>S</sub> = P<sup>−1</sup> A P</b>, where A is the standard matrix of T.</li><li>Matrices related by B = P<sup>−1</sup>AP are called <b>similar</b>. Similar matrices represent the <b>same</b> linear operator in different bases, so they have the <b>same determinant, trace, rank and eigenvalues</b>.</li></ul>
+<figure><svg viewBox="0 0 493.3 78" role="img" aria-label="From S-coordinates to the image of v in S-coordinates" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="99.8" height="50" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="63.9" y="35.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">[v] in S</text><text x="63.9" y="48.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">S-coordinates</text><rect x="135.8" y="14" width="99.8" height="50" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="185.7" y="35.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Multiply by P</text><text x="185.7" y="48.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">standard coordinates of v</text><rect x="257.6" y="14" width="99.8" height="50" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="307.5" y="31" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Multiply by A</text><text x="307.5" y="44.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">standard coordinates of</text><text x="307.5" y="53.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">T(v)</text><rect x="379.5" y="14" width="99.8" height="50" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="429.4" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Multiply by the</text><text x="429.4" y="40.8" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">inverse of P</text><text x="429.4" y="54" font-size="6.9" fill="#1d1d1f" text-anchor="middle">S-coordinates of T(v)</text><path d="M115.8 39L133.8 39" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M133.8 39L129.2 37.1L129.2 40.9Z" fill="#1f3a5f"/><path d="M237.6 39L255.6 39" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M255.6 39L251 37.1L251 40.9Z" fill="#1f3a5f"/><path d="M359.5 39L377.5 39" fill="none" stroke="#1f3a5f" stroke-width="0.9"/><path d="M377.5 39L372.9 37.1L372.9 40.9Z" fill="#1f3a5f"/></svg><figcaption>Figure 14 From S-coordinates to the image of v in S-coordinates</figcaption></figure>
+<h4>Example</h4>
+<div class="fx">P = <table class="mt"><tbody><tr><td>1</td><td>−1</td></tr><tr><td>1</td><td>0</td></tr></tbody></table>, |P| = 1, P<sup>−1</sup> = <table class="mt"><tbody><tr><td>0</td><td>1</td></tr><tr><td>−1</td><td>1</td></tr></tbody></table>;  A = <table class="mt"><tbody><tr><td>4</td><td>−2</td></tr><tr><td>2</td><td>1</td></tr></tbody></table></div>
+<div class="fx">AP = <table class="mt"><tbody><tr><td>2</td><td>−4</td></tr><tr><td>3</td><td>−2</td></tr></tbody></table>;  P<sup>−1</sup>AP = <table class="mt"><tbody><tr><td>0</td><td>1</td></tr><tr><td>−1</td><td>1</td></tr></tbody></table><table class="mt"><tbody><tr><td>2</td><td>−4</td></tr><tr><td>3</td><td>−2</td></tr></tbody></table> = <table class="mt"><tbody><tr><td>3</td><td>−2</td></tr><tr><td>1</td><td>2</td></tr></tbody></table> = [T]<sub>S</sub>.</div>
+<p>[v]<sub>S</sub>: (5, 3) = x(1, 1) + y(−1, 0) ⇒ x = 3, y = −2, so [v]<sub>S</sub> = (3, −2).</p>
+<div class="fx">[T]<sub>S</sub>[v]<sub>S</sub> = <table class="mt"><tbody><tr><td>3</td><td>−2</td></tr><tr><td>1</td><td>2</td></tr></tbody></table>(3, −2)<sup>T</sup> = (13, −1)<sup>T</sup>.</div>
+<p>Directly: T(5, 3) = (14, 13) = 13(1, 1) − 1(−1, 0), so [T(v)]<sub>S</sub> = (13, −1). Both agree.</p>
+<h3 id="m5-q11" class="sq"><span class="no">Q11</span><span><span class="topic">Rotation and reflection in graphics</span> (a) Find the image of (3, 4) under a rotation by 90° anticlockwise and the inverse rotation. (b) A figure is rotated by 90° anticlockwise and then reflected in the x-axis. Find the single matrix.</span></h3>
+<p class="ans">Answer</p>
+<figure><svg viewBox="0 0 493.3 86" role="img" aria-label="Linear transformations of the plane and what they do to a shape" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="83.5" height="58" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="55.7" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Rotation</text><text x="55.7" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">turns every vector</text><text x="55.7" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">by angle θ</text><text x="55.7" y="62" font-size="6.9" fill="#1d1d1f" text-anchor="middle">lengths unchanged</text><rect x="109.5" y="14" width="83.5" height="58" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="151.2" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Reflection</text><text x="151.2" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">mirror image in a</text><text x="151.2" y="57.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">line</text><rect x="204.9" y="14" width="83.5" height="58" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Scaling</text><text x="246.6" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">stretches by a along</text><text x="246.6" y="57.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">x, b along y</text><rect x="300.4" y="14" width="83.5" height="58" rx="4" fill="#f6d8db" stroke="#1f3a5f" stroke-width="0.8"/><text x="342.1" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Projection</text><text x="342.1" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">flattens onto a line</text><text x="342.1" y="57.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">singular</text><rect x="395.8" y="14" width="83.5" height="58" rx="4" fill="#e6ddf2" stroke="#1f3a5f" stroke-width="0.8"/><text x="437.5" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Shear</text><text x="437.5" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">slides layers: (x, y)</text><text x="437.5" y="57.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">to (x + ky, y)</text></svg><figcaption>Figure 15 Linear transformations of the plane and what they do to a shape</figcaption></figure>
+<p><b>(a)</b></p>
+<div class="fx">θ = 90°: matrix <table class="mt"><tbody><tr><td>cos 90°</td><td>−sin 90°</td></tr><tr><td>sin 90°</td><td>cos 90°</td></tr></tbody></table> = <table class="mt"><tbody><tr><td>0</td><td>−1</td></tr><tr><td>1</td><td>0</td></tr></tbody></table></div>
+<div class="fx">Image: <table class="mt"><tbody><tr><td>0</td><td>−1</td></tr><tr><td>1</td><td>0</td></tr></tbody></table>(3, 4)<sup>T</sup> = <b>(−4, 3)</b> (length 5 is unchanged).</div>
+<div class="fx">The inverse is the rotation by −90°: <table class="mt"><tbody><tr><td>0</td><td>1</td></tr><tr><td>−1</td><td>0</td></tr></tbody></table>, and <table class="mt"><tbody><tr><td>0</td><td>1</td></tr><tr><td>−1</td><td>0</td></tr></tbody></table><table class="mt"><tbody><tr><td>0</td><td>−1</td></tr><tr><td>1</td><td>0</td></tr></tbody></table> = I.</div>
+<p><b>(b)</b></p>
+<div class="fx">Rotation R = <table class="mt"><tbody><tr><td>0</td><td>−1</td></tr><tr><td>1</td><td>0</td></tr></tbody></table>, reflection M = <table class="mt"><tbody><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>−1</td></tr></tbody></table>. "First R, then M" is M ∘ R, with matrix</div>
+<div class="fx">MR = <table class="mt"><tbody><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>−1</td></tr></tbody></table><table class="mt"><tbody><tr><td>0</td><td>−1</td></tr><tr><td>1</td><td>0</td></tr></tbody></table> = <table class="mt"><tbody><tr><td>0</td><td>−1</td></tr><tr><td>−1</td><td>0</td></tr></tbody></table>, so (x, y) ↦ (−y, −x): a <b>reflection in the line y = −x</b>.</div>
+<div class="fx">Doing them in the other order gives RM = <table class="mt"><tbody><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></tbody></table>, the reflection in y = x: order matters.</div>
+<h3 id="m5-q12" class="sq"><span class="no">Q12</span><span><span class="topic">Singular and non-singular transformations</span> Define singular, non-singular and invertible transformations. (a) Show that F(x, y) = (x − y, x − 2y) is non-singular and find F<sup>−1</sup>. (b) Show that G(x, y) = (2x − 4y, 3x − 6y) is singular.</span></h3>
+<p class="ans">Answer</p>
+<ul><li>F : V → U is <b>singular</b> if some <b>non-zero</b> vector v has F(v) = 0 (that is, Ker F ≠ {0}).</li><li>F is <b>non-singular</b> if the only vector mapped to 0 is 0 itself (<b>Ker F = {0}</b>).</li><li>F is <b>one-to-one</b> (injective) if and only if it is non-singular; a non-singular map sends linearly independent sets to linearly independent sets.</li><li>F is <b>invertible</b> if there is a map F<sup>−1</sup> : U → V with F<sup>−1</sup> ∘ F = I and F ∘ F<sup>−1</sup> = I. The inverse of a linear map is linear.</li><li><b>If dim V = dim U (for example a linear operator on V), then: F is non-singular ⇔ F is one-to-one ⇔ F is onto ⇔ F is invertible</b> (an isomorphism). For a matrix mapping this means det A ≠ 0.</li></ul>
+<p><b>(a)</b></p>
+<p>Ker F: x − y = 0 and x − 2y = 0 ⇒ x = y = 0. Ker F = {0}, so F is non-singular, hence invertible (R<sup>2</sup> → R<sup>2</sup>).</p>
+<p>Let F(x, y) = (s, t): x − y = s, x − 2y = t ⇒ y = s − t, x = 2s − t.</p>
+<p><b>F<sup>−1</sup>(s, t) = (2s − t, s − t)</b>.   Check: F(2s − t, s − t) = (2s − t − s + t, 2s − t − 2s + 2t) = (s, t).</p>
+<p><b>(b)</b></p>
+<p>G(x, y) = 0 ⇒ 2x − 4y = 0 and 3x − 6y = 0 ⇒ x = 2y. For example G(2, 1) = (0, 0) with (2, 1) ≠ 0.</p>
+<div class="fx">So Ker G ≠ {0}: <b>G is singular</b> and has no inverse. (<table class="mt det"><tbody><tr><td>2</td><td>−4</td></tr><tr><td>3</td><td>−6</td></tr></tbody></table> = −12 + 12 = 0.)</div>
+<h3 id="m5-q13" class="sq"><span class="no">Q13</span><span><span class="topic">Operators on R<sup>3</sup></span> (a) Show that T(x, y, z) = (x, x + y, x + y + z) is invertible and find T<sup>−1</sup>. (b) Show that T(x, y, z) = (x + y, y + z, x − z) is singular and find its kernel. (c) Show that T(a + bt + ct<sup>2</sup>) = (a, b, c) is an isomorphism.</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<p>T(x, y, z) = 0 ⇒ x = 0, then y = 0, then z = 0. Ker T = {0}, so T is non-singular, hence invertible.</p>
+<p>Let T(x, y, z) = (a, b, c): x = a, x + y = b ⇒ y = b − a, x + y + z = c ⇒ z = c − b.</p>
+<p><b>T<sup>−1</sup>(a, b, c) = (a, b − a, c − b)</b>.   Check: T(a, b − a, c − b) = (a, a + b − a, a + b − a + c − b) = (a, b, c).</p>
+<p><b>(b)</b></p>
+<p>T = 0 ⇒ x + y = 0, y + z = 0, x − z = 0 ⇒ x = −y, z = −y (the third equation then holds).</p>
+<p><b>Ker T = span{(1, −1, 1)}</b> ≠ {0}, so T is singular. Check: T(1, −1, 1) = (0, 0, 0). Rank = 3 − 1 = 2.</p>
+<p><b>(c)</b></p>
+<p>T is linear (it maps sums of polynomials to sums of coefficient vectors and multiples to multiples).</p>
+<p>Ker T = {0 polynomial}, so T is non-singular; dim P<sub>2</sub>(t) = 3 = dim R<sup>3</sup>, so T is also onto and invertible.</p>
+<p>Hence <b>P<sub>2</sub>(t) and R<sup>3</sup> are isomorphic</b>: polynomials of degree ≤ 2 behave exactly like vectors in R<sup>3</sup>.</p>
+<h3 id="m5-q14" class="sq"><span class="no">Q14</span><span><span class="topic">Rank–nullity theorem</span> Define rank and nullity. State and prove the rank–nullity theorem.</span></h3>
+<p class="ans">Answer</p>
+<p>For a linear map F : V → U:</p>
+<ul><li><b>Rank of F</b> = dim(Im F)</li><li><b>Nullity of F</b> = dim(Ker F)</li></ul>
+<p><b>Rank-Nullity Theorem.</b> If V is finite-dimensional and F : V → U is linear, then</p>
+<p><b>dim V = dim(Ker F) + dim(Im F) = nullity(F) + rank(F)</b></p>
+<p>For a matrix mapping F(X) = AX with A of size m × n, this is <b>rank(A) + nullity(A) = n</b> (the number of columns). The theorem means that every dimension "lost" in the kernel is missing from the image.</p>
+<h4>Proof</h4>
+<p>Let dim V = n and dim(Ker F) = r. Choose a basis {w<sub>1</sub>, ..., w<sub>r</sub>} of Ker F and extend it to a basis {w<sub>1</sub>, ..., w<sub>r</sub>, v<sub>1</sub>, ..., v<sub>n−r</sub>} of V. We show that <b>B = {F(v<sub>1</sub>), ..., F(v<sub>n−r</sub>)} is a basis of Im F</b>; then dim(Im F) = n − r and the theorem follows.</p>
+<ul><li><b>B spans Im F.</b> Any u ∈ Im F is u = F(v) for some v = a<sub>1</sub>w<sub>1</sub> + ... + a<sub>r</sub>w<sub>r</sub> + b<sub>1</sub>v<sub>1</sub> + ... + b<sub>n−r</sub>v<sub>n−r</sub>. Since F(w<sub>i</sub>) = 0, u = F(v) = b<sub>1</sub>F(v<sub>1</sub>) + ... + b<sub>n−r</sub>F(v<sub>n−r</sub>).</li><li><b>B is linearly independent.</b> Suppose c<sub>1</sub>F(v<sub>1</sub>) + ... + c<sub>n−r</sub>F(v<sub>n−r</sub>) = 0. Then F(c<sub>1</sub>v<sub>1</sub> + ... + c<sub>n−r</sub>v<sub>n−r</sub>) = 0, so c<sub>1</sub>v<sub>1</sub> + ... + c<sub>n−r</sub>v<sub>n−r</sub> ∈ Ker F and equals some d<sub>1</sub>w<sub>1</sub> + ... + d<sub>r</sub>w<sub>r</sub>. Then c<sub>1</sub>v<sub>1</sub> + ... + c<sub>n−r</sub>v<sub>n−r</sub> − d<sub>1</sub>w<sub>1</sub> − ... − d<sub>r</sub>w<sub>r</sub> = 0, and since the w's and v's form a basis of V, all c<sub>j</sub> (and d<sub>i</sub>) are 0.</li></ul>
+<p>Hence <b>dim V = n = r + (n − r) = nullity(F) + rank(F).</b></p>
+<div class="tw"><table><thead><tr><th>Situation (F : V → U)</th><th>Consequence of Rank-Nullity</th></tr></thead><tbody><tr><td>dim V &gt; dim U</td><td>F cannot be one-to-one (kernel is non-zero)</td></tr><tr><td>dim V &lt; dim U</td><td>F cannot be onto</td></tr><tr><td>dim V = dim U</td><td>one-to-one ⇔ onto ⇔ invertible</td></tr><tr><td>Matrix A of size m × n</td><td>rank A + nullity A = n; AX = 0 has non-trivial solutions iff rank A &lt; n</td></tr></tbody></table></div>
+<h3 id="m5-q15" class="sq"><span class="no">Q15</span><span><span class="topic">Rank and nullity: R<sup>4</sup> → R<sup>3</sup></span> For F(x, y, s, t) = (x − y + s + t, x + 2s − t, x + y + 3s − 3t) find bases and the dimensions of the image and the kernel. Verify the rank–nullity theorem.</span></h3>
+<p class="ans">Answer</p>
+<p>(a) The images of the standard basis are F(e<sub>1</sub>) = (1, 1, 1), F(e<sub>2</sub>) = (−1, 0, 1), F(e<sub>3</sub>) = (1, 2, 3), F(e<sub>4</sub>) = (1, −1, −3). They span Im F.</p>
+<p>Row-reduce them: R<sub>2</sub> + R<sub>1</sub>: (0, 1, 2);  R<sub>3</sub> − R<sub>1</sub>: (0, 1, 2);  R<sub>4</sub> − R<sub>1</sub>: (0, −2, −4); then R<sub>3</sub> − R<sub>2</sub> = 0, R<sub>4</sub> + 2R<sub>2</sub> = 0.</p>
+<p><b>Basis of Im F: {(1, 1, 1), (0, 1, 2)}, rank F = 2.</b></p>
+<p>(b) Solve F = 0: x − y + s + t = 0, x + 2s − t = 0, x + y + 3s − 3t = 0.</p>
+<p>Reducing: x − y + s + t = 0, y + s − 2t = 0 (the third equation becomes 0 = 0). Free variables s, t.</p>
+<p>y = −s + 2t, x = y − s − t = −2s + t.</p>
+<p>s = 1, t = 0: (−2, −1, 1, 0);  s = 0, t = 1: (1, 2, 0, 1).</p>
+<p><b>Basis of Ker F: {(−2, −1, 1, 0), (1, 2, 0, 1)}, nullity F = 2.</b></p>
+<p>Verification: rank + nullity = 2 + 2 = 4 = dim R<sup>4</sup>.</p>
+<h3 id="m5-q16" class="sq"><span class="no">Q16</span><span><span class="topic">Rank and nullity: more problems</span> (a) Find the rank and the nullity of T(x, y, z) = (x + 2y − z, y + z, x + y − 2z). (b) Verify the theorem for D(p) = p′ on P<sub>3</sub>(t). (c) Can a linear map R<sup>3</sup> → R<sup>2</sup> be one-to-one? Can a linear map R<sup>2</sup> → R<sup>3</sup> be onto?</span></h3>
+<p class="ans">Answer</p>
+<p><b>(a)</b></p>
+<div class="fx">Matrix A = <table class="mt"><tbody><tr><td>1</td><td>2</td><td>−1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>−2</td></tr></tbody></table>. R<sub>3</sub> − R<sub>1</sub>: (0, −1, −1); R<sub>3</sub> + R<sub>2</sub>: (0, 0, 0). Rank = 2.</div>
+<p>By the Rank-Nullity theorem, nullity = 3 − 2 = 1.</p>
+<p>Kernel: y + z = 0, x + 2y − z = 0 ⇒ y = −z, x = 3z ⇒ <b>Ker T = span{(3, −1, 1)}</b>.</p>
+<p>Check: T(3, −1, 1) = (3 − 2 − 1, −1 + 1, 3 − 1 − 2) = (0, 0, 0).</p>
+<p><b>(b)</b></p>
+<p>Ker D = constant polynomials = span{1}: nullity 1.</p>
+<p>Im D = {b + 2ct + 3dt<sup>2</sup>} = all polynomials of degree ≤ 2 = span{1, t, t<sup>2</sup>}: rank 3.</p>
+<p>nullity + rank = 1 + 3 = 4 = dim P<sub>3</sub>(t).</p>
+<p><b>(c)</b></p>
+<p>Can a linear map F : R<sup>3</sup> → R<sup>2</sup> be one-to-one?  rank F ≤ dim R<sup>2</sup> = 2, so nullity = 3 − rank ≥ 1: Ker F ≠ {0}. <b>No.</b></p>
+<p>Can a linear map G : R<sup>2</sup> → R<sup>3</sup> be onto?  rank G = 2 − nullity ≤ 2 &lt; 3 = dim R<sup>3</sup>. <b>No.</b></p>

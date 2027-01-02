@@ -23,7 +23,7 @@ import { SITE } from '../config';
             <select class="select" id="f-subject" name="subject" required>
               <option>Request notes for a subject</option>
               <option>Report a mistake</option>
-              <option>Mini or major project kit</option>
+              {SITE.projectsPage && <option>Mini or major project kit</option>}
               <option>Copyright or removal request</option>
               <option>Feedback or suggestion</option>
               <option>Something else</option>

@@ -1,0 +1,419 @@
+<h2 id="s1">5.1 Exception Handling Fundamentals</h2>
+<p>An <b>exception</b> is an error that occurs while the program runs, for example a division by zero, no free memory, or a wrong index. <b>Exception handling</b> lets the program manage such errors in an orderly way: an error-handling routine is called automatically when an error occurs.</p>
+<p>C++ uses three keywords:</p>
+<ul><li><b>try:</b> the statements that we want to monitor for exceptions are put into a try block.</li><li><b>throw:</b> if an exception (an error) occurs inside the try block, it is thrown.</li><li><b>catch:</b> the exception is caught and processed.</li></ul>
+<pre>try {
+    // try block
+}
+catch (type1 arg) {
+    // catch block
+}
+catch (type2 arg) {
+    // catch block
+}
+...</pre>
+<figure><svg viewBox="0 0 493.3 163.5" role="img" aria-label="Flow of try, throw and catch" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M40.3 42.3L161.7 42.3L161.7 20.1L40.3 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="82.2" y="33.9" font-size="7.6" fill="#1d1d1f" font-weight="700">try block</text><path d="M101 42.3L101 57.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M101 57.5L102.5 53.8L99.4 53.8Z" fill="#1f3a5f"/><path d="M60.5 75.7L101 58.5L141.4 75.7L101 92.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="90.4" y="80.4" font-size="7" fill="#1d1d1f">error?</text><path d="M141.4 75.7L202.1 75.7" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M202.1 75.7L198.4 74.1L198.4 77.3Z" fill="#c0392b"/><text x="153.5" y="73.3" font-size="6.8" fill="#1d1d1f">yes: throw</text><path d="M204.2 75.7L248.7 58.5L293.2 75.7L248.7 92.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="224.4" y="80.4" font-size="6.6" fill="#1d1d1f">type matches?</text><path d="M293.2 75.7L347.8 75.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M347.8 75.7L344.1 74.1L344.1 77.3Z" fill="#1f3a5f"/><text x="314.7" y="73.3" font-size="6.8" fill="#1d1d1f">yes</text><path d="M349.8 86.8L459 86.8L459 64.6L349.8 64.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="380.3" y="78.4" font-size="7.6" fill="#1d1d1f" font-weight="700">catch block</text><path d="M248.7 92.9L248.7 110.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M248.7 110.1L250.2 106.4L247.1 106.4Z" fill="#c0392b"/><text x="254.7" y="104.6" font-size="6.8" fill="#1d1d1f">no</text><path d="M187 132.3L310.4 132.3L310.4 112.1L187 112.1Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="209.9" y="124.9" font-size="7.2" fill="#1d1d1f">terminate( ), abort( )</text><path d="M101 92.9L101 110.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M101 110.1L102.5 106.4L99.4 106.4Z" fill="#1f3a5f"/><text x="86.5" y="104.6" font-size="6.8" fill="#1d1d1f">no</text><path d="M38.3 132.3L163.7 132.3L163.7 112.1L38.3 112.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="65.5" y="124.9" font-size="7.2" fill="#1d1d1f">rest of the program</text><path d="M404.4 86.8L404.4 142.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M404.4 142.5L101 142.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M101 142.5L101 133.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M101 133.4L99.4 137L102.5 137Z" fill="#1f3a5f"/></svg><figcaption>Figure 5.1 Flow of try, throw and catch</figcaption></figure>
+<p><b>Rules:</b></p>
+<ol><li>A try block can be as short as a few statements or as long as the whole main( ).</li><li>When an exception is thrown, it is caught by the catch statement whose <b>type matches</b> the type of the exception. Its argument receives the value. All other catch statements are bypassed.</li><li>After the catch block, the program continues <b>after the last catch</b>. The rest of the try block is <b>not</b> executed: catch is not called, the program is transferred to it.</li><li><code>throw exception;</code> must be executed inside a try block or in a function that is called from one.</li><li>If no catch matches, the function <b>terminate( )</b> is called. It calls <b>abort( )</b>, and the program ends abnormally.</li><li>If no exception is thrown, no catch block is executed.</li></ol>
+<h4>Program 1: Division by zero</h4>
+<p><b>Question.</b> Develop a function which throws a division by zero exception and catch it in a catch block. Demonstrate try, catch and throw.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+double divide(double a, double b)
+{
+    if (b == 0) throw "Division by zero is not possible";
+    return a / b;
+}
+int main()
+{
+    double x, y;
+    cout &lt;&lt; "Enter two numbers: ";
+    cin &gt;&gt; x &gt;&gt; y;
+    try {
+        cout &lt;&lt; "First: " &lt;&lt; divide(x, 4) &lt;&lt; endl;
+        cout &lt;&lt; "Second: ";
+        cout &lt;&lt; divide(x, y) &lt;&lt; endl;           // throws if y is 0
+        cout &lt;&lt; "This line is skipped\n";
+    }
+    catch (const char *msg) {
+        cout &lt;&lt; "Error: " &lt;&lt; msg &lt;&lt; endl;
+    }
+    cout &lt;&lt; "The program continues\n";
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Enter two numbers: 20 0
+First: 5
+Second: Error: Division by zero is not possible
+The program continues</pre>
+<p>The exception is thrown in the function divide( ), outside the try block. This works, because divide( ) is <b>called from</b> the try block.</p>
+<p><b>The type must match exactly.</b> If a throw gives an int and the only catch has the type double, the exception is not caught, and the program is aborted.</p>
+<h3>5.1.1 Catching class types</h3>
+<p>An exception can have any type, also a <b>class type</b>. In real programs, most exceptions are objects of classes, because an object can describe the error with several values.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class MyException {
+public:
+    string what;
+    int value;
+    MyException(string s, int v) { what = s; value = v; }
+};
+void setMarks(int m)
+{
+    if (m &lt; 0 || m &gt; 100) throw MyException("Marks not valid", m);
+    cout &lt;&lt; "Marks accepted: " &lt;&lt; m &lt;&lt; endl;
+}
+int main()
+{
+    try {
+        setMarks(81);
+        setMarks(135);
+    }
+    catch (MyException &amp;e) {                    // by reference: no copy
+        cout &lt;&lt; e.what &lt;&lt; ": " &lt;&lt; e.value &lt;&lt; endl;
+    }
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Marks accepted: 81
+Marks not valid: 135</pre>
+<h3>5.1.2 Using multiple catch statements</h3>
+<p>More than one catch can follow a try. They are checked in the order in which they stand in the program. Each one must have a <b>different type</b>.</p>
+<h2 id="s2">5.2 Handling Derived-Class Exceptions</h2>
+<p>A catch clause for a <b>base class also matches every class derived from it</b>. So if exceptions of a base and of a derived class are both caught, the <b>derived class must come first</b>. Otherwise the base class catch takes all of them, and the second one is never reached.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Error { };
+class FileError : public Error { };
+
+void test(int n)
+{
+    try {
+        if (n == 1) throw FileError();
+        if (n == 2) throw Error();
+        cout &lt;&lt; "No error\n";
+    }
+    catch (FileError &amp;) { cout &lt;&lt; "Caught the derived class FileError\n"; }
+    catch (Error &amp;) { cout &lt;&lt; "Caught the base class Error\n"; }
+}
+int main()
+{
+    test(0); test(1); test(2);
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>No error
+Caught the derived class FileError
+Caught the base class Error</pre>
+<h2 id="s3">5.3 Exception Handling Options</h2>
+<h3>5.3.1 Catching all exceptions</h3>
+<p><code>catch (...)</code> (three dots) catches <b>every type</b> of exception. It is often used as the <b>last</b> catch, as a default.</p>
+<h3>5.3.2 Restricting exceptions</h3>
+<p>An exception specification lists the types that a function may throw to the outside:</p>
+<pre>ret-type func-name(arg-list) throw(type-list) { ... }
+
+void handler(int test) throw(int, char, double);     // only these three types
+void quiet(int test) throw();                        // no exceptions</pre>
+<p>If the function throws another type, the library function <b>unexpected( )</b> is called, which calls <b>terminate( )</b> by default. Only the types that leave the function are restricted. A try block inside the function can catch anything.</p>
+<p><b>Note for today:</b> these type lists were deprecated in C++11 and removed in C++17. Only <code>noexcept</code> (the modern form of <code>throw()</code>) is used now.</p>
+<h3>5.3.3 Rethrowing an exception</h3>
+<p>If a catch block contains <code>throw;</code> without a value, the <b>current exception is thrown again</b> to the outer try/catch. So several handlers can manage different aspects of the same error. A rethrown exception is not caught again by the same catch, but goes outward.</p>
+<h4>Program 2: Several types, catch all and rethrow</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+void handler(int test)
+{
+    try {
+        if (test == 0) throw test;              // int
+        if (test == 1) throw 'a';               // char
+        if (test == 2) throw 123.23;            // double
+    }
+    catch (int i) { cout &lt;&lt; "Integer " &lt;&lt; i &lt;&lt; endl; }
+    catch (char) {
+        cout &lt;&lt; "Character inside handler, thrown again\n";
+        throw;                                  // rethrow to main
+    }
+    catch (...) { cout &lt;&lt; "Caught another type\n"; }
+}
+int main()
+{
+    for (int i = 0; i &lt; 3; i++) {
+        try { handler(i); }
+        catch (char c) { cout &lt;&lt; "Character " &lt;&lt; c &lt;&lt; " inside main\n"; }
+    }
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Integer 0
+Character inside handler, thrown again
+Character a inside main
+Caught another type</pre>
+<h3>5.3.4 terminate, unexpected and the class exception</h3>
+<div class="tw"><table><thead><tr><th>Function or class</th><th>Meaning</th></tr></thead><tbody><tr><td>terminate( )</td><td>Called if no catch matches an exception. It calls abort( )</td></tr><tr><td>unexpected( )</td><td>Called if a function throws a type that is not in its list. It calls terminate( )</td></tr><tr><td>set_terminate( ), set_unexpected( )</td><td>Set an own handler for these cases. The handler must stop the program</td></tr><tr><td>uncaught_exception( )</td><td>Returns true if an exception has been thrown but not yet caught</td></tr><tr><td>exception (header <code>&lt;exception&gt;</code>)</td><td>Base class of all exceptions of the standard library, such as bad_alloc and out_of_range. The function <b>what( )</b> returns a description</td></tr></tbody></table></div>
+<h2 id="s4">5.4 Applying Exception Handling</h2>
+<p>Exception handling is a structured way to handle <b>abnormal events</b>. So the program must do something rational in the catch block: correct the error, ask again, or stop with a message. It should not be used just as another way to leave a loop.</p>
+<h4>Program 3: Array out of bounds</h4>
+<p><b>Question.</b> Develop a C++ program that handles the array out of bounds exception.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+class SafeArray {
+    int a[5];
+public:
+    int &amp;operator[](int i)
+    {
+        if (i &lt; 0 || i &gt;= 5) throw out_of_range("Index out of bounds");
+        return a[i];
+    }
+};
+int main()
+{
+    SafeArray s;
+    try {
+        for (int i = 0; i &lt;= 5; i++) {          // one step too far
+            s[i] = i * 10;
+            cout &lt;&lt; "s[" &lt;&lt; i &lt;&lt; "] = " &lt;&lt; s[i] &lt;&lt; endl;
+        }
+    }
+    catch (out_of_range &amp;e) { cout &lt;&lt; "Exception: " &lt;&lt; e.what() &lt;&lt; endl; }
+
+    vector&lt;int&gt; v(3);
+    try { v.at(7) = 1; }                        // at() checks the index
+    catch (exception &amp;) { cout &lt;&lt; "The vector has no element 7\n"; }
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>s[0] = 0
+s[1] = 10
+s[2] = 20
+s[3] = 30
+s[4] = 40
+Exception: Index out of bounds
+The vector has no element 7</pre>
+<p>A normal C++ array does <b>not</b> check the index. So the check must be written by us, or the function at( ) of the library is used.</p>
+<h2 id="s5">5.5 The C++ I/O System: Streams</h2>
+<p>A <b>stream</b> is a logical device that either produces or consumes information. It is linked to a physical device (keyboard, screen, file) by the I/O system. All streams behave in the same way, so the same functions work for a screen and for a file.</p>
+<figure><svg viewBox="0 0 493.3 137.2" role="img" aria-label="Streams link the program with the devices and the files" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M27.1 73.7L106 73.7L106 49.4L27.1 49.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="49.4" y="64.3" font-size="7.4" fill="#1d1d1f">keyboard</text><path d="M106 61.5L165.7 61.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M165.7 61.5L162 60L162 63.1Z" fill="#1f3a5f"/><text x="123" y="58.1" font-size="7.2" fill="#1d1d1f" font-weight="700">cin &gt;&gt;</text><path d="M168.8 81.8L276 81.8L276 41.3L168.8 41.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="206.1" y="59.9" font-size="7.6" fill="#1d1d1f">program</text><text x="201.8" y="68.6" font-size="7.6" fill="#1d1d1f">(variables)</text><path d="M276 53.4L337.7 33.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M337.7 33.2L333.7 32.9L334.7 35.8Z" fill="#1f3a5f"/><text x="287" y="35.8" font-size="7.2" fill="#1d1d1f" font-weight="700">cout &lt;&lt;</text><path d="M341.7 42.3L426.7 42.3L426.7 20.1L341.7 20.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="372" y="33.9" font-size="7.4" fill="#1d1d1f">screen</text><path d="M276 69.6L337.7 89.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M337.7 89.9L334.7 87.2L333.7 90.2Z" fill="#1f3a5f"/><text x="289.1" y="96.5" font-size="7.2" fill="#1d1d1f" font-weight="700">out &lt;&lt;</text><path d="M341.7 103L426.7 103L426.7 80.8L341.7 80.8Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="378.7" y="94.6" font-size="7.4" fill="#1d1d1f">file</text><path d="M384.2 103L384.2 116.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M384.2 116.2L222.4 116.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M222.4 116.2L222.4 82.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M222.4 82.8L220.8 86.5L223.9 86.5Z" fill="#1f3a5f"/><text x="292" y="113.7" font-size="7.2" fill="#1d1d1f" font-weight="700">in &gt;&gt;</text></svg><figcaption>Figure 5.2 Streams link the program with the devices and the files</figcaption></figure>
+<p>C++ supports the whole I/O system of C (printf, scanf), but its own system is <b>object-oriented</b>, checks the types, and can be extended for own classes by overloading <code>&lt;&lt;</code> and <code>&gt;&gt;</code>.</p>
+<p><b>When a C++ program begins, four streams are opened automatically:</b></p>
+<div class="tw"><table><thead><tr><th>Stream</th><th>Meaning</th><th>Default device</th></tr></thead><tbody><tr><td>cin</td><td>Standard input</td><td>Keyboard</td></tr><tr><td>cout</td><td>Standard output</td><td>Screen</td></tr><tr><td>cerr</td><td>Standard error output, not buffered: it appears at once</td><td>Screen</td></tr><tr><td>clog</td><td>Buffered version of cerr</td><td>Screen</td></tr></tbody></table></div>
+<p>For wide characters (16 bits) there are wcin, wcout, wcerr and wclog.</p>
+<p><b>Old and modern library:</b> the old one has the header <code>&lt;iostream.h&gt;</code>; the modern one has <code>&lt;iostream&gt;</code>, is in the namespace std and contains more features.</p>
+<h2 id="s6">5.6 The C++ Stream Classes</h2>
+<p>The modern library is built from <b>template classes</b>. There are two related, but different hierarchies:</p>
+<ul><li><b>basic_streambuf</b> is the low-level one. It supplies the basic input and output operations.</li><li><b>basic_ios</b> is the high-level one. It supplies formatting, error checking and status information.</li></ul>
+<figure><svg viewBox="0 0 493.3 196.9" role="img" aria-label="The stream classes (for 8-bit characters)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M179.9 40.3L264.8 40.3L264.8 20.1L179.9 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="204" y="32.9" font-size="7.4" fill="#1d1d1f" font-weight="700">ios_base</text><path d="M179.9 72.7L264.8 72.7L264.8 52.4L179.9 52.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="216.4" y="65.3" font-size="7.4" fill="#1d1d1f" font-weight="700">ios</text><path d="M222.4 52.4L222.4 48.4" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M222.4 40.3L218.1 48.4L226.6 48.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M28.2 72.7L113.1 72.7L113.1 52.4L28.2 52.4Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="49.3" y="65.3" font-size="7.4" fill="#1d1d1f" font-weight="700">streambuf</text><text x="55.7" y="83.4" font-size="6.8" fill="#1d1d1f" font-style="italic">low level</text><path d="M99 109.1L183.9 109.1L183.9 88.8L99 88.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="125.6" y="101.7" font-size="7.4" fill="#1d1d1f" font-weight="700">istream</text><path d="M260.8 109.1L345.8 109.1L345.8 88.8L260.8 88.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="286.2" y="101.7" font-size="7.4" fill="#1d1d1f" font-weight="700">ostream</text><path d="M153.6 88.8L194.4 75.2" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M202.1 72.7L193.1 71.1L195.8 79.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M291.1 88.8L250.3 75.2" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M242.6 72.7L249 79.2L251.6 71.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M28.2 149.5L113.1 149.5L113.1 129.3L28.2 129.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="53.3" y="142.2" font-size="7.4" fill="#1d1d1f" font-weight="700">ifstream</text><path d="M179.9 141.4L264.8 141.4L264.8 121.2L179.9 121.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="204" y="134.1" font-size="7.4" fill="#1d1d1f" font-weight="700">iostream</text><path d="M341.7 149.5L426.7 149.5L426.7 129.3L341.7 129.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="365.5" y="142.2" font-size="7.4" fill="#1d1d1f" font-weight="700">ofstream</text><path d="M179.9 175.8L264.8 175.8L264.8 155.6L179.9 155.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="206.2" y="168.5" font-size="7.4" fill="#1d1d1f" font-weight="700">fstream</text><path d="M80.8 129.3L119.9 112.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M127.3 109.1L118.2 108.4L121.5 116.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M208.2 121.2L161.5 110.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M153.6 109.1L160.6 114.9L162.4 106.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M236.5 121.2L283.3 110.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M291.1 109.1L282.3 106.7L284.2 114.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M374.1 129.3L325 111.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M317.4 109.1L323.6 115.8L326.4 107.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M222.4 155.6L222.4 149.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M222.4 141.4L218.1 149.5L226.6 149.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="404.7" y="65.2" font-size="7" fill="#1d1d1f">green: for files</text><text x="396.6" y="101.6" font-size="7" fill="#1d1d1f">cout, cerr: ostream</text><text x="37.4" y="101.6" font-size="7" fill="#1d1d1f">cin: istream</text></svg><figcaption>Figure 5.3 The stream classes (for 8-bit characters)</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Template class</th><th>Class for 8-bit characters</th></tr></thead><tbody><tr><td>basic_streambuf</td><td>streambuf</td></tr><tr><td>basic_ios</td><td>ios</td></tr><tr><td>basic_istream</td><td>istream</td></tr><tr><td>basic_ostream</td><td>ostream</td></tr><tr><td>basic_iostream</td><td>iostream</td></tr><tr><td>basic_fstream</td><td>fstream</td></tr><tr><td>basic_ifstream</td><td>ifstream</td></tr><tr><td>basic_ofstream</td><td>ofstream</td></tr></tbody></table></div>
+<p>The class <b>ios</b> contains many member functions and variables that control and monitor a stream.</p>
+<h2 id="s7">5.7 Formatted I/O</h2>
+<p>There are two ways to format data: with <b>members of the class ios</b> and with <b>manipulators</b>.</p>
+<h3>5.7.1 Formatting with the ios members</h3>
+<p>Each stream has a set of <b>format flags</b> that control the format:</p>
+<div class="tw"><table><thead><tr><th>Flag</th><th>Effect when it is set</th></tr></thead><tbody><tr><td>skipws</td><td>Leading white space is skipped at input</td></tr><tr><td>left, right, internal</td><td>Alignment of the output in its field</td></tr><tr><td>dec, oct, hex</td><td>Base of the numbers: 10, 8, 16</td></tr><tr><td>showbase</td><td>The base is shown: 0x1f, 037</td></tr><tr><td>uppercase</td><td>E and X in capital letters</td></tr><tr><td>showpos</td><td>A + sign before positive numbers</td></tr><tr><td>showpoint</td><td>The decimal point and the zeros at the end are always shown</td></tr><tr><td>scientific, fixed</td><td>Exponent form or normal form</td></tr><tr><td>boolalpha</td><td>true and false instead of 1 and 0</td></tr><tr><td>unitbuf</td><td>The buffer is flushed after each output</td></tr></tbody></table></div>
+<p><b>Groups:</b> basefield = dec, oct, hex; adjustfield = left, right, internal; floatfield = scientific, fixed.</p>
+<div class="tw"><table><thead><tr><th>Function</th><th>Use</th></tr></thead><tbody><tr><td><code>setf(ios::showpos)</code></td><td>Sets a flag. Several flags: <code>ios::hex | ios::showbase</code></td></tr><tr><td><code>setf(ios::hex, ios::basefield)</code></td><td>Clears the flags of the group, then sets the flag</td></tr><tr><td><code>unsetf(ios::showpos)</code></td><td>Clears a flag</td></tr><tr><td><code>flags()</code></td><td>Returns the current flags; <code>flags(f)</code> sets all of them</td></tr><tr><td><code>width(w)</code></td><td>Minimum field width, only for the <b>next</b> output</td></tr><tr><td><code>precision(p)</code></td><td>Number of digits (with fixed: digits after the point); the default is 6</td></tr><tr><td><code>fill(ch)</code></td><td>Fill character; the default is a space</td></tr></tbody></table></div>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    cout.setf(ios::showpos);
+    cout.setf(ios::scientific);
+    cout &lt;&lt; 123 &lt;&lt; " " &lt;&lt; 123.23 &lt;&lt; endl;
+    cout.unsetf(ios::showpos);
+    cout.setf(ios::fixed, ios::floatfield);
+    cout.precision(2);
+    cout.width(10);
+    cout &lt;&lt; 123.234 &lt;&lt; endl;                    // right-aligned
+    cout.fill('*');
+    cout.width(10);
+    cout &lt;&lt; 123.234 &lt;&lt; endl;
+    cout.width(10);
+    cout.setf(ios::left, ios::adjustfield);
+    cout &lt;&lt; 123.234 &lt;&lt; endl;                    // left-aligned
+    cout.setf(ios::hex, ios::basefield);
+    cout.setf(ios::showbase);
+    cout &lt;&lt; 100 &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>+123 +1.232300e+02
+    123.23
+****123.23
+123.23****
+0x64</pre>
+<h3>5.7.2 Formatting with manipulators</h3>
+<p><b>Manipulators</b> are special functions that are written <b>inside an I/O expression</b>. Manipulators with arguments need the header <code>&lt;iomanip&gt;</code>.</p>
+<div class="tw"><table><thead><tr><th>Manipulator</th><th>Purpose</th></tr></thead><tbody><tr><td>endl, ends, flush</td><td>New line and flush; null character; flush</td></tr><tr><td>dec, oct, hex</td><td>Base of the numbers</td></tr><tr><td>setw(w)</td><td>Field width</td></tr><tr><td>setprecision(p)</td><td>Number of digits</td></tr><tr><td>setfill(ch)</td><td>Fill character</td></tr><tr><td>setiosflags(f), resetiosflags(f)</td><td>Set or clear flags</td></tr><tr><td>fixed, scientific, left, right, showpos, boolalpha</td><td>Set the flag with the same name</td></tr><tr><td>ws</td><td>Skips leading white space (input)</td></tr></tbody></table></div>
+<pre>#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main()
+{
+    string item[3] = { "Pen", "Notebook", "Bag" };
+    double price[3] = { 12.5, 60, 849.999 };
+    cout &lt;&lt; left &lt;&lt; setw(12) &lt;&lt; "Item" &lt;&lt; right &lt;&lt; setw(10) &lt;&lt; "Price" &lt;&lt; endl;
+    cout &lt;&lt; setfill('-') &lt;&lt; setw(22) &lt;&lt; "" &lt;&lt; setfill(' ') &lt;&lt; endl;
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2);
+    for (int i = 0; i &lt; 3; i++)
+        cout &lt;&lt; left &lt;&lt; setw(12) &lt;&lt; item[i] &lt;&lt; right &lt;&lt; setw(10) &lt;&lt; price[i] &lt;&lt; endl;
+    cout &lt;&lt; hex &lt;&lt; 255 &lt;&lt; " " &lt;&lt; oct &lt;&lt; 255 &lt;&lt; " " &lt;&lt; dec &lt;&lt; 255 &lt;&lt; endl;
+    cout &lt;&lt; boolalpha &lt;&lt; (5 &gt; 3) &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Item             Price
+----------------------
+Pen              12.50
+Notebook         60.00
+Bag             850.00
+ff 377 255
+true</pre>
+<p><b>Advantage of manipulators:</b> the code is more compact. <b>Advantage of the ios members:</b> several flags can be set with one call, and the old state can be stored and restored.</p>
+<h2 id="s8">5.8 File I/O: fstream and the File Classes</h2>
+<p>For files the header <code>&lt;fstream&gt;</code> is included. It defines three classes, which are derived from istream, ostream and iostream. So everything that we know about cin and cout also works with files.</p>
+<div class="tw"><table><thead><tr><th>Class</th><th>Use</th><th>Default mode</th></tr></thead><tbody><tr><td><b>ifstream</b></td><td>Input (read)</td><td>ios::in</td></tr><tr><td><b>ofstream</b></td><td>Output (write)</td><td>ios::out</td></tr><tr><td><b>fstream</b></td><td>Input and output</td><td>ios::in | ios::out</td></tr></tbody></table></div>
+<h2 id="s9">5.9 Opening and Closing a File</h2>
+<p>A file is opened by linking it to a stream:</p>
+<pre>ofstream out;
+out.open("test.txt", ios::out);         // with the function open()
+ofstream out2("test.txt");              // in one step with the constructor</pre>
+<div class="tw"><table><thead><tr><th>Mode</th><th>Meaning</th></tr></thead><tbody><tr><td>ios::in</td><td>The file can be read</td></tr><tr><td>ios::out</td><td>The file can be written. An existing file is overwritten</td></tr><tr><td>ios::app</td><td>All output is added at the <b>end</b></td></tr><tr><td>ios::ate</td><td>Seek to the end of the file when it is opened</td></tr><tr><td>ios::binary</td><td>Binary mode: no character translations</td></tr><tr><td>ios::trunc</td><td>The old contents of the file are destroyed</td></tr></tbody></table></div>
+<p><b>Did it work?</b> If open( ) fails, the stream is false in a Boolean expression. Always test it:</p>
+<pre>if (!out) { cout &lt;&lt; "Cannot open file.\n"; return 1; }
+if (!out.is_open()) { ... }             // the same test with is_open()</pre>
+<p><b>Closing:</b> <code>out.close();</code>. The destructor of the stream also closes the file.</p>
+<h2 id="s10">5.10 Reading and Writing Text Files</h2>
+<p>It is very easy: use <code>&lt;&lt;</code> and <code>&gt;&gt;</code> in the same way as with cout and cin, only with the <b>stream of the file</b>.</p>
+<ul><li><code>&gt;&gt;</code> stops at white space (space, tab, new line). So "Exam hall" is read as two words.</li><li>A <b>whole line</b> is read with <code>getline(in, str)</code>.</li><li><code>in.get(ch)</code> reads one character, also white space. <code>out.put(ch)</code> writes one character.</li></ul>
+<h4>Program 4: Create, write and read a text file</h4>
+<p><b>Question.</b> Develop a C++ program to create a text file, check whether the file is created or not; if it is created, write some text into the file and then read the text from the file.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main()
+{
+    ofstream out("notes.txt");                  // create the file
+    if (!out) {
+        cout &lt;&lt; "File not created\n";
+        return 1;
+    }
+    cout &lt;&lt; "File created\n";
+    out &lt;&lt; "Computer Science" &lt;&lt; endl;
+    out &lt;&lt; "Semester " &lt;&lt; 3 &lt;&lt; endl;
+    out.close();
+
+    out.open("notes.txt", ios::app);            // open again to append
+    out &lt;&lt; "Good luck" &lt;&lt; endl;
+    out.close();
+
+    ifstream in("notes.txt");                   // read the file
+    if (!in) {
+        cout &lt;&lt; "Cannot open the file\n";
+        return 1;
+    }
+    string line;
+    int n = 0;
+    while (getline(in, line)) cout &lt;&lt; ++n &lt;&lt; ": " &lt;&lt; line &lt;&lt; endl;
+    in.close();
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>File created
+1: Computer Science
+2: Semester 3
+3: Good luck</pre>
+<h2 id="s11">5.11 Detecting EOF</h2>
+<p>The end of a file is detected with the member function <b>eof( )</b>: <code>bool eof();</code>. It returns <b>true</b> when the end of the file <b>has been reached</b>, otherwise false.</p>
+<p><b>Be careful:</b> eof( ) becomes true only <b>after a read operation has failed</b> at the end of the file. So test it after reading and before using the value:</p>
+<pre>while (!in.eof()) {
+    in.get(ch);
+    if (!in.eof()) cout &lt;&lt; ch;      // without this test the last character is used twice
+}</pre>
+<p>A shorter way: the stream itself is false when a read operation has failed: <code>while (in.get(ch)) cout &lt;&lt; ch;</code>.</p>
+<h4>Program 5: Counting characters, words and lines</h4>
+<pre>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;cctype&gt;
+using namespace std;
+
+int main()
+{
+    ofstream out("poem.txt");
+    out &lt;&lt; "Work hard today\nEnjoy tomorrow\n";
+    out.close();
+
+    ifstream in("poem.txt");
+    if (!in) { cout &lt;&lt; "Cannot open the file\n"; return 1; }
+    int chars = 0, words = 0, lines = 0;
+    bool inWord = false;
+    char ch;
+    while (!in.eof()) {
+        in.get(ch);
+        if (in.eof()) break;                    // nothing was read
+        cout &lt;&lt; ch;
+        chars++;
+        if (ch == '\n') lines++;
+        if (isspace(ch)) inWord = false;
+        else if (!inWord) { inWord = true; words++; }
+    }
+    in.close();
+    cout &lt;&lt; chars &lt;&lt; " characters, " &lt;&lt; words &lt;&lt; " words, " &lt;&lt; lines &lt;&lt; " lines\n";
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Work hard today
+Enjoy tomorrow
+31 characters, 5 words, 2 lines</pre>
+<p><b>Binary files.</b> A block of bytes is written and read with <code>out.write((char *)&amp;ob, sizeof ob);</code> and <code>in.read((char *)&amp;ob, sizeof ob);</code>. The file is opened with ios::binary. The cast is needed, because the two functions have parameters of the type char *.</p>
+<h4>Program 6: Time in a binary file</h4>
+<p><b>Question.</b> Develop a C++ program to write and read time in/from a binary file using fstream.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+class Time {
+    int h, m, s;
+public:
+    void read() { cout &lt;&lt; "Enter hours, minutes, seconds: "; cin &gt;&gt; h &gt;&gt; m &gt;&gt; s; }
+    void show() const
+    {
+        cout &lt;&lt; setfill('0') &lt;&lt; setw(2) &lt;&lt; h &lt;&lt; ":" &lt;&lt; setw(2) &lt;&lt; m &lt;&lt; ":"
+             &lt;&lt; setw(2) &lt;&lt; s &lt;&lt; endl;
+    }
+};
+int main()
+{
+    Time a, b;
+    a.read();
+    fstream file("time.dat", ios::in | ios::out | ios::binary | ios::trunc);
+    if (!file) { cout &lt;&lt; "Cannot open the file\n"; return 1; }
+    file.write((char *)&amp;a, sizeof a);           // write the object
+    file.seekg(0);                              // back to the start
+    file.read((char *)&amp;b, sizeof b);            // read it into another object
+    if (file) { cout &lt;&lt; "Time in the file: "; b.show(); }
+    file.close();
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Enter hours, minutes, seconds: 10 45 30
+Time in the file: 10:45:30</pre>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>Writing the catch for the base class before the catch for the derived class.</li><li>Expecting a conversion: an int exception is not caught by catch (double).</li><li>Thinking that the program returns into the try block after the catch.</li><li>Writing <code>throw e;</code> instead of <code>throw;</code> to rethrow. This makes a copy of the base type.</li><li>Forgetting to check whether the file was opened.</li><li>Using eof( ) before reading. It becomes true only after a read has failed.</li><li>Expecting width( ) to stay. It is valid only for the next output.</li><li>Forgetting <code>&lt;iomanip&gt;</code> for setw and setprecision.</li><li>Opening an existing file with ofstream to add data. Use ios::app; otherwise the old data are lost.</li></ul></div>
+<h2 id="s12">5.12 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>What happens if an exception is not caught?</b> terminate( ) is called, which calls abort( ).</li><li><b>Which catch block catches everything?</b> <code>catch (...)</code>. It must be the last one.</li><li><b>Can a function throw an exception that is caught in main( )?</b> Yes, if it is called from the try block in main( ).</li><li><b>What is cerr?</b> The standard error stream. It is not buffered.</li><li><b>What is printed by <code>cout &lt;&lt; setw(5) &lt;&lt; setfill('#') &lt;&lt; 42;</code>?</b> ###42</li><li><b>What does cout.precision(3) do together with fixed?</b> Three digits after the decimal point.</li><li><b>Which class is used to only read a file?</b> ifstream.</li><li><b>Which mode keeps the old data and adds new data at the end?</b> ios::app.</li><li><b>How is a whole line read from a file?</b> <code>getline(in, str);</code></li><li><b>From which class are istream and ostream derived?</b> From ios (basic_ios).</li></ol></div>
+<h2 id="s13">Quick Revision</h2>
+<div class="bx panel"><ul><li>try (monitor), throw (raise), catch (handle). The types must match exactly.</li><li>No matching catch: terminate( ), then abort( ).</li><li>Derived class before base class; <code>catch (...)</code> last; <code>throw;</code> throws again.</li><li><code>throw(list)</code> restricts the types; today only noexcept.</li><li>Streams: cin, cout, cerr (unbuffered), clog (buffered).</li><li>Classes: streambuf (low level), ios, then istream, ostream, iostream, and the file classes.</li><li>Format: setf, unsetf, width, precision, fill; manipulators setw, setprecision, setfill.</li><li>Files: <code>&lt;fstream&gt;</code>; ifstream, ofstream, fstream; open( ), close( ), test with <code>if (!in)</code>.</li><li>Modes: in, out, app, ate, binary, trunc.</li><li>Text: <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, getline, get, put. EOF: eof( ) after reading. Binary: read, write.</li></ul></div>
+<h2 id="s14">5.13 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>What is an exception? Explain try, throw and catch with a program for division by zero.</li><li>Explain multiple catch statements and catching class types.</li><li>How are derived-class exceptions handled? Explain with a program.</li><li>Explain the exception handling options: catch all, restricting exceptions and rethrowing.</li><li>Write a C++ program that handles the array out of bounds exception.</li><li>What is a stream? Explain the predefined streams of C++.</li><li>Draw and explain the hierarchy of the C++ stream classes.</li><li>Explain formatted I/O with the ios members: flags, width, precision and fill.</li><li>What are manipulators? Explain with a program.</li><li>Explain the file classes and the modes of opening a file.</li><li>Write a C++ program to create a text file, write into it and read it.</li><li>How is the end of a file detected? Explain with a program.</li><li>Write a C++ program to write and read time in a binary file.</li></ol></div>

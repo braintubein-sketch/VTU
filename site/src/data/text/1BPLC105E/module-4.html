@@ -1,0 +1,461 @@
+<h2 id="s1">4.1 Need for User-defined Functions</h2>
+<p>A <b>function</b> is a self-contained block of code that performs a particular task. C functions are of two types:</p>
+<ul><li><b>Library functions</b>, already written and supplied with the compiler: <code>printf</code>, <code>scanf</code>, <code>sqrt</code>, <code>strlen</code>.</li><li><b>User-defined functions</b>, written by the programmer. <code>main()</code> is a special user-defined function.</li></ul>
+<p><b>Need for functions</b></p>
+<ul><li>A large program is divided into small parts. Each part can be written, tested and corrected separately (<b>modular programming</b>).</li><li>A task that is needed at many places is written only once. This reduces the length of the program.</li><li>A function can be used again in other programs.</li><li>It is easy to find and isolate a faulty function.</li></ul>
+<p><b>A multi-function program</b></p>
+<pre>#include &lt;stdio.h&gt;
+void printline(void);            /* declaration */
+
+int main()
+{
+    printline();                 /* call */
+    printf("Use of functions in C\n");
+    printline();                 /* the same function again */
+    return 0;
+}
+
+void printline(void)             /* definition */
+{
+    int i;
+    for (i = 1; i &lt;= 25; i++)
+        printf("-");
+    printf("\n");
+}</pre>
+<p><b>Output</b></p>
+<pre>-------------------------
+Use of functions in C
+-------------------------</pre>
+<figure><svg viewBox="0 0 493.3 138.3" role="img" aria-label="Flow of control between main() and printline()" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M69.6 117.2L221.4 117.2L221.4 20.1L69.6 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="130" y="32.2" font-size="8" fill="#1d1d1f" font-weight="700">main()</text><text x="94.9" y="48.4" font-size="7.2" fill="#1d1d1f">printline();</text><text x="94.9" y="68.6" font-size="7.2" fill="#1d1d1f">printf(...);</text><text x="94.9" y="90.9" font-size="7.2" fill="#1d1d1f">printline();</text><path d="M302.3 99L433.8 99L433.8 38.3L302.3 38.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="344.6" y="50.4" font-size="8" fill="#1d1d1f" font-weight="700">printline()</text><text x="343.6" y="66.6" font-size="6.8" fill="#1d1d1f">prints one line</text><text x="346.2" y="80.8" font-size="6.8" fill="#1d1d1f">of 25 dashes</text><path d="M155.6 43.3L301.3 43.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M301.3 43.3L297.6 41.8L297.6 44.9Z" fill="#1f3a5f"/><text x="251.5" y="39.3" font-size="7" fill="#1d1d1f">1 call</text><path d="M301.3 54.5L155.6 54.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M155.6 54.5L159.3 56L159.3 52.9Z" fill="#1f3a5f"/><text x="246.5" y="63.6" font-size="7" fill="#1d1d1f">2 return</text><path d="M155.6 82.8L301.3 82.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M301.3 82.8L297.6 81.2L297.6 84.3Z" fill="#1f3a5f"/><text x="251.5" y="78.7" font-size="7" fill="#1d1d1f">3 call</text><path d="M301.3 93.9L155.6 93.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M155.6 93.9L159.3 95.5L159.3 92.3Z" fill="#1f3a5f"/><text x="246.5" y="104" font-size="7" fill="#1d1d1f">4 return</text></svg><figcaption>Figure 4.1 Flow of control between main() and printline()</figcaption></figure>
+<p>Execution always begins with <code>main()</code>. When a function is called, control goes to the called function. When its closing brace or a <code>return</code> is reached, control comes back to the statement after the call. Any function can call any other function, and it may be called any number of times. The functions may be written in any order.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Library function</th><th>User-defined function</th></tr></thead><tbody><tr><td>Written by</td><td>The makers of the compiler</td><td>The programmer</td></tr><tr><td>Needs</td><td>A header file, such as <code>stdio.h</code> or <code>math.h</code></td><td>A declaration and a definition in the program</td></tr><tr><td>Name</td><td>Fixed</td><td>Chosen by the programmer</td></tr><tr><td>Examples</td><td><code>printf</code>, <code>sqrt</code>, <code>strlen</code></td><td><code>printline</code>, <code>area</code>, <code>gcd</code></td></tr></tbody></table></div>
+<h2 id="s2">4.2 Elements of a User-defined Function</h2>
+<p>Three elements are needed to use a function:</p>
+<figure><svg viewBox="0 0 493.3 113" role="img" aria-label="The three elements of a user-defined function" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M30.2 79.7L163.7 79.7L163.7 33.2L30.2 33.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="67" y="44.3" font-size="7.6" fill="#1d1d1f" font-weight="700">1. Declaration</text><text x="59.1" y="58.5" font-size="7.2" fill="#1d1d1f">int mul(int m, int n);</text><text x="73.3" y="72.7" font-size="6.8" fill="#1d1d1f" font-style="italic">before main()</text><path d="M179.9 79.7L313.4 79.7L313.4 33.2L179.9 33.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="233.4" y="44.3" font-size="7.6" fill="#1d1d1f" font-weight="700">2. Call</text><text x="220.3" y="58.5" font-size="7.2" fill="#1d1d1f">p = mul(a, b);</text><text x="224" y="72.7" font-size="6.8" fill="#1d1d1f" font-style="italic">inside main()</text><path d="M329.6 79.7L463.1 79.7L463.1 33.2L329.6 33.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="370" y="44.3" font-size="7.6" fill="#1d1d1f" font-weight="700">3. Definition</text><text x="347.8" y="58.5" font-size="7.2" fill="#1d1d1f">int mul(int m, int n) { ... }</text><text x="375.6" y="72.7" font-size="6.8" fill="#1d1d1f" font-style="italic">after main()</text><path d="M163.7 56.5L179.9 56.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M179.9 56.5L176.2 54.9L176.2 58Z" fill="#1f3a5f"/><path d="M313.4 48.4L329.6 48.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M329.6 48.4L325.9 46.8L325.9 49.9Z" fill="#1f3a5f"/><path d="M329.6 64.6L313.4 64.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M313.4 64.6L317.1 66.1L317.1 63Z" fill="#1f3a5f"/><text x="266.7" y="26.1" font-size="6.8" fill="#1d1d1f">values of a and b go to m and n</text><text x="282.6" y="91.9" font-size="6.8" fill="#1d1d1f">result comes back to p</text></svg><figcaption>Figure 4.2 The three elements of a user-defined function</figcaption></figure>
+<p><b>1. Function definition</b></p>
+<pre>function_type function_name(parameter list)      /* function header */
+{
+    local variable declarations;                 /* function body */
+    executable statements;
+    return (expression);
+}</pre>
+<ul><li><b>Function type:</b> the type of the value returned, such as <code>int</code> or <code>float</code>. It is <code>void</code> if nothing is returned.</li><li><b>Function name:</b> any valid identifier.</li><li><b>Parameter list:</b> the variables that receive the data. The type of each one must be given. It is <code>void</code> if there are none.</li><li><b>Function body:</b> declarations, statements and <code>return</code>, inside braces.</li><li>There is <b>no semicolon</b> after the header.</li></ul>
+<p><b>2. Function call</b></p>
+<p>The function is called by its name with the list of actual values: <code>y = mul(10, 5);</code>. A call can be used in an expression, such as <code>printf("%d", mul(p, q));</code>.</p>
+<p><b>3. Function declaration (prototype)</b></p>
+<pre>function_type function_name(parameter list);
+int mul(int m, int n);</pre>
+<p>It tells the compiler the name, the return type and the types of the parameters before the function is called. It ends with a <b>semicolon</b>. It is not needed if the function is defined before it is called.</p>
+<p><b>Example</b></p>
+<pre>#include &lt;stdio.h&gt;
+int mul(int m, int n);           /* 1. declaration */
+
+int main()
+{
+    int a, b, p;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &amp;a, &amp;b);
+    p = mul(a, b);               /* 2. call: a, b are actual parameters */
+    printf("Product = %d\n", p);
+    return 0;
+}
+
+int mul(int m, int n)            /* 3. definition: m, n are formal parameters */
+{
+    int result;                  /* local variable */
+    result = m * n;
+    return result;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter two numbers: 12 5
+Product = 60</pre>
+<h3>4.2.1 Rules for functions</h3>
+<ul><li>The declaration, the call and the definition must agree in the name, the number of parameters, their order and their types.</li><li>The names of the parameters may be left out of the declaration: <code>int mul(int, int);</code>.</li><li>A function cannot be defined inside another function.</li><li>The variables declared inside a function are <b>local</b>. They are created when the function is called and lost when it ends. Two functions can use the same variable name without any problem.</li><li>Declarations are usually written above <code>main()</code>, so that every function can use them (<b>global prototypes</b>).</li></ul>
+<div class="bx tip"><p class="bt">Example 1 (Area and circumference of a circle with two functions)</p><pre>#include &lt;stdio.h&gt;
+#define PI 3.14159
+float area(float r);
+float circum(float r);
+
+int main()
+{
+    float r;
+    printf("Enter the radius: ");
+    scanf("%f", &amp;r);
+    printf("Area          = %.2f\n", area(r));
+    printf("Circumference = %.2f\n", circum(r));
+    return 0;
+}
+
+float area(float r)
+{
+    return PI * r * r;
+}
+
+float circum(float r)
+{
+    return 2 * PI * r;
+}</pre><p><b>Output</b></p><pre>Enter the radius: 7
+Area          = 153.94
+Circumference = 43.98</pre><p>The name r is used in all the three functions, but these are three different variables.</p></div>
+<h2 id="s3">4.3 Return Values, Actual and Formal Parameters</h2>
+<p><b>The return statement</b></p>
+<p>A function may or may not send back a value to the calling function. If it does, it uses the <code>return</code> statement:</p>
+<ul><li><code>return;</code> sends no value. Control goes back to the calling function.</li><li><code>return (expression);</code> sends the value of the expression.</li></ul>
+<p>A function can return <b>only one value per call</b>. When a return is executed, the rest of the function is skipped. There may be more than one return in a function:</p>
+<pre>if (x &gt;= 0)
+    return x;
+else
+    return -x;</pre>
+<p>The value is changed into the type given in the header. In a function of type <code>int</code>, <code>return 7.8;</code> sends back 7.</p>
+<p><b>Actual and formal parameters</b></p>
+<div class="tw"><table><thead><tr><th>Actual parameters</th><th>Formal parameters</th></tr></thead><tbody><tr><td>Written in the function <b>call</b></td><td>Written in the function <b>definition</b></td></tr><tr><td>Belong to the calling function</td><td>Local to the called function</td></tr><tr><td>May be constants, variables or expressions</td><td>Must be variables</td></tr><tr><td>Example: <code>mul(a, 5)</code></td><td>Example: <code>int mul(int m, int n)</code></td></tr></tbody></table></div>
+<p>They must agree in number, order and type. Their names may be the same or different.</p>
+<p><b>Call by value</b></p>
+<p>The <b>values</b> of the actual parameters are copied into the formal parameters. The function works on the copies. So a change made inside the function does <b>not</b> change the actual parameters.</p>
+<pre>#include &lt;stdio.h&gt;
+void change(int x);
+
+int main()
+{
+    int a = 10;
+    change(a);
+    printf("In main:   a = %d\n", a);
+    return 0;
+}
+
+void change(int x)
+{
+    x = x + 5;                   /* only the copy is changed */
+    printf("In change: x = %d\n", x);
+}</pre>
+<p><b>Output</b></p>
+<pre>In change: x = 15
+In main:   a = 10</pre>
+<figure><svg viewBox="0 0 493.3 118" role="img" aria-label="Call by value: the function gets only a copy" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M49.4 96.9L201.1 96.9L201.1 20.1L49.4 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="110.2" y="34.8" font-size="7.8" fill="#1d1d1f" font-weight="700">main()</text><path d="M92.9 70.6L157.6 70.6L157.6 50.4L92.9 50.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="120.2" y="63.5" font-size="8" fill="#1d1d1f">10</text><text x="81.7" y="65.7" font-size="7.6" fill="#1d1d1f" font-weight="700">a</text><text x="91" y="87.4" font-size="6.8" fill="#1d1d1f">still 10 after the call</text><path d="M292.2 96.9L443.9 96.9L443.9 20.1L292.2 20.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="348" y="34.8" font-size="7.8" fill="#1d1d1f" font-weight="700">change()</text><path d="M335.6 70.6L400.4 70.6L400.4 50.4L335.6 50.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="362.9" y="63.5" font-size="8" fill="#1d1d1f">10</text><text x="324.5" y="65.7" font-size="7.6" fill="#1d1d1f" font-weight="700">x</text><text x="317.7" y="87.4" font-size="6.8" fill="#1d1d1f">x = x + 5 makes the copy 15</text><path d="M157.6 60.5L316.4 60.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M316.4 60.5L312.7 59L312.7 62.1Z" fill="#1f3a5f"/><text x="218.6" y="56.1" font-size="7" fill="#1d1d1f">value is copied</text></svg><figcaption>Figure 4.3 Call by value: the function gets only a copy</figcaption></figure>
+<div class="bx tip"><p class="bt">Example 2 (A function with more than one return)</p><pre>#include &lt;stdio.h&gt;
+int larger(int a, int b);
+int cut(float x);
+
+int main()
+{
+    printf("%d\n", larger(18, 25));
+    printf("%d\n", larger(larger(7, 31), 12));
+    printf("%d\n", cut(9.87));
+    return 0;
+}
+
+int larger(int a, int b)
+{
+    if (a &gt; b)
+        return a;
+    return b;                   /* reached only when a &gt; b is false */
+}
+
+int cut(float x)
+{
+    return x;                   /* changed into int: the fraction is lost */
+}</pre><p><b>Output</b></p><pre>25
+31
+9</pre><p>In the second line, the inner call gives 31, and then <code>larger(31, 12)</code> gives 31.</p></div>
+<h3>4.3.1 Ways of calling a function</h3>
+<div class="tw"><table><thead><tr><th>Call</th><th>How the value is used</th></tr></thead><tbody><tr><td><code>p = mul(10, 5);</code></td><td>Stored in a variable</td></tr><tr><td><code>printf("%d", mul(a, b));</code></td><td>Given to another function</td></tr><tr><td><code>if (mul(a, b) &gt; 100)</code></td><td>Used in a condition</td></tr><tr><td><code>y = mul(a, b) + 20;</code></td><td>Used in an expression</td></tr><tr><td><code>printline();</code></td><td>A void function: the call is a statement by itself</td></tr></tbody></table></div>
+<p><code>mul(a, b) = 15;</code> is wrong, because a function call cannot be on the left of an assignment. <code>y = printline();</code> is also wrong, because a void function returns nothing.</p>
+<h2 id="s4">4.4 Functions with No Return Value</h2>
+<p>Depending on whether data are passed and whether a value is returned, functions are of these categories:</p>
+<figure><svg viewBox="0 0 493.3 146.3" role="img" aria-label="Categories of functions" font-family="Verdana,DejaVu Sans,sans-serif"><text x="64.1" y="26.1" font-size="7.4" fill="#1d1d1f" font-weight="700">1. No arguments, no return value</text><path d="M35.2 62.6L98 62.6L98 34.2L35.2 34.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="55.1" y="46.7" font-size="7.2" fill="#1d1d1f">calling</text><text x="52" y="55.4" font-size="7.2" fill="#1d1d1f">function</text><path d="M168.8 62.6L231.5 62.6L231.5 34.2L168.8 34.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="189.7" y="46.7" font-size="7.2" fill="#1d1d1f">called</text><text x="185.5" y="55.4" font-size="7.2" fill="#1d1d1f">function</text><path d="M98 42.3L168.8 42.3" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="120.8" y="39.3" font-size="6.6" fill="#1d1d1f">no data</text><path d="M98 54.5L168.8 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="118.7" y="62" font-size="6.6" fill="#1d1d1f">no result</text><text x="298.2" y="26.1" font-size="7.4" fill="#1d1d1f" font-weight="700">2. Arguments, no return value</text><path d="M262.8 62.6L325.5 62.6L325.5 34.2L262.8 34.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="282.7" y="46.7" font-size="7.2" fill="#1d1d1f">calling</text><text x="279.6" y="55.4" font-size="7.2" fill="#1d1d1f">function</text><path d="M396.3 62.6L459 62.6L459 34.2L396.3 34.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="417.3" y="46.7" font-size="7.2" fill="#1d1d1f">called</text><text x="413.1" y="55.4" font-size="7.2" fill="#1d1d1f">function</text><path d="M325.5 42.3L396.3 42.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M396.3 42.3L392.7 40.8L392.7 43.9Z" fill="#1f3a5f"/><text x="353.6" y="39.3" font-size="6.6" fill="#1d1d1f">data</text><path d="M325.5 54.5L396.3 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="346.3" y="62" font-size="6.6" fill="#1d1d1f">no result</text><text x="64.2" y="88.8" font-size="7.4" fill="#1d1d1f" font-weight="700">3. Arguments with a return value</text><path d="M35.2 125.3L98 125.3L98 96.9L35.2 96.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="55.1" y="109.4" font-size="7.2" fill="#1d1d1f">calling</text><text x="52" y="118.1" font-size="7.2" fill="#1d1d1f">function</text><path d="M168.8 125.3L231.5 125.3L231.5 96.9L168.8 96.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="189.7" y="109.4" font-size="7.2" fill="#1d1d1f">called</text><text x="185.5" y="118.1" font-size="7.2" fill="#1d1d1f">function</text><path d="M98 105L168.8 105" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M168.8 105L165.1 103.5L165.1 106.6Z" fill="#1f3a5f"/><text x="126" y="102" font-size="6.6" fill="#1d1d1f">data</text><path d="M168.8 117.2L98 117.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M98 117.2L101.6 118.7L101.6 115.6Z" fill="#1f3a5f"/><text x="124" y="124.8" font-size="6.6" fill="#1d1d1f">result</text><text x="286.2" y="88.8" font-size="7.4" fill="#1d1d1f" font-weight="700">4. No arguments, but a return value</text><path d="M262.8 125.3L325.5 125.3L325.5 96.9L262.8 96.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="282.7" y="109.4" font-size="7.2" fill="#1d1d1f">calling</text><text x="279.6" y="118.1" font-size="7.2" fill="#1d1d1f">function</text><path d="M396.3 125.3L459 125.3L459 96.9L396.3 96.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="417.3" y="109.4" font-size="7.2" fill="#1d1d1f">called</text><text x="413.1" y="118.1" font-size="7.2" fill="#1d1d1f">function</text><path d="M325.5 105L396.3 105" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="348.4" y="102" font-size="6.6" fill="#1d1d1f">no data</text><path d="M396.3 117.2L325.5 117.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M325.5 117.2L329.2 118.7L329.2 115.6Z" fill="#1f3a5f"/><text x="351.5" y="124.8" font-size="6.6" fill="#1d1d1f">result</text></svg><figcaption>Figure 4.4 Categories of functions</figcaption></figure>
+<p><b>1. No arguments and no return value</b></p>
+<p>The called function gets no data from the calling function, and the calling function gets nothing back. There is only a transfer of control. The function reads its own data and prints its own result.</p>
+<pre>#include &lt;stdio.h&gt;
+void interest(void);
+
+int main()
+{
+    interest();                          /* no data is passed */
+    return 0;
+}
+
+void interest(void)
+{
+    float p, t, r;
+    printf("Enter principal, time and rate: ");
+    scanf("%f %f %f", &amp;p, &amp;t, &amp;r);
+    printf("Simple interest = %.2f\n", p * t * r / 100);
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter principal, time and rate: 5000 3 10
+Simple interest = 1500.00</pre>
+<p><b>2. Arguments but no return value</b></p>
+<p>The calling function reads the data, checks it and sends it to the called function. The called function finds the result and prints it. Data goes in <b>one direction</b> only.</p>
+<pre>#include &lt;stdio.h&gt;
+void interest(float p, float t, float r);
+
+int main()
+{
+    float p, t, r;
+    printf("Enter principal, time and rate: ");
+    scanf("%f %f %f", &amp;p, &amp;t, &amp;r);
+    interest(p, t, r);                   /* data is passed */
+    return 0;
+}
+
+void interest(float p, float t, float r)
+{
+    printf("Simple interest = %.2f\n", p * t * r / 100);
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter principal, time and rate: 5000 3 10
+Simple interest = 1500.00</pre>
+<p>Check: 5000 × 3 × 10/100 = <b>1500</b>.</p>
+<div class="bx tip"><p class="bt">Example 3 (A void function that prints a pattern)</p><pre>#include &lt;stdio.h&gt;
+void row(int n, char ch);
+
+int main()
+{
+    int i;
+    for (i = 1; i &lt;= 4; i++)
+        row(i, '*');
+    row(4, '=');
+    return 0;
+}
+
+void row(int n, char ch)            /* prints ch n times */
+{
+    int i;
+    for (i = 1; i &lt;= n; i++)
+        printf("%c ", ch);
+    printf("\n");
+}</pre><p><b>Output</b></p><pre>*
+* *
+* * *
+* * * *
+= = = =</pre><p>The variable i of <code>main()</code> and the variable i of <code>row()</code> are different, so the loop in main is not disturbed.</p></div>
+<h2 id="s5">4.5 Functions that Return a Value</h2>
+<p><b>1. Arguments with a return value</b></p>
+<p>There is <b>two-way</b> communication. The calling function sends the data, and the called function sends the result back. The function neither reads nor prints anything, so it can be used in any program. This is the most useful category.</p>
+<p><b>Program: factorial and nCr</b></p>
+<p>nCr = n!/(r!(n − r)!)</p>
+<pre>#include &lt;stdio.h&gt;
+long fact(int n);
+
+int main()
+{
+    int n, r;
+    printf("Enter n and r: ");
+    scanf("%d %d", &amp;n, &amp;r);
+    printf("%dC%d = %ld\n", n, r, fact(n) / (fact(r) * fact(n - r)));
+    return 0;
+}
+
+long fact(int n)
+{
+    long f = 1;
+    int i;
+    for (i = 2; i &lt;= n; i++)
+        f = f * i;
+    return f;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter n and r: 6 2
+6C2 = 15</pre>
+<p>Check: 6!/(2! × 4!) = 720/(2 × 24) = <b>15</b>. The function is called three times.</p>
+<p><b>2. No arguments but a return value</b></p>
+<p>The function gets no data from the calling function, but it sends a value back. The library function <code>getchar()</code> is of this type.</p>
+<pre>#include &lt;stdio.h&gt;
+int get_number(void);
+
+int main()
+{
+    int m = get_number();
+    printf("Square = %d\n", m * m);
+    return 0;
+}
+
+int get_number(void)             /* reads until the number is positive */
+{
+    int n;
+    do
+    {
+        printf("Enter a positive number: ");
+        scanf("%d", &amp;n);
+    } while (n &lt;= 0);
+    return n;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter a positive number: -4
+Enter a positive number: 8
+Square = 64</pre>
+<div class="bx tip"><p class="bt">Example 4 (Prime numbers in a range)</p><p>The function answers one question only: is n a prime number? It returns 1 for yes and 0 for no.</p><pre>#include &lt;stdio.h&gt;
+int is_prime(int n);
+
+int main()
+{
+    int a, b, i, count = 0;
+    printf("Enter the two limits: ");
+    scanf("%d %d", &amp;a, &amp;b);
+    for (i = a; i &lt;= b; i++)
+        if (is_prime(i))
+        {
+            printf("%d ", i);
+            count++;
+        }
+    printf("\nCount = %d\n", count);
+    return 0;
+}
+
+int is_prime(int n)
+{
+    int i;
+    if (n &lt; 2)
+        return 0;
+    for (i = 2; i * i &lt;= n; i++)
+        if (n % i == 0)
+            return 0;               /* a divisor is found */
+    return 1;
+}</pre><p><b>Output</b></p><pre>Enter the two limits: 10 40
+11 13 17 19 23 29 31 37
+Count = 8</pre></div>
+<div class="bx tip"><p class="bt">Example 5 (Power of a number)</p><pre>#include &lt;stdio.h&gt;
+double power(float x, int n);
+
+int main()
+{
+    float x;
+    int n;
+    printf("Enter x and n: ");
+    scanf("%f %d", &amp;x, &amp;n);
+    printf("%.2f to the power %d = %.4f\n", x, n, power(x, n));
+    printf("%.2f to the power %d = %.4f\n", x, -2, power(x, -2));
+    return 0;
+}
+
+double power(float x, int n)
+{
+    double p = 1;
+    int i, k = n &lt; 0 ? -n : n;
+    for (i = 1; i &lt;= k; i++)
+        p = p * x;
+    return n &lt; 0 ? 1 / p : p;       /* x to the power -n is 1 / (x to the power n) */
+}</pre><p><b>Output</b></p><pre>Enter x and n: 2 10
+2.00 to the power 10 = 1024.0000
+2.00 to the power -2 = 0.2500</pre><p>Check: 2<sup>10</sup> = <b>1024</b> and 2<sup>−2</sup> = 1/4 = <b>0.25</b>.</p></div>
+<h2 id="s6">4.6 Nesting of Functions</h2>
+<p>C allows a function to call another function, which may call a third one, and so on. This is called <b>nesting of functions</b>. The language sets no fixed limit to the depth. When a function ends, control goes back to the function that called it, not directly to <code>main()</code>.</p>
+<p>(One function <b>cannot be defined</b> inside another function in standard C. Only the calls are nested.)</p>
+<figure><svg viewBox="0 0 493.3 77.6" role="img" aria-label="Nested function calls" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M34.2 55.5L115.1 55.5L115.1 21.1L34.2 21.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="59.2" y="41.2" font-size="8" fill="#1d1d1f" font-weight="700">main()</text><path d="M206.2 55.5L287.1 55.5L287.1 21.1L206.2 21.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="231.7" y="41.2" font-size="8" fill="#1d1d1f" font-weight="700">ratio()</text><path d="M378.1 55.5L459 55.5L459 21.1L378.1 21.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="391.5" y="41.2" font-size="8" fill="#1d1d1f" font-weight="700">difference()</text><path d="M115.1 30.2L206.2 30.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M206.2 30.2L202.5 28.6L202.5 31.7Z" fill="#1f3a5f"/><text x="135.5" y="26.1" font-size="7" fill="#1d1d1f">ratio(20, 9, 5)</text><path d="M206.2 46.4L115.1 46.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M115.1 46.4L118.8 47.9L118.8 44.8Z" fill="#1f3a5f"/><text x="138.8" y="56.5" font-size="7" fill="#1d1d1f">returns 5.00</text><path d="M287.1 30.2L378.1 30.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M378.1 30.2L374.4 28.6L374.4 31.7Z" fill="#1f3a5f"/><text x="305.1" y="26.1" font-size="7" fill="#1d1d1f">difference(9, 5)</text><path d="M378.1 46.4L287.1 46.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M287.1 46.4L290.8 47.9L290.8 44.8Z" fill="#1f3a5f"/><text x="316.5" y="56.5" font-size="7" fill="#1d1d1f">returns 1</text></svg><figcaption>Figure 4.5 Nested function calls</figcaption></figure>
+<p><b>Program</b></p>
+<p>The function <code>ratio</code> finds a/(b − c). Before dividing, it calls the function <code>difference</code> to make sure that b − c is not zero.</p>
+<pre>#include &lt;stdio.h&gt;
+float ratio(int x, int y, int z);
+int difference(int p, int q);
+
+int main()
+{
+    int a, b, c;
+    printf("Enter a, b and c: ");
+    scanf("%d %d %d", &amp;a, &amp;b, &amp;c);
+    printf("Ratio = %.2f\n", ratio(a, b, c));      /* main calls ratio */
+    return 0;
+}
+
+float ratio(int x, int y, int z)
+{
+    if (difference(y, z))                          /* ratio calls difference */
+        return (float)x / (y - z);
+    else
+        return 0.0;
+}
+
+int difference(int p, int q)
+{
+    if (p != q)
+        return 1;                                  /* true: not equal */
+    else
+        return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter a, b and c: 20 9 5
+Ratio = 5.00</pre>
+<p><b>Working:</b> main calls ratio(20, 9, 5). Then ratio calls difference(9, 5), which returns 1. So ratio finds 20/(9 − 5) = 20/4 and returns <b>5.00</b> to main.</p>
+<p><b>Nested calls in one expression:</b> <code>p = mul(mul(5, 2), 6);</code> is also allowed. The inner call is made first and gives 10. The outer call then gives 60.</p>
+<div class="bx tip"><p class="bt">Example 6 (Strong number with nested functions)</p><p>A number is a strong number if the sum of the factorials of its digits is equal to the number.</p><pre>#include &lt;stdio.h&gt;
+int fact(int n);
+int digit_sum(int n);
+
+int main()
+{
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+    if (digit_sum(n) == n)
+        printf("%d is a strong number\n", n);
+    else
+        printf("%d is not a strong number\n", n);
+    return 0;
+}
+
+int digit_sum(int n)                /* sum of the factorials of the digits */
+{
+    int s = 0;
+    for ( ; n &gt; 0; n = n / 10)
+        s = s + fact(n % 10);       /* calls the function fact */
+    return s;
+}
+
+int fact(int n)
+{
+    int i, f = 1;
+    for (i = 2; i &lt;= n; i++)
+        f = f * i;
+    return f;
+}</pre><p><b>Output</b></p><pre>Enter a number: 145
+145 is a strong number</pre><p>Check: 1! + 4! + 5! = 1 + 24 + 120 = <b>145</b>.</p></div>
+<h2 id="s7">4.7 A Modular Program: GCD and LCM</h2>
+<p><b>Lab program 9: GCD and LCM of two numbers</b></p>
+<ul><li>The <b>GCD</b> (greatest common divisor) is the largest number that divides both numbers.</li><li>The <b>LCM</b> (least common multiple) is the smallest number that both numbers divide.</li><li>They are related by <b>GCD × LCM = m × n</b>.</li></ul>
+<p><b>Euclid's method:</b> divide m by n and find the remainder r. Then replace m by n and n by r. Repeat until the remainder is zero. The last divisor is the GCD.</p>
+<pre>#include &lt;stdio.h&gt;
+int gcd(int m, int n);
+int lcm(int m, int n);
+
+int main()
+{
+    int m, n;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &amp;m, &amp;n);
+    printf("GCD = %d\n", gcd(m, n));
+    printf("LCM = %d\n", lcm(m, n));
+    return 0;
+}
+
+int gcd(int m, int n)
+{
+    int r;
+    while (n != 0)
+    {
+        r = m % n;
+        m = n;
+        n = r;
+    }
+    return m;
+}
+
+int lcm(int m, int n)
+{
+    return m / gcd(m, n) * n;            /* a function calls another function */
+}</pre>
+<p><b>Output</b></p>
+<pre>Enter two numbers: 48 36
+GCD = 12
+LCM = 144</pre>
+<p><b>Trace of gcd(48, 36)</b></p>
+<div class="tw"><table><thead><tr><th>Step</th><th>m</th><th>n</th><th>r = m % n</th></tr></thead><tbody><tr><td>1</td><td>48</td><td>36</td><td>12</td></tr><tr><td>2</td><td>36</td><td>12</td><td>0</td></tr><tr><td>3</td><td>12</td><td>0</td><td>Loop ends</td></tr></tbody></table></div>
+<p>GCD = <b>12</b> and LCM = 48/12 × 36 = <b>144</b>. Check: 12 × 144 = 1728 = 48 × 36.</p>
+<p>The program is <b>modular</b>: each task has its own function, and <code>lcm</code> uses <code>gcd</code> instead of repeating its code. Dividing before multiplying keeps the value small and avoids overflow.</p>
+<figure><svg viewBox="0 0 493.3 79.6" role="img" aria-label="The function lcm calls the function gcd" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M34.2 54.9L115.1 54.9L115.1 20.5L34.2 20.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="59.2" y="40.6" font-size="8" fill="#1d1d1f" font-weight="700">main()</text><path d="M206.2 54.9L287.1 54.9L287.1 20.5L206.2 20.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="234.3" y="40.6" font-size="8" fill="#1d1d1f" font-weight="700">lcm()</text><path d="M378.1 54.9L459 54.9L459 20.5L378.1 20.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="406.3" y="40.6" font-size="8" fill="#1d1d1f" font-weight="700">gcd()</text><path d="M115.1 29.6L206.2 29.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M206.2 29.6L202.5 28L202.5 31.1Z" fill="#1f3a5f"/><text x="139.9" y="26.1" font-size="7" fill="#1d1d1f">lcm(48, 36)</text><path d="M206.2 45.8L115.1 45.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M115.1 45.8L118.8 47.3L118.8 44.2Z" fill="#1f3a5f"/><text x="140.1" y="58.5" font-size="7" fill="#1d1d1f">returns 144</text><path d="M287.1 29.6L378.1 29.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M378.1 29.6L374.4 28L374.4 31.1Z" fill="#1f3a5f"/><text x="311.8" y="26.1" font-size="7" fill="#1d1d1f">gcd(48, 36)</text><path d="M378.1 45.8L287.1 45.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M287.1 45.8L290.8 47.3L290.8 44.2Z" fill="#1f3a5f"/><text x="314.2" y="58.5" font-size="7" fill="#1d1d1f">returns 12</text></svg><figcaption>Figure 4.6 The function lcm calls the function gcd</figcaption></figure>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>Writing a semicolon after the header in the function definition.</li><li>Leaving out the semicolon at the end of the declaration.</li><li>Leaving out the type of a parameter: <code>int mul(int m, n)</code> is wrong.</li><li>Passing the parameters in the wrong order, or passing too few.</li><li>Expecting a called function to change the variables of <code>main()</code>. Only copies are passed.</li><li>Declaring a formal parameter again as a local variable.</li><li>Using the value of a void function.</li><li>Forgetting to return a value in a function that is not void.</li></ul></div>
+<h2 id="s8">4.8 Practice (with answers)</h2>
+<div class="bx panel"><ol><li>A function has the header <code>int f(float x)</code> and ends with <code>return x / 2;</code>. What does <code>f(7)</code> return? (<b>3</b>)</li><li>What does <code>mul(mul(2, 3), mul(1, 4))</code> give if <code>mul</code> returns the product? (<b>24</b>)</li><li>Find the GCD and the LCM of 54 and 24. (<b>6 and 216</b>)</li><li>Find the number of times the loop of <code>gcd(54, 24)</code> runs. (<b>2</b>)</li><li>How many times is <code>fact</code> called to find nCr with the formula? (<b>3</b>)</li><li>Write the prototype of a function <code>avg</code> that gets two integers and returns a real number. (<b><code>float avg(int a, int b);</code></b>)</li><li>Is 123 a strong number? (<b>No: 1 + 2 + 6 = 9</b>)</li></ol></div>
+<h2 id="s9">Quick Revision</h2>
+<div class="bx panel"><ul><li><b>Function:</b> a block of code with a name that does one task.</li><li><b>Elements:</b> declaration (with a semicolon), call, definition (no semicolon after the header).</li><li><b>Actual parameters</b> are in the call; <b>formal parameters</b> are in the definition.</li><li><b>Call by value:</b> copies are passed, so the originals do not change.</li><li><b>return</b> sends back one value and ends the function.</li><li><b>Categories:</b> no arguments and no value; arguments but no value; arguments and a value; no arguments but a value.</li><li><b>Nesting:</b> a function calls another function. A function cannot be defined inside another function.</li><li><b>GCD × LCM</b> = product of the two numbers.</li></ul></div>
+<h2 id="s10">4.9 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>What is a user-defined function? Explain the need for user-defined functions.</li><li>Explain a multi-function program with the flow of control.</li><li>Explain the elements of a user-defined function with an example.</li><li>Explain the general form of a function definition.</li><li>Explain the return statement and the types of return values.</li><li>Differentiate between actual and formal parameters.</li><li>What is call by value? Explain with a program.</li><li>Explain functions with no arguments and no return values with a program.</li><li>Explain functions with arguments but no return values with a program.</li><li>Explain functions with arguments and return values with a program.</li><li>What is nesting of functions? Explain with a program.</li><li>Write a modular C program to find the GCD and the LCM of two numbers.</li></ol></div>

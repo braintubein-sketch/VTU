@@ -1,0 +1,462 @@
+<h2 id="s1">3.1 Operator Overloading</h2>
+<p><b>Operator overloading</b> gives an operator a special meaning for the objects of a class. For example, <code>a + b</code> can add two complex numbers, two matrices or two strings. It lets new classes work like the built-in types, so expressions are short and easy to read. The operator keeps its original meaning for all other types.</p>
+<p>Operators are overloaded with <b>operator functions</b>. An operator function is either a <b>member</b> of the class or a <b>friend</b> of it.</p>
+<h2 id="s2">3.2 Creating a Member Operator Function</h2>
+<pre>ret-type class-name::operator#(arg-list)
+{
+    // operations
+}</pre>
+<p><code>#</code> stands for the operator, for example <code>operator+</code>. Often the function returns an object of its class.</p>
+<div class="tw"><table><thead><tr><th>Operator</th><th>Member function: parameters</th><th>Left operand</th><th>Right operand</th></tr></thead><tbody><tr><td>Binary (+, −, =, ...)</td><td><b>One</b></td><td>The object that calls the function (this)</td><td>The parameter</td></tr><tr><td>Unary (++, −, !, ...)</td><td><b>None</b></td><td>The operand is the calling object (this)</td><td>-</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 112" role="img" aria-label="How a member operator function is called" font-family="Verdana,DejaVu Sans,sans-serif"><text x="56.2" y="36.9" font-size="9" fill="#1d1d1f" font-weight="700">c = a + b;</text><path d="M119.2 32.2L165.7 32.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M165.7 32.2L162 30.6L162 33.8Z" fill="#1f3a5f"/><text x="188.7" y="36.9" font-size="9" fill="#1d1d1f" font-weight="700">c = a.operator+(b);</text><path d="M313.4 32.2L347.8 32.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M347.8 32.2L344.1 30.6L344.1 33.8Z" fill="#1f3a5f"/><path d="M349.8 44.3L463.1 44.3L463.1 20.1L349.8 20.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="367.7" y="34.7" font-size="7" fill="#1d1d1f">return loc(x + r.x, ...)</text><path d="M212.2 42.3L175.8 70.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M175.8 70.6L179.7 69.6L177.8 67.2Z" fill="#1f3a5f"/><path d="M268.9 42.3L309.3 70.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M309.3 70.6L307.2 67.3L305.4 69.8Z" fill="#1f3a5f"/><path d="M99 90.9L212.2 90.9L212.2 70.6L99 70.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="113.9" y="83.3" font-size="7" fill="#1d1d1f">a: calls, this points to it</text><path d="M262.8 90.9L376.1 90.9L376.1 70.6L262.8 70.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="286.5" y="83.3" font-size="7" fill="#1d1d1f">b: the parameter r</text></svg><figcaption>Figure 3.1 How a member operator function is called</figcaption></figure>
+<h4>Program 1: Overloading +, −, = and ++ with member functions</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class loc {
+    int x, y;
+public:
+    loc(int a = 0, int b = 0) { x = a; y = b; }
+    void show() const { cout &lt;&lt; "(" &lt;&lt; x &lt;&lt; ", " &lt;&lt; y &lt;&lt; ")\n"; }
+    loc operator+(const loc &amp;r) const { return loc(x + r.x, y + r.y); }
+    loc operator-(const loc &amp;r) const { return loc(x - r.x, y - r.y); }
+    loc &amp;operator=(const loc &amp;r) { x = r.x; y = r.y; return *this; }
+    loc &amp;operator++() { x++; y++; return *this; }               // prefix
+    loc operator++(int) { loc t(*this); x++; y++; return t; }   // postfix
+    loc(const loc &amp;o) { x = o.x; y = o.y; }
+};
+int main()
+{
+    loc a(10, 20), b(5, 30), c, d;
+    c = a + b;              c.show();       // a.operator+(b)
+    c = a - b;              c.show();       // the order is important
+    d = c = b;              d.show();       // works, because = returns *this
+    ++a;                    a.show();
+    d = a++;                d.show();  a.show();
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>(15, 50)
+(5, -10)
+(5, 30)
+(11, 21)
+(11, 21)
+(12, 22)</pre>
+<ul><li>The left operand <b>generates the call</b>: <code>a + b</code> means <code>a.operator+(b)</code>.</li><li>The operator + does not change its operands. It creates a new (temporary) object and returns it. So <code>(a + b).show()</code> and <code>a + b + c</code> are possible.</li><li>The operator = returns <code>*this</code>, so that <code>a = b = c;</code> works.</li></ul>
+<p><b>Prefix and postfix forms of ++ and −−</b></p>
+<pre>type operator++() { ... }           // prefix:  ++ob
+type operator++(int x) { ... }      // postfix: ob++  (the int is a dummy, it gets 0)</pre>
+<p><b>Shorthand operators</b> (+=, −= ...) combine the operation with an assignment: <code>loc &amp;operator+=(const loc &amp;r) { x += r.x; y += r.y; return *this; }</code>.</p>
+<h4>Program 2: Overloading the unary minus</h4>
+<p><b>Question.</b> Develop a C++ program using operator overloading for overloading the unary minus operator.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Vec {
+    int x, y, z;
+public:
+    void read() { cin &gt;&gt; x &gt;&gt; y &gt;&gt; z; }
+    void show() const { cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; " " &lt;&lt; z &lt;&lt; endl; }
+    Vec operator-() const                   // unary: no parameter
+    {
+        Vec t;
+        t.x = -x; t.y = -y; t.z = -z;
+        return t;
+    }
+};
+int main()
+{
+    Vec a, b;
+    cout &lt;&lt; "Enter x, y and z: ";
+    a.read();
+    b = -a;                                 // a.operator-()
+    cout &lt;&lt; "a  = "; a.show();
+    cout &lt;&lt; "-a = "; b.show();
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Enter x, y and z: 4 -7 12
+a  = 4 -7 12
+-a = -4 7 -12</pre>
+<h3>3.2.1 Restrictions</h3>
+<ol><li>The <b>precedence</b> of an operator cannot be changed.</li><li>The <b>number of operands</b> cannot be changed.</li><li>Operator functions cannot have default arguments (except the function call operator).</li><li>These operators <b>cannot be overloaded</b>: <code>.</code> <code>::</code> <code>.*</code> <code>?:</code> (and also sizeof and the preprocessor operators # and ##).</li><li>New operators (such as <code>**</code>) cannot be created. At least one operand must be of a class type.</li><li>Operator functions are inherited by derived classes, <b>except operator=</b>.</li></ol>
+<h2 id="s3">3.3 Operator Overloading Using a Friend Function</h2>
+<p>A friend function has <b>no this pointer</b>. So it gets all operands as parameters: <b>two for a binary</b> and <b>one for a unary</b> operator. The left operand is the first parameter.</p>
+<p><b>Operators that cannot be overloaded with a friend:</b> <code>=</code> <code>( )</code> <code>[ ]</code> <code>-&gt;</code>. They must be members.</p>
+<p><b>Friend for ++ and −−:</b> the operand must be a <b>reference parameter</b>; otherwise only a copy is increased.</p>
+<p><b>Friends add flexibility.</b> With a member function, <code>ob + 100</code> works, but <code>100 + ob</code> does not: 100 is an int and has no member functions. With two friend functions both forms work.</p>
+<h4>Program 3: Friend operators</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Complex {
+    double re, im;
+public:
+    Complex(double r = 0, double i = 0) { re = r; im = i; }
+    friend Complex operator+(const Complex &amp;a, const Complex &amp;b);
+    friend Complex operator+(const Complex &amp;a, double d);       // object + number
+    friend Complex operator+(double d, const Complex &amp;a);       // number + object
+    friend Complex &amp;operator++(Complex &amp;a);                     // reference needed
+    friend ostream &amp;operator&lt;&lt;(ostream &amp;os, const Complex &amp;a);  // inserter
+};
+Complex operator+(const Complex &amp;a, const Complex &amp;b)
+{
+    return Complex(a.re + b.re, a.im + b.im);
+}
+Complex operator+(const Complex &amp;a, double d) { return Complex(a.re + d, a.im); }
+Complex operator+(double d, const Complex &amp;a) { return Complex(a.re + d, a.im); }
+Complex &amp;operator++(Complex &amp;a) { a.re++; return a; }
+ostream &amp;operator&lt;&lt;(ostream &amp;os, const Complex &amp;a)
+{
+    return os &lt;&lt; a.re &lt;&lt; " + " &lt;&lt; a.im &lt;&lt; "i";
+}
+int main()
+{
+    Complex a(2, 3), b(1.5, 4);
+    cout &lt;&lt; a + b &lt;&lt; endl;
+    cout &lt;&lt; a + 10 &lt;&lt; endl;
+    cout &lt;&lt; 10 + a &lt;&lt; endl;
+    ++a;
+    cout &lt;&lt; a &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>3.5 + 7i
+12 + 3i
+12 + 3i
+3 + 3i</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>Member operator function</th><th>Friend operator function</th></tr></thead><tbody><tr><td>Binary operator</td><td>One parameter</td><td>Two parameters</td></tr><tr><td>Unary operator</td><td>No parameter</td><td>One parameter</td></tr><tr><td>this pointer</td><td>Yes: the left operand</td><td>No</td></tr><tr><td>Left operand</td><td>Must be an object of the class</td><td>Can also be a built-in type</td></tr><tr><td>= ( ) [ ] −&gt;</td><td>Possible (only here)</td><td>Not possible</td></tr><tr><td>Call</td><td><code>a.operator+(b)</code></td><td><code>operator+(a, b)</code></td></tr></tbody></table></div>
+<h2 id="s4">3.4 Overloading new and delete</h2>
+<p>new and delete can be overloaded to use a <b>special allocation method</b>, for example a fast allocation from a fixed array, or a disk file as virtual memory when the heap is full.</p>
+<pre>void *operator new(size_t size)
+{
+    /* Allocate memory. Throw bad_alloc on failure.
+       The constructor is called automatically. */
+    return pointer_to_memory;
+}
+void operator delete(void *p)
+{
+    /* Free the memory pointed to by p.
+       The destructor is called automatically. */
+}</pre>
+<ul><li>The type <b>size_t</b> is an unsigned integer type that can hold the largest allocation. The parameter size contains the number of bytes that are needed.</li><li>new returns a pointer to the memory, or throws <b>bad_alloc</b>.</li><li>They can be overloaded <b>globally</b> (outside any class: for all types) or <b>as members of a class</b> (only for objects of this class). If the class version exists, it is used first.</li><li>For arrays, the forms <code>operator new[]</code> and <code>operator delete[]</code> are overloaded.</li><li>The <b>nothrow</b> version <code>new(nothrow) type</code> returns a null pointer instead of an exception.</li></ul>
+<h4>Program 4: new and delete for one class</h4>
+<pre>#include &lt;iostream&gt;
+#include &lt;cstdlib&gt;
+#include &lt;new&gt;
+using namespace std;
+
+class loc {
+    int x, y;
+public:
+    loc(int a, int b) { x = a; y = b; }
+    void show() const { cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; endl; }
+    void *operator new(size_t size)
+    {
+        cout &lt;&lt; "Own new: " &lt;&lt; size &lt;&lt; " bytes\n";
+        void *p = malloc(size);
+        if (!p) throw bad_alloc();
+        return p;
+    }
+    void operator delete(void *p)
+    {
+        cout &lt;&lt; "Own delete\n";
+        free(p);
+    }
+};
+int main()
+{
+    loc *p = new loc(10, 20);               // class version
+    int *q = new int(5);                    // normal version
+    p-&gt;show();
+    cout &lt;&lt; *q &lt;&lt; endl;
+    delete p;
+    delete q;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Own new: 8 bytes
+10 20
+5
+Own delete</pre>
+<h2 id="s5">3.5 Inheritance</h2>
+<p><b>Inheritance</b> lets us create a general class with the features that are common to a set of related items. Other, more specific classes <b>inherit</b> it and add only what is special. A class that is inherited is a <b>base class</b>; the class that inherits is a <b>derived class</b>.</p>
+<pre>class derived-class-name : access base-class-name {
+    // body of the class
+};</pre>
+<figure><svg viewBox="0 0 493.3 176.7" role="img" aria-label="Types of inheritance" font-family="Verdana,DejaVu Sans,sans-serif"><text x="35.2" y="26.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Single</text><path d="M31.2 59.9L65.6 59.9L65.6 39.7L31.2 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="45.5" y="52.5" font-size="7.4" fill="#1d1d1f" font-weight="700">A</text><path d="M31.2 106.4L65.6 106.4L65.6 86.2L31.2 86.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="45.6" y="99.1" font-size="7.4" fill="#1d1d1f" font-weight="700">B</text><path d="M48.4 86.2L48.4 68" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M48.4 59.9L44.1 68L52.6 68Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="98.4" y="26.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Multilevel</text><path d="M102 59.9L136.4 59.9L136.4 39.7L102 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="116.3" y="52.5" font-size="7.4" fill="#1d1d1f" font-weight="700">A</text><path d="M102 100.4L136.4 100.4L136.4 80.2L102 80.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="116.4" y="93" font-size="7.4" fill="#1d1d1f" font-weight="700">B</text><path d="M102 140.8L136.4 140.8L136.4 120.6L102 120.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="116.5" y="133.5" font-size="7.4" fill="#1d1d1f" font-weight="700">C</text><path d="M119.2 80.2L119.2 68" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M119.2 59.9L114.9 68L123.4 68Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M119.2 120.6L119.2 108.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M119.2 100.4L114.9 108.5L123.4 108.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="182.6" y="26.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Hierarchical</text><path d="M191 59.9L225.4 59.9L225.4 39.7L191 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="205.3" y="52.5" font-size="7.4" fill="#1d1d1f" font-weight="700">A</text><path d="M161.7 106.4L190 106.4L190 86.2L161.7 86.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="173" y="99.1" font-size="7.4" fill="#1d1d1f" font-weight="700">B</text><path d="M194 106.4L222.4 106.4L222.4 86.2L194 86.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="205.5" y="99.1" font-size="7.4" fill="#1d1d1f" font-weight="700">C</text><path d="M226.4 106.4L254.7 106.4L254.7 86.2L226.4 86.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="237.5" y="99.1" font-size="7.4" fill="#1d1d1f" font-weight="700">D</text><path d="M175.8 86.2L196.4 65.7" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M202.1 59.9L193.4 62.7L199.4 68.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M208.2 86.2L208.2 68" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M208.2 59.9L204 68L212.5 68Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M240.6 86.2L220 65.7" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M214.3 59.9L217 68.6L223 62.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="302.3" y="26.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Multiple</text><path d="M281 59.9L313.4 59.9L313.4 39.7L281 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="294.3" y="52.5" font-size="7.4" fill="#1d1d1f" font-weight="700">A</text><path d="M325.5 59.9L357.9 59.9L357.9 39.7L325.5 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="338.9" y="52.5" font-size="7.4" fill="#1d1d1f" font-weight="700">B</text><path d="M302.3 106.4L336.7 106.4L336.7 86.2L302.3 86.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="316.8" y="99.1" font-size="7.4" fill="#1d1d1f" font-weight="700">C</text><path d="M313.4 86.2L303.1 67" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M299.2 59.9L299.3 69L306.8 65.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M325.5 86.2L335.8 67" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M339.7 59.9L332.1 65.1L339.6 69Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="410.5" y="26.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Hybrid</text><path d="M407.5 59.9L441.9 59.9L441.9 39.7L407.5 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="421.8" y="52.5" font-size="7.4" fill="#1d1d1f" font-weight="700">A</text><path d="M384.2 100.4L416.6 100.4L416.6 80.2L384.2 80.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="397.6" y="93" font-size="7.4" fill="#1d1d1f" font-weight="700">B</text><path d="M432.7 100.4L465.1 100.4L465.1 80.2L432.7 80.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="446.3" y="93" font-size="7.4" fill="#1d1d1f" font-weight="700">C</text><path d="M407.5 140.8L441.9 140.8L441.9 120.6L407.5 120.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="421.6" y="133.5" font-size="7.4" fill="#1d1d1f" font-weight="700">D</text><path d="M402.4 80.2L413.5 66.2" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M418.6 59.9L410.2 63.6L416.9 68.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M446.9 80.2L435.8 66.2" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M430.7 59.9L432.4 68.9L439.1 63.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M418.6 120.6L407.5 106.7" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M402.4 100.4L404.1 109.4L410.8 104Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M430.7 120.6L441.9 106.7" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M446.9 100.4L438.5 104L445.2 109.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="142.9" y="155.6" font-size="7" fill="#1d1d1f">the arrow points from the derived class to its base class</text></svg><figcaption>Figure 3.2 Types of inheritance</figcaption></figure>
+<p><b>Advantages:</b> reuse of tested code, less repetition, a clear classification, and run-time polymorphism.</p>
+<h2 id="s6">3.6 Base-Class Access Control</h2>
+<p>The <b>access specifier</b> of the base class must be public, private or protected. If it is missing, it is <b>private</b> for a class and <b>public</b> for a struct.</p>
+<div class="tw"><table><thead><tr><th>Member of the base</th><th>public inheritance</th><th>protected inheritance</th><th>private inheritance</th></tr></thead><tbody><tr><td><b>public</b></td><td>public in the derived class</td><td>protected</td><td>private</td></tr><tr><td><b>protected</b></td><td>protected</td><td>protected</td><td>private</td></tr><tr><td><b>private</b></td><td>Not accessible</td><td>Not accessible</td><td>Not accessible</td></tr></tbody></table></div>
+<p>Private members of the base always remain <b>private to the base</b>. They exist in the derived object, but only the functions of the base can use them.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class base {
+    int i, j;
+public:
+    void set(int a, int b) { i = a; j = b; }
+    void show() const { cout &lt;&lt; i &lt;&lt; " " &lt;&lt; j &lt;&lt; endl; }
+};
+class derived : public base {
+    int k;
+public:
+    derived(int x) { k = x; }
+    void showk() const { cout &lt;&lt; k &lt;&lt; endl; }
+};
+int main()
+{
+    derived ob(3);
+    ob.set(1, 2);                           // member of base
+    ob.show();                              // member of base
+    ob.showk();                             // member of derived
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>1 2
+3</pre>
+<p>If base is inherited as <b>private</b>, the calls <code>ob.set(1, 2);</code> and <code>ob.show();</code> in main( ) become <b>errors</b>, because both functions are now private members of derived.</p>
+<h2 id="s7">3.7 Inheritance and Protected Members</h2>
+<p>The keyword <b>protected</b> gives more flexibility. A protected member is like a private one for the rest of the program, but a <b>derived class can use it</b>.</p>
+<ul><li><b>Public inheritance:</b> protected members stay protected, so they can also be inherited by a further derived class.</li><li><b>Private inheritance:</b> they become private members of the derived class. A further derived class cannot use them.</li><li><b>Protected inheritance:</b> the public and the protected members of the base become protected members of the derived class.</li></ul>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class base {
+protected:
+    int i, j;                               // private, but usable by derived
+public:
+    void set(int a, int b) { i = a; j = b; }
+};
+class derived1 : public base {
+    int k;
+public:
+    void setk() { k = i * j; }              // may use i and j
+    void showk() const { cout &lt;&lt; "k = " &lt;&lt; k &lt;&lt; endl; }
+};
+class derived2 : public derived1 {
+    int m;
+public:
+    void setm() { m = i - j; }              // also legal: i and j are still protected
+    void showm() const { cout &lt;&lt; "m = " &lt;&lt; m &lt;&lt; endl; }
+};
+int main()
+{
+    derived2 ob;
+    ob.set(8, 3);
+    ob.setk(); ob.setm();
+    ob.showk(); ob.showm();
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>k = 24
+m = 5</pre>
+<h2 id="s8">3.8 Inheriting Multiple Base Classes</h2>
+<p>A derived class can inherit <b>two or more base classes</b>. They are written in a list, separated by commas, and <b>each</b> one needs its own access specifier.</p>
+<h4>Program 5: Multiple inheritance for arithmetic</h4>
+<p><b>Question.</b> Develop a C++ program to implement multiple inheritance for performing arithmetic operations of two numbers.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class First {
+protected:
+    double a;
+public:
+    void geta() { cout &lt;&lt; "First number: "; cin &gt;&gt; a; }
+};
+class Second {
+protected:
+    double b;
+public:
+    void getb() { cout &lt;&lt; "Second number: "; cin &gt;&gt; b; }
+};
+class Arithmetic : public First, public Second {
+public:
+    void calculate() const
+    {
+        cout &lt;&lt; "Sum        = " &lt;&lt; a + b &lt;&lt; endl;
+        cout &lt;&lt; "Difference = " &lt;&lt; a - b &lt;&lt; endl;
+        cout &lt;&lt; "Product    = " &lt;&lt; a * b &lt;&lt; endl;
+        if (b != 0) cout &lt;&lt; "Quotient   = " &lt;&lt; a / b &lt;&lt; endl;
+        else cout &lt;&lt; "Division by zero is not possible\n";
+    }
+};
+int main()
+{
+    Arithmetic ob;
+    ob.geta();
+    ob.getb();
+    ob.calculate();
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>First number: 24
+Second number: 6
+Sum        = 30
+Difference = 18
+Product    = 144
+Quotient   = 4</pre>
+<h2 id="s9">3.9 Constructors, Destructors and Inheritance</h2>
+<h3>3.9.1 When are they executed?</h3>
+<ul><li><b>Constructors are executed in the order of derivation:</b> first the base class, then the derived class. The base knows nothing about the derived class, so its initialization must be finished first.</li><li><b>Destructors are executed in the reverse order:</b> first the derived class, then the base class.</li><li><b>Multiple base classes:</b> constructors from <b>left to right</b> as in the inheritance list, destructors from right to left.</li></ul>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class base1 {
+public:
+    base1() { cout &lt;&lt; "Constructing base1\n"; }
+    ~base1() { cout &lt;&lt; "Destructing base1\n"; }
+};
+class base2 {
+public:
+    base2() { cout &lt;&lt; "Constructing base2\n"; }
+    ~base2() { cout &lt;&lt; "Destructing base2\n"; }
+};
+class derived : public base1, public base2 {
+public:
+    derived() { cout &lt;&lt; "Constructing derived\n"; }
+    ~derived() { cout &lt;&lt; "Destructing derived\n"; }
+};
+int main()
+{
+    derived ob;
+    cout &lt;&lt; "The object is ready\n";
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Constructing base1
+Constructing base2
+Constructing derived
+The object is ready
+Destructing derived
+Destructing base2
+Destructing base1</pre>
+<h3>3.9.2 Passing parameters to base-class constructors</h3>
+<p>If only the derived class needs arguments, it is simple. To pass arguments to the <b>base</b> constructor, an expanded form of the derived constructor is used:</p>
+<pre>derived-constructor(arg-list) : base1(arg-list), base2(arg-list), ... baseN(arg-list)
+{
+    // body of the derived constructor
+}</pre>
+<p>The derived constructor must declare all the parameters: its own and those for the base classes. Parameters for the base are only passed along; the derived class can use them too.</p>
+<h4>Program 6: alpha, beta and gamma</h4>
+<p><b>Question.</b> Develop a C++ program using constructors in derived classes to initialize alpha, beta and gamma and display the corresponding values.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Alpha {
+    int x;
+public:
+    Alpha(int i) { x = i; cout &lt;&lt; "alpha initialized\n"; }
+    void showX() const { cout &lt;&lt; "x = " &lt;&lt; x &lt;&lt; endl; }
+};
+class Beta {
+    float y;
+public:
+    Beta(float j) { y = j; cout &lt;&lt; "beta initialized\n"; }
+    void showY() const { cout &lt;&lt; "y = " &lt;&lt; y &lt;&lt; endl; }
+};
+class Gamma : public Beta, public Alpha {
+    int m, n;
+public:
+    Gamma(int a, float b, int c, int d) : Beta(b), Alpha(a)
+    {
+        m = c; n = d;
+        cout &lt;&lt; "gamma initialized\n";
+    }
+    void showMN() const { cout &lt;&lt; "m = " &lt;&lt; m &lt;&lt; ", n = " &lt;&lt; n &lt;&lt; endl; }
+};
+int main()
+{
+    Gamma g(5, 10.75f, 20, 30);
+    g.showX(); g.showY(); g.showMN();
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>beta initialized
+alpha initialized
+gamma initialized
+x = 5
+y = 10.75
+m = 20, n = 30</pre>
+<p>Beta is initialized first, because it is the first class in the inheritance list <code>: public Beta, public Alpha</code>.</p>
+<h2 id="s10">3.10 Granting Access</h2>
+<p>If a base class is inherited as <b>private</b>, all its public and protected members become private in the derived class. Sometimes some of them must get their <b>original access</b> back. There are two ways:</p>
+<ol><li>A <b>using</b> statement (preferred): <code>using base::f;</code>.</li><li>An <b>access declaration</b> in the derived class: <code>base::j;</code>. It works in old programs, but it is deprecated.</li></ol>
+<p>It can only <b>restore</b> the original access. It can never raise or lower it: a private member of the base cannot be made public.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class base {
+    int i;                                  // private in base
+public:
+    int j;
+    void seti(int x) { i = x; }
+    int geti() const { return i; }
+    void hidden() const { cout &lt;&lt; "not visible in main\n"; }
+};
+class derived : private base {
+public:
+    using base::j;                          // j is public again
+    using base::seti;                       // seti and geti too
+    using base::geti;
+};
+int main()
+{
+    derived ob;
+    ob.j = 20;
+    ob.seti(10);
+    // ob.hidden();                         // error: private in derived
+    cout &lt;&lt; ob.geti() &lt;&lt; " " &lt;&lt; ob.j &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>10 20</pre>
+<h2 id="s11">3.11 Virtual Base Classes</h2>
+<p><b>Problem.</b> A class derived3 inherits derived1 and derived2, and both inherit the same class base. Then <b>two copies</b> of base exist in each object of derived3. The access <code>ob.i</code> is <b>ambiguous</b>: which i?</p>
+<figure><svg viewBox="0 0 493.3 180.7" role="img" aria-label="A base class that is inherited twice" font-family="Verdana,DejaVu Sans,sans-serif"><text x="82.5" y="26.7" font-size="7.8" fill="#1d1d1f" font-weight="700">(a) without virtual</text><path d="M47.4 117.2L110.1 117.2L110.1 96.9L47.4 96.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="60.5" y="109.8" font-size="7.4" fill="#1d1d1f" font-weight="700">derived1</text><path d="M136.4 117.2L199.1 117.2L199.1 96.9L136.4 96.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="149.5" y="109.8" font-size="7.4" fill="#1d1d1f" font-weight="700">derived2</text><path d="M89.9 157.6L156.6 157.6L156.6 137.4L89.9 137.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="105" y="150.2" font-size="7.4" fill="#1d1d1f" font-weight="700">derived3</text><path d="M113.1 137.4L91.4 121.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M84.8 117.2L88.9 125.4L93.9 118.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M133.4 137.4L155.1 121.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M161.7 117.2L152.6 118.4L157.5 125.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M43.3 70.6L114.1 70.6L114.1 50.4L43.3 50.4Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="65" y="63.3" font-size="7.4" fill="#1d1d1f" font-weight="700">base: i</text><path d="M132.3 70.6L203.1 70.6L203.1 50.4L132.3 50.4Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="154" y="63.3" font-size="7.4" fill="#1d1d1f" font-weight="700">base: i</text><path d="M78.7 96.9L78.7 78.7" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M78.7 70.6L74.5 78.7L83 78.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M167.7 96.9L167.7 78.7" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M167.7 70.6L163.5 78.7L172 78.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="108.8" y="85.4" font-size="7" fill="#1d1d1f" font-style="italic">2 copies</text><path d="M244.6 20.1L244.6 159.7" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="326.3" y="26.7" font-size="7.8" fill="#1d1d1f" font-weight="700">(b) with virtual</text><path d="M284.1 117.2L346.8 117.2L346.8 96.9L284.1 96.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="297.2" y="109.8" font-size="7.4" fill="#1d1d1f" font-weight="700">derived1</text><path d="M373.1 117.2L435.8 117.2L435.8 96.9L373.1 96.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="386.2" y="109.8" font-size="7.4" fill="#1d1d1f" font-weight="700">derived2</text><path d="M326.5 157.6L393.3 157.6L393.3 137.4L326.5 137.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="341.7" y="150.2" font-size="7.4" fill="#1d1d1f" font-weight="700">derived3</text><path d="M349.8 137.4L328.1 121.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M321.5 117.2L325.6 125.4L330.6 118.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M370 137.4L391.8 121.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M398.4 117.2L389.3 118.4L394.2 125.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M321.5 70.6L398.4 70.6L398.4 50.4L321.5 50.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="346.2" y="63.3" font-size="7.4" fill="#1d1d1f" font-weight="700">base: i</text><path d="M319.5 96.9L343.7 75.9" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M349.8 70.6L340.9 72.8L346.5 79.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M400.4 96.9L376.1 75.9" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M370 70.6L373.4 79.1L378.9 72.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="348.3" y="89.5" font-size="7" fill="#1d1d1f" font-style="italic">1 copy</text></svg><figcaption>Figure 3.3 A base class that is inherited twice</figcaption></figure>
+<p><b>Two solutions:</b></p>
+<ol><li>The scope resolution operator: <code>ob.derived1::i = 10;</code>. Still two copies exist.</li><li>A <b>virtual base class</b>: the keyword <b>virtual</b> before the access specifier when base is inherited. Then <b>only one copy</b> of base is included in the object.</li></ol>
+<h4>Program 7: Virtual base class</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class base {
+public:
+    int i;
+};
+class derived1 : virtual public base {
+public:
+    int j;
+};
+class derived2 : virtual public base {
+public:
+    int k;
+};
+class derived3 : public derived1, public derived2 {
+public:
+    int sum;
+};
+int main()
+{
+    derived3 ob;
+    ob.i = 10;                              // not ambiguous: only one copy of i
+    ob.j = 20;
+    ob.k = 30;
+    ob.sum = ob.i + ob.j + ob.k;
+    cout &lt;&lt; ob.i &lt;&lt; " " &lt;&lt; ob.j &lt;&lt; " " &lt;&lt; ob.k &lt;&lt; " " &lt;&lt; ob.sum &lt;&lt; endl;
+    ob.derived1::i = 77;                    // the same i on both ways
+    cout &lt;&lt; "i through derived2: " &lt;&lt; ob.derived2::i &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>10 20 30 60
+i through derived2: 77</pre>
+<p>The only difference between a normal and a virtual base class appears when an object inherits the base <b>more than once</b>. If a class inherits base only once, <code>virtual</code> changes nothing for it.</p>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>Giving a binary member operator two parameters. The left operand is this.</li><li>Trying to overload <code>.</code>, <code>::</code>, <code>.*</code> or <code>?:</code>.</li><li>Overloading = with a friend function. It must be a member.</li><li>Writing a friend operator++ with a value parameter. It needs a reference.</li><li>Writing <code>class C : public A, B</code>. B is then private; each base needs its own specifier.</li><li>Saying that a derived class can use private members of the base. Only public and protected ones.</li><li>Saying that destructors run in the order of derivation. They run in the reverse order.</li><li>Writing the word virtual only in the last derived class. It must be where the base is inherited by derived1 and derived2.</li></ul></div>
+<h2 id="s12">3.12 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>How many parameters has a friend function for a binary operator?</b> Two.</li><li><b>How does the compiler distinguish ++a and a++?</b> The postfix form has an int parameter that is not used.</li><li><b>Why does operator= return *this?</b> So that <code>a = b = c;</code> is possible.</li><li><b>Which operator function makes <code>5 + ob</code> possible?</b> A friend function with the parameters (int, class).</li><li><b>What is the default access of a base class?</b> private for a class, public for a struct.</li><li><b>A protected member is inherited as public. What is it in the derived class?</b> protected.</li><li><b>class C : public A, public B. In which order are the constructors called?</b> A, B, C. Destructors: C, B, A.</li><li><b>What does <code>using base::f;</code> do?</b> It restores the original access of f in the derived class.</li><li><b>How many copies of a virtual base class does an object contain?</b> One.</li><li><b>Can operator[ ] be a friend?</b> No, it must be a member.</li></ol></div>
+<h2 id="s13">Quick Revision</h2>
+<div class="bx panel"><ul><li>Operator function: <code>type cl::operator#(args)</code>. Member: binary 1, unary 0 parameters. Friend: 2 and 1.</li><li>Not overloadable: <code>.</code> <code>::</code> <code>.*</code> <code>?:</code>. Only members: <code>=</code> <code>( )</code> <code>[ ]</code> <code>-&gt;</code>.</li><li>Postfix ++ has a dummy int. + returns a new object; = returns <code>*this</code>.</li><li>new and delete: global or for one class; <code>void *operator new(size_t)</code>, <code>void operator delete(void *)</code>.</li><li>Inheritance: public, protected, private; private members of the base are never accessible.</li><li>protected: private for the program, usable by derived classes.</li><li>Constructors: base first; destructors: derived first. Arguments for the base: after a colon.</li><li>Granting access: <code>using base::member;</code>.</li><li>Virtual base class: only one copy of a base that is inherited twice.</li></ul></div>
+<h2 id="s14">3.13 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>What is operator overloading? Write a program to overload + and ++ with member functions.</li><li>Write a C++ program to overload the unary minus operator.</li><li>Explain operator overloading with a friend function. Why is a friend sometimes necessary?</li><li>Which operators cannot be overloaded? Write the restrictions of operator overloading.</li><li>How are new and delete overloaded? Explain with a program.</li><li>What is inheritance? Explain its types with diagrams.</li><li>Explain base-class access control, with a table.</li><li>Explain protected members in inheritance, with a program.</li><li>Explain multiple inheritance. Write a program for arithmetic operations of two numbers.</li><li>Explain the order of constructors and destructors in inheritance. How are parameters passed to a base-class constructor?</li><li>Explain granting access, with an example.</li><li>What is a virtual base class? Explain the problem and the solution with a program.</li></ol></div>

@@ -1,11 +1,11 @@
 """Text pages for the website: the same Markdown that makes the PDFs, as HTML.
 
+  content/<CODE>/module-N.md, lab.md, simp.md, mcq.md -> site/src/data/text/<CODE>/<page name>.html (the text under the PDF)
   content/<CODE>/simp.md     -> site/src/data/text/<CODE>/simp.json (the questions, with their page in the PDF)
   content/<CODE>/module-N.md -> site/src/data/text/<CODE>/revision.json (quick revision points and common mistakes, for the subject page)
 
-The website shows the notes only as PDF, so the HTML itself is written only with --html, to the folder wip/html.
 Only files whose PDF is already in site/public/assets/notes/<CODE>/ are used. Figures are drawn by the
-same code as in the PDF, on a small canvas that writes SVG.   Usage: python web.py [--html | --revision] [CODE ...]
+same code as in the PDF, on a small canvas that writes SVG.   Usage: python web.py [--revision] [CODE ...]
 """
 import glob
 import html
@@ -18,6 +18,7 @@ import sys
 import pymupdf
 
 import make_notes as mn
+import mcq
 import simp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -126,14 +127,14 @@ class Svg:
     def drawRightString(self, x, y, t): self._text(x, y, t, 'end')
 
 
-def figure(spec, cap):
+def figure(spec, cap, no=''):
     fig = mn.Figure(spec)
     c = Svg(fig.width, fig.height)
     fig.canv = c
     fig.draw()
     alt = html.escape(re.sub(r'<[^>]+>', '', html.unescape(inline(cap))), quote=True)
     svg = '<svg viewBox="0 0 %s %s" role="img" aria-label="%s" font-family="Verdana,DejaVu Sans,sans-serif">%s</svg>' % (f(fig.width), f(fig.height), alt, ''.join(c.o[1:]))
-    return '<figure>%s<figcaption>%s</figcaption></figure>' % (svg, inline(cap))
+    return '<figure>%s<figcaption>%s%s</figcaption></figure>' % (svg, no, inline(cap))
 
 
 def inline(t):
@@ -147,6 +148,30 @@ def inline(t):
     t = re.sub(r'\^\{([^{}]+?)\}', r'<sup>\1</sup>', t)
     t = re.sub('([A-Za-z])̄', r'<span class="ov">\1</span>', t.replace('ȳ', 'ȳ').replace('ā', 'ā'))
     return re.sub('\x00(\\d+)\x00', lambda m: chr(int(m.group(1))), t)
+
+
+def formula(t):
+    """A line that starts with $$: text with matrices, determinants and fractions in ⟦ ⟧ (see make_notes.MathRow)."""
+    parts = []
+
+    def block(m):
+        body, up = m.groups()
+        if body.startswith('frac '):
+            h = '<span class="fr"><span>%s</span><span>%s</span></span>' % tuple(inline(x.strip()) for x in body[5:].split('//'))
+        else:
+            det, rows = body.startswith('det '), ''
+            for row in body[4 * det:].split(';'):
+                rows += '<tr>'
+                for k, cell in enumerate(re.split(r'(&&?)', row)):
+                    if k % 2 == 0:
+                        rows += '<td%s>%s</td>' % (' class="l"' if k and bar else '', inline(cell.strip()))
+                    bar = cell == '&&'
+                rows += '</tr>'
+            h = '<table class="mt%s"><tbody>%s</tbody></table>' % (' det' if det else '', rows)
+        parts.append(h + ('<sup>%s</sup>' % inline(up) if up else ''))
+        return '\x01%d\x01' % (len(parts) - 1)
+    t = inline(re.sub(r'⟦(.*?)⟧(?:\^\{([^}]*)\})?', block, t.strip()))
+    return '<div class="fx">%s</div>' % re.sub('\x01(\\d+)\x01', lambda m: parts[int(m.group(1))], t)
 
 
 def table(rows):
@@ -190,6 +215,8 @@ def box(block):
                 code.append(block[i]); i += 1
             i += 1
             out.append(pre(code)); continue
+        if s.startswith('$$'):
+            out += [listing(text), formula(s[2:])]; text = []; i += 1; continue
         text.append(block[i]); i += 1
     return ''.join(out) + listing(text)
 
@@ -200,7 +227,8 @@ def convert(text):
     meta = dict((k.strip(), v.strip()) for k, v in (l.split(':', 1) for l in m.group(1).splitlines() if ':' in l))
     lines = text[m.end():].splitlines()
     is_simp = meta.get('kind') == 'simp'
-    out, secs, para, i = [], [], [], 0
+    out, secs, para, i, figs = [], [], [], 0, 0
+    chapter = '' if is_simp or meta.get('kind') == 'lab' else meta['module'] + '.'
 
     def flush():
         if not para:
@@ -238,13 +266,16 @@ def convert(text):
             while i < len(lines) and not lines[i].strip().startswith('```'):
                 block.append(lines[i]); i += 1
             out.append(pre(block))
+        elif st.startswith('$$'):
+            flush(); out.append(formula(st[2:]))
         elif st.startswith(':::'):
             flush(); head = st[3:].strip(); block = []; i += 1
             while i < len(lines) and lines[i].strip() != ':::':
                 block.append(lines[i]); i += 1
             kind, _, title = head.partition(' ')
             if kind == 'fig':
-                out.append(figure(block, title))
+                figs += 1
+                out.append(figure(block, title, 'Figure %s%d ' % (chapter, figs)))
             else:
                 out.append('<div class="bx %s">%s%s</div>' % ('tip' if kind == 'note' else kind, '<p class="bt">%s</p>' % inline(title) if title else '', box(block)))
         elif st.startswith('|'):
@@ -264,6 +295,21 @@ def convert(text):
         i += 1
     flush()
     return '\n'.join(out) + '\n', secs
+
+
+def objective(code):
+    """An MCQ book: every question with its options in the order of the PDF, the answer and the reason."""
+    out = []
+    for n, m in enumerate(mcq.load(code)[1], 1):
+        out.append('<h2 id="module-%d">%s</h2>' % (n, inline(m['title']))); no = 0
+        for it in m['items']:
+            if 'topic' in it:
+                out.append('<h3>%s</h3>' % inline(it['topic'])); continue
+            no += 1
+            out.append('<div class="mq"><p><b>%d.</b> %s%s</p><ol type="a">%s</ol><p class="an"><b>Answer: %s) %s.</b> %s</p></div>' % (
+                no, inline(it['q']), ' <span class="rp">Repeated</span>' if len(it['asked']) > 1 else '', ''.join('<li>%s</li>' % inline(o) for o in it['options']),
+                'abcd'[it['right']], inline(it['options'][it['right']].rstrip('.')), inline(it['why'])))
+    return '\n'.join(out) + '\n'
 
 
 def write(path, t):
@@ -321,25 +367,27 @@ def revision(code):
         print(code, 'revision', [(len(m['points']), len(m['mistakes'])) for m in mods])
 
 
-def main(codes, as_html=False, only_revision=False):
+def main(codes, only_revision=False):
     for code in codes or sorted(os.listdir(os.path.join(HERE, 'content'))):
         revision(code)
         if only_revision:
             continue
         for p in sorted(glob.glob(os.path.join(SITE, 'public', 'assets', 'notes', code, '*.pdf'))):
-            m = re.search(r'Module_(\d+)', os.path.basename(p))
-            src = os.path.join(HERE, 'content', code, 'module-%s.md' % m.group(1) if m else 'simp.md')
-            if not os.path.exists(src) or (m and not as_html) or not (m or 'SIMP' in os.path.basename(p)):
+            m = re.search(r'_(?:Module_(\d+)_Notes|(Lab)_Manual|(MCQ)_Questions|(SIMP)_Questions)\.pdf$', os.path.basename(p))
+            if not m:
+                continue
+            name, page = ('module-%s' % m.group(1),) * 2 if m.group(1) else ('lab', 'lab-manual') if m.group(2) else ('mcq', 'mcq-questions') if m.group(3) else ('simp', 'simp-questions')
+            src = os.path.join(HERE, 'content', code, name + '.md')
+            if not os.path.exists(src):
                 continue
             Svg.count = 0
-            body, secs = convert(open(src, encoding='utf-8').read() if m else simp.expand(code))
-            if as_html:
-                write(os.path.join(HERE, 'wip', 'html', code, ('module-%s' % m.group(1) if m else 'simp-questions') + '.html'), body)
-            if not m:
+            body, secs = (objective(code), None) if name == 'mcq' else convert(simp.expand(code) if name == 'simp' else open(src, encoding='utf-8').read())
+            write(os.path.join(OUT, code, page + '.html'), body)
+            if name == 'simp':
                 pages(p, secs)
                 write(os.path.join(OUT, code, 'simp.json'), json.dumps(secs, ensure_ascii=False, indent=1) + '\n')
                 print(code, sum(len(x['questions']) for x in secs), 'questions')
 
 
 if __name__ == '__main__':
-    main([a for a in sys.argv[1:] if not a.startswith('--')], '--html' in sys.argv, '--revision' in sys.argv)
+    main([a for a in sys.argv[1:] if not a.startswith('--')], '--revision' in sys.argv)

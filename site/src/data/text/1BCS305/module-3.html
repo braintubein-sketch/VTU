@@ -1,0 +1,522 @@
+<h2 id="s1">3.1 Circular Queues</h2>
+<p>In a simple queue the free places at the beginning of the array are lost. In a <b>circular queue</b> the array is treated as a <b>circle</b>: the position after MAX_QUEUE_SIZE − 1 is position 0. So the free places are used again.</p>
+<figure><svg viewBox="0 0 493.3 174.8" role="img" aria-label="A circular queue with 6 places" font-family="Verdana,DejaVu Sans,sans-serif"><circle cx="96.7" cy="80.2" r="47.6" fill="none" stroke="#1d1d1f" stroke-width="1.3"/><circle cx="96.7" cy="80.2" r="24.8" fill="none" stroke="#1d1d1f" stroke-width="1.3"/><path d="M84.3 58.7L72.9 39" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="91.9" y="27" font-size="6.2" fill="#1d1d1f">[0]</text><path d="M109.1 58.7L120.5 39" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="140.3" y="54.9" font-size="6.2" fill="#1d1d1f">[1]</text><path d="M121.5 80.2L144.3 80.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="140.3" y="110.8" font-size="6.2" fill="#1d1d1f">[2]</text><path d="M109.1 101.7L120.5 121.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="91.9" y="138.7" font-size="6.2" fill="#1d1d1f">[3]</text><path d="M84.3 101.7L72.9 121.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="43.5" y="110.8" font-size="6.2" fill="#1d1d1f">[4]</text><path d="M71.9 80.2L49.2 80.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="43.5" y="54.9" font-size="6.2" fill="#1d1d1f">[5]</text><text x="82.1" y="77.7" font-size="6.4" fill="#1d1d1f">front = 0</text><text x="83.3" y="88" font-size="6.4" fill="#1d1d1f">rear = 0</text><text x="77" y="150.1" font-size="7" fill="#1d1d1f" font-weight="700">(a) empty</text><circle cx="246.6" cy="80.2" r="47.6" fill="none" stroke="#1d1d1f" stroke-width="1.3"/><circle cx="246.6" cy="80.2" r="24.8" fill="none" stroke="#1d1d1f" stroke-width="1.3"/><path d="M234.2 58.7L222.9 39" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="241.9" y="27" font-size="6.2" fill="#1d1d1f">[0]</text><path d="M259 58.7L270.4 39" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="274.9" y="64.8" font-size="8" fill="#1d1d1f" font-weight="700">A</text><text x="290.2" y="54.9" font-size="6.2" fill="#1d1d1f">[1]</text><path d="M271.5 80.2L294.2 80.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="274.9" y="101" font-size="8" fill="#1d1d1f" font-weight="700">B</text><text x="290.2" y="110.8" font-size="6.2" fill="#1d1d1f">[2]</text><path d="M259 101.7L270.4 121.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="243.7" y="119" font-size="8" fill="#1d1d1f" font-weight="700">C</text><text x="241.9" y="138.7" font-size="6.2" fill="#1d1d1f">[3]</text><path d="M234.2 101.7L222.9 121.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="193.5" y="110.8" font-size="6.2" fill="#1d1d1f">[4]</text><path d="M221.8 80.2L199.1 80.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="193.5" y="54.9" font-size="6.2" fill="#1d1d1f">[5]</text><text x="232" y="77.7" font-size="6.4" fill="#1d1d1f">front = 0</text><text x="233.2" y="88" font-size="6.4" fill="#1d1d1f">rear = 3</text><text x="213.2" y="150.1" font-size="7" fill="#1d1d1f" font-weight="700">(b) A, B, C added</text><circle cx="396.6" cy="80.2" r="47.6" fill="none" stroke="#1d1d1f" stroke-width="1.3"/><circle cx="396.6" cy="80.2" r="24.8" fill="none" stroke="#1d1d1f" stroke-width="1.3"/><path d="M384.2 58.7L372.8 39" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="394" y="46.7" font-size="8" fill="#1d1d1f" font-weight="700">F</text><text x="391.8" y="27" font-size="6.2" fill="#1d1d1f">[0]</text><path d="M409 58.7L420.3 39" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="440.2" y="54.9" font-size="6.2" fill="#1d1d1f">[1]</text><path d="M421.4 80.2L444.1 80.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="440.2" y="110.8" font-size="6.2" fill="#1d1d1f">[2]</text><path d="M409 101.7L420.3 121.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="393.7" y="119" font-size="8" fill="#1d1d1f" font-weight="700">C</text><text x="391.8" y="138.7" font-size="6.2" fill="#1d1d1f">[3]</text><path d="M384.2 101.7L372.8 121.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="361.9" y="101" font-size="8" fill="#1d1d1f" font-weight="700">D</text><text x="343.4" y="110.8" font-size="6.2" fill="#1d1d1f">[4]</text><path d="M371.7 80.2L349 80.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="362.5" y="64.8" font-size="8" fill="#1d1d1f" font-weight="700">E</text><text x="343.4" y="54.9" font-size="6.2" fill="#1d1d1f">[5]</text><text x="381.9" y="77.7" font-size="6.4" fill="#1d1d1f">front = 2</text><text x="383.1" y="88" font-size="6.4" fill="#1d1d1f">rear = 0</text><text x="337.5" y="150.1" font-size="7" fill="#1d1d1f" font-weight="700">(c) A, B deleted; D, E, F added</text></svg><figcaption>Figure 3.1 A circular queue with 6 places</figcaption></figure>
+<p>The positions are calculated with the <b>modulus operator</b>:</p>
+<ul><li>next position of rear: <b>rear = (rear + 1) % MAX_QUEUE_SIZE</b></li><li>next position of front: <b>front = (front + 1) % MAX_QUEUE_SIZE</b></li></ul>
+<p>Here <b>front</b> is one position <b>before</b> the first element (counter-clockwise), and <b>rear</b> is the position of the last element. At the beginning front = rear = 0.</p>
+<p><b>Full or empty?</b> If all the places were used, front would be equal to rear, exactly as in an empty queue. To see the difference, <b>one place is always left free</b>. So a circular queue in an array of size MAX_QUEUE_SIZE holds at most <b>MAX_QUEUE_SIZE − 1</b> elements.</p>
+<div class="tw"><table><thead><tr><th>Condition</th><th>Test</th></tr></thead><tbody><tr><td>Queue is empty</td><td>front == rear</td></tr><tr><td>Queue is full</td><td>(rear + 1) % MAX_QUEUE_SIZE == front</td></tr><tr><td>Number of elements</td><td>(rear − front + MAX_QUEUE_SIZE) % MAX_QUEUE_SIZE</td></tr></tbody></table></div>
+<pre>#include &lt;stdio.h&gt;
+#define MAX_QUEUE_SIZE 5
+
+int queue[MAX_QUEUE_SIZE];
+int front = 0, rear = 0;
+
+void addq(int item)
+{   /* add an item to the queue */
+    int next = (rear + 1) % MAX_QUEUE_SIZE;
+    if (next == front) {
+        printf("add %d: queue is full\n", item);
+        return;
+    }
+    rear = next;
+    queue[rear] = item;
+}
+
+int deleteq(void)
+{   /* remove the element at the front */
+    if (front == rear) {
+        printf("delete: queue is empty\n");
+        return -1;
+    }
+    front = (front + 1) % MAX_QUEUE_SIZE;
+    return queue[front];
+}
+
+void display(void)
+{
+    int i = front;
+    printf("queue:");
+    while (i != rear) {
+        i = (i + 1) % MAX_QUEUE_SIZE;
+        printf(" %d", queue[i]);
+    }
+    printf("   (front = %d, rear = %d)\n", front, rear);
+}
+
+int main(void)
+{
+    addq(10); addq(20); addq(30); addq(40);
+    display();
+    addq(50);
+    printf("deleted %d\n", deleteq());
+    printf("deleted %d\n", deleteq());
+    addq(50); addq(60);
+    display();
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>queue: 10 20 30 40   (front = 0, rear = 4)
+add 50: queue is full
+deleted 10
+deleted 20
+queue: 30 40 50 60   (front = 2, rear = 1)</pre>
+<p>Both operations take <b>O(1)</b> time. In the second display rear (1) is smaller than front (2): the queue has gone round the end of the array.</p>
+<div class="bx tip"><p class="bt">Example 1 (tracing a circular queue)</p><p><b>Question.</b> MAX_QUEUE_SIZE = 4 and front = rear = 0. Show the queue after: add A, add B, add C, delete, add D, delete, add E.</p><p><b>Solution.</b></p><div class="tw"><table><thead><tr><th>Operation</th><th>front</th><th>rear</th><th>[0]</th><th>[1]</th><th>[2]</th><th>[3]</th></tr></thead><tbody><tr><td>add A</td><td>0</td><td>1</td><td></td><td>A</td><td></td><td></td></tr><tr><td>add B</td><td>0</td><td>2</td><td></td><td>A</td><td>B</td><td></td></tr><tr><td>add C</td><td>0</td><td>3</td><td></td><td>A</td><td>B</td><td>C</td></tr><tr><td>delete A</td><td>1</td><td>3</td><td></td><td></td><td>B</td><td>C</td></tr><tr><td>add D</td><td>1</td><td>0</td><td>D</td><td></td><td>B</td><td>C</td></tr><tr><td>delete B</td><td>2</td><td>0</td><td>D</td><td></td><td></td><td>C</td></tr><tr><td>add E</td><td>2</td><td>1</td><td>D</td><td>E</td><td></td><td>C</td></tr></tbody></table></div><p>After add C the queue is full with 3 = 4 − 1 elements. At the end it contains <b>C, D, E</b> in this order.</p></div>
+<h2 id="s2">3.2 Circular Queues Using Dynamic Arrays</h2>
+<p>To hold more elements than the fixed size allows, the array is allocated at run time. Let <b>capacity</b> be the number of places in the array. When the queue is full, its size is <b>doubled</b>, as for a stack.</p>
+<p>But <code>realloc</code> alone is not enough. The elements may be in two pieces: one at the end of the array and one at the beginning. In the longer array they would no longer follow one another. So the elements are <b>copied in the right order</b> into a new array:</p>
+<ol><li>Make a new array newQueue with <b>twice the capacity</b>.</li><li>Copy the <b>second segment</b> (from queue[front + 1] to queue[capacity − 1]) to the places that begin at newQueue[0].</li><li>Copy the <b>first segment</b> (from queue[0] to queue[rear]) behind it.</li><li>Set <b>front = 2 * capacity − 1</b> and <b>rear = capacity − 2</b>, and double the capacity.</li></ol>
+<p>Let start = (front + 1) % capacity be the position of the first element. If start is 0 or 1, the queue does not wrap around, and one copy is enough.</p>
+<figure><svg viewBox="0 0 493.3 147.9" role="img" aria-label="Doubling a circular queue: the two segments are copied in the right order" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M76 48.1L107.1 48.1L107.1 29.5L76 29.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="88.4" y="41.6" font-size="7.6" fill="#1d1d1f" font-weight="700">D</text><path d="M107.1 48.1L138.1 48.1L138.1 29.5L107.1 29.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="120" y="41.6" font-size="7.6" fill="#1d1d1f" font-weight="700">E</text><path d="M138.1 48.1L169.1 48.1L169.1 29.5L138.1 29.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M169.1 48.1L200.1 48.1L200.1 29.5L169.1 29.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="181.7" y="41.6" font-size="7.6" fill="#1d1d1f" font-weight="700">A</text><path d="M200.1 48.1L231.1 48.1L231.1 29.5L200.1 29.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="212.7" y="41.6" font-size="7.6" fill="#1d1d1f" font-weight="700">B</text><path d="M231.1 48.1L262.1 48.1L262.1 29.5L231.1 29.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="243.9" y="41.6" font-size="7.6" fill="#1d1d1f" font-weight="700">C</text><text x="86.8" y="26" font-size="6.2" fill="#1d1d1f">[0]</text><text x="117.8" y="26" font-size="6.2" fill="#1d1d1f">[1]</text><text x="148.8" y="26" font-size="6.2" fill="#1d1d1f">[2]</text><text x="179.8" y="26" font-size="6.2" fill="#1d1d1f">[3]</text><text x="210.8" y="26" font-size="6.2" fill="#1d1d1f">[4]</text><text x="241.9" y="26" font-size="6.2" fill="#1d1d1f">[5]</text><text x="40.8" y="41.5" font-size="7.2" fill="#1d1d1f" font-weight="700">queue</text><text x="274.6" y="35.3" font-size="7" fill="#1d1d1f">capacity = 6, front = 2, rear = 1</text><text x="274.6" y="46.7" font-size="7" fill="#1d1d1f">start = 3: full and wrapped around</text><path d="M76 108.1L107.1 108.1L107.1 89.5L76 89.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="88.6" y="101.6" font-size="7.6" fill="#1d1d1f" font-weight="700">A</text><text x="86.8" y="117" font-size="6.2" fill="#1d1d1f">[0]</text><path d="M107.1 108.1L138.1 108.1L138.1 89.5L107.1 89.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="119.7" y="101.6" font-size="7.6" fill="#1d1d1f" font-weight="700">B</text><text x="117.8" y="117" font-size="6.2" fill="#1d1d1f">[1]</text><path d="M138.1 108.1L169.1 108.1L169.1 89.5L138.1 89.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="150.8" y="101.6" font-size="7.6" fill="#1d1d1f" font-weight="700">C</text><text x="148.8" y="117" font-size="6.2" fill="#1d1d1f">[2]</text><path d="M169.1 108.1L200.1 108.1L200.1 89.5L169.1 89.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="181.4" y="101.6" font-size="7.6" fill="#1d1d1f" font-weight="700">D</text><text x="179.8" y="117" font-size="6.2" fill="#1d1d1f">[3]</text><path d="M200.1 108.1L231.1 108.1L231.1 89.5L200.1 89.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="213" y="101.6" font-size="7.6" fill="#1d1d1f" font-weight="700">E</text><text x="210.8" y="117" font-size="6.2" fill="#1d1d1f">[4]</text><path d="M231.1 108.1L262.1 108.1L262.1 89.5L231.1 89.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="241.9" y="117" font-size="6.2" fill="#1d1d1f">[5]</text><path d="M262.1 108.1L293.2 108.1L293.2 89.5L262.1 89.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="272.9" y="117" font-size="6.2" fill="#1d1d1f">[6]</text><path d="M293.2 108.1L324.2 108.1L324.2 89.5L293.2 89.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="303.9" y="117" font-size="6.2" fill="#1d1d1f">[7]</text><path d="M324.2 108.1L355.2 108.1L355.2 89.5L324.2 89.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="334.9" y="117" font-size="6.2" fill="#1d1d1f">[8]</text><path d="M355.2 108.1L386.2 108.1L386.2 89.5L355.2 89.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="365.9" y="117" font-size="6.2" fill="#1d1d1f">[9]</text><path d="M386.2 108.1L417.2 108.1L417.2 89.5L386.2 89.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="395" y="117" font-size="6.2" fill="#1d1d1f">[10]</text><path d="M417.2 108.1L448.3 108.1L448.3 89.5L417.2 89.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="426" y="117" font-size="6.2" fill="#1d1d1f">[11]</text><text x="22.8" y="101.5" font-size="7.2" fill="#1d1d1f" font-weight="700">newQueue</text><path d="M215.6 49.2L125.7 87.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M125.7 87.4L129.7 87.4L128.4 84.5Z" fill="#1f3a5f"/><path d="M107.1 49.2L196 87.4" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M196 87.4L193.2 84.5L192 87.4Z" fill="#c0392b"/><text x="206.3" y="68.4" font-size="6.8" fill="#1d1d1f" font-weight="700">step 2</text><text x="85.6" y="68.4" font-size="6.8" fill="#1d1d1f" font-weight="700">step 3</text><text x="200" y="128.4" font-size="7" fill="#1d1d1f">capacity = 12, front = 11, rear = 4</text></svg><figcaption>Figure 3.2 Doubling a circular queue: the two segments are copied in the right order</figcaption></figure>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+int *queue, capacity = 4, front = 0, rear = 0;
+
+void copy(int *a, int *b, int *c)
+{   /* copy the elements a[0] .. b[-1] to c */
+    memcpy(c, a, (b - a) * sizeof(int));
+}
+
+void queueFull(void)
+{
+    int start = (front + 1) % capacity;
+    int *newQueue = malloc(2 * capacity * sizeof(*queue));
+    if (newQueue == NULL) exit(EXIT_FAILURE);
+    if (start &lt; 2)                         /* no wrap around */
+        copy(queue + start, queue + start + capacity - 1, newQueue);
+    else {                                 /* queue wraps around */
+        copy(queue + start, queue + capacity, newQueue);
+        copy(queue, queue + rear + 1, newQueue + capacity - start);
+    }
+    front = 2 * capacity - 1;
+    rear = capacity - 2;
+    capacity *= 2;
+    free(queue);
+    queue = newQueue;
+    printf("capacity = %d, front = %d, rear = %d\n", capacity, front, rear);
+}
+
+void addq(int item)
+{
+    if ((rear + 1) % capacity == front) queueFull();
+    rear = (rear + 1) % capacity;
+    queue[rear] = item;
+}
+
+int deleteq(void)
+{
+    if (front == rear) exit(EXIT_FAILURE);
+    front = (front + 1) % capacity;
+    return queue[front];
+}
+
+int main(void)
+{
+    int i;
+    queue = malloc(capacity * sizeof(*queue));
+    if (queue == NULL) exit(EXIT_FAILURE);
+    for (i = 1; i &lt;= 3; i++) addq(i);
+    printf("deleted %d\n", deleteq());
+    printf("deleted %d\n", deleteq());
+    for (i = 4; i &lt;= 7; i++) addq(i);
+    printf("queue:");
+    while (front != rear) printf(" %d", deleteq());
+    printf("\n");
+    free(queue);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>deleted 1
+deleted 2
+capacity = 8, front = 7, rear = 2
+queue: 3 4 5 6 7</pre>
+<h2 id="s3">3.3 Multiple Stacks and Queues</h2>
+<p>Sometimes a program needs several stacks. They can share <b>one array</b> memory[MEMORY_SIZE].</p>
+<p><b>Two stacks.</b> One stack begins at the <b>left end</b> and grows to the right. The other one begins at the <b>right end</b> and grows to the left. An overflow happens only when the two tops meet, that is when the whole array is full.</p>
+<figure><svg viewBox="0 0 493.3 106.6" role="img" aria-label="Two stacks in one array" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M107.1 64.7L136 64.7L136 46.1L107.1 46.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="118.6" y="58.1" font-size="7.6" fill="#1d1d1f" font-weight="700">A</text><text x="116.7" y="73.6" font-size="6.2" fill="#1d1d1f">[0]</text><path d="M136 64.7L165 64.7L165 46.1L136 46.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="147.6" y="58.1" font-size="7.6" fill="#1d1d1f" font-weight="700">B</text><text x="145.7" y="73.6" font-size="6.2" fill="#1d1d1f">[1]</text><path d="M165 64.7L193.9 64.7L193.9 46.1L165 46.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="176.7" y="58.1" font-size="7.6" fill="#1d1d1f" font-weight="700">C</text><text x="174.6" y="73.6" font-size="6.2" fill="#1d1d1f">[2]</text><path d="M193.9 64.7L222.9 64.7L222.9 46.1L193.9 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="203.6" y="73.6" font-size="6.2" fill="#1d1d1f">[3]</text><path d="M222.9 64.7L251.8 64.7L251.8 46.1L222.9 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="232.5" y="73.6" font-size="6.2" fill="#1d1d1f">[4]</text><path d="M251.8 64.7L280.8 64.7L280.8 46.1L251.8 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="261.5" y="73.6" font-size="6.2" fill="#1d1d1f">[5]</text><path d="M280.8 64.7L309.7 64.7L309.7 46.1L280.8 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="290.4" y="73.6" font-size="6.2" fill="#1d1d1f">[6]</text><path d="M309.7 64.7L338.7 64.7L338.7 46.1L309.7 46.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="321.3" y="58.1" font-size="7.6" fill="#1d1d1f" font-weight="700">X</text><text x="319.4" y="73.6" font-size="6.2" fill="#1d1d1f">[7]</text><path d="M338.7 64.7L367.6 64.7L367.6 46.1L338.7 46.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="350.3" y="58.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Y</text><text x="348.3" y="73.6" font-size="6.2" fill="#1d1d1f">[8]</text><path d="M367.6 64.7L396.6 64.7L396.6 46.1L367.6 46.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="379.5" y="58.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Z</text><text x="377.3" y="73.6" font-size="6.2" fill="#1d1d1f">[9]</text><path d="M179.4 30.5L179.4 45" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M179.4 45L181 41.3L177.9 41.3Z" fill="#1f3a5f"/><text x="155.3" y="27" font-size="7" fill="#1d1d1f">top of stack 1</text><path d="M324.2 30.5L324.2 45" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M324.2 45L325.7 41.3L322.6 41.3Z" fill="#1f3a5f"/><text x="300" y="27" font-size="7" fill="#1d1d1f">top of stack 2</text><path d="M196 82.2L233.2 82.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M233.2 82.2L229.5 80.7L229.5 83.8Z" fill="#1f3a5f"/><text x="144.5" y="84.9" font-size="6.8" fill="#1d1d1f" font-style="italic">stack 1 grows</text><path d="M309.7 82.2L272.5 82.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M272.5 82.2L276.2 83.8L276.2 80.7Z" fill="#1f3a5f"/><text x="313.8" y="84.9" font-size="6.8" fill="#1d1d1f" font-style="italic">stack 2 grows</text></svg><figcaption>Figure 3.3 Two stacks in one array</figcaption></figure>
+<p><b>More than two stacks.</b> For n stacks the memory is divided into n segments. If nothing is known about their sizes, the segments are made <b>equal</b>. Two arrays are used:</p>
+<ul><li><b>boundary[i]</b> is one less than the first place of stack i;</li><li><b>top[i]</b> is the top of stack i.</li></ul>
+<p>Initially <b>boundary[i] = top[i] = (MEMORY_SIZE / n) × i − 1</b>, and boundary[n] = MEMORY_SIZE − 1.</p>
+<figure><svg viewBox="0 0 493.3 112.8" role="img" aria-label="Four stacks in one array (stack 3 is empty)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M76 64.7L90.5 64.7L90.5 46.1L76 46.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M90.5 64.7L105 64.7L105 46.1L90.5 46.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M105 64.7L119.5 64.7L119.5 46.1L105 46.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M119.5 64.7L133.9 64.7L133.9 46.1L119.5 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M133.9 64.7L148.4 64.7L148.4 46.1L133.9 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M148.4 64.7L162.9 64.7L162.9 46.1L148.4 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M162.9 64.7L177.4 64.7L177.4 46.1L162.9 46.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M177.4 64.7L191.8 64.7L191.8 46.1L177.4 46.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M191.8 64.7L206.3 64.7L206.3 46.1L191.8 46.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M206.3 64.7L220.8 64.7L220.8 46.1L206.3 46.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M220.8 64.7L235.3 64.7L235.3 46.1L220.8 46.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M235.3 64.7L249.7 64.7L249.7 46.1L235.3 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M249.7 64.7L264.2 64.7L264.2 46.1L249.7 46.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M264.2 64.7L278.7 64.7L278.7 46.1L264.2 46.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M278.7 64.7L293.2 64.7L293.2 46.1L278.7 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M293.2 64.7L307.6 64.7L307.6 46.1L293.2 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M307.6 64.7L322.1 64.7L322.1 46.1L307.6 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M322.1 64.7L336.6 64.7L336.6 46.1L322.1 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M336.6 64.7L351.1 64.7L351.1 46.1L336.6 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M351.1 64.7L365.5 64.7L365.5 46.1L351.1 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M365.5 64.7L380 64.7L380 46.1L365.5 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M380 64.7L394.5 64.7L394.5 46.1L380 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M394.5 64.7L409 64.7L409 46.1L394.5 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M409 64.7L423.4 64.7L423.4 46.1L409 46.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M68.8 78.1L68.8 65.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M68.8 65.7L67.2 69.4L70.4 69.4Z" fill="#1f3a5f"/><text x="48.7" y="88" font-size="6.4" fill="#1d1d1f">boundary[0]</text><path d="M155.7 78.1L155.7 65.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M155.7 65.7L154.1 69.4L157.2 69.4Z" fill="#1f3a5f"/><text x="135.5" y="88" font-size="6.4" fill="#1d1d1f">boundary[1]</text><path d="M242.5 78.1L242.5 65.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M242.5 65.7L240.9 69.4L244.1 69.4Z" fill="#1f3a5f"/><text x="222.4" y="88" font-size="6.4" fill="#1d1d1f">boundary[2]</text><path d="M329.4 78.1L329.4 65.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M329.4 65.7L327.8 69.4L330.9 69.4Z" fill="#1f3a5f"/><text x="309.3" y="88" font-size="6.4" fill="#1d1d1f">boundary[3]</text><path d="M416.2 78.1L416.2 65.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M416.2 65.7L414.6 69.4L417.8 69.4Z" fill="#1f3a5f"/><text x="396.1" y="88" font-size="6.4" fill="#1d1d1f">boundary[4]</text><path d="M112.2 30.5L112.2 45" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M112.2 45L113.8 41.3L110.7 41.3Z" fill="#1f3a5f"/><text x="102.1" y="27" font-size="6.4" fill="#1d1d1f">top[0]</text><path d="M228 30.5L228 45" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M228 45L229.6 41.3L226.5 41.3Z" fill="#1f3a5f"/><text x="217.9" y="27" font-size="6.4" fill="#1d1d1f">top[1]</text><path d="M271.5 30.5L271.5 45" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M271.5 45L273 41.3L269.9 41.3Z" fill="#1f3a5f"/><text x="261.3" y="27" font-size="6.4" fill="#1d1d1f">top[2]</text><path d="M329.4 30.5L329.4 45" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M329.4 45L330.9 41.3L327.8 41.3Z" fill="#1f3a5f"/><text x="319.2" y="27" font-size="6.4" fill="#1d1d1f">top[3]</text></svg><figcaption>Figure 3.4 Four stacks in one array (stack 3 is empty)</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Condition for stack i</th><th>Test</th></tr></thead><tbody><tr><td>Empty</td><td>top[i] == boundary[i]</td></tr><tr><td>Full</td><td>top[i] == boundary[i + 1]</td></tr></tbody></table></div>
+<pre>void push(int i, element item)
+{   /* add an item to the i-th stack */
+    if (top[i] == boundary[i + 1])
+        stackFull(i);
+    memory[++top[i]] = item;
+}
+
+element pop(int i)
+{   /* remove the top element from the i-th stack */
+    if (top[i] == boundary[i])
+        return stackEmpty(i);
+    return memory[top[i]--];
+}</pre>
+<p>When stack i is full, other stacks may still have free places. A good stackFull does the following:</p>
+<ol><li>Look for the <b>nearest stack j on the right</b> (i &lt; j &lt; n) that has free space. Move the stacks i + 1, …, j one place to the <b>right</b>. This gives one free place between stack i and stack i + 1.</li><li>If there is none, look on the <b>left</b> (0 ≤ j &lt; i) in the same way, and move the stacks j + 1, …, i one place to the <b>left</b>.</li><li>If no stack has free space, the <b>whole memory is full</b>: report an error.</li></ol>
+<p>In the worst case almost all the elements must be moved, so stackFull needs O(MEMORY_SIZE) time.</p>
+<p><b>Several queues</b> can share one array in the same way. Each queue i gets its own segment, which is used as a circular queue with its own front[i] and rear[i].</p>
+<div class="bx tip"><p class="bt">Example 2 (boundaries of several stacks)</p><p><b>Question.</b> An array of 20 places is divided equally among 4 stacks. Find boundary and top at the beginning. Which places belong to stack 2? When is stack 2 full?</p><p><b>Solution.</b> MEMORY_SIZE / n = 5. boundary[i] = 5i − 1: <b>−1, 4, 9, 14</b>, and boundary[4] = 19. At the beginning top[i] = boundary[i].</p><p>Stack 2 has the places 10 to 14. It is full when top[2] = boundary[3] = <b>14</b>.</p></div>
+<h2 id="s4">3.4 Singly Linked Lists and Chains</h2>
+<p>An array stores the items of a list one after the other. This is called a <b>sequential representation</b>. Finding list[i] is quick, but to insert or delete an item in the middle, many items must be moved.</p>
+<p>In a <b>linked representation</b> the items may be <b>anywhere in the memory</b>. Each item is stored together with the <b>address of the next item</b>. Such a unit is a <b>node</b>. It has a <b>data</b> field and a <b>link</b> field.</p>
+<figure><svg viewBox="0 0 493.3 75.6" role="img" aria-label="A chain of four nodes: each node has a data field and a link field" font-family="Verdana,DejaVu Sans,sans-serif"><text x="58.9" y="37.4" font-size="7.4" fill="#1d1d1f" font-weight="700">first</text><path d="M79.1 34.7L105 34.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M105 34.7L101.3 33.1L101.3 36.2Z" fill="#1f3a5f"/><path d="M105 43.5L142.2 43.5L142.2 25.9L105 25.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="115.4" y="37.5" font-size="7.4" fill="#1d1d1f" font-weight="700">BAT</text><path d="M142.2 43.5L155.7 43.5L155.7 25.9L142.2 25.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="148.9" cy="34.7" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="148.9" cy="34.7" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="148.9" cy="34.7" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M148.9 34.7L191.8 34.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M191.8 34.7L188.2 33.1L188.2 36.2Z" fill="#1f3a5f"/><path d="M191.8 43.5L229.1 43.5L229.1 25.9L191.8 25.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="202.4" y="37.5" font-size="7.4" fill="#1d1d1f" font-weight="700">CAT</text><path d="M229.1 43.5L242.5 43.5L242.5 25.9L229.1 25.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="235.8" cy="34.7" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="235.8" cy="34.7" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="235.8" cy="34.7" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M235.8 34.7L278.7 34.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M278.7 34.7L275 33.1L275 36.2Z" fill="#1f3a5f"/><path d="M278.7 43.5L315.9 43.5L315.9 25.9L278.7 25.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="289.5" y="37.5" font-size="7.4" fill="#1d1d1f" font-weight="700">FAT</text><path d="M315.9 43.5L329.4 43.5L329.4 25.9L315.9 25.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="322.6" cy="34.7" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="322.6" cy="34.7" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="322.6" cy="34.7" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M322.6 34.7L365.5 34.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M365.5 34.7L361.9 33.1L361.9 36.2Z" fill="#1f3a5f"/><path d="M365.5 43.5L402.8 43.5L402.8 25.9L365.5 25.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="375.7" y="37.5" font-size="7.4" fill="#1d1d1f" font-weight="700">HAT</text><path d="M402.8 43.5L416.2 43.5L416.2 25.9L402.8 25.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M402.8 43.5L416.2 25.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="116.5" y="54.9" font-size="6.4" fill="#1d1d1f" font-style="italic">data</text><text x="145.9" y="54.9" font-size="6.4" fill="#1d1d1f" font-style="italic">link</text></svg><figcaption>Figure 3.5 A chain of four nodes: each node has a data field and a link field</figcaption></figure>
+<p>In a <b>singly linked list</b> every node has exactly one link. A <b>chain</b> is a singly linked list with zero or more nodes. If it has nodes, the link of the <b>last node is NULL</b> (0). The chain is known by the name of a pointer to its <b>first node</b>, here <code>first</code>.</p>
+<p><b>To insert GAT between FAT and HAT:</b></p>
+<ol><li>Get a free node, and let its address be x.</li><li>Set the data field of x to GAT.</li><li>Set the link field of x to the node that follows FAT, which is HAT.</li><li>Set the link field of FAT to x.</li></ol>
+<figure><svg viewBox="0 0 493.3 110.7" role="img" aria-label="Inserting GAT between FAT and HAT" font-family="Verdana,DejaVu Sans,sans-serif"><text x="50.7" y="35.3" font-size="7.4" fill="#1d1d1f" font-weight="700">first</text><path d="M70.9 32.6L96.7 32.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M96.7 32.6L93 31.1L93 34.2Z" fill="#1f3a5f"/><path d="M96.7 41.4L133.9 41.4L133.9 23.8L96.7 23.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="107.5" y="35.4" font-size="7.4" fill="#1d1d1f" font-weight="700">FAT</text><path d="M133.9 41.4L147.4 41.4L147.4 23.8L133.9 23.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M272.5 41.4L309.7 41.4L309.7 23.8L272.5 23.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="282.6" y="35.4" font-size="7.4" fill="#1d1d1f" font-weight="700">HAT</text><path d="M309.7 41.4L323.1 41.4L323.1 23.8L309.7 23.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M309.7 41.4L323.1 23.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M184.6 84.8L221.8 84.8L221.8 67.2L184.6 67.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="194.8" y="78.8" font-size="7.4" fill="#1d1d1f" font-weight="700">GAT</text><path d="M221.8 84.8L235.3 84.8L235.3 67.2L221.8 67.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="140.7" cy="32.6" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="140.7" cy="32.6" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="140.7" cy="32.6" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M140.7 32.6L272.5 32.6" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M140.7 32.6L182.5 69.8" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M182.5 69.8L180.8 66.2L178.7 68.5Z" fill="#c0392b"/><circle cx="228.5" cy="76" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="228.5" cy="76" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="228.5" cy="76" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M228.5 76L272.5 40.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M272.5 40.9L268.6 42L270.6 44.4Z" fill="#c0392b"/><text x="174.3" y="78.7" font-size="7.6" fill="#1d1d1f" font-weight="700">x</text><text x="143.7" y="60.1" font-size="7.4" fill="#1d1d1f" font-weight="700">4</text><text x="257.4" y="64.2" font-size="7.4" fill="#1d1d1f" font-weight="700">3</text><text x="324.2" y="58" font-size="6.8" fill="#1d1d1f" font-style="italic">dashed: old link; red: new links</text></svg><figcaption>Figure 3.6 Inserting GAT between FAT and HAT</figcaption></figure>
+<p><b>To delete GAT:</b> find the node <b>before</b> GAT, which is FAT. Set its link to the node after GAT. Then return the node of GAT to the system.</p>
+<figure><svg viewBox="0 0 493.3 96.2" role="img" aria-label="Deleting GAT: the link of FAT goes to HAT" font-family="Verdana,DejaVu Sans,sans-serif"><text x="50.7" y="53.9" font-size="7.4" fill="#1d1d1f" font-weight="700">first</text><path d="M70.9 51.2L96.7 51.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M96.7 51.2L93 49.7L93 52.8Z" fill="#1f3a5f"/><path d="M96.7 60L133.9 60L133.9 42.4L96.7 42.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="107.5" y="54" font-size="7.4" fill="#1d1d1f" font-weight="700">FAT</text><path d="M133.9 60L147.4 60L147.4 42.4L133.9 42.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M184.6 60L221.8 60L221.8 42.4L184.6 42.4Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="194.8" y="54" font-size="7.4" fill="#1d1d1f" font-weight="700">GAT</text><path d="M221.8 60L235.3 60L235.3 42.4L221.8 42.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M272.5 60L309.7 60L309.7 42.4L272.5 42.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="282.6" y="54" font-size="7.4" fill="#1d1d1f" font-weight="700">HAT</text><path d="M309.7 60L323.1 60L323.1 42.4L309.7 42.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M309.7 60L323.1 42.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="140.7" cy="51.2" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="140.7" cy="51.2" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="140.7" cy="51.2" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M140.7 51.2L184.6 51.2" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><circle cx="228.5" cy="51.2" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="228.5" cy="51.2" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="228.5" cy="51.2" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M228.5 51.2L272.5 51.2" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M140.7 51.2L140.7 24.3L291.1 24.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M291.1 24.3L291.1 41.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M291.1 41.9L292.7 38.2L289.5 38.2Z" fill="#c0392b"/></svg><figcaption>Figure 3.7 Deleting GAT: the link of FAT goes to HAT</figcaption></figure>
+<p>No other item is moved. The order of steps 3 and 4 matters: if the link of FAT is changed first, the address of HAT is lost.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Array (sequential)</th><th>Linked list</th></tr></thead><tbody><tr><td>Memory</td><td>One block of consecutive places</td><td>Nodes anywhere in the memory</td></tr><tr><td>Size</td><td>Fixed, or changed with realloc</td><td>Grows and shrinks node by node</td></tr><tr><td>Access to item i</td><td>Direct, O(1)</td><td>From the first node, O(i)</td></tr><tr><td>Insertion and deletion</td><td>Other items are moved, O(n)</td><td>Only links are changed, O(1) when the place is known</td></tr><tr><td>Extra memory</td><td>None</td><td>One link for every node</td></tr><tr><td>Binary search</td><td>Possible</td><td>Not possible</td></tr></tbody></table></div>
+<h2 id="s5">3.5 Representing Chains in C</h2>
+<p>Three things are needed: a <b>self-referential structure</b> for the node, a way to <b>create</b> nodes (malloc), and a way to <b>remove</b> them (free).</p>
+<pre>typedef struct listNode *listPointer;
+struct listNode {
+    int         data;
+    listPointer link;
+};
+listPointer first = NULL;            /* an empty list */</pre>
+<p><code>first-&gt;data</code> is the data field of the first node, and <code>first-&gt;link</code> is the pointer to the second node. The test for an empty list is <code>if (!first)</code>.</p>
+<p><b>Insertion.</b> The function insert puts a new node with the value item <b>after the node x</b>. If the list is empty, the new node becomes the first node. Since <code>first</code> may change, its <b>address</b> is passed (a pointer to a pointer).</p>
+<p><b>Deletion.</b> The function delete removes the node x. The pointer <b>trail</b> points to the node before x. If x is the first node, trail is NULL and <code>first</code> is changed.</p>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct listNode *listPointer;
+struct listNode { int data; listPointer link; };
+
+void insert(listPointer *first, listPointer x, int item)
+{   /* insert a node with item after the node x */
+    listPointer temp = malloc(sizeof(*temp));
+    if (temp == NULL) exit(EXIT_FAILURE);
+    temp-&gt;data = item;
+    if (*first) {
+        temp-&gt;link = x-&gt;link;
+        x-&gt;link = temp;
+    } else {
+        temp-&gt;link = NULL;
+        *first = temp;
+    }
+}
+
+void deleteNode(listPointer *first, listPointer trail, listPointer x)
+{   /* delete x; trail is the node before x, or NULL */
+    if (trail) trail-&gt;link = x-&gt;link;
+    else *first = (*first)-&gt;link;
+    free(x);
+}
+
+listPointer search(listPointer first, int item, listPointer *trail)
+{   /* find the node with item and the node before it */
+    *trail = NULL;
+    while (first &amp;&amp; first-&gt;data != item) {
+        *trail = first;
+        first = first-&gt;link;
+    }
+    return first;
+}
+
+void printList(listPointer first)
+{
+    printf("The list contains:");
+    for (; first; first = first-&gt;link) printf(" %d", first-&gt;data);
+    printf("\n");
+}
+
+int main(void)
+{
+    listPointer first = NULL, trail, x;
+
+    insert(&amp;first, NULL, 10);          /* 10 */
+    insert(&amp;first, first, 30);         /* 10 30 */
+    insert(&amp;first, first, 20);         /* 10 20 30 */
+    printList(first);
+    x = search(first, 20, &amp;trail);
+    deleteNode(&amp;first, trail, x);      /* a node in the middle */
+    printList(first);
+    x = search(first, 10, &amp;trail);
+    deleteNode(&amp;first, trail, x);      /* the first node */
+    printList(first);
+    free(first);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>The list contains: 10 20 30
+The list contains: 10 30
+The list contains: 30</pre>
+<h2 id="s6">3.6 Linked Stacks and Queues</h2>
+<p>When several stacks or queues are needed at the same time, arrays waste memory or must be moved. With <b>linked lists</b> every stack and queue grows as it needs, until the whole memory is used.</p>
+<figure><svg viewBox="0 0 493.3 133.5" role="img" aria-label="A linked stack and a linked queue" font-family="Verdana,DejaVu Sans,sans-serif"><text x="45.5" y="33.2" font-size="7.6" fill="#1d1d1f" font-weight="700">top</text><path d="M62.6 30.5L88.4 30.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M88.4 30.5L84.8 29L84.8 32.1Z" fill="#1f3a5f"/><path d="M88.4 39.3L113.3 39.3L113.3 21.8L88.4 21.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="98.2" y="33.3" font-size="7.4" fill="#1d1d1f" font-weight="700">C</text><path d="M113.3 39.3L126.7 39.3L126.7 21.8L113.3 21.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="120" cy="30.5" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="120" cy="30.5" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="120" cy="30.5" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M120 30.5L152.5 30.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M152.5 30.5L148.9 29L148.9 32.1Z" fill="#1f3a5f"/><path d="M152.5 39.3L177.4 39.3L177.4 21.8L152.5 21.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="162.1" y="33.3" font-size="7.4" fill="#1d1d1f" font-weight="700">B</text><path d="M177.4 39.3L190.8 39.3L190.8 21.8L177.4 21.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="184.1" cy="30.5" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="184.1" cy="30.5" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="184.1" cy="30.5" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M184.1 30.5L216.7 30.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M216.7 30.5L213 29L213 32.1Z" fill="#1f3a5f"/><path d="M216.7 39.3L241.5 39.3L241.5 21.8L216.7 21.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="226.2" y="33.3" font-size="7.4" fill="#1d1d1f" font-weight="700">A</text><path d="M241.5 39.3L254.9 39.3L254.9 21.8L241.5 21.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M241.5 39.3L254.9 21.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="315.9" y="33.2" font-size="7" fill="#1d1d1f">(a) linked stack: push and pop at C</text><path d="M88.4 93.1L113.3 93.1L113.3 75.5L88.4 75.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="98" y="87.1" font-size="7.4" fill="#1d1d1f" font-weight="700">A</text><path d="M113.3 93.1L126.7 93.1L126.7 75.5L113.3 75.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="120" cy="84.3" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="120" cy="84.3" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="120" cy="84.3" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M120 84.3L152.5 84.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M152.5 84.3L148.9 82.8L148.9 85.9Z" fill="#1f3a5f"/><path d="M152.5 93.1L177.4 93.1L177.4 75.5L152.5 75.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="162.1" y="87.1" font-size="7.4" fill="#1d1d1f" font-weight="700">B</text><path d="M177.4 93.1L190.8 93.1L190.8 75.5L177.4 75.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="184.1" cy="84.3" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="184.1" cy="84.3" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="184.1" cy="84.3" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M184.1 84.3L216.7 84.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M216.7 84.3L213 82.8L213 85.9Z" fill="#1f3a5f"/><path d="M216.7 93.1L241.5 93.1L241.5 75.5L216.7 75.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="226.4" y="87.1" font-size="7.4" fill="#1d1d1f" font-weight="700">C</text><path d="M241.5 93.1L254.9 93.1L254.9 75.5L241.5 75.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M241.5 93.1L254.9 75.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="38.4" y="87" font-size="7.6" fill="#1d1d1f" font-weight="700">front</text><path d="M62.6 84.3L88.4 84.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M88.4 84.3L84.8 82.8L84.8 85.9Z" fill="#1f3a5f"/><text x="226.4" y="113.9" font-size="7.6" fill="#1d1d1f" font-weight="700">rear</text><path d="M235.3 106L235.3 93.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M235.3 93.6L233.7 97.3L236.8 97.3Z" fill="#1f3a5f"/><text x="315.9" y="82.9" font-size="7" fill="#1d1d1f">(b) linked queue: delete at A</text><text x="315.9" y="94.2" font-size="7" fill="#1d1d1f">add after C</text></svg><figcaption>Figure 3.8 A linked stack and a linked queue</figcaption></figure>
+<ul><li><b>Linked stack:</b> top points to the first node. Push inserts a node <b>before</b> the first node, and pop removes the first node. All the links point from the top to the bottom.</li><li><b>Linked queue:</b> front points to the first node and rear to the last node. Addq puts a node <b>after rear</b>, and deleteq removes the node at the <b>front</b>. The links point from the front to the rear.</li></ul>
+<p>Both operations take O(1) time, and nothing is moved.</p>
+<div class="tw"><table><thead><tr><th>Structure</th><th>Empty</th><th>Full</th></tr></thead><tbody><tr><td>Linked stack i</td><td>top[i] = NULL</td><td>Only if the memory is used up</td></tr><tr><td>Linked queue i</td><td>front[i] = NULL</td><td>Only if the memory is used up</td></tr></tbody></table></div>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#define MAX_STACKS 10
+
+typedef struct node *pointer;
+struct node { int data; pointer link; };
+
+pointer top[MAX_STACKS];                 /* all NULL: empty stacks */
+pointer front = NULL, rear = NULL;       /* an empty queue */
+
+pointer getNode(int item, pointer link)
+{
+    pointer t = malloc(sizeof(*t));
+    if (t == NULL) exit(EXIT_FAILURE);
+    t-&gt;data = item;
+    t-&gt;link = link;
+    return t;
+}
+
+void push(int i, int item) { top[i] = getNode(item, top[i]); }
+
+int pop(int i)
+{   /* remove the top element of stack i */
+    pointer temp = top[i];
+    int item;
+    if (!temp) { printf("stack %d is empty\n", i); return -1; }
+    item = temp-&gt;data;
+    top[i] = temp-&gt;link;
+    free(temp);
+    return item;
+}
+
+void addq(int item)
+{   /* add an item at the rear of the queue */
+    pointer temp = getNode(item, NULL);
+    if (front) rear-&gt;link = temp;
+    else front = temp;
+    rear = temp;
+}
+
+int deleteq(void)
+{   /* remove the element at the front */
+    pointer temp = front;
+    int item;
+    if (!temp) { printf("queue is empty\n"); return -1; }
+    item = temp-&gt;data;
+    front = temp-&gt;link;
+    free(temp);
+    return item;
+}
+
+int main(void)
+{
+    int i;
+    for (i = 1; i &lt;= 3; i++) { push(0, i); addq(i); }
+    printf("stack:"); for (i = 0; i &lt; 3; i++) printf(" %d", pop(0));
+    printf("\nqueue:"); for (i = 0; i &lt; 3; i++) printf(" %d", deleteq());
+    printf("\n");
+    pop(0);
+    deleteq();
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>stack: 3 2 1
+queue: 1 2 3
+stack 0 is empty
+queue is empty</pre>
+<h2 id="s7">3.7 Additional List Operations</h2>
+<h3>3.7.1 Operations for chains</h3>
+<p><b>Inverting a chain.</b> The links are turned around one after the other. Three pointers are used: <b>lead</b> goes through the chain, <b>middle</b> is the node before it, and <b>trail</b> is the node before middle. No extra nodes are needed.</p>
+<figure><svg viewBox="0 0 493.3 131.4" role="img" aria-label="Inverting a chain: two links are already turned around" font-family="Verdana,DejaVu Sans,sans-serif"><text x="34.7" y="33.2" font-size="7" fill="#1d1d1f" font-style="italic">before</text><path d="M115.3 39.3L140.1 39.3L140.1 21.8L115.3 21.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="125.1" y="33.3" font-size="7.4" fill="#1d1d1f" font-weight="700">1</text><path d="M140.1 39.3L153.6 39.3L153.6 21.8L140.1 21.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="146.9" cy="30.5" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="146.9" cy="30.5" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="146.9" cy="30.5" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M146.9 30.5L187.7 30.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M187.7 30.5L184 29L184 32.1Z" fill="#1f3a5f"/><path d="M187.7 39.3L212.5 39.3L212.5 21.8L187.7 21.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="197.5" y="33.3" font-size="7.4" fill="#1d1d1f" font-weight="700">2</text><path d="M212.5 39.3L226 39.3L226 21.8L212.5 21.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="219.2" cy="30.5" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="219.2" cy="30.5" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="219.2" cy="30.5" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M219.2 30.5L260.1 30.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M260.1 30.5L256.4 29L256.4 32.1Z" fill="#1f3a5f"/><path d="M260.1 39.3L284.9 39.3L284.9 21.8L260.1 21.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="269.9" y="33.3" font-size="7.4" fill="#1d1d1f" font-weight="700">3</text><path d="M284.9 39.3L298.3 39.3L298.3 21.8L284.9 21.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="291.6" cy="30.5" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="291.6" cy="30.5" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="291.6" cy="30.5" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M291.6 30.5L332.5 30.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M332.5 30.5L328.8 29L328.8 32.1Z" fill="#1f3a5f"/><path d="M332.5 39.3L357.3 39.3L357.3 21.8L332.5 21.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="342.2" y="33.3" font-size="7.4" fill="#1d1d1f" font-weight="700">4</text><path d="M357.3 39.3L370.7 39.3L370.7 21.8L357.3 21.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M357.3 39.3L370.7 21.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><text x="34.7" y="80.8" font-size="7" fill="#1d1d1f" font-style="italic">during</text><path d="M115.3 86.9L140.1 86.9L140.1 69.3L115.3 69.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="125.1" y="80.9" font-size="7.4" fill="#1d1d1f" font-weight="700">1</text><path d="M140.1 86.9L153.6 86.9L153.6 69.3L140.1 69.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M187.7 86.9L212.5 86.9L212.5 69.3L187.7 69.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="197.5" y="80.9" font-size="7.4" fill="#1d1d1f" font-weight="700">2</text><path d="M212.5 86.9L226 86.9L226 69.3L212.5 69.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M260.1 86.9L284.9 86.9L284.9 69.3L260.1 69.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="269.9" y="80.9" font-size="7.4" fill="#1d1d1f" font-weight="700">3</text><path d="M284.9 86.9L298.3 86.9L298.3 69.3L284.9 69.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M332.5 86.9L357.3 86.9L357.3 69.3L332.5 69.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="342.2" y="80.9" font-size="7.4" fill="#1d1d1f" font-weight="700">4</text><path d="M357.3 86.9L370.7 86.9L370.7 69.3L357.3 69.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M140.1 86.9L153.6 69.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="219.2" cy="78.1" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="219.2" cy="78.1" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="219.2" cy="78.1" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M219.2 78.1L219.2 59.5L127.7 59.5" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M127.7 59.5L127.7 68.8" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M127.7 68.8L129.3 65.1L126.2 65.1Z" fill="#c0392b"/><circle cx="291.6" cy="78.1" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="291.6" cy="78.1" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="291.6" cy="78.1" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M291.6 78.1L332.5 78.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M332.5 78.1L328.8 76.5L328.8 79.7Z" fill="#1f3a5f"/><path d="M357.3 86.9L370.7 69.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M127.7 100.9L127.7 87.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M127.7 87.4L126.2 91.1L129.3 91.1Z" fill="#1f3a5f"/><text x="119.4" y="109.7" font-size="7.2" fill="#1d1d1f" font-weight="700">trail</text><path d="M200.1 100.9L200.1 87.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M200.1 87.4L198.6 91.1L201.7 91.1Z" fill="#1f3a5f"/><text x="186.4" y="109.7" font-size="7.2" fill="#1d1d1f" font-weight="700">middle</text><path d="M272.5 100.9L272.5 87.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M272.5 87.4L270.9 91.1L274 91.1Z" fill="#1f3a5f"/><text x="263.9" y="109.7" font-size="7.2" fill="#1d1d1f" font-weight="700">lead</text></svg><figcaption>Figure 3.9 Inverting a chain: two links are already turned around</figcaption></figure>
+<p><b>Concatenating two chains.</b> Chain 2 is put behind chain 1: the last node of chain 1 is found, and its link is set to the first node of chain 2.</p>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct listNode *listPointer;
+struct listNode { int data; listPointer link; };
+
+listPointer invert(listPointer lead)
+{   /* invert the list pointed to by lead */
+    listPointer middle = NULL, trail;
+    while (lead) {
+        trail = middle;
+        middle = lead;
+        lead = lead-&gt;link;
+        middle-&gt;link = trail;
+    }
+    return middle;
+}
+
+listPointer concatenate(listPointer ptr1, listPointer ptr2)
+{   /* list 1 followed by list 2 */
+    listPointer temp;
+    if (!ptr1) return ptr2;
+    if (!ptr2) return ptr1;
+    for (temp = ptr1; temp-&gt;link; temp = temp-&gt;link)
+        ;
+    temp-&gt;link = ptr2;
+    return ptr1;
+}
+
+listPointer make(int from, int to)
+{   /* the chain from, from + 1, ..., to */
+    listPointer p;
+    if (from &gt; to) return NULL;
+    p = malloc(sizeof(*p));
+    if (p == NULL) exit(EXIT_FAILURE);
+    p-&gt;data = from;
+    p-&gt;link = make(from + 1, to);
+    return p;
+}
+
+void print(listPointer p)
+{
+    for (; p; p = p-&gt;link) printf("%d ", p-&gt;data);
+    printf("\n");
+}
+
+int main(void)
+{
+    listPointer a = make(1, 5), b = make(8, 10);
+    a = invert(a);
+    print(a);
+    a = concatenate(a, b);
+    print(a);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>5 4 3 2 1
+5 4 3 2 1 8 9 10</pre>
+<p>The time of invert is O(length), and the time of concatenate is O(length of list 1).</p>
+<h3>3.7.2 Operations for circularly linked lists</h3>
+<p>In a <b>circular list</b> the link of the last node points back to the <b>first node</b>. So every node can be reached from every other node. It is best to keep a pointer <b>last</b> to the <b>last node</b>. Then a node can be inserted at the front <b>and</b> at the rear in O(1) time.</p>
+<figure><svg viewBox="0 0 493.3 106.6" role="img" aria-label="A circular list with the pointer last" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M125.7 60L150.5 60L150.5 42.4L125.7 42.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="135.4" y="54" font-size="7.4" fill="#1d1d1f" font-weight="700">1</text><path d="M150.5 60L163.9 60L163.9 42.4L150.5 42.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="157.2" cy="51.2" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="157.2" cy="51.2" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="157.2" cy="51.2" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M157.2 51.2L198 51.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M198 51.2L194.4 49.7L194.4 52.8Z" fill="#1f3a5f"/><path d="M198 60L222.9 60L222.9 42.4L198 42.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="207.8" y="54" font-size="7.4" fill="#1d1d1f" font-weight="700">2</text><path d="M222.9 60L236.3 60L236.3 42.4L222.9 42.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="229.6" cy="51.2" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="229.6" cy="51.2" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="229.6" cy="51.2" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M229.6 51.2L270.4 51.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M270.4 51.2L266.7 49.7L266.7 52.8Z" fill="#1f3a5f"/><path d="M270.4 60L295.2 60L295.2 42.4L270.4 42.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="280.2" y="54" font-size="7.4" fill="#1d1d1f" font-weight="700">3</text><path d="M295.2 60L308.7 60L308.7 42.4L295.2 42.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="302" cy="51.2" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="302" cy="51.2" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="302" cy="51.2" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M302 51.2L342.8 51.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M342.8 51.2L339.1 49.7L339.1 52.8Z" fill="#1f3a5f"/><path d="M342.8 60L367.6 60L367.6 42.4L342.8 42.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="352.6" y="54" font-size="7.4" fill="#1d1d1f" font-weight="700">4</text><path d="M367.6 60L381.1 60L381.1 42.4L367.6 42.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><circle cx="374.3" cy="51.2" r="1.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="374.3" cy="51.2" r="1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><circle cx="374.3" cy="51.2" r="0.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M374.3 51.2L392.9 51.2L392.9 24.3L138.1 24.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M138.1 24.3L138.1 41.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M138.1 41.9L139.6 38.2L136.5 38.2Z" fill="#1f3a5f"/><text x="347.4" y="84.9" font-size="7.6" fill="#1d1d1f" font-weight="700">last</text><path d="M355.2 76L355.2 60.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M355.2 60.5L353.6 64.2L356.8 64.2Z" fill="#1f3a5f"/><text x="99.1" y="84.9" font-size="7" fill="#1d1d1f">first node = last-&gt;link</text><path d="M138.1 76L138.1 60.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M138.1 60.5L136.5 64.2L139.6 64.2Z" fill="#1f3a5f"/></svg><figcaption>Figure 3.10 A circular list with the pointer last</figcaption></figure>
+<pre>void insertFront(listPointer *last, listPointer node)
+{   /* insert node at the front of the circular list */
+    if (!(*last)) {               /* list is empty */
+        *last = node;
+        node-&gt;link = node;
+    } else {
+        node-&gt;link = (*last)-&gt;link;
+        (*last)-&gt;link = node;
+    }
+}
+
+int length(listPointer last)
+{   /* find the length of a circular list */
+    listPointer temp;
+    int count = 0;
+    if (last) {
+        temp = last;
+        do {
+            count++;
+            temp = temp-&gt;link;
+        } while (temp != last);
+    }
+    return count;
+}</pre>
+<p>To insert at the <b>rear</b>, add the statement <code>*last = node;</code> in the else part. The loop of a circular list needs a <b>do-while</b>, because there is no NULL at the end.</p>
+<h2 id="s8">3.8 Sparse Matrices with Linked Lists</h2>
+<p>In module 1 a sparse matrix was stored as an array of triples. When elements are added and removed, many triples must be moved. A linked representation avoids this.</p>
+<ul><li>Each <b>column</b> and each <b>row</b> of the matrix is a <b>circularly linked list with a header node</b>.</li><li>The header node for row i is <b>also</b> the header node for column i. So the number of header nodes is max(number of rows, number of columns).</li><li>Every header node is in three lists: a row list (by right), a column list (by down) and the list of header nodes (by next).</li><li>The list of header nodes has its own header node, which stores the dimensions of the matrix and the number of nonzero elements.</li></ul>
+<p>Each <b>nonzero element</b> has an entry node with five fields: <b>row, col, value</b>, and the pointers <b>down</b> (next element in the same column) and <b>right</b> (next element in the same row).</p>
+<figure><svg viewBox="0 0 493.3 100.4" role="img" aria-label="Node structures for a sparse matrix (the field tag is not drawn)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M107.1 40.9L148.4 40.9L148.4 24.3L107.1 24.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="120" y="35.2" font-size="7" fill="#1d1d1f">next</text><path d="M86.4 57.4L127.7 57.4L127.7 40.9L86.4 40.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="97.7" y="51.7" font-size="7" fill="#1d1d1f">down</text><path d="M127.7 57.4L169.1 57.4L169.1 40.9L127.7 40.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="140.2" y="51.7" font-size="7" fill="#1d1d1f">right</text><text x="95.9" y="72.5" font-size="7" fill="#1d1d1f" font-weight="700">(a) header node</text><path d="M293.2 40.9L326.3 40.9L326.3 24.3L293.2 24.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="303.2" y="35.2" font-size="7" fill="#1d1d1f">row</text><path d="M326.3 40.9L359.3 40.9L359.3 24.3L326.3 24.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="337.9" y="35.2" font-size="7" fill="#1d1d1f">col</text><path d="M359.3 40.9L392.4 40.9L392.4 24.3L359.3 24.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="366.4" y="35.2" font-size="7" fill="#1d1d1f">value</text><path d="M293.2 57.4L342.8 57.4L342.8 40.9L293.2 40.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="308.6" y="51.7" font-size="7" fill="#1d1d1f">down</text><path d="M342.8 57.4L392.4 57.4L392.4 40.9L342.8 40.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="359.4" y="51.7" font-size="7" fill="#1d1d1f">right</text><text x="314.1" y="72.5" font-size="7" fill="#1d1d1f" font-weight="700">(b) entry node</text></svg><figcaption>Figure 3.11 Node structures for a sparse matrix (the field tag is not drawn)</figcaption></figure>
+<pre>typedef enum {head, entry} tagfield;
+typedef struct matrixNode *matrixPointer;
+typedef struct { int row, col, value; } entryNode;
+struct matrixNode {
+    matrixPointer down;
+    matrixPointer right;
+    tagfield tag;
+    union {
+        matrixPointer next;      /* for a header node */
+        entryNode     entry;     /* for an element */
+    } u;
+};</pre>
+<p>Take the 4 × 4 matrix</p>
+<div class="fx"><table class="mt"><tbody><tr><td>2</td><td>0</td><td>11</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>5</td></tr><tr><td>0</td><td>4</td><td>0</td><td>0</td></tr><tr><td>9</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 205.8" role="img" aria-label="Linked representation of the 4 × 4 matrix (each box: row, col, value; H = header nodes)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M143.2 38.8L174.3 38.8L174.3 22.3L143.2 22.3Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="153" y="33.3" font-size="7.4" fill="#1d1d1f" font-weight="700">H0</text><path d="M223.9 38.8L254.9 38.8L254.9 22.3L223.9 22.3Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="233.7" y="33.3" font-size="7.4" fill="#1d1d1f" font-weight="700">H1</text><path d="M304.5 38.8L335.6 38.8L335.6 22.3L304.5 22.3Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="314.3" y="33.3" font-size="7.4" fill="#1d1d1f" font-weight="700">H2</text><path d="M385.2 38.8L416.2 38.8L416.2 22.3L385.2 22.3Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="395" y="33.3" font-size="7.4" fill="#1d1d1f" font-weight="700">H3</text><path d="M50.2 76L81.2 76L81.2 59.5L50.2 59.5Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="60" y="70.6" font-size="7.4" fill="#1d1d1f" font-weight="700">H0</text><path d="M50.2 111.2L81.2 111.2L81.2 94.6L50.2 94.6Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="60" y="105.7" font-size="7.4" fill="#1d1d1f" font-weight="700">H1</text><path d="M50.2 146.3L81.2 146.3L81.2 129.8L50.2 129.8Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="60" y="140.9" font-size="7.4" fill="#1d1d1f" font-weight="700">H2</text><path d="M50.2 181.5L81.2 181.5L81.2 165L50.2 165Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="60" y="176" font-size="7.4" fill="#1d1d1f" font-weight="700">H3</text><path d="M132.9 76L184.6 76L184.6 59.5L132.9 59.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="148.3" y="70.6" font-size="7.4" fill="#1d1d1f" font-weight="700">0 0 2</text><path d="M294.2 76L345.9 76L345.9 59.5L294.2 59.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="307" y="70.6" font-size="7.4" fill="#1d1d1f" font-weight="700">0 2 11</text><path d="M374.8 111.2L426.5 111.2L426.5 94.6L374.8 94.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="390.3" y="105.7" font-size="7.4" fill="#1d1d1f" font-weight="700">1 3 5</text><path d="M213.6 146.3L265.2 146.3L265.2 129.8L213.6 129.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="229" y="140.9" font-size="7.4" fill="#1d1d1f" font-weight="700">2 1 4</text><path d="M132.9 181.5L184.6 181.5L184.6 165L132.9 165Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="148.3" y="176" font-size="7.4" fill="#1d1d1f" font-weight="700">3 0 9</text><path d="M81.2 67.8L132.9 67.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M132.9 67.8L129.2 66.2L129.2 69.3Z" fill="#1f3a5f"/><path d="M184.6 67.8L294.2 67.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M294.2 67.8L290.5 66.2L290.5 69.3Z" fill="#1f3a5f"/><path d="M81.2 102.9L374.8 102.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M374.8 102.9L371.2 101.4L371.2 104.5Z" fill="#1f3a5f"/><path d="M81.2 138.1L213.6 138.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M213.6 138.1L209.9 136.5L209.9 139.6Z" fill="#1f3a5f"/><path d="M81.2 173.2L132.9 173.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M132.9 173.2L129.2 171.7L129.2 174.8Z" fill="#1f3a5f"/><path d="M158.8 38.8L158.8 59.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M158.8 59.5L160.3 55.8L157.2 55.8Z" fill="#1f3a5f"/><path d="M158.8 76L158.8 165" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M158.8 165L160.3 161.3L157.2 161.3Z" fill="#1f3a5f"/><path d="M239.4 38.8L239.4 129.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M239.4 129.8L241 126.1L237.8 126.1Z" fill="#1f3a5f"/><path d="M320 38.8L320 59.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M320 59.5L321.6 55.8L318.5 55.8Z" fill="#1f3a5f"/><path d="M400.7 38.8L400.7 94.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M400.7 94.6L402.3 91L399.1 91Z" fill="#1f3a5f"/><text x="41.1" y="33.2" font-size="6.4" fill="#1d1d1f" font-style="italic">rows / columns</text></svg><figcaption>Figure 3.12 Linked representation of the 4 × 4 matrix (each box: row, col, value; H = header nodes)</figcaption></figure>
+<p>The arrows to the right link the elements of a row, and the arrows down link the elements of a column. At the end every list goes back to its header node (not drawn).</p>
+<p><b>Memory:</b> a matrix with numRows rows, numCols columns and numTerms nonzero elements needs <b>max(numRows, numCols) + numTerms + 1</b> nodes. Here this is 4 + 5 + 1 = 10 nodes.</p>
+<p><b>Reading a matrix:</b> the elements are read in the order of rows. For every element a node is taken, and it is linked at the end of the current row and at the end of its column. At last all the column lists and the list of header nodes are closed. The time is O(numRows + numCols + numTerms). To <b>write</b> the matrix, we go along the right pointers of each row. To <b>erase</b> it, every row list is freed.</p>
+<h2 id="s9">3.9 Doubly Linked Lists</h2>
+<p>In a singly linked list we can move only <b>forward</b>. To delete a node we must know the node before it. If movement in both directions is needed, a <b>doubly linked list</b> is used. Every node has at least three fields: <b>llink</b> (left link), <b>data</b> and <b>rlink</b> (right link).</p>
+<pre>typedef struct node *nodePointer;
+struct node {
+    nodePointer llink;
+    element     data;
+    nodePointer rlink;
+};</pre>
+<p>The list may be circular, and it may have a <b>header node</b>, whose data field is usually empty. For every node ptr in such a list</p>
+<p><b>ptr = ptr-&gt;llink-&gt;rlink = ptr-&gt;rlink-&gt;llink</b></p>
+<p>An empty list has only the header node, and both its links point to itself.</p>
+<figure><svg viewBox="0 0 493.3 112.8" role="img" aria-label="A doubly linked circular list with a header node" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M82.2 62.1L94.6 62.1L94.6 44.5L82.2 44.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M94.6 62.1L119.5 62.1L119.5 44.5L94.6 44.5Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><path d="M119.5 62.1L131.9 62.1L131.9 44.5L119.5 44.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="99" y="56" font-size="6.6" fill="#1d1d1f">head</text><path d="M175.3 62.1L187.7 62.1L187.7 44.5L175.3 44.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M187.7 62.1L212.5 62.1L212.5 44.5L187.7 44.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="197.2" y="56.1" font-size="7.4" fill="#1d1d1f" font-weight="700">A</text><path d="M212.5 62.1L224.9 62.1L224.9 44.5L212.5 44.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M268.4 62.1L280.8 62.1L280.8 44.5L268.4 44.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M280.8 62.1L305.6 62.1L305.6 44.5L280.8 44.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="290.3" y="56.1" font-size="7.4" fill="#1d1d1f" font-weight="700">B</text><path d="M305.6 62.1L318 62.1L318 44.5L305.6 44.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M361.4 62.1L373.8 62.1L373.8 44.5L361.4 44.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M373.8 62.1L398.6 62.1L398.6 44.5L373.8 44.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="383.5" y="56.1" font-size="7.4" fill="#1d1d1f" font-weight="700">C</text><path d="M398.6 62.1L411 62.1L411 44.5L398.6 44.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M125.7 49.2L175.3 49.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M175.3 49.2L171.6 47.6L171.6 50.7Z" fill="#1f3a5f"/><path d="M181.5 57.4L131.9 57.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M131.9 57.4L135.6 59L135.6 55.9Z" fill="#1f3a5f"/><path d="M218.7 49.2L268.4 49.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M268.4 49.2L264.7 47.6L264.7 50.7Z" fill="#1f3a5f"/><path d="M274.6 57.4L224.9 57.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M224.9 57.4L228.6 59L228.6 55.9Z" fill="#1f3a5f"/><path d="M311.8 49.2L361.4 49.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M361.4 49.2L357.7 47.6L357.7 50.7Z" fill="#1f3a5f"/><path d="M367.6 57.4L318 57.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M318 57.4L321.7 59L321.7 55.9Z" fill="#1f3a5f"/><path d="M404.8 49.2L429.6 49.2L429.6 26.4L100.9 26.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M100.9 26.4L100.9 44.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M100.9 44.5L102.4 40.8L99.3 40.8Z" fill="#1f3a5f"/><path d="M88.4 57.4L63.6 57.4L63.6 80.2L392.4 80.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M392.4 80.2L392.4 62.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M392.4 62.1L390.9 65.8L394 65.8Z" fill="#1f3a5f"/></svg><figcaption>Figure 3.13 A doubly linked circular list with a header node</figcaption></figure>
+<p><b>Insertion</b> of newnode to the right of node needs four links. <b>Deletion</b> of a node needs only two links, and the node before it is known from llink.</p>
+<figure><svg viewBox="0 0 493.3 119" role="img" aria-label="Insertion and deletion in a doubly linked list" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M61.6 41.4L74 41.4L74 23.8L61.6 23.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M74 41.4L98.8 41.4L98.8 23.8L74 23.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="83.5" y="35.4" font-size="7.4" fill="#1d1d1f" font-weight="700">A</text><path d="M98.8 41.4L111.2 41.4L111.2 23.8L98.8 23.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M185.6 41.4L198 41.4L198 23.8L185.6 23.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M198 41.4L222.9 41.4L222.9 23.8L198 23.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="207.6" y="35.4" font-size="7.4" fill="#1d1d1f" font-weight="700">B</text><path d="M222.9 41.4L235.3 41.4L235.3 23.8L222.9 23.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M123.6 89L136 89L136 71.4L123.6 71.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M136 89L160.8 89L160.8 71.4L136 71.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="145.3" y="83" font-size="7.4" fill="#1d1d1f" font-weight="700">N</text><path d="M160.8 89L173.2 89L173.2 71.4L160.8 71.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M111.2 28.5L185.6 28.5" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M111.2 36.7L185.6 36.7" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M105 36.7L129.8 70.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M129.8 70.9L128.9 67L126.4 68.8Z" fill="#c0392b"/><path d="M127.7 80.2L92.6 41.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M92.6 41.9L93.9 45.7L96.2 43.6Z" fill="#1f3a5f"/><path d="M169.1 80.2L204.2 41.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M204.2 41.9L200.6 43.6L202.9 45.7Z" fill="#1f3a5f"/><path d="M191.8 36.7L167 70.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M167 70.9L170.5 68.8L167.9 67Z" fill="#c0392b"/><text x="87.1" y="101.5" font-size="7" fill="#1d1d1f">(a) insertion of N between A and B</text><path d="M278.7 72.4L291.1 72.4L291.1 54.8L278.7 54.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M291.1 72.4L315.9 72.4L315.9 54.8L291.1 54.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="300.6" y="66.4" font-size="7.4" fill="#1d1d1f" font-weight="700">A</text><path d="M315.9 72.4L328.3 72.4L328.3 54.8L315.9 54.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M340.7 72.4L353.1 72.4L353.1 54.8L340.7 54.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M353.1 72.4L377.9 72.4L377.9 54.8L353.1 54.8Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="362.7" y="66.4" font-size="7.4" fill="#1d1d1f" font-weight="700">X</text><path d="M377.9 72.4L390.4 72.4L390.4 54.8L377.9 54.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M402.8 72.4L415.2 72.4L415.2 54.8L402.8 54.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M415.2 72.4L440 72.4L440 54.8L415.2 54.8Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="424.8" y="66.4" font-size="7.4" fill="#1d1d1f" font-weight="700">B</text><path d="M440 72.4L452.4 72.4L452.4 54.8L440 54.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M328.3 63.6L340.7 63.6" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M390.4 63.6L402.8 63.6" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M322.1 63.6L322.1 38.8L423.4 38.8" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M423.4 38.8L423.4 54.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M423.4 54.3L425 50.6L421.9 50.6Z" fill="#c0392b"/><path d="M409 63.6L409 84.3L307.6 84.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M307.6 84.3L307.6 72.9" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M307.6 72.9L306.1 76.6L309.2 76.6Z" fill="#c0392b"/><text x="336.7" y="101.5" font-size="7" fill="#1d1d1f">(b) deletion of X</text></svg><figcaption>Figure 3.14 Insertion and deletion in a doubly linked list</figcaption></figure>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct node *nodePointer;
+struct node { nodePointer llink; int data; nodePointer rlink; };
+
+nodePointer newNode(int item)
+{   /* a node that points to itself */
+    nodePointer p = malloc(sizeof(*p));
+    if (p == NULL) exit(EXIT_FAILURE);
+    p-&gt;data = item;
+    p-&gt;llink = p-&gt;rlink = p;
+    return p;
+}
+
+void dinsert(nodePointer node, nodePointer newnode)
+{   /* insert newnode to the right of node */
+    newnode-&gt;llink = node;
+    newnode-&gt;rlink = node-&gt;rlink;
+    node-&gt;rlink-&gt;llink = newnode;
+    node-&gt;rlink = newnode;
+}
+
+void ddelete(nodePointer node, nodePointer deleted)
+{   /* delete a node from the doubly linked list */
+    if (node == deleted)
+        printf("Deletion of header node not permitted.\n");
+    else {
+        deleted-&gt;llink-&gt;rlink = deleted-&gt;rlink;
+        deleted-&gt;rlink-&gt;llink = deleted-&gt;llink;
+        free(deleted);
+    }
+}
+
+void show(nodePointer header)
+{
+    nodePointer p;
+    printf("forward:");
+    for (p = header-&gt;rlink; p != header; p = p-&gt;rlink) printf(" %d", p-&gt;data);
+    printf("   backward:");
+    for (p = header-&gt;llink; p != header; p = p-&gt;llink) printf(" %d", p-&gt;data);
+    printf("\n");
+}
+
+int main(void)
+{
+    nodePointer header = newNode(0);
+    dinsert(header, newNode(30));              /* at the front */
+    dinsert(header, newNode(10));
+    dinsert(header-&gt;rlink, newNode(20));       /* after 10 */
+    dinsert(header-&gt;llink, newNode(40));       /* at the end */
+    show(header);
+    ddelete(header, header-&gt;rlink-&gt;rlink);     /* delete 20 */
+    show(header);
+    ddelete(header, header);
+    return 0;
+}</pre>
+<p><b>Output</b></p>
+<pre>forward: 10 20 30 40   backward: 40 30 20 10
+forward: 10 30 40   backward: 40 30 10
+Deletion of header node not permitted.</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>Singly linked list</th><th>Doubly linked list</th></tr></thead><tbody><tr><td>Links in a node</td><td>One</td><td>Two: llink and rlink</td></tr><tr><td>Movement</td><td>Forward only</td><td>Forward and backward</td></tr><tr><td>Deletion of a given node</td><td>The node before it must be found</td><td>Direct, O(1)</td></tr><tr><td>Memory</td><td>Less</td><td>One more link for every node</td></tr><tr><td>Insertion</td><td>Two links change</td><td>Four links change</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example 3 (links after an insertion)</p><p><b>Question.</b> A doubly linked list has the nodes A and B next to each other. Write the four statements that insert a node N between A and B. Why can the statement <code>A-&gt;rlink = N</code> not be the first one, if only A and N are known?</p><p><b>Solution.</b> <code>N-&gt;llink = A;</code> <code>N-&gt;rlink = A-&gt;rlink;</code> <code>A-&gt;rlink-&gt;llink = N;</code> <code>A-&gt;rlink = N;</code></p><p>B is known only as A-&gt;rlink. If this link is changed first, <b>the address of B is lost</b>, and the other links of B and N cannot be set.</p></div>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>In the circular queue rear and front are moved with <code>% MAX_QUEUE_SIZE</code>. Forgetting the modulus leads outside the array.</li><li>front == rear means <b>empty</b>. Full is (rear + 1) % MAX_QUEUE_SIZE == front.</li><li>A circular queue of size n holds only n − 1 elements in this representation.</li><li>When a node is inserted, first set the link of the <b>new</b> node, and then the link of the node before it.</li><li>Save the pointer to the next node before <code>free</code>. A freed node must not be read.</li><li>A function that may change <code>first</code> needs the address of first (<code>listPointer *first</code>).</li><li>In a circular list there is no NULL at the end. A loop <code>while (p)</code> never stops.</li></ul></div>
+<h2 id="s10">3.10 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>MAX_QUEUE_SIZE = 8, front = 6, rear = 2. How many elements are in the circular queue?</b> (2 − 6 + 8) % 8 = 4.</li><li><b>Is that queue full when front = 3 and rear = 2?</b> Yes: (2 + 1) % 8 = 3 = front.</li><li><b>A dynamic circular queue with capacity 8 is doubled. What are front and rear then, before the new item is added?</b> front = 15, rear = 6.</li><li><b>Two stacks share an array of 10 places. When does an overflow happen?</b> When the two tops are next to each other, that is when all the 10 places are used.</li><li><b>How many links change when a node is inserted into a singly and into a doubly linked list?</b> 2 and 4.</li><li><b>What is the time to find the last node of a chain with n nodes?</b> O(n).</li><li><b>Why is a pointer to the last node better than one to the first node in a circular list?</b> Both ends can be reached in O(1) time: last and last-&gt;link.</li><li><b>How many nodes does a 6 × 9 sparse matrix with 12 nonzero elements need in the linked form?</b> 9 + 12 + 1 = 22.</li><li><b>How do you test that a doubly linked circular list with a header node is empty?</b> header-&gt;rlink == header.</li><li><b>Which operation is faster in an array than in a linked list?</b> Access to the element with a given index.</li></ol></div>
+<h2 id="s11">Quick Revision</h2>
+<div class="bx panel"><ul><li>Circular queue: rear = (rear + 1) % size, front = (front + 1) % size. Empty: front == rear. Full: (rear + 1) % size == front.</li><li>Dynamic circular queue: new array of double size, copy the two segments, front = 2 × capacity − 1, rear = capacity − 2.</li><li>n stacks in one array: boundary[i], top[i]; empty if they are equal, full if top[i] == boundary[i + 1].</li><li>Chain: nodes with data and link; the last link is NULL; the list is known by first.</li><li>Insertion after x: temp-&gt;link = x-&gt;link; x-&gt;link = temp. Deletion: trail-&gt;link = x-&gt;link; free(x).</li><li>Linked stack: push and pop at the first node. Linked queue: add at rear, delete at front. All O(1).</li><li>Invert: trail = middle, middle = lead, lead = lead-&gt;link, middle-&gt;link = trail.</li><li>Circular list: last-&gt;link is the first node. Keep the pointer last.</li><li>Sparse matrix with lists: header nodes and entry nodes (row, col, value, down, right).</li><li>Doubly linked list: llink, data, rlink; ptr = ptr-&gt;llink-&gt;rlink = ptr-&gt;rlink-&gt;llink.</li></ul></div>
+<h2 id="s12">3.11 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>What is a circular queue? Write the functions addq and deleteq for it.</li><li>Explain circular queues using dynamic arrays. Why is realloc alone not enough?</li><li>How are multiple stacks stored in one array? Write push and pop for the i-th stack.</li><li>What is a linked list? Explain insertion and deletion of a node with diagrams.</li><li>Write C functions to insert, delete and print nodes of a singly linked list.</li><li>Compare arrays and linked lists.</li><li>Explain linked stacks and linked queues with C functions.</li><li>Write C functions to invert a chain and to concatenate two chains.</li><li>What is a circularly linked list? Write functions to insert a node at the front and to find the length.</li><li>Explain the linked representation of a sparse matrix with an example.</li><li>What is a doubly linked list? Write functions for insertion and deletion.</li></ol></div>

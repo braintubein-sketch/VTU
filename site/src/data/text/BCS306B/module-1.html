@@ -1,0 +1,566 @@
+<h2 id="s1">1.1 What is Object-Oriented Programming?</h2>
+<p><b>C++</b> was developed by <b>Bjarne Stroustrup</b> at Bell Laboratories, starting in 1979. It was first called "C with Classes" and was renamed C++ in 1983. It is an extension of C: nearly every C program is also a C++ program, and C++ adds support for <b>object-oriented programming (OOP)</b>.</p>
+<p>A program has two parts: <b>code</b> and <b>data</b>. In structured programming, a program is organized around its <b>code</b> ("code acting on data"). In object-oriented programming it is organized around its <b>data</b> ("data controlling access to code"). The data and the functions that may use them are defined together.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Procedure-oriented (C)</th><th>Object-oriented (C++)</th></tr></thead><tbody><tr><td>Organized around</td><td>Functions</td><td>Objects</td></tr><tr><td>Data</td><td>Move freely from function to function; often global</td><td>Hidden inside an object; used only by its own functions</td></tr><tr><td>Design</td><td>Top-down</td><td>Bottom-up</td></tr><tr><td>New data and functions</td><td>Difficult to add</td><td>Easy to add with new classes</td></tr><tr><td>Reuse</td><td>Function libraries</td><td>Inheritance, templates</td></tr><tr><td>Overloading</td><td>No</td><td>Functions and operators</td></tr><tr><td>Examples</td><td>C, Pascal, FORTRAN</td><td>C++, Java, Python</td></tr></tbody></table></div>
+<h3>1.1.1 The three main ideas</h3>
+<figure><svg viewBox="0 0 493.3 104.4" role="img" aria-label="The three main ideas of object-oriented programming" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="147.1" height="76.4" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="87.5" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Encapsulation</text><text x="87.5" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">code and data are bound together in a</text><text x="87.5" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">class</text><text x="87.5" y="62" font-size="6.9" fill="#1d1d1f" text-anchor="middle">private data, public functions</text><text x="87.5" y="71.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">example: a bank account changes only</text><text x="87.5" y="80.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">by deposit and withdraw</text><rect x="173.1" y="14" width="147.1" height="76.4" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="35" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Polymorphism</text><text x="246.6" y="48.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">one interface, multiple methods</text><text x="246.6" y="57.4" font-size="6.9" fill="#1d1d1f" text-anchor="middle">overloading, virtual functions</text><text x="246.6" y="66.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">example: abs( ) for int, long and</text><text x="246.6" y="75.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">double</text><rect x="332.2" y="14" width="147.1" height="76.4" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="405.7" y="39.6" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Inheritance</text><text x="405.7" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">a derived class gets the members of its</text><text x="405.7" y="62" font-size="6.9" fill="#1d1d1f" text-anchor="middle">base class</text><text x="405.7" y="71.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">example: apple, fruit, food</text></svg><figcaption>Figure 1.1 The three main ideas of object-oriented programming</figcaption></figure>
+<p><b>1. Encapsulation</b> is the mechanism that binds together code and the data it works with, and keeps both safe from outside interference and misuse. When code and data are linked in this way, an <b>object</b> is created. Inside an object, code and data can be <b>private</b> (known only to the other parts of the object) or <b>public</b> (can be used by the rest of the program). The public part is a controlled interface to the private part.</p>
+<p><b>2. Polymorphism</b> is characterized by the phrase <b>"one interface, multiple methods"</b>. One general class of actions has one name, and the compiler selects the specific action. Example: in C, three different functions are needed for the absolute value: abs( ), labs( ) and fabs( ). In C++ all of them can have the same name. C++ supports <b>compile-time</b> polymorphism (function and operator overloading) and <b>run-time</b> polymorphism (virtual functions).</p>
+<p><b>3. Inheritance</b> is the process by which one object can acquire the properties of another one. It supports <b>classification</b>: a red apple belongs to the class <i>apple</i>, which belongs to the class <i>fruit</i>, which belongs to the larger class <i>food</i>. An object has to define only the qualities that make it unique.</p>
+<h2 id="s2">1.2 A First C++ Program</h2>
+<pre>#include &lt;iostream&gt;                 // header for input and output
+#include &lt;string&gt;
+using namespace std;                // use the standard namespace
+
+int main()
+{
+    string name;                    // declare where it is needed
+    cout &lt;&lt; "Enter name and age: ";
+    int age;
+    cin &gt;&gt; name &gt;&gt; age;             // input from the keyboard
+    cout &lt;&lt; "Hello " &lt;&lt; name &lt;&lt; "!\n";
+    cout &lt;&lt; "Next year you are " &lt;&lt; age + 1 &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Enter name and age: Asha 20
+Hello Asha!
+Next year you are 21</pre>
+<ul><li><code>cout &lt;&lt;</code> <b>inserts</b> a value into the output stream (the screen). <code>cin &gt;&gt;</code> <b>extracts</b> a value from the input stream (the keyboard). No format string such as <code>%d</code> is needed, because the compiler knows the type.</li><li><code>//</code> starts a comment that ends at the end of the line. <code>/* ... */</code> also works, as in C.</li><li><code>endl</code> writes a new line and flushes the output.</li></ul>
+<p><b>New features compared with C</b></p>
+<div class="tw"><table><thead><tr><th>Feature</th><th>In C++</th></tr></thead><tbody><tr><td>Headers</td><td>Modern headers have no .h: <code>&lt;iostream&gt;</code>; the C headers are <code>&lt;cstdio&gt;</code>, <code>&lt;cmath&gt;</code>, <code>&lt;cstring&gt;</code></td></tr><tr><td>Namespace</td><td>The names of the library are in the namespace <code>std</code>. <code>using namespace std;</code> makes them visible</td></tr><tr><td>Declarations</td><td>A variable can be declared anywhere in a block, not only at its start</td></tr><tr><td>Empty parameter list</td><td><code>int f()</code> means that f has no parameters</td></tr><tr><td>Prototypes</td><td>Every function must be declared before it is called</td></tr><tr><td>Return type</td><td>It must always be written; the default int of old C is not allowed</td></tr><tr><td>Type bool</td><td>With the constants true and false</td></tr></tbody></table></div>
+<p><b>Old-style and modern C++.</b> Old programs use <code>#include &lt;iostream.h&gt;</code> and no namespace. Modern (standard) C++ uses <code>#include &lt;iostream&gt;</code> with <code>using namespace std;</code>. A modern compiler rejects the old form.</p>
+<h4>Program 1: Largest of three numbers</h4>
+<p><b>Question.</b> Develop a C++ program to find the largest of three numbers.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int a, b, c;
+    cout &lt;&lt; "Enter three numbers: ";
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+    int big = a;
+    if (b &gt; big) big = b;
+    if (c &gt; big) big = c;
+    cout &lt;&lt; "Largest = " &lt;&lt; big &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Enter three numbers: 45 78 62
+Largest = 78</pre>
+<h4>Program 2: Sorting in ascending and descending order</h4>
+<p><b>Question.</b> Develop a C++ program to sort the elements in ascending and descending order.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+void sort(int a[], int n, bool up)          // bubble sort
+{
+    for (int i = 0; i &lt; n - 1; i++)
+        for (int j = 0; j &lt; n - 1 - i; j++)
+            if (up ? a[j] &gt; a[j + 1] : a[j] &lt; a[j + 1]) {
+                int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+            }
+}
+void show(const char *title, const int a[], int n)
+{
+    cout &lt;&lt; title;
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; " " &lt;&lt; a[i];
+    cout &lt;&lt; endl;
+}
+int main()
+{
+    int a[50], n;
+    cout &lt;&lt; "How many elements? ";
+    cin &gt;&gt; n;
+    cout &lt;&lt; "Enter the elements: ";
+    for (int i = 0; i &lt; n; i++) cin &gt;&gt; a[i];
+    sort(a, n, true);
+    show("Ascending: ", a, n);
+    sort(a, n, false);
+    show("Descending:", a, n);
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>How many elements? 5
+Enter the elements: 42 17 88 5 63
+Ascending:  5 17 42 63 88
+Descending: 88 63 42 17 5</pre>
+<h2 id="s3">1.3 Introducing C++ Classes</h2>
+<p>A <b>class</b> is a logical description that defines a new data type. It contains <b>data members</b> and <b>member functions</b>. An <b>object</b> is a variable of this type; only an object occupies memory. A class is the basis of encapsulation in C++.</p>
+<pre>class class-name {
+    private data and functions
+public:
+    public data and functions
+} object-list;</pre>
+<ul><li>The object list is optional. Objects can be declared later: <code>stack a, b;</code>.</li><li>By default, everything in a class is <b>private</b>. The word <code>public:</code> starts the public part.</li><li>Only the prototypes of the member functions are written inside the class. The function itself is defined outside with the <b>scope resolution operator</b> <code>::</code>, which tells the compiler to which class it belongs.</li><li>A public member is used with the <b>dot operator</b>: <code>a.push(10);</code>. Inside a member function, other members are used directly, without an object and a dot.</li></ul>
+<h4>Program 3: A class for a stack</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+const int SIZE = 4;
+
+class stack {
+    int st[SIZE];                   // private
+    int top;
+public:
+    stack();                        // constructor
+    ~stack();                       // destructor
+    void push(int x);
+    int pop();
+};
+stack::stack() { top = 0; cout &lt;&lt; "Stack created\n"; }
+stack::~stack() { cout &lt;&lt; "Stack destroyed\n"; }
+
+void stack::push(int x)
+{
+    if (top == SIZE) { cout &lt;&lt; "Stack is full, no place for " &lt;&lt; x &lt;&lt; endl; return; }
+    st[top++] = x;
+}
+int stack::pop()
+{
+    if (top == 0) { cout &lt;&lt; "Stack is empty\n"; return 0; }
+    return st[--top];
+}
+int main()
+{
+    stack a, b;                     // two independent objects
+    a.push(1); b.push(20);
+    a.push(3); b.push(40);
+    cout &lt;&lt; a.pop() &lt;&lt; " " &lt;&lt; a.pop() &lt;&lt; endl;
+    cout &lt;&lt; b.pop() &lt;&lt; " " &lt;&lt; b.pop() &lt;&lt; endl;
+    b.pop();
+    for (int i = 1; i &lt;= 5; i++) a.push(i);
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Stack created
+Stack created
+3 1
+40 20
+Stack is empty
+Stack is full, no place for 5
+Stack destroyed
+Stack destroyed</pre>
+<figure><svg viewBox="0 0 493.3 162.1" role="img" aria-label="Two objects of the class stack" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M49.4 42.3L180.9 42.3L180.9 20.1L49.4 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="68.2" y="33.9" font-size="7.6" fill="#1d1d1f" font-weight="700">class stack (one plan)</text><path d="M28.2 75.7L121.2 75.7L121.2 59.5L28.2 59.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="58.9" y="70.1" font-size="7" fill="#1d1d1f" font-weight="700">object a</text><path d="M28.2 91.9L121.2 91.9L121.2 75.7L28.2 75.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="63" y="86.3" font-size="7" fill="#1d1d1f">st: 1 3</text><path d="M28.2 108.1L121.2 108.1L121.2 91.9L28.2 91.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="61.5" y="102.5" font-size="7" fill="#1d1d1f">top = 2</text><path d="M159.7 75.7L252.7 75.7L252.7 59.5L159.7 59.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="190.3" y="70.1" font-size="7" fill="#1d1d1f" font-weight="700">object b</text><path d="M159.7 91.9L252.7 91.9L252.7 75.7L159.7 75.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="190" y="86.3" font-size="7" fill="#1d1d1f">st: 20 40</text><path d="M159.7 108.1L252.7 108.1L252.7 91.9L159.7 91.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="192.9" y="102.5" font-size="7" fill="#1d1d1f">top = 2</text><path d="M94.9 42.3L78.7 59.5" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M145.5 42.3L198.1 59.5" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="90" y="126.9" font-size="7" fill="#1d1d1f">each object has its own data</text><path d="M323.5 59.5L444.9 59.5L444.9 43.3L323.5 43.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="342.1" y="54" font-size="7" fill="#1d1d1f" font-weight="700">functions (only once)</text><path d="M323.5 75.7L444.9 75.7L444.9 59.5L323.5 59.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="371.4" y="70.1" font-size="7" fill="#1d1d1f">push( )</text><path d="M323.5 91.9L444.9 91.9L444.9 75.7L323.5 75.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="373.3" y="86.3" font-size="7" fill="#1d1d1f">pop( )</text><path d="M323.5 108.1L444.9 108.1L444.9 91.9L323.5 91.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="370.6" y="102.5" font-size="7" fill="#1d1d1f">stack( )</text><path d="M323.5 124.3L444.9 124.3L444.9 108.1L323.5 108.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="367.7" y="118.7" font-size="7" fill="#1d1d1f">~stack( )</text><path d="M321.5 91.9L254.7 83.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M254.7 83.8L258.2 85.8L258.6 82.7Z" fill="#1f3a5f"/><path d="M321.5 67.6L254.7 67.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M254.7 67.6L258.4 69.2L258.4 66.1Z" fill="#1f3a5f"/><text x="347.7" y="141" font-size="7" fill="#1d1d1f">shared by all objects</text></svg><figcaption>Figure 1.2 Two objects of the class stack</figcaption></figure>
+<ul><li><code>a.top = 5;</code> in main( ) is an <b>error</b>: top is private. So nobody can destroy the stack from outside.</li><li>A <b>constructor</b> is a special function with the same name as the class. It has no return type and is called automatically when an object is created. It <b>initializes</b> the object.</li><li>A <b>destructor</b> has the same name with a tilde (~) before it. It is called automatically when the object is destroyed, for example to free memory or to close a file.</li></ul>
+<h4>Program 4: Student with marks of two subjects</h4>
+<p><b>Question.</b> Develop a C++ program using classes to display student name, roll number, marks obtained in two subjects and total score of student.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Student {
+    string name;
+    int roll;
+    float m1, m2;
+public:
+    void read()
+    {
+        cout &lt;&lt; "Enter name, roll number and marks of two subjects: ";
+        cin &gt;&gt; name &gt;&gt; roll &gt;&gt; m1 &gt;&gt; m2;
+    }
+    void display() const
+    {
+        cout &lt;&lt; "Name        : " &lt;&lt; name &lt;&lt; endl;
+        cout &lt;&lt; "Roll number : " &lt;&lt; roll &lt;&lt; endl;
+        cout &lt;&lt; "Marks       : " &lt;&lt; m1 &lt;&lt; ", " &lt;&lt; m2 &lt;&lt; endl;
+        cout &lt;&lt; "Total score : " &lt;&lt; m1 + m2 &lt;&lt; endl;
+    }
+};
+int main()
+{
+    Student s;
+    s.read();
+    s.display();
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Enter name, roll number and marks of two subjects: Ravi 23 78 85
+Name        : Ravi
+Roll number : 23
+Marks       : 78, 85
+Total score : 163</pre>
+<h4>Program 5: Bank employee with deposit and withdraw</h4>
+<p><b>Question.</b> Develop a C++ program for a bank employee to print the name, the account number and the balance. Print "Invalid balance" if the amount is less than 500. Display the balance after withdraw and deposit.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Account {
+    string name;
+    long accno;
+    double balance;
+public:
+    Account(string n, long a, double b) { name = n; accno = a; balance = b; }
+    bool valid() const { return balance &gt;= 500; }
+    void display() const
+    {
+        cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; ", account number: " &lt;&lt; accno;
+        if (valid()) cout &lt;&lt; ", balance: " &lt;&lt; balance &lt;&lt; endl;
+        else cout &lt;&lt; ", Invalid balance\n";
+    }
+    void deposit(double amt) { balance += amt; }
+    void withdraw(double amt)
+    {
+        if (balance - amt &lt; 500) cout &lt;&lt; "Not possible: 500 must remain\n";
+        else balance -= amt;
+    }
+};
+int main()
+{
+    string n; long a; double b, d, w;
+    cout &lt;&lt; "Enter name, account number and balance: ";
+    cin &gt;&gt; n &gt;&gt; a &gt;&gt; b;
+    Account acc(n, a, b);
+    acc.display();
+    cout &lt;&lt; "Enter the amounts to deposit and to withdraw: ";
+    cin &gt;&gt; d &gt;&gt; w;
+    acc.deposit(d);  cout &lt;&lt; "After deposit  - ";  acc.display();
+    acc.withdraw(w); cout &lt;&lt; "After withdraw - ";  acc.display();
+    acc.withdraw(3200);
+    Account low("Kiran", 1205, 300);
+    low.display();
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Enter name, account number and balance: Meena 1204 5000
+Name: Meena, account number: 1204, balance: 5000
+Enter the amounts to deposit and to withdraw: 1500 3000
+After deposit  - Name: Meena, account number: 1204, balance: 6500
+After withdraw - Name: Meena, account number: 1204, balance: 3500
+Not possible: 500 must remain
+Name: Kiran, account number: 1205, Invalid balance</pre>
+<h2 id="s4">1.4 The General Form of a C++ Program</h2>
+<pre>#includes
+base-class declarations
+derived class declarations
+nonmember function prototypes
+int main( )
+{
+    //...
+}
+nonmember function definitions</pre>
+<p>In most larger projects all class declarations are put into a <b>header file</b> and included with each module. The member functions are in separate .cpp files. But the general form of the program remains the same.</p>
+<h2 id="s5">1.5 Classes</h2>
+<p>The complete general form of a class declaration is:</p>
+<pre>class class-name {
+    private data and functions
+access-specifier:
+    data and functions
+access-specifier:
+    data and functions
+// ...
+} object-list;</pre>
+<div class="tw"><table><thead><tr><th>Access specifier</th><th>Who can use the members?</th></tr></thead><tbody><tr><td><b>private</b> (default)</td><td>Only the member functions and the friends of the class</td></tr><tr><td><b>protected</b></td><td>Like private, but also the derived classes (used with inheritance)</td></tr><tr><td><b>public</b></td><td>All parts of the program</td></tr></tbody></table></div>
+<p>An access specifier is valid until the next one or until the end of the class. They can be written in any order and as often as we want.</p>
+<p><b>Restrictions for members:</b></p>
+<ul><li>A non-static member variable cannot be an object of the class that is being declared (but it can be a <b>pointer</b> to it).</li><li>No member can be declared as auto, extern or register.</li><li>It is good style to make all data private and to use public functions for the access.</li></ul>
+<h3>1.5.1 Structures and classes are related</h3>
+<p>In C++ a <b>struct</b> is also a class type: it can have member functions, constructors and destructors. The only difference: the members of a <b>class are private by default</b>, and the members of a <b>struct are public by default</b> (for compatibility with C). A struct is normally used only for plain data.</p>
+<h3>1.5.2 Unions and classes are related</h3>
+<p>A <b>union</b> is also a class type. All its data members share the <b>same memory location</b>. Like in a struct, the members are public by default. Restrictions: a union cannot inherit another class and cannot be a base class; it cannot have virtual functions, static data members or references.</p>
+<p>An <b>anonymous union</b> has no name and no variables. Its members are used directly, like normal variables of the block, but they share one location.</p>
+<h2 id="s6">1.6 Friend Functions</h2>
+<p>A <b>friend function</b> is not a member of a class, but it has access to its <b>private and protected members</b>. Its prototype is written inside the class with the keyword <b>friend</b>.</p>
+<h4>Program 6: One friend of two classes</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Girls;                                // forward declaration
+
+class Boys {
+    int n; double total;
+public:
+    Boys(int a, double t) { n = a; total = t; }
+    friend double average(Boys b, Girls g);
+};
+class Girls {
+    int n; double total;
+public:
+    Girls(int a, double t) { n = a; total = t; }
+    friend double average(Boys b, Girls g);
+};
+double average(Boys b, Girls g)             // no Boys:: and no keyword friend
+{
+    return (b.total + g.total) / (b.n + g.n);
+}
+int main()
+{
+    Boys b(30, 1800);
+    Girls g(20, 1400);
+    cout &lt;&lt; "Class average = " &lt;&lt; average(b, g) &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Class average = 64</pre>
+<ul><li>Because Boys uses the name Girls before Girls is declared, a <b>forward declaration</b> <code>class Girls;</code> is needed.</li><li>A friend is called like a normal function: <code>average(b, g)</code>, not <code>b.average(g)</code>. It has <b>no this pointer</b>, so the objects are passed as arguments.</li></ul>
+<p><b>Uses of friend functions:</b></p>
+<ol><li>Overloading certain operators.</li><li>Creating some input and output functions.</li><li>Two or more classes contain members that are related to each other, so that one function needs the private parts of all of them.</li></ol>
+<p><b>Restrictions:</b> a derived class does not inherit friend functions. A friend function cannot have a storage class specifier (static or extern).</p>
+<p>A <b>member function of one class</b> can be a friend of another class: <code>friend double Girls::compare(Boys b);</code>.</p>
+<h3>1.6.1 Friend classes</h3>
+<p>A class can be a <b>friend of another class</b>. Then all member functions of the friend class have access to the private members of the other class.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Marks {
+    int theory, lab;
+public:
+    Marks(int t, int l) { theory = t; lab = l; }
+    friend class Result;                    // Result may use theory and lab
+};
+class Result {
+public:
+    int total(Marks m) { return m.theory + m.lab; }
+    const char *grade(Marks m) { return total(m) &gt;= 40 ? "Pass" : "Fail"; }
+};
+int main()
+{
+    Marks m(38, 21);
+    Result r;
+    cout &lt;&lt; "Total " &lt;&lt; r.total(m) &lt;&lt; ": " &lt;&lt; r.grade(m) &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Total 59: Pass</pre>
+<ul><li>Friendship is <b>not mutual</b>: Marks cannot use the private members of Result.</li><li>Friendship is <b>not inherited</b> and <b>not transitive</b>: a friend of my friend is not my friend.</li><li>Friend classes are rarely used, because they weaken the encapsulation.</li></ul>
+<h2 id="s7">1.7 Inline Functions</h2>
+<p>An <b>inline function</b> is a short function that is not really called. Its code is <b>expanded in line</b> at the point of each call. It is created with the keyword <b>inline</b> before the definition.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+inline int maxi(int a, int b) { return a &gt; b ? a : b; }
+
+class Point {
+    int x, y;
+public:
+    void set(int a, int b) { x = a; y = b; }        // automatically inline
+    int getx() const;
+    int gety() const;
+};
+inline int Point::getx() const { return x; }        // explicitly inline
+inline int Point::gety() const { return y; }
+
+int main()
+{
+    Point p;
+    p.set(4, 9);
+    cout &lt;&lt; "Larger coordinate: " &lt;&lt; maxi(p.getx(), p.gety()) &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Larger coordinate: 9</pre>
+<ul><li><b>Why?</b> A function call needs time: the arguments are pushed on the stack, registers are saved, and everything is restored at the return. An inline function has no such <b>overhead</b>, so the program is <b>faster</b>.</li><li><b>Disadvantage:</b> the code is duplicated at every call, so the program becomes <b>larger</b>. Only very small functions should be inline.</li><li><code>inline</code> is only a <b>request</b>, not a command. The compiler may ignore it, for example if the function is recursive or contains loops, a switch or static variables.</li><li>A function that is <b>defined inside the class declaration</b> is automatically inline, if possible.</li><li>Compared with a <b>macro</b> (#define), an inline function checks the types and evaluates each argument only once.</li></ul>
+<h2 id="s8">1.8 Parameterized Constructors</h2>
+<p>Arguments can be passed to a constructor to initialize the object when it is created. There are two forms:</p>
+<pre>Book b("Networks", 450);
+Book b = Book("Networks", 450);</pre>
+<h4>Program 7: Constructors and a destructor</h4>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Book {
+    string title;
+    int price;
+public:
+    Book() { title = "no title"; price = 0; }               // default constructor
+    Book(string t, int p) { title = t; price = p; }         // parameterized
+    Book(int p) { title = "Guide"; price = p; }             // one parameter
+    ~Book() { cout &lt;&lt; "End of " &lt;&lt; title &lt;&lt; endl; }
+    void show() const { cout &lt;&lt; title &lt;&lt; ", Rs. " &lt;&lt; price &lt;&lt; endl; }
+};
+int main()
+{
+    Book a;
+    Book b("Networks", 450);
+    Book c = 199;                       // special case: calls Book(199)
+    a.show(); b.show(); c.show();
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>no title, Rs. 0
+Networks, Rs. 450
+Guide, Rs. 199
+End of Guide
+End of Networks
+End of no title</pre>
+<p><b>One parameter: a special case.</b> If a constructor has only one parameter, the value can also be given with an equal sign: <code>Book c = 199;</code>. It is an <b>automatic conversion</b> from the type of the argument to the class. The keyword <b>explicit</b> before the constructor prevents it.</p>
+<p><b>Rules for constructors and destructors:</b></p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Constructor</th><th>Destructor</th></tr></thead><tbody><tr><td>Name</td><td>Same as the class</td><td>~ and the name of the class</td></tr><tr><td>Return type</td><td>None, not even void</td><td>None</td></tr><tr><td>Arguments</td><td>Possible</td><td>Not possible</td></tr><tr><td>Overloading</td><td>Possible; many in one class</td><td>Only one in a class</td></tr><tr><td>Called</td><td>When the object is created</td><td>When the object is destroyed</td></tr><tr><td>Inherited, virtual</td><td>Cannot be virtual</td><td>Can be virtual</td></tr><tr><td>Use</td><td>Initialize, allocate memory, open a file</td><td>Free memory, close a file</td></tr></tbody></table></div>
+<h2 id="s9">1.9 Static Class Members</h2>
+<p>Both data and functions of a class can be <b>static</b>.</p>
+<h3>1.9.1 Static data members</h3>
+<p>If a data member is static, <b>only one copy</b> of it exists for the whole class, and all objects <b>share</b> it. It is created before any object exists and is initialized to zero.</p>
+<ul><li>Inside the class it is only <b>declared</b>. It must be <b>defined</b> once outside the class, with the scope resolution operator: <code>int Student::count;</code>.</li><li>It can be used without an object: <code>Student::count</code> (if it is public).</li><li><b>Uses:</b> counting the objects of a class, or controlling the access to a shared resource, such as a file or a printer. They remove the need for global variables.</li></ul>
+<figure><svg viewBox="0 0 493.3 158.5" role="img" aria-label="A static data member is shared by all the objects" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M165.7 55.9L317.4 55.9L317.4 31.6L165.7 31.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="206.1" y="46.7" font-size="8" fill="#1d1d1f" font-weight="700">static count = 3</text><text x="186.4" y="26.1" font-size="7.2" fill="#1d1d1f">class Student: one copy for all</text><path d="M241.6 55.9L89.9 82.2" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M41.3 98.4L138.4 98.4L138.4 82.2L41.3 82.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="74.1" y="92.8" font-size="7" fill="#1d1d1f" font-weight="700">object a</text><path d="M41.3 114.5L138.4 114.5L138.4 98.4L41.3 98.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="76.8" y="109" font-size="7" fill="#1d1d1f">roll = 1</text><path d="M241.6 55.9L241.6 82.2" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M193 98.4L290.1 98.4L290.1 82.2L193 82.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="225.7" y="92.8" font-size="7" fill="#1d1d1f" font-weight="700">object b</text><path d="M193 114.5L290.1 114.5L290.1 98.4L193 98.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="228.5" y="109" font-size="7" fill="#1d1d1f">roll = 2</text><path d="M241.6 55.9L393.3 82.2" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M344.8 98.4L441.9 98.4L441.9 82.2L344.8 82.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="377.8" y="92.8" font-size="7" fill="#1d1d1f" font-weight="700">object c</text><path d="M344.8 114.5L441.9 114.5L441.9 98.4L344.8 98.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="380.2" y="109" font-size="7" fill="#1d1d1f">roll = 3</text><text x="175.1" y="137.4" font-size="7.2" fill="#1d1d1f">every object has its own roll number</text></svg><figcaption>Figure 1.3 A static data member is shared by all the objects</figcaption></figure>
+<h3>1.9.2 Static member functions</h3>
+<p>A static member function can be called <b>without an object</b>: <code>class-name::function( )</code>.</p>
+<p><b>Restrictions:</b></p>
+<ol><li>It can directly use only the other <b>static</b> members of the class.</li><li>It has no <b>this</b> pointer.</li><li>There cannot be a static and a non-static version of the same function.</li><li>It cannot be virtual, and it cannot be declared as const or volatile.</li></ol>
+<h4>Program 8: Counting the objects</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Student {
+    int roll;
+    static int count;                       // declaration
+public:
+    Student() { roll = ++count; }
+    ~Student() { count--; }
+    void show() const { cout &lt;&lt; "Roll number " &lt;&lt; roll &lt;&lt; endl; }
+    static int howMany() { return count; }
+};
+int Student::count = 0;                     // definition
+
+int main()
+{
+    cout &lt;&lt; "Objects at the start: " &lt;&lt; Student::howMany() &lt;&lt; endl;
+    Student a, b;
+    a.show(); b.show();
+    {
+        Student c;
+        c.show();
+        cout &lt;&lt; "Inside the block: " &lt;&lt; Student::howMany() &lt;&lt; endl;
+    }                                       // c is destroyed here
+    cout &lt;&lt; "After the block: " &lt;&lt; Student::howMany() &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Objects at the start: 0
+Roll number 1
+Roll number 2
+Roll number 3
+Inside the block: 3
+After the block: 2</pre>
+<h2 id="s10">1.10 When Constructors and Destructors are Executed</h2>
+<div class="tw"><table><thead><tr><th>Object</th><th>Constructor</th><th>Destructor</th></tr></thead><tbody><tr><td><b>Local</b></td><td>When the declaration is executed</td><td>When the block ends, in the <b>reverse order</b></td></tr><tr><td><b>Global</b></td><td>Before main( ) begins, in the order of the declarations in the file</td><td>After main( ) has ended, in the reverse order</td></tr><tr><td><b>Dynamic</b></td><td>With new</td><td>With delete</td></tr></tbody></table></div>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Show {
+    int id;
+public:
+    Show(int i) { id = i; cout &lt;&lt; "Initializing " &lt;&lt; id &lt;&lt; endl; }
+    ~Show() { cout &lt;&lt; "Destructing " &lt;&lt; id &lt;&lt; endl; }
+};
+Show glob1(1), glob2(2);                    // global objects
+
+int main()
+{
+    Show local1(3);
+    cout &lt;&lt; "This is not the first line displayed\n";
+    Show local2(4);
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Initializing 1
+Initializing 2
+Initializing 3
+This is not the first line displayed
+Initializing 4
+Destructing 4
+Destructing 3
+Destructing 2
+Destructing 1</pre>
+<figure><svg viewBox="0 0 493.3 136.2" role="img" aria-label="Order of the constructors and the destructors" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M28.2 66L459 66" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M459 66L455.4 64.4L455.4 67.5Z" fill="#1f3a5f"/><text x="451.2" y="60.5" font-size="7" fill="#1d1d1f" font-style="italic">time</text><path d="M31.2 55.9L69.6 55.9L69.6 39.7L31.2 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="41" y="50.2" font-size="6.8" fill="#1d1d1f">glob1</text><path d="M50.4 56.9L50.4 65" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M50.4 65L52 61.3L48.9 61.3Z" fill="#1d1d1f"/><path d="M413.5 92.3L452 92.3L452 76.1L413.5 76.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="423.4" y="86.6" font-size="6.8" fill="#1d1d1f">glob1</text><path d="M432.7 67L432.7 75.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M432.7 75.1L434.3 71.4L431.2 71.4Z" fill="#c0392b"/><path d="M73.7 55.9L112.1 55.9L112.1 39.7L73.7 39.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="83.5" y="50.2" font-size="6.8" fill="#1d1d1f">glob2</text><path d="M92.9 56.9L92.9 65" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M92.9 65L94.5 61.3L91.3 61.3Z" fill="#1d1d1f"/><path d="M371 92.3L409.5 92.3L409.5 76.1L371 76.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="380.9" y="86.6" font-size="6.8" fill="#1d1d1f">glob2</text><path d="M390.3 67L390.3 75.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M390.3 75.1L391.8 71.4L388.7 71.4Z" fill="#c0392b"/><path d="M126.3 55.9L164.7 55.9L164.7 39.7L126.3 39.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="135.6" y="50.2" font-size="6.8" fill="#1d1d1f">local1</text><path d="M145.5 56.9L145.5 65" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M145.5 65L147 61.3L143.9 61.3Z" fill="#1d1d1f"/><path d="M316.4 92.3L354.9 92.3L354.9 76.1L316.4 76.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="325.7" y="86.6" font-size="6.8" fill="#1d1d1f">local1</text><path d="M335.6 67L335.6 75.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M335.6 75.1L337.2 71.4L334.1 71.4Z" fill="#c0392b"/><path d="M168.8 55.9L207.2 55.9L207.2 39.7L168.8 39.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="178.1" y="50.2" font-size="6.8" fill="#1d1d1f">local2</text><path d="M188 56.9L188 65" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M188 65L189.5 61.3L186.4 61.3Z" fill="#1d1d1f"/><path d="M273.9 92.3L312.4 92.3L312.4 76.1L273.9 76.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="283.3" y="86.6" font-size="6.8" fill="#1d1d1f">local2</text><path d="M293.2 67L293.2 75.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M293.2 75.1L294.7 71.4L291.6 71.4Z" fill="#c0392b"/><path d="M119.2 21.5L119.2 102.4" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M363 21.5L363 102.4" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><text x="214.4" y="26.1" font-size="7.4" fill="#1d1d1f" font-weight="700">main( ) runs</text><text x="45.1" y="26.1" font-size="7" fill="#1d1d1f">before main( )</text><text x="389.9" y="26.1" font-size="7" fill="#1d1d1f">after main( )</text><text x="69.7" y="115.1" font-size="7" fill="#1d1d1f">above the line: constructors</text><text x="289.5" y="115.1" font-size="7" fill="#1d1d1f">below the line: destructors, reverse order</text></svg><figcaption>Figure 1.4 Order of the constructors and the destructors</figcaption></figure>
+<h2 id="s11">1.11 The Scope Resolution Operator</h2>
+<p>The operator <code>::</code> has two uses:</p>
+<ol><li>It links a <b>class name with a member name</b>: <code>void stack::push(int x)</code>. It tells the compiler to which class the member belongs.</li><li>It allows access to a name in an <b>enclosing scope</b> that is hidden by a local declaration of the same name.</li></ol>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int i = 100;                                // global i
+
+int main()
+{
+    int i = 5;                              // local i hides the global i
+    cout &lt;&lt; "Local i = " &lt;&lt; i &lt;&lt; endl;
+    cout &lt;&lt; "Global i = " &lt;&lt; ::i &lt;&lt; endl;
+    ::i++;
+    cout &lt;&lt; "Global i = " &lt;&lt; ::i &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Local i = 5
+Global i = 100
+Global i = 101</pre>
+<p><b>Nested classes</b> are declared inside another class and are valid only there. <b>Local classes</b> are declared inside a function: all their member functions must be defined inside the class, they cannot use the local variables of the function (except static ones), and they have no static data members. Both are seldom used.</p>
+<h2 id="s12">1.12 Passing Objects to Functions</h2>
+<p>An object can be passed to a function like any other variable. It is passed by <b>call by value</b>: a <b>copy</b> of the object is made.</p>
+<ul><li><b>Is the constructor called for the copy?</b> The normal constructor is <b>not</b> called. Otherwise the object would be initialized again, and its current state would be lost. Instead the <b>copy constructor</b> is called. If the class does not define one, C++ supplies a default one that makes an identical copy, bit by bit.</li><li><b>Is the destructor called?</b> <b>Yes.</b> The copy is destroyed when the function ends.</li></ul>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Num {
+    int n;
+public:
+    Num(int a) { n = a; cout &lt;&lt; "Constructing " &lt;&lt; n &lt;&lt; endl; }
+    ~Num() { cout &lt;&lt; "Destroying " &lt;&lt; n &lt;&lt; endl; }
+    void set(int a) { n = a; }
+    int get() const { return n; }
+};
+void change(Num x)                          // x is a copy
+{
+    x.set(2);
+    cout &lt;&lt; "Inside the function: " &lt;&lt; x.get() &lt;&lt; endl;
+}
+int main()
+{
+    Num a(1);
+    change(a);
+    cout &lt;&lt; "In main: " &lt;&lt; a.get() &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Constructing 1
+Inside the function: 2
+Destroying 2
+In main: 1
+Destroying 1</pre>
+<p>The output shows <b>one</b> construction and <b>two</b> destructions. The object a in main( ) is not changed.</p>
+<figure><svg viewBox="0 0 493.3 130.2" role="img" aria-label="An object is passed by value" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M38.3 52.8L123.2 52.8L123.2 30.6L38.3 30.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="63.5" y="44.4" font-size="7.6" fill="#1d1d1f">a : n = 1</text><text x="65.6" y="26.1" font-size="7.2" fill="#1d1d1f" font-weight="700">main( )</text><path d="M123.2 41.7L202.1 41.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M202.1 41.7L198.4 40.2L198.4 43.3Z" fill="#1f3a5f"/><text x="134.2" y="38.3" font-size="6.8" fill="#1d1d1f">copy constructor</text><path d="M202.1 52.8L287.1 52.8L287.1 30.6L202.1 30.6Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="227.4" y="44.4" font-size="7.6" fill="#1d1d1f">x : n = 1</text><text x="224.9" y="26.1" font-size="7.2" fill="#1d1d1f" font-weight="700">change( )</text><path d="M244.6 53.9L244.6 72.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M244.6 72.1L246.2 68.4L243.1 68.4Z" fill="#1f3a5f"/><text x="250.7" y="68.6" font-size="6.8" fill="#1d1d1f">x.set(2)</text><path d="M202.1 95.3L287.1 95.3L287.1 73.1L202.1 73.1Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="227.4" y="86.9" font-size="7.6" fill="#1d1d1f">x : n = 2</text><path d="M287.1 84.2L351.8 84.2" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M351.8 84.2L348.1 82.6L348.1 85.8Z" fill="#c0392b"/><text x="313.2" y="80.8" font-size="6.8" fill="#1d1d1f">end</text><path d="M352.8 95.3L456 95.3L456 73.1L352.8 73.1Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="375.5" y="86.9" font-size="7.4" fill="#1d1d1f">destructor for x</text><path d="M38.3 95.3L123.2 95.3L123.2 73.1L38.3 73.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="63.5" y="86.9" font-size="7.6" fill="#1d1d1f">a : n = 1</text><path d="M80.8 53.9L80.8 72.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M80.8 72.1L82.3 68.4L79.2 68.4Z" fill="#1f3a5f"/><text x="51.7" y="109.1" font-size="7" fill="#1d1d1f" font-style="italic">a is not changed</text><text x="200.9" y="109.1" font-size="7" fill="#1d1d1f" font-style="italic">only the copy is changed</text></svg><figcaption>Figure 1.5 An object is passed by value</figcaption></figure>
+<p><b>Possible problem:</b> if the object has allocated memory and frees it in its destructor, then the destructor of the copy frees the memory that is still used by the original. Solutions: pass a <b>reference</b>, or define a <b>copy constructor</b> (Module 2).</p>
+<h2 id="s13">1.13 Returning Objects</h2>
+<p>A function can <b>return an object</b> to the caller. A temporary object is created automatically that holds the returned value. After the value has been returned, this temporary object is destroyed. The same problem with dynamic memory can occur as above.</p>
+<h2 id="s14">1.14 Object Assignment</h2>
+<p>If two objects have the <b>same type</b>, one can be assigned to the other: <code>b = a;</code>. By default, all data members of a are copied into b, <b>member by member</b> (bitwise copy). The two objects stay <b>independent</b> after the assignment. The assignment operator can be overloaded to change this.</p>
+<h4>Program 9: Passing, returning and assigning objects</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Time {
+    int hr, min;
+public:
+    Time() { hr = min = 0; }
+    Time(int h, int m) { hr = h; min = m; }
+    void show() const { cout &lt;&lt; hr &lt;&lt; " h " &lt;&lt; min &lt;&lt; " min" &lt;&lt; endl; }
+    Time add(Time t) const                  // object as argument and as result
+    {
+        Time r;
+        r.min = min + t.min;
+        r.hr = hr + t.hr + r.min / 60;
+        r.min %= 60;
+        return r;
+    }
+};
+int main()
+{
+    Time a(2, 45), b(1, 30), c, d;
+    c = a.add(b);                           // returned object is assigned to c
+    d = c;                                  // object assignment
+    c = Time(0, 5);
+    cout &lt;&lt; "c = "; c.show();
+    cout &lt;&lt; "d = "; d.show();
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>c = 0 h 5 min
+d = 4 h 15 min</pre>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>Forgetting the semicolon after the closing brace of a class.</li><li>Forgetting <code>class-name::</code> when a member function is defined outside the class.</li><li>Writing a return type for a constructor or a destructor.</li><li>Calling a friend function with an object and a dot. It is not a member.</li><li>Declaring a static data member, but not defining it outside the class.</li><li>Writing <code>Book b();</code> to create an object. This declares a function; write <code>Book b;</code>.</li><li>Saying that the constructor is called when an object is passed by value. The copy constructor is called, and the destructor.</li></ul></div>
+<h2 id="s15">1.15 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>What is the default access of a class and of a struct?</b> class: private; struct: public.</li><li><b>Can a constructor be private?</b> Yes, but then objects can be created only by members and friends.</li><li><b>How many copies of a static data member exist for 50 objects?</b> Only one.</li><li><b>Three local objects a, b, c are created in this order. In which order are they destroyed?</b> c, b, a.</li><li><b>What does <code>::x</code> mean?</b> The global variable x.</li><li><b>Why has a static member function no this pointer?</b> It is not called for an object.</li><li><b>When is an inline function a bad idea?</b> When it is large or is called at many places: the program grows.</li><li><b>Is a friend function affected by the access specifiers private and public?</b> No. It can be declared in any part of the class.</li><li><b>How many destructors can a class have?</b> Only one, without arguments.</li><li><b>What happens to b after <code>b = a; a.set(7);</code>?</b> Nothing. b keeps the old value of a.</li></ol></div>
+<h2 id="s16">Quick Revision</h2>
+<div class="bx panel"><ul><li>OOP: encapsulation (class), polymorphism (one interface, multiple methods), inheritance (classification).</li><li>cout and cin with the operators &lt;&lt; and &gt;&gt;; <code>using namespace std;</code>.</li><li>Class: data members and member functions; private by default. struct: public by default.</li><li>Friend function: not a member, no this pointer, can use private members; friend class.</li><li>Inline: expanded at the call; faster but larger; only a request.</li><li>Constructor: same name, no return type, initializes. Destructor: ~name, no arguments.</li><li>Static data: one shared copy, defined outside. Static function: only static members, no this.</li><li>Local objects: destroyed in reverse order. Global objects: constructed before main( ).</li><li>Passing by value: copy constructor and destructor are called. Assignment: member by member.</li></ul></div>
+<h2 id="s17">1.16 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>Explain the features of object-oriented programming. Compare it with procedure-oriented programming.</li><li>Explain the general form of a class and of a C++ program.</li><li>Write a C++ program to implement a stack with a class.</li><li>What is a friend function? Write a program for a friend function of two classes. What is a friend class?</li><li>What are inline functions? Write their advantages and restrictions.</li><li>Explain constructors and destructors. What is a parameterized constructor?</li><li>Explain static data members and static member functions, with a program.</li><li>When are constructors and destructors executed? Explain with a program.</li><li>Explain the scope resolution operator, with examples.</li><li>How are objects passed to functions and returned from functions? Explain with a program.</li><li>Explain object assignment.</li><li>Write a C++ program for a class Student that displays the name, the roll number, the marks and the total.</li><li>Write a C++ program for a bank account with deposit and withdraw.</li></ol></div>

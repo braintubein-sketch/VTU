@@ -1,0 +1,399 @@
+<h2 id="s1">2.1 Strings</h2>
+<p>Strings, lists and tuples are <b>compound data types</b>: they are made up of smaller pieces. A string can be treated as a single thing, or its individual characters can be used.</p>
+<h3>2.1.1 Working with strings as single things</h3>
+<p>A string is an <b>object</b>, and it has its own <b>methods</b>: functions attached to it, called with the <b>dot notation</b> <code>string.method()</code>. The original string is not changed; a method returns a <b>new</b> string.</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Result</th><th>Example</th><th>Value</th></tr></thead><tbody><tr><td><code>upper()</code>, <code>lower()</code></td><td>All letters in upper or lower case</td><td><code>"Vtu".upper()</code></td><td>'VTU'</td></tr><tr><td><code>capitalize()</code>, <code>title()</code></td><td>First letter, or first letter of each word, in upper case</td><td><code>"data base".title()</code></td><td>'Data Base'</td></tr><tr><td><code>swapcase()</code></td><td>Cases exchanged</td><td><code>"PyThon".swapcase()</code></td><td>'pYtHON'</td></tr><tr><td><code>strip()</code></td><td>Spaces removed from both ends</td><td><code>"  hi ".strip()</code></td><td>'hi'</td></tr><tr><td><code>replace(a, b)</code></td><td>Every a replaced by b</td><td><code>"banana".replace("a", "o")</code></td><td>'bonono'</td></tr><tr><td><code>count(s)</code></td><td>Number of occurrences of s</td><td><code>"banana".count("an")</code></td><td>2</td></tr><tr><td><code>startswith(s)</code>, <code>endswith(s)</code></td><td>True or False</td><td><code>"a.py".endswith(".py")</code></td><td>True</td></tr><tr><td><code>isdigit()</code>, <code>isalpha()</code></td><td>Are all characters digits, or letters?</td><td><code>"2025".isdigit()</code></td><td>True</td></tr><tr><td><code>center(w)</code>, <code>ljust(w)</code>, <code>rjust(w)</code></td><td>Padded with spaces to width w</td><td><code>"ab".rjust(5)</code></td><td>'   ab'</td></tr></tbody></table></div>
+<h3>2.1.2 Working with the parts of a string; length</h3>
+<p>The <b>indexing operator</b> <code>[ ]</code> selects one character. The <b>index</b> starts at <b>0</b>. Negative indices count from the end: <code>-1</code> is the last character. <code>len()</code> gives the number of characters.</p>
+<figure><svg viewBox="0 0 493.3 121.1" role="img" aria-label="Indices and a slice of the string &quot;PYTHON&quot;" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M125.3 66.6L165.7 66.6L165.7 40.3L125.3 40.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M165.7 66.6L206.2 66.6L206.2 40.3L165.7 40.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M206.2 66.6L246.6 66.6L246.6 40.3L206.2 40.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M246.6 66.6L287.1 66.6L287.1 40.3L246.6 40.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><path d="M287.1 66.6L327.6 66.6L327.6 40.3L287.1 40.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M327.6 66.6L368 66.6L368 40.3L327.6 40.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="141.5" y="57.5" font-size="11" fill="#1d1d1f" font-weight="700">P</text><text x="181.9" y="57.5" font-size="11" fill="#1d1d1f" font-weight="700">Y</text><text x="222.7" y="57.5" font-size="11" fill="#1d1d1f" font-weight="700">T</text><text x="262.3" y="57.5" font-size="11" fill="#1d1d1f" font-weight="700">H</text><text x="302.7" y="57.5" font-size="11" fill="#1d1d1f" font-weight="700">O</text><text x="343.1" y="57.5" font-size="11" fill="#1d1d1f" font-weight="700">N</text><text x="96.1" y="34.2" font-size="7" fill="#1d1d1f">index</text><text x="143.1" y="34.2" font-size="7.5" fill="#1d1d1f">0</text><text x="183.6" y="34.2" font-size="7.5" fill="#1d1d1f">1</text><text x="224" y="34.2" font-size="7.5" fill="#1d1d1f">2</text><text x="264.5" y="34.2" font-size="7.5" fill="#1d1d1f">3</text><text x="304.9" y="34.2" font-size="7.5" fill="#1d1d1f">4</text><text x="345.4" y="34.2" font-size="7.5" fill="#1d1d1f">5</text><text x="63.5" y="77.7" font-size="7" fill="#1d1d1f">negative index</text><text x="141.4" y="77.7" font-size="7.5" fill="#1d1d1f">-6</text><text x="181.9" y="77.7" font-size="7.5" fill="#1d1d1f">-5</text><text x="222.3" y="77.7" font-size="7.5" fill="#1d1d1f">-4</text><text x="262.8" y="77.7" font-size="7.5" fill="#1d1d1f">-3</text><text x="303.2" y="77.7" font-size="7.5" fill="#1d1d1f">-2</text><text x="343.7" y="77.7" font-size="7.5" fill="#1d1d1f">-1</text><path d="M165.7 84.8L165.7 90.9L287.1 90.9L287.1 84.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><text x="191.9" y="103" font-size="7.5" fill="#1d1d1f">slice [1:4] is 'YTH'</text></svg><figcaption>Figure 2.1 Indices and a slice of the string "PYTHON"</figcaption></figure>
+<pre>&gt;&gt;&gt; s = "PYTHON"
+&gt;&gt;&gt; s[0], s[5], s[-1], s[-2]
+('P', 'N', 'N', 'O')
+&gt;&gt;&gt; len(s)
+6
+&gt;&gt;&gt; s[len(s) - 1]           # the last character
+'N'
+&gt;&gt;&gt; s[6]
+IndexError: string index out of range</pre>
+<h3>2.1.3 Traversal and the for loop</h3>
+<p><b>Traversal</b> means processing a string <b>one character at a time</b>, from the beginning to the end.</p>
+<div class="tw"><table><thead><tr><th>With while (index)</th><th>With for (item)</th><th>With enumerate</th></tr></thead><tbody><tr><td><code>i = 0</code></td><td><code>for ch in s:</code></td><td><code>for i, ch in enumerate(s):</code></td></tr><tr><td><code>while i &lt; len(s):</code></td><td><code>    print(ch)</code></td><td><code>    print(i, ch)</code></td></tr><tr><td><code>    print(s[i])</code></td><td></td><td></td></tr><tr><td><code>    i += 1</code></td><td></td><td></td></tr></tbody></table></div>
+<p>The <code>for</code> loop is shorter and cannot go past the end of the string. <code>enumerate</code> gives the index and the character together.</p>
+<div class="bx tip"><p class="bt">Example 1 (concatenation in a loop: the ducklings)</p><pre>for letter in "JKLO":
+    if letter == "O":
+        print(letter + "uack", end=" ")     # Ouack, not Oack
+    else:
+        print(letter + "ack", end=" ")
+print()</pre><p><b>Output:</b></p><pre>Jack Kack Lack Ouack</pre></div>
+<h3>2.1.4 Slices</h3>
+<p>A <b>slice</b> <code>s[n:m]</code> is the part from index n <b>up to but not including</b> index m. If n is omitted, the slice starts at the beginning; if m is omitted, it goes to the end. A third number is the <b>step</b>.</p>
+<pre>&gt;&gt;&gt; s = "Pirates of the Caribbean"
+&gt;&gt;&gt; s[0:7], s[11:14], s[15:]
+('Pirates', 'the', 'Caribbean')
+&gt;&gt;&gt; s[:7], s[:]
+('Pirates', 'Pirates of the Caribbean')
+&gt;&gt;&gt; s[::2]                  # every second character
+'Prtso h aiba'
+&gt;&gt;&gt; "VTU"[::-1]             # step -1 reverses a string
+'UTV'
+&gt;&gt;&gt; s[5:100]                # a slice may go past the end without an error
+'es of the Caribbean'</pre>
+<div class="bx tip"><p class="bt">Example 2 (palindrome test)</p><pre>def is_palindrome(word):
+    word = word.lower()
+    return word == word[::-1]
+
+w = input("Word: ")
+print(w, "is a palindrome" if is_palindrome(w) else "is not a palindrome")</pre><p><b>Output:</b></p><pre>Word: Malayalam
+Malayalam is a palindrome</pre></div>
+<h3>2.1.5 String comparison</h3>
+<p>The operators <code>==</code>, <code>&lt;</code>, <code>&gt;</code> compare strings in <b>lexicographical order</b>: similar to dictionary order, but <b>all upper-case letters come before all lower-case letters</b> (character codes: <code>ord("A")</code> is 65, <code>ord("a")</code> is 97). Convert both strings to one case before comparing.</p>
+<pre>&gt;&gt;&gt; "apple" &lt; "banana", "Zebra" &lt; "apple"
+(True, True)
+&gt;&gt;&gt; "Zebra".lower() &lt; "apple".lower()
+False
+&gt;&gt;&gt; ord("A"), ord("a"), chr(66)
+(65, 97, 'B')</pre>
+<h3>2.1.6 Strings are immutable</h3>
+<p>An existing string <b>cannot be changed</b>. To "change" it, create a new string.</p>
+<pre>&gt;&gt;&gt; greeting = "Hello, world!"
+&gt;&gt;&gt; greeting[0] = "J"
+TypeError: 'str' object does not support item assignment
+&gt;&gt;&gt; new = "J" + greeting[1:]
+&gt;&gt;&gt; new
+'Jello, world!'</pre>
+<h3>2.1.7 The in and not in operators</h3>
+<p><code>in</code> tests whether one string is a <b>substring</b> of another; <code>not in</code> is the opposite. The empty string is a substring of every string.</p>
+<div class="bx tip"><p class="bt">Example 3 (remove the vowels)</p><pre>def remove_vowels(phrase):
+    result = ""
+    for ch in phrase:
+        if ch not in "aeiouAEIOU":
+            result += ch
+    return result
+
+print("apple" in "pineapple", "x" in "pineapple")
+print(remove_vowels("Operating Systems"))</pre><p><b>Output:</b></p><pre>True False
+prtng Systms</pre></div>
+<h3>2.1.8 A find function, looping and counting, optional parameters</h3>
+<p>Our own <code>find</code> returns the index of the first occurrence of a character, or <code>-1</code>. It is an example of a <b>eureka (short-circuit) traversal</b>: it returns as soon as it finds what it is looking for.</p>
+<p>An <b>optional parameter</b> has a <b>default value</b> in the header, used when the call does not supply that argument.</p>
+<div class="bx tip"><p class="bt">Example 4 (find and count functions)</p><pre>def find(strng, ch, start=0, end=None):
+    """Index of ch in strng[start:end], or -1."""
+    ix = start
+    if end is None:
+        end = len(strng)
+    while ix &lt; end:
+        if strng[ix] == ch:
+            return ix
+        ix += 1
+    return -1
+
+def count_letter(strng, ch):
+    count = 0
+    for c in strng:
+        if c == ch:
+            count += 1
+    return count
+
+print(find("Compsci", "p"), find("Compsci", "x"))
+print(find("banana", "a", 2), find("banana", "a", 2, 3))
+print(count_letter("banana", "a"))</pre><p><b>Output:</b></p><pre>3 -1
+3 -1
+3</pre><p>The second line starts the search at index 2: "a" is found at 3; in the range 2 to 3 (exclusive) it does not occur.</p></div>
+<h3>2.1.9 The built-in find method</h3>
+<p><code>s.find(sub, start, end)</code> does everything our function does and also finds <b>substrings</b>. It returns <code>-1</code> if the substring is absent. <code>s.index(sub)</code> is similar but raises a <code>ValueError</code>.</p>
+<pre>&gt;&gt;&gt; "banana".find("nan"), "banana".find("na", 3), "banana".find("z")
+(2, 4, -1)</pre>
+<h3>2.1.10 The split and join methods</h3>
+<p><code>split()</code> breaks a string into a <b>list of words</b> at white space, or at a given <b>delimiter</b>. <code>join</code> is its inverse: <code>glue.join(list)</code>.</p>
+<pre>&gt;&gt;&gt; "Well I never did".split()
+['Well', 'I', 'never', 'did']
+&gt;&gt;&gt; "12/08/2025".split("/")
+['12', '08', '2025']
+&gt;&gt;&gt; "-".join(["12", "08", "2025"])
+'12-08-2025'</pre>
+<h3>2.1.11 Cleaning up your strings</h3>
+<p>Text often contains punctuation. The <code>string</code> module supplies <code>string.punctuation</code>; keep only the characters that are not in it, then split.</p>
+<div class="bx tip"><p class="bt">Example 5 (Lab program 9: text analysis tool)</p><pre>import string
+
+def clean(text):
+    """A copy of text in lower case, without punctuation."""
+    result = ""
+    for ch in text:
+        if ch not in string.punctuation:
+            result += ch
+    return result.lower()
+
+para = "Python is easy. Python is powerful! Is Python free? Yes."
+words = clean(para).split()
+sentences = para.count(".") + para.count("!") + para.count("?")
+freq = {}
+for w in words:
+    freq[w] = freq.get(w, 0) + 1
+longest = max(words, key=len)
+print("Words:", len(words), " Sentences:", sentences)
+print("Longest word:", longest)
+for w in sorted(freq):
+    print(w.ljust(10), freq[w])</pre><p><b>Output:</b></p><pre>Words: 10  Sentences: 4
+Longest word: powerful
+easy       1
+free       1
+is         3
+powerful   1
+python     3
+yes        1</pre><p><code>freq</code> is a dictionary (Module 3): each word is a key and its count the value.</p></div>
+<h3>2.1.12 The string format method</h3>
+<p><code>format</code> replaces the <b>placeholders</b> <code>{ }</code> of a template string by its arguments. A number inside the braces is the index of the argument; after a colon comes the <b>format specification</b>.</p>
+<div class="tw"><table><thead><tr><th>Specification</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td><code>&lt;</code>, <code>&gt;</code>, <code>^</code> with a width</td><td>Left, right or centre alignment</td><td><code>"{0:&gt;6}".format("ab")</code></td><td>'    ab'</td></tr><tr><td><code>.2f</code></td><td>Float with 2 decimals</td><td><code>"{0:.2f}".format(3.14159)</code></td><td>'3.14'</td></tr><tr><td><code>d</code>, <code>b</code>, <code>x</code></td><td>Decimal, binary, hexadecimal integer</td><td><code>"{0:b} {0:x}".format(26)</code></td><td>'11010 1a'</td></tr><tr><td><code>,</code></td><td>Thousands separator</td><td><code>"{0:,}".format(1234567)</code></td><td>'1,234,567'</td></tr></tbody></table></div>
+<pre>&gt;&gt;&gt; "His name is {0} and he is {1} years old.".format("Arthur", 25)
+'His name is Arthur and he is 25 years old.'
+&gt;&gt;&gt; name, marks = "Asha", 91.456
+&gt;&gt;&gt; f"{name} scored {marks:.1f}"            # an f-string: the modern short form
+'Asha scored 91.5'</pre>
+<div class="bx tip"><p class="bt">Example 6 (a table laid out with format)</p><pre>layout = "{0:&gt;3}{1:&gt;6}{2:&gt;8}{3:&gt;10.4f}"
+print("  i  i**2    i**3   sqrt(i)")
+for i in range(1, 6):
+    print(layout.format(i, i ** 2, i ** 3, i ** 0.5))</pre><p><b>Output:</b></p><pre>  i  i**2    i**3   sqrt(i)
+  1     1       1    1.0000
+  2     4       8    1.4142
+  3     9      27    1.7321
+  4    16      64    2.0000
+  5    25     125    2.2361</pre></div>
+<div class="bx tip"><p class="bt">Example 7 (Lab program 3b: frequency of each digit)</p><pre>number = input("Enter a multi-digit number: ")
+for d in "0123456789":
+    n = number.count(d)
+    if n &gt; 0:
+        print("Digit {0} occurs {1} time(s)".format(d, n))</pre><p><b>Output:</b></p><pre>Enter a multi-digit number: 2025120
+Digit 0 occurs 2 time(s)
+Digit 1 occurs 1 time(s)
+Digit 2 occurs 3 time(s)
+Digit 5 occurs 1 time(s)</pre></div>
+<h2 id="s2">2.2 Tuples</h2>
+<h3>2.2.1 Tuples are used for grouping data</h3>
+<p>A <b>tuple</b> is a <b>comma-separated sequence of values</b>, usually enclosed in parentheses. It groups related data into a <b>single compound value</b> (a record). Tuples support the same sequence operations as strings (index, slice, <code>len</code>, <code>in</code>, <code>+</code>, <code>*</code>) and are <b>immutable</b>.</p>
+<pre>&gt;&gt;&gt; julia = ("Julia", "Roberts", 1967, "Duplicity", 2009)
+&gt;&gt;&gt; julia[2], len(julia), julia[:2]
+(1967, 5, ('Julia', 'Roberts'))
+&gt;&gt;&gt; julia[0] = "X"
+TypeError: 'tuple' object does not support item assignment
+&gt;&gt;&gt; julia = julia[:3] + ("Eat Pray Love", 2010) + julia[5:]     # build a new tuple
+&gt;&gt;&gt; julia
+('Julia', 'Roberts', 1967, 'Eat Pray Love', 2010)
+&gt;&gt;&gt; type((5)), type((5,))       # a one-element tuple needs the comma
+(&lt;class 'int'&gt;, &lt;class 'tuple'&gt;)</pre>
+<h3>2.2.2 Tuple assignment</h3>
+<p>A tuple of variables on the left of an assignment receives the values of the tuple on the right (<b>tuple unpacking</b>). The number of variables must equal the number of values. All the expressions on the right are evaluated first, so two variables can be <b>swapped in one line</b>.</p>
+<pre>&gt;&gt;&gt; bob = ("Bob", 19, "CS")     # packing
+&gt;&gt;&gt; name, age, branch = bob     # unpacking
+&gt;&gt;&gt; name, branch
+('Bob', 'CS')
+&gt;&gt;&gt; a, b = 5, 9
+&gt;&gt;&gt; a, b = b, a                 # swap without a temporary variable
+&gt;&gt;&gt; a, b
+(9, 5)
+&gt;&gt;&gt; x, y = 1, 2, 3
+ValueError: too many values to unpack (expected 2)</pre>
+<h3>2.2.3 Tuples as return values</h3>
+<p>A function returns only one value, but that value can be a <b>tuple</b>, so it effectively returns several results.</p>
+<div class="bx tip"><p class="bt">Example 8 (Lab program 3a: mean, variance and standard deviation)</p><p>Variance is the mean of the squared deviations: Σ(x − mean)²/N; the standard deviation is its square root.</p><pre>def statistics(data):
+    n = len(data)
+    mean = sum(data) / n
+    variance = sum([(x - mean) ** 2 for x in data]) / n
+    return mean, variance, variance ** 0.5
+
+n = int(input("How many numbers? "))
+values = []
+for i in range(n):
+    values.append(float(input("Number: ")))
+m, v, sd = statistics(values)
+print("Mean = {0:.2f}, variance = {1:.2f}, standard deviation = {2:.4f}".format(m, v, sd))</pre><p><b>Output:</b></p><pre>How many numbers? 5
+Number: 4
+Number: 8
+Number: 6
+Number: 5
+Number: 7
+Mean = 6.00, variance = 2.00, standard deviation = 1.4142</pre><p>Check: mean = 30/5 = 6; squared deviations 4 + 4 + 0 + 1 + 1 = 10; variance = 10/5 = <b>2</b>; √2 = <b>1.4142</b>.</p></div>
+<h3>2.2.4 Composability of data structures</h3>
+<p>Items of a tuple or list can themselves be tuples, lists or dictionaries: data structures can be <b>nested</b> to describe complicated things. In the next example each film is a pair, and the films form a list inside the tuple.</p>
+<pre>&gt;&gt;&gt; star = ("Julia", 1967, [("Duplicity", 2009), ("Notting Hill", 1999)])
+&gt;&gt;&gt; star[2][1]
+('Notting Hill', 1999)
+&gt;&gt;&gt; star[2][1][0]
+'Notting Hill'</pre>
+<h2 id="s3">2.3 Lists</h2>
+<h3>2.3.1 List values, accessing elements, length and membership</h3>
+<p>A <b>list</b> is an <b>ordered collection of values</b>, enclosed in square brackets. Its values (<b>elements</b> or items) may be of different types, and may be lists (<b>nested list</b>). <code>[]</code> is the <b>empty list</b>.</p>
+<pre>&gt;&gt;&gt; marks = [78, 65, 91]
+&gt;&gt;&gt; mixed = ["hello", 2.0, 5, [10, 20]]
+&gt;&gt;&gt; marks[0], marks[-1], mixed[3][1]    # indexing works as for strings
+(78, 91, 20)
+&gt;&gt;&gt; len(marks), len(mixed)              # the nested list counts as one element
+(3, 4)
+&gt;&gt;&gt; 91 in marks, 20 in mixed            # membership looks at the top level only
+(True, False)
+&gt;&gt;&gt; marks[1.0]
+TypeError: list indices must be integers or slices, not float</pre>
+<h3>2.3.2 List operations and slices</h3>
+<p><code>+</code> <b>concatenates</b> lists and <code>*</code> <b>repeats</b> a list. Slices work as for strings and give a <b>new list</b>.</p>
+<pre>&gt;&gt;&gt; [1, 2, 3] + [4, 5]
+[1, 2, 3, 4, 5]
+&gt;&gt;&gt; [0] * 4
+[0, 0, 0, 0]
+&gt;&gt;&gt; a = ["a", "b", "c", "d", "e", "f"]
+&gt;&gt;&gt; a[1:3], a[:2], a[3:], a[::-1]
+(['b', 'c'], ['a', 'b'], ['d', 'e', 'f'], ['f', 'e', 'd', 'c', 'b', 'a'])</pre>
+<h3>2.3.3 Lists are mutable; list deletion</h3>
+<p>Unlike strings, an element or a slice of a list <b>can be changed</b> by assignment. <code>del</code> removes an element or a slice.</p>
+<pre>&gt;&gt;&gt; fruit = ["banana", "apple", "quince"]
+&gt;&gt;&gt; fruit[0] = "pear"
+&gt;&gt;&gt; fruit[1:2] = ["orange", "fig"]      # replace one element by two
+&gt;&gt;&gt; fruit
+['pear', 'orange', 'fig', 'quince']
+&gt;&gt;&gt; del fruit[1]
+&gt;&gt;&gt; fruit
+['pear', 'fig', 'quince']</pre>
+<h3>2.3.4 Objects and references; aliasing; cloning</h3>
+<p>A variable holds a <b>reference</b> to an object. <code>is</code> tests whether two names refer to the <b>same object</b>; <code>==</code> tests whether the objects have <b>equal values</b>.</p>
+<ul><li><b>Aliasing:</b> after <code>b = a</code> both names refer to one list. A change through one name is seen through the other.</li><li><b>Cloning:</b> <code>b = a[:]</code> (or <code>a.copy()</code>, <code>list(a)</code>) makes a new list with the same elements, so the original is safe.</li></ul>
+<figure><svg viewBox="0 0 493.3 121.1" role="img" aria-label="State diagrams: aliasing (left) and cloning (right)" font-family="Verdana,DejaVu Sans,sans-serif"><text x="39" y="44.3" font-size="10" fill="#1d1d1f" font-weight="700">a</text><text x="38.8" y="78.7" font-size="10" fill="#1d1d1f" font-weight="700">b</text><path d="M52.4 40.3L103 52.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M103 52.4L99.8 50.1L99.1 53.1Z" fill="#1f3a5f"/><path d="M52.4 74.7L103 62.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M103 62.6L99.1 61.9L99.8 64.9Z" fill="#1f3a5f"/><path d="M105 70.6L137.4 70.6L137.4 46.4L105 46.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M137.4 70.6L169.8 70.6L169.8 46.4L137.4 46.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M169.8 70.6L202.1 70.6L202.1 46.4L169.8 46.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="115.5" y="62.6" font-size="9" fill="#1d1d1f">81</text><text x="147.9" y="62.6" font-size="9" fill="#1d1d1f">82</text><text x="180.2" y="62.6" font-size="9" fill="#1d1d1f">83</text><text x="71.6" y="103" font-size="7.5" fill="#1d1d1f">b = a : one list, two names</text><text x="281.7" y="44.3" font-size="10" fill="#1d1d1f" font-weight="700">a</text><text x="281.6" y="82.8" font-size="10" fill="#1d1d1f" font-weight="700">b</text><path d="M295.2 40.3L345.8 40.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M345.8 40.3L342.1 38.7L342.1 41.9Z" fill="#1f3a5f"/><path d="M295.2 78.7L345.8 78.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M345.8 78.7L342.1 77.2L342.1 80.3Z" fill="#1f3a5f"/><path d="M347.8 52.4L380.2 52.4L380.2 28.2L347.8 28.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M380.2 52.4L412.5 52.4L412.5 28.2L380.2 28.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><path d="M412.5 52.4L444.9 52.4L444.9 28.2L412.5 28.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="358.2" y="44.3" font-size="9" fill="#1d1d1f">81</text><text x="390.6" y="44.3" font-size="9" fill="#1d1d1f">82</text><text x="423" y="44.3" font-size="9" fill="#1d1d1f">83</text><path d="M347.8 90.9L380.2 90.9L380.2 66.6L347.8 66.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M380.2 90.9L412.5 90.9L412.5 66.6L380.2 66.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><path d="M412.5 90.9L444.9 90.9L444.9 66.6L412.5 66.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="358.2" y="82.8" font-size="9" fill="#1d1d1f">81</text><text x="390.6" y="82.8" font-size="9" fill="#1d1d1f">82</text><text x="423" y="82.8" font-size="9" fill="#1d1d1f">83</text><text x="313" y="103" font-size="7.5" fill="#1d1d1f">b = a[:] : two separate lists</text></svg><figcaption>Figure 2.2 State diagrams: aliasing (left) and cloning (right)</figcaption></figure>
+<pre>&gt;&gt;&gt; a = [81, 82, 83]
+&gt;&gt;&gt; b = a                   # alias
+&gt;&gt;&gt; c = a[:]                # clone
+&gt;&gt;&gt; a is b, a is c, a == c
+(True, False, True)
+&gt;&gt;&gt; b[0] = 5
+&gt;&gt;&gt; a, c
+([5, 82, 83], [81, 82, 83])</pre>
+<p>A slice makes a <b>shallow copy</b>: nested lists inside it are still shared (see Module 5).</p>
+<h3>2.3.5 Lists and for loops; list parameters</h3>
+<p><code>for item in a_list:</code> visits every element. To <b>change</b> the elements, use the index, from <code>range(len(a_list))</code> or <code>enumerate</code>.</p>
+<p>Passing a list as an argument passes a <b>reference</b>, not a copy. The parameter is an <b>alias</b>, so a change made inside the function is seen by the caller.</p>
+<pre>def double_stuff(a_list):
+    """Overwrite each element of a_list with double its value."""
+    for idx, val in enumerate(a_list):
+        a_list[idx] = 2 * val
+
+things = [2, 5, 9]
+double_stuff(things)
+print(things)</pre>
+<p><b>Output:</b></p>
+<pre>[4, 10, 18]</pre>
+<h3>2.3.6 List methods</h3>
+<div class="tw"><table><thead><tr><th>Method</th><th>Effect on <code>a = [5, 27, 3, 12]</code></th><th>Result</th></tr></thead><tbody><tr><td><code>a.append(9)</code></td><td>Adds one element at the end</td><td>[5, 27, 3, 12, 9]</td></tr><tr><td><code>a.insert(1, 7)</code></td><td>Inserts 7 at index 1</td><td>[5, 7, 27, 3, 12]</td></tr><tr><td><code>a.extend([1, 2])</code></td><td>Adds all the elements of another list</td><td>[5, 27, 3, 12, 1, 2]</td></tr><tr><td><code>a.remove(27)</code></td><td>Removes the first 27 (ValueError if absent)</td><td>[5, 3, 12]</td></tr><tr><td><code>a.pop()</code>, <code>a.pop(0)</code></td><td>Removes and <b>returns</b> the last element, or the one at index 0</td><td>returns 12, or 5</td></tr><tr><td><code>a.index(3)</code>, <code>a.count(3)</code></td><td>Position, and number of occurrences</td><td>2, and 1</td></tr><tr><td><code>a.sort()</code>, <code>a.reverse()</code></td><td>Sorts, or reverses, <b>in place</b>; returns None</td><td>[3, 5, 12, 27]; [12, 3, 27, 5]</td></tr><tr><td><code>a.clear()</code></td><td>Removes all the elements</td><td>[]</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Example 9 (Lab program 2b: operations on a list)</p><pre>nums = [10, 20, 30, 40]
+nums.insert(2, 25)
+print("After inserting 25 at index 2:", nums)
+nums.remove(40)
+print("After removing 40:            ", nums)
+nums.append(50)
+print("After appending 50:           ", nums)
+print("Length of the list:           ", len(nums))
+print("Popped element:               ", nums.pop())
+nums.clear()
+print("After clearing:               ", nums)</pre><p><b>Output:</b></p><pre>After inserting 25 at index 2: [10, 20, 25, 30, 40]
+After removing 40:             [10, 20, 25, 30]
+After appending 50:            [10, 20, 25, 30, 50]
+Length of the list:            5
+Popped element:                50
+After clearing:                []</pre></div>
+<p>A common mistake is <code>a = a.sort()</code>: the method returns <code>None</code>, so the list is lost. Use <code>a.sort()</code> alone, or <code>b = sorted(a)</code> for a sorted copy.</p>
+<h3>2.3.7 Pure functions and modifiers</h3>
+<div class="tw"><table><thead><tr><th>Point</th><th>Pure function</th><th>Modifier</th></tr></thead><tbody><tr><td>Effect on arguments</td><td>None: no side effects</td><td>Changes the list passed to it</td></tr><tr><td>Result</td><td>Returns a new list</td><td>Usually returns None</td></tr><tr><td>Merit</td><td>Easier to understand, less error-prone</td><td>Saves memory when the list is large</td></tr><tr><td>Built-in example</td><td><code>sorted(a)</code></td><td><code>a.sort()</code></td></tr></tbody></table></div>
+<p><b>Functions that produce lists</b> follow one pattern: start with an empty list, append each new element in a loop, and return the list.</p>
+<div class="bx tip"><p class="bt">Example 10 (pure version, and the list-producing pattern)</p><pre>def doubled(a_list):                    # pure function
+    new_list = []
+    for value in a_list:
+        new_list.append(2 * value)
+    return new_list
+
+def primes_up_to(n):                    # produces a list
+    result = []
+    for k in range(2, n + 1):
+        if all(k % p != 0 for p in result):
+            result.append(k)
+    return result
+
+things = [2, 5, 9]
+print(doubled(things), things)          # things is unchanged
+print(primes_up_to(30))</pre><p><b>Output:</b></p><pre>[4, 10, 18] [2, 5, 9]
+[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</pre></div>
+<div class="bx tip"><p class="bt">Example 11 (Lab program 5: marks from highest to lowest by bubble sort)</p><p>Adjacent marks are exchanged when they are in the wrong order. After each pass the smallest remaining mark is at the end.</p><pre>marks = []
+for i in range(6):
+    marks.append(int(input("Marks in subject {0}: ".format(i + 1))))
+n = len(marks)
+for p in range(n - 1):
+    for j in range(n - 1 - p):
+        if marks[j] &lt; marks[j + 1]:
+            marks[j], marks[j + 1] = marks[j + 1], marks[j]
+print("Highest to lowest:", marks)
+print("Total =", sum(marks), " Average = {0:.2f}".format(sum(marks) / n))</pre><p><b>Output:</b></p><pre>Marks in subject 1: 67
+Marks in subject 2: 89
+Marks in subject 3: 45
+Marks in subject 4: 92
+Marks in subject 5: 78
+Marks in subject 6: 56
+Highest to lowest: [92, 89, 78, 67, 56, 45]
+Total = 427  Average = 71.17</pre><p>Comparisons: 5 + 4 + 3 + 2 + 1 = <b>15</b> for six marks.</p></div>
+<h3>2.3.8 Strings and lists; list and range</h3>
+<ul><li><code>list("VTU")</code> gives <code>['V', 'T', 'U']</code>; <code>split</code> and <code>join</code> convert between a string and a list of words.</li><li><code>range(...)</code> is a <b>lazy (promise) object</b>: it produces its values only when needed. <code>list(range(...))</code> makes the whole list.</li></ul>
+<pre>&gt;&gt;&gt; range(10, 20, 3)
+range(10, 20, 3)
+&gt;&gt;&gt; list(range(10, 20, 3))
+[10, 13, 16, 19]
+&gt;&gt;&gt; [x ** 2 for x in range(6) if x % 2 == 0]     # list comprehension
+[0, 4, 16]</pre>
+<h3>2.3.9 Nested lists and matrices</h3>
+<p>A <b>matrix</b> is represented as a <b>list of rows</b>, each row a list. <code>mx[1]</code> is a row; <code>mx[1][2]</code> is the element in row 1, column 2.</p>
+<pre>&gt;&gt;&gt; mx = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+&gt;&gt;&gt; mx[1], mx[1][2]
+([4, 5, 6], 6)
+&gt;&gt;&gt; [row[0] for row in mx]              # first column
+[1, 4, 7]</pre>
+<div class="bx tip"><p class="bt">Example 12 (matrix multiplication and transpose)</p><p>Element (i, j) of C = AB is the sum of A[i][k] × B[k][j] over k.</p><pre>A = [[1, 2], [3, 4]]
+B = [[5, 6], [7, 8]]
+C = [[0, 0], [0, 0]]
+for i in range(2):
+    for j in range(2):
+        for k in range(2):
+            C[i][j] += A[i][k] * B[k][j]
+for row in C:
+    print(row)
+T = [[A[r][c] for r in range(2)] for c in range(2)]
+print("Transpose of A:", T)</pre><p><b>Output:</b></p><pre>[19, 22]
+[43, 50]
+Transpose of A: [[1, 3], [2, 4]]</pre><p>Check: C[0][0] = 1 × 5 + 2 × 7 = <b>19</b> and C[1][1] = 3 × 6 + 4 × 8 = <b>50</b>.</p></div>
+<div class="bx tip"><p class="bt">Example 13 (Lab program 11: student grade tracker)</p><pre>students = []                           # list of (name, marks) tuples
+n = int(input("Number of students: "))
+for i in range(n):
+    name = input("Name: ")
+    marks = float(input("Marks: "))
+    students.append((name, marks))
+
+total = 0
+topper = students[0]
+print("{0:&lt;10}{1:&gt;6}  {2}".format("Name", "Marks", "Grade"))
+for name, marks in students:
+    total += marks
+    if marks &gt; topper[1]:
+        topper = (name, marks)
+    grade = "A" if marks &gt;= 80 else "B" if marks &gt;= 60 else "C"
+    print("{0:&lt;10}{1:&gt;6.1f}  {2}".format(name, marks, grade))
+print("Class average = {0:.2f}".format(total / n))
+print("Topper:", topper[0], "with", topper[1])</pre><p><b>Output:</b></p><pre>Number of students: 3
+Name: Asha
+Marks: 88
+Name: Ravi
+Marks: 73
+Name: Meera
+Marks: 94
+Name       Marks  Grade
+Asha        88.0  A
+Ravi        73.0  B
+Meera       94.0  A
+Class average = 85.00
+Topper: Meera with 94.0</pre></div>
+<div class="tw"><table><thead><tr><th>Point</th><th>String</th><th>Tuple</th><th>List</th></tr></thead><tbody><tr><td>Written as</td><td><code>"abc"</code></td><td><code>(1, 2, 3)</code></td><td><code>[1, 2, 3]</code></td></tr><tr><td>Elements</td><td>Characters only</td><td>Any types</td><td>Any types</td></tr><tr><td>Mutable?</td><td>No</td><td>No</td><td><b>Yes</b></td></tr><tr><td>Typical use</td><td>Text</td><td>A fixed record; several return values</td><td>A collection that grows and changes</td></tr></tbody></table></div>
+<div class="bx panel"><p><b>Practice (with answers):</b></p><ol><li>What is <code>"Programming"[3:7]</code>? Answer: 'gram'.</li><li>What is <code>"Mississippi".count("ss")</code>? Answer: 2.</li><li>What does <code>"a,b,,c".split(",")</code> give? Answer: ['a', 'b', '', 'c'].</li><li>After <code>x = [1, 2]; y = x; y.append(3)</code>, what is x? Answer: [1, 2, 3], because y is an alias.</li><li>What does <code>print([3, 1, 2].sort())</code> display? Answer: None.</li><li>What is <code>(1, 2) + (3,)</code>? Answer: (1, 2, 3).</li></ol></div>
+<h2 id="s4">Quick Revision</h2>
+<div class="bx panel"><ul><li>Index from 0; -1 is the last; <code>s[n:m]</code> excludes m; <code>s[::-1]</code> reverses.</li><li>Strings and tuples are immutable; lists are mutable.</li><li><code>find</code> returns -1 if absent; <code>split</code> gives a list; <code>join</code> makes a string; <code>format</code> fills placeholders.</li><li>Optional parameters have default values in the function header.</li><li>Tuple assignment swaps variables; a function can return a tuple of results.</li><li><code>is</code>: same object; <code>==</code>: equal value. <code>b = a</code> is an alias; <code>b = a[:]</code> is a clone.</li><li>append, insert, extend, remove, pop, sort, reverse and clear change the list itself.</li><li>Pure function: no side effects; modifier: changes its argument.</li><li>Matrix: a list of row lists, <code>mx[row][col]</code>.</li></ul></div>
+<h2 id="s5">2.4 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>Explain string indexing, negative indices and slicing with examples.</li><li>What does "strings are immutable" mean? How can a new version of a string be made?</li><li>Write a function that finds a character in a string, using optional parameters. Compare it with the built-in <code>find</code> method.</li><li>Explain the <code>split</code>, <code>join</code>, <code>strip</code> and <code>format</code> methods with examples.</li><li>What is a tuple? Explain tuple assignment and tuples as return values.</li><li>Explain any six list methods with examples.</li><li>Differentiate between aliasing and cloning of lists with state diagrams.</li><li>Differentiate between pure functions and modifiers with a program for each.</li><li>Write a program to compute the mean, variance and standard deviation of N numbers.</li><li>Write a program to arrange six marks from highest to lowest using bubble sort.</li><li>How are matrices represented in Python? Write a program to multiply two matrices.</li><li>Compare strings, tuples and lists.</li></ol></div>

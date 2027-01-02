@@ -1,0 +1,423 @@
+<h2 id="s1">4.1 Exception-Handling Fundamentals</h2>
+<p>An <b>exception</b> is an abnormal condition that happens while the program runs, for example a division by zero, a wrong array index or a missing file. In Java an exception is an <b>object</b> that describes the error. Without handling, the program stops.</p>
+<p>Five keywords are used:</p>
+<div class="tw"><table><thead><tr><th>Keyword</th><th>Purpose</th></tr></thead><tbody><tr><td>try</td><td>The block with the statements that are watched</td></tr><tr><td>catch</td><td>The block that handles an exception of a given type</td></tr><tr><td>throw</td><td>Throws an exception by hand</td></tr><tr><td>throws</td><td>Lists the exceptions that a method may pass to its caller</td></tr><tr><td>finally</td><td>The block that is always executed at the end</td></tr></tbody></table></div>
+<pre>try {
+    // code that may cause an error
+} catch (ExceptionType1 e) {
+    // handler for ExceptionType1
+} catch (ExceptionType2 e) {
+    // handler for ExceptionType2
+} finally {
+    // always executed
+}</pre>
+<p><b>Advantages:</b> the error code is separate from the normal code, the program does not stop suddenly, and an error can be handled at a suitable place up the chain of calls.</p>
+<h2 id="s2">4.2 Exception Types</h2>
+<p>All exception types are subclasses of <b>Throwable</b>.</p>
+<figure><svg viewBox="0 0 493.3 203.6" role="img" aria-label="Hierarchy of the exception types" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M196.1 40.3L287.1 40.3L287.1 20.1L196.1 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="218.5" y="33" font-size="7.8" fill="#1d1d1f" font-weight="700">Throwable</text><path d="M79.7 76.7L170.8 76.7L170.8 56.5L79.7 56.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="103.8" y="69.4" font-size="7.8" fill="#1d1d1f" font-weight="700">Exception</text><path d="M332.6 76.7L423.6 76.7L423.6 56.5L332.6 56.5Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="367" y="69.4" font-size="7.8" fill="#1d1d1f" font-weight="700">Error</text><path d="M135.4 56.5L222.5 41.6" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M230.5 40.3L221.8 37.5L223.2 45.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M368 56.5L262.7 41.4" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M254.7 40.3L262.1 45.7L263.3 37.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M24.1 117.2L129.3 117.2L129.3 96.9L24.1 96.9Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="38.9" y="109.8" font-size="7.4" fill="#1d1d1f" font-weight="700">RuntimeException</text><path d="M155.6 123.2L277 123.2L277 90.9L155.6 90.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="195" y="105.2" font-size="7" fill="#1d1d1f">IOException</text><text x="169.1" y="113.9" font-size="7" fill="#1d1d1f">ClassNotFoundException …</text><path d="M80.8 96.9L112 80.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M119.2 76.7L110.1 76.7L114 84.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M210.2 90.9L141.3 78.1" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M133.4 76.7L140.5 82.4L142.1 74Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M17 173.8L136.4 173.8L136.4 129.3L17 129.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="41.6" y="145.4" font-size="7" fill="#1d1d1f">ArithmeticException</text><text x="40.5" y="154.1" font-size="7" fill="#1d1d1f">NullPointerException</text><text x="39.3" y="162.8" font-size="7" fill="#1d1d1f">IndexOutOfBounds …</text><path d="M76.7 129.3L76.7 125.3" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M76.7 117.2L72.5 125.3L81 125.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><path d="M314.4 127.3L441.9 127.3L441.9 94.9L314.4 94.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="344" y="109.3" font-size="7" fill="#1d1d1f">StackOverflowError</text><text x="344.8" y="118" font-size="7" fill="#1d1d1f">OutOfMemoryError</text><path d="M378.1 94.9L378.1 84.8" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M378.1 76.7L373.9 84.8L382.4 84.8Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="54.5" y="182.5" font-size="7.4" fill="#1d1d1f" font-weight="700">unchecked</text><text x="199.3" y="136" font-size="7.4" fill="#1d1d1f" font-weight="700">checked</text><text x="328.5" y="140" font-size="7.4" fill="#1d1d1f" font-weight="700">unchecked, not handled</text></svg><figcaption>Figure 4.1 Hierarchy of the exception types</figcaption></figure>
+<ul><li><b>Exception:</b> conditions that a program should catch. Own exceptions are made from it.</li><li><b>RuntimeException:</b> a subclass of Exception for programming errors. They are <b>unchecked</b>.</li><li><b>Error:</b> problems of the run-time environment (StackOverflowError, OutOfMemoryError). A program normally does not handle them.</li></ul>
+<h2 id="s3">4.3 Uncaught Exceptions</h2>
+<p>If no handler is found, the <b>default handler</b> of the JVM prints the type, the message and the <b>stack trace</b> (the methods that were active), and ends the program.</p>
+<pre>class Uncaught {
+    static int divide(int a) { return 42 / a; }
+    public static void main(String[] args) {
+        System.out.println("before");
+        System.out.println(divide(0));
+        System.out.println("after");            // never printed
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>before
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+    at Uncaught.divide(Uncaught.java:2)
+    at Uncaught.main(Uncaught.java:5)</pre>
+<p>The trace shows that the error was in divide( ), which was called by main( ).</p>
+<h2 id="s4">4.4 Using try and catch</h2>
+<p>Our own handler has two advantages: we can <b>correct the error</b>, and the program <b>does not end</b>.</p>
+<ul><li>When an exception is thrown in the try block, the rest of this block is <b>skipped</b> and the catch block runs. The control never returns to the try block.</li><li>After the catch, the program continues with the next statement.</li><li>try and catch form a unit; the braces are necessary.</li></ul>
+<pre>class TryDemo {
+    public static void main(String[] args) {
+        int[] d = {4, 0, 5};
+        for (int x : d) {
+            try {
+                int r = 100 / x;
+                System.out.println("100 / " + x + " = " + r);   // skipped on an error
+            } catch (ArithmeticException e) {
+                System.out.println("Handled: " + e);
+            }
+        }
+        System.out.println("The program goes on");
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>100 / 4 = 25
+Handled: java.lang.ArithmeticException: / by zero
+100 / 5 = 20
+The program goes on</pre>
+<p><code>println(e)</code> uses toString( ) of the exception: the type and the message. <code>e.getMessage()</code> gives only the message, <code>e.printStackTrace()</code> the complete trace.</p>
+<h2 id="s5">4.5 Multiple catch Clauses</h2>
+<p>One try block can have several catch clauses. They are checked <b>in order</b>, and only the <b>first one that matches</b> is executed.</p>
+<p><b>Rule:</b> a subclass must come <b>before</b> its superclass. After <code>catch (Exception e)</code> a <code>catch (ArithmeticException e)</code> can never be reached, and this is a <b>compile error</b>.</p>
+<h4>Program 1: Multiple catch</h4>
+<pre>class MultiCatch {
+    static void test(int k) {
+        int[] a = {10, 20, 30};
+        String s = (k == 3) ? null : "abc";
+        try {
+            if (k == 0) a[1] = a[0] / k;                 // ArithmeticException
+            if (k == 1) a[5] = 99;                       // wrong index
+            if (k == 2) a[0] = Integer.parseInt(s);      // not a number
+            System.out.println(s.length());              // null for k = 3
+        } catch (ArithmeticException e) {
+            System.out.println("Arithmetic: " + e.getMessage());
+        } catch (ArrayIndexOutOfBoundsException | NumberFormatException e) {
+            System.out.println("Index or format: " + e.getMessage());
+        } catch (Exception e) {                          // superclass at the end
+            System.out.println("Other: " + e.getClass().getName());
+        }
+    }
+    public static void main(String[] args) {
+        for (int k = 0; k &lt;= 4; k++) test(k);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Arithmetic: / by zero
+Index or format: Index 5 out of bounds for length 3
+Index or format: For input string: "abc"
+Other: java.lang.NullPointerException
+3</pre>
+<p>With the symbol | one catch clause can handle several types (<b>multi-catch</b>, from JDK 7).</p>
+<h2 id="s6">4.6 Nested try Statements</h2>
+<p>A try can be inside another try, also by a call of a method that has its own try. If the <b>inner</b> try has no matching catch, the catch clauses of the <b>outer</b> try are checked. This goes on until a match is found or the default handler takes the exception.</p>
+<figure><svg viewBox="0 0 493.3 187.8" role="img" aria-label="Search for a handler in nested try statements" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M24.1 166.7L252.7 166.7L252.7 49.4L24.1 49.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="38.3" y="66.2" font-size="7.6" fill="#1d1d1f" font-weight="700">outer try</text><path d="M54.5 142.5L185.9 142.5L185.9 77.7L54.5 77.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="66.6" y="94.5" font-size="7.6" fill="#1d1d1f" font-weight="700">inner try</text><path d="M66.6 130.3L173.8 130.3L173.8 110.1L66.6 110.1Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="86.3" y="122.8" font-size="7.2" fill="#1d1d1f">exception happens</text><path d="M173.8 120.2L279 120.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M279 120.2L275.3 118.6L275.3 121.8Z" fill="#1f3a5f"/><path d="M280 131.3L391.3 131.3L391.3 109.1L280 109.1Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="297.1" y="122.8" font-size="7.2" fill="#1d1d1f">inner catch matches?</text><path d="M335.6 108.1L335.6 85.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M335.6 85.8L334.1 89.5L337.2 89.5Z" fill="#1f3a5f"/><text x="343.7" y="100.6" font-size="7" fill="#1d1d1f">no</text><path d="M280 84.8L391.3 84.8L391.3 62.6L280 62.6Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="296.7" y="76.3" font-size="7.2" fill="#1d1d1f">outer catch matches?</text><path d="M392.3 120.2L410.5 120.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M410.5 120.2L406.8 118.6L406.8 121.8Z" fill="#1f3a5f"/><path d="M413.5 131.3L460.1 131.3L460.1 109.1L413.5 109.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="422.5" y="122.8" font-size="7.2" fill="#1d1d1f">handled</text><text x="395.8" y="116.8" font-size="6.6" fill="#1d1d1f">yes</text><path d="M392.3 73.7L410.5 73.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M410.5 73.7L406.8 72.1L406.8 75.2Z" fill="#1f3a5f"/><text x="395.8" y="70.2" font-size="6.6" fill="#1d1d1f">yes</text><path d="M413.5 84.8L460.1 84.8L460.1 62.6L413.5 62.6Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="422.5" y="76.3" font-size="7.2" fill="#1d1d1f">handled</text><path d="M335.6 61.5L335.6 43.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M335.6 43.3L334.1 47L337.2 47Z" fill="#1f3a5f"/><text x="343.7" y="58.1" font-size="7" fill="#1d1d1f">no</text><path d="M280 42.3L391.3 42.3L391.3 20.1L280 20.1Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="308.3" y="33.8" font-size="7.2" fill="#1d1d1f">default handler</text></svg><figcaption>Figure 4.2 Search for a handler in nested try statements</figcaption></figure>
+<h4>Program 2: Nested try</h4>
+<pre>class NestTry {
+    static void test(int a) {
+        try {                                             // outer try
+            int b = 42 / a;                               // error if a = 0
+            System.out.println("a = " + a + ", b = " + b);
+            try {                                         // inner try
+                if (a == 1) a = a / (a - a);              // division by zero
+                int[] c = {1};
+                c[42] = 99;                               // wrong index
+            } catch (ArrayIndexOutOfBoundsException e) {
+                System.out.println("  inner catch: " + e.getMessage());
+            }
+        } catch (ArithmeticException e) {
+            System.out.println("  outer catch: " + e.getMessage());
+        }
+    }
+    public static void main(String[] args) {
+        test(0); test(1); test(2);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>  outer catch: / by zero
+a = 1, b = 42
+  outer catch: / by zero
+a = 2, b = 21
+  inner catch: Index 42 out of bounds for length 1</pre>
+<p>For a = 1 the inner try has no handler for the division by zero, so the outer one handles it.</p>
+<h2 id="s7">4.7 throw, throws and finally</h2>
+<h3>4.7.1 throw</h3>
+<p>With <b>throw</b> the program itself throws an exception. The object must be of type Throwable or a subclass.</p>
+<pre>throw new IllegalArgumentException("age must be positive");</pre>
+<p>The statements after throw are not executed. The nearest matching catch is used. An exception that was caught can be thrown again (<b>rethrow</b>): <code>catch (Exception e) { throw e; }</code>.</p>
+<pre>class ThrowDemo {
+    static void demo() {
+        try {
+            throw new NullPointerException("demo");
+        } catch (NullPointerException e) {
+            System.out.println("Caught inside demo");
+            throw e;                                  // rethrow
+        }
+    }
+    public static void main(String[] args) {
+        try { demo(); }
+        catch (NullPointerException e) { System.out.println("Caught again: " + e); }
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Caught inside demo
+Caught again: java.lang.NullPointerException: demo</pre>
+<h3>4.7.2 throws</h3>
+<p>If a method can cause an exception that it does not handle, it must say so with <b>throws</b>. This is needed for all exceptions <b>except</b> Error, RuntimeException and their subclasses. The caller then must handle the exception or declare it too.</p>
+<pre>type name(parameter-list) throws ExceptionType1, ExceptionType2 { … }</pre>
+<h4>Program 3: throw and throws with IllegalAccessException</h4>
+<p><b>Question.</b> Write a program that throws IllegalAccessException and handles it.</p>
+<pre>class ThrowsDemo {
+    static void check(int pin) throws IllegalAccessException {      // declared
+        System.out.println("Checking " + pin);
+        if (pin != 1234) throw new IllegalAccessException("wrong PIN");
+        System.out.println("Access allowed");
+    }
+    public static void main(String[] args) {
+        try {
+            check(1234);
+            check(9999);
+        } catch (IllegalAccessException e) {                        // handled
+            System.out.println("Caught: " + e.getMessage());
+        }
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Checking 1234
+Access allowed
+Checking 9999
+Caught: wrong PIN</pre>
+<h3>4.7.3 finally</h3>
+<p>The <b>finally</b> block is executed after try and catch <b>in every case</b>: with an exception or without, and also when the method is left with return. It is used to close files and connections.</p>
+<ul><li>Each try needs at least one catch <b>or</b> a finally.</li><li>finally is executed just before the method returns.</li></ul>
+<pre>class FinallyDemo {
+    static void a() {
+        try { System.out.println("in a"); throw new RuntimeException("demo"); }
+        finally { System.out.println("finally of a"); }
+    }
+    static int b() {
+        try { System.out.println("in b"); return 1; }
+        finally { System.out.println("finally of b"); }
+    }
+    static void c() {
+        try { System.out.println("in c"); }
+        finally { System.out.println("finally of c"); }
+    }
+    public static void main(String[] args) {
+        try { a(); } catch (Exception e) { System.out.println("caught " + e.getMessage()); }
+        b();
+        c();
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>in a
+finally of a
+caught demo
+in b
+finally of b
+in c
+finally of c</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>throw</th><th>throws</th></tr></thead><tbody><tr><td>Purpose</td><td>Throws an exception</td><td>Declares possible exceptions</td></tr><tr><td>Place</td><td>Inside a method</td><td>In the heading of a method</td></tr><tr><td>Followed by</td><td>One exception object</td><td>One or more class names</td></tr><tr><td>Example</td><td><code>throw new IOException();</code></td><td><code>void f() throws IOException</code></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Point</th><th>final</th><th>finally</th><th>finalize( )</th></tr></thead><tbody><tr><td>Is a</td><td>Keyword (modifier)</td><td>Block</td><td>Method of Object</td></tr><tr><td>Use</td><td>Constant, no overriding, no subclass</td><td>Code that is always executed after try</td><td>Called before garbage collection (deprecated)</td></tr></tbody></table></div>
+<h2 id="s8">4.8 Java's Built-in Exceptions</h2>
+<p>They are defined in java.lang. <b>Unchecked</b> exceptions need no throws; the compiler does not check them. <b>Checked</b> exceptions must be caught or declared.</p>
+<div class="tw"><table><thead><tr><th>Unchecked (RuntimeException)</th><th>Meaning</th></tr></thead><tbody><tr><td>ArithmeticException</td><td>Integer division by zero</td></tr><tr><td>ArrayIndexOutOfBoundsException</td><td>Wrong array index</td></tr><tr><td>ArrayStoreException</td><td>Wrong type stored in an array</td></tr><tr><td>ClassCastException</td><td>Cast that is not allowed</td></tr><tr><td>IllegalArgumentException</td><td>Wrong argument for a method</td></tr><tr><td>NegativeArraySizeException</td><td>Array with a negative size</td></tr><tr><td>NullPointerException</td><td>Use of a null reference</td></tr><tr><td>NumberFormatException</td><td>Text that is not a number</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Checked</th><th>Meaning</th></tr></thead><tbody><tr><td>ClassNotFoundException</td><td>Class is not found</td></tr><tr><td>CloneNotSupportedException</td><td>clone( ) without the interface Cloneable</td></tr><tr><td>IllegalAccessException</td><td>Access to a class is denied</td></tr><tr><td>InstantiationException</td><td>Object of an abstract class or an interface</td></tr><tr><td>InterruptedException</td><td>A thread was interrupted by another thread</td></tr><tr><td>NoSuchFieldException, NoSuchMethodException</td><td>Field or method does not exist</td></tr></tbody></table></div>
+<h2 id="s9">4.9 Creating Your Own Exception Subclasses</h2>
+<p>An own exception is a subclass of <b>Exception</b> (checked) or RuntimeException (unchecked). It needs no methods; it gets them from Throwable. Often the constructor passes a message with super( ), or toString( ) is overridden.</p>
+<div class="tw"><table><thead><tr><th>Method of Throwable</th><th>Purpose</th></tr></thead><tbody><tr><td><code>String getMessage()</code></td><td>The description</td></tr><tr><td><code>String toString()</code></td><td>Type and description</td></tr><tr><td><code>void printStackTrace()</code></td><td>Prints the stack trace</td></tr><tr><td><code>Throwable getCause()</code></td><td>The exception behind this one</td></tr></tbody></table></div>
+<h4>Program 4: Own exception for division by zero</h4>
+<p><b>Question.</b> Develop a program that raises a custom exception (user-defined) for division by zero, with try, catch, throw and finally.</p>
+<pre>class DivisionByZeroException extends Exception {
+    private static final long serialVersionUID = 1L;
+    DivisionByZeroException(String message) { super(message); }
+}
+class CustomDemo {
+    static double divide(int a, int b) throws DivisionByZeroException {
+        if (b == 0) throw new DivisionByZeroException(a + " cannot be divided by zero");
+        return (double) a / b;
+    }
+    public static void main(String[] args) {
+        int[][] pairs = { {10, 4}, {7, 0} };
+        for (int[] p : pairs) {
+            try {
+                System.out.println("Result = " + divide(p[0], p[1]));
+            } catch (DivisionByZeroException e) {
+                System.out.println("Error: " + e.getMessage());
+            } finally {
+                System.out.println("finally: pair " + p[0] + ", " + p[1] + " is done");
+            }
+        }
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Result = 2.5
+finally: pair 10, 4 is done
+Error: 7 cannot be divided by zero
+finally: pair 7, 0 is done</pre>
+<h2 id="s10">4.10 Chained Exceptions</h2>
+<p>A <b>chained exception</b> has a second exception as its <b>cause</b>. Example: a method throws an ArithmeticException, but the real cause is an error while a file was read. Both pieces of information are kept.</p>
+<ul><li>Constructors: <code>Throwable(Throwable cause)</code> and <code>Throwable(String message, Throwable cause)</code></li><li>Methods: <code>initCause(cause)</code> sets the cause (only once), <code>getCause()</code> returns it.</li></ul>
+<pre>class ChainDemo {
+    static void demo() {
+        NullPointerException e = new NullPointerException("top layer");
+        e.initCause(new ArithmeticException("real cause"));
+        throw e;
+    }
+    public static void main(String[] args) {
+        try {
+            demo();
+        } catch (NullPointerException e) {
+            System.out.println("Caught: " + e);
+            System.out.println("Original cause: " + e.getCause());
+        }
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Caught: java.lang.NullPointerException: top layer
+Original cause: java.lang.ArithmeticException: real cause</pre>
+<h2 id="s11">4.11 Multithreaded Programming</h2>
+<p>A <b>thread</b> is one path of execution in a program. A <b>multithreaded</b> program has two or more parts that run at the same time.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Process-based multitasking</th><th>Thread-based multitasking</th></tr></thead><tbody><tr><td>Unit</td><td>Program (process)</td><td>Thread, a part of a program</td></tr><tr><td>Memory</td><td>Own address space</td><td>All threads share the memory of the process</td></tr><tr><td>Communication</td><td>Expensive</td><td>Cheap</td></tr><tr><td>Switching</td><td>Slow (heavyweight)</td><td>Fast (lightweight)</td></tr><tr><td>Example</td><td>Music player and editor at the same time</td><td>An editor prints and checks the spelling at the same time</td></tr></tbody></table></div>
+<p><b>Advantage:</b> while one thread waits (for the network, a file or the user), another one works. So the idle time of the CPU is small.</p>
+<h3>4.11.1 The Java thread model</h3>
+<ul><li><b>Single-threaded systems</b> use an <b>event loop with polling</b>: one event at a time. If one part waits, the complete program waits.</li><li>In Java only the <b>waiting thread</b> stops; the others continue.</li><li><b>Priorities:</b> each thread has a number that says how important it is. It is used when the system decides about a <b>context switch</b> (change from one thread to another).</li><li><b>Synchronization:</b> with a <b>monitor</b> only one thread at a time can be in the protected code.</li><li><b>Messaging:</b> threads talk to each other with wait( ), notify( ) and notifyAll( ).</li><li>The class <b>Thread</b> and the interface <b>Runnable</b> are the base of everything.</li></ul>
+<div class="tw"><table><thead><tr><th>Method of Thread</th><th>Purpose</th></tr></thead><tbody><tr><td><code>getName()</code>, <code>setName()</code></td><td>Name of the thread</td></tr><tr><td><code>getPriority()</code>, <code>setPriority()</code></td><td>Priority</td></tr><tr><td><code>isAlive()</code></td><td>Is the thread still running?</td></tr><tr><td><code>join()</code></td><td>Waits for the end of the thread</td></tr><tr><td><code>run()</code></td><td>The code of the thread (entry point)</td></tr><tr><td><code>sleep(ms)</code></td><td>Stops the thread for a time (static)</td></tr><tr><td><code>start()</code></td><td>Starts the thread; it calls run( )</td></tr><tr><td><code>currentThread()</code></td><td>The thread that is running now (static)</td></tr></tbody></table></div>
+<h3>4.11.2 The main thread</h3>
+<p>When a program starts, one thread runs at once: the <b>main thread</b>. The other threads are started from it, and often it must finish last.</p>
+<pre>class MainThread {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = Thread.currentThread();
+        System.out.println("Current thread: " + t);
+        t.setName("My Thread");
+        System.out.println("After the change: " + t);
+        for (int n = 3; n &gt; 0; n--) {
+            System.out.print(n + " ");
+            Thread.sleep(200);                 // 200 milliseconds
+        }
+        System.out.println("end");
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Current thread: Thread[main,5,main]
+After the change: Thread[My Thread,5,main]
+3 2 1 end</pre>
+<p>In <code>Thread[main,5,main]</code> the parts are the <b>name</b>, the <b>priority</b> (5 is normal) and the name of the <b>thread group</b>.</p>
+<h2 id="s12">4.12 Creating a Thread</h2>
+<p>There are two ways: implement <b>Runnable</b> or extend <b>Thread</b>. In both cases the code is in run( ), and <b>start( )</b> starts the thread.</p>
+<h3>4.12.1 Implementing Runnable</h3>
+<ol><li>Write a class that implements Runnable and give it <code>public void run()</code>.</li><li>Make a Thread object: <code>Thread t = new Thread(runnableObject, "name");</code></li><li>Call <code>t.start();</code></li></ol>
+<h4>Program 5: Threads with Runnable and sleep</h4>
+<p><b>Question.</b> Create threads with the Runnable interface. Call start( ) on them. In run( ) use sleep(500).</p>
+<pre>class Task implements Runnable {
+    private final int wait;
+    Task(int wait) { this.wait = wait; }
+    public void run() {                              // code of the thread
+        String name = Thread.currentThread().getName();
+        try {
+            Thread.sleep(wait);
+            for (int i = 1; i &lt;= 2; i++) {
+                System.out.println(name + ": step " + i);
+                Thread.sleep(500);
+            }
+        } catch (InterruptedException e) {
+            System.out.println(name + " was interrupted");
+        }
+        System.out.println(name + " ends");
+    }
+}
+class RunnableDemo {
+    public static void main(String[] args) {
+        new Thread(new Task(0), "One").start();
+        new Thread(new Task(150), "Two").start();    // starts 150 ms later
+        new Thread(new Task(300), "Three").start();
+        System.out.println("main ends first");
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>main ends first
+One: step 1
+Two: step 1
+Three: step 1
+One: step 2
+Two: step 2
+Three: step 2
+One ends
+Two ends
+Three ends</pre>
+<p>The threads run at the same time, so their lines are mixed. Without the different waiting times the order could change from run to run.</p>
+<h3>4.12.2 Extending Thread</h3>
+<h4>Program 6: The class MyThread</h4>
+<p><b>Question.</b> Create a class MyThread. Its constructor calls the constructor of the base class with super and starts the thread. Show that the main thread and the child thread run at the same time.</p>
+<pre>class MyThread extends Thread {
+    MyThread(String name) {
+        super(name);                       // constructor of Thread
+        start();                           // starts the new thread
+    }
+    @Override public void run() {
+        for (int i = 1; i &lt;= 3; i++) {
+            pause(100);
+            System.out.println("   " + getName() + ": " + i);
+            pause(300);
+        }
+    }
+    static void pause(int ms) {
+        try { Thread.sleep(ms); } catch (InterruptedException e) { return; }
+    }
+}
+class ExtendDemo {
+    public static void main(String[] args) {
+        new MyThread("child");
+        for (int i = 1; i &lt;= 3; i++) {
+            MyThread.pause(300);
+            System.out.println("main: " + i);
+            MyThread.pause(100);
+        }
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>   child: 1
+main: 1
+   child: 2
+main: 2
+   child: 3
+main: 3</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>implements Runnable</th><th>extends Thread</th></tr></thead><tbody><tr><td>Other superclass</td><td>Possible</td><td>Not possible (only one superclass)</td></tr><tr><td>Objects</td><td>One Runnable can be used by several threads</td><td>One object, one thread</td></tr><tr><td>Design</td><td>The task and the thread are separate</td><td>The class is itself a thread</td></tr><tr><td>Use</td><td>Normally preferred</td><td>Only if methods of Thread are changed</td></tr></tbody></table></div>
+<p><b>start( ) and run( ):</b> start( ) makes a new thread, which then executes run( ). A direct call of run( ) makes <b>no</b> new thread; it is a normal method call. start( ) can be called only <b>once</b> for a thread (otherwise IllegalThreadStateException).</p>
+<h2 id="s13">4.13 isAlive( ), join( ) and Priorities</h2>
+<ul><li><code>final boolean isAlive()</code> gives true while the thread is running.</li><li><code>final void join() throws InterruptedException</code> waits until the thread has ended. This is the normal way to let the main thread finish last.</li></ul>
+<h4>Program 7: isAlive and join</h4>
+<pre>class Sum extends Thread {
+    private final int from, to;
+    long result;
+    Sum(int from, int to) { this.from = from; this.to = to; }
+    @Override public void run() {
+        try { Thread.sleep(200); } catch (InterruptedException e) { return; }
+        for (int i = from; i &lt;= to; i++) result += i;
+    }
+}
+class JoinDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Sum a = new Sum(1, 500), b = new Sum(501, 1000);
+        a.start(); b.start();
+        System.out.println("a alive: " + a.isAlive() + ", b alive: " + b.isAlive());
+        a.join(); b.join();                       // wait for both
+        System.out.println("a alive: " + a.isAlive() + ", b alive: " + b.isAlive());
+        System.out.println("Sum 1 to 1000 = " + (a.result + b.result));
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>a alive: true, b alive: true
+a alive: false, b alive: false
+Sum 1 to 1000 = 500500</pre>
+<p><b>Thread priorities.</b> A thread with a higher priority normally gets more CPU time.</p>
+<pre>final void setPriority(int level)      // 1 to 10
+final int getPriority()</pre>
+<p>Constants: <b>MIN_PRIORITY = 1, NORM_PRIORITY = 5, MAX_PRIORITY = 10</b>. The effect depends on the operating system, so a correct program must not depend on priorities. Use synchronization instead.</p>
+<h2 id="s14">4.14 Obtaining a Thread's State</h2>
+<p><code>Thread.State getState()</code> returns the present state of the thread.</p>
+<figure><svg viewBox="0 0 493.3 144.9" role="img" aria-label="States of a thread" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M30.2 44.3L94.9 44.3L94.9 20.1L30.2 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="52.2" y="35" font-size="7.8" fill="#1d1d1f" font-weight="700">NEW</text><path d="M160.7 44.3L251.7 44.3L251.7 20.1L160.7 20.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="182.2" y="35" font-size="7.8" fill="#1d1d1f" font-weight="700">RUNNABLE</text><path d="M360.9 44.3L452 44.3L452 20.1L360.9 20.1Z" fill="#ededed" stroke="#1d1d1f" stroke-width="0.55"/><text x="377.4" y="35" font-size="7.8" fill="#1d1d1f" font-weight="700">TERMINATED</text><path d="M95.9 32.2L159.7 32.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M159.7 32.2L156 30.6L156 33.8Z" fill="#1f3a5f"/><text x="114.7" y="28.8" font-size="7" fill="#1d1d1f">start( )</text><path d="M252.7 32.2L359.9 32.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M359.9 32.2L356.2 30.6L356.2 33.8Z" fill="#1f3a5f"/><text x="286.4" y="28.8" font-size="7" fill="#1d1d1f">run( ) ends</text><path d="M36.3 113.1L129.3 113.1L129.3 88.8L36.3 88.8Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="62.8" y="103.7" font-size="7.6" fill="#1d1d1f" font-weight="700">BLOCKED</text><path d="M159.7 113.1L252.7 113.1L252.7 88.8L159.7 88.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="185.9" y="103.7" font-size="7.6" fill="#1d1d1f" font-weight="700">WAITING</text><path d="M291.1 113.1L404.4 113.1L404.4 88.8L291.1 88.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="310.8" y="103.7" font-size="7.6" fill="#1d1d1f" font-weight="700">TIMED_WAITING</text><path d="M173.8 45.4L92.9 87.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M92.9 87.8L96.9 87.5L95.4 84.7Z" fill="#1f3a5f"/><path d="M107.1 87.8L188 45.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M188 45.4L184 45.7L185.4 48.4Z" fill="#1f3a5f"/><path d="M201.1 45.4L201.1 87.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M201.1 87.8L202.7 84.2L199.6 84.2Z" fill="#1f3a5f"/><path d="M213.3 87.8L213.3 45.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M213.3 45.4L211.7 49L214.8 49Z" fill="#1f3a5f"/><path d="M228.4 45.4L327.6 87.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M327.6 87.8L324.8 85L323.6 87.8Z" fill="#1f3a5f"/><path d="M345.8 87.8L246.6 45.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M246.6 45.4L249.4 48.2L250.6 45.4Z" fill="#1f3a5f"/><text x="61.2" y="65.2" font-size="7" fill="#1d1d1f">wants a lock</text><text x="220.3" y="73.3" font-size="6.8" fill="#1d1d1f">wait( )</text><text x="319.5" y="65.2" font-size="7" fill="#1d1d1f">sleep(ms), wait(ms), join(ms)</text><text x="50.2" y="123.8" font-size="6.8" fill="#1d1d1f">gets the lock: back</text><text x="181.5" y="123.8" font-size="6.8" fill="#1d1d1f">notify( ): back</text><text x="316.8" y="123.8" font-size="6.8" fill="#1d1d1f">time is over: back</text></svg><figcaption>Figure 4.3 States of a thread</figcaption></figure>
+<div class="tw"><table><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody><tr><td>NEW</td><td>Created, but start( ) was not yet called</td></tr><tr><td>RUNNABLE</td><td>Running, or ready to run when it gets the CPU</td></tr><tr><td>BLOCKED</td><td>Waits for a monitor (lock)</td></tr><tr><td>WAITING</td><td>Waits without time limit: wait( ), join( )</td></tr><tr><td>TIMED_WAITING</td><td>Waits for a given time: sleep(ms), wait(ms), join(ms)</td></tr><tr><td>TERMINATED</td><td>run( ) has ended</td></tr></tbody></table></div>
+<pre>class StateDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = new Thread(() -&gt; {
+            try { Thread.sleep(300); } catch (InterruptedException e) { return; }
+        });
+        System.out.println("Before start : " + t.getState());
+        t.start();
+        Thread.sleep(100);
+        System.out.println("While asleep : " + t.getState());
+        t.join();
+        System.out.println("At the end   : " + t.getState());
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Before start : NEW
+While asleep : TIMED_WAITING
+At the end   : TERMINATED</pre>
+<p>The state can change directly after the call. So it is good for testing, not for synchronization.</p>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>Writing catch (Exception e) before a catch of a subclass: compile error.</li><li>Mixing throw and throws. throw needs an object, throws needs class names.</li><li>Leaving a catch block empty. The error is then hidden.</li><li>Calling a method with a checked exception without try or throws.</li><li>Expecting that the program continues inside the try block after the catch.</li><li>Calling run( ) in place of start( ). No new thread is made.</li><li>Calling start( ) two times for the same thread.</li><li>Depending on thread priorities for a correct result.</li></ul></div>
+<h2 id="s15">4.15 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>Is NullPointerException checked or unchecked?</b> Unchecked: it is a subclass of RuntimeException.</li><li><b>What happens with int[] a = new int[−2];?</b> NegativeArraySizeException at run time.</li><li><b>Does finally run if try has a return?</b> Yes, before the method returns.</li><li><b>What does Integer.parseInt("12a") throw?</b> NumberFormatException.</li><li><b>Can a try stand alone, without catch and finally?</b> No. (Only try-with-resources can.)</li><li><b>The inner try does not catch the exception. What is next?</b> The catch clauses of the outer try are checked.</li><li><b>What is the normal priority of a thread?</b> 5. A new thread gets the priority of the thread that made it.</li><li><b>Which thread runs when a program starts?</b> The main thread.</li><li><b>What is the state of a thread during sleep(1000)?</b> TIMED_WAITING.</li></ol></div>
+<h2 id="s16">Quick Revision</h2>
+<div class="bx panel"><ul><li>Exception = object that describes an error. Throwable → Exception (RuntimeException) and Error.</li><li>try, catch, throw, throws, finally.</li><li>Catch clauses: first match only; subclass before superclass; multi-catch with |.</li><li>Nested try: inner first, then outer, then the default handler.</li><li>Checked: caught or declared. Unchecked: RuntimeException and Error.</li><li>Own exception: extends Exception, constructor with super(message).</li><li>Chained: initCause( ), getCause( ).</li><li>Thread = path of execution; lightweight; shares the memory of the process.</li><li>Create: implements Runnable (preferred) or extends Thread; code in run( ), started with start( ).</li><li>isAlive( ) = running? join( ) = wait for the end. Priorities 1 to 10, normal 5.</li><li>States: NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED.</li></ul></div>
+<h2 id="s17">4.16 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>What is an exception? Explain the exception handling of Java with its five keywords.</li><li>Draw the hierarchy of the exception types. Compare checked and unchecked exceptions.</li><li>Explain multiple catch clauses, with a program.</li><li>Explain nested try statements, with a program.</li><li>Explain throw, throws and finally, with programs. Compare throw and throws.</li><li>Write a program that throws an IllegalAccessException and handles it.</li><li>List the built-in exceptions of Java, with their meaning.</li><li>How is an own exception created? Write a program with a custom exception for division by zero.</li><li>What are chained exceptions? Explain with an example.</li><li>What is an uncaught exception? What does the default handler do?</li><li>What is a thread? Compare multithreading and multitasking with processes.</li><li>Explain the Java thread model. What is the main thread?</li><li>Explain the two ways to create a thread, with programs.</li><li>Explain isAlive( ) and join( ), with a program.</li><li>What is the use of thread priorities? How are they set and read?</li><li>Explain the states of a thread, with a diagram.</li></ol></div>

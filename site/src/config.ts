@@ -22,10 +22,13 @@ export const SITE = {
   googleVerification: '2z3dNUz6FzmMe0W0c6LFRFhiempB92H8OcAx9VgMDaU',
   // Google AdSense publisher id (also in public/ads.txt)
   adsenseClient: 'ca-pub-2703338145574896',
-  // Pages that only show a PDF have little text: no ads there until AdSense has approved the site, then set this to true
-  adsOnPdfPages: false,
+  // Notes pages have the PDF and the same notes as text. Pages with only a PDF never get ads.
+  adsOnPdfPages: true,
   // Lists of links, the updates list and the upload form: Google allows no ads on pages that only lead to other pages
   adsOnListPages: false,
+  // The page with project kits and prices, hidden until AdSense has approved the site.
+  // To show it again: set this to true and rename src/pages/_projects to src/pages/projects.
+  projectsPage: false,
   // Backend that receives contributed notes
   apiBase: 'https://braintube-api.onrender.com',
   vtuSyllabusUrl: 'https://vtu.ac.in/en/b-e-scheme-syllabus/',

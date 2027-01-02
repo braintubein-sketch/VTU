@@ -1,0 +1,306 @@
+<h2 id="s1">5.1 Enumerations</h2>
+<p>An <b>enumeration</b> is a list of named constants that defines a new type. It is made with the keyword <b>enum</b>.</p>
+<pre>enum Apple { JONATHAN, GOLDEN, RED, WINESAP }
+
+Apple ap = Apple.RED;             // no new is used
+if (ap == Apple.RED) …            // compare with ==
+switch (ap) { case RED: … }       // only the name, without Apple.</pre>
+<p>The constants are automatically <b>public, static and final</b>. A variable of the type can hold only these values, so wrong values are impossible.</p>
+<h3>5.1.1 values( ) and valueOf( )</h3>
+<ul><li><code>static EnumType[] values()</code> gives an array of all the constants.</li><li><code>static EnumType valueOf(String str)</code> gives the constant with exactly this name; otherwise an IllegalArgumentException.</li></ul>
+<h3>5.1.2 Java enumerations are class types</h3>
+<p>An enum can have <b>constructors, fields and methods</b>. The constructor is called once for each constant. Limits: an enum <b>cannot extend</b> a class, and it cannot be a superclass. Every enum is a subclass of <b>java.lang.Enum</b>, which gives:</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Result</th></tr></thead><tbody><tr><td><code>int ordinal()</code></td><td>Position in the list, from 0</td></tr><tr><td><code>int compareTo(e)</code></td><td>Negative, 0 or positive, by the position</td></tr><tr><td><code>boolean equals(Object o)</code></td><td>true for the same constant</td></tr></tbody></table></div>
+<h4>Program 1: Enumeration with constructor, fields and methods</h4>
+<pre>enum Department {
+    CSE("Computer Science", 120), ECE("Electronics", 90), MECH("Mechanical", 60);
+    private final String title;              // field of every constant
+    private final int seats;
+    Department(String title, int seats) {    // constructor
+        this.title = title; this.seats = seats;
+    }
+    String getTitle() { return title; }
+    int getSeats() { return seats; }
+}
+class EnumDemo {
+    public static void main(String[] args) {
+        for (Department d : Department.values())              // values()
+            System.out.println(d.ordinal() + " " + d + ": " + d.getTitle());
+        Department x = Department.valueOf("ECE");             // valueOf()
+        System.out.println("Seats in " + x + " = " + x.getSeats());
+        System.out.println("CSE before ECE: " + (Department.CSE.compareTo(x) &lt; 0));
+        switch (x) {
+            case CSE: System.out.println("Block A"); break;
+            case ECE: System.out.println("Block B"); break;
+            default:  System.out.println("Block C");
+        }
+        try {
+            Department.valueOf("CIVIL");
+        } catch (IllegalArgumentException e) {
+            System.out.println("CIVIL is not in the list");
+        }
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>0 CSE: Computer Science
+1 ECE: Electronics
+2 MECH: Mechanical
+Seats in ECE = 90
+CSE before ECE: true
+Block B
+CIVIL is not in the list</pre>
+<h4>Program 2: Department from the keyboard</h4>
+<p><b>Question.</b> Write a program with an enumeration Department that has CSE, ISE, ECE and MECH. Accept the name of a department as input and display it with valueOf( ).</p>
+<pre>import java.util.Scanner;
+enum Department { CSE, ISE, ECE, MECH }
+class DeptDemo {
+    public static void main(String[] args) {
+        System.out.print("Departments:");
+        for (Department d : Department.values()) System.out.print(" " + d);
+        System.out.println();
+        Scanner in = new Scanner(System.in);
+        String name = in.next().toUpperCase();            // ise becomes ISE
+        try {
+            Department d = Department.valueOf(name);
+            System.out.println("Selected: " + d + ", position " + d.ordinal());
+        } catch (IllegalArgumentException e) {
+            System.out.println(name + " is not a department");
+        }
+        in.close();
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Departments: CSE ISE ECE MECH
+Selected: ISE, position 1</pre>
+<p>The input was ise. With the input CIVIL the program prints "CIVIL is not a department".</p>
+<h2 id="s2">5.2 Type Wrappers</h2>
+<p>Primitive types are not objects. They cannot be passed by reference, and collections such as ArrayList can hold only objects. A <b>type wrapper</b> is a class that puts a primitive value into an object.</p>
+<div class="tw"><table><thead><tr><th>Primitive</th><th>Wrapper</th><th>Get the value</th></tr></thead><tbody><tr><td>char</td><td>Character</td><td><code>charValue()</code></td></tr><tr><td>boolean</td><td>Boolean</td><td><code>booleanValue()</code></td></tr><tr><td>byte, short</td><td>Byte, Short</td><td><code>byteValue()</code>, <code>shortValue()</code></td></tr><tr><td>int, long</td><td>Integer, Long</td><td><code>intValue()</code>, <code>longValue()</code></td></tr><tr><td>float, double</td><td>Float, Double</td><td><code>floatValue()</code>, <code>doubleValue()</code></td></tr></tbody></table></div>
+<ul><li><b>Boxing:</b> value into an object: <code>Integer iOb = Integer.valueOf(100);</code></li><li><b>Unboxing:</b> value out of the object: <code>int i = iOb.intValue();</code></li><li>The numeric wrappers are subclasses of the abstract class <b>Number</b>.</li><li>Text into a number: <code>Integer.parseInt("25")</code>, <code>Double.parseDouble("2.5")</code>. Number into text: <code>iOb.toString()</code>.</li><li>The constructors such as <code>new Integer(100)</code> are deprecated since JDK 9; valueOf( ) is used.</li></ul>
+<h3>5.2.1 Character and Boolean</h3>
+<pre>Character ch = Character.valueOf('a');    char c = ch.charValue();
+Boolean b = Boolean.valueOf("true");      boolean v = b.booleanValue();</pre>
+<ul><li><code>Boolean.valueOf(String)</code> gives true only for the text "true" (small or capital letters). Every other text gives false.</li><li>Useful static methods: <code>Character.isDigit(c)</code>, <code>Character.isLetter(c)</code>, <code>Character.toUpperCase(c)</code>.</li></ul>
+<h3>5.2.2 The numeric wrappers</h3>
+<p>All of them (Byte, Short, Integer, Long, Float, Double) are made with valueOf( ), from a value or from a text. Each has all the methods of <b>Number</b>: byteValue( ), shortValue( ), intValue( ), longValue( ), floatValue( ), doubleValue( ).</p>
+<div class="tw"><table><thead><tr><th>Statement</th><th>Result</th></tr></thead><tbody><tr><td><code>Integer.valueOf("42")</code></td><td>Integer object 42</td></tr><tr><td><code>Integer.parseInt("42")</code></td><td>int 42</td></tr><tr><td><code>Integer.toBinaryString(10)</code></td><td>"1010"</td></tr><tr><td><code>Integer.MAX_VALUE</code></td><td>2147483647</td></tr><tr><td><code>Double.valueOf("3.7").intValue()</code></td><td>3</td></tr><tr><td><code>Integer.valueOf("4x")</code></td><td>NumberFormatException</td></tr></tbody></table></div>
+<h2 id="s3">5.3 Autoboxing and Auto-Unboxing</h2>
+<p><b>Autoboxing</b> puts a primitive value into its wrapper object automatically, when an object is needed. <b>Auto-unboxing</b> takes the value out again, when a primitive value is needed. Both exist since JDK 5.</p>
+<pre>Integer iOb = 100;        // autobox:   Integer.valueOf(100)
+int i = iOb;              // auto-unbox: iOb.intValue()</pre>
+<p><b>Advantages:</b> shorter code, fewer errors, and primitive values can be used easily with collections and generics.</p>
+<h3>5.3.1 Autoboxing and methods</h3>
+<p>It also happens when an <b>argument</b> is passed to a method and when a method <b>returns</b> a value.</p>
+<pre>static int half(Integer v) { return v / 2; }    // v is unboxed
+Integer h = half(50);                           // 50 is boxed, the result is boxed</pre>
+<h3>5.3.2 Autoboxing in expressions</h3>
+<p>In an expression the objects are unboxed, the calculation is done, and the result is boxed again if necessary. Different numeric types can be mixed; the normal promotion rules are used.</p>
+<pre>Integer a = 100;
+a++;                        // unbox, add 1, box
+Integer b = a + a / 3;      // 101 + 33 = 134
+Double d = 98.6;
+d = d + a;                  // 199.6</pre>
+<p>An Integer can also control a <b>switch</b>: it is unboxed first.</p>
+<h3>5.3.3 Boolean and Character values</h3>
+<p>A Boolean is unboxed automatically in the condition of an if, a loop or the ? operator. A Character can be used like a char.</p>
+<pre>Boolean ok = true;
+if (ok) …                   // ok is unboxed
+Character ch = 'x';         // box a char
+char c = ch;                // unbox</pre>
+<h3>5.3.4 Warnings</h3>
+<ul><li><b>Errors by hand:</b> with hand-made unboxing a wrong method gives a wrong value: <code>Integer iOb = 1000; iOb.byteValue()</code> is −24. Auto-unboxing always takes the right type.</li><li><b>null:</b> unboxing of a null reference gives a <b>NullPointerException</b>.</li><li><b>Comparison:</b> == compares two wrapper references, not the values. Use equals( ).</li><li><b>Speed:</b> each boxing costs time and memory. Use wrappers only when an object is needed.</li></ul>
+<h4>Program 3: Autoboxing in methods and expressions</h4>
+<pre>import java.util.ArrayList;
+class BoxingDemo {
+    static int half(Integer v) { return v / 2; }        // unboxing in the method
+    public static void main(String[] args) {
+        Integer a = Integer.valueOf(100);               // boxing by hand
+        int b = a.intValue();                           // unboxing by hand
+        Integer c = 250;                                // autoboxing
+        c++;                                            // unbox, add, box
+        Integer h = half(c);                            // argument and return value
+        System.out.println(a + " " + b + " " + c + " " + h);
+        Integer i = 100;
+        Double d = 98.6;
+        d = d + i;                                      // mixed types in an expression
+        System.out.println("d = " + d);
+        String[] marks = {"72", "88", "65"};            // marks as text
+        ArrayList&lt;Integer&gt; list = new ArrayList&lt;&gt;();
+        for (String s : marks) list.add(Integer.parseInt(s));     // autoboxing
+        int sum = 0;
+        for (int m : list) sum += m;                    // auto-unboxing
+        System.out.println(list + " average = " + (double) sum / list.size());
+        Integer big = 1000;
+        System.out.println("byteValue of 1000 = " + big.byteValue());
+        Boolean ok = true; Character ch = 'x';
+        if (ok) System.out.println("ch = " + ch);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>100 100 251 125
+d = 198.6
+[72, 88, 65] average = 75.0
+byteValue of 1000 = -24
+ch = x</pre>
+<h4>Program 4: Total and average of marks</h4>
+<p><b>Question.</b> Read the marks of three subjects as strings, convert them into wrapper objects, and calculate the total and the average with autoboxing and unboxing.</p>
+<pre>import java.util.Scanner;
+class MarksDemo {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        Integer[] marks = new Integer[3];
+        for (int i = 0; i &lt; 3; i++) {
+            String text = in.next();                 // marks as a string
+            marks[i] = Integer.valueOf(text);        // string to wrapper object
+        }
+        Integer total = 0;
+        for (Integer m : marks) total += m;          // unbox, add, box
+        Double average = total / 3.0;                // the double is boxed
+        System.out.println("Marks   = " + marks[0] + ", " + marks[1] + ", " + marks[2]);
+        System.out.println("Total   = " + total);
+        System.out.printf("Average = %.2f%n", average);
+        in.close();
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Marks   = 78, 85, 91
+Total   = 254
+Average = 84.67</pre>
+<h2 id="s4">5.4 Generics: A Simple Example</h2>
+<p><b>Generics</b> means <b>parameterized types</b>. A class, an interface or a method gets the type of its data as a <b>parameter</b>. One class then works safely with many types. Generics were added in JDK 5.</p>
+<figure><svg viewBox="0 0 493.3 164.5" role="img" aria-label="One generic class is used for many types" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M165.7 56.9L317.4 56.9L317.4 30.6L165.7 30.6Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="203.6" y="46.8" font-size="8.2" fill="#1d1d1f" font-weight="700">class Holder&lt;T&gt;</text><text x="211.3" y="26.1" font-size="7" fill="#1d1d1f">one generic class</text><path d="M185.9 56.9L84.8 88.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M84.8 88.2L88.8 88.6L87.9 85.7Z" fill="#1f3a5f"/><path d="M26.1 112.5L143.5 112.5L143.5 88.2L26.1 88.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="47.9" y="103.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Holder&lt;Integer&gt;</text><text x="63.9" y="125.3" font-size="7.2" fill="#1d1d1f">T is Integer</text><path d="M241.6 56.9L241.6 88.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M241.6 88.2L243.1 84.6L240 84.6Z" fill="#1f3a5f"/><path d="M182.9 112.5L300.2 112.5L300.2 88.2L182.9 88.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="207.8" y="103.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Holder&lt;String&gt;</text><text x="223" y="125.3" font-size="7.2" fill="#1d1d1f">T is String</text><path d="M297.2 56.9L398.4 88.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M398.4 88.2L395.3 85.7L394.4 88.6Z" fill="#1f3a5f"/><path d="M339.7 112.5L457 112.5L457 88.2L339.7 88.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="362.7" y="103.1" font-size="7.6" fill="#1d1d1f" font-weight="700">Holder&lt;Double&gt;</text><text x="378.1" y="125.3" font-size="7.2" fill="#1d1d1f">T is Double</text><text x="154.8" y="143.5" font-size="7" fill="#1d1d1f">three different types, all checked by the compiler</text></svg><figcaption>Figure 5.1 One generic class is used for many types</figcaption></figure>
+<ul><li><code>class Holder&lt;T&gt;</code>: <b>T</b> is the <b>type parameter</b>, a placeholder for the real type. By convention it is one capital letter (T type, E element, K key, V value).</li><li><code>Holder&lt;Integer&gt;</code>: <b>Integer</b> is the <b>type argument</b>. In this object, T is Integer everywhere.</li><li>The compiler makes only <b>one</b> class Holder. It removes the type information and puts the necessary casts into the program. This is called <b>erasure</b>.</li></ul>
+<h4>Program 5: A simple generic class</h4>
+<pre>class Holder&lt;T&gt; {                                 // T: type parameter
+    private final T value;
+    Holder(T value) { this.value = value; }
+    T getValue() { return value; }
+    void showType() {
+        System.out.println("T is " + value.getClass().getName());
+    }
+}
+class GenDemo {
+    public static void main(String[] args) {
+        Holder&lt;Integer&gt; a = new Holder&lt;Integer&gt;(88);      // 88 is autoboxed
+        a.showType();
+        int v = a.getValue();                             // no cast is needed
+        System.out.println("value = " + v);
+        Holder&lt;String&gt; b = new Holder&lt;String&gt;("Generics");
+        b.showType();
+        String s = b.getValue();
+        System.out.println("value = " + s + ", length " + s.length());
+        // a = b;   error: Holder&lt;String&gt; is not a Holder&lt;Integer&gt;
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>T is java.lang.Integer
+value = 88
+T is java.lang.String
+value = Generics, length 8</pre>
+<h3>5.4.1 Generics work only with reference types</h3>
+<p>The type argument must be a class or an interface. <b>Primitive types are not allowed:</b></p>
+<pre>Holder&lt;int&gt; x = new Holder&lt;int&gt;(53);              // ERROR
+Holder&lt;Integer&gt; y = new Holder&lt;Integer&gt;(53);      // correct: wrapper and autoboxing</pre>
+<h3>5.4.2 Generic types differ by their type arguments</h3>
+<p><code>Holder&lt;Integer&gt;</code> and <code>Holder&lt;String&gt;</code> are <b>different types</b>, although they come from the same class. So <code>a = b;</code> is a compile error. This is how generics prevent mistakes.</p>
+<h3>5.4.3 How generics improve type safety</h3>
+<p>The same class can be written without generics, with <b>Object</b> as the type. Then there are two problems: a <b>cast</b> is needed to get the value back, and a wrong cast is found only <b>at run time</b>.</p>
+<h4>Program 6: The same class without generics</h4>
+<pre>class ObjHolder {
+    private final Object value;                   // any object
+    ObjHolder(Object value) { this.value = value; }
+    Object getValue() { return value; }
+}
+class NonGenDemo {
+    public static void main(String[] args) {
+        ObjHolder a = new ObjHolder(88);
+        ObjHolder b = new ObjHolder("Non-generic");
+        int v = (Integer) a.getValue();           // a cast is necessary
+        System.out.println("value = " + v);
+        a = b;                                    // compiles, but is a mistake
+        try {
+            v = (Integer) a.getValue();           // error only at run time
+        } catch (ClassCastException e) {
+            System.out.println("ClassCastException at run time");
+        }
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>value = 88
+ClassCastException at run time</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>With Object</th><th>With generics</th></tr></thead><tbody><tr><td>Cast</td><td>Needed by hand</td><td>Automatic</td></tr><tr><td>Wrong type is found</td><td>At <b>run time</b> (ClassCastException)</td><td>At <b>compile time</b></td></tr><tr><td>Type safety</td><td>No</td><td>Yes</td></tr><tr><td>Code is used again for many types</td><td>Yes</td><td>Yes</td></tr><tr><td>Reading</td><td>Type of the data is not visible</td><td>Type is visible: <code>Holder&lt;String&gt;</code></td></tr></tbody></table></div>
+<h2 id="s5">5.5 A Generic Class with Two Type Parameters</h2>
+<p>More than one type parameter can be given, separated by commas.</p>
+<h4>Program 7: The class Pair</h4>
+<pre>class Pair&lt;K, V&gt; {                                // two type parameters
+    private final K key;
+    private final V value;
+    Pair(K key, V value) { this.key = key; this.value = value; }
+    K getKey() { return key; }
+    V getValue() { return value; }
+    void showTypes() {
+        System.out.println(key.getClass().getSimpleName() + " and "
+                + value.getClass().getSimpleName());
+    }
+}
+class PairDemo {
+    public static void main(String[] args) {
+        Pair&lt;String, Integer&gt; p = new Pair&lt;String, Integer&gt;("Asha", 91);
+        p.showTypes();
+        System.out.println(p.getKey() + " has " + p.getValue() + " marks");
+        Pair&lt;Integer, Integer&gt; q = new Pair&lt;&gt;(3, 4);          // both may be equal
+        q.showTypes();
+        System.out.println("sum = " + (q.getKey() + q.getValue()));
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>String and Integer
+Asha has 91 marks
+Integer and Integer
+sum = 7</pre>
+<p>Two type arguments must be given: <code>Pair&lt;String, Integer&gt;</code>. They may be different or the same. If both are always the same, one type parameter is enough.</p>
+<h2 id="s6">5.6 The General Form of a Generic Class</h2>
+<pre>class ClassName&lt;type-parameter-list&gt; {
+    // fields and methods that use the type parameters
+}
+
+ClassName&lt;type-argument-list&gt; variable =
+        new ClassName&lt;type-argument-list&gt;(constructor-arguments);</pre>
+<p><b>Diamond operator.</b> From JDK 7 the type arguments on the right side can be left out. The compiler finds them: <code>Pair&lt;Integer, String&gt; p = new Pair&lt;&gt;(1, "one");</code></p>
+<div class="tw"><table><thead><tr><th>Part</th><th>Example</th></tr></thead><tbody><tr><td>Type parameter list</td><td><code>&lt;T&gt;</code>, <code>&lt;K, V&gt;</code></td></tr><tr><td>Type argument list</td><td><code>&lt;Integer&gt;</code>, <code>&lt;String, Integer&gt;</code></td></tr><tr><td>Object creation</td><td><code>new Holder&lt;String&gt;("Hi")</code> or <code>new Holder&lt;&gt;("Hi")</code></td></tr></tbody></table></div>
+<p><b>What is not possible:</b> <code>new T()</code>, an array <code>new T[10]</code>, and a static field of the type T, because the real type is not known in the class at run time.</p>
+<h4>Program 8: A generic stack</h4>
+<pre>import java.util.ArrayList;
+class GenStack&lt;E&gt; {
+    private final ArrayList&lt;E&gt; list = new ArrayList&lt;&gt;();
+    void push(E item) { list.add(item); }
+    E pop() {
+        if (list.isEmpty()) throw new RuntimeException("stack is empty");
+        return list.remove(list.size() - 1);
+    }
+    boolean isEmpty() { return list.isEmpty(); }
+}
+class GenStackDemo {
+    public static void main(String[] args) {
+        GenStack&lt;Integer&gt; n = new GenStack&lt;&gt;();           // stack of integers
+        for (int i = 1; i &lt;= 4; i++) n.push(i * i);
+        while (!n.isEmpty()) System.out.print(n.pop() + " ");
+        System.out.println();
+        GenStack&lt;String&gt; s = new GenStack&lt;&gt;();            // stack of strings
+        for (String w : "generics are useful".split(" ")) s.push(w);
+        while (!s.isEmpty()) System.out.print(s.pop() + " ");
+        System.out.println();
+        // n.push("text");   error at compile time
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>16 9 4 1
+useful are generics</pre>
+<p>One class gives a stack for every type, and a wrong type is refused by the compiler.</p>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>Writing <code>case Apple.RED:</code> in a traditional switch. Only RED is written.</li><li>Comparing two Integer objects with ==. Use equals( ), because == compares the references.</li><li>Giving valueOf( ) a name in small letters. The name must be exactly the same.</li><li>Writing <code>new Department()</code> for an enumeration. Its constructor is called only by Java.</li><li>Unboxing a null reference.</li><li>Using a primitive type as a type argument: <code>Holder&lt;int&gt;</code>.</li><li>Writing <code>new T()</code> or <code>new T[10]</code> in a generic class.</li><li>Assigning a Holder&lt;String&gt; to a variable of the type Holder&lt;Integer&gt;.</li></ul></div>
+<h2 id="s7">5.7 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>What does Apple.valueOf("Red") give for enum Apple { RED }?</b> IllegalArgumentException, because the name must be exactly RED.</li><li><b>What is the ordinal of the first constant?</b> 0.</li><li><b>What is printed by Integer x = 5; x += 3; System.out.println(x);?</b> 8 (unboxing, addition, boxing).</li><li><b>Which wrapper belongs to char?</b> Character.</li><li><b>What does Boolean.valueOf("yes") give?</b> false. Only the text "true" gives true.</li><li><b>Integer a = 1000, b = 1000; what is a.equals(b)?</b> true, because the values are equal. a == b compares the references and is normally false here.</li><li><b>Which type is T in Holder&lt;Double&gt;?</b> Double.</li><li><b>Is ArrayList&lt;char&gt; allowed?</b> No. ArrayList&lt;Character&gt; is correct.</li><li><b>What is the name of the operator &lt;&gt; in new Pair&lt;&gt;(1, 2)?</b> Diamond operator.</li><li><b>When is a wrong type found with generics?</b> At compile time.</li></ol></div>
+<h2 id="s8">Quick Revision</h2>
+<div class="bx panel"><ul><li>enum: constants are public static final; values( ), valueOf( ), ordinal( ); can have constructors, fields and methods.</li><li>Wrappers: Integer, Double, Character …; boxing and unboxing are automatic from JDK 5.</li><li>Number is the superclass of the numeric wrappers; parseInt( ) gives an int, valueOf( ) an object.</li><li>Autoboxing happens in assignments, arguments, return values and expressions.</li><li>Generics = parameterized types: class Holder&lt;T&gt;; T is the type parameter, Integer the type argument.</li><li>Only reference types as type arguments; use the wrappers for primitive values.</li><li>Advantages: type safety at compile time, no casts, one class for many types.</li><li>Two parameters: class Pair&lt;K, V&gt;. Diamond operator: new Pair&lt;&gt;( … ).</li><li>Erasure: one class file; the compiler adds the casts.</li></ul></div>
+<h2 id="s9">5.8 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>What is an enumeration? Explain values( ) and valueOf( ), with a program.</li><li>Show that an enumeration can have constructors, fields and methods.</li><li>What are type wrappers? Explain boxing and unboxing.</li><li>Explain autoboxing and auto-unboxing in methods and expressions, with a program.</li><li>Write a program that accepts the name of a department and displays it with valueOf( ).</li><li>Write a program to read three marks as strings and to find the total and the average with wrapper objects.</li><li>What are generics? Explain a simple generic class, with a program.</li><li>How do generics improve type safety? Compare with a class that uses Object.</li><li>Write a program for a generic class with two type parameters.</li><li>Write the general form of a generic class. What is the diamond operator?</li><li>Why can a primitive type not be used as a type argument? What is the solution?</li></ol></div>

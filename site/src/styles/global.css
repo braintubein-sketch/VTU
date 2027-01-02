@@ -317,6 +317,65 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .note svg { flex: none; width: 18px; height: 18px; color: var(--brand); margin-top: 2px; }
 .note p { margin: 0; }
 
+/* ---------- the notes as text, under the PDF ---------- */
+#text { scroll-margin-top: calc(var(--header-h) + 12px); }
+.text-nav { padding: 12px 18px 0; }
+.note-text { padding: 18px max(18px, calc((100% - 820px) / 2)); color: var(--ink-2); font-size: 1rem; line-height: 1.62; overflow-wrap: break-word; }
+.note-text h2 { font-size: 1.35rem; margin: 1.2em 0 0.5em; padding-top: 0.7em; border-top: 1px solid var(--line); }
+.note-text h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.note-text h3 { font-size: 1.12rem; margin: 1.1em 0 0.4em; line-height: 1.4; }
+.note-text h4 { font-size: 1rem; margin: 1em 0 0.3em; color: var(--brand-ink); }
+.note-text [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+.note-text p { margin: 0 0 0.7em; }
+.note-text ul, .note-text ol { margin: 0 0 0.75em; padding-left: 1.45em; }
+.note-text li { margin: 0.2em 0; }
+.note-text b { color: var(--ink); font-weight: 680; }
+.note-text sub, .note-text sup { font-size: 0.72em; line-height: 0; }
+.note-text .ov { text-decoration: overline; }
+.note-text code { font-family: var(--mono); font-size: 0.88em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+.note-text pre { font-family: var(--mono); font-size: 0.86rem; line-height: 1.5; margin: 0 0 0.9em; padding: 12px 14px; border-radius: 12px; background: #0b1020; color: #e6e9f5; overflow-x: auto; }
+.note-text .tw { overflow-x: auto; margin: 0 0 0.9em; border: 1px solid var(--line); border-radius: 12px; }
+.note-text .tw table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.5; }
+.note-text .tw th, .note-text .tw td { padding: 7px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); min-width: 74px; }
+.note-text .tw td code { overflow-wrap: break-word; }
+.note-text .tw tr:last-child td { border-bottom: 0; }
+.note-text .tw th { background: var(--surface-2); color: var(--ink); font-weight: 680; }
+.note-text figure { margin: 0.8em 0 1em; }
+.note-text figure svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.note-text figcaption { margin-top: 5px; text-align: center; font-size: 0.87rem; color: var(--muted); }
+.note-text .bx { margin: 0 0 0.9em; padding: 12px 16px; border-radius: 12px; background: var(--surface-2); border-left: 4px solid var(--brand); }
+.note-text .bx.tip { background: var(--amber-soft); border-left-color: var(--amber); }
+.note-text .bx > :last-child { margin-bottom: 0; }
+.note-text .bt { font-weight: 720; color: var(--ink); margin-bottom: 0.45em; }
+.note-text .sq { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; margin: 1.4em 0 0.6em; padding: 12px 14px; border-radius: 14px; background: var(--brand-soft); font-size: 1.02rem; font-weight: 600; }
+.note-text .sq .no { display: grid; place-items: center; min-width: 42px; height: 34px; padding: 0 8px; border-radius: 10px; background: var(--brand); color: var(--surface); font-weight: 800; font-size: 0.92rem; }
+.note-text .sq .topic { display: block; font-size: 0.86rem; font-weight: 750; color: var(--brand-ink); margin-bottom: 2px; }
+.note-text .ans { font-weight: 760; color: var(--brand-ink); margin-bottom: 0.4em; }
+/* a displayed formula: text with matrices (.mt), determinants (.mt.det) and fractions (.fr) */
+.note-text .fx { margin: 0 0 0.7em; padding: 2px 0; overflow-x: auto; line-height: 2; }
+.note-text .mt { display: inline-table; vertical-align: middle; margin: 2px 3px; border-collapse: separate; border-spacing: 0; line-height: 1.45; border: solid var(--ink-2); border-width: 0 1.5px; border-radius: 6px; }
+.note-text .mt.det { border-radius: 0; }
+.note-text .mt td { padding: 1px 7px; text-align: center; white-space: nowrap; }
+.note-text .mt .l { border-left: 1px solid var(--muted); }
+.note-text .fr { display: inline-grid; vertical-align: middle; margin: 0 3px; text-align: center; line-height: 1.5; }
+.note-text .fr > :first-child { border-bottom: 1px solid var(--ink-2); padding: 0 4px; }
+.note-text .fr > :last-child { padding: 0 4px; }
+.note-text .mq { margin: 0 0 1em; }
+.note-text .mq p { margin: 0 0 0.3em; }
+.note-text .mq ol { margin: 0 0 0.35em; }
+.note-text .mq .an { padding: 7px 12px; border-radius: 10px; background: var(--surface-2); font-size: 0.94rem; }
+.note-text .mq .an b { color: var(--brand-ink); }
+.note-text .rp { padding: 1px 8px; border-radius: 8px; background: var(--amber-soft); color: var(--amber); font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+@media (max-width: 720px) {
+  .text-nav { padding: 10px 14px 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .text-nav .chip { flex: none; }
+  .note-text { padding: 14px; font-size: 0.97rem; line-height: 1.58; }
+  .note-text h2 { font-size: 1.22rem; }
+  .note-text figure { overflow-x: auto; }
+  .note-text figure svg { min-width: 520px; }   /* keep the words in a diagram readable: swipe sideways */
+  .note-text .sq { gap: 10px; padding: 11px; }
+}
+
 /* ---------- PDF reader ---------- */
 /* overflow: clip (not hidden) so the sticky toolbar sticks to the viewport, not inside this box */
 .reader { border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface-2); overflow: clip; }
@@ -666,10 +725,9 @@ body { overflow-x: clip; }
   .wa-prompt .wa-close { top: 5px; right: 5px; }
 }
 
-.follow-youtube { --wa: #c4161c; --wa-hover: #a01116; }
-.follow-telegram { --wa: #1b76a8; --wa-hover: #155f88; }
-.follow-instagram { --wa: #b32d78; --wa-hover: #942463; }
-.follow-youtube .wa-logo, .follow-youtube .btn-wa, .follow-telegram .wa-logo, .follow-telegram .btn-wa, .follow-instagram .wa-logo, .follow-instagram .btn-wa { box-shadow: none; }
+.wa-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.wa-more a { display: flex; align-items: center; justify-content: center; gap: 6px; height: 36px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink-2); font-size: 0.82rem; font-weight: 600; }
+.wa-more a:hover { background: var(--surface-2); color: var(--ink); }
 .wa-groups { display: block; margin-top: 12px; text-align: center; font-size: 0.88rem; font-weight: 600; color: var(--wa-ink); }
 .join-card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .join-card .join-text { display: grid; gap: 2px; }

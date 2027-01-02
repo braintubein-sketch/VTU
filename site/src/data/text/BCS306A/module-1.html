@@ -1,0 +1,502 @@
+<h2 id="s1">1.1 An Overview of Java</h2>
+<p><b>Java</b> was developed by James Gosling and his team at Sun Microsystems. The work started in 1991 under the name <b>Oak</b>, for programs inside consumer devices. In 1995 it was renamed Java and became popular with the World Wide Web. It is now owned by Oracle.</p>
+<h3>1.1.1 How a Java program is run</h3>
+<p>A Java compiler does not produce machine code. It produces <b>bytecode</b>, a set of instructions for the <b>Java Virtual Machine (JVM)</b>. Every kind of computer has its own JVM, so the same .class file runs everywhere: <b>"write once, run anywhere"</b>.</p>
+<figure><svg viewBox="0 0 493.3 153" role="img" aria-label="One bytecode file runs on every machine that has a JVM" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M22.1 75.7L103 75.7L103 41.3L22.1 41.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="32.6" y="61.2" font-size="7.6" fill="#1d1d1f" font-weight="700">Welcome.java</text><text x="41.5" y="89.5" font-size="7" fill="#1d1d1f">source code</text><path d="M103 58.5L139.4 58.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M139.4 58.5L135.7 56.9L135.7 60.1Z" fill="#1f3a5f"/><text x="111.9" y="55.1" font-size="7" fill="#1d1d1f">javac</text><path d="M140.4 75.7L227.4 75.7L227.4 41.3L140.4 41.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="152.5" y="61.2" font-size="7.6" fill="#1d1d1f" font-weight="700">Welcome.class</text><text x="149.2" y="89.5" font-size="7" fill="#1d1d1f">bytecode, the same</text><text x="152" y="98.6" font-size="7" fill="#1d1d1f">for every machine</text><path d="M227.4 58.5L279 32.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M279 32.2L275 32.5L276.4 35.3Z" fill="#1f3a5f"/><path d="M280 44.3L367 44.3L367 20.1L280 20.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="291.9" y="34.9" font-size="7.4" fill="#1d1d1f">JVM for Windows</text><path d="M367 32.2L394.3 32.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M394.3 32.2L390.6 30.6L390.6 33.8Z" fill="#1f3a5f"/><path d="M395.3 44.3L462.1 44.3L462.1 20.1L395.3 20.1Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="405.1" y="34.6" font-size="6.8" fill="#1d1d1f">machine code</text><path d="M227.4 58.5L279 66.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M279 66.6L275.6 64.5L275.1 67.6Z" fill="#1f3a5f"/><path d="M280 78.7L367 78.7L367 54.5L280 54.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="298.5" y="69.3" font-size="7.4" fill="#1d1d1f">JVM for Linux</text><path d="M367 66.6L394.3 66.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M394.3 66.6L390.6 65L390.6 68.2Z" fill="#1f3a5f"/><path d="M395.3 78.7L462.1 78.7L462.1 54.5L395.3 54.5Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="405.1" y="69" font-size="6.8" fill="#1d1d1f">machine code</text><path d="M227.4 58.5L279 101" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M279 101L277.2 97.4L275.2 99.8Z" fill="#1f3a5f"/><path d="M280 113.1L367 113.1L367 88.8L280 88.8Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="301.2" y="103.7" font-size="7.4" fill="#1d1d1f">JVM for Mac</text><path d="M367 101L394.3 101" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M394.3 101L390.6 99.4L390.6 102.5Z" fill="#1f3a5f"/><path d="M395.3 113.1L462.1 113.1L462.1 88.8L395.3 88.8Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="405.1" y="103.4" font-size="6.8" fill="#1d1d1f">machine code</text><text x="173.1" y="131.9" font-size="7" fill="#1d1d1f">verify the bytecode, interpret it, and use the JIT compiler for the parts used often</text></svg><figcaption>Figure 1.1 One bytecode file runs on every machine that has a JVM</figcaption></figure>
+<ul><li><b>JVM:</b> loads the class file, checks (verifies) the bytecode and executes it. Its <b>just-in-time (JIT) compiler</b> changes the parts that are used often into machine code, so the program runs fast.</li><li><b>JRE:</b> the JVM together with the class libraries. It is enough to run programs.</li><li><b>JDK:</b> the JRE together with the tools for developers (javac, java, javadoc, jar).</li></ul>
+<p><b>Java buzzwords (features)</b></p>
+<div class="tw"><table><thead><tr><th>Feature</th><th>Meaning</th></tr></thead><tbody><tr><td>Simple</td><td>Syntax close to C and C++, but no pointers, no operator overloading, no manual freeing of memory</td></tr><tr><td>Object-oriented</td><td>Nearly everything is an object; code and data stay inside classes</td></tr><tr><td>Robust</td><td>Strong type checking, exception handling, automatic garbage collection</td></tr><tr><td>Secure</td><td>Bytecode is verified; a program stays inside the JVM</td></tr><tr><td>Multithreaded</td><td>One program can do many things at the same time</td></tr><tr><td>Architecture-neutral and portable</td><td>Bytecode and the sizes of the data types are the same on every machine</td></tr><tr><td>High performance</td><td>JIT compiler</td></tr><tr><td>Distributed</td><td>Library classes for networks (TCP/IP, HTTP)</td></tr><tr><td>Dynamic</td><td>Classes are loaded when they are needed</td></tr></tbody></table></div>
+<h3>1.1.2 The first program</h3>
+<pre>// Welcome.java : the first program
+class Welcome {
+    public static void main(String[] args) {
+        System.out.println("Welcome to Java");
+        System.out.print("Result: ");
+        System.out.println(25 * 4);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Welcome to Java
+Result: 100</pre>
+<p><b>To compile and run:</b> <code>javac Welcome.java</code> makes Welcome.class, and <code>java Welcome</code> runs it.</p>
+<div class="tw"><table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td>class Welcome</td><td>Defines a class. The file has the same name as the class that holds main( )</td></tr><tr><td>public</td><td>main( ) can be called from outside the class (by the JVM)</td></tr><tr><td>static</td><td>main( ) is called without an object, because no object exists yet</td></tr><tr><td>void</td><td>main( ) returns no value</td></tr><tr><td>String[] args</td><td>An array of strings: the command line arguments</td></tr><tr><td>System.out.println</td><td>Prints a text and then goes to a new line; print( ) stays in the same line</td></tr></tbody></table></div>
+<h2 id="s2">1.2 Object-Oriented Programming</h2>
+<h3>1.2.1 Two paradigms</h3>
+<p>Every program has two parts: <b>code</b> and <b>data</b>. A program can be organized around either of them.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Process-oriented model</th><th>Object-oriented model</th></tr></thead><tbody><tr><td>Organized around</td><td>Code: "what is happening"</td><td>Data: "who is being affected"</td></tr><tr><td>Idea</td><td>Code acting on data</td><td>Data controlling access to code</td></tr><tr><td>Unit</td><td>Function</td><td>Class and object</td></tr><tr><td>Data</td><td>Often global; any function can change it</td><td>Hidden inside the object</td></tr><tr><td>Design</td><td>Top-down</td><td>Bottom-up</td></tr><tr><td>Growth</td><td>Hard to manage when the program becomes large</td><td>Easier to extend and to reuse</td></tr><tr><td>Languages</td><td>C, Pascal</td><td>Java, C++, Python</td></tr></tbody></table></div>
+<h3>1.2.2 Abstraction</h3>
+<p><b>Abstraction</b> means showing the important features and hiding the inner details. A person who drives a car uses the steering wheel, the pedals and the gear. The person does not think about the thousands of parts in the engine. The car is managed as <b>one object</b>.</p>
+<p>Abstraction is handled by <b>hierarchical classification</b>: a car has a brake system, a sound system and a fuel system, and each of these has its own smaller parts. In a program, the data become objects, and the steps of the process become messages between the objects.</p>
+<h3>1.2.3 The three OOP principles</h3>
+<figure><svg viewBox="0 0 493.3 95.2" role="img" aria-label="The three principles of object-oriented programming" font-family="Verdana,DejaVu Sans,sans-serif"><rect x="14" y="14" width="147.1" height="67.2" rx="4" fill="#dbe6f4" stroke="#1f3a5f" stroke-width="0.8"/><text x="87.5" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Encapsulation</text><text x="87.5" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">data and methods in one class</text><text x="87.5" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">private data, public methods</text><text x="87.5" y="62" font-size="6.9" fill="#1d1d1f" text-anchor="middle">example: a bank account changes only</text><text x="87.5" y="71.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">by deposit and withdraw</text><rect x="173.1" y="14" width="147.1" height="67.2" rx="4" fill="#f2e2b5" stroke="#1f3a5f" stroke-width="0.8"/><text x="246.6" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Inheritance</text><text x="246.6" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">a subclass gets the members of its</text><text x="246.6" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">superclass</text><text x="246.6" y="62" font-size="6.9" fill="#1d1d1f" text-anchor="middle">keyword extends</text><text x="246.6" y="71.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">example: Dog extends Animal</text><rect x="332.2" y="14" width="147.1" height="67.2" rx="4" fill="#ddeddd" stroke="#1f3a5f" stroke-width="0.8"/><text x="405.7" y="30.4" font-size="8" fill="#1f3a5f" font-weight="700" text-anchor="middle">Polymorphism</text><text x="405.7" y="43.6" font-size="6.9" fill="#1d1d1f" text-anchor="middle">one name, many forms</text><text x="405.7" y="52.8" font-size="6.9" fill="#1d1d1f" text-anchor="middle">overloading and overriding</text><text x="405.7" y="62" font-size="6.9" fill="#1d1d1f" text-anchor="middle">example: area( ) of a circle and of a</text><text x="405.7" y="71.2" font-size="6.9" fill="#1d1d1f" text-anchor="middle">square</text></svg><figcaption>Figure 1.2 The three principles of object-oriented programming</figcaption></figure>
+<p><b>1. Encapsulation</b> binds code and the data it works on, and keeps both safe from misuse from outside. It is like a capsule or a protective wrapper. In Java the base of encapsulation is the <b>class</b>. Variables are made <b>private</b>, and the outside code can use them only through <b>public</b> methods.</p>
+<p><b>2. Inheritance</b> is the process by which one object gets the properties of another object. It supports hierarchical classification: a labrador is a dog, a dog is a mammal, a mammal is an animal. Without it, every object would have to define all its characteristics again. With it, a class defines only what makes it special.</p>
+<p><b>3. Polymorphism</b> ("many forms") lets one interface be used for a general class of actions: <b>"one interface, multiple methods"</b>. Example: three stacks for integers, floating-point values and characters can all use the same names push( ) and pop( ). The compiler or the JVM chooses the right method.</p>
+<p><b>Together:</b> encapsulation lets us change the inside of a class without breaking the code that uses it. Inheritance lets us reuse tested code. Polymorphism gives clean and readable code.</p>
+<h4>Program 1: The three principles in one program</h4>
+<pre>class Animal {                                   // encapsulation
+    private final String name;                   // hidden data
+    Animal(String name) { this.name = name; }
+    public String getName() { return name; }
+    public String sound() { return "some sound"; }
+}
+class Dog extends Animal {                       // inheritance
+    Dog(String name) { super(name); }
+    @Override public String sound() { return "bow bow"; }
+}
+class Cat extends Animal {
+    Cat(String name) { super(name); }
+    @Override public String sound() { return "meow"; }
+}
+class Zoo {
+    public static void main(String[] args) {
+        Animal[] list = { new Dog("Tommy"), new Cat("Kitty") };
+        for (Animal a : list)                    // polymorphism: one call, two results
+            System.out.println(a.getName() + " says " + a.sound());
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Tommy says bow bow
+Kitty says meow</pre>
+<h2 id="s3">1.3 Blocks of Code and Lexical Issues</h2>
+<h3>1.3.1 Blocks of code</h3>
+<p>Two or more statements can be joined into a <b>block</b> with the braces { and }. A block can be used at every place where one statement can be used. It makes the target of an if or a loop.</p>
+<pre>if (marks &gt;= 40) {            // the block has two statements
+    passed = passed + 1;
+    System.out.println("Pass");
+}</pre>
+<h3>1.3.2 Lexical issues</h3>
+<p>A Java program is a collection of the following elements (<b>tokens</b> and spaces).</p>
+<p><b>1. Whitespace.</b> Java is a <b>free-form</b> language: no special indentation is needed. There must be at least one whitespace character (space, tab or new line) between two tokens that are not already separated by an operator or a separator.</p>
+<p><b>2. Identifiers.</b> They are the names of classes, methods and variables. Rules:</p>
+<ul><li>letters, digits, the underscore _ and the dollar sign $ may be used;</li><li>an identifier <b>must not begin with a digit</b>;</li><li>Java is <b>case-sensitive</b>: total and Total are two names;</li><li>a keyword cannot be used. A single underscore alone is not allowed (from JDK 9).</li></ul>
+<div class="tw"><table><thead><tr><th>Valid</th><th>Not valid</th><th>Reason</th></tr></thead><tbody><tr><td>avgTemp</td><td>2count</td><td>Begins with a digit</td></tr><tr><td>a4, count_2</td><td>high-temp</td><td>The minus sign is not allowed</td></tr><tr><td>$test</td><td>Not/ok</td><td>The slash is not allowed</td></tr><tr><td>thisIsOk</td><td>class</td><td>Keyword</td></tr></tbody></table></div>
+<p><b>3. Literals.</b> A constant value written in the program: 100 (integer), 98.6 (floating point), 'X' (character), "This is a test" (string), true (boolean).</p>
+<p><b>4. Comments.</b> Three types:</p>
+<pre>// single-line comment: up to the end of the line
+
+/* multiline comment:
+   everything up to the closing mark is ignored */
+
+/** documentation comment: the tool javadoc makes
+    an HTML page from it */</pre>
+<p><b>5. Separators</b></p>
+<div class="tw"><table><thead><tr><th>Symbol</th><th>Name</th><th>Purpose</th></tr></thead><tbody><tr><td>( )</td><td>Parentheses</td><td>Parameter lists, order of evaluation, conditions, casts</td></tr><tr><td>{ }</td><td>Braces</td><td>Blocks, classes, methods, values of an array</td></tr><tr><td>[ ]</td><td>Brackets</td><td>Array types and array elements</td></tr><tr><td>;</td><td>Semicolon</td><td>Ends a statement</td></tr><tr><td>,</td><td>Comma</td><td>Separates variables in a declaration; joins statements in a for</td></tr><tr><td>.</td><td>Period</td><td>Separates package names; selects a variable or a method of an object</td></tr><tr><td>::</td><td>Colons</td><td>Reference to a method or a constructor</td></tr><tr><td>...</td><td>Ellipsis</td><td>Variable number of parameters</td></tr><tr><td>@</td><td>At sign</td><td>Begins an annotation</td></tr></tbody></table></div>
+<p><b>6. Keywords.</b> They are reserved words with a fixed meaning. Examples by group:</p>
+<div class="tw"><table><thead><tr><th>Group</th><th>Keywords</th></tr></thead><tbody><tr><td>Data types</td><td>byte, short, int, long, float, double, char, boolean, void</td></tr><tr><td>Control</td><td>if, else, switch, case, default, for, while, do, break, continue, return</td></tr><tr><td>Classes and objects</td><td>class, interface, enum, extends, implements, new, this, super, instanceof</td></tr><tr><td>Access and properties</td><td>public, protected, private, static, final, abstract, synchronized, volatile, transient, native</td></tr><tr><td>Exceptions</td><td>try, catch, finally, throw, throws, assert</td></tr><tr><td>Packages</td><td>package, import</td></tr><tr><td>Reserved, but not used</td><td>const, goto</td></tr></tbody></table></div>
+<p><b>true, false and null</b> are also reserved. Words such as var, record, sealed and yield are <b>context-sensitive</b> keywords: they have a special meaning only at some places.</p>
+<h2 id="s4">1.4 Data Types and Variables</h2>
+<p>Java is a <b>strongly typed</b> language: every variable and every expression has a type, every type is strictly defined, and every assignment is checked by the compiler.</p>
+<h3>1.4.1 The primitive types</h3>
+<figure><svg viewBox="0 0 493.3 150" role="img" aria-label="The eight primitive types (sizes in bits)" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M185.9 40.3L297.2 40.3L297.2 20.1L185.9 20.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="208.5" y="33" font-size="7.8" fill="#1d1d1f" font-weight="700">Primitive types</text><path d="M241.6 40.3L76.7 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M30.2 74.7L123.2 74.7L123.2 54.5L30.2 54.5Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="58.8" y="67.3" font-size="7.4" fill="#1d1d1f" font-weight="700">Integers</text><text x="65.2" y="89.5" font-size="7.2" fill="#1d1d1f">byte 8</text><text x="61.6" y="102.6" font-size="7.2" fill="#1d1d1f">short 16</text><text x="66.2" y="115.8" font-size="7.2" fill="#1d1d1f">int 32</text><text x="63.2" y="128.9" font-size="7.2" fill="#1d1d1f">long 64</text><path d="M241.6 40.3L192 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M145.5 74.7L238.5 74.7L238.5 54.5L145.5 54.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="163.2" y="67.3" font-size="7.4" fill="#1d1d1f" font-weight="700">Floating point</text><text x="178.2" y="89.5" font-size="7.2" fill="#1d1d1f">float 32</text><text x="174.1" y="102.6" font-size="7.2" fill="#1d1d1f">double 64</text><path d="M241.6 40.3L303.3 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M256.8 74.7L349.8 74.7L349.8 54.5L256.8 54.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="280.8" y="67.3" font-size="7.4" fill="#1d1d1f" font-weight="700">Characters</text><text x="289.6" y="89.5" font-size="7.2" fill="#1d1d1f">char 16</text><path d="M241.6 40.3L406.4 54.5" fill="none" stroke="#1d1d1f" stroke-width="0.55"/><path d="M359.9 74.7L453 74.7L453 54.5L359.9 54.5Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="387.5" y="67.3" font-size="7.4" fill="#1d1d1f" font-weight="700">Booleans</text><text x="392.3" y="89.5" font-size="7.2" fill="#1d1d1f">boolean</text></svg><figcaption>Figure 1.3 The eight primitive types (sizes in bits)</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Type</th><th>Size in bits</th><th>Range</th><th>Default value of a field</th></tr></thead><tbody><tr><td>byte</td><td>8</td><td>−128 to 127</td><td>0</td></tr><tr><td>short</td><td>16</td><td>−32,768 to 32,767</td><td>0</td></tr><tr><td>int</td><td>32</td><td>−2,147,483,648 to 2,147,483,647</td><td>0</td></tr><tr><td>long</td><td>64</td><td>−2<sup>63</sup> to 2<sup>63</sup> − 1 (about ±9.2 × 10<sup>18</sup>)</td><td>0L</td></tr><tr><td>float</td><td>32</td><td>about 1.4 × 10<sup>−45</sup> to 3.4 × 10<sup>38</sup></td><td>0.0f</td></tr><tr><td>double</td><td>64</td><td>about 4.9 × 10<sup>−324</sup> to 1.8 × 10<sup>308</sup></td><td>0.0</td></tr><tr><td>char</td><td>16</td><td>0 to 65,535 (Unicode)</td><td>'\u0000'</td></tr><tr><td>boolean</td><td>JVM decides</td><td>true, false</td><td>false</td></tr></tbody></table></div>
+<ul><li><b>Integers:</b> all are <b>signed</b>. Java has no unsigned int. An int is used for most whole numbers, a long for very large ones (population, distance in metres, time in milliseconds).</li><li><b>Floating-point types:</b> double has about 15 digits and is used for scientific work; all mathematical functions such as sqrt( ) return double. float has about 7 digits.</li><li><b>Characters:</b> Java uses <b>Unicode</b>, so a char is 16 bits wide. It can also be used in arithmetic: 'A' + 1 is 66, the code of 'B'.</li><li><b>Booleans:</b> the type of every comparison and every condition. In Java 1 and 0 are <b>not</b> used for true and false.</li></ul>
+<p><b>Literals</b></p>
+<div class="tw"><table><thead><tr><th>Kind</th><th>Examples</th></tr></thead><tbody><tr><td>Decimal, octal, hexadecimal, binary</td><td>42, 052, 0x2A, 0b101010 (all four are 42)</td></tr><tr><td>long and float</td><td>9876543210L, 3.5F</td></tr><tr><td>With underscores</td><td>12_34_567</td></tr><tr><td>Scientific</td><td>6.022E23, 314159E−05</td></tr><tr><td>Escape sequences</td><td>'\n' new line, '\t' tab, '\\' backslash, '\'' quote, '\"' double quote, '\u0041' = 'A'</td></tr></tbody></table></div>
+<h4>Program 2: Distance of light and characters</h4>
+<p><b>Question.</b> Find the distance travelled by light in 1000 days (speed 186000 miles per second). Show that a char can be used as an integer.</p>
+<pre>class TypesDemo {
+    public static void main(String[] args) {
+        int speed = 186_000;                     // miles per second
+        long days = 1000;
+        long seconds = days * 24 * 60 * 60;
+        long distance = speed * seconds;         // too large for an int
+        System.out.println("Distance = " + distance + " miles");
+
+        char c = 'A';
+        c++;                                     // arithmetic on a char
+        int code = c;
+        System.out.println("c = " + c + ", code = " + code);
+
+        boolean big = distance &gt; Integer.MAX_VALUE;
+        System.out.println("Larger than an int: " + big);
+        System.out.println(0x2A + " " + 052 + " " + 0b101010);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Distance = 16070400000000 miles
+c = B, code = 66
+Larger than an int: true
+42 42 42</pre>
+<h3>1.4.2 Variables</h3>
+<p>A <b>variable</b> is a named place in memory. It has a type, a name, a scope and a lifetime.</p>
+<p><b>type identifier [= value] [, identifier [= value]] … ;</b></p>
+<pre>int a, b, c;                   // three declarations
+int d = 3, e, f = 5;           // d and f are initialized
+double area = Math.PI * r * r; // dynamic initialization: any expression</pre>
+<p><b>Scope and lifetime:</b> a block defines a <b>scope</b>. A variable declared inside a block is not visible outside it. It is created when its declaration is reached, and destroyed when the block is left. Scopes can be <b>nested</b>: the inner block sees the variables of the outer block, but not the other way. An inner block <b>cannot</b> declare a variable with the same name as a local variable of the outer block.</p>
+<pre>class ScopeDemo {
+    public static void main(String[] args) {
+        int x = 10;                      // known in all of main
+        for (int i = 1; i &lt;= 2; i++) {
+            int y = -1;                  // created again in every pass
+            System.out.print("y = " + y);
+            y = x * i;
+            System.out.println(", now " + y);
+        }
+        // y = 5;   error: y is not known here
+        System.out.println("x = " + x);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>y = -1, now 10
+y = -1, now 20
+x = 10</pre>
+<h2 id="s5">1.5 Type Conversion, Casting and Promotion</h2>
+<h3>1.5.1 Automatic (widening) conversion</h3>
+<p>Java converts one type into another automatically if</p>
+<ol><li>the two types are <b>compatible</b>, and</li><li>the destination type is <b>larger</b> than the source type.</li></ol>
+<figure><svg viewBox="0 0 493.3 122.5" role="img" aria-label="Widening is automatic, narrowing needs a cast" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M20.1 60.9L68.6 60.9L68.6 38.7L20.1 38.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="35" y="52.5" font-size="7.6" fill="#1d1d1f" font-weight="700">byte</text><path d="M94.9 60.9L143.5 60.9L143.5 38.7L94.9 38.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="108" y="52.5" font-size="7.6" fill="#1d1d1f" font-weight="700">short</text><path d="M169.8 60.9L218.3 60.9L218.3 38.7L169.8 38.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="188.3" y="52.5" font-size="7.6" fill="#1d1d1f" font-weight="700">int</text><path d="M244.6 60.9L293.2 60.9L293.2 38.7L244.6 38.7Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="259.6" y="52.5" font-size="7.6" fill="#1d1d1f" font-weight="700">long</text><path d="M319.5 60.9L368 60.9L368 38.7L319.5 38.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="334" y="52.5" font-size="7.6" fill="#1d1d1f" font-weight="700">float</text><path d="M402.4 60.9L451 60.9L451 38.7L402.4 38.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="412.2" y="52.5" font-size="7.6" fill="#1d1d1f" font-weight="700">double</text><path d="M68.6 49.8L94.9 49.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M94.9 49.8L91.2 48.2L91.2 51.4Z" fill="#1f3a5f"/><path d="M143.5 49.8L169.8 49.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M169.8 49.8L166.1 48.2L166.1 51.4Z" fill="#1f3a5f"/><path d="M218.3 49.8L244.6 49.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M244.6 49.8L240.9 48.2L240.9 51.4Z" fill="#1f3a5f"/><path d="M293.2 49.8L319.5 49.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M319.5 49.8L315.8 48.2L315.8 51.4Z" fill="#1f3a5f"/><path d="M368 49.8L402.4 49.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M402.4 49.8L398.7 48.2L398.7 51.4Z" fill="#1f3a5f"/><path d="M94.9 101.4L143.5 101.4L143.5 79.1L94.9 79.1Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="109.8" y="93" font-size="7.6" fill="#1d1d1f" font-weight="700">char</text><path d="M143.5 86.2L181.9 61.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M181.9 61.9L178 62.6L179.6 65.2Z" fill="#1f3a5f"/><text x="144.1" y="26.1" font-size="7.2" fill="#1d1d1f">automatic (widening) conversion: from left to right</text><path d="M426.7 76.1L268.9 76.1" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M268.9 76.1L272.6 77.7L272.6 74.5Z" fill="#c0392b"/><text x="303.3" y="92.9" font-size="7.2" fill="#1d1d1f">cast needed (narrowing)</text></svg><figcaption>Figure 1.4 Widening is automatic, narrowing needs a cast</figcaption></figure>
+<p>Numeric types are compatible with each other. They are not compatible with boolean, and there is no automatic conversion from a numeric type to char.</p>
+<h3>1.5.2 Casting (narrowing conversion)</h3>
+<p>To put a larger type into a smaller one, an explicit <b>cast</b> is needed:</p>
+<p><b>(target-type) value</b></p>
+<ul><li><b>double to int:</b> the fraction is lost (<b>truncation</b>): (int) 323.142 is 323.</li><li><b>int to byte:</b> if the value is outside the range, it is reduced <b>modulo 256</b>: (byte) 257 is 1.</li></ul>
+<h4>Program 3: Casting</h4>
+<pre>class CastDemo {
+    public static void main(String[] args) {
+        int i = 257;
+        double d = 323.142;
+        byte b = (byte) i;
+        System.out.println("int 257 to byte       = " + b);       // 257 - 256
+        int j = (int) d;
+        System.out.println("double 323.142 to int = " + j);       // fraction is lost
+        b = (byte) d;
+        System.out.println("323.142 to byte       = " + b);       // 323 - 256
+        System.out.println("(char) 66             = " + (char) 66);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>int 257 to byte       = 1
+double 323.142 to int = 323
+323.142 to byte       = 67
+(char) 66             = B</pre>
+<h3>1.5.3 Automatic type promotion in expressions</h3>
+<p>In an expression, the values are promoted before the calculation:</p>
+<ol><li>All <b>byte, short and char</b> values are promoted to <b>int</b>.</li><li>If one operand is <b>long</b>, the whole expression becomes long.</li><li>If one operand is <b>float</b>, it becomes float. If one operand is <b>double</b>, it becomes double.</li></ol>
+<pre>byte b = 50;
+b = b * 2;              // ERROR: b * 2 is an int and cannot be stored in a byte
+b = (byte)(b * 2);      // correct: 100</pre>
+<h4>Program 4: Promotion</h4>
+<pre>class Promote {
+    public static void main(String[] args) {
+        byte b = 42;
+        char c = 'a';
+        short s = 1024;
+        int i = 50000;
+        float f = 5.67f;
+        double d = .1234;
+        double result = (f * b) + (i / c) - (d * s);
+        // float + int - double : the result is double
+        System.out.println((f * b) + " + " + (i / c) + " - " + (d * s));
+        System.out.println("result = " + result);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>238.14 + 515 - 126.3616
+result = 626.7784146484375</pre>
+<p>f × b is float. i / c is int (50000/97 = 515). float + int is float. d × s is double. float − double is <b>double</b>.</p>
+<h2 id="s6">1.6 Arrays</h2>
+<p>An <b>array</b> is a group of variables of the same type with one common name. An element is reached by its <b>index</b>, which starts from <b>0</b>.</p>
+<h3>1.6.1 One-dimensional arrays</h3>
+<p>Two steps are needed: declare the variable, and get memory with <b>new</b>.</p>
+<pre>int[] marks;                    // declaration (also: int marks[];)
+marks = new int[5];             // memory for 5 elements, all 0
+int[] days = {31, 28, 31, 30};  // array initializer: size 4, no new</pre>
+<figure><svg viewBox="0 0 493.3 89.7" role="img" aria-label="The variable refers to the array; the index starts from 0" font-family="Verdana,DejaVu Sans,sans-serif"><text x="24.7" y="26.1" font-size="7.8" fill="#1d1d1f" font-weight="700">marks</text><path d="M18 53.9L58.5 53.9L58.5 33.6L18 33.6Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="33.3" y="46.4" font-size="7.2" fill="#1d1d1f">ref</text><path d="M58.5 43.7L113.1 43.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M113.1 43.7L109.4 42.2L109.4 45.3Z" fill="#1f3a5f"/><path d="M113.1 55.9L161.7 55.9L161.7 31.6L113.1 31.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="132.3" y="46.7" font-size="8" fill="#1d1d1f">56</text><text x="121.6" y="68.6" font-size="6.8" fill="#1d1d1f">marks[0]</text><text x="124.8" y="26.1" font-size="6.8" fill="#1d1d1f">index 0</text><path d="M161.7 55.9L210.2 55.9L210.2 31.6L161.7 31.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="180.9" y="46.7" font-size="8" fill="#1d1d1f">72</text><text x="170.1" y="68.6" font-size="6.8" fill="#1d1d1f">marks[1]</text><text x="173.4" y="26.1" font-size="6.8" fill="#1d1d1f">index 1</text><path d="M210.2 55.9L258.8 55.9L258.8 31.6L210.2 31.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="232" y="46.7" font-size="8" fill="#1d1d1f">0</text><text x="218.7" y="68.6" font-size="6.8" fill="#1d1d1f">marks[2]</text><text x="221.9" y="26.1" font-size="6.8" fill="#1d1d1f">index 2</text><path d="M258.8 55.9L307.3 55.9L307.3 31.6L258.8 31.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="278" y="46.7" font-size="8" fill="#1d1d1f">91</text><text x="267.2" y="68.6" font-size="6.8" fill="#1d1d1f">marks[3]</text><text x="270.5" y="26.1" font-size="6.8" fill="#1d1d1f">index 3</text><path d="M307.3 55.9L355.9 55.9L355.9 31.6L307.3 31.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="326.5" y="46.7" font-size="8" fill="#1d1d1f">65</text><text x="315.8" y="68.6" font-size="6.8" fill="#1d1d1f">marks[4]</text><text x="319" y="26.1" font-size="6.8" fill="#1d1d1f">index 4</text><text x="389" y="42.3" font-size="7.2" fill="#1d1d1f">marks.length = 5</text><text x="395.4" y="54.5" font-size="7.2" fill="#1d1d1f">last index = 4</text></svg><figcaption>Figure 1.5 The variable refers to the array; the index starts from 0</figcaption></figure>
+<ul><li><code>days.length</code> gives the number of elements.</li><li>Java checks every index while the program runs. An index outside the range gives an <b>ArrayIndexOutOfBoundsException</b>.</li><li>The elements made by new are set to 0, false or null.</li></ul>
+<h4>Program 5: Sorting an array with for loops</h4>
+<pre>class SortDemo {
+    public static void main(String[] args) {
+        int[] a = {64, 25, 12, 22, 11};
+        for (int i = 0; i &lt; a.length - 1; i++)           // bubble sort
+            for (int j = 0; j &lt; a.length - 1 - i; j++)
+                if (a[j] &gt; a[j + 1]) {
+                    int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+                }
+        int sum = 0;
+        System.out.print("Sorted:");
+        for (int x : a) { System.out.print(" " + x); sum += x; }
+        System.out.println("\nAverage = " + (double) sum / a.length);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Sorted: 11 12 22 25 64
+Average = 26.8</pre>
+<h3>1.6.2 Multidimensional arrays</h3>
+<p>In Java a two-dimensional array is an <b>array of arrays</b>. <code>int[][] m = new int[4][5];</code> has 4 rows and 5 columns. Only the first (leftmost) size must be given; the rows can have <b>different lengths</b> (an irregular or ragged array).</p>
+<figure><svg viewBox="0 0 493.3 146.7" role="img" aria-label="A two-dimensional array is an array of arrays" font-family="Verdana,DejaVu Sans,sans-serif"><text x="40.5" y="26.1" font-size="8" fill="#1d1d1f" font-weight="700">t</text><path d="M22.1 52.8L62.6 52.8L62.6 30.6L22.1 30.6Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="35.5" y="44.2" font-size="7" fill="#1d1d1f">t[0]</text><path d="M62.6 41.7L107.1 41.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M107.1 41.7L103.4 40.2L103.4 43.3Z" fill="#1f3a5f"/><path d="M109.1 51.8L149.5 51.8L149.5 31.6L109.1 31.6Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="126.9" y="44.4" font-size="7.6" fill="#1d1d1f">0</text><path d="M22.1 77.1L62.6 77.1L62.6 54.9L22.1 54.9Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="35.5" y="68.5" font-size="7" fill="#1d1d1f">t[1]</text><path d="M62.6 66L107.1 66" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M107.1 66L103.4 64.4L103.4 67.5Z" fill="#1f3a5f"/><path d="M109.1 76.1L149.5 76.1L149.5 55.9L109.1 55.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="126.9" y="68.7" font-size="7.6" fill="#1d1d1f">1</text><path d="M149.5 76.1L190 76.1L190 55.9L149.5 55.9Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="167.4" y="68.7" font-size="7.6" fill="#1d1d1f">2</text><path d="M22.1 101.4L62.6 101.4L62.6 79.1L22.1 79.1Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="35.5" y="92.8" font-size="7" fill="#1d1d1f">t[2]</text><path d="M62.6 90.3L107.1 90.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M107.1 90.3L103.4 88.7L103.4 91.8Z" fill="#1f3a5f"/><path d="M109.1 100.4L149.5 100.4L149.5 80.2L109.1 80.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="126.9" y="93" font-size="7.6" fill="#1d1d1f">3</text><path d="M149.5 100.4L190 100.4L190 80.2L149.5 80.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="167.4" y="93" font-size="7.6" fill="#1d1d1f">4</text><path d="M190 100.4L230.5 100.4L230.5 80.2L190 80.2Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="207.8" y="93" font-size="7.6" fill="#1d1d1f">5</text><path d="M22.1 125.7L62.6 125.7L62.6 103.4L22.1 103.4Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="35.5" y="117.1" font-size="7" fill="#1d1d1f">t[3]</text><path d="M62.6 114.5L107.1 114.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M107.1 114.5L103.4 113L103.4 116.1Z" fill="#1f3a5f"/><path d="M109.1 124.7L149.5 124.7L149.5 104.4L109.1 104.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="126.9" y="117.3" font-size="7.6" fill="#1d1d1f">6</text><path d="M149.5 124.7L190 124.7L190 104.4L149.5 104.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="167.4" y="117.3" font-size="7.6" fill="#1d1d1f">7</text><path d="M190 124.7L230.5 124.7L230.5 104.4L190 104.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="207.8" y="117.3" font-size="7.6" fill="#1d1d1f">8</text><path d="M230.5 124.7L270.9 124.7L270.9 104.4L230.5 104.4Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="248.3" y="117.3" font-size="7.6" fill="#1d1d1f">9</text><text x="317.4" y="54.5" font-size="7.6" fill="#1d1d1f" font-weight="700">int[][] t = new int[4][];</text><text x="317.4" y="70.6" font-size="7" fill="#1d1d1f">only the number of rows is fixed</text><text x="317.4" y="90.9" font-size="7.6" fill="#1d1d1f" font-weight="700">t[i] = new int[i + 1];</text><text x="317.4" y="107.1" font-size="7" fill="#1d1d1f">each row has its own length</text></svg><figcaption>Figure 1.6 A two-dimensional array is an array of arrays</figcaption></figure>
+<pre>class Ragged {
+    public static void main(String[] args) {
+        int[][] t = new int[4][];                // only the number of rows
+        int k = 0;
+        for (int i = 0; i &lt; 4; i++) {
+            t[i] = new int[i + 1];               // row i has i + 1 columns
+            for (int j = 0; j &lt; t[i].length; j++) t[i][j] = k++;
+        }
+        for (int[] row : t) {
+            for (int x : row) System.out.print(x + " ");
+            System.out.println();
+        }
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>0
+1 2
+3 4 5
+6 7 8 9</pre>
+<h4>Program 6: Addition of two matrices</h4>
+<p><b>Question.</b> Write a Java program to add two matrices of order N. Read N from the command line.</p>
+<pre>class MatrixAdd {
+    static void show(String title, int[][] m) {
+        System.out.println(title);
+        for (int[] row : m) {
+            for (int x : row) System.out.printf("%4d", x);
+            System.out.println();
+        }
+    }
+    public static void main(String[] args) {
+        if (args.length != 1) {
+            System.out.println("Usage: java MatrixAdd N");
+            return;
+        }
+        int n = Integer.parseInt(args[0]);
+        int[][] a = new int[n][n], b = new int[n][n], c = new int[n][n];
+        for (int i = 0; i &lt; n; i++)
+            for (int j = 0; j &lt; n; j++) {
+                a[i][j] = i + j;
+                b[i][j] = i * j + 1;
+                c[i][j] = a[i][j] + b[i][j];     // the addition
+            }
+        show("Matrix A", a);
+        show("Matrix B", b);
+        show("A + B", c);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Matrix A
+   0   1   2
+   1   2   3
+   2   3   4
+Matrix B
+   1   1   1
+   1   2   3
+   1   3   5
+A + B
+   1   2   3
+   2   4   6
+   3   6   9</pre>
+<p>Run with <code>java MatrixAdd 3</code>. To read the elements from the keyboard, use a Scanner: <code>Scanner in = new Scanner(System.in); a[i][j] = in.nextInt();</code>.</p>
+<h3>1.6.3 Type inference with local variables (var)</h3>
+<p>From JDK 10 the type of a <b>local variable</b> can be found by the compiler from its initial value. The word <b>var</b> is written in place of the type.</p>
+<pre>var avg = 10.0;              // double
+var count = 10;              // int
+var list = new int[10];      // int[]   (not var[] list)</pre>
+<p><b>Rules</b></p>
+<ul><li>It works only for local variables with an initial value. <code>var x;</code> is an error.</li><li>It cannot be used for fields, parameters or return types.</li><li><code>var n = null;</code> and <code>var a = {1, 2};</code> are errors, because no type can be found.</li><li>Only one variable can be declared at a time.</li><li>The type is fixed after that: Java is still strongly typed. <code>count = 2.5;</code> is an error.</li></ul>
+<h2 id="s7">1.7 Operators</h2>
+<h3>1.7.1 Arithmetic operators</h3>
+<div class="tw"><table><thead><tr><th>Operator</th><th>Meaning</th><th>Example (a = 17, b = 5)</th></tr></thead><tbody><tr><td>+ − *</td><td>Addition, subtraction, multiplication</td><td>22, 12, 85</td></tr><tr><td>/</td><td>Division; for integers the fraction is dropped</td><td>17 / 5 = 3, 17 / 5.0 = 3.4</td></tr><tr><td>%</td><td>Modulus (remainder), also for floating point</td><td>17 % 5 = 2, 42.25 % 10 = 2.25</td></tr><tr><td><code>++ --</code></td><td>Increment, decrement</td><td>a++ makes a = 18</td></tr><tr><td>+= −= *= /= %=</td><td>Compound assignment</td><td>a += 4 means a = a + 4</td></tr></tbody></table></div>
+<p><b>Prefix and postfix:</b> <code>y = ++x;</code> first adds 1 and then gives the value. <code>y = x++;</code> first gives the old value and then adds 1. A compound assignment also makes the cast: <code>byte b = 10; b += 5;</code> is allowed.</p>
+<h3>1.7.2 Relational operators</h3>
+<p>==, !=, &gt;, &lt;, &gt;=, &lt;= compare two values. The result is a <b>boolean</b>. All types can be compared with == and !=; only numeric types (and char) can be compared with the other four.</p>
+<pre>if (done) ...            // correct
+if (count != 0) ...      // correct
+if (count) ...           // ERROR in Java (allowed in C)</pre>
+<h3>1.7.3 Boolean logical operators</h3>
+<div class="tw"><table><thead><tr><th>Operator</th><th>Name</th><th>True when</th></tr></thead><tbody><tr><td>&amp;</td><td>Logical AND</td><td>Both are true (both sides are always evaluated)</td></tr><tr><td><code>|</code></td><td>Logical OR</td><td>At least one is true (both sides are always evaluated)</td></tr><tr><td>^</td><td>Logical XOR</td><td>The two are different</td></tr><tr><td>!</td><td>NOT</td><td>The operand is false</td></tr><tr><td>&amp;&amp;</td><td>Short-circuit AND</td><td>Both are true; the right side is skipped if the left is false</td></tr><tr><td><code>||</code></td><td>Short-circuit OR</td><td>At least one is true; the right side is skipped if the left is true</td></tr></tbody></table></div>
+<p><b>Use of the short circuit:</b> <code>if (d != 0 &amp;&amp; n / d &gt; 10)</code> is safe. When d is 0, the division is not done. With a single &amp; the program would stop with an ArithmeticException.</p>
+<h3>1.7.4 Bitwise and shift operators</h3>
+<p>These operators work on the bits of integers. They are also asked in examinations.</p>
+<div class="tw"><table><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>&amp; <code>|</code> ^ ~</td><td>AND, OR, XOR, complement of bits</td><td>42 &amp; 15 = 10, 42 ^ 15 = 37, ~42 = −43</td></tr><tr><td>&lt;&lt;</td><td>Left shift: each step multiplies by 2</td><td>13 &lt;&lt; 2 = 52</td></tr><tr><td>&gt;&gt;</td><td>Right shift with the sign bit: each step divides by 2</td><td>−8 &gt;&gt; 1 = −4</td></tr><tr><td>&gt;&gt;&gt;</td><td>Right shift with zeros (unsigned)</td><td>−1 &gt;&gt;&gt; 24 = 255</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 143.4" role="img" aria-label="Left shift and right shift" font-family="Verdana,DejaVu Sans,sans-serif"><text x="22.1" y="34.3" font-size="7.6" fill="#1d1d1f" font-weight="700">13</text><path d="M68.1 37.3L85.3 37.3L85.3 20.1L68.1 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="74.4" y="31.4" font-size="7.4" fill="#1d1d1f">0</text><path d="M85.3 37.3L102.5 37.3L102.5 20.1L85.3 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="91.6" y="31.4" font-size="7.4" fill="#1d1d1f">0</text><path d="M102.5 37.3L119.7 37.3L119.7 20.1L102.5 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="108.7" y="31.4" font-size="7.4" fill="#1d1d1f">0</text><path d="M119.7 37.3L136.9 37.3L136.9 20.1L119.7 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="125.9" y="31.4" font-size="7.4" fill="#1d1d1f">0</text><path d="M136.9 37.3L154.1 37.3L154.1 20.1L136.9 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="143.1" y="31.4" font-size="7.4" fill="#1d1d1f">1</text><path d="M154.1 37.3L171.3 37.3L171.3 20.1L154.1 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="160.3" y="31.4" font-size="7.4" fill="#1d1d1f">1</text><path d="M171.3 37.3L188.5 37.3L188.5 20.1L171.3 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="177.5" y="31.4" font-size="7.4" fill="#1d1d1f">0</text><path d="M188.5 37.3L205.7 37.3L205.7 20.1L188.5 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="194.7" y="31.4" font-size="7.4" fill="#1d1d1f">1</text><text x="22.1" y="64.7" font-size="7.6" fill="#1d1d1f" font-weight="700">13 &lt;&lt; 2</text><path d="M68.1 67.6L85.3 67.6L85.3 50.4L68.1 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="74.4" y="61.7" font-size="7.4" fill="#1d1d1f">0</text><path d="M85.3 67.6L102.5 67.6L102.5 50.4L85.3 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="91.6" y="61.7" font-size="7.4" fill="#1d1d1f">0</text><path d="M102.5 67.6L119.7 67.6L119.7 50.4L102.5 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="108.7" y="61.7" font-size="7.4" fill="#1d1d1f">1</text><path d="M119.7 67.6L136.9 67.6L136.9 50.4L119.7 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="125.9" y="61.7" font-size="7.4" fill="#1d1d1f">1</text><path d="M136.9 67.6L154.1 67.6L154.1 50.4L136.9 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="143.1" y="61.7" font-size="7.4" fill="#1d1d1f">0</text><path d="M154.1 67.6L171.3 67.6L171.3 50.4L154.1 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="160.3" y="61.7" font-size="7.4" fill="#1d1d1f">1</text><path d="M171.3 67.6L188.5 67.6L188.5 50.4L171.3 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="177.5" y="61.7" font-size="7.4" fill="#1d1d1f">0</text><path d="M188.5 67.6L205.7 67.6L205.7 50.4L188.5 50.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="194.7" y="61.7" font-size="7.4" fill="#1d1d1f">0</text><text x="222.4" y="64.7" font-size="7" fill="#1d1d1f">= 52, zeros enter from the right</text><text x="22.1" y="95" font-size="7.6" fill="#1d1d1f" font-weight="700">-8 &gt;&gt; 1</text><path d="M68.1 98L85.3 98L85.3 80.8L68.1 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="74.4" y="92.1" font-size="7.4" fill="#1d1d1f">1</text><path d="M85.3 98L102.5 98L102.5 80.8L85.3 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="91.6" y="92.1" font-size="7.4" fill="#1d1d1f">1</text><path d="M102.5 98L119.7 98L119.7 80.8L102.5 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="108.7" y="92.1" font-size="7.4" fill="#1d1d1f">1</text><path d="M119.7 98L136.9 98L136.9 80.8L119.7 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="125.9" y="92.1" font-size="7.4" fill="#1d1d1f">1</text><path d="M136.9 98L154.1 98L154.1 80.8L136.9 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="143.1" y="92.1" font-size="7.4" fill="#1d1d1f">1</text><path d="M154.1 98L171.3 98L171.3 80.8L154.1 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="160.3" y="92.1" font-size="7.4" fill="#1d1d1f">1</text><path d="M171.3 98L188.5 98L188.5 80.8L171.3 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="177.5" y="92.1" font-size="7.4" fill="#1d1d1f">0</text><path d="M188.5 98L205.7 98L205.7 80.8L188.5 80.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="194.7" y="92.1" font-size="7.4" fill="#1d1d1f">0</text><text x="222.4" y="95" font-size="7" fill="#1d1d1f">= -4, the sign bit is copied</text><text x="222.4" y="34.3" font-size="7" fill="#1d1d1f">(only the last 8 of the 32 bits are shown)</text><text x="22.1" y="122.3" font-size="7" fill="#1d1d1f">&gt;&gt;&gt; fills with zeros from the left, so the result of a negative number becomes positive</text></svg><figcaption>Figure 1.7 Left shift and right shift</figcaption></figure>
+<h3>1.7.5 The assignment operator and the ? operator</h3>
+<p><b>var = expression;</b> An assignment also has a value, so a chain is possible: <code>x = y = z = 100;</code>.</p>
+<p>The <b>ternary operator</b> is a short form of if-else:</p>
+<p><b>expression1 ? expression2 : expression3</b></p>
+<p>If expression1 (a boolean) is true, expression2 is evaluated, otherwise expression3. Both must give values of compatible types.</p>
+<pre>ratio = (d == 0) ? 0 : n / d;
+String r = (marks &gt;= 40) ? "Pass" : "Fail";</pre>
+<h4>Program 7: Operators</h4>
+<pre>class Ops {
+    public static void main(String[] args) {
+        int a = 17, b = 5;
+        System.out.println(a / b + " " + a % b + " " + 42.25 % 10);
+        int x = 10;
+        int y = x++ + ++x;                  // 10 + 12
+        System.out.println("x = " + x + ", y = " + y);
+        int d = 0;
+        if (d != 0 &amp;&amp; a / d &gt; 2) System.out.println("not printed");
+        else System.out.println("short circuit: no division by zero");
+        System.out.println((13 &lt;&lt; 2) + " " + (-8 &gt;&gt; 1) + " " + (-1 &gt;&gt;&gt; 24));
+        int big = (a &gt; b) ? a : b;          // the ? operator
+        System.out.println("larger = " + big);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>3 2 2.25
+x = 12, y = 22
+short circuit: no division by zero
+52 -4 255
+larger = 17</pre>
+<h3>1.7.6 Operator precedence and parentheses</h3>
+<div class="tw"><table><thead><tr><th>Level</th><th>Operators</th><th>Associativity</th></tr></thead><tbody><tr><td>1 (highest)</td><td><code>++</code> and <code>--</code> (postfix)</td><td>Left to right</td></tr><tr><td>2</td><td><code>++ --</code> (prefix), <code>~ !</code>, <code>+</code> and <code>-</code> (unary), (cast)</td><td>Right to left</td></tr><tr><td>3</td><td>* / %</td><td>Left to right</td></tr><tr><td>4</td><td>+ −</td><td>Left to right</td></tr><tr><td>5</td><td>&gt;&gt; &gt;&gt;&gt; &lt;&lt;</td><td>Left to right</td></tr><tr><td>6</td><td>&gt; &gt;= &lt; &lt;= instanceof</td><td>Left to right</td></tr><tr><td>7</td><td>== !=</td><td>Left to right</td></tr><tr><td>8 to 10</td><td>&amp; then ^ then <code>|</code></td><td>Left to right</td></tr><tr><td>11, 12</td><td>&amp;&amp; then <code>||</code></td><td>Left to right</td></tr><tr><td>13</td><td>?:</td><td>Right to left</td></tr><tr><td>14</td><td><code>-&gt;</code> (lambda)</td><td>Right to left</td></tr><tr><td>15 (lowest)</td><td>= and the compound assignments</td><td>Right to left</td></tr></tbody></table></div>
+<p><b>Parentheses</b> raise the precedence: a &gt;&gt; b + 3 means a &gt;&gt; (b + 3). Write (a &gt;&gt; b) + 3 if the shift must come first. Extra parentheses do not make the program slower, and they make it easier to read.</p>
+<h2 id="s8">1.8 Control Statements: Selection</h2>
+<h3>1.8.1 The if statement</h3>
+<pre>if (condition) statement1;
+else statement2;</pre>
+<ul><li><b>Nested if:</b> an else belongs to the <b>nearest</b> if in the same block that has no else.</li><li><b>if-else-if ladder:</b> the conditions are tested from the top. The first one that is true is executed, and the rest is skipped. The last else is the default.</li></ul>
+<h3>1.8.2 The traditional switch</h3>
+<pre>switch (expression) {
+    case value1:
+        statements
+        break;
+    case value2:
+        statements
+        break;
+    default:
+        statements
+}</pre>
+<figure><svg viewBox="0 0 493.3 157.5" role="img" aria-label="Flow of a switch statement" font-family="Verdana,DejaVu Sans,sans-serif"><path d="M42.3 42.3L127.3 42.3L127.3 20.1L42.3 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="62.2" y="33.9" font-size="7.4" fill="#1d1d1f" font-weight="700">expression</text><path d="M42.3 71.7L127.3 71.7L127.3 51.4L42.3 51.4Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="70.9" y="64.3" font-size="7.4" fill="#1d1d1f">case 1?</text><path d="M127.3 61.5L179.9 61.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M179.9 61.5L176.2 60L176.2 63.1Z" fill="#1f3a5f"/><path d="M179.9 71.7L277 71.7L277 51.4L179.9 51.4Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="204" y="64.3" font-size="7.4" fill="#1d1d1f">statements 1</text><text x="147.8" y="58.6" font-size="6.8" fill="#1d1d1f">yes</text><path d="M277 61.5L323.5 61.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M323.5 61.5L319.8 60L319.8 63.1Z" fill="#1f3a5f"/><text x="290.6" y="58.6" font-size="6.8" fill="#1d1d1f">break</text><path d="M84.8 71.7L84.8 83.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M84.8 83.8L86.4 80.1L83.2 80.1Z" fill="#1f3a5f"/><text x="90.9" y="82.4" font-size="6.8" fill="#1d1d1f">no</text><path d="M42.3 104L127.3 104L127.3 83.8L42.3 83.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="70.9" y="96.6" font-size="7.4" fill="#1d1d1f">case 2?</text><path d="M127.3 93.9L179.9 93.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M179.9 93.9L176.2 92.3L176.2 95.5Z" fill="#1f3a5f"/><path d="M179.9 104L277 104L277 83.8L179.9 83.8Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="204" y="96.6" font-size="7.4" fill="#1d1d1f">statements 2</text><text x="147.8" y="91" font-size="6.8" fill="#1d1d1f">yes</text><path d="M277 93.9L323.5 93.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M323.5 93.9L319.8 92.3L319.8 95.5Z" fill="#1f3a5f"/><text x="290.6" y="91" font-size="6.8" fill="#1d1d1f">break</text><path d="M84.8 104L84.8 116.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M84.8 116.2L86.4 112.5L83.2 112.5Z" fill="#1f3a5f"/><text x="90.9" y="114.7" font-size="6.8" fill="#1d1d1f">no</text><path d="M42.3 136.4L127.3 136.4L127.3 116.2L42.3 116.2Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="72" y="129" font-size="7.4" fill="#1d1d1f">default</text><path d="M127.3 126.3L179.9 126.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M179.9 126.3L176.2 124.7L176.2 127.8Z" fill="#1f3a5f"/><path d="M179.9 136.4L277 136.4L277 116.2L179.9 116.2Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="204" y="129" font-size="7.4" fill="#1d1d1f">statements 3</text><path d="M277 126.3L323.5 126.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M323.5 126.3L319.8 124.7L319.8 127.8Z" fill="#1f3a5f"/><path d="M84.8 42.3L84.8 51.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M84.8 51.4L86.4 47.7L83.2 47.7Z" fill="#1f3a5f"/><path d="M323.5 61.5L323.5 126.3" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M323.5 93.9L361.9 93.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M361.9 93.9L358.3 92.3L358.3 95.5Z" fill="#1f3a5f"/><path d="M361.9 105L463.1 105L463.1 82.8L361.9 82.8Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="384.2" y="96.6" font-size="7.4" fill="#1d1d1f">next statement</text><path d="M238.5 71.7L238.5 75.7" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M238.5 71.7L238.5 83.8" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M238.5 83.8L240.1 80.1L237 80.1Z" fill="#c0392b"/><text x="244.6" y="82.9" font-size="6.6" fill="#1d1d1f">no break: fall through</text></svg><figcaption>Figure 1.8 Flow of a switch statement</figcaption></figure>
+<ul><li>The expression may be byte, short, int, char, a <b>String</b> or an <b>enum</b>. Each case value must be a constant, and no value may be repeated.</li><li>Without <b>break</b>, execution <b>falls through</b> into the next case. Several cases can share the same statements in this way.</li><li>switch tests only <b>equality</b>; an if can test any boolean expression. A switch is usually faster than a long ladder.</li><li>A switch can be nested in another switch.</li></ul>
+<h4>Program 8: Ladder and switch</h4>
+<pre>class Season {
+    public static void main(String[] args) {
+        int month = 4, marks = 72;
+        String s;
+        switch (month) {
+            case 12: case 1: case 2:  s = "Winter"; break;
+            case 3: case 4: case 5:   s = "Summer"; break;
+            case 6: case 7: case 8: case 9: s = "Monsoon"; break;
+            case 10: case 11:         s = "Autumn"; break;
+            default:                  s = "Wrong month";
+        }
+        System.out.println("Month " + month + ": " + s);
+
+        String g;
+        if (marks &gt;= 90) g = "O";
+        else if (marks &gt;= 80) g = "A+";
+        else if (marks &gt;= 70) g = "A";
+        else if (marks &gt;= 40) g = "B or C";
+        else g = "F";
+        System.out.println("Grade " + g);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Month 4: Summer
+Grade A</pre>
+<h2 id="s9">1.9 Control Statements: Iteration</h2>
+<div class="tw"><table><thead><tr><th>Loop</th><th>Condition is tested</th><th>Minimum passes</th><th>Use</th></tr></thead><tbody><tr><td>while</td><td>Before the body</td><td>0</td><td>Number of passes is not known</td></tr><tr><td>do-while</td><td>After the body</td><td>1</td><td>Menus, reading input</td></tr><tr><td>for</td><td>Before the body</td><td>0</td><td>Number of passes is known</td></tr><tr><td>for-each</td><td>For every element</td><td>0</td><td>Reading all the elements of an array or a collection</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 493.3 196.3" role="img" aria-label="The three basic loops" font-family="Verdana,DejaVu Sans,sans-serif"><text x="62.8" y="26.1" font-size="7.8" fill="#1d1d1f" font-weight="700">while</text><path d="M74.7 33.6L74.7 64" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M74.7 64L76.2 60.3L73.1 60.3Z" fill="#1f3a5f"/><path d="M43.3 79.1L74.7 64L106 79.1L74.7 94.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="59.2" y="84.4" font-size="6.8" fill="#1d1d1f">condition</text><path d="M74.7 94.3L74.7 108.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M74.7 108.5L76.2 104.8L73.1 104.8Z" fill="#1f3a5f"/><text x="79.7" y="107.1" font-size="6.6" fill="#1d1d1f">true</text><path d="M43.3 126.7L106 126.7L106 108.5L43.3 108.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="66.1" y="120.1" font-size="7" fill="#1d1d1f">body</text><path d="M43.3 117.6L30.2 117.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M30.2 117.6L30.2 79.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M30.2 79.1L43.3 79.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M43.3 79.1L39.6 77.6L39.6 80.7Z" fill="#1f3a5f"/><path d="M106 79.1L121.2 79.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M121.2 79.1L121.2 167.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M121.2 167.1L121.2 175.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M121.2 175.2L122.8 171.5L119.7 171.5Z" fill="#1f3a5f"/><text x="109.1" y="76.7" font-size="6.6" fill="#1d1d1f">false</text><text x="371.9" y="26.1" font-size="7.8" fill="#1d1d1f" font-weight="700">for</text><path d="M346.8 51.8L409.5 51.8L409.5 35.6L346.8 35.6Z" fill="#e6ddf2" stroke="#1d1d1f" stroke-width="0.55"/><text x="357.6" y="46.2" font-size="6.8" fill="#1d1d1f">initialization</text><path d="M378.1 51.8L378.1 64" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M378.1 64L379.7 60.3L376.6 60.3Z" fill="#1f3a5f"/><path d="M346.8 79.1L378.1 64L409.5 79.1L378.1 94.3Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="362.6" y="84.4" font-size="6.8" fill="#1d1d1f">condition</text><path d="M378.1 94.3L378.1 108.5" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M378.1 108.5L379.7 104.8L376.6 104.8Z" fill="#1f3a5f"/><text x="383.2" y="107.1" font-size="6.6" fill="#1d1d1f">true</text><path d="M346.8 126.7L409.5 126.7L409.5 108.5L346.8 108.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="369.6" y="120.1" font-size="7" fill="#1d1d1f">body</text><path d="M378.1 126.7L378.1 138.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M378.1 138.8L379.7 135.1L376.6 135.1Z" fill="#1f3a5f"/><path d="M346.8 155L409.5 155L409.5 138.8L346.8 138.8Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="363.8" y="149.3" font-size="6.8" fill="#1d1d1f">iteration</text><path d="M346.8 146.9L333.6 146.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M333.6 146.9L333.6 79.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M333.6 79.1L346.8 79.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M346.8 79.1L343.1 77.6L343.1 80.7Z" fill="#1f3a5f"/><path d="M409.5 79.1L424.7 79.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M424.7 79.1L424.7 167.1" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M424.7 167.1L424.7 175.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M424.7 175.2L426.2 171.5L423.1 171.5Z" fill="#1f3a5f"/><text x="412.5" y="76.7" font-size="6.6" fill="#1d1d1f">false</text><text x="205.3" y="26.1" font-size="7.8" fill="#1d1d1f" font-weight="700">do-while</text><path d="M224.4 33.6L224.4 49.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M224.4 49.8L225.9 46.1L222.8 46.1Z" fill="#1f3a5f"/><path d="M193 68L255.7 68L255.7 49.8L193 49.8Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="215.8" y="61.4" font-size="7" fill="#1d1d1f">body</text><path d="M224.4 68L224.4 84.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M224.4 84.2L225.9 80.5L222.8 80.5Z" fill="#1f3a5f"/><path d="M193 99.4L224.4 84.2L255.7 99.4L224.4 114.5Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="208.9" y="104.6" font-size="6.8" fill="#1d1d1f">condition</text><path d="M193 99.4L179.9 99.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M179.9 99.4L179.9 58.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M179.9 58.9L193 58.9" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M193 58.9L189.3 57.4L189.3 60.5Z" fill="#1f3a5f"/><text x="176.5" y="96.9" font-size="6.6" fill="#1d1d1f">true</text><path d="M224.4 114.5L224.4 175.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M224.4 175.2L225.9 171.5L222.8 171.5Z" fill="#1f3a5f"/><text x="229.4" y="131.3" font-size="6.6" fill="#1d1d1f">false</text></svg><figcaption>Figure 1.9 The three basic loops</figcaption></figure>
+<pre>while (condition) { body }
+do { body } while (condition);
+for (initialization; condition; iteration) { body }
+for (type var : collection) { body }</pre>
+<ul><li><b>Variations of for:</b> the control variable can be declared in the loop; several variables can be joined with commas: <code>for (a = 1, b = 4; a &lt; b; a++, b--)</code>; any of the three parts may be empty: <code>for ( ; ; )</code> is an endless loop.</li><li>A <b>nested loop</b> is a loop inside the body of another loop.</li></ul>
+<h4>Program 9: while, do-while and nested for</h4>
+<pre>class Loops {
+    public static void main(String[] args) {
+        int n = 1729, sum = 0;
+        while (n &gt; 0) { sum += n % 10; n /= 10; }     // sum of the digits
+        System.out.println("Sum of digits = " + sum);
+
+        int i = 5;
+        do System.out.print(i + " "); while (--i &gt; 0);
+        System.out.println();
+
+        for (int r = 1; r &lt;= 4; r++) {                // nested loop
+            for (int c = 1; c &lt;= r; c++) System.out.print("* ");
+            System.out.println();
+        }
+
+        System.out.print("Primes:");
+        for (int p = 2; p &lt;= 30; p++) {
+            boolean prime = true;
+            for (int k = 2; k * k &lt;= p; k++)
+                if (p % k == 0) { prime = false; break; }
+            if (prime) System.out.print(" " + p);
+        }
+        System.out.println();
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Sum of digits = 19
+5 4 3 2 1
+*
+* *
+* * *
+* * * *
+Primes: 2 3 5 7 11 13 17 19 23 29</pre>
+<h3>1.9.1 The for-each loop</h3>
+<p>The <b>for-each</b> form goes through a collection from start to end, without an index.</p>
+<p><b>for (type itr-var : collection) statement</b></p>
+<ul><li>In each pass, the next element is <b>copied</b> into the iteration variable. A change of this variable does <b>not</b> change the array.</li><li>It works for multidimensional arrays: the outer variable is then a one-dimensional array.</li><li>break can be used to stop early.</li></ul>
+<p><b>Type inference in a for loop:</b> <code>for (var x = 2.5; x &lt; 100; x = x * 2)</code> and <code>for (var v : nums)</code> are allowed from JDK 10.</p>
+<h4>Program 10: for-each and var</h4>
+<pre>class ForEach {
+    public static void main(String[] args) {
+        int[] nums = {3, 8, 1, 9, 4};
+        int max = nums[0];
+        for (int x : nums) if (x &gt; max) max = x;
+        System.out.println("Largest = " + max);
+
+        for (int x : nums) x = x * 10;              // changes only the copy
+        System.out.println("nums[0] is still " + nums[0]);
+
+        int[][] m = {{1, 2, 3}, {4, 5, 6}};
+        int total = 0;
+        for (var row : m)                           // row is int[]
+            for (var v : row) total += v;
+        System.out.println("Sum of the matrix = " + total);
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>Largest = 9
+nums[0] is still 3
+Sum of the matrix = 21</pre>
+<h2 id="s10">1.10 Jump Statements</h2>
+<h3>1.10.1 break</h3>
+<p>It has three uses:</p>
+<ol><li>It ends a case in a switch.</li><li>It leaves a loop at once. In nested loops only the <b>inner</b> loop is left.</li><li><b>Labelled break:</b> <code>break label;</code> leaves the labelled block, and with it all the loops inside. It is a civilized form of goto.</li></ol>
+<h3>1.10.2 continue</h3>
+<p><code>continue;</code> skips the rest of the body and starts the next pass. In while and do-while the control goes to the condition, in for it goes to the iteration part. <code>continue label;</code> continues the labelled outer loop.</p>
+<h3>1.10.3 return</h3>
+<p><code>return;</code> or <code>return value;</code> leaves the current method and goes back to the caller. Code directly after a return gives the error "unreachable code".</p>
+<h4>Program 11: Jump statements</h4>
+<pre>class Jumps {
+    static int find(int[] a, int key) {
+        for (int i = 0; i &lt; a.length; i++)
+            if (a[i] == key) return i;              // leaves the method
+        return -1;
+    }
+    public static void main(String[] args) {
+        for (int i = 1; i &lt;= 10; i++) {
+            if (i % 2 == 0) continue;               // skip the even numbers
+            if (i &gt; 7) break;                       // stop the loop
+            System.out.print(i + " ");
+        }
+        System.out.println();
+
+        outer:
+        for (int i = 1; i &lt;= 3; i++) {
+            for (int j = 1; j &lt;= 3; j++) {
+                if (i * j == 4) break outer;        // leaves both loops
+                System.out.print(i * j + " ");
+            }
+        }
+        System.out.println("\nIndex of 30: " + find(new int[]{10, 20, 30}, 30));
+    }
+}</pre>
+<p><b>Output:</b></p>
+<pre>1 3 5 7
+1 2 3 2
+Index of 30: 2</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>break</th><th>continue</th></tr></thead><tbody><tr><td>Effect</td><td>Ends the loop</td><td>Ends only the present pass</td></tr><tr><td>Control goes to</td><td>The statement after the loop</td><td>The next pass</td></tr><tr><td>Used in</td><td>Loops, switch, labelled blocks</td><td>Loops only</td></tr></tbody></table></div>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>Writing <code>if (x = 5)</code> in place of <code>if (x == 5)</code>. In Java this is a compile error for an int.</li><li>Storing the result of byte or short arithmetic in a byte without a cast.</li><li>Forgetting L or F: <code>long x = 9876543210;</code> and <code>float f = 3.5;</code> are errors.</li><li>Expecting 5 / 2 to be 2.5. Integer division gives 2.</li><li>Leaving out break in a switch: the next case is also executed.</li><li>Using an index equal to the length of the array. The last index is length − 1.</li><li>Using a local variable before it has a value. Only fields get default values.</li></ul></div>
+<h2 id="s11">1.11 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>What is the value of (byte) 300?</b> 300 − 256 = 44.</li><li><b>What does 7 + 3 + "5" + 7 + 3 print?</b> 10573. The first + is an addition; after the string all are joins.</li><li><b>int x = 5; what is x++ * 2 + x?</b> 5 × 2 + 6 = 16.</li><li><b>Which are valid identifiers: _sum, 3rd, my-name, $a, Int?</b> _sum, $a and Int.</li><li><b>How many times does for (int i = 10; i &gt; 0; i −= 3) run?</b> 4 times (10, 7, 4, 1).</li><li><b>What is the type of 'a' + 1?</b> int (98).</li><li><b>What is the type of 10 / 4.0f?</b> float (2.5).</li><li><b>What does −17 % 5 give?</b> −2. The sign of the result is the sign of the left operand.</li><li><b>What is printed by System.out.println(5 &gt; 3 ? "yes" : "no")?</b> yes.</li></ol></div>
+<h2 id="s12">Quick Revision</h2>
+<div class="bx panel"><ul><li>Java source → javac → bytecode (.class) → JVM of each machine. JDK = JRE + tools; JRE = JVM + libraries.</li><li>OOP: encapsulation (class, private), inheritance (extends), polymorphism (one interface, many methods), abstraction.</li><li>Lexical issues: whitespace, identifiers, literals, comments (3 types), separators, keywords.</li><li>Eight primitive types: byte 8, short 16, int 32, long 64, float 32, double 64, char 16, boolean.</li><li>Widening is automatic; narrowing needs a cast. byte, short and char become int in expressions.</li><li>Array: declare, new, index from 0, length. Two-dimensional = array of arrays; rows can differ.</li><li>var: type of a local variable from its first value (JDK 10).</li><li>&amp;&amp; and || are short-circuit operators; &amp; and | always evaluate both sides.</li><li>? : is a short if-else. &gt;&gt; keeps the sign; &gt;&gt;&gt; fills with zeros.</li><li>Selection: if, switch. Iteration: while, do-while, for, for-each. Jump: break, continue, return.</li></ul></div>
+<h2 id="s13">1.12 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>Explain the three principles of object-oriented programming, with examples.</li><li>Compare the process-oriented and the object-oriented model. What is abstraction?</li><li>Explain the lexical issues of Java (whitespace, identifiers, literals, comments, separators, keywords).</li><li>What is bytecode? How does it make Java portable and secure?</li><li>List the primitive data types of Java with their sizes and ranges.</li><li>Explain type conversion and casting. Write the rules of automatic type promotion, with an example.</li><li>Define an array. Write a Java program to add two matrices of order N.</li><li>Write a Java program to sort the elements of an array with for loops.</li><li>Explain the arithmetic, relational and logical operators of Java. What is a short-circuit operator?</li><li>Explain the operators &lt;&lt;, &gt;&gt; and &gt;&gt;&gt; with examples.</li><li>Explain the ? operator and operator precedence.</li><li>Explain the selection statements if and switch, with a program.</li><li>Explain the iteration statements of Java, with the for-each version of for.</li><li>Explain break, continue and return, with examples. What is a labelled break?</li><li>Explain type inference with local variables (var) and its rules.</li></ol></div>

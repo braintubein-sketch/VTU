@@ -1,0 +1,395 @@
+<h2 id="s1">2.1 Arrays of Objects</h2>
+<p>An array can have elements of any type, also of a class type. The syntax is the same as for other arrays, and a member is used with the index and the dot: <code>s[i].get()</code>.</p>
+<p>If the class has a <b>parameterized constructor</b>, each object of the array can get an <b>initialization list</b>:</p>
+<pre>Item a[3] = { 10, 20, 30 };                          // constructor with one parameter
+Item b[2] = { Item(1, 5), Item(2, 8) };              // two or more parameters</pre>
+<p><b>Uninitialized arrays.</b> <code>Item c[10];</code> needs a <b>default constructor</b> (without parameters). If the class has only a parameterized constructor, this line is an error. So a class often has both constructors.</p>
+<h4>Program 1: Array of employee objects</h4>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Employee {
+    string name;
+    int pay;
+public:
+    Employee() { name = "none"; pay = 0; }           // for uninitialized arrays
+    Employee(string n, int p) { name = n; pay = p; }
+    int getPay() const { return pay; }
+    void show() const { cout &lt;&lt; name &lt;&lt; " " &lt;&lt; pay &lt;&lt; endl; }
+};
+int main()
+{
+    Employee e[3] = { Employee("Asha", 42000), Employee("Ravi", 51000),
+                      Employee("Meena", 47000) };
+    Employee empty[2];                               // default constructor
+    int best = 0;
+    for (int i = 0; i &lt; 3; i++) {
+        e[i].show();
+        if (e[i].getPay() &gt; e[best].getPay()) best = i;
+    }
+    cout &lt;&lt; "Highest pay: "; e[best].show();
+    cout &lt;&lt; "Empty element: "; empty[1].show();
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Asha 42000
+Ravi 51000
+Meena 47000
+Highest pay: Ravi 51000
+Empty element: none 0</pre>
+<h2 id="s2">2.2 Pointers to Objects</h2>
+<p>A pointer can point to an object, just like to other variables. A member is then used with the <b>arrow operator</b> <code>-&gt;</code> instead of the dot: <code>p-&gt;show()</code> is the same as <code>(*p).show()</code>.</p>
+<ul><li><b>Pointer arithmetic</b> is relative to the type of the pointer: if p points to an object, <code>p++</code> makes it point to the <b>next object</b> of the array.</li><li>The address of a public member can be assigned to a pointer: <code>int *q = &amp;ob.i;</code>.</li></ul>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Box {
+    int side;
+public:
+    Box(int s) { side = s; }
+    int area() const { return side * side; }
+};
+int main()
+{
+    Box one(7), b[3] = { 2, 3, 4 };
+    Box *p = &amp;one;                          // address of an object
+    cout &lt;&lt; p-&gt;area() &lt;&lt; " " &lt;&lt; (*p).area() &lt;&lt; endl;
+    p = b;                                  // start of the array
+    for (int i = 0; i &lt; 3; i++) {
+        cout &lt;&lt; p-&gt;area() &lt;&lt; " ";
+        p++;                                // next object
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>49 49
+4 9 16</pre>
+<p><b>Type checking of pointers:</b> a pointer can be assigned to another one only if the two types are compatible. <code>int *pi; float *pf; pi = pf;</code> is an error. A cast would remove the error, but also the protection.</p>
+<h2 id="s3">2.3 The this Pointer</h2>
+<p>When a member function is called, it automatically receives an invisible argument: a pointer to the <b>object that invoked the call</b>. This pointer is called <b>this</b>.</p>
+<figure><svg viewBox="0 0 493.3 140.9" role="img" aria-label="The this pointer contains the address of the calling object" font-family="Verdana,DejaVu Sans,sans-serif"><text x="54" y="36.9" font-size="7.8" fill="#1d1d1f" font-weight="700">a.show( );</text><text x="53.8" y="95.5" font-size="7.8" fill="#1d1d1f" font-weight="700">b.show( );</text><path d="M369 36.3L460.1 36.3L460.1 20.1L369 20.1Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="398.8" y="30.7" font-size="7" fill="#1d1d1f" font-weight="700">object a</text><path d="M369 52.4L460.1 52.4L460.1 36.3L369 36.3Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="395.3" y="46.9" font-size="7" fill="#1d1d1f">value = 10</text><path d="M369 94.9L460.1 94.9L460.1 78.7L369 78.7Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="398.7" y="89.4" font-size="7" fill="#1d1d1f" font-weight="700">object b</text><path d="M369 111.1L460.1 111.1L460.1 94.9L369 94.9Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="395.3" y="105.5" font-size="7" fill="#1d1d1f">value = 25</text><path d="M156.6 84.8L308.3 84.8L308.3 40.3L156.6 40.3Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="209.2" y="60.9" font-size="7.4" fill="#1d1d1f">void show( )</text><text x="185.4" y="69.6" font-size="7.4" fill="#1d1d1f">{ cout &lt;&lt; this-&gt;value; }</text><path d="M107.1 34.2L161.7 48.4" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M161.7 48.4L158.5 46L157.7 49Z" fill="#1f3a5f"/><path d="M107.1 90.9L161.7 74.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M161.7 74.7L157.7 74.2L158.6 77.2Z" fill="#1f3a5f"/><path d="M308.3 52.4L368 34.2" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M368 34.2L364 33.8L364.9 36.8Z" fill="#1f3a5f"/><path d="M308.3 72.7L368 88.8" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M368 88.8L364.9 86.4L364.1 89.4Z" fill="#1f3a5f"/><text x="332.1" y="28.8" font-size="7.2" fill="#1d1d1f" font-weight="700">this</text><text x="332.1" y="97.5" font-size="7.2" fill="#1d1d1f" font-weight="700">this</text><text x="146.8" y="119.8" font-size="7" fill="#1d1d1f">one function, but this points to the calling object</text></svg><figcaption>Figure 2.1 The this pointer contains the address of the calling object</figcaption></figure>
+<p>Inside a member function, <code>side</code> is a short form of <code>this-&gt;side</code>. The pointer is needed when</p>
+<ol><li>a parameter or a local variable has the <b>same name</b> as a data member;</li><li>the function must return the object itself (<code>return *this;</code>), as in overloaded operators;</li><li>an object must be passed or compared, for example to check self-assignment (<code>if (this == &amp;other)</code>).</li></ol>
+<p><b>Friend functions and static member functions have no this pointer.</b></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Counter {
+    int value;
+public:
+    Counter(int value) { this-&gt;value = value; }     // member = parameter
+    Counter &amp;add(int n) { value += n; return *this; }
+    bool same(const Counter &amp;c) const { return this == &amp;c; }
+    void show() const { cout &lt;&lt; "value = " &lt;&lt; value &lt;&lt; endl; }
+};
+int main()
+{
+    Counter a(10), b(10);
+    a.add(5).add(7);                        // works because add returns *this
+    a.show();
+    cout &lt;&lt; a.same(a) &lt;&lt; " " &lt;&lt; a.same(b) &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>value = 22
+1 0</pre>
+<h2 id="s4">2.4 Pointers to Derived Types</h2>
+<p>In general, a pointer of one type cannot point to an object of another type. There is one important exception: a <b>base class pointer</b> can also point to an object of <b>any class derived from this base</b>.</p>
+<pre>base *bp;
+derived d;
+bp = &amp;d;            // correct
+derived *dp;
+dp = new base;      // ERROR: not the other way round</pre>
+<p><b>Restrictions:</b></p>
+<ul><li>With the base pointer, only the members that were <b>inherited from the base</b> can be used. The members added by the derived class are not visible. A <b>cast</b> makes them visible: <code>((derived *)bp)-&gt;setj(5);</code>.</li><li>Pointer arithmetic is relative to the <b>base type</b>. If a base pointer points to a derived object, <code>bp++</code> does <b>not</b> point to the next derived object.</li></ul>
+<p>Base pointers are the key to <b>run-time polymorphism</b> with virtual functions (Module 4).</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class base {
+    int i;
+public:
+    void seti(int n) { i = n; }
+    int geti() const { return i; }
+};
+class derived : public base {
+    int j;
+public:
+    void setj(int n) { j = n; }
+    int getj() const { return j; }
+};
+int main()
+{
+    derived d;
+    base *bp = &amp;d;                          // base pointer, derived object
+    bp-&gt;seti(10);
+    // bp-&gt;setj(88);                        // error: setj is not in base
+    ((derived *)bp)-&gt;setj(88);              // correct with a cast
+    cout &lt;&lt; bp-&gt;geti() &lt;&lt; " " &lt;&lt; ((derived *)bp)-&gt;getj() &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>10 88</pre>
+<h2 id="s5">2.5 Pointers to Class Members</h2>
+<p>A <b>pointer to member</b> is not a real pointer. It contains only an <b>offset</b>: the place of a member inside any object of the class. So it must be used together with an object.</p>
+<div class="tw"><table><thead><tr><th>Operator</th><th>Used with</th><th>Example</th></tr></thead><tbody><tr><td><code>.*</code></td><td>An object</td><td><code>ob.*data</code></td></tr><tr><td><code>-&gt;*</code></td><td>A pointer to an object</td><td><code>p-&gt;*data</code></td></tr></tbody></table></div>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class cl {
+public:
+    int val;
+    cl(int i) { val = i; }
+    int doubled() { return val + val; }
+};
+int main()
+{
+    int cl::*data = &amp;cl::val;               // pointer to a data member
+    int (cl::*func)() = &amp;cl::doubled;       // pointer to a member function
+    cl a(4), b(9), *p = &amp;b;
+    cout &lt;&lt; a.*data &lt;&lt; " " &lt;&lt; p-&gt;*data &lt;&lt; endl;
+    cout &lt;&lt; (a.*func)() &lt;&lt; " " &lt;&lt; (p-&gt;*func)() &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>4 9
+8 18</pre>
+<p>In the call, the parentheses are necessary, because the operator ( ) has a higher precedence than <code>.*</code>.</p>
+<h2 id="s6">2.6 References and Dynamic Allocation</h2>
+<h3>2.6.1 References</h3>
+<p>A <b>reference</b> is an <b>implicit pointer</b>: another name for an existing variable. It is declared with <code>&amp;</code>.</p>
+<p><b>1. Reference parameters.</b> By default C++ passes arguments by value. With a reference parameter, the <b>address</b> of the argument is passed automatically (<b>call by reference</b>), so the function works with the original variable.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+void swapP(int *x, int *y) { int t = *x; *x = *y; *y = t; }     // with pointers
+void swapR(int &amp;x, int &amp;y) { int t = x; x = y; y = t; }         // with references
+
+int main()
+{
+    int a = 10, b = 20;
+    swapP(&amp;a, &amp;b);
+    cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;
+    swapR(a, b);                            // no &amp; and no *
+    cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>20 10
+10 20</pre>
+<p><b>2. Passing objects by reference.</b> No copy is made, so no constructor and <b>no destructor</b> is called for the parameter. It is faster, and the original object can be changed. With <code>const Box &amp;b</code> the function cannot change it.</p>
+<p><b>3. Returning references.</b> A function that returns a reference can be used on the <b>left side</b> of an assignment: <code>replace(5) = 'X';</code>. The referenced object must still exist after the function has ended, so never return a reference to a local variable.</p>
+<p><b>4. Independent references:</b> <code>int &amp;r = a;</code> makes r another name for a. It must be initialized.</p>
+<p><b>Restrictions:</b> there is no reference to a reference, no array of references, no pointer to a reference, and no null reference.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Pointer</th><th>Reference</th></tr></thead><tbody><tr><td>Declaration</td><td><code>int *p;</code></td><td><code>int &amp;r = a;</code></td></tr><tr><td>Initialization</td><td>Can be done later</td><td>Must be done at once</td></tr><tr><td>Can refer to another variable later</td><td>Yes</td><td>No</td></tr><tr><td>Null value</td><td>Possible</td><td>Not possible</td></tr><tr><td>Access</td><td><code>*p</code></td><td><code>r</code></td></tr><tr><td>Arithmetic</td><td>Possible</td><td>Not possible</td></tr></tbody></table></div>
+<h3>2.6.2 The operators new and delete</h3>
+<p>C++ has two operators for <b>dynamic allocation</b>. <b>new</b> allocates memory from the free store (heap) and returns a pointer of the correct type. <b>delete</b> frees it.</p>
+<pre>p = new type;                p = new type(value);           p = new type[size];
+delete p;                                                   delete [] p;</pre>
+<ul><li>If there is not enough memory, new throws the exception <b>bad_alloc</b> (header <code>&lt;new&gt;</code>).</li><li>delete must be used only with a pointer that was returned by new.</li></ul>
+<p><b>Advantages over malloc( ) and free( ):</b> the size is calculated automatically (no sizeof); no type cast is needed; both can be <b>overloaded</b>; and for objects the <b>constructor and the destructor</b> are called.</p>
+<p><b>Allocating objects:</b> <code>new</code> calls the constructor, and <code>delete</code> calls the destructor. An array of objects needs a default constructor, and <code>delete []</code> calls the destructor for <b>each</b> element.</p>
+<h4>Program 2: Dynamic objects</h4>
+<pre>#include &lt;iostream&gt;
+#include &lt;new&gt;
+using namespace std;
+
+class Account {
+    int no; double bal;
+public:
+    Account() { no = 0; bal = 0; }
+    Account(int n, double b) { no = n; bal = b; }
+    ~Account() { cout &lt;&lt; "Destructing " &lt;&lt; no &lt;&lt; endl; }
+    void set(int n, double b) { no = n; bal = b; }
+    void show() const { cout &lt;&lt; no &lt;&lt; ": " &lt;&lt; bal &lt;&lt; endl; }
+};
+int main()
+{
+    Account *p, *q;
+    try {
+        p = new Account(101, 2500);         // one object
+        q = new Account[2];                 // array of objects
+    } catch (bad_alloc &amp;) {
+        cout &lt;&lt; "No memory\n";
+        return 1;
+    }
+    q[0].set(201, 400);
+    q[1].set(202, 900);
+    p-&gt;show(); q[0].show(); q[1].show();
+    delete p;
+    delete [] q;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>101: 2500
+201: 400
+202: 900
+Destructing 101
+Destructing 202
+Destructing 201</pre>
+<h2 id="s7">2.7 Function Overloading</h2>
+<p><b>Function overloading</b> means using the <b>same name for two or more functions</b>. The functions must differ in the <b>types</b> or in the <b>number of their parameters</b>. The compiler compares the arguments of the call with the parameters and selects the right function. It is one of the ways in which C++ achieves <b>compile-time polymorphism</b>.</p>
+<h4>Program 3: Overloading add</h4>
+<p><b>Question.</b> Develop a C++ program to demonstrate function overloading for the prototypes add(int a, int b) and add(double a, double b).</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int add(int a, int b) { cout &lt;&lt; "int version:    "; return a + b; }
+double add(double a, double b) { cout &lt;&lt; "double version: "; return a + b; }
+int add(int a, int b, int c) { cout &lt;&lt; "three numbers:  "; return a + b + c; }
+string add(string a, string b) { cout &lt;&lt; "string version: "; return a + " " + b; }
+
+int main()
+{
+    cout &lt;&lt; add(12, 30) &lt;&lt; endl;
+    cout &lt;&lt; add(2.5, 4.25) &lt;&lt; endl;
+    cout &lt;&lt; add(1, 2, 3) &lt;&lt; endl;
+    cout &lt;&lt; add(string("Exam"), string("time")) &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>int version:    42
+double version: 6.75
+three numbers:  6
+string version: Exam time</pre>
+<p><b>What is not enough for overloading?</b></p>
+<ul><li>Functions that differ <b>only in the return type</b> cannot be overloaded: <code>int f(int i);</code> and <code>float f(int i);</code> is an error.</li><li>Two declarations that only look different: <code>void f(int *p);</code> and <code>void f(int p[]);</code> are the same for the compiler.</li></ul>
+<p><b>Advantages:</b> the programmer remembers one name for a general action (abs, print, area); programs are easier to read and to change.</p>
+<h2 id="s8">2.8 Overloading Constructor Functions</h2>
+<p>Constructors can be overloaded. There are three main reasons:</p>
+<ol><li><b>To gain flexibility:</b> the object can be created in several ways, for example a date from three numbers or from a string.</li><li><b>To allow both initialized and uninitialized objects</b>, especially for (dynamic) arrays.</li><li><b>To define copy constructors.</b></li></ol>
+<pre>#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+using namespace std;
+
+class Date {
+    int day, month, year;
+public:
+    Date() { day = 1; month = 1; year = 2027; }                  // no value given
+    Date(int d, int m, int y) { day = d; month = m; year = y; }  // three numbers
+    Date(const char *s) { sscanf(s, "%d/%d/%d", &amp;day, &amp;month, &amp;year); }
+    void show() const { cout &lt;&lt; day &lt;&lt; "/" &lt;&lt; month &lt;&lt; "/" &lt;&lt; year &lt;&lt; endl; }
+};
+int main()
+{
+    Date a, b(26, 1, 2027), c("15/8/2027");
+    a.show(); b.show(); c.show();
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>1/1/2027
+26/1/2027
+15/8/2027</pre>
+<h2 id="s9">2.9 Copy Constructors</h2>
+<p>When one object initializes another one, C++ makes a <b>bitwise copy</b> by default: all data members are copied. This is a problem if a member is a <b>pointer to allocated memory</b>: both objects then point to the <b>same</b> memory. If one changes or frees it, the other one is damaged too.</p>
+<figure><svg viewBox="0 0 493.3 172.6" role="img" aria-label="Copying an object with a pointer member" font-family="Verdana,DejaVu Sans,sans-serif"><text x="91.6" y="26.7" font-size="7.8" fill="#1d1d1f" font-weight="700">(a) bitwise copy</text><text x="302.2" y="26.7" font-size="7.8" fill="#1d1d1f" font-weight="700">(b) own copy constructor</text><path d="M244.6 20.1L244.6 141.4" fill="none" stroke="#1d1d1f" stroke-width="0.75" stroke-dasharray="3 2"/><path d="M27.1 58.5L89.9 58.5L89.9 42.3L27.1 42.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="49.8" y="52.9" font-size="7" fill="#1d1d1f" font-weight="700">num</text><path d="M27.1 74.7L89.9 74.7L89.9 58.5L27.1 58.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="56.3" y="69.1" font-size="7" fill="#1d1d1f">p</text><path d="M27.1 90.9L89.9 90.9L89.9 74.7L27.1 74.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="44.2" y="85.3" font-size="7" fill="#1d1d1f">size = 3</text><path d="M27.1 119.2L89.9 119.2L89.9 103L27.1 103Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="56.2" y="113.6" font-size="7" fill="#1d1d1f" font-weight="700">x</text><path d="M27.1 135.4L89.9 135.4L89.9 119.2L27.1 119.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="56.3" y="129.8" font-size="7" fill="#1d1d1f">p</text><path d="M27.1 151.6L89.9 151.6L89.9 135.4L27.1 135.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="44.2" y="146" font-size="7" fill="#1d1d1f">size = 3</text><path d="M156.6 89.9L174.8 89.9L174.8 71.7L156.6 71.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="163.5" y="83.3" font-size="7" fill="#1d1d1f">5</text><path d="M174.8 89.9L193 89.9L193 71.7L174.8 71.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="181.7" y="83.3" font-size="7" fill="#1d1d1f">6</text><path d="M193 89.9L211.2 89.9L211.2 71.7L193 71.7Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="199.9" y="83.3" font-size="7" fill="#1d1d1f">7</text><path d="M90.9 66.6L154.6 76.7" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M154.6 76.7L151.2 74.6L150.7 77.7Z" fill="#1f3a5f"/><path d="M90.9 125.3L154.6 86.8" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M154.6 86.8L150.6 87.4L152.2 90.1Z" fill="#c0392b"/><text x="149.8" y="105.6" font-size="7" fill="#1d1d1f" font-style="italic">the same memory</text><path d="M257.8 58.5L320.5 58.5L320.5 42.3L257.8 42.3Z" fill="#dbe6f4" stroke="#1d1d1f" stroke-width="0.55"/><text x="280.4" y="52.9" font-size="7" fill="#1d1d1f" font-weight="700">num</text><path d="M257.8 74.7L320.5 74.7L320.5 58.5L257.8 58.5Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="286.9" y="69.1" font-size="7" fill="#1d1d1f">p</text><path d="M257.8 90.9L320.5 90.9L320.5 74.7L257.8 74.7Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="274.9" y="85.3" font-size="7" fill="#1d1d1f">size = 3</text><path d="M257.8 119.2L320.5 119.2L320.5 103L257.8 103Z" fill="#f2e2b5" stroke="#1d1d1f" stroke-width="0.55"/><text x="286.8" y="113.6" font-size="7" fill="#1d1d1f" font-weight="700">x</text><path d="M257.8 135.4L320.5 135.4L320.5 119.2L257.8 119.2Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="286.9" y="129.8" font-size="7" fill="#1d1d1f">p</text><path d="M257.8 151.6L320.5 151.6L320.5 135.4L257.8 135.4Z" fill="#ffffff" stroke="#1d1d1f" stroke-width="0.55"/><text x="274.9" y="146" font-size="7" fill="#1d1d1f">size = 3</text><path d="M381.2 73.7L399.4 73.7L399.4 55.5L381.2 55.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="388" y="67.1" font-size="7" fill="#1d1d1f">5</text><path d="M399.4 73.7L417.6 73.7L417.6 55.5L399.4 55.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="406.2" y="67.1" font-size="7" fill="#1d1d1f">6</text><path d="M417.6 73.7L435.8 73.7L435.8 55.5L417.6 55.5Z" fill="#ddeddd" stroke="#1d1d1f" stroke-width="0.55"/><text x="424.5" y="67.1" font-size="7" fill="#1d1d1f">7</text><path d="M381.2 134.4L399.4 134.4L399.4 116.2L381.2 116.2Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="388" y="127.8" font-size="7" fill="#1d1d1f">5</text><path d="M399.4 134.4L417.6 134.4L417.6 116.2L399.4 116.2Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="406.2" y="127.8" font-size="7" fill="#1d1d1f">6</text><path d="M417.6 134.4L435.8 134.4L435.8 116.2L417.6 116.2Z" fill="#f6d8db" stroke="#1d1d1f" stroke-width="0.55"/><text x="424.5" y="127.8" font-size="7" fill="#1d1d1f">7</text><path d="M321.5 66.6L379.1 64.6" fill="none" stroke="#1f3a5f" stroke-width="1.1"/><path d="M379.1 64.6L375.4 63.1L375.5 66.3Z" fill="#1f3a5f"/><path d="M321.5 127.3L379.1 125.3" fill="none" stroke="#c0392b" stroke-width="1.2"/><path d="M379.1 125.3L375.4 123.8L375.5 126.9Z" fill="#c0392b"/><text x="357.9" y="93.5" font-size="7" fill="#1d1d1f" font-style="italic">own memory for each object</text></svg><figcaption>Figure 2.2 Copying an object with a pointer member</figcaption></figure>
+<p>The solution is a <b>copy constructor</b>. Its general form is:</p>
+<pre>class-name(const class-name &amp;o) {
+    // body of the constructor
+}</pre>
+<p>The parameter is a <b>reference</b> to the object on the right side. If the object were passed by value, a copy would be needed for the call, and the copy constructor would call itself without end.</p>
+<p><b>The copy constructor is called only for initializations.</b> There are three cases:</p>
+<ol><li>An object explicitly initializes another one: <code>Array y = x;</code> or <code>Array y(x);</code>.</li><li>A copy is made for a <b>parameter</b> (call by value): <code>func(y);</code>.</li><li>A <b>temporary object</b> is created, mostly as a return value: <code>y = func();</code>.</li></ol>
+<p>It is <b>not</b> called for an <b>assignment</b> (<code>y = x;</code> when y already exists). This needs an overloaded operator =.</p>
+<h4>Program 4: A safe array with a copy constructor</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Array {
+    int *p;
+    int size;
+public:
+    Array(int n)
+    {
+        size = n; p = new int[n];
+        for (int i = 0; i &lt; n; i++) p[i] = 0;
+        cout &lt;&lt; "Normal constructor\n";
+    }
+    Array(const Array &amp;a)                       // copy constructor
+    {
+        size = a.size; p = new int[size];       // own memory for the copy
+        for (int i = 0; i &lt; size; i++) p[i] = a.p[i];
+        cout &lt;&lt; "Copy constructor\n";
+    }
+    ~Array() { delete [] p; }
+    void put(int i, int j) { if (i &gt;= 0 &amp;&amp; i &lt; size) p[i] = j; }
+    int get(int i) const { return i &gt;= 0 &amp;&amp; i &lt; size ? p[i] : 0; }
+};
+int sum(Array a, int n)                         // the object is passed by value
+{
+    int s = 0;
+    for (int i = 0; i &lt; n; i++) s += a.get(i);
+    return s;
+}
+int main()
+{
+    Array num(3);
+    for (int i = 0; i &lt; 3; i++) num.put(i, i + 5);
+    Array x = num;                              // calls the copy constructor
+    x.put(0, 100);
+    cout &lt;&lt; num.get(0) &lt;&lt; " " &lt;&lt; x.get(0) &lt;&lt; endl;
+    int s = sum(num, 3);                        // and again for the parameter
+    cout &lt;&lt; "Sum = " &lt;&lt; s &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>Normal constructor
+Copy constructor
+5 100
+Copy constructor
+Sum = 18</pre>
+<div class="tw"><table><thead><tr><th>Point</th><th>Default (bitwise) copy</th><th>Own copy constructor</th></tr></thead><tbody><tr><td>Members</td><td>Copied one by one</td><td>Copied as we define it</td></tr><tr><td>Pointer member</td><td>Both point to the same memory (<b>shallow copy</b>)</td><td>New memory is allocated (<b>deep copy</b>)</td></tr><tr><td>Destructor with delete</td><td>The same memory is freed two times: error</td><td>Each object frees its own memory</td></tr></tbody></table></div>
+<h2 id="s10">2.10 Default Function Arguments</h2>
+<p>A parameter can have a <b>default value</b>. It is used when the call gives no argument for this parameter.</p>
+<pre>void report(double amount, int copies = 1);
+report(250.5);          // copies is 1
+report(250.5, 3);       // copies is 3</pre>
+<p><b>Rules:</b></p>
+<ol><li>Default values are given <b>only once</b>: in the prototype or, if there is none, in the definition.</li><li>All parameters with default values must stand to the <b>right</b> of the normal ones: <code>void f(int a = 1, int b);</code> is wrong.</li><li>Default values must be constants, global variables or function calls, not local variables.</li></ol>
+<p><b>Two uses:</b> simple calls of functions with many parameters; and sometimes one function with default arguments can replace several <b>overloaded functions</b>. A constructor with default arguments for all parameters is also a default constructor.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Cube {
+    int x, y, z;
+public:
+    Cube(int i = 0, int j = 0, int k = 0) { x = i; y = j; z = k; }
+    int volume() const { return x * y * z; }
+};
+double interest(double p, int years, double rate = 8.0)
+{
+    return p * years * rate / 100;
+}
+int main()
+{
+    Cube a(2, 3, 4), b;
+    cout &lt;&lt; a.volume() &lt;&lt; " " &lt;&lt; b.volume() &lt;&lt; endl;
+    cout &lt;&lt; interest(10000, 2) &lt;&lt; endl;             // rate 8
+    cout &lt;&lt; interest(10000, 2, 6.5) &lt;&lt; endl;
+    return 0;
+}</pre>
+<p><b>Output:</b></p>
+<pre>24 0
+1600
+1300</pre>
+<p><b>Use them correctly:</b> a default value must be a value that is used most of the time. If there is no such value, default arguments confuse the reader. A wrong default value must never cause harm.</p>
+<h2 id="s11">2.11 Function Overloading and Ambiguity</h2>
+<p>A situation is <b>ambiguous</b> if the compiler cannot choose between two or more overloaded functions. It is an <b>error</b>, and the program is not compiled. Most often the reason is the <b>automatic type conversion</b> of C++.</p>
+<div class="tw"><table><thead><tr><th>Cause</th><th>Example</th><th>Why?</th></tr></thead><tbody><tr><td>Type conversion</td><td><code>float f(float i); double f(double i);</code> and the call <code>f(10)</code></td><td>The int 10 can become a float or a double. <code>f(10.1)</code> is correct: it is a double</td></tr><tr><td>char and unsigned char</td><td><code>char g(unsigned char c); char g(char c);</code> and the call <code>g(88)</code></td><td>88 can become both</td></tr><tr><td>Default arguments</td><td><code>int f(int i); int f(int i, int j = 1);</code> and the call <code>f(10)</code></td><td>Both can be called with one argument. <code>f(4, 5)</code> is correct</td></tr><tr><td>Value and reference</td><td><code>void f(int x); void f(int &amp;x);</code> and the call <code>f(a)</code></td><td>The two calls look the same</td></tr></tbody></table></div>
+<p><b>How to avoid it:</b> write a cast or a literal of the right type (<code>f(10.0f)</code>), do not mix default arguments with overloading, and never overload only by a reference.</p>
+<h2 id="s12">2.12 Finding the Address of an Overloaded Function</h2>
+<p>The address of a function is assigned with its name only. For an overloaded function, the <b>type of the pointer</b> decides which version is taken:</p>
+<pre>int myfunc(int a);
+int myfunc(int a, int b);
+int (*fp)(int a);           // pointer to a function with one int parameter
+fp = myfunc;                // points to myfunc(int)</pre>
+<div class="bx tip"><p class="bt">Common mistakes in this module</p><ul><li>Using the dot with a pointer. Write <code>p-&gt;show()</code> or <code>(*p).show()</code>.</li><li>Declaring an array of objects without a default constructor.</li><li>Assigning the address of a base object to a derived pointer. Only the other direction is allowed.</li><li>Using <code>delete p;</code> for an array. It must be <code>delete [] p;</code>.</li><li>Overloading two functions that differ only in the return type.</li><li>Saying that <code>y = x;</code> calls the copy constructor. This is an assignment; <code>Array y = x;</code> calls it.</li><li>Passing the parameter of a copy constructor by value. It must be a reference.</li><li>Writing a default argument to the left of a parameter without a default value.</li></ul></div>
+<h2 id="s13">2.13 Practice (with answers)</h2>
+<div class="bx panel"><ol><li><b>How do you write (*p).get( ) in a shorter way?</b> <code>p-&gt;get()</code>.</li><li><b>Which functions have no this pointer?</b> Friend functions and static member functions.</li><li><b>What does <code>p++</code> do if p points to an object of 12 bytes?</b> It increases the address by 12 bytes, to the next object.</li><li><b>Which operators are used with a pointer to member?</b> <code>.*</code> with an object and <code>-&gt;*</code> with a pointer to an object.</li><li><b>Can a reference be changed to refer to another variable?</b> No.</li><li><b>How many constructors are called by <code>new Box[5]</code>?</b> Five default constructors.</li><li><b>Is <code>void f(int a, int b = 2, int c);</code> correct?</b> No. All parameters after b also need default values.</li><li><b>f(float) and f(double) exist. Is f(7) correct?</b> No, it is ambiguous. <code>f(7.0)</code> calls f(double).</li><li><b>What is the difference between a shallow and a deep copy?</b> Shallow: the pointer is copied. Deep: the memory it points to is copied.</li><li><b>When does C++ supply a copy constructor itself?</b> When the class does not define one. It copies bitwise.</li></ol></div>
+<h2 id="s14">Quick Revision</h2>
+<div class="bx panel"><ul><li>Arrays of objects: initialization list; uninitialized arrays need a default constructor.</li><li>Pointer to object: <code>-&gt;</code>; arithmetic in units of the object.</li><li>this: pointer to the calling object; <code>return *this;</code>.</li><li>A base pointer can point to derived objects, but it sees only the inherited members.</li><li>Pointer to member: an offset; <code>.*</code> and <code>-&gt;*</code>.</li><li>Reference: another name; no copy for reference parameters. new and delete call constructor and destructor.</li><li>Overloading: same name, different parameters; not only a different return type.</li><li>Copy constructor: <code>cl(const cl &amp;o)</code>; for initialization, parameters and return values, not for assignment.</li><li>Default arguments: on the right side, only once.</li><li>Ambiguity: type conversion, default arguments, value and reference.</li></ul></div>
+<h2 id="s15">2.14 Important Exam Questions</h2>
+<div class="bx panel"><ol><li>Explain arrays of objects, with a program.</li><li>Explain pointers to objects. What is the use of the arrow operator?</li><li>What is the this pointer? Explain with a program.</li><li>Explain pointers to derived types, with their restrictions.</li><li>Explain pointers to class members, with a program.</li><li>What is a reference? Compare references and pointers. Explain call by reference.</li><li>Explain new and delete. Write their advantages over malloc( ) and free( ).</li><li>What is function overloading? Write a program to overload the function add.</li><li>Why are constructors overloaded? Explain with a program.</li><li>What is a copy constructor? When is it called? Explain with a program.</li><li>Explain default function arguments, with their rules and an example.</li><li>What is ambiguity in function overloading? Explain its causes with examples.</li></ol></div>
